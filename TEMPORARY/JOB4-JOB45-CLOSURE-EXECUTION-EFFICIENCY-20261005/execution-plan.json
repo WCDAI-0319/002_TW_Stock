@@ -154,7 +154,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 50,
+  "version": 55,
   "amendments": [
     {
       "version": 2,
@@ -701,6 +701,66 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "R5_FIXED_SURVIVOR_PREREGISTRATION"
+    },
+    {
+      "version": 51,
+      "parent_plan_sha256": "7ed00c875acf7c3ee4c13622bfa58ae7c3addbc825c532c5f6cfeb6a00a2033b",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Actual native R5 review identified concrete entry/replacement-driven aggregate-trigger epochs; one bounded held-routine separation test is needed before scientific closure, not more parameter tuning.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "R5_HELD_ROUTINE_BUILD"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 52,
+      "parent_plan_sha256": "4af6619d35dddd2daf30309e3311249fa4db569b8281fab73b9709eb3c73daee",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Actual novel material execution mechanism requires independent source/definition gate before new numerical evidence; reuse same native handle.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "A_R5_HELD_ROUTINE_SOURCE_REVIEW"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 53,
+      "parent_plan_sha256": "ff906fcf8359f1d4d5f1c50f3fd1df2e1f9d3ca8255a5e982a81e786e12549fd",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Smallest numerical answer to actual specific R5 mechanism question; normal10 first, robustness only if a serious center challenge remains.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "R5_HELD_ROUTINE_NORMAL10"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 54,
+      "parent_plan_sha256": "db279dd1d8b828443a04a5967e74345cdd91ffde1e74ae2c6dec02a3a24f5bb8",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Accepted numerical comparison and source coverage must precede serious-survivor decision; no blind expansion into furthercases.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "R5_HELD_ROUTINE_COVERAGE"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 55,
+      "parent_plan_sha256": "ec04ac3c8d49ff00e745d6ef139871f181ae68fa9fd611c96522126dac32f1ae",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Same native independent reviewer verifies the concrete question answer before R6/R7; ordinary step changes do not create new agents.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "A_R5_HELD_ROUTINE_OUTCOME_REVIEW"
+      ],
+      "subject_unit_id": null
     }
   ],
   "units": [
@@ -10317,6 +10377,1407 @@
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json",
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-definition.json",
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-definition.json"
+        ],
+        "shared_state": [],
+        "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "domain": "independent-review",
+        "routing_mode": "CHILD"
+      }
+    },
+    {
+      "unit_id": "R5_HELD_ROUTINE_BUILD",
+      "task_type": "optimize",
+      "goal": "Address the actual R5 diagnostic question: newentry/replacement gross triggers subthreshold held-routine orders. Preregister only one held-existing-position routine gross250NAVbps/maxwait5 architecture and explicit clock choice, latest actual quantities/current targets, original-proposal validation first; newentry/replacement/nativeExit/G remain immediate, feasibility andnativezero-band fallback are exact. Standalone module reuses unchanged accepted source libraries; meaningful tests first. Complete V42 preserves all229 prior definitions/lanes/Freeze/dependencies/V5baseline and adds one material Candidate with exact source/formation coverage. No cost tuning, adoption or new alpha.",
+      "reads": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CODE/research/job45_portfolio_batch.py",
+        "CODE/research/job45_execution_compression.py",
+        "CODE/research/job45_execution_compression_study.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_execution.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_replay.py",
+        "tests/test_job45_portfolio_batch.py",
+        "tests/test_job45_execution_compression.py",
+        "tests/test_job4_rotation_execution.py",
+        "tests/test_job4_rotation_feasible_band.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+        "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json"
+      ],
+      "validates": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CODE/research/job45_portfolio_batch.py",
+        "CODE/research/job45_execution_compression.py",
+        "CODE/research/job45_execution_compression_study.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_execution.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_replay.py",
+        "tests/test_job45_portfolio_batch.py",
+        "tests/test_job45_execution_compression.py",
+        "tests/test_job4_rotation_execution.py",
+        "tests/test_job4_rotation_feasible_band.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+        "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json"
+      ],
+      "mutates": [
+        "CODE/research/job45_held_routine_batch.py",
+        "tests/test_job45_held_routine_batch.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+        "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE",
+        "MODEL_SEMANTIC_CHANGE",
+        "DATA_SEMANTIC_CHANGE"
+      ],
+      "inputs": {
+        "A_R5_FIXED_OUTCOME_REVIEW": {
+          "unit": "A_R5_FIXED_OUTCOME_REVIEW",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [
+        "CODE/research/job45_held_routine_batch.py",
+        "tests/test_job45_held_routine_batch.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+        "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json"
+      ],
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/data/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "R5_HELD_ROUTINE_BUILD",
+        "parent_task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "goal": "Address the actual R5 diagnostic question: newentry/replacement gross triggers subthreshold held-routine orders. Preregister only one held-existing-position routine gross250NAVbps/maxwait5 architecture and explicit clock choice, latest actual quantities/current targets, original-proposal validation first; newentry/replacement/nativeExit/G remain immediate, feasibility andnativezero-band fallback are exact. Standalone module reuses unchanged accepted source libraries; meaningful tests first. Complete V42 preserves all229 prior definitions/lanes/Freeze/dependencies/V5baseline and adds one material Candidate with exact source/formation coverage. No cost tuning, adoption or new alpha.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "A_R5_FIXED_OUTCOME_REVIEW"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CODE/research/job45_held_routine_batch.py",
+          "tests/test_job45_held_routine_batch.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+          "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "R5_HELD_ROUTINE_BUILD",
+            "goal": "Address the actual R5 diagnostic question: newentry/replacement gross triggers subthreshold held-routine orders. Preregister only one held-existing-position routine gross250NAVbps/maxwait5 architecture and explicit clock choice, latest actual quantities/current targets, original-proposal validation first; newentry/replacement/nativeExit/G remain immediate, feasibility andnativezero-band fallback are exact. Standalone module reuses unchanged accepted source libraries; meaningful tests first. Complete V42 preserves all229 prior definitions/lanes/Freeze/dependencies/V5baseline and adds one material Candidate with exact source/formation coverage. No cost tuning, adoption or new alpha.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "A_R5_FIXED_OUTCOME_REVIEW"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "1650e7768fbc598bab42add471b57c51cded5603386275daa72572eae7dbde41"
+          },
+          "input_fingerprint": "1650e7768fbc598bab42add471b57c51cded5603386275daa72572eae7dbde41",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CODE/research/job45_portfolio_batch.py",
+          "CODE/research/job45_execution_compression.py",
+          "CODE/research/job45_execution_compression_study.py",
+          "CODE/research/job4_rotation_extended_study.py",
+          "CODE/research/job4_rotation_execution.py",
+          "CODE/research/job4_rotation_feasible_band.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_replay.py",
+          "tests/test_job45_portfolio_batch.py",
+          "tests/test_job45_execution_compression.py",
+          "tests/test_job4_rotation_execution.py",
+          "tests/test_job4_rotation_feasible_band.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+          "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CODE/research/job45_portfolio_batch.py",
+          "CODE/research/job45_execution_compression.py",
+          "CODE/research/job45_execution_compression_study.py",
+          "CODE/research/job4_rotation_extended_study.py",
+          "CODE/research/job4_rotation_execution.py",
+          "CODE/research/job4_rotation_feasible_band.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_replay.py",
+          "tests/test_job45_portfolio_batch.py",
+          "tests/test_job45_execution_compression.py",
+          "tests/test_job4_rotation_execution.py",
+          "tests/test_job4_rotation_feasible_band.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+          "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json"
+        ],
+        "shared_state": [
+          "canonical-repository"
+        ],
+        "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "domain": "canonical-integration",
+        "routing_mode": "COORDINATOR"
+      }
+    },
+    {
+      "unit_id": "A_R5_HELD_ROUTINE_SOURCE_REVIEW",
+      "task_type": "optimize",
+      "goal": "Independently review only new held-routine policy/code/tests/protocol/fullV42. Explicitly check clock-scope coupling, newentry/replacement/Exit/G preservation, original invalid proposal visibility, current quantities/latest accepted identities, cap/cash/15 feasibility fallback, nativezero-band equivalence and once-only successful-step commits. Reuse accepted old libraries/69tests; no old science rerun. Accept source/model before normal10 numerical execution.",
+      "reads": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CODE/research/job45_portfolio_batch.py",
+        "CODE/research/job45_execution_compression.py",
+        "CODE/research/job45_execution_compression_study.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_execution.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_replay.py",
+        "tests/test_job45_portfolio_batch.py",
+        "tests/test_job45_execution_compression.py",
+        "tests/test_job4_rotation_execution.py",
+        "tests/test_job4_rotation_feasible_band.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+        "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+        "CODE/research/job45_held_routine_batch.py",
+        "tests/test_job45_held_routine_batch.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+        "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json"
+      ],
+      "validates": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CODE/research/job45_portfolio_batch.py",
+        "CODE/research/job45_execution_compression.py",
+        "CODE/research/job45_execution_compression_study.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_execution.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_replay.py",
+        "tests/test_job45_portfolio_batch.py",
+        "tests/test_job45_execution_compression.py",
+        "tests/test_job4_rotation_execution.py",
+        "tests/test_job4_rotation_feasible_band.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+        "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+        "CODE/research/job45_held_routine_batch.py",
+        "tests/test_job45_held_routine_batch.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+        "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json"
+      ],
+      "mutates": [],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "R5_HELD_ROUTINE_BUILD": {
+          "unit": "R5_HELD_ROUTINE_BUILD",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [],
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "A_R5_HELD_ROUTINE_SOURCE_REVIEW",
+        "parent_task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "goal": "Independently review only new held-routine policy/code/tests/protocol/fullV42. Explicitly check clock-scope coupling, newentry/replacement/Exit/G preservation, original invalid proposal visibility, current quantities/latest accepted identities, cap/cash/15 feasibility fallback, nativezero-band equivalence and once-only successful-step commits. Reuse accepted old libraries/69tests; no old science rerun. Accept source/model before normal10 numerical execution.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "R5_HELD_ROUTINE_BUILD"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a10928-5992-72f1-b8e8-71f8a3468701",
+          "reused": true
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; DETERMINISTIC_FLOOR_FALLBACK",
+        "reused_agent_or_thread": true,
+        "reuse_handle_or_baton_pointer": "01a10928-5992-72f1-b8e8-71f8a3468701",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": false,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "A_R5_HELD_ROUTINE_SOURCE_REVIEW",
+            "goal": "Independently review only new held-routine policy/code/tests/protocol/fullV42. Explicitly check clock-scope coupling, newentry/replacement/Exit/G preservation, original invalid proposal visibility, current quantities/latest accepted identities, cap/cash/15 feasibility fallback, nativezero-band equivalence and once-only successful-step commits. Reuse accepted old libraries/69tests; no old science rerun. Accept source/model before normal10 numerical execution.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "R5_HELD_ROUTINE_BUILD"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "04aa34a4d23c228eb6c84b1641e315ad56e97212f97a1b1bc652205c110782ac"
+          },
+          "input_fingerprint": "04aa34a4d23c228eb6c84b1641e315ad56e97212f97a1b1bc652205c110782ac",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CODE/research/job45_portfolio_batch.py",
+          "CODE/research/job45_execution_compression.py",
+          "CODE/research/job45_execution_compression_study.py",
+          "CODE/research/job4_rotation_extended_study.py",
+          "CODE/research/job4_rotation_execution.py",
+          "CODE/research/job4_rotation_feasible_band.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_replay.py",
+          "tests/test_job45_portfolio_batch.py",
+          "tests/test_job45_execution_compression.py",
+          "tests/test_job4_rotation_execution.py",
+          "tests/test_job4_rotation_feasible_band.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+          "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+          "CODE/research/job45_held_routine_batch.py",
+          "tests/test_job45_held_routine_batch.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+          "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CODE/research/job45_portfolio_batch.py",
+          "CODE/research/job45_execution_compression.py",
+          "CODE/research/job45_execution_compression_study.py",
+          "CODE/research/job4_rotation_extended_study.py",
+          "CODE/research/job4_rotation_execution.py",
+          "CODE/research/job4_rotation_feasible_band.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_replay.py",
+          "tests/test_job45_portfolio_batch.py",
+          "tests/test_job45_execution_compression.py",
+          "tests/test_job4_rotation_execution.py",
+          "tests/test_job4_rotation_feasible_band.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+          "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+          "CODE/research/job45_held_routine_batch.py",
+          "tests/test_job45_held_routine_batch.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+          "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json"
+        ],
+        "shared_state": [],
+        "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "domain": "independent-review",
+        "routing_mode": "CHILD"
+      }
+    },
+    {
+      "unit_id": "R5_HELD_ROUTINE_NORMAL10",
+      "task_type": "performance",
+      "goal": "Execute only the one preregistered held-routine250/maxwait5 normal10bps continuous2017-2025 case after actual independent source acceptance. Compare against sealed frozenV5 andacceptedG250; retain exact8 artifacts, originalsource clocks/fees/cash/G/nativeExit/15guards and8zero-injection carries. No old replay or robustsurvivor conclusion yet.",
+      "reads": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CODE/research/job45_portfolio_batch.py",
+        "CODE/research/job45_execution_compression.py",
+        "CODE/research/job45_execution_compression_study.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_execution.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_replay.py",
+        "tests/test_job45_portfolio_batch.py",
+        "tests/test_job45_execution_compression.py",
+        "tests/test_job4_rotation_execution.py",
+        "tests/test_job4_rotation_feasible_band.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+        "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+        "CODE/research/job45_held_routine_batch.py",
+        "tests/test_job45_held_routine_batch.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+        "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json"
+      ],
+      "validates": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CODE/research/job45_portfolio_batch.py",
+        "CODE/research/job45_execution_compression.py",
+        "CODE/research/job45_execution_compression_study.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_execution.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_replay.py",
+        "tests/test_job45_portfolio_batch.py",
+        "tests/test_job45_execution_compression.py",
+        "tests/test_job4_rotation_execution.py",
+        "tests/test_job4_rotation_feasible_band.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+        "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+        "CODE/research/job45_held_routine_batch.py",
+        "tests/test_job45_held_routine_batch.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+        "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json"
+      ],
+      "mutates": [
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/daily.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/actions.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/attribution.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/accepted.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/summary.csv",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/annual.csv",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/promotions.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/pre_seam_diagnostics.csv.gz",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-comparison.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE",
+        "DATA_READINESS"
+      ],
+      "inputs": {
+        "A_R5_HELD_ROUTINE_SOURCE_REVIEW": {
+          "unit": "A_R5_HELD_ROUTINE_SOURCE_REVIEW",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/daily.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/actions.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/attribution.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/accepted.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/summary.csv",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/annual.csv",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/promotions.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/pre_seam_diagnostics.csv.gz",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-comparison.json"
+      ],
+      "output_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-comparison.json",
+      "skills": [
+        "SKILLS/performance/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/data/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "R5_HELD_ROUTINE_NORMAL10",
+        "parent_task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "goal": "Execute only the one preregistered held-routine250/maxwait5 normal10bps continuous2017-2025 case after actual independent source acceptance. Compare against sealed frozenV5 andacceptedG250; retain exact8 artifacts, originalsource clocks/fees/cash/G/nativeExit/15guards and8zero-injection carries. No old replay or robustsurvivor conclusion yet.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "A_R5_HELD_ROUTINE_SOURCE_REVIEW"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/daily.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/actions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/attribution.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/accepted.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/summary.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/annual.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/promotions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/pre_seam_diagnostics.csv.gz",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-comparison.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "R5_HELD_ROUTINE_NORMAL10",
+            "goal": "Execute only the one preregistered held-routine250/maxwait5 normal10bps continuous2017-2025 case after actual independent source acceptance. Compare against sealed frozenV5 andacceptedG250; retain exact8 artifacts, originalsource clocks/fees/cash/G/nativeExit/15guards and8zero-injection carries. No old replay or robustsurvivor conclusion yet.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "A_R5_HELD_ROUTINE_SOURCE_REVIEW"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "67829d704eb45e4f6fe27cda5347f626f670cf54dc6fd4645f99c5d5f9b1afc0"
+          },
+          "input_fingerprint": "67829d704eb45e4f6fe27cda5347f626f670cf54dc6fd4645f99c5d5f9b1afc0",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CODE/research/job45_portfolio_batch.py",
+          "CODE/research/job45_execution_compression.py",
+          "CODE/research/job45_execution_compression_study.py",
+          "CODE/research/job4_rotation_extended_study.py",
+          "CODE/research/job4_rotation_execution.py",
+          "CODE/research/job4_rotation_feasible_band.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_replay.py",
+          "tests/test_job45_portfolio_batch.py",
+          "tests/test_job45_execution_compression.py",
+          "tests/test_job4_rotation_execution.py",
+          "tests/test_job4_rotation_feasible_band.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+          "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+          "CODE/research/job45_held_routine_batch.py",
+          "tests/test_job45_held_routine_batch.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+          "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CODE/research/job45_portfolio_batch.py",
+          "CODE/research/job45_execution_compression.py",
+          "CODE/research/job45_execution_compression_study.py",
+          "CODE/research/job4_rotation_extended_study.py",
+          "CODE/research/job4_rotation_execution.py",
+          "CODE/research/job4_rotation_feasible_band.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_replay.py",
+          "tests/test_job45_portfolio_batch.py",
+          "tests/test_job45_execution_compression.py",
+          "tests/test_job4_rotation_execution.py",
+          "tests/test_job4_rotation_feasible_band.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+          "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+          "CODE/research/job45_held_routine_batch.py",
+          "tests/test_job45_held_routine_batch.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+          "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json"
+        ],
+        "shared_state": [
+          "canonical-repository"
+        ],
+        "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "domain": "canonical-integration",
+        "routing_mode": "COORDINATOR"
+      }
+    },
+    {
+      "unit_id": "R5_HELD_ROUTINE_COVERAGE",
+      "task_type": "optimize",
+      "goal": "Reconcile actual one-case raw accounting/carries/native/held-clock/newentry/replacement/target diagnostics and typed existing fullCandidate source coverage. Measure CAGR/wealth/MDD/actions/fees/turnover/year/contributor/strongestyear versus V5,G250/G350 anddirect survivors. Determine whether a serious center challenge exists without inventing loss tolerance. Preserve actual failures/rejection or queue only justified newfixedcost/removal robustness; no closure or adoption.",
+      "reads": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CODE/research/job45_portfolio_batch.py",
+        "CODE/research/job45_execution_compression.py",
+        "CODE/research/job45_execution_compression_study.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_execution.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_replay.py",
+        "tests/test_job45_portfolio_batch.py",
+        "tests/test_job45_execution_compression.py",
+        "tests/test_job4_rotation_execution.py",
+        "tests/test_job4_rotation_feasible_band.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+        "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+        "CODE/research/job45_held_routine_batch.py",
+        "tests/test_job45_held_routine_batch.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+        "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/daily.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/actions.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/attribution.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/accepted.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/summary.csv",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/annual.csv",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/promotions.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/pre_seam_diagnostics.csv.gz",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-comparison.json"
+      ],
+      "validates": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CODE/research/job45_portfolio_batch.py",
+        "CODE/research/job45_execution_compression.py",
+        "CODE/research/job45_execution_compression_study.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_execution.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_replay.py",
+        "tests/test_job45_portfolio_batch.py",
+        "tests/test_job45_execution_compression.py",
+        "tests/test_job4_rotation_execution.py",
+        "tests/test_job4_rotation_feasible_band.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+        "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+        "CODE/research/job45_held_routine_batch.py",
+        "tests/test_job45_held_routine_batch.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+        "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/daily.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/actions.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/attribution.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/accepted.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/summary.csv",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/annual.csv",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/promotions.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/pre_seam_diagnostics.csv.gz",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-comparison.json"
+      ],
+      "mutates": [
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-analysis.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-replay.formation.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE",
+        "MODEL_SEMANTIC_CHANGE",
+        "DATA_SEMANTIC_CHANGE"
+      ],
+      "inputs": {
+        "R5_HELD_ROUTINE_NORMAL10": {
+          "unit": "R5_HELD_ROUTINE_NORMAL10",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-analysis.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-replay.formation.json"
+      ],
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/data/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "R5_HELD_ROUTINE_COVERAGE",
+        "parent_task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "goal": "Reconcile actual one-case raw accounting/carries/native/held-clock/newentry/replacement/target diagnostics and typed existing fullCandidate source coverage. Measure CAGR/wealth/MDD/actions/fees/turnover/year/contributor/strongestyear versus V5,G250/G350 anddirect survivors. Determine whether a serious center challenge exists without inventing loss tolerance. Preserve actual failures/rejection or queue only justified newfixedcost/removal robustness; no closure or adoption.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "R5_HELD_ROUTINE_NORMAL10"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-analysis.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-replay.formation.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "R5_HELD_ROUTINE_COVERAGE",
+            "goal": "Reconcile actual one-case raw accounting/carries/native/held-clock/newentry/replacement/target diagnostics and typed existing fullCandidate source coverage. Measure CAGR/wealth/MDD/actions/fees/turnover/year/contributor/strongestyear versus V5,G250/G350 anddirect survivors. Determine whether a serious center challenge exists without inventing loss tolerance. Preserve actual failures/rejection or queue only justified newfixedcost/removal robustness; no closure or adoption.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "R5_HELD_ROUTINE_NORMAL10"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "bde10b4e7dc7e73b691629dbe6a31d8d4b23383e646d71391e69f9d4f14ec077"
+          },
+          "input_fingerprint": "bde10b4e7dc7e73b691629dbe6a31d8d4b23383e646d71391e69f9d4f14ec077",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CODE/research/job45_portfolio_batch.py",
+          "CODE/research/job45_execution_compression.py",
+          "CODE/research/job45_execution_compression_study.py",
+          "CODE/research/job4_rotation_extended_study.py",
+          "CODE/research/job4_rotation_execution.py",
+          "CODE/research/job4_rotation_feasible_band.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_replay.py",
+          "tests/test_job45_portfolio_batch.py",
+          "tests/test_job45_execution_compression.py",
+          "tests/test_job4_rotation_execution.py",
+          "tests/test_job4_rotation_feasible_band.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+          "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+          "CODE/research/job45_held_routine_batch.py",
+          "tests/test_job45_held_routine_batch.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+          "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/daily.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/actions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/attribution.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/accepted.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/summary.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/annual.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/promotions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/pre_seam_diagnostics.csv.gz",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-comparison.json",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CODE/research/job45_portfolio_batch.py",
+          "CODE/research/job45_execution_compression.py",
+          "CODE/research/job45_execution_compression_study.py",
+          "CODE/research/job4_rotation_extended_study.py",
+          "CODE/research/job4_rotation_execution.py",
+          "CODE/research/job4_rotation_feasible_band.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_replay.py",
+          "tests/test_job45_portfolio_batch.py",
+          "tests/test_job45_execution_compression.py",
+          "tests/test_job4_rotation_execution.py",
+          "tests/test_job4_rotation_feasible_band.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+          "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+          "CODE/research/job45_held_routine_batch.py",
+          "tests/test_job45_held_routine_batch.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+          "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/daily.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/actions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/attribution.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/accepted.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/summary.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/annual.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/promotions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/pre_seam_diagnostics.csv.gz",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-comparison.json"
+        ],
+        "shared_state": [
+          "canonical-repository"
+        ],
+        "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "domain": "canonical-integration",
+        "routing_mode": "COORDINATOR"
+      }
+    },
+    {
+      "unit_id": "A_R5_HELD_ROUTINE_OUTCOME_REVIEW",
+      "task_type": "performance",
+      "goal": "Independently accept only actual new held-routine normal10 case, raw/accounting/clock/native/economic/formation proof and compare exact current centers. Decide whether this concrete path is addressed and whether a serious candidate requires only5/25bps andactualfundingremoval robustness, or is rejected/dominated. Name any further specific high-value Job45 question only with concrete causal evidence; no universal optimum, loss tolerance, adoption, sourcecertification orclosure.",
+      "reads": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CODE/research/job45_portfolio_batch.py",
+        "CODE/research/job45_execution_compression.py",
+        "CODE/research/job45_execution_compression_study.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_execution.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_replay.py",
+        "tests/test_job45_portfolio_batch.py",
+        "tests/test_job45_execution_compression.py",
+        "tests/test_job4_rotation_execution.py",
+        "tests/test_job4_rotation_feasible_band.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+        "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+        "CODE/research/job45_held_routine_batch.py",
+        "tests/test_job45_held_routine_batch.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+        "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/daily.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/actions.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/attribution.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/accepted.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/summary.csv",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/annual.csv",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/promotions.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/pre_seam_diagnostics.csv.gz",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-comparison.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-analysis.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-replay.formation.json"
+      ],
+      "validates": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CODE/research/job45_portfolio_batch.py",
+        "CODE/research/job45_execution_compression.py",
+        "CODE/research/job45_execution_compression_study.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_execution.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_replay.py",
+        "tests/test_job45_portfolio_batch.py",
+        "tests/test_job45_execution_compression.py",
+        "tests/test_job4_rotation_execution.py",
+        "tests/test_job4_rotation_feasible_band.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+        "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+        "CODE/research/job45_held_routine_batch.py",
+        "tests/test_job45_held_routine_batch.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+        "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/daily.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/actions.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/attribution.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/accepted.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/summary.csv",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/annual.csv",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/promotions.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/pre_seam_diagnostics.csv.gz",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-comparison.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-analysis.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-replay.formation.json"
+      ],
+      "mutates": [],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE",
+        "DATA_READINESS"
+      ],
+      "inputs": {
+        "R5_HELD_ROUTINE_COVERAGE": {
+          "unit": "R5_HELD_ROUTINE_COVERAGE",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [],
+      "skills": [
+        "SKILLS/performance/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/data/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "A_R5_HELD_ROUTINE_OUTCOME_REVIEW",
+        "parent_task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "goal": "Independently accept only actual new held-routine normal10 case, raw/accounting/clock/native/economic/formation proof and compare exact current centers. Decide whether this concrete path is addressed and whether a serious candidate requires only5/25bps andactualfundingremoval robustness, or is rejected/dominated. Name any further specific high-value Job45 question only with concrete causal evidence; no universal optimum, loss tolerance, adoption, sourcecertification orclosure.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "R5_HELD_ROUTINE_COVERAGE"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a10928-5992-72f1-b8e8-71f8a3468701",
+          "reused": true
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; DETERMINISTIC_FLOOR_FALLBACK",
+        "reused_agent_or_thread": true,
+        "reuse_handle_or_baton_pointer": "01a10928-5992-72f1-b8e8-71f8a3468701",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": false,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "A_R5_HELD_ROUTINE_OUTCOME_REVIEW",
+            "goal": "Independently accept only actual new held-routine normal10 case, raw/accounting/clock/native/economic/formation proof and compare exact current centers. Decide whether this concrete path is addressed and whether a serious candidate requires only5/25bps andactualfundingremoval robustness, or is rejected/dominated. Name any further specific high-value Job45 question only with concrete causal evidence; no universal optimum, loss tolerance, adoption, sourcecertification orclosure.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "R5_HELD_ROUTINE_COVERAGE"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "45a4f7cfa9dda1db788dfee142cf4a8a16711ba74f07ee275e912187b37b5e8c"
+          },
+          "input_fingerprint": "45a4f7cfa9dda1db788dfee142cf4a8a16711ba74f07ee275e912187b37b5e8c",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CODE/research/job45_portfolio_batch.py",
+          "CODE/research/job45_execution_compression.py",
+          "CODE/research/job45_execution_compression_study.py",
+          "CODE/research/job4_rotation_extended_study.py",
+          "CODE/research/job4_rotation_execution.py",
+          "CODE/research/job4_rotation_feasible_band.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_replay.py",
+          "tests/test_job45_portfolio_batch.py",
+          "tests/test_job45_execution_compression.py",
+          "tests/test_job4_rotation_execution.py",
+          "tests/test_job4_rotation_feasible_band.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+          "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+          "CODE/research/job45_held_routine_batch.py",
+          "tests/test_job45_held_routine_batch.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+          "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/daily.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/actions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/attribution.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/accepted.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/summary.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/annual.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/promotions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/pre_seam_diagnostics.csv.gz",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-comparison.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-analysis.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-replay.formation.json",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CODE/research/job45_portfolio_batch.py",
+          "CODE/research/job45_execution_compression.py",
+          "CODE/research/job45_execution_compression_study.py",
+          "CODE/research/job4_rotation_extended_study.py",
+          "CODE/research/job4_rotation_execution.py",
+          "CODE/research/job4_rotation_feasible_band.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_replay.py",
+          "tests/test_job45_portfolio_batch.py",
+          "tests/test_job45_execution_compression.py",
+          "tests/test_job4_rotation_execution.py",
+          "tests/test_job4_rotation_feasible_band.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+          "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+          "CODE/research/job45_held_routine_batch.py",
+          "tests/test_job45_held_routine_batch.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+          "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/daily.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/actions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/attribution.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/accepted.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/summary.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/annual.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/promotions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/pre_seam_diagnostics.csv.gz",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-comparison.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-analysis.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-replay.formation.json"
         ],
         "shared_state": [],
         "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
@@ -19945,6 +21406,1407 @@
         "domain": "independent-review",
         "routing_mode": "CHILD"
       }
+    },
+    "R5_HELD_ROUTINE_BUILD": {
+      "unit_id": "R5_HELD_ROUTINE_BUILD",
+      "task_type": "optimize",
+      "goal": "Address the actual R5 diagnostic question: newentry/replacement gross triggers subthreshold held-routine orders. Preregister only one held-existing-position routine gross250NAVbps/maxwait5 architecture and explicit clock choice, latest actual quantities/current targets, original-proposal validation first; newentry/replacement/nativeExit/G remain immediate, feasibility andnativezero-band fallback are exact. Standalone module reuses unchanged accepted source libraries; meaningful tests first. Complete V42 preserves all229 prior definitions/lanes/Freeze/dependencies/V5baseline and adds one material Candidate with exact source/formation coverage. No cost tuning, adoption or new alpha.",
+      "reads": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CODE/research/job45_portfolio_batch.py",
+        "CODE/research/job45_execution_compression.py",
+        "CODE/research/job45_execution_compression_study.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_execution.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_replay.py",
+        "tests/test_job45_portfolio_batch.py",
+        "tests/test_job45_execution_compression.py",
+        "tests/test_job4_rotation_execution.py",
+        "tests/test_job4_rotation_feasible_band.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+        "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json"
+      ],
+      "validates": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CODE/research/job45_portfolio_batch.py",
+        "CODE/research/job45_execution_compression.py",
+        "CODE/research/job45_execution_compression_study.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_execution.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_replay.py",
+        "tests/test_job45_portfolio_batch.py",
+        "tests/test_job45_execution_compression.py",
+        "tests/test_job4_rotation_execution.py",
+        "tests/test_job4_rotation_feasible_band.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+        "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json"
+      ],
+      "mutates": [
+        "CODE/research/job45_held_routine_batch.py",
+        "tests/test_job45_held_routine_batch.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+        "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE",
+        "MODEL_SEMANTIC_CHANGE",
+        "DATA_SEMANTIC_CHANGE"
+      ],
+      "inputs": {
+        "A_R5_FIXED_OUTCOME_REVIEW": {
+          "unit": "A_R5_FIXED_OUTCOME_REVIEW",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [
+        "CODE/research/job45_held_routine_batch.py",
+        "tests/test_job45_held_routine_batch.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+        "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json"
+      ],
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/data/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "R5_HELD_ROUTINE_BUILD",
+        "parent_task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "goal": "Address the actual R5 diagnostic question: newentry/replacement gross triggers subthreshold held-routine orders. Preregister only one held-existing-position routine gross250NAVbps/maxwait5 architecture and explicit clock choice, latest actual quantities/current targets, original-proposal validation first; newentry/replacement/nativeExit/G remain immediate, feasibility andnativezero-band fallback are exact. Standalone module reuses unchanged accepted source libraries; meaningful tests first. Complete V42 preserves all229 prior definitions/lanes/Freeze/dependencies/V5baseline and adds one material Candidate with exact source/formation coverage. No cost tuning, adoption or new alpha.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "A_R5_FIXED_OUTCOME_REVIEW"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CODE/research/job45_held_routine_batch.py",
+          "tests/test_job45_held_routine_batch.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+          "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "R5_HELD_ROUTINE_BUILD",
+            "goal": "Address the actual R5 diagnostic question: newentry/replacement gross triggers subthreshold held-routine orders. Preregister only one held-existing-position routine gross250NAVbps/maxwait5 architecture and explicit clock choice, latest actual quantities/current targets, original-proposal validation first; newentry/replacement/nativeExit/G remain immediate, feasibility andnativezero-band fallback are exact. Standalone module reuses unchanged accepted source libraries; meaningful tests first. Complete V42 preserves all229 prior definitions/lanes/Freeze/dependencies/V5baseline and adds one material Candidate with exact source/formation coverage. No cost tuning, adoption or new alpha.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "A_R5_FIXED_OUTCOME_REVIEW"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "1650e7768fbc598bab42add471b57c51cded5603386275daa72572eae7dbde41"
+          },
+          "input_fingerprint": "1650e7768fbc598bab42add471b57c51cded5603386275daa72572eae7dbde41",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CODE/research/job45_portfolio_batch.py",
+          "CODE/research/job45_execution_compression.py",
+          "CODE/research/job45_execution_compression_study.py",
+          "CODE/research/job4_rotation_extended_study.py",
+          "CODE/research/job4_rotation_execution.py",
+          "CODE/research/job4_rotation_feasible_band.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_replay.py",
+          "tests/test_job45_portfolio_batch.py",
+          "tests/test_job45_execution_compression.py",
+          "tests/test_job4_rotation_execution.py",
+          "tests/test_job4_rotation_feasible_band.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+          "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CODE/research/job45_portfolio_batch.py",
+          "CODE/research/job45_execution_compression.py",
+          "CODE/research/job45_execution_compression_study.py",
+          "CODE/research/job4_rotation_extended_study.py",
+          "CODE/research/job4_rotation_execution.py",
+          "CODE/research/job4_rotation_feasible_band.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_replay.py",
+          "tests/test_job45_portfolio_batch.py",
+          "tests/test_job45_execution_compression.py",
+          "tests/test_job4_rotation_execution.py",
+          "tests/test_job4_rotation_feasible_band.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+          "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json"
+        ],
+        "shared_state": [
+          "canonical-repository"
+        ],
+        "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "domain": "canonical-integration",
+        "routing_mode": "COORDINATOR"
+      }
+    },
+    "A_R5_HELD_ROUTINE_SOURCE_REVIEW": {
+      "unit_id": "A_R5_HELD_ROUTINE_SOURCE_REVIEW",
+      "task_type": "optimize",
+      "goal": "Independently review only new held-routine policy/code/tests/protocol/fullV42. Explicitly check clock-scope coupling, newentry/replacement/Exit/G preservation, original invalid proposal visibility, current quantities/latest accepted identities, cap/cash/15 feasibility fallback, nativezero-band equivalence and once-only successful-step commits. Reuse accepted old libraries/69tests; no old science rerun. Accept source/model before normal10 numerical execution.",
+      "reads": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CODE/research/job45_portfolio_batch.py",
+        "CODE/research/job45_execution_compression.py",
+        "CODE/research/job45_execution_compression_study.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_execution.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_replay.py",
+        "tests/test_job45_portfolio_batch.py",
+        "tests/test_job45_execution_compression.py",
+        "tests/test_job4_rotation_execution.py",
+        "tests/test_job4_rotation_feasible_band.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+        "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+        "CODE/research/job45_held_routine_batch.py",
+        "tests/test_job45_held_routine_batch.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+        "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json"
+      ],
+      "validates": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CODE/research/job45_portfolio_batch.py",
+        "CODE/research/job45_execution_compression.py",
+        "CODE/research/job45_execution_compression_study.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_execution.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_replay.py",
+        "tests/test_job45_portfolio_batch.py",
+        "tests/test_job45_execution_compression.py",
+        "tests/test_job4_rotation_execution.py",
+        "tests/test_job4_rotation_feasible_band.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+        "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+        "CODE/research/job45_held_routine_batch.py",
+        "tests/test_job45_held_routine_batch.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+        "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json"
+      ],
+      "mutates": [],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "R5_HELD_ROUTINE_BUILD": {
+          "unit": "R5_HELD_ROUTINE_BUILD",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [],
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "A_R5_HELD_ROUTINE_SOURCE_REVIEW",
+        "parent_task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "goal": "Independently review only new held-routine policy/code/tests/protocol/fullV42. Explicitly check clock-scope coupling, newentry/replacement/Exit/G preservation, original invalid proposal visibility, current quantities/latest accepted identities, cap/cash/15 feasibility fallback, nativezero-band equivalence and once-only successful-step commits. Reuse accepted old libraries/69tests; no old science rerun. Accept source/model before normal10 numerical execution.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "R5_HELD_ROUTINE_BUILD"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a10928-5992-72f1-b8e8-71f8a3468701",
+          "reused": true
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; DETERMINISTIC_FLOOR_FALLBACK",
+        "reused_agent_or_thread": true,
+        "reuse_handle_or_baton_pointer": "01a10928-5992-72f1-b8e8-71f8a3468701",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": false,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "A_R5_HELD_ROUTINE_SOURCE_REVIEW",
+            "goal": "Independently review only new held-routine policy/code/tests/protocol/fullV42. Explicitly check clock-scope coupling, newentry/replacement/Exit/G preservation, original invalid proposal visibility, current quantities/latest accepted identities, cap/cash/15 feasibility fallback, nativezero-band equivalence and once-only successful-step commits. Reuse accepted old libraries/69tests; no old science rerun. Accept source/model before normal10 numerical execution.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "R5_HELD_ROUTINE_BUILD"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "04aa34a4d23c228eb6c84b1641e315ad56e97212f97a1b1bc652205c110782ac"
+          },
+          "input_fingerprint": "04aa34a4d23c228eb6c84b1641e315ad56e97212f97a1b1bc652205c110782ac",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CODE/research/job45_portfolio_batch.py",
+          "CODE/research/job45_execution_compression.py",
+          "CODE/research/job45_execution_compression_study.py",
+          "CODE/research/job4_rotation_extended_study.py",
+          "CODE/research/job4_rotation_execution.py",
+          "CODE/research/job4_rotation_feasible_band.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_replay.py",
+          "tests/test_job45_portfolio_batch.py",
+          "tests/test_job45_execution_compression.py",
+          "tests/test_job4_rotation_execution.py",
+          "tests/test_job4_rotation_feasible_band.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+          "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+          "CODE/research/job45_held_routine_batch.py",
+          "tests/test_job45_held_routine_batch.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+          "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CODE/research/job45_portfolio_batch.py",
+          "CODE/research/job45_execution_compression.py",
+          "CODE/research/job45_execution_compression_study.py",
+          "CODE/research/job4_rotation_extended_study.py",
+          "CODE/research/job4_rotation_execution.py",
+          "CODE/research/job4_rotation_feasible_band.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_replay.py",
+          "tests/test_job45_portfolio_batch.py",
+          "tests/test_job45_execution_compression.py",
+          "tests/test_job4_rotation_execution.py",
+          "tests/test_job4_rotation_feasible_band.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+          "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+          "CODE/research/job45_held_routine_batch.py",
+          "tests/test_job45_held_routine_batch.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+          "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json"
+        ],
+        "shared_state": [],
+        "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "domain": "independent-review",
+        "routing_mode": "CHILD"
+      }
+    },
+    "R5_HELD_ROUTINE_NORMAL10": {
+      "unit_id": "R5_HELD_ROUTINE_NORMAL10",
+      "task_type": "performance",
+      "goal": "Execute only the one preregistered held-routine250/maxwait5 normal10bps continuous2017-2025 case after actual independent source acceptance. Compare against sealed frozenV5 andacceptedG250; retain exact8 artifacts, originalsource clocks/fees/cash/G/nativeExit/15guards and8zero-injection carries. No old replay or robustsurvivor conclusion yet.",
+      "reads": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CODE/research/job45_portfolio_batch.py",
+        "CODE/research/job45_execution_compression.py",
+        "CODE/research/job45_execution_compression_study.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_execution.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_replay.py",
+        "tests/test_job45_portfolio_batch.py",
+        "tests/test_job45_execution_compression.py",
+        "tests/test_job4_rotation_execution.py",
+        "tests/test_job4_rotation_feasible_band.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+        "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+        "CODE/research/job45_held_routine_batch.py",
+        "tests/test_job45_held_routine_batch.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+        "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json"
+      ],
+      "validates": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CODE/research/job45_portfolio_batch.py",
+        "CODE/research/job45_execution_compression.py",
+        "CODE/research/job45_execution_compression_study.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_execution.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_replay.py",
+        "tests/test_job45_portfolio_batch.py",
+        "tests/test_job45_execution_compression.py",
+        "tests/test_job4_rotation_execution.py",
+        "tests/test_job4_rotation_feasible_band.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+        "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+        "CODE/research/job45_held_routine_batch.py",
+        "tests/test_job45_held_routine_batch.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+        "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json"
+      ],
+      "mutates": [
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/daily.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/actions.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/attribution.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/accepted.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/summary.csv",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/annual.csv",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/promotions.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/pre_seam_diagnostics.csv.gz",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-comparison.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE",
+        "DATA_READINESS"
+      ],
+      "inputs": {
+        "A_R5_HELD_ROUTINE_SOURCE_REVIEW": {
+          "unit": "A_R5_HELD_ROUTINE_SOURCE_REVIEW",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/daily.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/actions.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/attribution.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/accepted.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/summary.csv",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/annual.csv",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/promotions.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/pre_seam_diagnostics.csv.gz",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-comparison.json"
+      ],
+      "output_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-comparison.json",
+      "skills": [
+        "SKILLS/performance/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/data/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "R5_HELD_ROUTINE_NORMAL10",
+        "parent_task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "goal": "Execute only the one preregistered held-routine250/maxwait5 normal10bps continuous2017-2025 case after actual independent source acceptance. Compare against sealed frozenV5 andacceptedG250; retain exact8 artifacts, originalsource clocks/fees/cash/G/nativeExit/15guards and8zero-injection carries. No old replay or robustsurvivor conclusion yet.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "A_R5_HELD_ROUTINE_SOURCE_REVIEW"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/daily.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/actions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/attribution.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/accepted.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/summary.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/annual.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/promotions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/pre_seam_diagnostics.csv.gz",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-comparison.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "R5_HELD_ROUTINE_NORMAL10",
+            "goal": "Execute only the one preregistered held-routine250/maxwait5 normal10bps continuous2017-2025 case after actual independent source acceptance. Compare against sealed frozenV5 andacceptedG250; retain exact8 artifacts, originalsource clocks/fees/cash/G/nativeExit/15guards and8zero-injection carries. No old replay or robustsurvivor conclusion yet.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "A_R5_HELD_ROUTINE_SOURCE_REVIEW"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "67829d704eb45e4f6fe27cda5347f626f670cf54dc6fd4645f99c5d5f9b1afc0"
+          },
+          "input_fingerprint": "67829d704eb45e4f6fe27cda5347f626f670cf54dc6fd4645f99c5d5f9b1afc0",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CODE/research/job45_portfolio_batch.py",
+          "CODE/research/job45_execution_compression.py",
+          "CODE/research/job45_execution_compression_study.py",
+          "CODE/research/job4_rotation_extended_study.py",
+          "CODE/research/job4_rotation_execution.py",
+          "CODE/research/job4_rotation_feasible_band.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_replay.py",
+          "tests/test_job45_portfolio_batch.py",
+          "tests/test_job45_execution_compression.py",
+          "tests/test_job4_rotation_execution.py",
+          "tests/test_job4_rotation_feasible_band.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+          "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+          "CODE/research/job45_held_routine_batch.py",
+          "tests/test_job45_held_routine_batch.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+          "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CODE/research/job45_portfolio_batch.py",
+          "CODE/research/job45_execution_compression.py",
+          "CODE/research/job45_execution_compression_study.py",
+          "CODE/research/job4_rotation_extended_study.py",
+          "CODE/research/job4_rotation_execution.py",
+          "CODE/research/job4_rotation_feasible_band.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_replay.py",
+          "tests/test_job45_portfolio_batch.py",
+          "tests/test_job45_execution_compression.py",
+          "tests/test_job4_rotation_execution.py",
+          "tests/test_job4_rotation_feasible_band.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+          "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+          "CODE/research/job45_held_routine_batch.py",
+          "tests/test_job45_held_routine_batch.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+          "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json"
+        ],
+        "shared_state": [
+          "canonical-repository"
+        ],
+        "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "domain": "canonical-integration",
+        "routing_mode": "COORDINATOR"
+      }
+    },
+    "R5_HELD_ROUTINE_COVERAGE": {
+      "unit_id": "R5_HELD_ROUTINE_COVERAGE",
+      "task_type": "optimize",
+      "goal": "Reconcile actual one-case raw accounting/carries/native/held-clock/newentry/replacement/target diagnostics and typed existing fullCandidate source coverage. Measure CAGR/wealth/MDD/actions/fees/turnover/year/contributor/strongestyear versus V5,G250/G350 anddirect survivors. Determine whether a serious center challenge exists without inventing loss tolerance. Preserve actual failures/rejection or queue only justified newfixedcost/removal robustness; no closure or adoption.",
+      "reads": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CODE/research/job45_portfolio_batch.py",
+        "CODE/research/job45_execution_compression.py",
+        "CODE/research/job45_execution_compression_study.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_execution.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_replay.py",
+        "tests/test_job45_portfolio_batch.py",
+        "tests/test_job45_execution_compression.py",
+        "tests/test_job4_rotation_execution.py",
+        "tests/test_job4_rotation_feasible_band.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+        "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+        "CODE/research/job45_held_routine_batch.py",
+        "tests/test_job45_held_routine_batch.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+        "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/daily.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/actions.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/attribution.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/accepted.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/summary.csv",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/annual.csv",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/promotions.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/pre_seam_diagnostics.csv.gz",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-comparison.json"
+      ],
+      "validates": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CODE/research/job45_portfolio_batch.py",
+        "CODE/research/job45_execution_compression.py",
+        "CODE/research/job45_execution_compression_study.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_execution.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_replay.py",
+        "tests/test_job45_portfolio_batch.py",
+        "tests/test_job45_execution_compression.py",
+        "tests/test_job4_rotation_execution.py",
+        "tests/test_job4_rotation_feasible_band.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+        "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+        "CODE/research/job45_held_routine_batch.py",
+        "tests/test_job45_held_routine_batch.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+        "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/daily.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/actions.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/attribution.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/accepted.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/summary.csv",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/annual.csv",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/promotions.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/pre_seam_diagnostics.csv.gz",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-comparison.json"
+      ],
+      "mutates": [
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-analysis.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-replay.formation.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE",
+        "MODEL_SEMANTIC_CHANGE",
+        "DATA_SEMANTIC_CHANGE"
+      ],
+      "inputs": {
+        "R5_HELD_ROUTINE_NORMAL10": {
+          "unit": "R5_HELD_ROUTINE_NORMAL10",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-analysis.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-replay.formation.json"
+      ],
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/data/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "R5_HELD_ROUTINE_COVERAGE",
+        "parent_task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "goal": "Reconcile actual one-case raw accounting/carries/native/held-clock/newentry/replacement/target diagnostics and typed existing fullCandidate source coverage. Measure CAGR/wealth/MDD/actions/fees/turnover/year/contributor/strongestyear versus V5,G250/G350 anddirect survivors. Determine whether a serious center challenge exists without inventing loss tolerance. Preserve actual failures/rejection or queue only justified newfixedcost/removal robustness; no closure or adoption.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "R5_HELD_ROUTINE_NORMAL10"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-analysis.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-replay.formation.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "R5_HELD_ROUTINE_COVERAGE",
+            "goal": "Reconcile actual one-case raw accounting/carries/native/held-clock/newentry/replacement/target diagnostics and typed existing fullCandidate source coverage. Measure CAGR/wealth/MDD/actions/fees/turnover/year/contributor/strongestyear versus V5,G250/G350 anddirect survivors. Determine whether a serious center challenge exists without inventing loss tolerance. Preserve actual failures/rejection or queue only justified newfixedcost/removal robustness; no closure or adoption.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "R5_HELD_ROUTINE_NORMAL10"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "bde10b4e7dc7e73b691629dbe6a31d8d4b23383e646d71391e69f9d4f14ec077"
+          },
+          "input_fingerprint": "bde10b4e7dc7e73b691629dbe6a31d8d4b23383e646d71391e69f9d4f14ec077",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CODE/research/job45_portfolio_batch.py",
+          "CODE/research/job45_execution_compression.py",
+          "CODE/research/job45_execution_compression_study.py",
+          "CODE/research/job4_rotation_extended_study.py",
+          "CODE/research/job4_rotation_execution.py",
+          "CODE/research/job4_rotation_feasible_band.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_replay.py",
+          "tests/test_job45_portfolio_batch.py",
+          "tests/test_job45_execution_compression.py",
+          "tests/test_job4_rotation_execution.py",
+          "tests/test_job4_rotation_feasible_band.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+          "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+          "CODE/research/job45_held_routine_batch.py",
+          "tests/test_job45_held_routine_batch.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+          "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/daily.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/actions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/attribution.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/accepted.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/summary.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/annual.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/promotions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/pre_seam_diagnostics.csv.gz",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-comparison.json",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CODE/research/job45_portfolio_batch.py",
+          "CODE/research/job45_execution_compression.py",
+          "CODE/research/job45_execution_compression_study.py",
+          "CODE/research/job4_rotation_extended_study.py",
+          "CODE/research/job4_rotation_execution.py",
+          "CODE/research/job4_rotation_feasible_band.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_replay.py",
+          "tests/test_job45_portfolio_batch.py",
+          "tests/test_job45_execution_compression.py",
+          "tests/test_job4_rotation_execution.py",
+          "tests/test_job4_rotation_feasible_band.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+          "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+          "CODE/research/job45_held_routine_batch.py",
+          "tests/test_job45_held_routine_batch.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+          "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/daily.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/actions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/attribution.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/accepted.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/summary.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/annual.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/promotions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/pre_seam_diagnostics.csv.gz",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-comparison.json"
+        ],
+        "shared_state": [
+          "canonical-repository"
+        ],
+        "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "domain": "canonical-integration",
+        "routing_mode": "COORDINATOR"
+      }
+    },
+    "A_R5_HELD_ROUTINE_OUTCOME_REVIEW": {
+      "unit_id": "A_R5_HELD_ROUTINE_OUTCOME_REVIEW",
+      "task_type": "performance",
+      "goal": "Independently accept only actual new held-routine normal10 case, raw/accounting/clock/native/economic/formation proof and compare exact current centers. Decide whether this concrete path is addressed and whether a serious candidate requires only5/25bps andactualfundingremoval robustness, or is rejected/dominated. Name any further specific high-value Job45 question only with concrete causal evidence; no universal optimum, loss tolerance, adoption, sourcecertification orclosure.",
+      "reads": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CODE/research/job45_portfolio_batch.py",
+        "CODE/research/job45_execution_compression.py",
+        "CODE/research/job45_execution_compression_study.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_execution.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_replay.py",
+        "tests/test_job45_portfolio_batch.py",
+        "tests/test_job45_execution_compression.py",
+        "tests/test_job4_rotation_execution.py",
+        "tests/test_job4_rotation_feasible_band.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+        "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+        "CODE/research/job45_held_routine_batch.py",
+        "tests/test_job45_held_routine_batch.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+        "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/daily.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/actions.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/attribution.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/accepted.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/summary.csv",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/annual.csv",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/promotions.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/pre_seam_diagnostics.csv.gz",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-comparison.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-analysis.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-replay.formation.json"
+      ],
+      "validates": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CODE/research/job45_portfolio_batch.py",
+        "CODE/research/job45_execution_compression.py",
+        "CODE/research/job45_execution_compression_study.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_execution.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_replay.py",
+        "tests/test_job45_portfolio_batch.py",
+        "tests/test_job45_execution_compression.py",
+        "tests/test_job4_rotation_execution.py",
+        "tests/test_job4_rotation_feasible_band.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+        "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+        "CODE/research/job45_held_routine_batch.py",
+        "tests/test_job45_held_routine_batch.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+        "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/daily.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/actions.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/attribution.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/accepted.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/summary.csv",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/annual.csv",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/promotions.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/pre_seam_diagnostics.csv.gz",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-comparison.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-analysis.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-replay.formation.json"
+      ],
+      "mutates": [],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE",
+        "DATA_READINESS"
+      ],
+      "inputs": {
+        "R5_HELD_ROUTINE_COVERAGE": {
+          "unit": "R5_HELD_ROUTINE_COVERAGE",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [],
+      "skills": [
+        "SKILLS/performance/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/data/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "A_R5_HELD_ROUTINE_OUTCOME_REVIEW",
+        "parent_task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "goal": "Independently accept only actual new held-routine normal10 case, raw/accounting/clock/native/economic/formation proof and compare exact current centers. Decide whether this concrete path is addressed and whether a serious candidate requires only5/25bps andactualfundingremoval robustness, or is rejected/dominated. Name any further specific high-value Job45 question only with concrete causal evidence; no universal optimum, loss tolerance, adoption, sourcecertification orclosure.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "R5_HELD_ROUTINE_COVERAGE"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a10928-5992-72f1-b8e8-71f8a3468701",
+          "reused": true
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; DETERMINISTIC_FLOOR_FALLBACK",
+        "reused_agent_or_thread": true,
+        "reuse_handle_or_baton_pointer": "01a10928-5992-72f1-b8e8-71f8a3468701",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": false,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "A_R5_HELD_ROUTINE_OUTCOME_REVIEW",
+            "goal": "Independently accept only actual new held-routine normal10 case, raw/accounting/clock/native/economic/formation proof and compare exact current centers. Decide whether this concrete path is addressed and whether a serious candidate requires only5/25bps andactualfundingremoval robustness, or is rejected/dominated. Name any further specific high-value Job45 question only with concrete causal evidence; no universal optimum, loss tolerance, adoption, sourcecertification orclosure.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "R5_HELD_ROUTINE_COVERAGE"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "45a4f7cfa9dda1db788dfee142cf4a8a16711ba74f07ee275e912187b37b5e8c"
+          },
+          "input_fingerprint": "45a4f7cfa9dda1db788dfee142cf4a8a16711ba74f07ee275e912187b37b5e8c",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CODE/research/job45_portfolio_batch.py",
+          "CODE/research/job45_execution_compression.py",
+          "CODE/research/job45_execution_compression_study.py",
+          "CODE/research/job4_rotation_extended_study.py",
+          "CODE/research/job4_rotation_execution.py",
+          "CODE/research/job4_rotation_feasible_band.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_replay.py",
+          "tests/test_job45_portfolio_batch.py",
+          "tests/test_job45_execution_compression.py",
+          "tests/test_job4_rotation_execution.py",
+          "tests/test_job4_rotation_feasible_band.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+          "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+          "CODE/research/job45_held_routine_batch.py",
+          "tests/test_job45_held_routine_batch.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+          "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/daily.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/actions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/attribution.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/accepted.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/summary.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/annual.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/promotions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/pre_seam_diagnostics.csv.gz",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-comparison.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-analysis.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-replay.formation.json",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CODE/research/job45_portfolio_batch.py",
+          "CODE/research/job45_execution_compression.py",
+          "CODE/research/job45_execution_compression_study.py",
+          "CODE/research/job4_rotation_extended_study.py",
+          "CODE/research/job4_rotation_execution.py",
+          "CODE/research/job4_rotation_feasible_band.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_replay.py",
+          "tests/test_job45_portfolio_batch.py",
+          "tests/test_job45_execution_compression.py",
+          "tests/test_job4_rotation_execution.py",
+          "tests/test_job4_rotation_feasible_band.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+          "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+          "CODE/research/job45_held_routine_batch.py",
+          "tests/test_job45_held_routine_batch.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+          "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/daily.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/actions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/attribution.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/accepted.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/summary.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/annual.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/promotions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/pre_seam_diagnostics.csv.gz",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-comparison.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-analysis.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-replay.formation.json"
+        ],
+        "shared_state": [],
+        "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "domain": "independent-review",
+        "routing_mode": "CHILD"
+      }
     }
   },
   "order": [
@@ -19978,11 +22840,17 @@
     "R5_DIRECT_COST",
     "R5_DIRECT_REMOVAL",
     "R5_FIXED_EVIDENCE_COVERAGE",
-    "A_R5_FIXED_OUTCOME_REVIEW"
+    "A_R5_FIXED_OUTCOME_REVIEW",
+    "R5_HELD_ROUTINE_BUILD",
+    "A_R5_HELD_ROUTINE_SOURCE_REVIEW",
+    "R5_HELD_ROUTINE_NORMAL10",
+    "R5_HELD_ROUTINE_COVERAGE",
+    "A_R5_HELD_ROUTINE_OUTCOME_REVIEW"
   ],
   "scope_paths": [
     "CODE/research/job45_execution_compression.py",
     "CODE/research/job45_execution_compression_study.py",
+    "CODE/research/job45_held_routine_batch.py",
     "CODE/research/job45_portfolio_batch.py",
     "DATA/derived/job45_execution_efficiency_20261005/r3_direct/accepted.csv.gz",
     "DATA/derived/job45_execution_efficiency_20261005/r3_direct/actions.csv.gz",
@@ -20040,6 +22908,14 @@
     "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/pre_seam_diagnostics.csv.gz",
     "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/promotions.csv.gz",
     "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/summary.csv",
+    "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/accepted.csv.gz",
+    "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/actions.csv.gz",
+    "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/annual.csv",
+    "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/attribution.csv.gz",
+    "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/daily.csv.gz",
+    "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/pre_seam_diagnostics.csv.gz",
+    "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/promotions.csv.gz",
+    "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/summary.csv",
     "MODEL/LATEST_MODEL.md",
     "MODEL/modules/Allocation_M/V34/MODULE_VERSION.json",
     "MODEL/modules/Entry/V20/MODULE_VERSION.json",
@@ -20048,6 +22924,7 @@
     "MODEL/modules/Portfolio_Execution/V39/MODULE_VERSION.json",
     "MODEL/modules/Portfolio_Execution/V40/MODULE_VERSION.json",
     "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+    "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json",
     "MODEL/modules/Select/V17/MODULE_VERSION.json",
     "MODEL/modules/Sizing/V23/MODULE_VERSION.json",
     "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.formation.json",
@@ -20082,9 +22959,16 @@
     "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json",
     "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-fixed-replay.formation.json",
     "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+    "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-analysis.json",
+    "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-comparison.json",
+    "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+    "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+    "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-replay.formation.json",
+    "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
     "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor-model.json",
     "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor.formation.json",
     "tests/test_job45_execution_compression.py",
+    "tests/test_job45_held_routine_batch.py",
     "tests/test_job45_portfolio_batch.py"
   ],
   "owner_classes": {
@@ -20192,7 +23076,24 @@
     "DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/pre_seam_diagnostics.csv.gz": "EVIDENCE",
     "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-comparison.json": "EVIDENCE",
     "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-fixed-replay.formation.json": "EVIDENCE",
-    "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json": "EVIDENCE"
+    "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json": "EVIDENCE",
+    "CODE/research/job45_held_routine_batch.py": "MODEL_AUTHORITY",
+    "tests/test_job45_held_routine_batch.py": "IMPLEMENTATION",
+    "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json": "EVIDENCE",
+    "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json": "EVIDENCE",
+    "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json": "EVIDENCE",
+    "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json": "MODEL_AUTHORITY",
+    "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/daily.csv.gz": "EVIDENCE",
+    "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/actions.csv.gz": "EVIDENCE",
+    "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/attribution.csv.gz": "EVIDENCE",
+    "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/accepted.csv.gz": "EVIDENCE",
+    "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/summary.csv": "DATA_AUTHORITY",
+    "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/annual.csv": "DATA_AUTHORITY",
+    "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/promotions.csv.gz": "EVIDENCE",
+    "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/pre_seam_diagnostics.csv.gz": "EVIDENCE",
+    "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-comparison.json": "EVIDENCE",
+    "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-analysis.json": "EVIDENCE",
+    "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-replay.formation.json": "EVIDENCE"
   },
   "skills": [
     "SKILLS/execution-planner/SKILL.md",
@@ -20337,6 +23238,11 @@
       "identity": "OUTPUT:R5_FIXED_EVIDENCE_COVERAGE",
       "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
       "fingerprint": "3d9f12f75ecb0a6bac6855a4452e4c92a87cd180c406877228df721035899a9a"
+    },
+    "OUTPUT:R5_HELD_ROUTINE_NORMAL10": {
+      "identity": "OUTPUT:R5_HELD_ROUTINE_NORMAL10",
+      "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-comparison.json",
+      "fingerprint": "09ac03b37c4af059a4a554544b6e215d50f1b4b680e0f4e7f0c1c33f4599813d"
     }
   },
   "checks": [
@@ -26628,6 +29534,75 @@
       "new_agent_reason": null,
       "baton_pointer": null,
       "shared_state": []
+    },
+    "R5_HELD_ROUTINE_BUILD": {
+      "mode": "COORDINATOR",
+      "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+      "domain": "canonical-integration",
+      "handles": [],
+      "new_agent_reason": null,
+      "baton_pointer": null,
+      "shared_state": [
+        "canonical-repository"
+      ]
+    },
+    "A_R5_HELD_ROUTINE_SOURCE_REVIEW": {
+      "mode": "CHILD",
+      "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+      "domain": "independent-review",
+      "handles": [
+        {
+          "handle": "01a10928-5992-72f1-b8e8-71f8a3468701",
+          "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+          "domain": "independent-review",
+          "available": true,
+          "trustworthy": true,
+          "profile": "SOL_XHIGH"
+        }
+      ],
+      "new_agent_reason": null,
+      "baton_pointer": null,
+      "shared_state": []
+    },
+    "R5_HELD_ROUTINE_NORMAL10": {
+      "mode": "COORDINATOR",
+      "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+      "domain": "canonical-integration",
+      "handles": [],
+      "new_agent_reason": null,
+      "baton_pointer": null,
+      "shared_state": [
+        "canonical-repository"
+      ]
+    },
+    "R5_HELD_ROUTINE_COVERAGE": {
+      "mode": "COORDINATOR",
+      "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+      "domain": "canonical-integration",
+      "handles": [],
+      "new_agent_reason": null,
+      "baton_pointer": null,
+      "shared_state": [
+        "canonical-repository"
+      ]
+    },
+    "A_R5_HELD_ROUTINE_OUTCOME_REVIEW": {
+      "mode": "CHILD",
+      "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+      "domain": "independent-review",
+      "handles": [
+        {
+          "handle": "01a10928-5992-72f1-b8e8-71f8a3468701",
+          "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+          "domain": "independent-review",
+          "available": true,
+          "trustworthy": true,
+          "profile": "SOL_XHIGH"
+        }
+      ],
+      "new_agent_reason": null,
+      "baton_pointer": null,
+      "shared_state": []
     }
   },
   "execution_waves": [
@@ -26713,7 +29688,22 @@
     ],
     [
       "A_R5_FIXED_OUTCOME_REVIEW"
+    ],
+    [
+      "R5_HELD_ROUTINE_BUILD"
+    ],
+    [
+      "A_R5_HELD_ROUTINE_SOURCE_REVIEW"
+    ],
+    [
+      "R5_HELD_ROUTINE_NORMAL10"
+    ],
+    [
+      "R5_HELD_ROUTINE_COVERAGE"
+    ],
+    [
+      "A_R5_HELD_ROUTINE_OUTCOME_REVIEW"
     ]
   ],
-  "plan_sha256": "7ed00c875acf7c3ee4c13622bfa58ae7c3addbc825c532c5f6cfeb6a00a2033b"
+  "plan_sha256": "ca42a53e780c0d45fc64a54c78cf03fe8f9d224a328f1cc41bd65c7ac2c07b8b"
 }
