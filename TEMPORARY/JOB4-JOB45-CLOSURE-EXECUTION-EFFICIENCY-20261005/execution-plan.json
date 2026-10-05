@@ -154,7 +154,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 13,
+  "version": 15,
   "amendments": [
     {
       "version": 2,
@@ -289,6 +289,26 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "R3_BUILD_DIRECT_COMPRESSION"
+    },
+    {
+      "version": 14,
+      "parent_plan_sha256": "a3945e2ca864ef4c79d17ea236e39a1f1901792f083326a4d786d1caf0538864",
+      "kind": "SELECTIVE_INVALIDATION",
+      "reason": "Independent LOCAL_REPAIR 6719aa925dbaea18b4e2f86e4414c89306919275af7743b727f374fc64eba451: exact failed-case/partial-calendar result fidelity only;49 guard/outcome tests pass; frozen policy/alpha unchanged; no science started.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "R3_BUILD_DIRECT_COMPRESSION"
+    },
+    {
+      "version": 15,
+      "parent_plan_sha256": "bf45bd2010ea34c2df4d407d9af8674c3acc1b89a0342c7c5d0c550f83126770",
+      "kind": "LOCAL_RETRY",
+      "reason": "Independent LOCAL_REPAIR 6719aa925dbaea18b4e2f86e4414c89306919275af7743b727f374fc64eba451: exact failed-case/partial-calendar result fidelity only;49 guard/outcome tests pass; frozen policy/alpha unchanged; no science started.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "A_R3_SOURCE_DEFINITION_REVIEW"
     }
   ],
   "units": [
@@ -5823,7 +5843,7 @@
         "outputs": {
           "result": {
             "status": "SOURCE_GUARD_VALIDATION_PASS_INDEPENDENT_REVIEW_REMAINS",
-            "tests": 45,
+            "tests": 49,
             "scientific_replays": 0,
             "preregistered_candidates": 8,
             "baseline_changes": 0,
@@ -5836,24 +5856,26 @@
               {
                 "path": "CODE/research/job45_execution_compression_study.py",
                 "hash_mode": "UTF8_LF",
-                "sha256": "5568326e4298a5c698264279d65ffd3ff088bb9d9dc3511a0ff101a900f312e1"
+                "sha256": "33485ef6a8f5c62e8bbb0932f0a993cdb1bc7ea9c8d34706a1dc6ef81e81ff3c"
               },
               {
                 "path": "tests/test_job45_execution_compression.py",
                 "hash_mode": "UTF8_LF",
-                "sha256": "a0f49c79e714db3656d1a171f9776d414bf00b8791d3e3d643468b3a26801efb"
+                "sha256": "c2e0b6c649d13ba158a837f34f8cce342320d50f486932da878a63b60628605e"
               },
               {
                 "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json",
                 "hash_mode": "UTF8_LF",
-                "sha256": "9c81a60b81e6fabf5b190a2e100b264915ad2bd014cee0f9c751049eb428c639"
+                "sha256": "d3e74cb2c5e95679ae47fb92de7ab87cf3510379cb2def24ad5282fbb00716fe"
               }
             ],
             "native_parent_source_unchanged": true,
-            "zero_band_fallback_disables_compression": true
+            "zero_band_fallback_disables_compression": true,
+            "failed_case_outcomes": "EXACT_COMPLETE_BLOCKED_OR_RETAINED_GLOBAL_INCOMPLETE_ATTEMPT_WITHOUT_DANGLING_METRIC",
+            "resolved_finding": "R3_FAILED_CASE_DANGLING_MEASUREMENT"
           }
         },
-        "output_fingerprint": "b5420d00e17e4eec497fb5af8bb264ba24c7d009c8743426086038b5d66b02b5",
+        "output_fingerprint": "0a3cee3c6b598e643eec5ddea31c2219fc7996e20b785ac99db5d78a7e7efb18",
         "consumed_inputs": {
           "R0_R2_INVENTORY_ATTRIBUTION": "27ff27cf4eac35915e59f82e39ac0b1ad8a905e715ada929529ef736e9e5196f",
           "R0_R2_INVENTORY_ATTRIBUTION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json": "f50b6e5096c6a370097a52e0b43256f93a1084635f6cd0907e224b8aa7cef303",
@@ -5869,12 +5891,12 @@
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json"
         ],
         "skill": "SKILLS/optimize/SKILL.md",
-        "plan_version": 13,
+        "plan_version": 14,
         "material_effects": {
           "CODE/research/job45_execution_compression.py": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054",
-          "CODE/research/job45_execution_compression_study.py": "5568326e4298a5c698264279d65ffd3ff088bb9d9dc3511a0ff101a900f312e1",
-          "tests/test_job45_execution_compression.py": "a0f49c79e714db3656d1a171f9776d414bf00b8791d3e3d643468b3a26801efb",
-          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json": "747570fa5d1e18732e8375a564c3aebb9d1bd703c74a6c258fea39a3e24feb7e"
+          "CODE/research/job45_execution_compression_study.py": "33485ef6a8f5c62e8bbb0932f0a993cdb1bc7ea9c8d34706a1dc6ef81e81ff3c",
+          "tests/test_job45_execution_compression.py": "c2e0b6c649d13ba158a837f34f8cce342320d50f486932da878a63b60628605e",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json": "ee6c616f8e9899009102b1bf54646f4b4a056378cbc29d3d2f1d813162453aa7"
         },
         "material_text_identities": {
           "CODE/research/job45_execution_compression.py": {
@@ -5883,15 +5905,15 @@
           },
           "CODE/research/job45_execution_compression_study.py": {
             "hash_mode": "UTF8_LF",
-            "sha256": "5568326e4298a5c698264279d65ffd3ff088bb9d9dc3511a0ff101a900f312e1"
+            "sha256": "33485ef6a8f5c62e8bbb0932f0a993cdb1bc7ea9c8d34706a1dc6ef81e81ff3c"
           },
           "tests/test_job45_execution_compression.py": {
             "hash_mode": "UTF8_LF",
-            "sha256": "a0f49c79e714db3656d1a171f9776d414bf00b8791d3e3d643468b3a26801efb"
+            "sha256": "c2e0b6c649d13ba158a837f34f8cce342320d50f486932da878a63b60628605e"
           },
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json": {
             "hash_mode": "UTF8_LF",
-            "sha256": "9c81a60b81e6fabf5b190a2e100b264915ad2bd014cee0f9c751049eb428c639"
+            "sha256": "d3e74cb2c5e95679ae47fb92de7ab87cf3510379cb2def24ad5282fbb00716fe"
           }
         },
         "native_runtime": {
@@ -5990,6 +6012,18 @@
         "unit_id": "R3_BUILD_DIRECT_COMPRESSION",
         "plan_version": 13,
         "output_fingerprint": "b5420d00e17e4eec497fb5af8bb264ba24c7d009c8743426086038b5d66b02b5",
+        "consumed_inputs": {
+          "R0_R2_INVENTORY_ATTRIBUTION": "27ff27cf4eac35915e59f82e39ac0b1ad8a905e715ada929529ef736e9e5196f",
+          "R0_R2_INVENTORY_ATTRIBUTION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json": "f50b6e5096c6a370097a52e0b43256f93a1084635f6cd0907e224b8aa7cef303",
+          "R0_R2_INVENTORY_ATTRIBUTION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445",
+          "R0_R2_INVENTORY_ATTRIBUTION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json": "53db8a73036b9428d2e66a6122168f5882c61655f2ce3fa56c57354b4b08603a",
+          "A_R0_R2_REVIEW": "f992abbe6d0184f25f2ef1070b90112205ed7ad2c6e022d30651d5245e262c33"
+        }
+      },
+      {
+        "unit_id": "R3_BUILD_DIRECT_COMPRESSION",
+        "plan_version": 14,
+        "output_fingerprint": "0a3cee3c6b598e643eec5ddea31c2219fc7996e20b785ac99db5d78a7e7efb18",
         "consumed_inputs": {
           "R0_R2_INVENTORY_ATTRIBUTION": "27ff27cf4eac35915e59f82e39ac0b1ad8a905e715ada929529ef736e9e5196f",
           "R0_R2_INVENTORY_ATTRIBUTION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json": "f50b6e5096c6a370097a52e0b43256f93a1084635f6cd0907e224b8aa7cef303",
@@ -6183,5 +6217,5 @@
       "R3_REPLAY_DIRECT_COMPRESSION"
     ]
   ],
-  "plan_sha256": "a3945e2ca864ef4c79d17ea236e39a1f1901792f083326a4d786d1caf0538864"
+  "plan_sha256": "f1c14ff1a2fc0fbc0d88a8917be75c4277ce1654c09271135859554dace85bb5"
 }
