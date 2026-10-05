@@ -134,7 +134,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 5,
+  "version": 6,
   "amendments": [
     {
       "version": 2,
@@ -188,6 +188,16 @@
         "G_BACKLOG"
       ],
       "subject_unit_id": null
+    },
+    {
+      "version": 6,
+      "parent_plan_sha256": "c19544921528ea45b0bb688e8606a9aa6c75a5a71f4e810398da4a74c1164710",
+      "kind": "LOCAL_RETRY",
+      "reason": "Independent A_REVIEW found R1 pending-versus-completed routing and dynamic inheritance gaps plus R2 circular new activation proof; actual CLI audit also needs its package import entrypoint. Repair only original F1/F2 seams, preserve lock/authority/counters and invalidate changed consumers selectively.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "G_CORE"
     }
   ],
   "units": [
@@ -5010,7 +5020,7 @@
     "checks": {},
     "retry_binding": null
   },
-  "plan_sha256": "c19544921528ea45b0bb688e8606a9aa6c75a5a71f4e810398da4a74c1164710",
+  "plan_sha256": "2ee597ac2d15ce40032978db46b174212687e90fd7b0772ca0ce381782957842",
   "routing_facts": {
     "G_CORE": {
       "mode": "COORDINATOR",
