@@ -2715,6 +2715,247 @@
           "unit_id": "A_CLOSURE_CONTROL_PAIR",
           "unit_scope_sha256": "27d6e88438bdcd2e345f4ec335de1575ca64ea6e05ccacef4b14f4743503dcd1"
         }
+      },
+      "A_CLOSURE_ADOPTION_REVIEW": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "status": "PASS",
+            "review_status": "PASS",
+            "unresolved_findings": 0,
+            "findings": [],
+            "task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+            "reviewed_plan_version": 4,
+            "reviewed_plan_sha256": "00c57cf391226ec36ae05053914ed4ac3df1ebfa7d09816becce86a28938ae33",
+            "reviewed_publication": "c08d5ff2b8222048ce0bcee833c0c020e3343a19",
+            "resolved_finding": {
+              "id": "ADOPTION_CURRENT_STATE_PREMATURE",
+              "status": "RESOLVED_BY_PUBLISHED_LOCAL_RETRY",
+              "original_LOCAL_REPAIR_observation_preserved": true,
+              "fresh_verification": [
+                "LATEST identifies JOB4_ACTIVE/CLOSURE_REVIEW_PENDING.",
+                "Root and closure both retain job4_complete=false and job45_complete=false.",
+                "Current root scope, ACTIVE_JOB_CONTRACT and MAINLINE_AUTHORIZATION agree on JOB4; canonical Job status remains ACTIVE.",
+                "Actual Task and root manifest remain RUNNING.",
+                "Inventory, event authorization and active-scope approval bind the corrected exact closure hash."
+              ]
+            },
+            "semantic_review": {
+              "exact_authorized_candidate_id": "JOB4_FEASIBLE_BAND_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+              "research_baseline_identity": "JOB4_RESEARCH_BASELINE_V5",
+              "six_successor_snapshots": "PASS",
+              "unchanged_definition_other_candidates_lanes_freeze_dependencies": "PASS_CARRIED_FROM_INDEPENDENT_COMPARISON_AT_UNCHANGED_HASHES",
+              "immediate_predecessor_preservation": "PASS_CARRIED_FROM_EXACT_GIT_BASE_COMPARISON",
+              "unique_definition_owner": "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+              "downstream_owner_references": 5,
+              "baseline_events": 1,
+              "candidate_formation_count": 0,
+              "candidate_definition_change_count": 0,
+              "event_task_transaction_snapshot_binding": "PASS",
+              "reverse_completeness": {
+                "typed_original_rows": 6,
+                "formation_rows": 6,
+                "source_dispositions": 12,
+                "missing_or_duplicate_rows": 0,
+                "classification_materiality_event_type_and_pointers": "PASS"
+              },
+              "retained_5_10_25bps_metrics": "PASS_EXACT_PROJECTION",
+              "normal10bps_cagr": 0.6115358151573478,
+              "job4_cagr_floor": 0.3,
+              "normal10bps_mdd": -0.31517852350681375,
+              "retained_limitations": "PIT/source, fractional modeled fills, quoted-open/tradability and capacity qualifications, assumed fees, annual benchmark deficits, contributor/downside dependence, diagnostic exclusion roles, Run1 D72 and final-wallet qualifications remain explicit.",
+              "current_jev_result": null,
+              "prior_task_only_jev_fallback_inherited": false,
+              "reserved_freeze_production_job5_job6_2026_gates_preserved": true
+            },
+            "acceptance_scope": "PASS accepts the reviewed adoption component for the next controlled canonical Job4 closure/Job4.5 transition integration. It does not assert that integration, Job4.5 research completion or current-task terminal CI/ACK has occurred.",
+            "source_hash_mode": "UTF8_LF",
+            "source_bindings": {
+              "MODEL/LATEST_MODEL.md": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "23cf2ffb8d7380dd9cf3aa917dfb40a1a10efeaf6a07eb066ce7ffb10453d34a"
+              },
+              "MODEL/modules/Select/V17/MODULE_VERSION.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "be8121cf50428345c72b91847ba4cbeefa28bce62d689bffcf68285cf0538746"
+              },
+              "MODEL/modules/Entry/V20/MODULE_VERSION.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "59dd567b1fd2f45ab873b29de0dc8dbdb7911dd9118a3a2cf22ad5c3004c0b5a"
+              },
+              "MODEL/modules/Exit/V25/MODULE_VERSION.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "f74b23625627130c0f3c55c7c9f4df45c529ce61ce836a93ff8e9054d2a08ae4"
+              },
+              "MODEL/modules/Allocation_M/V34/MODULE_VERSION.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "8e84ff26dca6c34f2cff56e1a0efe8af7b62f65467e9e989427af680e260a245"
+              },
+              "MODEL/modules/Sizing/V23/MODULE_VERSION.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "b22a953cc9692577a55df5d3cf5874937e61f878815df9f9a9c232349331a794"
+              },
+              "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "7ac7c92b2c37a9bea6995945f7f700825b105f805ce245bf01a474467f57fbb1"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.source.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "609a0bdaa04a9458715a0f0f96d69e13b48b7cfff85c8ffcf0c8cea9e14b6f42"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.formation.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "3f2f73a17b0e347592e9b64341e5ff27a99ddb20f50b42376abbb0214ed13a44"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.md": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "f49461f6718dae4f657431d52935ee90fd50fa2cf6326b3a8267e4c1f7c0ba6c"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "07bc6627bc7590da297df20a6cc8db312e67fdafbd406faf29dd3e2e38398f61"
+              }
+            },
+            "fresh_focused_read_only_assertions": "PASS",
+            "broad_suites_executed": false,
+            "scientific_replay_executed": false,
+            "canonical_mutations": [],
+            "runtime_cost": null
+          }
+        },
+        "output_fingerprint": "66a197b436d6b03aea7a01d141b810a9910ab7a583ad498d3f29146483fc6b54",
+        "consumed_inputs": {
+          "A_CLOSURE_REVIEW": "3fdcc74b432d63f13662035075b68f090c4c99f934a85d5b84841dde442aeea3",
+          "A_CLOSURE_CONTROL_PAIR": "ce0cb05ef85e770caa8818d0d2662989771b184114a35fcbda7cdaf086c7c76e"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [],
+        "skill": "SKILLS/validation/SKILL.md",
+        "plan_version": 4,
+        "material_effects": {},
+        "material_text_identities": {},
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a10928-5992-72f1-b8e8-71f8a3468701",
+          "turn_id": "01a10b8d-2ea7-7023-a7a8-40a0573083f4",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\05\\rollout-2026-10-05T07-03-21-01a10928-5992-72f1-b8e8-71f8a3468701.jsonl",
+          "writer_ownership_certified": false,
+          "parent_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "agent_path": "/root/governance_review",
+          "unit_id": "A_CLOSURE_ADOPTION_REVIEW",
+          "unit_scope_sha256": "21b53f77f62b2643b148ff90e1298025f369e1761353a25ef55a653e00e4de5b"
+        }
+      },
+      "G_CLOSURE": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "status": "PASS",
+            "job4_complete": true,
+            "job45_complete": false,
+            "adopted_baseline": "JOB4_RESEARCH_BASELINE_V5",
+            "exact_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+            "closure_evidence": {
+              "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json",
+              "hash_mode": "UTF8_LF",
+              "sha256": "4ed12510d102242942750869ae77b3b4f5ff4fd14a0119cdae75b9e63213683c"
+            },
+            "independent_adoption_review": "A_CLOSURE_ADOPTION_REVIEW",
+            "source_definition_changed": false,
+            "component_lifecycle_projection": "PASS_COMPONENT_ONLY",
+            "outer_task_status": "RUNNING",
+            "no_current_task_terminal_ci_ack_claim": true
+          }
+        },
+        "output_fingerprint": "ca629f6fbd7a8f7487536cc9b742b4bbe35d66c476f668de6839313ed2ba3fd9",
+        "consumed_inputs": {
+          "M_CLOSURE_METADATA": "c8d431df37766849a98e3d9f1ac6012d578ee2cb71a45cd07720252153469708",
+          "A_CLOSURE_REVIEW": "3fdcc74b432d63f13662035075b68f090c4c99f934a85d5b84841dde442aeea3"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "MODEL/modules/Select/V17/MODULE_VERSION.json",
+          "MODEL/modules/Entry/V20/MODULE_VERSION.json",
+          "MODEL/modules/Exit/V25/MODULE_VERSION.json",
+          "MODEL/modules/Allocation_M/V34/MODULE_VERSION.json",
+          "MODEL/modules/Sizing/V23/MODULE_VERSION.json",
+          "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+          "MODEL/LATEST_MODEL.md",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.source.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.formation.json"
+        ],
+        "skill": "SKILLS/validation/SKILL.md",
+        "plan_version": 4,
+        "material_effects": {
+          "MODEL/modules/Select/V17/MODULE_VERSION.json": "be8121cf50428345c72b91847ba4cbeefa28bce62d689bffcf68285cf0538746",
+          "MODEL/modules/Entry/V20/MODULE_VERSION.json": "59dd567b1fd2f45ab873b29de0dc8dbdb7911dd9118a3a2cf22ad5c3004c0b5a",
+          "MODEL/modules/Exit/V25/MODULE_VERSION.json": "f74b23625627130c0f3c55c7c9f4df45c529ce61ce836a93ff8e9054d2a08ae4",
+          "MODEL/modules/Allocation_M/V34/MODULE_VERSION.json": "8e84ff26dca6c34f2cff56e1a0efe8af7b62f65467e9e989427af680e260a245",
+          "MODEL/modules/Sizing/V23/MODULE_VERSION.json": "b22a953cc9692577a55df5d3cf5874937e61f878815df9f9a9c232349331a794",
+          "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d",
+          "MODEL/LATEST_MODEL.md": "327a18199ec319ca165a70fcd963df9aef932d54e7e9e7798376586bf1f49961",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json": "4ed12510d102242942750869ae77b3b4f5ff4fd14a0119cdae75b9e63213683c",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.source.json": "609a0bdaa04a9458715a0f0f96d69e13b48b7cfff85c8ffcf0c8cea9e14b6f42",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.formation.json": "3f2f73a17b0e347592e9b64341e5ff27a99ddb20f50b42376abbb0214ed13a44"
+        },
+        "material_text_identities": {
+          "MODEL/modules/Select/V17/MODULE_VERSION.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "be8121cf50428345c72b91847ba4cbeefa28bce62d689bffcf68285cf0538746"
+          },
+          "MODEL/modules/Entry/V20/MODULE_VERSION.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "59dd567b1fd2f45ab873b29de0dc8dbdb7911dd9118a3a2cf22ad5c3004c0b5a"
+          },
+          "MODEL/modules/Exit/V25/MODULE_VERSION.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "f74b23625627130c0f3c55c7c9f4df45c529ce61ce836a93ff8e9054d2a08ae4"
+          },
+          "MODEL/modules/Allocation_M/V34/MODULE_VERSION.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "8e84ff26dca6c34f2cff56e1a0efe8af7b62f65467e9e989427af680e260a245"
+          },
+          "MODEL/modules/Sizing/V23/MODULE_VERSION.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "b22a953cc9692577a55df5d3cf5874937e61f878815df9f9a9c232349331a794"
+          },
+          "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d"
+          },
+          "MODEL/LATEST_MODEL.md": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "327a18199ec319ca165a70fcd963df9aef932d54e7e9e7798376586bf1f49961"
+          },
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "4ed12510d102242942750869ae77b3b4f5ff4fd14a0119cdae75b9e63213683c"
+          },
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.source.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "609a0bdaa04a9458715a0f0f96d69e13b48b7cfff85c8ffcf0c8cea9e14b6f42"
+          },
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.formation.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "3f2f73a17b0e347592e9b64341e5ff27a99ddb20f50b42376abbb0214ed13a44"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "turn_id": "01a10b2b-7595-7893-9485-d97cf990e2f8",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\04\\rollout-2026-10-04T19-37-46-01a106b4-ac34-7aa0-92ac-d4b9d4388910.jsonl",
+          "writer_ownership_certified": false
+        }
       }
     },
     "executions": [
@@ -2736,6 +2977,24 @@
         "output_fingerprint": "ce0cb05ef85e770caa8818d0d2662989771b184114a35fcbda7cdaf086c7c76e",
         "consumed_inputs": {
           "SCIENCE": "3fdcc74b432d63f13662035075b68f090c4c99f934a85d5b84841dde442aeea3"
+        }
+      },
+      {
+        "unit_id": "A_CLOSURE_ADOPTION_REVIEW",
+        "plan_version": 4,
+        "output_fingerprint": "66a197b436d6b03aea7a01d141b810a9910ab7a583ad498d3f29146483fc6b54",
+        "consumed_inputs": {
+          "A_CLOSURE_REVIEW": "3fdcc74b432d63f13662035075b68f090c4c99f934a85d5b84841dde442aeea3",
+          "A_CLOSURE_CONTROL_PAIR": "ce0cb05ef85e770caa8818d0d2662989771b184114a35fcbda7cdaf086c7c76e"
+        }
+      },
+      {
+        "unit_id": "G_CLOSURE",
+        "plan_version": 4,
+        "output_fingerprint": "ca629f6fbd7a8f7487536cc9b742b4bbe35d66c476f668de6839313ed2ba3fd9",
+        "consumed_inputs": {
+          "M_CLOSURE_METADATA": "c8d431df37766849a98e3d9f1ac6012d578ee2cb71a45cd07720252153469708",
+          "A_CLOSURE_REVIEW": "3fdcc74b432d63f13662035075b68f090c4c99f934a85d5b84841dde442aeea3"
         }
       }
     ],
