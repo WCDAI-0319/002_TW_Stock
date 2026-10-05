@@ -154,7 +154,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 43,
+  "version": 44,
   "amendments": [
     {
       "version": 2,
@@ -629,6 +629,18 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "R5_FIXED_SURVIVOR_PREREGISTRATION"
+    },
+    {
+      "version": 44,
+      "parent_plan_sha256": "620f6fb5c03f541f0fce04fe79fd5a21412c9b28100579d3cddb773e8dc0b070",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "The existing source reviewer correctly requires exact read authority for task-local failed before-images omitted from the original canonical-only source contract. Add this narrow separate read-only same-handle repair proof before new numerical cases; canonical inputs/writers unchanged.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "A_R5_MODEL_SLIM_REPAIR_PROOF"
+      ],
+      "subject_unit_id": null
     }
   ],
   "units": [
@@ -10053,6 +10065,198 @@
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-comparison.json",
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-fixed-replay.formation.json",
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json"
+        ],
+        "shared_state": [],
+        "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "domain": "independent-review",
+        "routing_mode": "CHILD"
+      }
+    },
+    {
+      "unit_id": "A_R5_MODEL_SLIM_REPAIR_PROOF",
+      "task_type": "optimize",
+      "goal": "Independently verify only the exact seven-source before-image inverse for the actual R5 model-slim LOCAL_RETRY. Reconstruct initial fullV41 by restoring only two newCandidates parent_reference hashmetadata and ordinary_record_preserved source binding; verify all227preexisting Candidates/full definitions/lane/Freeze/dependencies andfour fixed protocolcase sets/params unchanged. Verify exact backup RAW hashes/failedcutover/originalp42, correctedV41/model-report/protocol snapshot pin consistency and hashes residing in RESULTS. Canonical source acceptance remains separate. No old tests/numerics/sourcechanges, adoption or closure.",
+      "reads": [
+        "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor-model.json",
+        "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor.formation.json",
+        "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+        "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json",
+        "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json",
+        "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-definition.json",
+        "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-definition.json",
+        "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/preserved-seven-source-pins.json",
+        "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/actual-failed-cutover.log",
+        "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/original-plan-v42.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor-model.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor.formation.json",
+        "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-definition.json",
+        "tools/model_version_audit.py"
+      ],
+      "validates": [
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor-model.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor.formation.json",
+        "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-definition.json"
+      ],
+      "mutates": [],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "R5_FIXED_SURVIVOR_PREREGISTRATION": {
+          "unit": "R5_FIXED_SURVIVOR_PREREGISTRATION",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [],
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "A_R5_MODEL_SLIM_REPAIR_PROOF",
+        "parent_task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "goal": "Independently verify only the exact seven-source before-image inverse for the actual R5 model-slim LOCAL_RETRY. Reconstruct initial fullV41 by restoring only two newCandidates parent_reference hashmetadata and ordinary_record_preserved source binding; verify all227preexisting Candidates/full definitions/lane/Freeze/dependencies andfour fixed protocolcase sets/params unchanged. Verify exact backup RAW hashes/failedcutover/originalp42, correctedV41/model-report/protocol snapshot pin consistency and hashes residing in RESULTS. Canonical source acceptance remains separate. No old tests/numerics/sourcechanges, adoption or closure.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "R5_FIXED_SURVIVOR_PREREGISTRATION"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a10928-5992-72f1-b8e8-71f8a3468701",
+          "reused": true
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; DETERMINISTIC_FLOOR_FALLBACK",
+        "reused_agent_or_thread": true,
+        "reuse_handle_or_baton_pointer": "01a10928-5992-72f1-b8e8-71f8a3468701",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": false,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "A_R5_MODEL_SLIM_REPAIR_PROOF",
+            "goal": "Independently verify only the exact seven-source before-image inverse for the actual R5 model-slim LOCAL_RETRY. Reconstruct initial fullV41 by restoring only two newCandidates parent_reference hashmetadata and ordinary_record_preserved source binding; verify all227preexisting Candidates/full definitions/lane/Freeze/dependencies andfour fixed protocolcase sets/params unchanged. Verify exact backup RAW hashes/failedcutover/originalp42, correctedV41/model-report/protocol snapshot pin consistency and hashes residing in RESULTS. Canonical source acceptance remains separate. No old tests/numerics/sourcechanges, adoption or closure.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "R5_FIXED_SURVIVOR_PREREGISTRATION"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "465d577b654381973a515ede579516f4e39e4ddf6299777f138db2d4cc5b3ad5"
+          },
+          "input_fingerprint": "465d577b654381973a515ede579516f4e39e4ddf6299777f138db2d4cc5b3ad5",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor-model.json",
+          "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor.formation.json",
+          "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+          "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json",
+          "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json",
+          "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-definition.json",
+          "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-definition.json",
+          "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/preserved-seven-source-pins.json",
+          "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/actual-failed-cutover.log",
+          "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/original-plan-v42.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor-model.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor.formation.json",
+          "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-definition.json",
+          "tools/model_version_audit.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor-model.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor.formation.json",
+          "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-definition.json"
         ],
         "shared_state": [],
         "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
@@ -19489,6 +19693,198 @@
         "domain": "independent-review",
         "routing_mode": "CHILD"
       }
+    },
+    "A_R5_MODEL_SLIM_REPAIR_PROOF": {
+      "unit_id": "A_R5_MODEL_SLIM_REPAIR_PROOF",
+      "task_type": "optimize",
+      "goal": "Independently verify only the exact seven-source before-image inverse for the actual R5 model-slim LOCAL_RETRY. Reconstruct initial fullV41 by restoring only two newCandidates parent_reference hashmetadata and ordinary_record_preserved source binding; verify all227preexisting Candidates/full definitions/lane/Freeze/dependencies andfour fixed protocolcase sets/params unchanged. Verify exact backup RAW hashes/failedcutover/originalp42, correctedV41/model-report/protocol snapshot pin consistency and hashes residing in RESULTS. Canonical source acceptance remains separate. No old tests/numerics/sourcechanges, adoption or closure.",
+      "reads": [
+        "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor-model.json",
+        "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor.formation.json",
+        "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+        "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json",
+        "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json",
+        "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-definition.json",
+        "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-definition.json",
+        "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/preserved-seven-source-pins.json",
+        "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/actual-failed-cutover.log",
+        "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/original-plan-v42.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor-model.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor.formation.json",
+        "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-definition.json",
+        "tools/model_version_audit.py"
+      ],
+      "validates": [
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor-model.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor.formation.json",
+        "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-definition.json"
+      ],
+      "mutates": [],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "R5_FIXED_SURVIVOR_PREREGISTRATION": {
+          "unit": "R5_FIXED_SURVIVOR_PREREGISTRATION",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [],
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "A_R5_MODEL_SLIM_REPAIR_PROOF",
+        "parent_task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "goal": "Independently verify only the exact seven-source before-image inverse for the actual R5 model-slim LOCAL_RETRY. Reconstruct initial fullV41 by restoring only two newCandidates parent_reference hashmetadata and ordinary_record_preserved source binding; verify all227preexisting Candidates/full definitions/lane/Freeze/dependencies andfour fixed protocolcase sets/params unchanged. Verify exact backup RAW hashes/failedcutover/originalp42, correctedV41/model-report/protocol snapshot pin consistency and hashes residing in RESULTS. Canonical source acceptance remains separate. No old tests/numerics/sourcechanges, adoption or closure.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "R5_FIXED_SURVIVOR_PREREGISTRATION"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a10928-5992-72f1-b8e8-71f8a3468701",
+          "reused": true
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; DETERMINISTIC_FLOOR_FALLBACK",
+        "reused_agent_or_thread": true,
+        "reuse_handle_or_baton_pointer": "01a10928-5992-72f1-b8e8-71f8a3468701",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": false,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "A_R5_MODEL_SLIM_REPAIR_PROOF",
+            "goal": "Independently verify only the exact seven-source before-image inverse for the actual R5 model-slim LOCAL_RETRY. Reconstruct initial fullV41 by restoring only two newCandidates parent_reference hashmetadata and ordinary_record_preserved source binding; verify all227preexisting Candidates/full definitions/lane/Freeze/dependencies andfour fixed protocolcase sets/params unchanged. Verify exact backup RAW hashes/failedcutover/originalp42, correctedV41/model-report/protocol snapshot pin consistency and hashes residing in RESULTS. Canonical source acceptance remains separate. No old tests/numerics/sourcechanges, adoption or closure.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "R5_FIXED_SURVIVOR_PREREGISTRATION"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "465d577b654381973a515ede579516f4e39e4ddf6299777f138db2d4cc5b3ad5"
+          },
+          "input_fingerprint": "465d577b654381973a515ede579516f4e39e4ddf6299777f138db2d4cc5b3ad5",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor-model.json",
+          "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor.formation.json",
+          "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+          "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json",
+          "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json",
+          "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-definition.json",
+          "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-definition.json",
+          "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/preserved-seven-source-pins.json",
+          "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/actual-failed-cutover.log",
+          "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/original-plan-v42.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor-model.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor.formation.json",
+          "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-definition.json",
+          "tools/model_version_audit.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor-model.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor.formation.json",
+          "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-definition.json"
+        ],
+        "shared_state": [],
+        "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "domain": "independent-review",
+        "routing_mode": "CHILD"
+      }
     }
   },
   "order": [
@@ -19516,6 +19912,7 @@
     "A_R4_NEARBY_OUTCOME_REVIEW",
     "R5_FIXED_SURVIVOR_PREREGISTRATION",
     "A_R5_FIXED_DEFINITION_REVIEW",
+    "A_R5_MODEL_SLIM_REPAIR_PROOF",
     "R5_BATCH_COST",
     "R5_BATCH_REMOVAL",
     "R5_DIRECT_COST",
@@ -24311,6 +24708,24 @@
       "new_agent_reason": null,
       "baton_pointer": null,
       "shared_state": []
+    },
+    "A_R5_MODEL_SLIM_REPAIR_PROOF": {
+      "mode": "CHILD",
+      "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+      "domain": "independent-review",
+      "handles": [
+        {
+          "handle": "01a10928-5992-72f1-b8e8-71f8a3468701",
+          "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+          "domain": "independent-review",
+          "available": true,
+          "trustworthy": true,
+          "profile": "SOL_XHIGH"
+        }
+      ],
+      "new_agent_reason": null,
+      "baton_pointer": null,
+      "shared_state": []
     }
   },
   "execution_waves": [
@@ -24379,6 +24794,7 @@
       "A_R5_FIXED_DEFINITION_REVIEW"
     ],
     [
+      "A_R5_MODEL_SLIM_REPAIR_PROOF",
       "R5_BATCH_COST"
     ],
     [
@@ -24397,5 +24813,5 @@
       "A_R5_FIXED_OUTCOME_REVIEW"
     ]
   ],
-  "plan_sha256": "620f6fb5c03f541f0fce04fe79fd5a21412c9b28100579d3cddb773e8dc0b070"
+  "plan_sha256": "0b312fb049142bdda3d482b5b7504160359e101f2376bd95054dcaafcb1ab7fb"
 }
