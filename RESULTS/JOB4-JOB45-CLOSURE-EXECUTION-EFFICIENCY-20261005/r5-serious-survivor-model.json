@@ -1,0 +1,111 @@
+{
+  "task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+  "unit_id": "R5_FIXED_SURVIVOR_PREREGISTRATION",
+  "transaction_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R5_SERIOUS_FULL_CANDIDATE_TRANSACTION",
+  "records": [
+    {
+      "source_identity": "R5_SERIOUS_FULL_DEFINITION::JOB45_FIXED_V5::MINIMUM_DELTA_150::V1",
+      "candidate_id": "JOB45_FIXED_V5::MINIMUM_DELTA_150::V1",
+      "requires_model_version": true,
+      "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R5_SERIOUS_CANDIDATE::JOB45_FIXED_V5::MINIMUM_DELTA_150::V1",
+      "event_type": "CANDIDATE_FORMED",
+      "exact_definition_owner": "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json#JOB45_FIXED_V5::MINIMUM_DELTA_150::V1",
+      "ordinary_registration": {
+        "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "ed9c9bbd018c56032b4f9d0babd66fd8933f1ba7cd64901eb910ec777cfe095f"
+      },
+      "original_definition": {
+        "policy": "Distinct150bps routine native NAV-scaled delta/notional band; do not repeat existing B10/B25/B50.",
+        "frozen_parent_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+        "original_proposal_validated_before_compression": true,
+        "zero_band_fallback_disables_compression": true,
+        "native_Exit_G_cash_fees_15_slots_source_clocks_preserved": true,
+        "successful_step_only_state": true,
+        "qualification": "PIT_PROXY_RESEARCH_ONLY"
+      },
+      "parameters": {
+        "name": "MINIMUM_DELTA_150",
+        "minimum_delta_bps": 150.0
+      }
+    },
+    {
+      "source_identity": "R5_SERIOUS_FULL_DEFINITION::JOB45_FIXED_V5::ROUTINE_COOLDOWN_2::V1",
+      "candidate_id": "JOB45_FIXED_V5::ROUTINE_COOLDOWN_2::V1",
+      "requires_model_version": true,
+      "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R5_SERIOUS_CANDIDATE::JOB45_FIXED_V5::ROUTINE_COOLDOWN_2::V1",
+      "event_type": "CANDIDATE_FORMED",
+      "exact_definition_owner": "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json#JOB45_FIXED_V5::ROUTINE_COOLDOWN_2::V1",
+      "ordinary_registration": {
+        "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "ed9c9bbd018c56032b4f9d0babd66fd8933f1ba7cd64901eb910ec777cfe095f"
+      },
+      "original_definition": {
+        "policy": "Hold current quantity for held routine ADD/RANK_DEMOTION_REDUCE when fewer than2 successful execution sessions have elapsed since an actual routine order for that code. Mandatory G/Exit remain executable.",
+        "frozen_parent_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+        "original_proposal_validated_before_compression": true,
+        "zero_band_fallback_disables_compression": true,
+        "native_Exit_G_cash_fees_15_slots_source_clocks_preserved": true,
+        "successful_step_only_state": true,
+        "qualification": "PIT_PROXY_RESEARCH_ONLY"
+      },
+      "parameters": {
+        "name": "ROUTINE_COOLDOWN_2",
+        "cooldown_sessions": 2
+      }
+    }
+  ],
+  "events": [
+    {
+      "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R5_SERIOUS_CANDIDATE::JOB45_FIXED_V5::MINIMUM_DELTA_150::V1",
+      "event_type": "CANDIDATE_FORMED",
+      "candidate_id": "JOB45_FIXED_V5::MINIMUM_DELTA_150::V1",
+      "transaction_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R5_SERIOUS_FULL_CANDIDATE_TRANSACTION",
+      "snapshots": [
+        {
+          "path": "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "6257e5abc822788f6df5fa77c586c02a5db617d4af114510881ea63ac4fec11f",
+          "module": "Portfolio / Execution"
+        }
+      ]
+    },
+    {
+      "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R5_SERIOUS_CANDIDATE::JOB45_FIXED_V5::ROUTINE_COOLDOWN_2::V1",
+      "event_type": "CANDIDATE_FORMED",
+      "candidate_id": "JOB45_FIXED_V5::ROUTINE_COOLDOWN_2::V1",
+      "transaction_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R5_SERIOUS_FULL_CANDIDATE_TRANSACTION",
+      "snapshots": [
+        {
+          "path": "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "6257e5abc822788f6df5fa77c586c02a5db617d4af114510881ea63ac4fec11f",
+          "module": "Portfolio / Execution"
+        }
+      ]
+    }
+  ],
+  "candidate_formation_count": 2,
+  "baseline_change_count": 0,
+  "previous_snapshot": {
+    "path": "MODEL/modules/Portfolio_Execution/V40/MODULE_VERSION.json",
+    "hash_mode": "UTF8_LF",
+    "sha256": "9991e0e1b9e3a28d5c375f7a751978cf3bf1feb2843fca1de6d01f2e88c1a5a4"
+  },
+  "new_snapshot": {
+    "path": "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+    "hash_mode": "UTF8_LF",
+    "sha256": "6257e5abc822788f6df5fa77c586c02a5db617d4af114510881ea63ac4fec11f"
+  },
+  "prior_candidates_unchanged": 227,
+  "lanes_Freeze_dependencies_unchanged": true,
+  "ordinary_evidence_immutable": true,
+  "uses_2026_outcomes": false,
+  "model_slim_local_repair": {
+    "finding": "Forbidden hash metadata in newly copied ordinary-record parent/source fields",
+    "original_exact_sources": "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair",
+    "parameters_changed": false,
+    "full_original_definition_hash_evidence_remains_in_results": true
+  }
+}

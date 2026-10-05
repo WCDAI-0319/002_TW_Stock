@@ -25,7 +25,7 @@ cannot supersede a row or create another current Module owner.
 | Recovery | `MODEL/modules/Recovery/V2/MODULE_VERSION.json` |
 | Allocation / M | `MODEL/modules/Allocation_M/V34/MODULE_VERSION.json` |
 | Sizing | `MODEL/modules/Sizing/V23/MODULE_VERSION.json` |
-| Portfolio / Execution | `MODEL/modules/Portfolio_Execution/V40/MODULE_VERSION.json` |
+| Portfolio / Execution | `MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json` |
 
 ## Current Boundary Pins
 
@@ -86,3 +86,5 @@ Current independently accepted Job4 closure: the sealed W14 final Task, exact su
 Job4.5 bounded portfolio-wide batching preregisters four material execution architecture Candidates in complete Portfolio / Execution V39, with all221 prior Candidates, lanes, Freeze and effective dependencies unchanged. V5 remains the unchanged authorized research baseline anchored at V38. New numerical evidence and independent source/model acceptance remain pending; this composition pointer records complete research state and grants no adoption or Job transition. Evidence: `RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-architecture-model.json`.
 
 Complete Portfolio / ExecutionV40 preserves the V38 baseline and221 original Candidates, records four accepted R4 dispositions without definition changes, and preregisters only nearby current-gross200/350bps,maxwait5. No adoption or Job transition. Evidence: `RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-model.json`.
+
+Complete Portfolio / ExecutionV41 preserves all227 priorCandidates and adds exact alreadymeasured MIN150/cooldown2 serious research definitions. Fixedcost5/25 and actual2344 removal preregistered; no parameter/adoption/Freeze or Job transition. Evidence: `RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor-model.json`.

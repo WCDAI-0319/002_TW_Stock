@@ -22,3 +22,5 @@ Preregister and independently accept fixed serious-survivor full models and exac
 - Job4 closure: `RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json`
 - Task evidence: `RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json`
 - Authority: `CENTRAL/ACTIVE_JOB_CONTRACT.json`, `CENTRAL/MAINLINE_AUTHORIZATION.json`, `CENTRAL/ROADMAP.md`
+
+R5 fixed-source checkpoint: fullPortfolioV41 andfour protocols passed actual independent canonical review andexact seven-before-image Model repair proof.227 oldCandidates are preserved andtwo exact ordinary survivors transferred to serious fullModel research state. The two diagnostic removal markers were corrected withoutparameter/casechanges; original failures remain preserved. Eight new5/25bps costcases andfour actual2344 funding-only removalcases are accepted for execution. Normal10, V5/B50 sealedcosts andV5 top1/top3 exclusioncontrols are reused. Newnumerical cases have notstarted at this checkpoint. Task remains RUNNING.
