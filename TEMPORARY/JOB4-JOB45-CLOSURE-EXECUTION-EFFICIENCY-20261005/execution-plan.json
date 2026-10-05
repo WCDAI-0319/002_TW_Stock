@@ -154,7 +154,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 3,
+  "version": 4,
   "amendments": [
     {
       "version": 2,
@@ -179,6 +179,16 @@
         "A_CLOSURE_ADOPTION_REVIEW"
       ],
       "subject_unit_id": null
+    },
+    {
+      "version": 4,
+      "parent_plan_sha256": "5e7c7f07269983f9b513816f617060d8d39c66baad39d06ac64517a820f8b584",
+      "kind": "LOCAL_RETRY",
+      "reason": "ADOPTION_CURRENT_STATE_PREMATURE: accepted state-only correction; preserve unchanged definitions/snapshots/science. Native first review result SHA256 4e54932e44d2d9dc0638d0ee90502901132776a4519f0ec9ef168f62102795b6. Retry reviews only corrected current-state fields and dependent authorization/inventory hashes.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "A_CLOSURE_ADOPTION_REVIEW"
     }
   ],
   "units": [
@@ -2833,5 +2843,5 @@
       "A_CLOSURE_ADOPTION_REVIEW"
     ]
   ],
-  "plan_sha256": "5e7c7f07269983f9b513816f617060d8d39c66baad39d06ac64517a820f8b584"
+  "plan_sha256": "00c57cf391226ec36ae05053914ed4ac3df1ebfa7d09816becce86a28938ae33"
 }
