@@ -138,7 +138,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 39,
+  "version": 43,
   "amendments": [
     {
       "version": 2,
@@ -566,6 +566,51 @@
       "parent_plan_sha256": "a3f3c1d3a7b056d5b9896f90817e5f6d21a1ae2ac27b66ce9125db8ad3aebcdb",
       "kind": "LOCAL_RETRY",
       "reason": "Reuse original native independent reviewer for exact bounded dependency recovery source/package delta; no review history or retry counter reset",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "G_REVIEW_PACKAGE"
+    },
+    {
+      "version": 40,
+      "parent_plan_sha256": "ebe0e36b4488139eff5da72f9aaf93c46274d191ac718e8d49318f366ce5201d",
+      "kind": "SELECTIVE_INVALIDATION",
+      "reason": "Actual explicit LF-host closure failure proved host-dependent RAW checkout verification; exact finite Git projections repaired without config/hash/source mutation, focused2 PASS and same native independent reviewer",
+      "invalidated": [
+        "G_AUTHORITY",
+        "G_TOOLING"
+      ],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "G_CORE"
+    },
+    {
+      "version": 41,
+      "parent_plan_sha256": "a7852648d573ba4de5e543ae7149a09cb642c0568bba9fd01350902530dbd710",
+      "kind": "CHECKER_OR_POLICY_INVALIDATION",
+      "reason": "Refresh only changed checkout parser/regression source predicates; preserve prior correct source/check history and initial CI failure",
+      "invalidated": [],
+      "invalidated_checks": [
+        "SKILLS/rule_audit/SKILL.md:responsibility_regressions"
+      ],
+      "added": [],
+      "subject_unit_id": null
+    },
+    {
+      "version": 42,
+      "parent_plan_sha256": "ecfec7ad55d2aba693b70326dd22a0c6d24407bfcccf6c7069969c3d78527527",
+      "kind": "LOCAL_RETRY",
+      "reason": "Reuse same native independent reviewer for proved LF-host recovery delta and expanded negative tests; retain all prior review history",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "G_REVIEW"
+    },
+    {
+      "version": 43,
+      "parent_plan_sha256": "39c9a27116a3eaa628f4207f806e8941af036556c4dd91b31a792d0a04e7f4f2",
+      "kind": "LOCAL_RETRY",
+      "reason": "Reuse same native independent reviewer for proved LF-host recovery delta and expanded negative tests; retain all prior review history",
       "invalidated": [],
       "invalidated_checks": [],
       "added": [],
@@ -3660,7 +3705,7 @@
         "tests.test_skill_routing_minimality",
         "tests.test_workflow_skill_integration_v2"
       ],
-      "fingerprint": "cefb5d1066c9dc8e0df7867b68a5530b3f729a3d4c54d9f057f11140c0204fed",
+      "fingerprint": "2acb48110f761dd5577f0fc56e2cf9493110b99ad44b44d38a094c9b29d34ee0",
       "unknown_inputs_fresh_required": false
     },
     {
@@ -4047,10 +4092,49 @@
               "historical_byte_availability_claimed": false,
               "scientific_acceptance_claimed": false,
               "terminal_completion_verified": false
+            },
+            "cross_platform_checkout_recovery": {
+              "mode": "BOUNDED_CROSS_PLATFORM_CHECKOUT_RECOVERY_REPAIR",
+              "source_bindings": {
+                "tools/execution_planner.py": "02deefc0e4c3a7ed818fd101fad31db3144dbc185b069fa018aa4a56b20cacf9",
+                "tools/skill_router.py": "8509c81aeba92b23d653e47043cd285b5c345688985487b61b31dd6be0b99a53",
+                "tests/test_workflow_skill_integration_v2.py": "958adbf15d641ed56f117dcbc3e961797abf3151bb5f18fdd9b607039a2197a4",
+                "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.md": "23a73d0acff04f35f2cd95f33996eecdc10bdbbfd08cb854def65059145bb637"
+              },
+              "initial_read_only_lf_failure": {
+                "snapshot": "6b506177699de5c6e822aa8c22b81f9c623d930a",
+                "path": "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/summary.csv",
+                "reason": "Existing RAW CRLF receipt was not produced by host-default LF checkout; no raw hash changed."
+              },
+              "focused_tests": {
+                "tests": 2,
+                "seconds": 44.084,
+                "exit_code": 0,
+                "cases": [
+                  "finite_raw_checkout_projection",
+                  "certified_foreign_unit_declarations"
+                ]
+              },
+              "lf_closure_diagnostic": {
+                "status": "PASS",
+                "paths": 888,
+                "snapshot": "6b506177699de5c6e822aa8c22b81f9c623d930a",
+                "mode": "READ_ONLY_EXPLICIT_LF_CHECKOUT_DIAGNOSTIC",
+                "terminal_completion_verified": false
+              },
+              "prior_partial_checks": {
+                "workspace_diff": "PASS",
+                "workflow_projection": "REUSE_PRIOR_PASS",
+                "responsibility_audit": "PASS",
+                "remaining": "Owned test runner stopped before source repair; no full terminal receipt produced."
+              },
+              "independent_review": "PASS",
+              "unresolved_findings": 0,
+              "terminal_completion_verified": false
             }
           }
         },
-        "output_fingerprint": "ce0777fc0fd7acf0035da09488fc0060f2d7a3aa59f056e628d30b312f446871",
+        "output_fingerprint": "8faa3bcc4a0fa7a61b6b52ddf0acdef9bda03a16a8efa8d8515e8aa918a8097f",
         "consumed_inputs": {},
         "runtime_profile": "SOL_XHIGH",
         "mutations": [
@@ -4074,9 +4158,9 @@
           "tests/test_governance_simplification.py"
         ],
         "skill": "SKILLS/rule_audit/SKILL.md",
-        "plan_version": 36,
+        "plan_version": 40,
         "material_effects": {
-          "tools/execution_planner.py": "901c8f539698a9b93b30a2845278145d3331e89490d2092bcd5d9bfbd173e29d",
+          "tools/execution_planner.py": "94aa44549f21800e960ce5d5e523519097ef79cf3071d55dcdf26fa8be646290",
           "tools/work_unit_router.py": "372785f6a98c7a6c80f0f036bbb1a46203668250ec7f4f1ba032a2320bbe60b5",
           "tools/skill_router.py": "0a22350c3a3cfa5a33cd750655a458e36311d8ae3f3c72e00deb85d1226c5ab9",
           "tools/job_controller.py": "fde19c460d8826a38aff3d49800a03e8559fbb9cd5402328f8d476b39ab1b825",
@@ -4088,7 +4172,7 @@
           "tools/governance_contract_audit.py": "2c23748d5efabc5ac26b90a3b45d58e7b6c72217d11c94a318e4ca47594e7dca",
           "tests/test_execution_planner.py": "05a903358321db03ca5db7390a077f22bb3e256befd3b85d1ce965e1e9740240",
           "tests/test_work_unit_router.py": "093d7065d3d2822744c76c4e70371bbdacf5808586b8570e00e7727feec94a9b",
-          "tests/test_workflow_skill_integration_v2.py": "154185db290f4e6461bf864835d4a1297c4b4daef6cde426d625ff2c33defa45",
+          "tests/test_workflow_skill_integration_v2.py": "e57228d0a7d269157238a567a261601364d0f193468f0b60ae065bbbbcb6b688",
           "tests/test_job_scoped_controller.py": "1220a7f4aa9bb227c6515d7da769367d82aa70985476adac0c3fcd09a5694c3d",
           "tests/test_terminal_workflow_reliability.py": "e87d15a580550b3ea135f2aa80baef9347ff641e484f5b7ff9321c5342906076",
           "tests/test_jev_checkpoints.py": "30438bf519701d757b415535bb93338199ad5e8e1874d4223d22d5ffd4396b0a",
@@ -4098,7 +4182,7 @@
         "material_text_identities": {
           "tools/execution_planner.py": {
             "hash_mode": "UTF8_LF",
-            "sha256": "79dde4214f960a74accc0e439db78b6a4e887a5aa907876e3638e8a2862fdd02"
+            "sha256": "02deefc0e4c3a7ed818fd101fad31db3144dbc185b069fa018aa4a56b20cacf9"
           },
           "tools/work_unit_router.py": {
             "hash_mode": "UTF8_LF",
@@ -4146,7 +4230,7 @@
           },
           "tests/test_workflow_skill_integration_v2.py": {
             "hash_mode": "UTF8_LF",
-            "sha256": "cd0e6f48f35c05fc492603f79fdb21fcc47c7a98078e50abd0299bf50d62a247"
+            "sha256": "958adbf15d641ed56f117dcbc3e961797abf3151bb5f18fdd9b607039a2197a4"
           },
           "tests/test_job_scoped_controller.py": {
             "hash_mode": "UTF8_LF",
@@ -4323,8 +4407,8 @@
         },
         "output_fingerprint": "24e0a39c3be00f80ea23bb1d5114bd0730d77c24e34e081701cdff8eb1d17af9",
         "consumed_inputs": {
-          "core": "ce0777fc0fd7acf0035da09488fc0060f2d7a3aa59f056e628d30b312f446871",
-          "core:file:tools/execution_planner.py": "901c8f539698a9b93b30a2845278145d3331e89490d2092bcd5d9bfbd173e29d",
+          "core": "8faa3bcc4a0fa7a61b6b52ddf0acdef9bda03a16a8efa8d8515e8aa918a8097f",
+          "core:file:tools/execution_planner.py": "94aa44549f21800e960ce5d5e523519097ef79cf3071d55dcdf26fa8be646290",
           "core:file:tools/work_unit_router.py": "372785f6a98c7a6c80f0f036bbb1a46203668250ec7f4f1ba032a2320bbe60b5",
           "core:file:tools/skill_router.py": "0a22350c3a3cfa5a33cd750655a458e36311d8ae3f3c72e00deb85d1226c5ab9",
           "core:file:tools/job_controller.py": "fde19c460d8826a38aff3d49800a03e8559fbb9cd5402328f8d476b39ab1b825",
@@ -4336,7 +4420,7 @@
           "core:file:tools/governance_contract_audit.py": "2c23748d5efabc5ac26b90a3b45d58e7b6c72217d11c94a318e4ca47594e7dca",
           "core:file:tests/test_execution_planner.py": "05a903358321db03ca5db7390a077f22bb3e256befd3b85d1ce965e1e9740240",
           "core:file:tests/test_work_unit_router.py": "093d7065d3d2822744c76c4e70371bbdacf5808586b8570e00e7727feec94a9b",
-          "core:file:tests/test_workflow_skill_integration_v2.py": "154185db290f4e6461bf864835d4a1297c4b4daef6cde426d625ff2c33defa45",
+          "core:file:tests/test_workflow_skill_integration_v2.py": "e57228d0a7d269157238a567a261601364d0f193468f0b60ae065bbbbcb6b688",
           "core:file:tests/test_job_scoped_controller.py": "1220a7f4aa9bb227c6515d7da769367d82aa70985476adac0c3fcd09a5694c3d",
           "core:file:tests/test_terminal_workflow_reliability.py": "e87d15a580550b3ea135f2aa80baef9347ff641e484f5b7ff9321c5342906076",
           "core:file:tests/test_jev_checkpoints.py": "30438bf519701d757b415535bb93338199ad5e8e1874d4223d22d5ffd4396b0a"
@@ -4354,7 +4438,7 @@
           "SKILLS/research/SKILL.md"
         ],
         "skill": "SKILLS/workspace-hygiene/SKILL.md",
-        "plan_version": 37,
+        "plan_version": 41,
         "material_effects": {
           "README.md": "0fbb0a0b856a0e9e32e170169348ce008acce57567dfc111bc7c455119a0a51f",
           "CENTRAL/WORKSPACE_POLICY.md": "e87ad927f6475a377046d1437ddce702045f6e94982553ea1ee4cfa5d0700e2b",
@@ -4426,7 +4510,7 @@
         },
         "output_fingerprint": "be7b719950fbf6a8f32041758b0b80bbe066283afa34755c93d965cafb7802a7",
         "consumed_inputs": {
-          "core": "ce0777fc0fd7acf0035da09488fc0060f2d7a3aa59f056e628d30b312f446871"
+          "core": "8faa3bcc4a0fa7a61b6b52ddf0acdef9bda03a16a8efa8d8515e8aa918a8097f"
         },
         "runtime_profile": "SOL_XHIGH",
         "mutations": [
@@ -4435,7 +4519,7 @@
           ".github/workflows/governance.yml"
         ],
         "skill": "SKILLS/workspace-hygiene/SKILL.md",
-        "plan_version": 37,
+        "plan_version": 41,
         "material_effects": {
           "tools/runtime_levels.py": "2a25717b7f38da9419f602d56c46be62ddb1acc9811003f19a39827b54a92fa9",
           "tools/validate_terminal_evidence.ps1": "e4655f1ced7595c83082f1277621ddf1bb44d5c188970b0e7d8566e00c496363",
@@ -4471,7 +4555,7 @@
           "result": {
             "status": "PASS",
             "unresolved_findings": 0,
-            "repairs_applied": 16,
+            "repairs_applied": 17,
             "resolved_findings": [
               "canonical_owner_and_parent_content",
               "nested_terminal_task_identity",
@@ -4488,7 +4572,8 @@
               "exact_git_checkout_raw_text_and_filter_guards",
               "certified_foreign_unit_declarations_and_archive",
               "windows_owner_relative_inventory",
-              "canonical_historical_checker_review_observations"
+              "canonical_historical_checker_review_observations",
+              "finite_cross_platform_git_checkout_raw_identity"
             ],
             "cost_metadata": {
               "runtime_seconds": null,
@@ -4542,7 +4627,7 @@
               },
               "tests/test_workflow_skill_integration_v2.py": {
                 "hash_mode": "UTF8_LF",
-                "sha256": "cd0e6f48f35c05fc492603f79fdb21fcc47c7a98078e50abd0299bf50d62a247"
+                "sha256": "958adbf15d641ed56f117dcbc3e961797abf3151bb5f18fdd9b607039a2197a4"
               },
               "tools/ack_dispatch.ps1": {
                 "hash_mode": "UTF8_LF",
@@ -4550,7 +4635,7 @@
               },
               "tools/execution_planner.py": {
                 "hash_mode": "UTF8_LF",
-                "sha256": "79dde4214f960a74accc0e439db78b6a4e887a5aa907876e3638e8a2862fdd02"
+                "sha256": "02deefc0e4c3a7ed818fd101fad31db3144dbc185b069fa018aa4a56b20cacf9"
               },
               "tools/finalize_dispatch.ps1": {
                 "hash_mode": "UTF8_LF",
@@ -4591,19 +4676,19 @@
             }
           }
         },
-        "output_fingerprint": "0493ef57d99dad32c2590e47362fb91492578e1e480b645320aff880390802ae",
+        "output_fingerprint": "2453612514f5985042b5da6c56091bd4d9ef88f1badd99564d95cb448d33806f",
         "consumed_inputs": {},
         "runtime_profile": "SOL_XHIGH",
         "mutations": [],
         "skill": "SKILLS/rule_audit/SKILL.md",
-        "plan_version": 38,
+        "plan_version": 42,
         "material_effects": {},
         "material_text_identities": {},
         "native_runtime": {
           "model": "gpt-6.1-sol",
           "reasoning": "xhigh",
           "thread_id": "01a10928-5992-72f1-b8e8-71f8a3468701",
-          "turn_id": "01a1098b-5498-7b11-b35f-6450ded2aad6",
+          "turn_id": "01a109d3-ef19-7ec3-8d64-5c554364518d",
           "source": "NATIVE_TURN_CONTEXT",
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\05\\rollout-2026-10-05T07-03-21-01a10928-5992-72f1-b8e8-71f8a3468701.jsonl",
           "writer_ownership_certified": false,
@@ -4619,7 +4704,7 @@
           "result": {
             "status": "PASS",
             "unresolved_findings": 0,
-            "repairs_applied": 16,
+            "repairs_applied": 17,
             "resolved_findings": [
               "canonical_owner_and_parent_content",
               "nested_terminal_task_identity",
@@ -4636,7 +4721,8 @@
               "exact_git_checkout_raw_text_and_filter_guards",
               "certified_foreign_unit_declarations_and_archive",
               "windows_owner_relative_inventory",
-              "canonical_historical_checker_review_observations"
+              "canonical_historical_checker_review_observations",
+              "finite_cross_platform_git_checkout_raw_identity"
             ],
             "cost_metadata": {
               "runtime_seconds": null,
@@ -4690,7 +4776,7 @@
               },
               "tests/test_workflow_skill_integration_v2.py": {
                 "hash_mode": "UTF8_LF",
-                "sha256": "cd0e6f48f35c05fc492603f79fdb21fcc47c7a98078e50abd0299bf50d62a247"
+                "sha256": "958adbf15d641ed56f117dcbc3e961797abf3151bb5f18fdd9b607039a2197a4"
               },
               "tools/ack_dispatch.ps1": {
                 "hash_mode": "UTF8_LF",
@@ -4698,7 +4784,7 @@
               },
               "tools/execution_planner.py": {
                 "hash_mode": "UTF8_LF",
-                "sha256": "79dde4214f960a74accc0e439db78b6a4e887a5aa907876e3638e8a2862fdd02"
+                "sha256": "02deefc0e4c3a7ed818fd101fad31db3144dbc185b069fa018aa4a56b20cacf9"
               },
               "tools/finalize_dispatch.ps1": {
                 "hash_mode": "UTF8_LF",
@@ -4742,7 +4828,7 @@
               },
               "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.md": {
                 "hash_mode": "UTF8_LF",
-                "sha256": "8868274f0a72c48aa97a96967775fc5265cb701d35bacb7b4508366471ea6f8b"
+                "sha256": "23a73d0acff04f35f2cd95f33996eecdc10bdbbfd08cb854def65059145bb637"
               },
               "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.source.json": {
                 "hash_mode": "UTF8_LF",
@@ -4751,21 +4837,21 @@
             }
           }
         },
-        "output_fingerprint": "4d24e061da6a20f87dfe5b630ad562f89875065b15d86df689753b00d9eba5c3",
+        "output_fingerprint": "b2edcbd65d76a4dbfe1cfab77eeddc45b52efeba7a04e2212a5af83354bd4dab",
         "consumed_inputs": {
-          "source_review": "0493ef57d99dad32c2590e47362fb91492578e1e480b645320aff880390802ae"
+          "source_review": "2453612514f5985042b5da6c56091bd4d9ef88f1badd99564d95cb448d33806f"
         },
         "runtime_profile": "SOL_XHIGH",
         "mutations": [],
         "skill": "SKILLS/rule_audit/SKILL.md",
-        "plan_version": 39,
+        "plan_version": 43,
         "material_effects": {},
         "material_text_identities": {},
         "native_runtime": {
           "model": "gpt-6.1-sol",
           "reasoning": "xhigh",
           "thread_id": "01a10928-5992-72f1-b8e8-71f8a3468701",
-          "turn_id": "01a1098b-5498-7b11-b35f-6450ded2aad6",
+          "turn_id": "01a109d3-ef19-7ec3-8d64-5c554364518d",
           "source": "NATIVE_TURN_CONTEXT",
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\05\\rollout-2026-10-05T07-03-21-01a10928-5992-72f1-b8e8-71f8a3468701.jsonl",
           "writer_ownership_certified": false,
@@ -4793,8 +4879,8 @@
         },
         "output_fingerprint": "2efb33c7aab9aa2074ef15e8d3a7208248760acdad1196bacddaaa2ed7f56495",
         "consumed_inputs": {
-          "core": "ce0777fc0fd7acf0035da09488fc0060f2d7a3aa59f056e628d30b312f446871",
-          "core:file:tools/execution_planner.py": "901c8f539698a9b93b30a2845278145d3331e89490d2092bcd5d9bfbd173e29d",
+          "core": "8faa3bcc4a0fa7a61b6b52ddf0acdef9bda03a16a8efa8d8515e8aa918a8097f",
+          "core:file:tools/execution_planner.py": "94aa44549f21800e960ce5d5e523519097ef79cf3071d55dcdf26fa8be646290",
           "core:file:tools/work_unit_router.py": "372785f6a98c7a6c80f0f036bbb1a46203668250ec7f4f1ba032a2320bbe60b5",
           "core:file:tools/skill_router.py": "0a22350c3a3cfa5a33cd750655a458e36311d8ae3f3c72e00deb85d1226c5ab9",
           "core:file:tools/job_controller.py": "fde19c460d8826a38aff3d49800a03e8559fbb9cd5402328f8d476b39ab1b825",
@@ -4806,7 +4892,7 @@
           "core:file:tools/governance_contract_audit.py": "2c23748d5efabc5ac26b90a3b45d58e7b6c72217d11c94a318e4ca47594e7dca",
           "core:file:tests/test_execution_planner.py": "05a903358321db03ca5db7390a077f22bb3e256befd3b85d1ce965e1e9740240",
           "core:file:tests/test_work_unit_router.py": "093d7065d3d2822744c76c4e70371bbdacf5808586b8570e00e7727feec94a9b",
-          "core:file:tests/test_workflow_skill_integration_v2.py": "154185db290f4e6461bf864835d4a1297c4b4daef6cde426d625ff2c33defa45",
+          "core:file:tests/test_workflow_skill_integration_v2.py": "e57228d0a7d269157238a567a261601364d0f193468f0b60ae065bbbbcb6b688",
           "core:file:tests/test_job_scoped_controller.py": "1220a7f4aa9bb227c6515d7da769367d82aa70985476adac0c3fcd09a5694c3d",
           "core:file:tests/test_terminal_workflow_reliability.py": "e87d15a580550b3ea135f2aa80baef9347ff641e484f5b7ff9321c5342906076",
           "core:file:tests/test_jev_checkpoints.py": "30438bf519701d757b415535bb93338199ad5e8e1874d4223d22d5ffd4396b0a",
@@ -4827,20 +4913,20 @@
           "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.json"
         ],
         "skill": "SKILLS/validation/SKILL.md",
-        "plan_version": 39,
+        "plan_version": 43,
         "material_effects": {
-          "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.md": "8868274f0a72c48aa97a96967775fc5265cb701d35bacb7b4508366471ea6f8b",
-          "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.json": "3d731cd588e490883f4a899d0e0081af0969098969d5303189423e75170c94f7"
+          "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.md": "23a73d0acff04f35f2cd95f33996eecdc10bdbbfd08cb854def65059145bb637",
+          "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.json": "b7a4f897ebe30e47acbae5aa1ef2a7609f45c1de973c0b9982e2e70806db4e74"
         },
         "material_text_identities": {
           "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.md": {
             "hash_mode": "UTF8_LF",
-            "sha256": "8868274f0a72c48aa97a96967775fc5265cb701d35bacb7b4508366471ea6f8b"
+            "sha256": "23a73d0acff04f35f2cd95f33996eecdc10bdbbfd08cb854def65059145bb637"
           },
           "RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.json": {
             "hash_mode": "TASK_MANIFEST_V1",
             "task_id": "GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005",
-            "sha256": "f3a875e9268dc6e9c08411dbcaa48660faa57fc91dac77e85b02448766967cb7"
+            "sha256": "39a1e665d00a79e76c52c182f92b3db96cd66da36bfebd9e140da7618a46b8cb"
           }
         },
         "native_runtime": {
@@ -5342,6 +5428,92 @@
           "core:file:tests/test_execution_planner.py": "05a903358321db03ca5db7390a077f22bb3e256befd3b85d1ce965e1e9740240",
           "core:file:tests/test_work_unit_router.py": "093d7065d3d2822744c76c4e70371bbdacf5808586b8570e00e7727feec94a9b",
           "core:file:tests/test_workflow_skill_integration_v2.py": "154185db290f4e6461bf864835d4a1297c4b4daef6cde426d625ff2c33defa45",
+          "core:file:tests/test_job_scoped_controller.py": "1220a7f4aa9bb227c6515d7da769367d82aa70985476adac0c3fcd09a5694c3d",
+          "core:file:tests/test_terminal_workflow_reliability.py": "e87d15a580550b3ea135f2aa80baef9347ff641e484f5b7ff9321c5342906076",
+          "core:file:tests/test_jev_checkpoints.py": "30438bf519701d757b415535bb93338199ad5e8e1874d4223d22d5ffd4396b0a",
+          "authority": "24e0a39c3be00f80ea23bb1d5114bd0730d77c24e34e081701cdff8eb1d17af9",
+          "authority:file:README.md": "0fbb0a0b856a0e9e32e170169348ce008acce57567dfc111bc7c455119a0a51f",
+          "authority:file:CENTRAL/WORKSPACE_POLICY.md": "e87ad927f6475a377046d1437ddce702045f6e94982553ea1ee4cfa5d0700e2b",
+          "authority:file:CENTRAL/SKILL_ROUTING_POLICY.json": "ac0f63b858ec938c0a6359a112c28c704c9fc60e5c857a2db6a3c0c490b1e10d",
+          "authority:file:CENTRAL/OPEN_PROBLEMS.md": "7e44e655a7b9430b67a5cf1928bec0e75943ba42331fcbc0341f41fc51629c96",
+          "authority:file:SKILLS/execution-planner/SKILL.md": "cf39038310a3b7da2f5f741cd55eabd10a4fdc3e4394669356152261f3b1ae28",
+          "authority:file:SKILLS/validation/SKILL.md": "7a545d6885d06e1d71b6735a7edfb2a88321a953f3debad88ecb8dc556944360",
+          "authority:file:SKILLS/rule_audit/SKILL.md": "f0b4e5a883e05e5331c1d31fa1f3551e551ad6794ab5bb92fe4754ec4c64e813",
+          "authority:file:SKILLS/cleanup/SKILL.md": "24e62dd2a5a6bc8efd504432607c6ab171db097c05f19e3358b67557f9dff21f",
+          "authority:file:SKILLS/research/SKILL.md": "f90628366ff3c497b65344577c7e852cfd489c78411c9b77884950a21abc992f"
+        }
+      },
+      {
+        "unit_id": "G_CORE",
+        "plan_version": 40,
+        "output_fingerprint": "8faa3bcc4a0fa7a61b6b52ddf0acdef9bda03a16a8efa8d8515e8aa918a8097f",
+        "consumed_inputs": {}
+      },
+      {
+        "unit_id": "G_AUTHORITY",
+        "plan_version": 41,
+        "output_fingerprint": "24e0a39c3be00f80ea23bb1d5114bd0730d77c24e34e081701cdff8eb1d17af9",
+        "consumed_inputs": {
+          "core": "8faa3bcc4a0fa7a61b6b52ddf0acdef9bda03a16a8efa8d8515e8aa918a8097f",
+          "core:file:tools/execution_planner.py": "94aa44549f21800e960ce5d5e523519097ef79cf3071d55dcdf26fa8be646290",
+          "core:file:tools/work_unit_router.py": "372785f6a98c7a6c80f0f036bbb1a46203668250ec7f4f1ba032a2320bbe60b5",
+          "core:file:tools/skill_router.py": "0a22350c3a3cfa5a33cd750655a458e36311d8ae3f3c72e00deb85d1226c5ab9",
+          "core:file:tools/job_controller.py": "fde19c460d8826a38aff3d49800a03e8559fbb9cd5402328f8d476b39ab1b825",
+          "core:file:tools/jev_checkpoints.py": "393fff649240e2420a5e4821844e110e39e66be290234c616b9acd118cf0b040",
+          "core:file:tools/model_lifecycle_audit.py": "22b1fddb0ee5b751ab8c7ef7a075fc63563ec024408bf1d00c2957962c10673d",
+          "core:file:tools/ack_dispatch.ps1": "3408ea57d7470b17b941e79522cdfe07cd1559853797c7390e8b8482134e2549",
+          "core:file:tools/finalize_dispatch.ps1": "4e3c3339b9b968d81cc5784a3aedadc3d581395b3e6b6f4b47535e447c63ca24",
+          "core:file:tools/validate_terminal_current_status.ps1": "82821fb5653bc0af398af129803733f42b4ad1fc60966eeb97d6ecb07c82a1f3",
+          "core:file:tools/governance_contract_audit.py": "2c23748d5efabc5ac26b90a3b45d58e7b6c72217d11c94a318e4ca47594e7dca",
+          "core:file:tests/test_execution_planner.py": "05a903358321db03ca5db7390a077f22bb3e256befd3b85d1ce965e1e9740240",
+          "core:file:tests/test_work_unit_router.py": "093d7065d3d2822744c76c4e70371bbdacf5808586b8570e00e7727feec94a9b",
+          "core:file:tests/test_workflow_skill_integration_v2.py": "e57228d0a7d269157238a567a261601364d0f193468f0b60ae065bbbbcb6b688",
+          "core:file:tests/test_job_scoped_controller.py": "1220a7f4aa9bb227c6515d7da769367d82aa70985476adac0c3fcd09a5694c3d",
+          "core:file:tests/test_terminal_workflow_reliability.py": "e87d15a580550b3ea135f2aa80baef9347ff641e484f5b7ff9321c5342906076",
+          "core:file:tests/test_jev_checkpoints.py": "30438bf519701d757b415535bb93338199ad5e8e1874d4223d22d5ffd4396b0a"
+        }
+      },
+      {
+        "unit_id": "G_TOOLING",
+        "plan_version": 41,
+        "output_fingerprint": "be7b719950fbf6a8f32041758b0b80bbe066283afa34755c93d965cafb7802a7",
+        "consumed_inputs": {
+          "core": "8faa3bcc4a0fa7a61b6b52ddf0acdef9bda03a16a8efa8d8515e8aa918a8097f"
+        }
+      },
+      {
+        "unit_id": "G_REVIEW",
+        "plan_version": 42,
+        "output_fingerprint": "2453612514f5985042b5da6c56091bd4d9ef88f1badd99564d95cb448d33806f",
+        "consumed_inputs": {}
+      },
+      {
+        "unit_id": "G_REVIEW_PACKAGE",
+        "plan_version": 43,
+        "output_fingerprint": "b2edcbd65d76a4dbfe1cfab77eeddc45b52efeba7a04e2212a5af83354bd4dab",
+        "consumed_inputs": {
+          "source_review": "2453612514f5985042b5da6c56091bd4d9ef88f1badd99564d95cb448d33806f"
+        }
+      },
+      {
+        "unit_id": "G_TERMINAL",
+        "plan_version": 43,
+        "output_fingerprint": "2efb33c7aab9aa2074ef15e8d3a7208248760acdad1196bacddaaa2ed7f56495",
+        "consumed_inputs": {
+          "core": "8faa3bcc4a0fa7a61b6b52ddf0acdef9bda03a16a8efa8d8515e8aa918a8097f",
+          "core:file:tools/execution_planner.py": "94aa44549f21800e960ce5d5e523519097ef79cf3071d55dcdf26fa8be646290",
+          "core:file:tools/work_unit_router.py": "372785f6a98c7a6c80f0f036bbb1a46203668250ec7f4f1ba032a2320bbe60b5",
+          "core:file:tools/skill_router.py": "0a22350c3a3cfa5a33cd750655a458e36311d8ae3f3c72e00deb85d1226c5ab9",
+          "core:file:tools/job_controller.py": "fde19c460d8826a38aff3d49800a03e8559fbb9cd5402328f8d476b39ab1b825",
+          "core:file:tools/jev_checkpoints.py": "393fff649240e2420a5e4821844e110e39e66be290234c616b9acd118cf0b040",
+          "core:file:tools/model_lifecycle_audit.py": "22b1fddb0ee5b751ab8c7ef7a075fc63563ec024408bf1d00c2957962c10673d",
+          "core:file:tools/ack_dispatch.ps1": "3408ea57d7470b17b941e79522cdfe07cd1559853797c7390e8b8482134e2549",
+          "core:file:tools/finalize_dispatch.ps1": "4e3c3339b9b968d81cc5784a3aedadc3d581395b3e6b6f4b47535e447c63ca24",
+          "core:file:tools/validate_terminal_current_status.ps1": "82821fb5653bc0af398af129803733f42b4ad1fc60966eeb97d6ecb07c82a1f3",
+          "core:file:tools/governance_contract_audit.py": "2c23748d5efabc5ac26b90a3b45d58e7b6c72217d11c94a318e4ca47594e7dca",
+          "core:file:tests/test_execution_planner.py": "05a903358321db03ca5db7390a077f22bb3e256befd3b85d1ce965e1e9740240",
+          "core:file:tests/test_work_unit_router.py": "093d7065d3d2822744c76c4e70371bbdacf5808586b8570e00e7727feec94a9b",
+          "core:file:tests/test_workflow_skill_integration_v2.py": "e57228d0a7d269157238a567a261601364d0f193468f0b60ae065bbbbcb6b688",
           "core:file:tests/test_job_scoped_controller.py": "1220a7f4aa9bb227c6515d7da769367d82aa70985476adac0c3fcd09a5694c3d",
           "core:file:tests/test_terminal_workflow_reliability.py": "e87d15a580550b3ea135f2aa80baef9347ff641e484f5b7ff9321c5342906076",
           "core:file:tests/test_jev_checkpoints.py": "30438bf519701d757b415535bb93338199ad5e8e1874d4223d22d5ffd4396b0a",
@@ -158771,5 +158943,5 @@
     },
     "retry_binding": null
   },
-  "plan_sha256": "ebe0e36b4488139eff5da72f9aaf93c46274d191ac718e8d49318f366ce5201d"
+  "plan_sha256": "ab01b9c0ce3cb9d82abbccc476c76823d1ab72d3b359ebadd130294682a8aa32"
 }
