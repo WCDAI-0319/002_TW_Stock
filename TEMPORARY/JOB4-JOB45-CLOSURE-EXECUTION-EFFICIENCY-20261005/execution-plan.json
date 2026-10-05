@@ -5949,6 +5949,105 @@
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\04\\rollout-2026-10-04T19-37-46-01a106b4-ac34-7aa0-92ac-d4b9d4388910.jsonl",
           "writer_ownership_certified": false
         }
+      },
+      "A_R3_SOURCE_DEFINITION_REVIEW": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "status": "PASS",
+            "unresolved_findings": 0,
+            "findings": [],
+            "plan_version": 17,
+            "plan_sha256": "20a7652dbfd832f954a2b0bb38fa8b9c760c91b3c1b451f9dee4df3f4887387d",
+            "published_dispatch_commit": "7b5f3391c3e01c3156b4be1fbd027a659e7f1906",
+            "closed_findings": [
+              {
+                "id": "R3_FAILED_CASE_DANGLING_MEASUREMENT",
+                "status": "CLOSED",
+                "evidence": "Completed records reference existing metrics; failed and incomplete records contain no metric_reference."
+              },
+              {
+                "id": "R3_MIXED_INCOMPLETE_ATTEMPT_LOST",
+                "status": "CLOSED",
+                "evidence": "CODE/research/job45_execution_compression_study.py:75-86 resolves each exact retained summary row independently of unrelated failures. The combined A-incomplete/B-failed regression passes."
+              }
+            ],
+            "scoped_observations": {
+              "summary_binding": "The runner verifies the newly generated summary.csv RAW_BYTES SHA256 and row count before resolving records.",
+              "case_binding": "Unique exact cell/cost summary rows are required. Metric/summary state, failure/summary session-count contradictions and foreign, duplicate, missing or wrong-cost rows reject.",
+              "incomplete_truth": "INCOMPLETE_RETAINED_CASE_ATTEMPT preserves its exact artifact selector, completed sessions and study facts without inferring calendar cause or rejection.",
+              "unchanged_definitions": "All eight policy parameters, case parameters and frozen parents remain unchanged. The compression module retains its prior reviewed hash.",
+              "definition_delta": "Reverting only updated runner/test pins, verification count and outcome checklist restores prior definition UTF8_LF SHA256 d3e74cb2c5e95679ae47fb92de7ab87cf3510379cb2def24ad5282fbb00716fe.",
+              "native_acceptance": "Prior original-proposal validation, zero-band fallback, mandatory Exit/G, cash/fees/15-slot guards, once-only successful state commit and synthetic native retry/year-carry observations remain reusable.",
+              "lifecycle": "These prospective research-only definitions may use ordinary RESEARCH_RECORD_V1 with exact outcome bindings. Serious survivors, promotion, material architecture and current composition require complete snapshots."
+            },
+            "verification": {
+              "fresh_command": "python -B -m unittest tests.test_job45_execution_compression.ExactOutcomeTests",
+              "fresh_tests": 7,
+              "status": "PASS",
+              "additional_in_memory_negatives": "NaN, infinity, negative, fractional and excessive completed-session counts; wrong summary hash mode and row count all rejected.",
+              "fresh_input_binding_matches": "14/14",
+              "parent_reported_selected_checks": "52 PASS; not independently rerun.",
+              "scientific_replay": false
+            },
+            "declined_to_judge": [
+              "Numerical efficacy, Pareto improvement and robustness: no new scientific replay.",
+              "Final serialized lifecycle registration and terminal reverse completeness: not yet produced.",
+              "Production fills, capacity, integer lots and PIT certification: outside this research scope.",
+              "Concurrent invocation in one process: the runner uses sequential temporary global aliases."
+            ],
+            "source_hash_mode": "UTF8_LF",
+            "source_bindings": {
+              "CODE/research/job45_execution_compression.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054"
+              },
+              "CODE/research/job45_execution_compression_study.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7"
+              },
+              "tests/test_job45_execution_compression.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "00c8f43528a3e01dc549ef3341a7562608c54036d88012fac05d0eec5c2df213"
+              }
+            },
+            "boundary": "Source/definition acceptance only; no adoption, Job45 completion, current Jev result or terminal CI/ACK claim.",
+            "reviewer_thread_id": "01a10928-5992-72f1-b8e8-71f8a3468701",
+            "native_receipt": null,
+            "runtime_cost": null
+          }
+        },
+        "output_fingerprint": "ca621f7d1e5d2bfff51d480950a4ae9d4c00f481e8435d49473462bb6cbbd0a6",
+        "consumed_inputs": {
+          "R3_BUILD_DIRECT_COMPRESSION": "1fb1f5bffcc421306692ecdf2071e2d5bc844ff593687aa7a174280f4cedcbae",
+          "R3_BUILD_DIRECT_COMPRESSION:file:CODE/research/job45_execution_compression.py": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054",
+          "R3_BUILD_DIRECT_COMPRESSION:file:CODE/research/job45_execution_compression_study.py": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7",
+          "R3_BUILD_DIRECT_COMPRESSION:file:tests/test_job45_execution_compression.py": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce",
+          "R3_BUILD_DIRECT_COMPRESSION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json": "230219819045d64929add04a1a30141cfb6a2d56c756b5c2994329db2cffc256"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [],
+        "skill": "SKILLS/validation/SKILL.md",
+        "plan_version": 17,
+        "material_effects": {},
+        "material_text_identities": {},
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a10928-5992-72f1-b8e8-71f8a3468701",
+          "turn_id": "01a10bdd-1caf-7923-b7ed-e5cb556010b1",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\05\\rollout-2026-10-05T07-03-21-01a10928-5992-72f1-b8e8-71f8a3468701.jsonl",
+          "writer_ownership_certified": false,
+          "parent_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "agent_path": "/root/governance_review",
+          "unit_id": "A_R3_SOURCE_DEFINITION_REVIEW",
+          "unit_scope_sha256": "a3e3c72a64b33c803711c66d16392f9e80029e7522d4d1bdf2e7c1b338adebff"
+        }
       }
     },
     "executions": [
@@ -6066,6 +6165,18 @@
           "R0_R2_INVENTORY_ATTRIBUTION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445",
           "R0_R2_INVENTORY_ATTRIBUTION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json": "53db8a73036b9428d2e66a6122168f5882c61655f2ce3fa56c57354b4b08603a",
           "A_R0_R2_REVIEW": "f992abbe6d0184f25f2ef1070b90112205ed7ad2c6e022d30651d5245e262c33"
+        }
+      },
+      {
+        "unit_id": "A_R3_SOURCE_DEFINITION_REVIEW",
+        "plan_version": 17,
+        "output_fingerprint": "ca621f7d1e5d2bfff51d480950a4ae9d4c00f481e8435d49473462bb6cbbd0a6",
+        "consumed_inputs": {
+          "R3_BUILD_DIRECT_COMPRESSION": "1fb1f5bffcc421306692ecdf2071e2d5bc844ff593687aa7a174280f4cedcbae",
+          "R3_BUILD_DIRECT_COMPRESSION:file:CODE/research/job45_execution_compression.py": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054",
+          "R3_BUILD_DIRECT_COMPRESSION:file:CODE/research/job45_execution_compression_study.py": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7",
+          "R3_BUILD_DIRECT_COMPRESSION:file:tests/test_job45_execution_compression.py": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce",
+          "R3_BUILD_DIRECT_COMPRESSION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json": "230219819045d64929add04a1a30141cfb6a2d56c756b5c2994329db2cffc256"
         }
       }
     ],
