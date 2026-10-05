@@ -154,7 +154,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 32,
+  "version": 33,
   "amendments": [
     {
       "version": 2,
@@ -503,6 +503,16 @@
         "A_R4_NEARBY_OUTCOME_REVIEW"
       ],
       "subject_unit_id": null
+    },
+    {
+      "version": 33,
+      "parent_plan_sha256": "7ab609420f9cc9192eb9be1a41af818d281cc1dadd7d0a03460f50620d81ce93",
+      "kind": "SELECTIVE_INVALIDATION",
+      "reason": "Sole canonical LATEST owner records completeV40 composition; immutableG closure/V38 baseline result unchanged. Exact read consumers recomputed.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "G_CLOSURE"
     }
   ],
   "units": [
@@ -12700,7 +12710,7 @@
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.formation.json"
         ],
         "skill": "SKILLS/validation/SKILL.md",
-        "plan_version": 23,
+        "plan_version": 33,
         "material_effects": {
           "MODEL/modules/Select/V17/MODULE_VERSION.json": "be8121cf50428345c72b91847ba4cbeefa28bce62d689bffcf68285cf0538746",
           "MODEL/modules/Entry/V20/MODULE_VERSION.json": "59dd567b1fd2f45ab873b29de0dc8dbdb7911dd9118a3a2cf22ad5c3004c0b5a",
@@ -12708,7 +12718,7 @@
           "MODEL/modules/Allocation_M/V34/MODULE_VERSION.json": "8e84ff26dca6c34f2cff56e1a0efe8af7b62f65467e9e989427af680e260a245",
           "MODEL/modules/Sizing/V23/MODULE_VERSION.json": "b22a953cc9692577a55df5d3cf5874937e61f878815df9f9a9c232349331a794",
           "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d",
-          "MODEL/LATEST_MODEL.md": "0210da1a4461f9b764f2ce2b74bdaed8986a7714e59aa76276a8a7e8d61b0aa9",
+          "MODEL/LATEST_MODEL.md": "24349c2d3d578778121be3b6bae5ae9b8a930cb7501aca9582ee5f2ba39e6c69",
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json": "4ed12510d102242942750869ae77b3b4f5ff4fd14a0119cdae75b9e63213683c",
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.source.json": "609a0bdaa04a9458715a0f0f96d69e13b48b7cfff85c8ffcf0c8cea9e14b6f42",
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.formation.json": "3f2f73a17b0e347592e9b64341e5ff27a99ddb20f50b42376abbb0214ed13a44"
@@ -12740,7 +12750,7 @@
           },
           "MODEL/LATEST_MODEL.md": {
             "hash_mode": "UTF8_LF",
-            "sha256": "8eb2147abccdc4785c5fc1c603b4861d86ca9a159db8481a4d54499b60b9e524"
+            "sha256": "95edb9365f50b253e8343c4223906e7759ec9a75cdeb4c37f9b1514cf42d0642"
           },
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json": {
             "hash_mode": "UTF8_LF",
@@ -14395,6 +14405,175 @@
           "unit_id": "A_R4_OUTCOME_COVERAGE_REVIEW",
           "unit_scope_sha256": "064f16f4d08c1f499b4eaa319907977346b941ead6ffce10da2d754705459191"
         }
+      },
+      "R4_NEARBY_BUILD_BUDGETS": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "status": "SOURCE_FULL_MODEL_COMPONENT_PASS",
+            "source_regressions_reused": 69,
+            "source_unchanged": true,
+            "new_model_checks": [
+              {
+                "argv": [
+                  "python",
+                  "-B",
+                  "tools/model_version_audit.py",
+                  "--repo",
+                  "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock",
+                  "--mode",
+                  "cutover"
+                ],
+                "exit_code": 0,
+                "output": "CUTOVER\n"
+              },
+              {
+                "argv": [
+                  "python",
+                  "-B",
+                  "tools/module_dependency_audit.py",
+                  "--repo",
+                  "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock"
+                ],
+                "exit_code": 0,
+                "output": "PASS\n"
+              },
+              {
+                "argv": [
+                  "python",
+                  "-B",
+                  "tools/model_reference_audit.py",
+                  "--repo",
+                  "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock",
+                  "--profile",
+                  "candidate"
+                ],
+                "exit_code": 0,
+                "output": "PASS\n"
+              },
+              {
+                "argv": [
+                  "python",
+                  "-B",
+                  "tools/model_reference_ownership_audit.py",
+                  "--repo",
+                  "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock"
+                ],
+                "exit_code": 0,
+                "output": "{\"issues\": [], \"status\": \"PASS\"}\n"
+              },
+              {
+                "argv": [
+                  "python",
+                  "-B",
+                  "-m",
+                  "unittest",
+                  "tests.test_model_version_audit",
+                  "tests.test_model_reference_audit",
+                  "tests.test_model_reference_ownership_audit",
+                  "tests.test_module_dependency_audit"
+                ],
+                "exit_code": 0,
+                "output": "......................................................................\n----------------------------------------------------------------------\nRan 70 tests in 6.534s\n\nOK\n"
+              }
+            ],
+            "strict_component": {
+              "status": "COMPONENT_PROJECTION_PASS",
+              "events": 19,
+              "sources": 20,
+              "dispositions": 336,
+              "snapshot": {
+                "path": "MODEL/modules/Portfolio_Execution/V40/MODULE_VERSION.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "9991e0e1b9e3a28d5c375f7a751978cf3bf1feb2843fca1de6d01f2e88c1a5a4"
+              },
+              "original_candidates_unchanged": 221,
+              "existing_definitions_unchanged": 4,
+              "task_status": "RUNNING",
+              "replan": {
+                "version": 33,
+                "parent_plan_sha256": "7ab609420f9cc9192eb9be1a41af818d281cc1dadd7d0a03460f50620d81ce93",
+                "kind": "SELECTIVE_INVALIDATION",
+                "reason": "Sole canonical LATEST owner records completeV40 composition; immutableG closure/V38 baseline result unchanged. Exact read consumers recomputed.",
+                "invalidated": [],
+                "invalidated_checks": [],
+                "added": [],
+                "subject_unit_id": "G_CLOSURE"
+              }
+            },
+            "new_candidates": 2,
+            "disposition_changes": 4,
+            "adoption": false,
+            "evidence": [
+              {
+                "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-definition.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "34b0d6fee8705a470b4d1400326372468dbd592c91bc7ec2e4b16ebfaac48187"
+              },
+              {
+                "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-model.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "d412141e30294b78e4dc2b2c92152adf2cc337e23400fd0dbe14bac1d577b3e6"
+              },
+              {
+                "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget.formation.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "663dfaa7c8151ee164c91f7f394011158011c1d764de67d07a3dc0c3e15692d8"
+              },
+              {
+                "path": "MODEL/modules/Portfolio_Execution/V40/MODULE_VERSION.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "9991e0e1b9e3a28d5c375f7a751978cf3bf1feb2843fca1de6d01f2e88c1a5a4"
+              }
+            ]
+          }
+        },
+        "output_fingerprint": "238f8155a8f82eb9ee619d3c27203e7c54bf92e016fdd4d1ae6762ede917ba4f",
+        "consumed_inputs": {
+          "A_R4_OUTCOME_COVERAGE_REVIEW": "83567e27158f7aa0dea2890b126f32d5b3e6bea9369d4a939dd2768518893fcb"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-model.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget.formation.json",
+          "MODEL/modules/Portfolio_Execution/V40/MODULE_VERSION.json"
+        ],
+        "skill": "SKILLS/optimize/SKILL.md",
+        "plan_version": 33,
+        "material_effects": {
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-definition.json": "25967d8fe2f4038a49ff06f59c85734a37f210d315f3da33a595fdf0b20ebfec",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-model.json": "8fc28f70844229a98e9622c69864c6c3e98f2c2419eab8c4f6b867ea6530d3d9",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget.formation.json": "64b3726d92d7b5a7a83aff1595c3233ccaa2885cfc73e292b5a46f31ab1d2453",
+          "MODEL/modules/Portfolio_Execution/V40/MODULE_VERSION.json": "8b5ed694ca79930cb22a0b1fdc46d71e33880348169e80e9e8a08272702ff99c"
+        },
+        "material_text_identities": {
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-definition.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "34b0d6fee8705a470b4d1400326372468dbd592c91bc7ec2e4b16ebfaac48187"
+          },
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-model.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "d412141e30294b78e4dc2b2c92152adf2cc337e23400fd0dbe14bac1d577b3e6"
+          },
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget.formation.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "663dfaa7c8151ee164c91f7f394011158011c1d764de67d07a3dc0c3e15692d8"
+          },
+          "MODEL/modules/Portfolio_Execution/V40/MODULE_VERSION.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "9991e0e1b9e3a28d5c375f7a751978cf3bf1feb2843fca1de6d01f2e88c1a5a4"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "turn_id": "01a10b2b-7595-7893-9485-d97cf990e2f8",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\04\\rollout-2026-10-04T19-37-46-01a106b4-ac34-7aa0-92ac-d4b9d4388910.jsonl",
+          "writer_ownership_certified": false
+        }
       }
     },
     "executions": [
@@ -14668,6 +14847,23 @@
           "R4_REPLAY_PORTFOLIO_BATCH:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json": "e41772cb5251f7acf55c48be9ecb7b8d20bced0d79963bcf0f1e75796615db25",
           "R4_REPLAY_EVIDENCE_COVERAGE": "e316ac2d4da3126d841f239e1acd0de2116b30686f9ac5ea4e9c9218db249bd0",
           "R4_REPLAY_EVIDENCE_COVERAGE:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-replay.formation.json": "de521b80899e99842e83f06dba4f43cc764cbcc92374b1463be29e0f040590ce"
+        }
+      },
+      {
+        "unit_id": "G_CLOSURE",
+        "plan_version": 33,
+        "output_fingerprint": "ca629f6fbd7a8f7487536cc9b742b4bbe35d66c476f668de6839313ed2ba3fd9",
+        "consumed_inputs": {
+          "M_CLOSURE_METADATA": "c8d431df37766849a98e3d9f1ac6012d578ee2cb71a45cd07720252153469708",
+          "A_CLOSURE_REVIEW": "3fdcc74b432d63f13662035075b68f090c4c99f934a85d5b84841dde442aeea3"
+        }
+      },
+      {
+        "unit_id": "R4_NEARBY_BUILD_BUDGETS",
+        "plan_version": 33,
+        "output_fingerprint": "238f8155a8f82eb9ee619d3c27203e7c54bf92e016fdd4d1ae6762ede917ba4f",
+        "consumed_inputs": {
+          "A_R4_OUTCOME_COVERAGE_REVIEW": "83567e27158f7aa0dea2890b126f32d5b3e6bea9369d4a939dd2768518893fcb"
         }
       }
     ],
@@ -15127,5 +15323,5 @@
       "A_R4_NEARBY_OUTCOME_REVIEW"
     ]
   ],
-  "plan_sha256": "7ab609420f9cc9192eb9be1a41af818d281cc1dadd7d0a03460f50620d81ce93"
+  "plan_sha256": "26b615890f79764ddefac0df4783e77f238384eb5e46e3c6abe3b5f0a5873503"
 }
