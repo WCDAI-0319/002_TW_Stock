@@ -112,6 +112,43 @@
         "identity_key": "coverage_id",
         "materiality_key": "requires_registration",
         "role": "FORMATION_COVERAGE"
+      },
+      {
+        "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "748b0d2ffce7d84f12e265b0b2a423b4aa796a60b243a033c068c5108e5c4e76",
+        "format": "json",
+        "records_pointer": "/records",
+        "identity_key": "source_identity",
+        "materiality_key": "requires_model_version"
+      },
+      {
+        "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-trigger-decision.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "1e62b5eedce1641fd6db5a496c1b49541fc6c2ee58858bd83b46642d3204e47f",
+        "format": "json",
+        "records_pointer": "/records",
+        "identity_key": "source_identity",
+        "materiality_key": "requires_model_version"
+      },
+      {
+        "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-architecture-model.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "4161f2b9b99eebd47ed0b33533d1e4e9c85fe935e369af97a7eaa4d2866d8b61",
+        "format": "json",
+        "records_pointer": "/records",
+        "identity_key": "source_identity",
+        "materiality_key": "requires_model_version"
+      },
+      {
+        "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4.formation.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "06db4980aaa9caca2694696ead623505a548f82e1dd5ad5c0130f77a12c6947e",
+        "format": "json",
+        "records_pointer": "/records",
+        "identity_key": "coverage_id",
+        "materiality_key": "requires_model_version",
+        "role": "FORMATION_COVERAGE"
       }
     ],
     "source_dispositions": [
@@ -2172,6 +2209,132 @@
         "classification": "MATERIAL_CANDIDATE",
         "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R3::JOB45_FIXED_V5::UNCHANGED_TARGET_SUPPRESSION::V1",
         "reason": "Exact typed coverage of original research Candidate source pair."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+        "source_identity": "R4_ARCHITECTURE_DEFINITION::JOB45_FIXED_V5::PORTFOLIO_BATCH_2::V1",
+        "classification": "MATERIAL_CANDIDATE",
+        "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R4_ARCHITECTURE::JOB45_FIXED_V5::PORTFOLIO_BATCH_2::V1",
+        "reason": "Exact full material architecture Candidate or independently reviewed R3 trigger diagnostic; no baseline adoption."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4.formation.json",
+        "source_identity": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json::R4_ARCHITECTURE_DEFINITION::JOB45_FIXED_V5::PORTFOLIO_BATCH_2::V1",
+        "classification": "MATERIAL_CANDIDATE",
+        "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R4_ARCHITECTURE::JOB45_FIXED_V5::PORTFOLIO_BATCH_2::V1",
+        "reason": "Exact full material architecture Candidate or independently reviewed R3 trigger diagnostic; no baseline adoption."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+        "source_identity": "R4_ARCHITECTURE_DEFINITION::JOB45_FIXED_V5::PORTFOLIO_BATCH_5::V1",
+        "classification": "MATERIAL_CANDIDATE",
+        "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R4_ARCHITECTURE::JOB45_FIXED_V5::PORTFOLIO_BATCH_5::V1",
+        "reason": "Exact full material architecture Candidate or independently reviewed R3 trigger diagnostic; no baseline adoption."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4.formation.json",
+        "source_identity": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json::R4_ARCHITECTURE_DEFINITION::JOB45_FIXED_V5::PORTFOLIO_BATCH_5::V1",
+        "classification": "MATERIAL_CANDIDATE",
+        "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R4_ARCHITECTURE::JOB45_FIXED_V5::PORTFOLIO_BATCH_5::V1",
+        "reason": "Exact full material architecture Candidate or independently reviewed R3 trigger diagnostic; no baseline adoption."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+        "source_identity": "R4_ARCHITECTURE_DEFINITION::JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_100::V1",
+        "classification": "MATERIAL_CANDIDATE",
+        "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R4_ARCHITECTURE::JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_100::V1",
+        "reason": "Exact full material architecture Candidate or independently reviewed R3 trigger diagnostic; no baseline adoption."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4.formation.json",
+        "source_identity": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json::R4_ARCHITECTURE_DEFINITION::JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_100::V1",
+        "classification": "MATERIAL_CANDIDATE",
+        "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R4_ARCHITECTURE::JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_100::V1",
+        "reason": "Exact full material architecture Candidate or independently reviewed R3 trigger diagnostic; no baseline adoption."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+        "source_identity": "R4_ARCHITECTURE_DEFINITION::JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_250::V1",
+        "classification": "MATERIAL_CANDIDATE",
+        "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R4_ARCHITECTURE::JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_250::V1",
+        "reason": "Exact full material architecture Candidate or independently reviewed R3 trigger diagnostic; no baseline adoption."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4.formation.json",
+        "source_identity": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json::R4_ARCHITECTURE_DEFINITION::JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_250::V1",
+        "classification": "MATERIAL_CANDIDATE",
+        "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R4_ARCHITECTURE::JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_250::V1",
+        "reason": "Exact full material architecture Candidate or independently reviewed R3 trigger diagnostic; no baseline adoption."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-trigger-decision.json",
+        "source_identity": "R4_ACTUAL_R3_RETURN_EFFICIENCY_GAP",
+        "classification": "DIAGNOSTIC_ONLY",
+        "event_id": null,
+        "reason": "Exact full material architecture Candidate or independently reviewed R3 trigger diagnostic; no baseline adoption."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4.formation.json",
+        "source_identity": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-trigger-decision.json::R4_ACTUAL_R3_RETURN_EFFICIENCY_GAP",
+        "classification": "DIAGNOSTIC_ONLY",
+        "event_id": null,
+        "reason": "Exact full material architecture Candidate or independently reviewed R3 trigger diagnostic; no baseline adoption."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-architecture-model.json",
+        "source_identity": "R4_FULL_ARCHITECTURE::JOB45_FIXED_V5::PORTFOLIO_BATCH_2::V1",
+        "classification": "MATERIAL_CANDIDATE",
+        "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R4_ARCHITECTURE::JOB45_FIXED_V5::PORTFOLIO_BATCH_2::V1",
+        "reason": "Exact full material architecture Candidate or independently reviewed R3 trigger diagnostic; no baseline adoption."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4.formation.json",
+        "source_identity": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-architecture-model.json::R4_FULL_ARCHITECTURE::JOB45_FIXED_V5::PORTFOLIO_BATCH_2::V1",
+        "classification": "MATERIAL_CANDIDATE",
+        "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R4_ARCHITECTURE::JOB45_FIXED_V5::PORTFOLIO_BATCH_2::V1",
+        "reason": "Exact full material architecture Candidate or independently reviewed R3 trigger diagnostic; no baseline adoption."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-architecture-model.json",
+        "source_identity": "R4_FULL_ARCHITECTURE::JOB45_FIXED_V5::PORTFOLIO_BATCH_5::V1",
+        "classification": "MATERIAL_CANDIDATE",
+        "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R4_ARCHITECTURE::JOB45_FIXED_V5::PORTFOLIO_BATCH_5::V1",
+        "reason": "Exact full material architecture Candidate or independently reviewed R3 trigger diagnostic; no baseline adoption."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4.formation.json",
+        "source_identity": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-architecture-model.json::R4_FULL_ARCHITECTURE::JOB45_FIXED_V5::PORTFOLIO_BATCH_5::V1",
+        "classification": "MATERIAL_CANDIDATE",
+        "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R4_ARCHITECTURE::JOB45_FIXED_V5::PORTFOLIO_BATCH_5::V1",
+        "reason": "Exact full material architecture Candidate or independently reviewed R3 trigger diagnostic; no baseline adoption."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-architecture-model.json",
+        "source_identity": "R4_FULL_ARCHITECTURE::JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_100::V1",
+        "classification": "MATERIAL_CANDIDATE",
+        "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R4_ARCHITECTURE::JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_100::V1",
+        "reason": "Exact full material architecture Candidate or independently reviewed R3 trigger diagnostic; no baseline adoption."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4.formation.json",
+        "source_identity": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-architecture-model.json::R4_FULL_ARCHITECTURE::JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_100::V1",
+        "classification": "MATERIAL_CANDIDATE",
+        "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R4_ARCHITECTURE::JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_100::V1",
+        "reason": "Exact full material architecture Candidate or independently reviewed R3 trigger diagnostic; no baseline adoption."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-architecture-model.json",
+        "source_identity": "R4_FULL_ARCHITECTURE::JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_250::V1",
+        "classification": "MATERIAL_CANDIDATE",
+        "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R4_ARCHITECTURE::JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_250::V1",
+        "reason": "Exact full material architecture Candidate or independently reviewed R3 trigger diagnostic; no baseline adoption."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4.formation.json",
+        "source_identity": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-architecture-model.json::R4_FULL_ARCHITECTURE::JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_250::V1",
+        "classification": "MATERIAL_CANDIDATE",
+        "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R4_ARCHITECTURE::JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_250::V1",
+        "reason": "Exact full material architecture Candidate or independently reviewed R3 trigger diagnostic; no baseline adoption."
       }
     ],
     "events": [
@@ -3639,6 +3802,62 @@
         "disposition_reason": "Exact ordinary research outcome retained; Pareto, robustness and serious-survivor full-model assessment remain pending. Failed/incomplete outcomes are not numerical substitutes or automatic rejection.",
         "definition_sha256": "64b0648838973c137758bc0577e885dfba9d742e18a9ce5a77b251c8f1468fa7",
         "disposition_sha256": "12be9ebeda3d097c1580cc20c86ee28c2c92da1da0b0cb32afc71e31f5dbff13"
+      },
+      {
+        "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R4_ARCHITECTURE::JOB45_FIXED_V5::PORTFOLIO_BATCH_2::V1",
+        "event_type": "CANDIDATE_FORMED",
+        "candidate_id": "JOB45_FIXED_V5::PORTFOLIO_BATCH_2::V1",
+        "transaction_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R4_PORTFOLIO_BATCH_ARCHITECTURE_TRANSACTION",
+        "snapshots": [
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V39/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "ae70bf14820612f49d0a4355096d40ca05ac91e66200ebca8275e403414ea1e6",
+            "module": "Portfolio / Execution"
+          }
+        ]
+      },
+      {
+        "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R4_ARCHITECTURE::JOB45_FIXED_V5::PORTFOLIO_BATCH_5::V1",
+        "event_type": "CANDIDATE_FORMED",
+        "candidate_id": "JOB45_FIXED_V5::PORTFOLIO_BATCH_5::V1",
+        "transaction_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R4_PORTFOLIO_BATCH_ARCHITECTURE_TRANSACTION",
+        "snapshots": [
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V39/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "ae70bf14820612f49d0a4355096d40ca05ac91e66200ebca8275e403414ea1e6",
+            "module": "Portfolio / Execution"
+          }
+        ]
+      },
+      {
+        "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R4_ARCHITECTURE::JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_100::V1",
+        "event_type": "CANDIDATE_FORMED",
+        "candidate_id": "JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_100::V1",
+        "transaction_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R4_PORTFOLIO_BATCH_ARCHITECTURE_TRANSACTION",
+        "snapshots": [
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V39/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "ae70bf14820612f49d0a4355096d40ca05ac91e66200ebca8275e403414ea1e6",
+            "module": "Portfolio / Execution"
+          }
+        ]
+      },
+      {
+        "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R4_ARCHITECTURE::JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_250::V1",
+        "event_type": "CANDIDATE_FORMED",
+        "candidate_id": "JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_250::V1",
+        "transaction_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R4_PORTFOLIO_BATCH_ARCHITECTURE_TRANSACTION",
+        "snapshots": [
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V39/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "ae70bf14820612f49d0a4355096d40ca05ac91e66200ebca8275e403414ea1e6",
+            "module": "Portfolio / Execution"
+          }
+        ]
       }
     ]
   },
@@ -3659,7 +3878,11 @@
       "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json",
       "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
       "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
-      "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3.formation.json"
+      "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3.formation.json",
+      "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+      "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-trigger-decision.json",
+      "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-architecture-model.json",
+      "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4.formation.json"
     ],
     "research_baseline_authorizations": [
       {
@@ -3674,7 +3897,7 @@
       }
     ]
   },
-  "phase": "JOB45_R3_ORDINARY_RESEARCH_REGISTERED",
+  "phase": "JOB45_R4_SOURCE_ACCEPTED_NUMERICAL_REPLAY_PENDING",
   "uses_2026_outcomes": false,
   "freeze_authorized": false,
   "production_authorized": false,
@@ -5054,5 +5277,398 @@
         "sha256": "573c94f3900e3cabc645cbfa00a728e6c5d121ee53d95917087fe115612eb795"
       }
     ]
+  },
+  "r3_independent_acceptance": {
+    "unit_id": "A_R3_OUTCOME_REGISTRATION_REVIEW",
+    "result": {
+      "status": "PASS",
+      "unresolved_findings": 0,
+      "findings": [],
+      "reviewed_plan_version": 19,
+      "reviewed_plan_sha256": "87d3c9aeace5b7cd10e59f69eaca0cfd4cff6cffa7794024fd1e4b265967a2fa",
+      "verification": {
+        "replay": "All eight cases contain the same 2194 unique sessions from 2017-01-03 through 2025-12-31, nine annual rows, eight preserved annual carries and zero failures.",
+        "guards": "Zero cash injections; nonnegative cash; maximum holdings and execution holdings 15. Maximum open G excess is 5.56e-16. Every case has 2193 unique successful policy sessions; original-proposal validation and mandatory-event preservation flags hold, and zero-band fallbacks disable compression.",
+        "accounting": "Phase-correct formal actions equal seam orders plus unique native Exit code/date actions. All eight counts match daily and report totals. All lot fees and turnover remain included. NAV, terminal wealth, CAGR, MDD, summary and annual values reconcile within floating-point rounding.",
+        "identity": "Accepted identities are unique per case, signal dates do not follow accepted entry dates, routine decisions precede execution, and all promotion records preserve existing accepted identities.",
+        "artifacts": "All eight RAW_BYTES hashes and streamed row counts match the report.",
+        "registration": "The existing audit_research_records procedure returns no errors for eight unique RESEARCH_RECORD_V1 records. Definition/disposition semantic hashes, exact owners, V38 parents, input/result bindings and completed metric references match.",
+        "typed_coverage": "Twenty-four exact formation rows and their 48 source/formation classifications bind the eight research events. Root totals remain nine events, eleven sources and 294 dispositions. Report, registration and formation contain no nonfinite JSON numbers.",
+        "state": "Actual Task and terminal scope remain RUNNING. PIT_UNVERIFIED and PIT_PROXY_RESEARCH_ONLY are preserved.",
+        "numerical_rerun": false
+      },
+      "normal10_results": [
+        {
+          "policy": "MINIMUM_DELTA_75",
+          "cagr": 0.6074800409662697,
+          "actions": 20329
+        },
+        {
+          "policy": "MINIMUM_DELTA_150",
+          "cagr": 0.5944764618207985,
+          "actions": 17411
+        },
+        {
+          "policy": "ROUTINE_COOLDOWN_2",
+          "cagr": 0.5993270988748081,
+          "actions": 19594
+        },
+        {
+          "policy": "RERANK_PERSISTENCE_2",
+          "cagr": 0.5859898910514989,
+          "actions": 19845
+        },
+        {
+          "policy": "RANK_IMPROVEMENT_2",
+          "cagr": 0.3838053179787446,
+          "actions": 15152
+        },
+        {
+          "policy": "ADMISSION_PERSISTENCE_2",
+          "cagr": 0.4898784176092996,
+          "actions": 20355
+        },
+        {
+          "policy": "REPLACEMENT_PERSISTENCE_2",
+          "cagr": 0.30812710963120993,
+          "actions": 13422
+        },
+        {
+          "policy": "UNCHANGED_TARGET_SUPPRESSION",
+          "cagr": 0.611534256638868,
+          "actions": 22228
+        }
+      ],
+      "scoped_judgments": {
+        "R3_interpretation": "No material return-preserving efficiency improvement is demonstrated. No R3 row improves V5's exact return/actions pair. Unchanged-target suppression saves one action, or 0.0044986%, with CAGR delta -0.0001558518 percentage points and wealth delta -0.0008704%. The other policies provide larger action savings with lower return.",
+        "B50_comparison": "Sealed B50 has CAGR 0.608053506203488 and 19397 actions. It exceeds MINIMUM_DELTA_75 return while using fewer actions. Other R3 rows retain fee, downside or efficiency tradeoffs; this is not a blanket rejection or an invented acceptable-loss threshold.",
+        "R4_transfer_questions": "Portfolio-wide successful-session cadence 2/5 and aggregate gross routine-delta coalescing 100/250 NAV bps with maximum wait 5 are distinct, bounded execution-causal synchronization questions worth testing. Their benefit is unproved.",
+        "R4_required_definition": [
+          "Execute the latest fully validated target and accepted identity; do not accumulate stale target vectors or count the same pending delta repeatedly.",
+          "Define aggregate delta as gross absolute executable routine notional relative to current NAV, without signed cancellation hiding mandatory exposure.",
+          "Specify continuous cadence, pending-opportunity age and maximum-wait/reset semantics; previews and retries cannot advance clocks.",
+          "Preserve original mandatory Exit/G, cash, cap, 15-slot and source-clock rules. Infeasible deferral returns the original proposal; native zero-band fallback disables deferral.",
+          "Commit state only after the full successful native step. Preserve R3 sources and evidence.",
+          "Complete material architecture snapshots and independent source review before replay; no current-composition adoption is implied."
+        ],
+        "simpler_alternative": "Reuse V5 and sealed B50 as comparison anchors. Additional variants of the already tested per-code suppression rules are less directly informative than the proposed portfolio synchronization questions."
+      },
+      "declined_to_judge": [
+        "Acceptable material CAGR or terminal-wealth loss remains the user's decision.",
+        "Serious-survivor 5/10/25bps, contributor-removal and broader robustness acceptance have not been established by this normal10 replay.",
+        "R4 implementation correctness and numerical benefit: no R4 code or results were reviewed.",
+        "Formal PIT/source certification, production fills, capacity and integer-lot feasibility remain outside this proxy research acceptance.",
+        "No adoption, current Jev substitution, Job45 completion or terminal CI/ACK acceptance."
+      ],
+      "source_hash_mode": "UTF8_LF",
+      "source_bindings": {
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json": {
+          "hash_mode": "UTF8_LF",
+          "sha256": "29e83bfdbb2224bfa880ca6f88b53d9297cb3363b988e442de68862b783d0ba0"
+        },
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json": {
+          "hash_mode": "UTF8_LF",
+          "sha256": "ed9c9bbd018c56032b4f9d0babd66fd8933f1ba7cd64901eb910ec777cfe095f"
+        },
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3.formation.json": {
+          "hash_mode": "UTF8_LF",
+          "sha256": "573c94f3900e3cabc645cbfa00a728e6c5d121ee53d95917087fe115612eb795"
+        },
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json": {
+          "hash_mode": "UTF8_LF",
+          "sha256": "00c8f43528a3e01dc549ef3341a7562608c54036d88012fac05d0eec5c2df213"
+        },
+        "CODE/research/job45_execution_compression.py": {
+          "hash_mode": "UTF8_LF",
+          "sha256": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054"
+        },
+        "CODE/research/job45_execution_compression_study.py": {
+          "hash_mode": "UTF8_LF",
+          "sha256": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7"
+        },
+        "tests/test_job45_execution_compression.py": {
+          "hash_mode": "UTF8_LF",
+          "sha256": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce"
+        },
+        "tools/model_lifecycle_audit.py": {
+          "hash_mode": "UTF8_LF",
+          "sha256": "22b1fddb0ee5b751ab8c7ef7a075fc63563ec024408bf1d00c2957962c10673d"
+        },
+        "SKILLS/validation/SKILL.md": {
+          "hash_mode": "UTF8_LF",
+          "sha256": "b9e68d03f4c05ff40ec1626a2e49d2f688e3d32548c7f516cf99f29c50a64fb0"
+        },
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json": {
+          "hash_mode": "UTF8_LF",
+          "sha256": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445"
+        }
+      },
+      "reviewer_thread_id": "01a10928-5992-72f1-b8e8-71f8a3468701",
+      "native_receipt": null,
+      "runtime_cost": null
+    },
+    "source_and_numerical_acceptance_only": true
+  },
+  "r4_source_model_component_verification": {
+    "status": "SOURCE_FULL_ARCHITECTURE_COMPONENT_PASS_INDEPENDENT_REVIEW_REMAINS",
+    "preregistered_material_architecture_candidates": 4,
+    "scientific_replays": 0,
+    "source_regressions": 69,
+    "model_full_regressions": 70,
+    "model_lifecycle_cutover": "PASS",
+    "model_dependencies": "PASS",
+    "model_candidate_references": "PASS",
+    "model_reference_ownership": "PASS",
+    "strict_lifecycle_projection": {
+      "status": "COMPONENT_PROJECTION_PASS",
+      "events": 13,
+      "sources": 15,
+      "dispositions": 312,
+      "snapshot": {
+        "path": "MODEL/modules/Portfolio_Execution/V39/MODULE_VERSION.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "ae70bf14820612f49d0a4355096d40ca05ac91e66200ebca8275e403414ea1e6"
+      },
+      "old_candidates_unchanged": 221,
+      "outer_task_status": "RUNNING",
+      "replan": {
+        "version": 23,
+        "parent_plan_sha256": "d9d0409928dda4d55789d3f186098b0b2dfcf43a4b34b8c866ff946da48de5f9",
+        "kind": "SELECTIVE_INVALIDATION",
+        "reason": "Original canonical LATEST owner records the complete bounded Job45V39 research composition. G closure output and immutableV38 baseline projection remain unchanged; only exact LATEST bytes change. Recompute actual consumers without claiming output-equivalent reads.",
+        "invalidated": [],
+        "invalidated_checks": [],
+        "added": [],
+        "subject_unit_id": "G_CLOSURE"
+      }
+    },
+    "evidence": [
+      {
+        "path": "CODE/research/job45_portfolio_batch.py",
+        "hash_mode": "UTF8_LF",
+        "sha256": "ca6a6fe944cc3a24045ea3c5759d31139ad4c18d9ec21bc6f703975309e1b53a"
+      },
+      {
+        "path": "tests/test_job45_portfolio_batch.py",
+        "hash_mode": "UTF8_LF",
+        "sha256": "b254c4f871b30eda2e7293d883c2f62c386c9104083ab7de3e33f10f60685195"
+      },
+      {
+        "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "177743fa359c0a8d0da7d6976ac441054fa902aaf5f1dde544d286e109112aac"
+      },
+      {
+        "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-trigger-decision.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "1e62b5eedce1641fd6db5a496c1b49541fc6c2ee58858bd83b46642d3204e47f"
+      },
+      {
+        "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-architecture-model.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "4161f2b9b99eebd47ed0b33533d1e4e9c85fe935e369af97a7eaa4d2866d8b61"
+      },
+      {
+        "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4.formation.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "06db4980aaa9caca2694696ead623505a548f82e1dd5ad5c0130f77a12c6947e"
+      },
+      {
+        "path": "MODEL/modules/Portfolio_Execution/V39/MODULE_VERSION.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "ae70bf14820612f49d0a4355096d40ca05ac91e66200ebca8275e403414ea1e6"
+      }
+    ],
+    "original_R3_sources_and_results_unchanged": true,
+    "old_model_candidates_unchanged": 221,
+    "adoption": false
+  },
+  "r4_adapter_repair": {
+    "status": "FIXED_INDEPENDENTLY_ACCEPTED",
+    "finding": "R4_ADAPTER_STRING_REPO_FAILURE",
+    "original_actual_native_review": "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-adapter-before-repair/actual-native-review.json",
+    "source_regressions": 69,
+    "full_model_snapshot_unchanged": {
+      "path": "MODEL/modules/Portfolio_Execution/V39/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "ae70bf14820612f49d0a4355096d40ca05ac91e66200ebca8275e403414ea1e6"
+    }
+  },
+  "r4_independent_source_acceptance": {
+    "status": "PASS",
+    "actual_native_report": {
+      "task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+      "unit_id": "A_R4_SOURCE_ARCHITECTURE_REVIEW",
+      "state": "DONE",
+      "result": {
+        "status": "PASS",
+        "unresolved_findings": 0,
+        "findings": [],
+        "plan_version": 25,
+        "plan_sha256": "50d6520cf68e2b69f87590755ea1a7be03a31c2de9a93021cb88dd60d3e2bbee",
+        "published_dispatch_commit": "8f0fccc6b21890616ab30d95db0a10179d93e3ee",
+        "closed_findings": [
+          {
+            "id": "R4_ADAPTER_STRING_REPO_FAILURE",
+            "status": "CLOSED",
+            "evidence": "CODE/research/job45_portfolio_batch.py:95 normalizes repo before delegation. The successful string-path regression verifies final R4 material typing, serialized output and factory restoration."
+          }
+        ],
+        "verification": {
+          "fresh_command": "python -B -m unittest tests.test_job45_portfolio_batch.AdapterTests",
+          "fresh_tests": 3,
+          "status": "PASS",
+          "input_pins": "19/19 matched",
+          "bounded_delta_proof": "Removing only Path normalization restores the prior source hash. Removing only the new regression restores the prior test hash. Reverting updated pins, validation count and repair observation restores the prior definition hash.",
+          "unchanged_artifacts": "V39, architecture transaction, formation and trigger retain their exact reviewed hashes.",
+          "root_component": "Updated definition pin matches. Thirteen events, fifteen sources and 312 dispositions remain; actual root and terminal scope remain RUNNING.",
+          "parent_reported_checks": "69 source/guard/adapter checks PASS; not independently rerun.",
+          "scientific_replay": false
+        },
+        "preserved_prior_acceptance": {
+          "policy": "Latest validated targets and accepted metadata; current gross absolute routine delta; continuous cadence and execution age; no stale queue or cumulative preview state.",
+          "native_guards": "Original proposal validates first. Mandatory Exit/G, cash, fees, source clocks and 15-slot constraints remain guarded. Zero-band fallback disables deferral; infeasible deferral returns the original proposal.",
+          "native_fixtures": "Prior two synthetic native retry/year-carry fixtures remain reusable: exact wallet/actions/identity/history, Exit and carry once, successful policy commit once, failed-step state preservation and alias restoration.",
+          "full_model": "All 221 prior candidates, lanes, Freeze, effective dependencies and V38 baseline are unchanged. Four complete V39 material definitions, lineage, events and typed formation coverage remain accepted."
+        },
+        "declined_to_judge": [
+          "Economic benefit and robustness: no R4 numerical replay.",
+          "Acceptable material return loss remains the user's decision.",
+          "Final outcome registration, terminal lifecycle certification and CI/ACK remain pending.",
+          "No adoption, Jev substitution, production/PIT certification or Job45 completion claim."
+        ],
+        "source_hash_mode": "UTF8_LF",
+        "source_bindings": {
+          "CODE/research/job45_portfolio_batch.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "cd20d8e20f2b739025e76f6afac0ffadc4db136aa2823b037ee3bc74b84228d6"
+          },
+          "tests/test_job45_portfolio_batch.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "5212cc3917ad0e84ac8fb4d556cb0132fed5ddfb02baeb04c810b044bf511f3c"
+          },
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "748b0d2ffce7d84f12e265b0b2a423b4aa796a60b243a033c068c5108e5c4e76"
+          },
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-trigger-decision.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "1e62b5eedce1641fd6db5a496c1b49541fc6c2ee58858bd83b46642d3204e47f"
+          },
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-architecture-model.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "4161f2b9b99eebd47ed0b33533d1e4e9c85fe935e369af97a7eaa4d2866d8b61"
+          },
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4.formation.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "06db4980aaa9caca2694696ead623505a548f82e1dd5ad5c0130f77a12c6947e"
+          },
+          "MODEL/modules/Portfolio_Execution/V39/MODULE_VERSION.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "ae70bf14820612f49d0a4355096d40ca05ac91e66200ebca8275e403414ea1e6"
+          }
+        },
+        "reviewer_thread_id": "01a10928-5992-72f1-b8e8-71f8a3468701",
+        "reviewer_profile": "SOL_XHIGH",
+        "runtime_binding": "Same retained handle without override; parent must bind actual model/effort from this turn's native journal receipt.",
+        "native_receipt": null,
+        "runtime_cost": null
+      }
+    },
+    "native_runtime": {
+      "model": "gpt-6.1-sol",
+      "reasoning": "xhigh",
+      "thread_id": "01a10928-5992-72f1-b8e8-71f8a3468701",
+      "turn_id": "01a10c28-9745-7910-9fe6-51db2ae751c6",
+      "source": "NATIVE_TURN_CONTEXT",
+      "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\05\\rollout-2026-10-05T07-03-21-01a10928-5992-72f1-b8e8-71f8a3468701.jsonl",
+      "writer_ownership_certified": false,
+      "parent_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+      "agent_path": "/root/governance_review",
+      "unit_id": "A_R4_SOURCE_ARCHITECTURE_REVIEW",
+      "unit_scope_sha256": "13072059f118ba81b75b9baf18e9465cdbf233381486b2c3ef04c31cbd049008"
+    },
+    "scientific_replay": false,
+    "original_review": {
+      "task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+      "unit_id": "A_R4_SOURCE_ARCHITECTURE_REVIEW",
+      "state": "DONE",
+      "result": {
+        "status": "LOCAL_REPAIR",
+        "unresolved_findings": 1,
+        "findings": [
+          {
+            "id": "R4_ADAPTER_STRING_REPO_FAILURE",
+            "severity": "IMPORTANT",
+            "priority": "P2",
+            "location": "CODE/research/job45_portfolio_batch.py:101",
+            "reproduction": "Call run_batch_study with repo='.' and a mocked successful R3 delegate. The delegate completes, then repo/protocol raises TypeError: unsupported operand type(s) for /: 'str' and 'str'. The factory is restored; the reproduction performs no writes.",
+            "impact": "The declared callable loses the delegated runner's string-path compatibility. A real invocation can preserve the underlying report but fail before applying R4 source identity and material-architecture typing. The CLI passes Path and avoids this defect.",
+            "required_repair": "Normalize repo with Path(repo) at entry, before delegation. Add a successful string-repo adapter regression that verifies final R4 typing and factory restoration."
+          }
+        ],
+        "preserved_acceptance": {
+          "policy": "Original native proposal validation occurs before deferral. Gross delta uses current absolute discretionary target/quoted-quantity differences without signed cancellation or cumulative preview state. Latest targets and accepted metadata are used.",
+          "clocks": "Cadence uses the continuous committed session index. Budget age resets only after a successful full step containing actual named discretionary orders; no-order evaluation and previews do not reset it.",
+          "guards": "Mandatory Exit/G and non-discretionary rows remain original. Zero-band fallback disables deferral. Cap/slot infeasibility returns the original proposal. Invalid original targets remain rejected.",
+          "native_fixtures": "Two read-only synthetic fixtures match the plain native zero-band chain across wallet, actions, identities, history, promotions, carries and marks. Native Exit occurs once; year carry occurs once; retry commits policy state once and updates actual execution age. A subsequent failed step leaves policy state unchanged. Global aliases restore.",
+          "model": "V39 preserves all 221 prior candidates exactly, plus schema, architecture version, lanes, Freeze and effective dependencies. Four new primary definitions and parameters match the preregistration and reference V38. The V5 baseline and prior research state remain unchanged.",
+          "typing": "Four full-snapshot events bind the exact V39 hash. Nine formation rows and eighteen source/formation classifications match. Root totals are thirteen events, fifteen sources and 312 dispositions.",
+          "current_state": "Actual Task and terminal scope remain RUNNING under JOB4_5. Numerical replay is pending; baseline changes are zero."
+        },
+        "verification": {
+          "fresh_command": "python -B -m unittest tests.test_job45_portfolio_batch",
+          "fresh_tests": 16,
+          "status": "PASS",
+          "additional_synthetic_native_fixtures": 2,
+          "definition_input_pins": "19/19 matched",
+          "previous_and_new_snapshot_hashes": "MATCH",
+          "LATEST_delta": "Only the Portfolio / Execution pointer changes V38 to V39, with a research-only preregistration paragraph preserving the V38 baseline.",
+          "parent_reported_checks": "68 selected source/guard checks and 70 model regressions; not independently rerun.",
+          "scientific_replay": false
+        },
+        "declined_to_judge": [
+          "R4 economic benefit, Pareto improvement and robustness: no numerical replay exists.",
+          "Acceptable material return loss remains reserved to the user.",
+          "Final outcome registration, terminal lifecycle certification and CI/ACK: pending.",
+          "Production fills, capacity, integer lots and formal PIT certification: outside this proxy research scope.",
+          "No adoption, Jev substitution or Job45 completion claim."
+        ],
+        "source_hash_mode": "UTF8_LF",
+        "source_bindings": {
+          "CODE/research/job45_portfolio_batch.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "ca6a6fe944cc3a24045ea3c5759d31139ad4c18d9ec21bc6f703975309e1b53a"
+          },
+          "tests/test_job45_portfolio_batch.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "b254c4f871b30eda2e7293d883c2f62c386c9104083ab7de3e33f10f60685195"
+          },
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "177743fa359c0a8d0da7d6976ac441054fa902aaf5f1dde544d286e109112aac"
+          },
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-trigger-decision.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "1e62b5eedce1641fd6db5a496c1b49541fc6c2ee58858bd83b46642d3204e47f"
+          },
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-architecture-model.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "4161f2b9b99eebd47ed0b33533d1e4e9c85fe935e369af97a7eaa4d2866d8b61"
+          },
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4.formation.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "06db4980aaa9caca2694696ead623505a548f82e1dd5ad5c0130f77a12c6947e"
+          },
+          "MODEL/modules/Portfolio_Execution/V39/MODULE_VERSION.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "ae70bf14820612f49d0a4355096d40ca05ac91e66200ebca8275e403414ea1e6"
+          }
+        },
+        "reviewer_thread_id": "01a10928-5992-72f1-b8e8-71f8a3468701",
+        "native_receipt": null,
+        "runtime_cost": null
+      }
+    }
   }
 }

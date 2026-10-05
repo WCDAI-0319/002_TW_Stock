@@ -1,0 +1,150 @@
+{
+  "task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+  "unit_id": "R4_BUILD_PORTFOLIO_BATCH",
+  "records": [
+    {
+      "source_identity": "R4_ACTUAL_R3_RETURN_EFFICIENCY_GAP",
+      "requires_model_version": false,
+      "requires_registration": false,
+      "decision": "EXECUTE_BOUNDED_R4_ARCHITECTURE_QUESTIONS",
+      "r3_report": {
+        "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "29e83bfdbb2224bfa880ca6f88b53d9297cb3363b988e442de68862b783d0ba0"
+      },
+      "independent_review": {
+        "status": "PASS",
+        "unresolved_findings": 0,
+        "findings": [],
+        "reviewed_plan_version": 19,
+        "reviewed_plan_sha256": "87d3c9aeace5b7cd10e59f69eaca0cfd4cff6cffa7794024fd1e4b265967a2fa",
+        "verification": {
+          "replay": "All eight cases contain the same 2194 unique sessions from 2017-01-03 through 2025-12-31, nine annual rows, eight preserved annual carries and zero failures.",
+          "guards": "Zero cash injections; nonnegative cash; maximum holdings and execution holdings 15. Maximum open G excess is 5.56e-16. Every case has 2193 unique successful policy sessions; original-proposal validation and mandatory-event preservation flags hold, and zero-band fallbacks disable compression.",
+          "accounting": "Phase-correct formal actions equal seam orders plus unique native Exit code/date actions. All eight counts match daily and report totals. All lot fees and turnover remain included. NAV, terminal wealth, CAGR, MDD, summary and annual values reconcile within floating-point rounding.",
+          "identity": "Accepted identities are unique per case, signal dates do not follow accepted entry dates, routine decisions precede execution, and all promotion records preserve existing accepted identities.",
+          "artifacts": "All eight RAW_BYTES hashes and streamed row counts match the report.",
+          "registration": "The existing audit_research_records procedure returns no errors for eight unique RESEARCH_RECORD_V1 records. Definition/disposition semantic hashes, exact owners, V38 parents, input/result bindings and completed metric references match.",
+          "typed_coverage": "Twenty-four exact formation rows and their 48 source/formation classifications bind the eight research events. Root totals remain nine events, eleven sources and 294 dispositions. Report, registration and formation contain no nonfinite JSON numbers.",
+          "state": "Actual Task and terminal scope remain RUNNING. PIT_UNVERIFIED and PIT_PROXY_RESEARCH_ONLY are preserved.",
+          "numerical_rerun": false
+        },
+        "normal10_results": [
+          {
+            "policy": "MINIMUM_DELTA_75",
+            "cagr": 0.6074800409662697,
+            "actions": 20329
+          },
+          {
+            "policy": "MINIMUM_DELTA_150",
+            "cagr": 0.5944764618207985,
+            "actions": 17411
+          },
+          {
+            "policy": "ROUTINE_COOLDOWN_2",
+            "cagr": 0.5993270988748081,
+            "actions": 19594
+          },
+          {
+            "policy": "RERANK_PERSISTENCE_2",
+            "cagr": 0.5859898910514989,
+            "actions": 19845
+          },
+          {
+            "policy": "RANK_IMPROVEMENT_2",
+            "cagr": 0.3838053179787446,
+            "actions": 15152
+          },
+          {
+            "policy": "ADMISSION_PERSISTENCE_2",
+            "cagr": 0.4898784176092996,
+            "actions": 20355
+          },
+          {
+            "policy": "REPLACEMENT_PERSISTENCE_2",
+            "cagr": 0.30812710963120993,
+            "actions": 13422
+          },
+          {
+            "policy": "UNCHANGED_TARGET_SUPPRESSION",
+            "cagr": 0.611534256638868,
+            "actions": 22228
+          }
+        ],
+        "scoped_judgments": {
+          "R3_interpretation": "No material return-preserving efficiency improvement is demonstrated. No R3 row improves V5's exact return/actions pair. Unchanged-target suppression saves one action, or 0.0044986%, with CAGR delta -0.0001558518 percentage points and wealth delta -0.0008704%. The other policies provide larger action savings with lower return.",
+          "B50_comparison": "Sealed B50 has CAGR 0.608053506203488 and 19397 actions. It exceeds MINIMUM_DELTA_75 return while using fewer actions. Other R3 rows retain fee, downside or efficiency tradeoffs; this is not a blanket rejection or an invented acceptable-loss threshold.",
+          "R4_transfer_questions": "Portfolio-wide successful-session cadence 2/5 and aggregate gross routine-delta coalescing 100/250 NAV bps with maximum wait 5 are distinct, bounded execution-causal synchronization questions worth testing. Their benefit is unproved.",
+          "R4_required_definition": [
+            "Execute the latest fully validated target and accepted identity; do not accumulate stale target vectors or count the same pending delta repeatedly.",
+            "Define aggregate delta as gross absolute executable routine notional relative to current NAV, without signed cancellation hiding mandatory exposure.",
+            "Specify continuous cadence, pending-opportunity age and maximum-wait/reset semantics; previews and retries cannot advance clocks.",
+            "Preserve original mandatory Exit/G, cash, cap, 15-slot and source-clock rules. Infeasible deferral returns the original proposal; native zero-band fallback disables deferral.",
+            "Commit state only after the full successful native step. Preserve R3 sources and evidence.",
+            "Complete material architecture snapshots and independent source review before replay; no current-composition adoption is implied."
+          ],
+          "simpler_alternative": "Reuse V5 and sealed B50 as comparison anchors. Additional variants of the already tested per-code suppression rules are less directly informative than the proposed portfolio synchronization questions."
+        },
+        "declined_to_judge": [
+          "Acceptable material CAGR or terminal-wealth loss remains the user's decision.",
+          "Serious-survivor 5/10/25bps, contributor-removal and broader robustness acceptance have not been established by this normal10 replay.",
+          "R4 implementation correctness and numerical benefit: no R4 code or results were reviewed.",
+          "Formal PIT/source certification, production fills, capacity and integer-lot feasibility remain outside this proxy research acceptance.",
+          "No adoption, current Jev substitution, Job45 completion or terminal CI/ACK acceptance."
+        ],
+        "source_hash_mode": "UTF8_LF",
+        "source_bindings": {
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "29e83bfdbb2224bfa880ca6f88b53d9297cb3363b988e442de68862b783d0ba0"
+          },
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "ed9c9bbd018c56032b4f9d0babd66fd8933f1ba7cd64901eb910ec777cfe095f"
+          },
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3.formation.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "573c94f3900e3cabc645cbfa00a728e6c5d121ee53d95917087fe115612eb795"
+          },
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "00c8f43528a3e01dc549ef3341a7562608c54036d88012fac05d0eec5c2df213"
+          },
+          "CODE/research/job45_execution_compression.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054"
+          },
+          "CODE/research/job45_execution_compression_study.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7"
+          },
+          "tests/test_job45_execution_compression.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce"
+          },
+          "tools/model_lifecycle_audit.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "22b1fddb0ee5b751ab8c7ef7a075fc63563ec024408bf1d00c2957962c10673d"
+          },
+          "SKILLS/validation/SKILL.md": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "b9e68d03f4c05ff40ec1626a2e49d2f688e3d32548c7f516cf99f29c50a64fb0"
+          },
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445"
+          }
+        },
+        "reviewer_thread_id": "01a10928-5992-72f1-b8e8-71f8a3468701",
+        "native_receipt": null,
+        "runtime_cost": null
+      },
+      "hypotheses": "Portfolio synchronization may differ from per-code suppression. Benefit unproved; only2 families x2 predeclared parameters.",
+      "no_new_alpha_or_source": true,
+      "no_acceptable_loss_threshold": true
+    }
+  ],
+  "candidate_formation_count": 0,
+  "baseline_change_count": 0,
+  "uses_2026_outcomes": false
+}

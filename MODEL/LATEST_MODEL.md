@@ -25,7 +25,7 @@ cannot supersede a row or create another current Module owner.
 | Recovery | `MODEL/modules/Recovery/V2/MODULE_VERSION.json` |
 | Allocation / M | `MODEL/modules/Allocation_M/V34/MODULE_VERSION.json` |
 | Sizing | `MODEL/modules/Sizing/V23/MODULE_VERSION.json` |
-| Portfolio / Execution | `MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json` |
+| Portfolio / Execution | `MODEL/modules/Portfolio_Execution/V39/MODULE_VERSION.json` |
 
 ## Current Boundary Pins
 
@@ -82,3 +82,5 @@ W14 F1 adds one cost-evidence disposition event for unchanged BOOK_I20_R1_CONCEN
 Historical W14 F2 checkpoint: the exact consumed user grant JOB4_W14_F2_RECONCILIATION_JEV_FALLBACK_20261004 authorizes genuine all83 reviewed disposition/evidence updates in the six F1 snapshots named in the historical W14 composition evidence. All numerical definitions,source qualification,old evidence,Freeze and V4 baseline remain unchanged. Existing full source/formation and sequential-lineage component checks cover322events61Task snapshots with zero unbound Candidate deltas. Prior one-event/F2-open paragraphs are historical checkpoint observations. Full terminal lifecycle,original reviewer final recheck,selected Skill checks and exact terminal CI/ACK remain required. Canonical composition evidence: `RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-composition.json`; final lifecycle owner: `RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json`. No adoption,Freeze,production,source certification,Job5/6 or2026 access.
 
 Current independently accepted Job4 closure: the sealed W14 final Task, exact successful CI and COMPLETE ACK, fresh independent scientific/control review, and normal10bps CAGR61.15358151573478% meet the Job4 closure predicate. Exact MDD is -31.517852350681375%; actions22229 and5/10/25bps evidence remain research-only. Six complete successors record the single authorized baseline adoption without changing numerical definitions, prior Candidates, lanes, Freeze or dependency truth. The full83-definition frontier and disclosed PIT/source/cost/downside/fill limitations remain in the sealed W14 package. Job4.5 execution-efficiency research is now active under the same outer task; no Job5/6 or promotion is authorized. Evidence: `RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json`.
+
+Job4.5 bounded portfolio-wide batching preregisters four material execution architecture Candidates in complete Portfolio / Execution V39, with all221 prior Candidates, lanes, Freeze and effective dependencies unchanged. V5 remains the unchanged authorized research baseline anchored at V38. New numerical evidence and independent source/model acceptance remain pending; this composition pointer records complete research state and grants no adoption or Job transition. Evidence: `RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-architecture-model.json`.
