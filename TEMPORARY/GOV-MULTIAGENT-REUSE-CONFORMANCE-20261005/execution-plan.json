@@ -134,7 +134,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 4,
+  "version": 5,
   "amendments": [
     {
       "version": 2,
@@ -175,6 +175,18 @@
         "SKILLS/rule_audit/SKILL.md:responsibility_audit"
       ],
       "added": [],
+      "subject_unit_id": null
+    },
+    {
+      "version": 5,
+      "parent_plan_sha256": "1f9c6f571874352637dc12b671da0f3e382c45c56c61e13449b8f9d370ac378d",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "A_DIAG B1 is BACKLOG_ONLY; preserve one non-mainline backlog owner rather than leave a second task-report backlog",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "G_BACKLOG"
+      ],
       "subject_unit_id": null
     }
   ],
@@ -1755,6 +1767,160 @@
         "domain": "metadata",
         "routing_mode": "CHILD"
       }
+    },
+    {
+      "unit_id": "G_BACKLOG",
+      "goal": "Record the single naming-only B1 finding at the canonical non-mainline backlog owner",
+      "task_type": "governance_audit",
+      "reads": [
+        "CENTRAL/OPEN_PROBLEMS.md",
+        "CENTRAL/WORKSPACE_POLICY.md"
+      ],
+      "validates": [],
+      "mutates": [
+        "CENTRAL/OPEN_PROBLEMS.md"
+      ],
+      "reserved": [],
+      "actions": [
+        "GOVERNANCE_SEMANTICS"
+      ],
+      "inputs": {
+        "diagnosis": {
+          "unit": "A_DIAG",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [
+        "CENTRAL/OPEN_PROBLEMS.md"
+      ],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "G_BACKLOG",
+        "parent_task_id": "GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005",
+        "goal": "Record the single naming-only B1 finding at the canonical non-mainline backlog owner",
+        "task_type": "governance_repair",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [
+          "A_DIAG"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:governance_repair",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:governance_repair; governance_risk; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CENTRAL/OPEN_PROBLEMS.md"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "G_BACKLOG",
+            "goal": "Record the single naming-only B1 finding at the canonical non-mainline backlog owner",
+            "task_type": "governance_repair",
+            "dependencies": [
+              "A_DIAG"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "f5fb2fca88b449828436ab7426dd12d6da073066349f1e35bb0f2f20ac6fbec5"
+          },
+          "input_fingerprint": "f5fb2fca88b449828436ab7426dd12d6da073066349f1e35bb0f2f20ac6fbec5",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:governance_repair",
+              "governance_risk"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "CENTRAL/OPEN_PROBLEMS.md",
+          "CENTRAL/WORKSPACE_POLICY.md"
+        ],
+        "shared_state": [
+          "canonical-repository"
+        ],
+        "lineage": "GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005",
+        "domain": "canonical-integration",
+        "routing_mode": "COORDINATOR"
+      }
     }
   ],
   "units_by_id": {
@@ -3334,11 +3500,166 @@
         "domain": "metadata",
         "routing_mode": "CHILD"
       }
+    },
+    "G_BACKLOG": {
+      "unit_id": "G_BACKLOG",
+      "goal": "Record the single naming-only B1 finding at the canonical non-mainline backlog owner",
+      "task_type": "governance_audit",
+      "reads": [
+        "CENTRAL/OPEN_PROBLEMS.md",
+        "CENTRAL/WORKSPACE_POLICY.md"
+      ],
+      "validates": [],
+      "mutates": [
+        "CENTRAL/OPEN_PROBLEMS.md"
+      ],
+      "reserved": [],
+      "actions": [
+        "GOVERNANCE_SEMANTICS"
+      ],
+      "inputs": {
+        "diagnosis": {
+          "unit": "A_DIAG",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [
+        "CENTRAL/OPEN_PROBLEMS.md"
+      ],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "G_BACKLOG",
+        "parent_task_id": "GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005",
+        "goal": "Record the single naming-only B1 finding at the canonical non-mainline backlog owner",
+        "task_type": "governance_repair",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [
+          "A_DIAG"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:governance_repair",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:governance_repair; governance_risk; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CENTRAL/OPEN_PROBLEMS.md"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "G_BACKLOG",
+            "goal": "Record the single naming-only B1 finding at the canonical non-mainline backlog owner",
+            "task_type": "governance_repair",
+            "dependencies": [
+              "A_DIAG"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "f5fb2fca88b449828436ab7426dd12d6da073066349f1e35bb0f2f20ac6fbec5"
+          },
+          "input_fingerprint": "f5fb2fca88b449828436ab7426dd12d6da073066349f1e35bb0f2f20ac6fbec5",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:governance_repair",
+              "governance_risk"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "CENTRAL/OPEN_PROBLEMS.md",
+          "CENTRAL/WORKSPACE_POLICY.md"
+        ],
+        "shared_state": [
+          "canonical-repository"
+        ],
+        "lineage": "GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005",
+        "domain": "canonical-integration",
+        "routing_mode": "COORDINATOR"
+      }
     }
   },
   "order": [
     "A_DIAG",
     "M_FACTS",
+    "G_BACKLOG",
     "G_CORE",
     "G_EVIDENCE",
     "M_ROUTE_PROOF",
@@ -3347,6 +3668,7 @@
     "G_TERMINAL"
   ],
   "scope_paths": [
+    "CENTRAL/OPEN_PROBLEMS.md",
     "RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.formation.json",
     "RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.json",
     "RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.md",
@@ -3370,7 +3692,8 @@
     "tests/test_work_unit_router.py": "IMPLEMENTATION",
     "tools/execution_planner.py": "GOVERNANCE_POLICY_ENFORCEMENT",
     "tools/gov_ai_routing_audit.py": "IMPLEMENTATION",
-    "tools/work_unit_router.py": "IMPLEMENTATION"
+    "tools/work_unit_router.py": "IMPLEMENTATION",
+    "CENTRAL/OPEN_PROBLEMS.md": "GOVERNANCE_POLICY_ENFORCEMENT"
   },
   "skills": [
     "SKILLS/execution-planner/SKILL.md",
@@ -4386,6 +4709,118 @@
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\04\\rollout-2026-10-04T19-37-46-01a106b4-ac34-7aa0-92ac-d4b9d4388910.jsonl",
           "writer_ownership_certified": false
         }
+      },
+      "G_EVIDENCE": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "scientific_events": 0,
+            "scientific_replays": 0,
+            "source_path": "RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.source.json",
+            "formation_path": "RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.formation.json",
+            "sha256": {
+              ".source.json": "97011b2ceec7013e307ec6920bc33567b59c7181c6ff7aa01245ff07b7905d37",
+              ".formation.json": "c7ed784f35d006c5175660e3453620092215c85ccd87341142645a51c2c19c12"
+            }
+          }
+        },
+        "output_fingerprint": "ff298d838a9a0f058e21f754d3250e83aa85b96f1d68f87c7ccb895c892a1851",
+        "consumed_inputs": {
+          "G_CORE": "e60eae7da3ee589a2c8c8783f936f159a5aa9282a9d96c9ed792f19c47370c34",
+          "G_CORE:file:tools/execution_planner.py": "20e6cbc685ab56a42ba548fd7378e3290773d09ecdb341c7a20be67ff79bd145",
+          "G_CORE:file:tools/work_unit_router.py": "ee2e89535f67e49331e99d56d2289140dc8e458de58a53451ef60b7ba3afaed0",
+          "G_CORE:file:tools/gov_ai_routing_audit.py": "44e984c9db448d83d0387db008cf8ad0186f62709ef984bd810a4fe8b020dfd4",
+          "G_CORE:file:tests/test_multiagent_conformance.py": "be6fcfbfab3e50bafb314bb6fcd2671d98fd3177a2632526414bb0f391bef0e9",
+          "G_CORE:file:tests/test_execution_planner.py": "9717db8ba1e93ee92918167c54997a1c0a0f8068e0a95bf627a852203c7d44bd",
+          "G_CORE:file:tests/test_work_unit_router.py": "a8053981f40621fffe51ea8ac9e44ac8aa2c73d59e25ab1946e10e2f20f2ebbb",
+          "G_CORE:file:SKILLS/execution-planner/SKILL.md": "1d4f30d2524a3f822a7f5e85cd8bf7be065fd223501a1c1bd6264eaaa350a26c"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.source.json",
+          "RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.formation.json"
+        ],
+        "skill": "SKILLS/validation/SKILL.md",
+        "plan_version": 4,
+        "material_effects": {
+          "RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.source.json": "97011b2ceec7013e307ec6920bc33567b59c7181c6ff7aa01245ff07b7905d37",
+          "RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.formation.json": "c7ed784f35d006c5175660e3453620092215c85ccd87341142645a51c2c19c12"
+        },
+        "material_text_identities": {
+          "RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.source.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "19ed3a2e195a91fba5e47dcbf399c647545874e19d4eb8055b5cd6676f6cb704"
+          },
+          "RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.formation.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "11f5a221c0bfc40dbcc78ccbeed5f7fb1b5dff2e6cc27073472d7ac3a9cf602d"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "turn_id": "01a10a44-8248-7281-b591-0ff085e58209",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\04\\rollout-2026-10-04T19-37-46-01a106b4-ac34-7aa0-92ac-d4b9d4388910.jsonl",
+          "writer_ownership_certified": false
+        }
+      },
+      "M_ROUTE_PROOF": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "measurements": [
+              {
+                "path": "tools/execution_planner.py",
+                "exists": true,
+                "type": "regular",
+                "bytes": 236352,
+                "sha256": "20e6cbc685ab56a42ba548fd7378e3290773d09ecdb341c7a20be67ff79bd145"
+              },
+              {
+                "path": "tools/work_unit_router.py",
+                "exists": true,
+                "type": "regular",
+                "bytes": 22178,
+                "sha256": "ee2e89535f67e49331e99d56d2289140dc8e458de58a53451ef60b7ba3afaed0"
+              },
+              {
+                "path": "tools/gov_ai_routing_audit.py",
+                "exists": true,
+                "type": "regular",
+                "bytes": 14455,
+                "sha256": "44e984c9db448d83d0387db008cf8ad0186f62709ef984bd810a4fe8b020dfd4"
+              }
+            ]
+          }
+        },
+        "output_fingerprint": "fdd584dbbe5d55111c0a21086e71f478a65eaeecfa8ffb1b016f6072c80dc850",
+        "consumed_inputs": {
+          "core": "e60eae7da3ee589a2c8c8783f936f159a5aa9282a9d96c9ed792f19c47370c34",
+          "core:file:tools/execution_planner.py": "20e6cbc685ab56a42ba548fd7378e3290773d09ecdb341c7a20be67ff79bd145",
+          "core:file:tools/work_unit_router.py": "ee2e89535f67e49331e99d56d2289140dc8e458de58a53451ef60b7ba3afaed0",
+          "core:file:tools/gov_ai_routing_audit.py": "44e984c9db448d83d0387db008cf8ad0186f62709ef984bd810a4fe8b020dfd4"
+        },
+        "runtime_profile": "LUNA_LOW",
+        "mutations": [],
+        "skill": "SKILLS/validation/SKILL.md",
+        "plan_version": 4,
+        "material_effects": {},
+        "material_text_identities": {},
+        "native_runtime": {
+          "model": "gpt-6-luna",
+          "reasoning": "low",
+          "thread_id": "01a1090c-d0da-7c11-936a-b1edc0a333a9",
+          "turn_id": "01a10a65-8710-75d0-9f2c-fc03a4e0708c",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\05\\rollout-2026-10-05T06-33-17-01a1090c-d0da-7c11-936a-b1edc0a333a9.jsonl",
+          "writer_ownership_certified": false,
+          "parent_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "agent_path": "/root/retention_metadata",
+          "unit_id": "M_ROUTE_PROOF",
+          "unit_scope_sha256": "3988a78572e53230aced09d4365827a2b8a9acc5ec312c724d31546eabf18007"
+        }
       }
     },
     "executions": [
@@ -4409,15 +4844,50 @@
           "M_FACTS": "911bc0d88ae9dfbbd77c11ed89e60fedeabaf14f44eb5b51479750e892b135c3",
           "A_DIAG": "508b596836512eb857f186abaa37adeb1fac924a823bd1de232a600513939f6d"
         }
+      },
+      {
+        "unit_id": "G_EVIDENCE",
+        "plan_version": 4,
+        "output_fingerprint": "ff298d838a9a0f058e21f754d3250e83aa85b96f1d68f87c7ccb895c892a1851",
+        "consumed_inputs": {
+          "G_CORE": "e60eae7da3ee589a2c8c8783f936f159a5aa9282a9d96c9ed792f19c47370c34",
+          "G_CORE:file:tools/execution_planner.py": "20e6cbc685ab56a42ba548fd7378e3290773d09ecdb341c7a20be67ff79bd145",
+          "G_CORE:file:tools/work_unit_router.py": "ee2e89535f67e49331e99d56d2289140dc8e458de58a53451ef60b7ba3afaed0",
+          "G_CORE:file:tools/gov_ai_routing_audit.py": "44e984c9db448d83d0387db008cf8ad0186f62709ef984bd810a4fe8b020dfd4",
+          "G_CORE:file:tests/test_multiagent_conformance.py": "be6fcfbfab3e50bafb314bb6fcd2671d98fd3177a2632526414bb0f391bef0e9",
+          "G_CORE:file:tests/test_execution_planner.py": "9717db8ba1e93ee92918167c54997a1c0a0f8068e0a95bf627a852203c7d44bd",
+          "G_CORE:file:tests/test_work_unit_router.py": "a8053981f40621fffe51ea8ac9e44ac8aa2c73d59e25ab1946e10e2f20f2ebbb",
+          "G_CORE:file:SKILLS/execution-planner/SKILL.md": "1d4f30d2524a3f822a7f5e85cd8bf7be065fd223501a1c1bd6264eaaa350a26c"
+        }
+      },
+      {
+        "unit_id": "M_ROUTE_PROOF",
+        "plan_version": 4,
+        "output_fingerprint": "fdd584dbbe5d55111c0a21086e71f478a65eaeecfa8ffb1b016f6072c80dc850",
+        "consumed_inputs": {
+          "core": "e60eae7da3ee589a2c8c8783f936f159a5aa9282a9d96c9ed792f19c47370c34",
+          "core:file:tools/execution_planner.py": "20e6cbc685ab56a42ba548fd7378e3290773d09ecdb341c7a20be67ff79bd145",
+          "core:file:tools/work_unit_router.py": "ee2e89535f67e49331e99d56d2289140dc8e458de58a53451ef60b7ba3afaed0",
+          "core:file:tools/gov_ai_routing_audit.py": "44e984c9db448d83d0387db008cf8ad0186f62709ef984bd810a4fe8b020dfd4"
+        }
       }
     ],
     "reads": {},
-    "artifacts": {},
+    "artifacts": {
+      "GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.source.json": {
+        "path": "RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.source.json",
+        "fingerprint": "e3450fd3440f85dbcaaee8e6af3cbe12e71f01b0f7d07457f86f2d4bac462687"
+      },
+      "GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.formation.json": {
+        "path": "RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.formation.json",
+        "fingerprint": "0e29d09ed07fce2d784e4f2bf89acfb6e69b64458417b22b6c1a50cacbcb3353"
+      }
+    },
     "derivations": {},
     "checks": {},
     "retry_binding": null
   },
-  "plan_sha256": "1f9c6f571874352637dc12b671da0f3e382c45c56c61e13449b8f9d370ac378d",
+  "plan_sha256": "c19544921528ea45b0bb688e8606a9aa6c75a5a71f4e810398da4a74c1164710",
   "routing_facts": {
     "G_CORE": {
       "mode": "COORDINATOR",
@@ -4498,11 +4968,25 @@
       "new_agent_reason": null,
       "baton_pointer": null,
       "shared_state": []
+    },
+    "G_BACKLOG": {
+      "mode": "COORDINATOR",
+      "lineage": "GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005",
+      "domain": "canonical-integration",
+      "handles": [],
+      "new_agent_reason": null,
+      "baton_pointer": null,
+      "shared_state": [
+        "canonical-repository"
+      ]
     }
   },
   "execution_waves": [
     [
       "A_DIAG"
+    ],
+    [
+      "G_BACKLOG"
     ],
     [
       "M_FACTS"
