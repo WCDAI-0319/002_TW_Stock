@@ -154,7 +154,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 11,
+  "version": 13,
   "amendments": [
     {
       "version": 2,
@@ -267,6 +267,28 @@
         "R3_REPLAY_DIRECT_COMPRESSION"
       ],
       "subject_unit_id": null
+    },
+    {
+      "version": 12,
+      "parent_plan_sha256": "2150190dd06689774de73d6e1039bf0b866b0841f220e59d41d10fa83f969174",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Fresh independent source/definition review before new numerical evidence; reuse original review handle without rerunning R0 studies.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "A_R3_SOURCE_DEFINITION_REVIEW"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 13,
+      "parent_plan_sha256": "9694fcc3f90bee77e0399e771f68bd5d8600f785ba165ce7613ec475d0e1a1e3",
+      "kind": "SELECTIVE_INVALIDATION",
+      "reason": "Pre-dispatch binding audit found runner final JSON numpy scalar fidelity correction was missing from the prepared input pin; refresh only that pin, all8 Candidate parameters and45 guard tests unchanged. No numerical replay or independent review dispatched yet.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "R3_BUILD_DIRECT_COMPRESSION"
     }
   ],
   "units": [
@@ -2145,6 +2167,200 @@
         "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
         "domain": "canonical-integration",
         "routing_mode": "COORDINATOR"
+      }
+    },
+    {
+      "unit_id": "A_R3_SOURCE_DEFINITION_REVIEW",
+      "task_type": "optimize",
+      "goal": "Read-only independent review of the exact new frozen-V5 compression source and eight preregistered definitions before numerical replay: actual guarded quantities, cap/15-slot/cash/fees/identity/source/Exit/G clocks, original-proposal validation, once-only state on feasible-band retries, native zero-band disable, rank population truth, full continuous-wallet runner/typed result fidelity and current lightweight prospective versus serious-survivor full-model lifecycle boundary. No alpha/baseline adoption, no replay or canonical mutations.",
+      "reads": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_execution.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
+        "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+        "tests/test_job4_rotation_execution.py",
+        "tests/test_job4_rotation_feasible_band.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+        "CODE/research/job45_execution_compression.py",
+        "CODE/research/job45_execution_compression_study.py",
+        "tests/test_job45_execution_compression.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json"
+      ],
+      "validates": [
+        "CODE/research/job45_execution_compression.py",
+        "CODE/research/job45_execution_compression_study.py",
+        "tests/test_job45_execution_compression.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json"
+      ],
+      "mutates": [],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "R3_BUILD_DIRECT_COMPRESSION": {
+          "unit": "R3_BUILD_DIRECT_COMPRESSION",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [],
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "A_R3_SOURCE_DEFINITION_REVIEW",
+        "parent_task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "goal": "Read-only independent review of the exact new frozen-V5 compression source and eight preregistered definitions before numerical replay: actual guarded quantities, cap/15-slot/cash/fees/identity/source/Exit/G clocks, original-proposal validation, once-only state on feasible-band retries, native zero-band disable, rank population truth, full continuous-wallet runner/typed result fidelity and current lightweight prospective versus serious-survivor full-model lifecycle boundary. No alpha/baseline adoption, no replay or canonical mutations.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "R3_BUILD_DIRECT_COMPRESSION"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a10928-5992-72f1-b8e8-71f8a3468701",
+          "reused": true
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; DETERMINISTIC_FLOOR_FALLBACK",
+        "reused_agent_or_thread": true,
+        "reuse_handle_or_baton_pointer": "01a10928-5992-72f1-b8e8-71f8a3468701",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": false,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "A_R3_SOURCE_DEFINITION_REVIEW",
+            "goal": "Read-only independent review of the exact new frozen-V5 compression source and eight preregistered definitions before numerical replay: actual guarded quantities, cap/15-slot/cash/fees/identity/source/Exit/G clocks, original-proposal validation, once-only state on feasible-band retries, native zero-band disable, rank population truth, full continuous-wallet runner/typed result fidelity and current lightweight prospective versus serious-survivor full-model lifecycle boundary. No alpha/baseline adoption, no replay or canonical mutations.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "R3_BUILD_DIRECT_COMPRESSION"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "6e6cd79c5c53dedd221f5a22cd6d18c06edd10850462435e4dadc00f6aa28334"
+          },
+          "input_fingerprint": "6e6cd79c5c53dedd221f5a22cd6d18c06edd10850462435e4dadc00f6aa28334",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CODE/research/job4_rotation_replay.py",
+          "CODE/research/job4_rotation_execution.py",
+          "CODE/research/job4_rotation_feasible_band.py",
+          "CODE/research/job4_rotation_extended_study.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_metrics.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
+          "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+          "tests/test_job4_rotation_execution.py",
+          "tests/test_job4_rotation_feasible_band.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+          "CODE/research/job45_execution_compression.py",
+          "CODE/research/job45_execution_compression_study.py",
+          "tests/test_job45_execution_compression.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json",
+          "CODE/research/job45_execution_compression.py",
+          "CODE/research/job45_execution_compression_study.py",
+          "tests/test_job45_execution_compression.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json"
+        ],
+        "shared_state": [],
+        "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "domain": "independent-review",
+        "routing_mode": "CHILD"
       }
     }
   ],
@@ -4025,6 +4241,200 @@
         "domain": "canonical-integration",
         "routing_mode": "COORDINATOR"
       }
+    },
+    "A_R3_SOURCE_DEFINITION_REVIEW": {
+      "unit_id": "A_R3_SOURCE_DEFINITION_REVIEW",
+      "task_type": "optimize",
+      "goal": "Read-only independent review of the exact new frozen-V5 compression source and eight preregistered definitions before numerical replay: actual guarded quantities, cap/15-slot/cash/fees/identity/source/Exit/G clocks, original-proposal validation, once-only state on feasible-band retries, native zero-band disable, rank population truth, full continuous-wallet runner/typed result fidelity and current lightweight prospective versus serious-survivor full-model lifecycle boundary. No alpha/baseline adoption, no replay or canonical mutations.",
+      "reads": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_execution.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
+        "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+        "tests/test_job4_rotation_execution.py",
+        "tests/test_job4_rotation_feasible_band.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+        "CODE/research/job45_execution_compression.py",
+        "CODE/research/job45_execution_compression_study.py",
+        "tests/test_job45_execution_compression.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json"
+      ],
+      "validates": [
+        "CODE/research/job45_execution_compression.py",
+        "CODE/research/job45_execution_compression_study.py",
+        "tests/test_job45_execution_compression.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json"
+      ],
+      "mutates": [],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "R3_BUILD_DIRECT_COMPRESSION": {
+          "unit": "R3_BUILD_DIRECT_COMPRESSION",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [],
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "A_R3_SOURCE_DEFINITION_REVIEW",
+        "parent_task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "goal": "Read-only independent review of the exact new frozen-V5 compression source and eight preregistered definitions before numerical replay: actual guarded quantities, cap/15-slot/cash/fees/identity/source/Exit/G clocks, original-proposal validation, once-only state on feasible-band retries, native zero-band disable, rank population truth, full continuous-wallet runner/typed result fidelity and current lightweight prospective versus serious-survivor full-model lifecycle boundary. No alpha/baseline adoption, no replay or canonical mutations.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "R3_BUILD_DIRECT_COMPRESSION"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a10928-5992-72f1-b8e8-71f8a3468701",
+          "reused": true
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; DETERMINISTIC_FLOOR_FALLBACK",
+        "reused_agent_or_thread": true,
+        "reuse_handle_or_baton_pointer": "01a10928-5992-72f1-b8e8-71f8a3468701",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": false,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "A_R3_SOURCE_DEFINITION_REVIEW",
+            "goal": "Read-only independent review of the exact new frozen-V5 compression source and eight preregistered definitions before numerical replay: actual guarded quantities, cap/15-slot/cash/fees/identity/source/Exit/G clocks, original-proposal validation, once-only state on feasible-band retries, native zero-band disable, rank population truth, full continuous-wallet runner/typed result fidelity and current lightweight prospective versus serious-survivor full-model lifecycle boundary. No alpha/baseline adoption, no replay or canonical mutations.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "R3_BUILD_DIRECT_COMPRESSION"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "6e6cd79c5c53dedd221f5a22cd6d18c06edd10850462435e4dadc00f6aa28334"
+          },
+          "input_fingerprint": "6e6cd79c5c53dedd221f5a22cd6d18c06edd10850462435e4dadc00f6aa28334",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CODE/research/job4_rotation_replay.py",
+          "CODE/research/job4_rotation_execution.py",
+          "CODE/research/job4_rotation_feasible_band.py",
+          "CODE/research/job4_rotation_extended_study.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_metrics.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
+          "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+          "tests/test_job4_rotation_execution.py",
+          "tests/test_job4_rotation_feasible_band.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+          "CODE/research/job45_execution_compression.py",
+          "CODE/research/job45_execution_compression_study.py",
+          "tests/test_job45_execution_compression.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json",
+          "CODE/research/job45_execution_compression.py",
+          "CODE/research/job45_execution_compression_study.py",
+          "tests/test_job45_execution_compression.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json"
+        ],
+        "shared_state": [],
+        "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "domain": "independent-review",
+        "routing_mode": "CHILD"
+      }
     }
   },
   "order": [
@@ -4036,6 +4446,7 @@
     "R0_R2_INVENTORY_ATTRIBUTION",
     "A_R0_R2_REVIEW",
     "R3_BUILD_DIRECT_COMPRESSION",
+    "A_R3_SOURCE_DEFINITION_REVIEW",
     "R3_REPLAY_DIRECT_COMPRESSION"
   ],
   "scope_paths": [
@@ -5406,6 +5817,92 @@
           "unit_id": "A_R0_R2_REVIEW",
           "unit_scope_sha256": "eff87f7291c46f9e27cf57b5768c48a103bcd2a1af0573ca39fe3d45953608ab"
         }
+      },
+      "R3_BUILD_DIRECT_COMPRESSION": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "status": "SOURCE_GUARD_VALIDATION_PASS_INDEPENDENT_REVIEW_REMAINS",
+            "tests": 45,
+            "scientific_replays": 0,
+            "preregistered_candidates": 8,
+            "baseline_changes": 0,
+            "evidence": [
+              {
+                "path": "CODE/research/job45_execution_compression.py",
+                "hash_mode": "UTF8_LF",
+                "sha256": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054"
+              },
+              {
+                "path": "CODE/research/job45_execution_compression_study.py",
+                "hash_mode": "UTF8_LF",
+                "sha256": "5568326e4298a5c698264279d65ffd3ff088bb9d9dc3511a0ff101a900f312e1"
+              },
+              {
+                "path": "tests/test_job45_execution_compression.py",
+                "hash_mode": "UTF8_LF",
+                "sha256": "a0f49c79e714db3656d1a171f9776d414bf00b8791d3e3d643468b3a26801efb"
+              },
+              {
+                "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "9c81a60b81e6fabf5b190a2e100b264915ad2bd014cee0f9c751049eb428c639"
+              }
+            ],
+            "native_parent_source_unchanged": true,
+            "zero_band_fallback_disables_compression": true
+          }
+        },
+        "output_fingerprint": "b5420d00e17e4eec497fb5af8bb264ba24c7d009c8743426086038b5d66b02b5",
+        "consumed_inputs": {
+          "R0_R2_INVENTORY_ATTRIBUTION": "27ff27cf4eac35915e59f82e39ac0b1ad8a905e715ada929529ef736e9e5196f",
+          "R0_R2_INVENTORY_ATTRIBUTION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json": "f50b6e5096c6a370097a52e0b43256f93a1084635f6cd0907e224b8aa7cef303",
+          "R0_R2_INVENTORY_ATTRIBUTION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445",
+          "R0_R2_INVENTORY_ATTRIBUTION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json": "53db8a73036b9428d2e66a6122168f5882c61655f2ce3fa56c57354b4b08603a",
+          "A_R0_R2_REVIEW": "f992abbe6d0184f25f2ef1070b90112205ed7ad2c6e022d30651d5245e262c33"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "CODE/research/job45_execution_compression.py",
+          "CODE/research/job45_execution_compression_study.py",
+          "tests/test_job45_execution_compression.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json"
+        ],
+        "skill": "SKILLS/optimize/SKILL.md",
+        "plan_version": 13,
+        "material_effects": {
+          "CODE/research/job45_execution_compression.py": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054",
+          "CODE/research/job45_execution_compression_study.py": "5568326e4298a5c698264279d65ffd3ff088bb9d9dc3511a0ff101a900f312e1",
+          "tests/test_job45_execution_compression.py": "a0f49c79e714db3656d1a171f9776d414bf00b8791d3e3d643468b3a26801efb",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json": "747570fa5d1e18732e8375a564c3aebb9d1bd703c74a6c258fea39a3e24feb7e"
+        },
+        "material_text_identities": {
+          "CODE/research/job45_execution_compression.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054"
+          },
+          "CODE/research/job45_execution_compression_study.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "5568326e4298a5c698264279d65ffd3ff088bb9d9dc3511a0ff101a900f312e1"
+          },
+          "tests/test_job45_execution_compression.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "a0f49c79e714db3656d1a171f9776d414bf00b8791d3e3d643468b3a26801efb"
+          },
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "9c81a60b81e6fabf5b190a2e100b264915ad2bd014cee0f9c751049eb428c639"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "turn_id": "01a10b2b-7595-7893-9485-d97cf990e2f8",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\04\\rollout-2026-10-04T19-37-46-01a106b4-ac34-7aa0-92ac-d4b9d4388910.jsonl",
+          "writer_ownership_certified": false
+        }
       }
     },
     "executions": [
@@ -5475,6 +5972,30 @@
           "R0_R2_INVENTORY_ATTRIBUTION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445",
           "R0_R2_INVENTORY_ATTRIBUTION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json": "53db8a73036b9428d2e66a6122168f5882c61655f2ce3fa56c57354b4b08603a",
           "R0_R2_INVENTORY_ATTRIBUTION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-r2.formation.json": "59f9180bf941f5a111649bdcdbda6d392c63cd58aa5b1cb80d998c48491add1d"
+        }
+      },
+      {
+        "unit_id": "R3_BUILD_DIRECT_COMPRESSION",
+        "plan_version": 11,
+        "output_fingerprint": "e067f172445244b67e868c0fe8830556e0fd6f36655340156f185f559a014ff3",
+        "consumed_inputs": {
+          "R0_R2_INVENTORY_ATTRIBUTION": "27ff27cf4eac35915e59f82e39ac0b1ad8a905e715ada929529ef736e9e5196f",
+          "R0_R2_INVENTORY_ATTRIBUTION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json": "f50b6e5096c6a370097a52e0b43256f93a1084635f6cd0907e224b8aa7cef303",
+          "R0_R2_INVENTORY_ATTRIBUTION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445",
+          "R0_R2_INVENTORY_ATTRIBUTION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json": "53db8a73036b9428d2e66a6122168f5882c61655f2ce3fa56c57354b4b08603a",
+          "A_R0_R2_REVIEW": "f992abbe6d0184f25f2ef1070b90112205ed7ad2c6e022d30651d5245e262c33"
+        }
+      },
+      {
+        "unit_id": "R3_BUILD_DIRECT_COMPRESSION",
+        "plan_version": 13,
+        "output_fingerprint": "b5420d00e17e4eec497fb5af8bb264ba24c7d009c8743426086038b5d66b02b5",
+        "consumed_inputs": {
+          "R0_R2_INVENTORY_ATTRIBUTION": "27ff27cf4eac35915e59f82e39ac0b1ad8a905e715ada929529ef736e9e5196f",
+          "R0_R2_INVENTORY_ATTRIBUTION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json": "f50b6e5096c6a370097a52e0b43256f93a1084635f6cd0907e224b8aa7cef303",
+          "R0_R2_INVENTORY_ATTRIBUTION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445",
+          "R0_R2_INVENTORY_ATTRIBUTION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json": "53db8a73036b9428d2e66a6122168f5882c61655f2ce3fa56c57354b4b08603a",
+          "A_R0_R2_REVIEW": "f992abbe6d0184f25f2ef1070b90112205ed7ad2c6e022d30651d5245e262c33"
         }
       }
     ],
@@ -5618,6 +6139,24 @@
       "shared_state": [
         "canonical-repository"
       ]
+    },
+    "A_R3_SOURCE_DEFINITION_REVIEW": {
+      "mode": "CHILD",
+      "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+      "domain": "independent-review",
+      "handles": [
+        {
+          "handle": "01a10928-5992-72f1-b8e8-71f8a3468701",
+          "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+          "domain": "independent-review",
+          "available": true,
+          "trustworthy": true,
+          "profile": "SOL_XHIGH"
+        }
+      ],
+      "new_agent_reason": null,
+      "baton_pointer": null,
+      "shared_state": []
     }
   },
   "execution_waves": [
@@ -5640,8 +6179,9 @@
       "R3_BUILD_DIRECT_COMPRESSION"
     ],
     [
+      "A_R3_SOURCE_DEFINITION_REVIEW",
       "R3_REPLAY_DIRECT_COMPRESSION"
     ]
   ],
-  "plan_sha256": "2150190dd06689774de73d6e1039bf0b866b0841f220e59d41d10fa83f969174"
+  "plan_sha256": "a3945e2ca864ef4c79d17ea236e39a1f1901792f083326a4d786d1caf0538864"
 }
