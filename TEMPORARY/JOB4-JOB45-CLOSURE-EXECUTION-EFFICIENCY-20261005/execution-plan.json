@@ -9468,6 +9468,115 @@
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\04\\rollout-2026-10-04T19-37-46-01a106b4-ac34-7aa0-92ac-d4b9d4388910.jsonl",
           "writer_ownership_certified": false
         }
+      },
+      "A_R4_SOURCE_ARCHITECTURE_REVIEW": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "status": "PASS",
+            "unresolved_findings": 0,
+            "findings": [],
+            "plan_version": 25,
+            "plan_sha256": "50d6520cf68e2b69f87590755ea1a7be03a31c2de9a93021cb88dd60d3e2bbee",
+            "published_dispatch_commit": "8f0fccc6b21890616ab30d95db0a10179d93e3ee",
+            "closed_findings": [
+              {
+                "id": "R4_ADAPTER_STRING_REPO_FAILURE",
+                "status": "CLOSED",
+                "evidence": "CODE/research/job45_portfolio_batch.py:95 normalizes repo before delegation. The successful string-path regression verifies final R4 material typing, serialized output and factory restoration."
+              }
+            ],
+            "verification": {
+              "fresh_command": "python -B -m unittest tests.test_job45_portfolio_batch.AdapterTests",
+              "fresh_tests": 3,
+              "status": "PASS",
+              "input_pins": "19/19 matched",
+              "bounded_delta_proof": "Removing only Path normalization restores the prior source hash. Removing only the new regression restores the prior test hash. Reverting updated pins, validation count and repair observation restores the prior definition hash.",
+              "unchanged_artifacts": "V39, architecture transaction, formation and trigger retain their exact reviewed hashes.",
+              "root_component": "Updated definition pin matches. Thirteen events, fifteen sources and 312 dispositions remain; actual root and terminal scope remain RUNNING.",
+              "parent_reported_checks": "69 source/guard/adapter checks PASS; not independently rerun.",
+              "scientific_replay": false
+            },
+            "preserved_prior_acceptance": {
+              "policy": "Latest validated targets and accepted metadata; current gross absolute routine delta; continuous cadence and execution age; no stale queue or cumulative preview state.",
+              "native_guards": "Original proposal validates first. Mandatory Exit/G, cash, fees, source clocks and 15-slot constraints remain guarded. Zero-band fallback disables deferral; infeasible deferral returns the original proposal.",
+              "native_fixtures": "Prior two synthetic native retry/year-carry fixtures remain reusable: exact wallet/actions/identity/history, Exit and carry once, successful policy commit once, failed-step state preservation and alias restoration.",
+              "full_model": "All 221 prior candidates, lanes, Freeze, effective dependencies and V38 baseline are unchanged. Four complete V39 material definitions, lineage, events and typed formation coverage remain accepted."
+            },
+            "declined_to_judge": [
+              "Economic benefit and robustness: no R4 numerical replay.",
+              "Acceptable material return loss remains the user's decision.",
+              "Final outcome registration, terminal lifecycle certification and CI/ACK remain pending.",
+              "No adoption, Jev substitution, production/PIT certification or Job45 completion claim."
+            ],
+            "source_hash_mode": "UTF8_LF",
+            "source_bindings": {
+              "CODE/research/job45_portfolio_batch.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "cd20d8e20f2b739025e76f6afac0ffadc4db136aa2823b037ee3bc74b84228d6"
+              },
+              "tests/test_job45_portfolio_batch.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "5212cc3917ad0e84ac8fb4d556cb0132fed5ddfb02baeb04c810b044bf511f3c"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "748b0d2ffce7d84f12e265b0b2a423b4aa796a60b243a033c068c5108e5c4e76"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-trigger-decision.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "1e62b5eedce1641fd6db5a496c1b49541fc6c2ee58858bd83b46642d3204e47f"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-architecture-model.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "4161f2b9b99eebd47ed0b33533d1e4e9c85fe935e369af97a7eaa4d2866d8b61"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4.formation.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "06db4980aaa9caca2694696ead623505a548f82e1dd5ad5c0130f77a12c6947e"
+              },
+              "MODEL/modules/Portfolio_Execution/V39/MODULE_VERSION.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "ae70bf14820612f49d0a4355096d40ca05ac91e66200ebca8275e403414ea1e6"
+              }
+            },
+            "reviewer_thread_id": "01a10928-5992-72f1-b8e8-71f8a3468701",
+            "reviewer_profile": "SOL_XHIGH",
+            "runtime_binding": "Same retained handle without override; parent must bind actual model/effort from this turn's native journal receipt.",
+            "native_receipt": null,
+            "runtime_cost": null
+          }
+        },
+        "output_fingerprint": "d442c86c155fadc5307782ee32b8c0da2df10e9ebff61bdd829f24e86e68ba4e",
+        "consumed_inputs": {
+          "R4_BUILD_PORTFOLIO_BATCH": "192e42126da795fcb3ecbaf74f1219dcb29e00497983f1452c0621fcfdf8f652",
+          "R4_BUILD_PORTFOLIO_BATCH:file:CODE/research/job45_portfolio_batch.py": "cd20d8e20f2b739025e76f6afac0ffadc4db136aa2823b037ee3bc74b84228d6",
+          "R4_BUILD_PORTFOLIO_BATCH:file:tests/test_job45_portfolio_batch.py": "5212cc3917ad0e84ac8fb4d556cb0132fed5ddfb02baeb04c810b044bf511f3c",
+          "R4_BUILD_PORTFOLIO_BATCH:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json": "3127abd8ca1c7000014a11069bbd6e02b7487931d7e612e364b70bee8af993aa",
+          "R4_BUILD_PORTFOLIO_BATCH:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-trigger-decision.json": "3669b5888f1ca45df51c80c6c7fee59c301b6ea9e26d1d167e410e9ce02ef1b8",
+          "R4_BUILD_PORTFOLIO_BATCH:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-architecture-model.json": "43762f2dec4b0b79742abe3ead572ae180d3d2cb6b43e424c08498a1b511297a",
+          "R4_BUILD_PORTFOLIO_BATCH:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4.formation.json": "de1d87b0f6aac483cf4a5ec0b02b6ddbcd501fd04d281b8a83fcd42ec5ad9140",
+          "R4_BUILD_PORTFOLIO_BATCH:file:MODEL/modules/Portfolio_Execution/V39/MODULE_VERSION.json": "1493164b3be47dde468239e99d8a306a25e0b9170a2d4d38a1b327b885772026"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [],
+        "skill": "SKILLS/validation/SKILL.md",
+        "plan_version": 26,
+        "material_effects": {},
+        "material_text_identities": {},
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a10928-5992-72f1-b8e8-71f8a3468701",
+          "turn_id": "01a10c28-9745-7910-9fe6-51db2ae751c6",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\05\\rollout-2026-10-05T07-03-21-01a10928-5992-72f1-b8e8-71f8a3468701.jsonl",
+          "writer_ownership_certified": false,
+          "parent_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "agent_path": "/root/governance_review",
+          "unit_id": "A_R4_SOURCE_ARCHITECTURE_REVIEW",
+          "unit_scope_sha256": "13072059f118ba81b75b9baf18e9465cdbf233381486b2c3ef04c31cbd049008"
+        }
       }
     },
     "executions": [
@@ -9682,6 +9791,21 @@
           "R3_REGISTER_RESEARCH_EVIDENCE:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json": "fcfe6ae19bbb33318e06c2f5ff11108c14a2fa0c3de56788db8015fcaa5c4b95",
           "R3_REGISTER_RESEARCH_EVIDENCE:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3.formation.json": "7b798f3660f2c25a7c4f45a9b0e8b645a12176523c5bd55c70cc75328c7d9486",
           "A_R3_OUTCOME_REGISTRATION_REVIEW": "f030c54c02aab0f9962e2923d3deb7f1f47f38478a853e61d6b80f77cdffa0eb"
+        }
+      },
+      {
+        "unit_id": "A_R4_SOURCE_ARCHITECTURE_REVIEW",
+        "plan_version": 26,
+        "output_fingerprint": "d442c86c155fadc5307782ee32b8c0da2df10e9ebff61bdd829f24e86e68ba4e",
+        "consumed_inputs": {
+          "R4_BUILD_PORTFOLIO_BATCH": "192e42126da795fcb3ecbaf74f1219dcb29e00497983f1452c0621fcfdf8f652",
+          "R4_BUILD_PORTFOLIO_BATCH:file:CODE/research/job45_portfolio_batch.py": "cd20d8e20f2b739025e76f6afac0ffadc4db136aa2823b037ee3bc74b84228d6",
+          "R4_BUILD_PORTFOLIO_BATCH:file:tests/test_job45_portfolio_batch.py": "5212cc3917ad0e84ac8fb4d556cb0132fed5ddfb02baeb04c810b044bf511f3c",
+          "R4_BUILD_PORTFOLIO_BATCH:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json": "3127abd8ca1c7000014a11069bbd6e02b7487931d7e612e364b70bee8af993aa",
+          "R4_BUILD_PORTFOLIO_BATCH:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-trigger-decision.json": "3669b5888f1ca45df51c80c6c7fee59c301b6ea9e26d1d167e410e9ce02ef1b8",
+          "R4_BUILD_PORTFOLIO_BATCH:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-architecture-model.json": "43762f2dec4b0b79742abe3ead572ae180d3d2cb6b43e424c08498a1b511297a",
+          "R4_BUILD_PORTFOLIO_BATCH:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4.formation.json": "de1d87b0f6aac483cf4a5ec0b02b6ddbcd501fd04d281b8a83fcd42ec5ad9140",
+          "R4_BUILD_PORTFOLIO_BATCH:file:MODEL/modules/Portfolio_Execution/V39/MODULE_VERSION.json": "1493164b3be47dde468239e99d8a306a25e0b9170a2d4d38a1b327b885772026"
         }
       }
     ],
