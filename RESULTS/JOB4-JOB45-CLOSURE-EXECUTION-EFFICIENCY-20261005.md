@@ -41,3 +41,14 @@ Four material portfolio synchronization Candidates are preregistered in full Por
 All four cases retain2194 full continuous2017-2025 sessions, eight exact zero-injection annual carries, <=15 holdings,2193 successful policy commits and zero guard failures. Actual independent review passed exact eight artifacts, cash/fees/formal-action reconciliation, native clocks, source pins and fullCandidate coverage. Gross250 improves CAGR by0.11877 percentage points and terminal wealth by0.66527%, saves346 actions(1.5565%) and slightly reduces normalized turnover; raw modeled fees increase0.2072%. This is not an all-cost-axis Pareto improvement.2019 benchmark deficit and strongest2020 dependence remain.
 
 The reviewer identifies a specific nearby budget question. Preregister current-gross200/350NAVbps with maximum5 successful sessions since actual routine execution;198 observed non-bypass epochs are in that gross range. Preserve250 and all prior evidence. No material-loss tolerance or adoption is inferred. MIN150 and two-session cooldown retain distinct serious tradeoffs; V5/B50 cost controls are reused. New5/25bps costs, actual contributor removal and final research-center assessment remain pending. Exact RAW_BYTES CSV index/checkout preservation was verified without changing scientific bytes or rerunning evidence. Task remains RUNNING under the original lock.
+
+## R4 nearby-budget actual acceptance
+
+| Current gross budget | CAGR | Terminal wealth | Actions | MDD |
+| --- | ---: | ---: | ---: | ---: |
+| 200NAVbps,maxwait5 | 61.218462% | 73575456.84 | 22021 | -31.493165% |
+| 350NAVbps,maxwait5 | 61.225707% | 73605217.81 | 21644 | -31.784296% |
+
+Both retain2194 sessions,9years,8exact no-injection annual carries,2193 successful execution-policy commits andzero guard failures. Independent review accepts raw artifacts/source pins, actual gross/latest vector/age/release clocks, native guards/accounting/identity andexisting V40 coverage. Root19events22sources340dispositions pass strict component projection. Gross250 remains the return/wealth robustness priority;350 saves239 more actions and18159.53 modeledfees versus250, with0.046647 CAGRpercentage-point and0.260017%wealth loss plus0.281651pp worseMDD. VersusV5,350 still gains0.072125CAGRpp and0.403522%wealth while saving585actions(2.6317%); its MDD is0.266444pp worse.200 retains a tinyMDD advantage, so no universal dominance is asserted.
+
+The preregistered local-budget question is addressed. No further concrete pre-R5 mechanism is established; final high-value-path judgment remains deferred until robustness. Four seriousfixed priorities are gross250/350,MIN150 andcooldown2. Only new5/25 cost andactual2344 funding-removal cases are planned; normal10 andsealed V5/B50 cost/actualV5 removal controls are reused. No final-center choice, acceptable-loss tolerance, adoption orJob45 completion. Task remains RUNNING.

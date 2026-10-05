@@ -196,6 +196,25 @@
         "identity_key": "coverage_id",
         "materiality_key": "requires_model_version",
         "role": "FORMATION_COVERAGE"
+      },
+      {
+        "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-comparison.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "6ad84b3e5b377d5ae5edf02910317dc58b4b9e0613559e182030bac9d1aef526",
+        "format": "json",
+        "records_pointer": "/records",
+        "identity_key": "source_identity",
+        "materiality_key": "requires_model_version"
+      },
+      {
+        "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-replay.formation.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "1dc9f5a96d803f9fe7861e0e4160625a2b90834e645a0d28d9fd8324815a9d87",
+        "format": "json",
+        "records_pointer": "/records",
+        "identity_key": "coverage_id",
+        "materiality_key": "requires_model_version",
+        "role": "FORMATION_COVERAGE"
       }
     ],
     "source_dispositions": [
@@ -2550,6 +2569,34 @@
         "classification": "MATERIAL_CANDIDATE",
         "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R4_NEARBY_ARCHITECTURE::JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_350::V1",
         "reason": "Exact two new material full definitions or four actual accepted disposition-only transactions. No adoption."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-comparison.json",
+        "source_identity": "R4_CASE_RESULT::JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_200::V1::COST_10",
+        "classification": "MATERIAL_CANDIDATE",
+        "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R4_NEARBY_ARCHITECTURE::JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_200::V1",
+        "reason": "Actual numerical evidence for the already full-snapshot preregistered R4 architecture Candidate; no new definition, adoption or unreported Candidate."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-replay.formation.json",
+        "source_identity": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-comparison.json::R4_CASE_RESULT::JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_200::V1::COST_10",
+        "classification": "MATERIAL_CANDIDATE",
+        "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R4_NEARBY_ARCHITECTURE::JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_200::V1",
+        "reason": "Actual numerical evidence for the already full-snapshot preregistered R4 architecture Candidate; no new definition, adoption or unreported Candidate."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-comparison.json",
+        "source_identity": "R4_CASE_RESULT::JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_350::V1::COST_10",
+        "classification": "MATERIAL_CANDIDATE",
+        "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R4_NEARBY_ARCHITECTURE::JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_350::V1",
+        "reason": "Actual numerical evidence for the already full-snapshot preregistered R4 architecture Candidate; no new definition, adoption or unreported Candidate."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-replay.formation.json",
+        "source_identity": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-comparison.json::R4_CASE_RESULT::JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_350::V1::COST_10",
+        "classification": "MATERIAL_CANDIDATE",
+        "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R4_NEARBY_ARCHITECTURE::JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_350::V1",
+        "reason": "Actual numerical evidence for the already full-snapshot preregistered R4 architecture Candidate; no new definition, adoption or unreported Candidate."
       }
     ],
     "events": [
@@ -4186,7 +4233,9 @@
       "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-replay.formation.json",
       "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-definition.json",
       "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-model.json",
-      "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget.formation.json"
+      "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget.formation.json",
+      "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-comparison.json",
+      "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-replay.formation.json"
     ],
     "research_baseline_authorizations": [
       {
@@ -4201,7 +4250,7 @@
       }
     ]
   },
-  "phase": "JOB45_R4_NEARBY_SOURCE_ACCEPTED_NUMERICS_PENDING",
+  "phase": "JOB45_R5_FIXED_SURVIVOR_PREREGISTRATION_PENDING",
   "uses_2026_outcomes": false,
   "freeze_authorized": false,
   "production_authorized": false,
@@ -6415,7 +6464,7 @@
     "scientific_acceptance_pending": true
   },
   "r4_remaining_specific_question": {
-    "status": "PREREGISTRATION_PENDING",
+    "status": "ADDRESSED_ACTUAL_TWO_CASES_INDEPENDENT_PASS",
     "source": "A_R4_OUTCOME_COVERAGE_REVIEW actual native PASS",
     "budgets_nav_bps": [
       200,
@@ -6423,7 +6472,9 @@
     ],
     "max_wait_sessions": 5,
     "reason": "One lower and one higher budget around accepted250;198 non-bypass epochs observed with current gross200-350bps. Frozen V5 alpha/guards; no combined wrapper or broad search.",
-    "adoption": false
+    "adoption": false,
+    "evidence": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-comparison.json",
+    "remaining_path_judgment": "Deferred until fixed-survivor cost/removal; no Job45 closure certificate."
   },
   "actual_independent_reviews": {
     "A_R4_NEARBY_SOURCE_MODEL_REVIEW": {
@@ -6596,6 +6647,264 @@
         "unit_scope_sha256": "71ffc02c33f5d7039897b4cc352a3c50aa4c15746d51888f15fb574ad5380189"
       },
       "adoption": false
+    },
+    "A_R4_NEARBY_OUTCOME_REVIEW": {
+      "actual_native_report": {
+        "task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "unit_id": "A_R4_NEARBY_OUTCOME_REVIEW",
+        "state": "DONE",
+        "result": {
+          "status": "PASS",
+          "unresolved_findings": 0,
+          "findings": [],
+          "plan_version": 33,
+          "plan_sha256": "26b615890f79764ddefac0df4783e77f238384eb5e46e3c6abe3b5f0a5873503",
+          "published_upstream_commit": "02b3b346b3a36c24175ce153920f94414f2ea1a4",
+          "reviewer": {
+            "native_thread_id": "01a10928-5992-72f1-b8e8-71f8a3468701",
+            "selected_profile": "SOL_XHIGH",
+            "native_receipt": null,
+            "receipt_binding_owner": "Parent attaches the actual native journal receipt.",
+            "runtime_cost": null
+          },
+          "manual_scope": {
+            "artifact_integrity": {
+              "status": "PASS",
+              "fresh_RAW_BYTES_hashes_schemas_and_streamed_row_counts_matched": 8,
+              "fresh_input_pins_matched": 22,
+              "report_and_formation_JSON_finite": true
+            },
+            "calendar_native_and_accounting": {
+              "status": "PASS",
+              "cases": 2,
+              "sessions_per_case": 2194,
+              "calendar": "Identical continuous 2017-01-03 through 2025-12-31 sequence",
+              "preserved_no_injection_carries_per_case": 8,
+              "external_cash_injections": 0,
+              "maximum_holdings": 15,
+              "maximum_open_G_excess": 5.551115123125783e-16,
+              "formal_actions": {
+                "GROSS_ROUTINE_DELTA_200": 22021,
+                "GROSS_ROUTINE_DELTA_350": 21644
+              },
+              "raw_event_rows": {
+                "GROSS_ROUTINE_DELTA_200": 22095,
+                "GROSS_ROUTINE_DELTA_350": 21716
+              },
+              "observations": [
+                "Formal counts group native lot exits separately from seam orders; all raw fees and turnover remain included.",
+                "Daily and summary NAV, CAGR, MDD, fees, turnover and annual results reconcile.",
+                "All four attribution grains reconcile net PNL; maximum daily attribution residual is below 3.074e-8.",
+                "Accepted identities and source hashes are valid, source clocks are ordered, and all 336 promotion identities retain their accepted/native owners.",
+                "Initialization is a cash-only row; execution-phase fields are checked on the subsequent 2193 sessions."
+              ]
+            },
+            "actual_budget_clock_and_guards": {
+              "status": "PASS",
+              "diagnostic_rows_checked": 4386,
+              "successful_policy_commits_per_case": 2193,
+              "maximum_reconstructed_gross_error_bps": 7.275957614183426e-12,
+              "protected_target_changes": 0,
+              "observations": [
+                "Every previous actual execution epoch, age and threshold/max-wait release matches actual discretionary orders.",
+                "No-order evaluations do not reset the execution clock.",
+                "Current absolute gross delta reconstructs from the latest vector; no cumulative preview delta is used.",
+                "Original proposal validation, mandatory-event preservation and latest-target-only flags hold.",
+                "Deferred discretionary weights equal current weights; protected targets remain original.",
+                "Native zero-band fallback disables deferral."
+              ]
+            },
+            "typed_source_and_model_coverage": {
+              "status": "PASS",
+              "completed_metric_records": 2,
+              "formation_records": 2,
+              "matching_result_and_formation_dispositions": 4,
+              "existing_V40_events_consumed": 2,
+              "new_candidate_formations": 0,
+              "baseline_changes": 0,
+              "root_events": 19,
+              "root_sources": 22,
+              "root_dispositions": 340,
+              "observations": [
+                "Each metric reference exists and each Candidate has one exact V40 primary definition owner.",
+                "Result, formation, disposition and existing event identities agree with the preregistered parameters.",
+                "V40 and accepted source definitions remain unchanged.",
+                "Task/scope remain RUNNING, current Job is JOB4_5 and job45_complete is false.",
+                "The exact five-field current plan reference agrees with the published v33 transport; it creates no scientific authority."
+              ]
+            }
+          },
+          "economic_assessment": {
+            "gross250": {
+              "judgment": "Retain as the gross-family return/wealth robustness priority.",
+              "normal10_cagr": 0.6127235340133992,
+              "terminal_wealth": 73797102.72919932,
+              "actions": 21883,
+              "mdd": -0.31502645128040585,
+              "fees": 7460511.859937738,
+              "normalized_annual_turnover": 50.88726105129743,
+              "replacement_actions": 1278
+            },
+            "gross350": {
+              "judgment": "Retain as a distinct gross-family efficiency/churn robustness priority, with its worse downside explicit.",
+              "normal10_cagr": 0.6122570665472507,
+              "terminal_wealth": 73605217.81139486,
+              "actions": 21644,
+              "mdd": -0.31784296499735143,
+              "fees": 7442352.328353952,
+              "normalized_annual_turnover": 50.81758765991892,
+              "replacement_actions": 1247,
+              "versus_gross250": {
+                "actions_saved": 239,
+                "fees_change": -18159.53158378601,
+                "normalized_turnover_change": -0.06967339137850814,
+                "cagr_change_percentage_points": -0.04664674661485346,
+                "wealth_change_percent": -0.2600168715411355,
+                "mdd_change_percentage_points": -0.2816513716945579
+              },
+              "versus_V5": {
+                "actions_saved": 585,
+                "actions_saved_percent": 2.631697332313643,
+                "cagr_change_percentage_points": 0.07212513899028661,
+                "wealth_change_percent": 0.4035216212592063,
+                "fees_change": -2733.223468378186,
+                "mdd_change_percentage_points": -0.26644414905376834
+              }
+            },
+            "gross200": {
+              "judgment": "Preserve as a measured nearby anchor; lower priority for additional robustness.",
+              "normal10_cagr": 0.612184621551142,
+              "terminal_wealth": 73575456.83612849,
+              "actions": 22021,
+              "mdd": -0.31493164839913834,
+              "fees": 7466043.058423136,
+              "normalized_annual_turnover": 50.95950208597529,
+              "replacement_actions": 1290,
+              "qualification": "Gross250 improves its return, wealth, actions, fees, normalized turnover and replacement count. Gross200 retains a 0.0094802881 percentage-point MDD advantage, so universal dominance is not claimed."
+            },
+            "serious_survivor_priorities": [
+              "Gross250 and gross350 both justify fixed new5/25bps and actual contributor-removal measurements.",
+              "MINIMUM_DELTA_150 remains the useful larger action-reduction tradeoff.",
+              "ROUTINE_COOLDOWN_2 remains the useful downside/turnover tradeoff.",
+              "Retain sealed B50 as the existing low-action comparator and reuse unchanged V5/B50 cost evidence."
+            ],
+            "limitations": [
+              "Both nearby cases retain the 2019 benchmark deficit and strongest year2020.",
+              "Largest actual net contributor remains2344; removal_replay_performed is false.",
+              "Strongest-year exclusion and attribution subtraction remain diagnostic.",
+              "Normal10 improvements do not establish high-cost, contributor-removal or production robustness.",
+              "No acceptable-loss threshold, final three-center selection or baseline adoption is inferred."
+            ],
+            "V5_mdd_preserved": -0.31517852350681375
+          },
+          "remaining_path_assessment": {
+            "specific_nearby_question": "Addressed by actual preregistered200/350 outcomes alongside sealed100/250.",
+            "additional_pre_R5_path": "No additional concrete mechanism is established by current evidence that warrants displacing fixed-survivor robustness.",
+            "reason": "The immediate aggregate-budget question now has measured return/downside/efficiency tradeoffs. Further threshold, wait-clock or combined-wrapper searches would presently be speculative; mandatory Exit/G and already-netted routine seams remain protected.",
+            "next_required_work": "Measure fixed gross250/gross350, MIN150 and cooldown2 at new5/25bps and actual2344 removal. Preserve normal10 artifacts and use matched intervention controls, reusing exact sealed controls where available.",
+            "closure_boundary": "Defer the final no-remaining-high-value-path judgment until robustness is reviewed. This acceptance does not certify Job4.5 closure or exhaustive parameter coverage."
+          },
+          "reused_acceptance": "Accepted native/source/V40 semantics, original four R4 outcomes and historical R3 evidence remain reusable. No old tests, source replay or economic rerun occurred.",
+          "declined_to_judge": [
+            {
+              "claim": "New5/25bps or actual contributor-removal outcomes",
+              "reason": "Not yet measured for the selected new survivors."
+            },
+            {
+              "claim": "Acceptable economic loss, final centers or adoption",
+              "reason": "Reserved decisions requiring robustness and explicit economic assessment."
+            },
+            {
+              "claim": "PIT certification, production fills/capacity, Freeze, Jev or terminal CI/ACK",
+              "reason": "Outside this bounded outcome review; inherited qualifications remain."
+            }
+          ],
+          "source_bindings": {
+            "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-comparison.json": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "6ad84b3e5b377d5ae5edf02910317dc58b4b9e0613559e182030bac9d1aef526"
+            },
+            "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-replay.formation.json": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "1dc9f5a96d803f9fe7861e0e4160625a2b90834e645a0d28d9fd8324815a9d87"
+            },
+            "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-definition.json": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "34b0d6fee8705a470b4d1400326372468dbd592c91bc7ec2e4b16ebfaac48187"
+            },
+            "MODEL/modules/Portfolio_Execution/V40/MODULE_VERSION.json": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "9991e0e1b9e3a28d5c375f7a751978cf3bf1feb2843fca1de6d01f2e88c1a5a4"
+            },
+            "CODE/research/job45_portfolio_batch.py": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "cd20d8e20f2b739025e76f6afac0ffadc4db136aa2823b037ee3bc74b84228d6"
+            },
+            "tests/test_job45_portfolio_batch.py": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "5212cc3917ad0e84ac8fb4d556cb0132fed5ddfb02baeb04c810b044bf511f3c"
+            },
+            "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "4400834555c056cad6969b62717d7b9f1c7b088911cba0910b7ea89dba1b8823"
+            },
+            "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "29e83bfdbb2224bfa880ca6f88b53d9297cb3363b988e442de68862b783d0ba0"
+            },
+            "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445"
+            },
+            "DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/daily.csv.gz": {
+              "hash_mode": "RAW_BYTES",
+              "sha256": "ec017a1e9a434576f2fc133a9533a4b36f147cb8bfba125d7179d826f8475c1d"
+            },
+            "DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/actions.csv.gz": {
+              "hash_mode": "RAW_BYTES",
+              "sha256": "af6765b53a053d045081dbaaf0a469557a146b976ba7c9cfa58f2e02613dc597"
+            },
+            "DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/attribution.csv.gz": {
+              "hash_mode": "RAW_BYTES",
+              "sha256": "02a749d55b19b91b50ee0dcbf4670648c7d76d7c70da0bad42264cf8fd2812f0"
+            },
+            "DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/accepted.csv.gz": {
+              "hash_mode": "RAW_BYTES",
+              "sha256": "4709aa599d8f3372f96151fb892bcaf896f69a3bf803cbd474e6fe353fce0db5"
+            },
+            "DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/summary.csv": {
+              "hash_mode": "RAW_BYTES",
+              "sha256": "55de6dc38139cd3d0428bc4bb13deeb8d200a141a8009e22617b0928ac0d6e32"
+            },
+            "DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/annual.csv": {
+              "hash_mode": "RAW_BYTES",
+              "sha256": "1f3a9c35f30643c9e4b68a395944bf7670b8b927dcdf0d2ac3716235a29e310e"
+            },
+            "DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/promotions.csv.gz": {
+              "hash_mode": "RAW_BYTES",
+              "sha256": "62280ae0b6a5951af5cb82afabff997722b49a4e28c524b8a0623aaed303c769"
+            },
+            "DATA/derived/job45_execution_efficiency_20261005/r4_nearby_budget/pre_seam_diagnostics.csv.gz": {
+              "hash_mode": "RAW_BYTES",
+              "sha256": "a533b2685f136bd528dfef41e27fc0257aca11672bf2a9bce67c6014caac80e0"
+            }
+          }
+        }
+      },
+      "native_runtime": {
+        "model": "gpt-6.1-sol",
+        "reasoning": "xhigh",
+        "thread_id": "01a10928-5992-72f1-b8e8-71f8a3468701",
+        "turn_id": "01a10c6b-5cce-7661-90ca-2d1a153e329d",
+        "source": "NATIVE_TURN_CONTEXT",
+        "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\05\\rollout-2026-10-05T07-03-21-01a10928-5992-72f1-b8e8-71f8a3468701.jsonl",
+        "writer_ownership_certified": false,
+        "parent_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+        "agent_path": "/root/governance_review",
+        "unit_id": "A_R4_NEARBY_OUTCOME_REVIEW",
+        "unit_scope_sha256": "f2a2e885d38c6aba5f045f61c54e47b03a2f635e83094f6a0d5dffdcb470a32e"
+      },
+      "adoption": false
     }
   },
   "r4_committed_artifact_proof": {
@@ -6668,5 +6977,79 @@
       }
     ],
     "committed_raw_bytes_exact": true
+  },
+  "current_execution_plan_reference": {
+    "execution_plan_path": "TEMPORARY/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/execution-plan.json",
+    "execution_plan_blob": "ecb76a24b9385a925f547116a7f8b06d96b3d857",
+    "execution_plan_version": "41",
+    "execution_plan_sha256": "f66432e92405abf99b019127a6624a4ad061ff731042fc25d040a67ce920db75",
+    "execution_plan_dispatch_commit": "7a05924e0edf0d1e4d97dbfd5800bf7845006d6c"
+  },
+  "r4_nearby_replay_activity": {
+    "state": "DONE",
+    "completed_cases": 2,
+    "compared_cases": 2,
+    "report": {
+      "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-comparison.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "6ad84b3e5b377d5ae5edf02910317dc58b4b9e0613559e182030bac9d1aef526"
+    },
+    "scientific_acceptance": true
+  },
+  "r4_nearby_actual_component_check": {
+    "status": "PASS",
+    "scope": "Two actual full-calendar continuous-wallet R4 outcomes and execution-clock reconciliation; no economic adoption or PIT certification",
+    "cases": [
+      {
+        "candidate_id": "JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_200::V1",
+        "same_chain_cagr": 0.612184621551142,
+        "terminal_wealth": 73575456.83612849,
+        "mdd": -0.31493164839913834,
+        "actions": 22021,
+        "fees": 7466043.058423136,
+        "turnover": 7466043058.423136,
+        "normalized_turnover": 50.95950208597529,
+        "replacement_actions": 1290,
+        "strongest_year": 2020,
+        "strongest_year_excluded_cagr": 0.45145487010540286,
+        "annual_benchmark_deficit_years": [
+          2019
+        ],
+        "compression_diagnostics": {
+          "successful_policy_commits": 2193,
+          "exact_unchanged_target_sessions": 66,
+          "target_rows_suppressed": 1367,
+          "fallback_sessions": 355,
+          "feasibility_bypass_sessions": 0
+        }
+      },
+      {
+        "candidate_id": "JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_350::V1",
+        "same_chain_cagr": 0.6122570665472507,
+        "terminal_wealth": 73605217.81139486,
+        "mdd": -0.31784296499735143,
+        "actions": 21644,
+        "fees": 7442352.328353952,
+        "turnover": 7442352328.353952,
+        "normalized_turnover": 50.81758765991892,
+        "replacement_actions": 1247,
+        "strongest_year": 2020,
+        "strongest_year_excluded_cagr": 0.4513585905026454,
+        "annual_benchmark_deficit_years": [
+          2019
+        ],
+        "compression_diagnostics": {
+          "successful_policy_commits": 2193,
+          "exact_unchanged_target_sessions": 66,
+          "target_rows_suppressed": 3188,
+          "fallback_sessions": 374,
+          "feasibility_bypass_sessions": 0
+        }
+      }
+    ],
+    "sessions_per_case": 2194,
+    "annual_carries_per_case": 8,
+    "policy_commits_per_case": 2193,
+    "scientific_acceptance_pending": true
   }
 }
