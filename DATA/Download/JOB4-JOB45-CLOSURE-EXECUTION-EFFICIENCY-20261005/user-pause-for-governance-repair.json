@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "kind": "USER_EXPLICIT_PAUSE_AND_GOVERNANCE_REPAIR_HANDOFF",
+  "task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+  "current_input_blob": "11a9d73bd127a318199c5412848a410c2a8c3033",
+  "original_lock_commit": "f23983b03b58ac417c6e35815ec7c3b295f8706d",
+  "pause_checkpoint_main": "321165a18cf10189e4553d80f94798028f47c13e",
+  "pause_plan_version": 62,
+  "pause_plan_sha256": "5b8905b9aefd60443cdc308f01c9875690f0f403842eda8d39f80259838c0acb",
+  "user_authority": {
+    "source": "DIRECT_USER_MESSAGE",
+    "original_user_message": "先檢討一下為何這麼久 overdo在哪 為何發生 job4不是修過一包overdo嗎 然後我要把檢討原因和上面ai分流判斷 和jev 先排下去 修完再回來做剩下的"
+  },
+  "current_task_disposition": {
+    "execute_additional_research": false,
+    "preserve_all_committed_progress": true,
+    "preserve_untracked_pause_outputs": true,
+    "requested_terminal_status": "BLOCKED",
+    "blocker_class": "USER_PAUSED_FOR_GOVERNANCE_EFFICIENCY_REPAIR",
+    "terminalize_only": true,
+    "do_not_mark_job45_complete": true,
+    "do_not_select_r6_r7_centers": true,
+    "do_not_run_new_replays": true
+  },
+  "postmortem_facts": {
+    "job4_prior_governance_fixed": [
+      "ordinary research Candidate records can remain lightweight instead of forcing Module Version lifecycle",
+      "Unit/Milestone/Terminal validation layers and exact PASS receipt reuse",
+      "terminal package verifies sealed ledger without replanning"
+    ],
+    "job45_observed_overdo": {
+      "plan_version": 62,
+      "amendments": 61,
+      "work_units": 42,
+      "review_units": 18,
+      "execution_waves": 37,
+      "execution_records": 51,
+      "runtime_level_distribution": {
+        "LEVEL_1": 1,
+        "LEVEL_4": 41
+      },
+      "jev_state": "CREDENTIALS_UNAVAILABLE"
+    },
+    "root_causes": [
+      "The earlier simplification reduced Candidate lifecycle and terminal-CI duplication but did not constrain Planner milestone decomposition or dynamic-branch proliferation.",
+      "Planner can turn each source-definition, replay, evidence-registration, coverage and reviewer request into separate units; no materiality/aggregation budget prevents same-phase review chains.",
+      "Independent reviewer reuse reduced context duplication but not the number of XHigh review turns.",
+      "execution_planner maps optimize to hard_causal and validation to pit_semantics, and broad MODEL/DATA actions can force pit_semantics, causing nearly all units to LEVEL_4.",
+      "Jev is not active because the adapter sees no TYPESAFE_API_KEY/JEV_API_KEY in the execution process environment; deterministic fallback therefore cannot provide path triage."
+    ]
+  },
+  "next_governance_task": {
+    "proposed_task_id": "GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006",
+    "mainline_job": "JOB4_5",
+    "authority_mode": "GOVERNANCE_REOPEN",
+    "purpose": "Repair Planner over-decomposition, runtime capability classification and real Jev activation before resuming the paused Job4.5 research.",
+    "required_work": [
+      "Add materiality/aggregation rules so same-phase source/replay/registration/coverage work is batched and independent review occurs at milestone boundaries, not automatically after every micro-step.",
+      "Keep lightweight research Candidates lightweight until a serious-survivor/material-architecture threshold actually requires full MODEL lifecycle; do not preregister full Module Versions merely to run an exploratory cell when a research definition suffices.",
+      "Add a bounded dynamic-branch/review budget and require explicit evidence that a new branch can change the current Pareto/closure decision; otherwise absorb it into the current milestone or backlog it.",
+      "Change runtime classification from coarse project task_type mapping to actual work-unit capability. Fixed replay/metrics and deterministic coverage should route lower; ordinary bounded research/implementation should use LEVEL_3; reserve LEVEL_4 for actual PIT semantics, hard causal, architecture, cross-module/high-conflict work.",
+      "Add representative routing regressions proving L2/L3 are used and unjustified LEVEL_4 escalation fails.",
+      "Activate Jev safely through execution-process environment injection without committing or logging secrets; never place credential values in repo evidence.",
+      "Run a real Jev smoke test and at least one real MULTI_PATH_NEXT_ACTION or CANDIDATE_TRIAGE checkpoint with jev_invoked=true, typed ranked choices and deterministic guard verification.",
+      "Preserve deterministic fallback when Jev is unavailable; Jev remains advisory and cannot grant authority.",
+      "Add end-to-end Planner regression using a Job4.5-like fixture proving materially fewer units/reviews/waves than the current 42/18/37 pattern for equivalent phased research, without weakening required terminal verification."
+    ],
+    "acceptance": [
+      "No new Planner/controller/checker framework; simplify the existing Planner/router/Jev seams.",
+      "A same-phase research batch no longer expands mechanically into build->review->replay->coverage->review unless distinct material risk requires it.",
+      "Actual native runtime evidence demonstrates at least L1/L2/L3/L4 where justified by representative fixtures; no ratio target, but no coarse all-XHigh classification.",
+      "Jev capability is actually INVOKED when a configured credential is safely available; if no safe credential exists, the task must stop with one exact environment setup requirement rather than claiming Jev fixed.",
+      "Paused Job4.5 scientific results and V5 baseline are not changed or replayed.",
+      "After governance terminal COMPLETE/ACK, reopen the paused Job4.5 task from its durable checkpoint and finish only remaining work."
+    ]
+  }
+}
