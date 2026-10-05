@@ -36,5 +36,27 @@
   },
   "no_new_top_level_task": true,
   "no_second_preflight": true,
-  "no_retry_budget_reset": true
+  "no_retry_budget_reset": true,
+  "consumption": {
+    "count": 1,
+    "original_authorization_blob": "80ce09436e2745d0fc0014a0c8e9c8d625883229",
+    "original_lock_commit": "f23983b03b58ac417c6e35815ec7c3b295f8706d",
+    "expected_dispatch_head": "a13eeca74e4b0e2d3840e8ce20721111e354e3d8",
+    "main_checkpoint": "c7067fdd4eb62b85048ae34da3d079335505be0d",
+    "reported_proposed_patch_sha256": "374785c64f61da0738446ea48c310e40fcd2f2518132dee61d2ad06cb6b5d311",
+    "source_delta_sha256": "73b23289fa188ced3a8e66eff7fc7313d7ae1ac8fe1dc5940bb7f703f939e4a7",
+    "source_delta_hash_mode": "GIT_DIFF_BINARY_RAW_V1",
+    "changed_main_paths": [
+      "tests/test_execution_planner.py",
+      "tools/execution_planner.py"
+    ],
+    "source_before_git_blobs": {
+      "tests/test_execution_planner.py": "475389edc8941ec9b74e133e68d9dcf7a68c8552",
+      "tools/execution_planner.py": "e1dbc670fcbcd4cd61fb974fa432f3e037d2d953"
+    },
+    "source_after_git_blobs": {
+      "tests/test_execution_planner.py": "90eff1b66d4484f9b0b251ee0b1c9ccc25d8552b",
+      "tools/execution_planner.py": "ccfc81c7924d6d9da68f2a9bd0d14d761bcab6f2"
+    }
+  }
 }
