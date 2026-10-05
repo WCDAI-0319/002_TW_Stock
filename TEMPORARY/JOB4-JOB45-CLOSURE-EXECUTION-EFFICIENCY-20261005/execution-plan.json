@@ -154,7 +154,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 22,
+  "version": 23,
   "amendments": [
     {
       "version": 2,
@@ -389,6 +389,16 @@
         "R4_REPLAY_PORTFOLIO_BATCH"
       ],
       "subject_unit_id": null
+    },
+    {
+      "version": 23,
+      "parent_plan_sha256": "d9d0409928dda4d55789d3f186098b0b2dfcf43a4b34b8c866ff946da48de5f9",
+      "kind": "SELECTIVE_INVALIDATION",
+      "reason": "Original canonical LATEST owner records the complete bounded Job45V39 research composition. G closure output and immutableV38 baseline projection remain unchanged; only exact LATEST bytes change. Recompute actual consumers without claiming output-equivalent reads.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "G_CLOSURE"
     }
   ],
   "units": [
@@ -7977,7 +7987,7 @@
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.formation.json"
         ],
         "skill": "SKILLS/validation/SKILL.md",
-        "plan_version": 4,
+        "plan_version": 23,
         "material_effects": {
           "MODEL/modules/Select/V17/MODULE_VERSION.json": "be8121cf50428345c72b91847ba4cbeefa28bce62d689bffcf68285cf0538746",
           "MODEL/modules/Entry/V20/MODULE_VERSION.json": "59dd567b1fd2f45ab873b29de0dc8dbdb7911dd9118a3a2cf22ad5c3004c0b5a",
@@ -7985,7 +7995,7 @@
           "MODEL/modules/Allocation_M/V34/MODULE_VERSION.json": "8e84ff26dca6c34f2cff56e1a0efe8af7b62f65467e9e989427af680e260a245",
           "MODEL/modules/Sizing/V23/MODULE_VERSION.json": "b22a953cc9692577a55df5d3cf5874937e61f878815df9f9a9c232349331a794",
           "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d",
-          "MODEL/LATEST_MODEL.md": "327a18199ec319ca165a70fcd963df9aef932d54e7e9e7798376586bf1f49961",
+          "MODEL/LATEST_MODEL.md": "0210da1a4461f9b764f2ce2b74bdaed8986a7714e59aa76276a8a7e8d61b0aa9",
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json": "4ed12510d102242942750869ae77b3b4f5ff4fd14a0119cdae75b9e63213683c",
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.source.json": "609a0bdaa04a9458715a0f0f96d69e13b48b7cfff85c8ffcf0c8cea9e14b6f42",
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.formation.json": "3f2f73a17b0e347592e9b64341e5ff27a99ddb20f50b42376abbb0214ed13a44"
@@ -8017,7 +8027,7 @@
           },
           "MODEL/LATEST_MODEL.md": {
             "hash_mode": "UTF8_LF",
-            "sha256": "327a18199ec319ca165a70fcd963df9aef932d54e7e9e7798376586bf1f49961"
+            "sha256": "8eb2147abccdc4785c5fc1c603b4861d86ca9a159db8481a4d54499b60b9e524"
           },
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json": {
             "hash_mode": "UTF8_LF",
@@ -8932,6 +8942,154 @@
           "unit_id": "A_R3_OUTCOME_REGISTRATION_REVIEW",
           "unit_scope_sha256": "6f602d9cc8808f6c193f0cbc9d835dc17837b3c860108c5590ffd4896f46fe15"
         }
+      },
+      "R4_BUILD_PORTFOLIO_BATCH": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "status": "SOURCE_FULL_ARCHITECTURE_COMPONENT_PASS_INDEPENDENT_REVIEW_REMAINS",
+            "preregistered_material_architecture_candidates": 4,
+            "scientific_replays": 0,
+            "source_regressions": 68,
+            "model_full_regressions": 70,
+            "model_lifecycle_cutover": "PASS",
+            "model_dependencies": "PASS",
+            "model_candidate_references": "PASS",
+            "model_reference_ownership": "PASS",
+            "strict_lifecycle_projection": {
+              "status": "COMPONENT_PROJECTION_PASS",
+              "events": 13,
+              "sources": 15,
+              "dispositions": 312,
+              "snapshot": {
+                "path": "MODEL/modules/Portfolio_Execution/V39/MODULE_VERSION.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "ae70bf14820612f49d0a4355096d40ca05ac91e66200ebca8275e403414ea1e6"
+              },
+              "old_candidates_unchanged": 221,
+              "outer_task_status": "RUNNING",
+              "replan": {
+                "version": 23,
+                "parent_plan_sha256": "d9d0409928dda4d55789d3f186098b0b2dfcf43a4b34b8c866ff946da48de5f9",
+                "kind": "SELECTIVE_INVALIDATION",
+                "reason": "Original canonical LATEST owner records the complete bounded Job45V39 research composition. G closure output and immutableV38 baseline projection remain unchanged; only exact LATEST bytes change. Recompute actual consumers without claiming output-equivalent reads.",
+                "invalidated": [],
+                "invalidated_checks": [],
+                "added": [],
+                "subject_unit_id": "G_CLOSURE"
+              }
+            },
+            "evidence": [
+              {
+                "path": "CODE/research/job45_portfolio_batch.py",
+                "hash_mode": "UTF8_LF",
+                "sha256": "ca6a6fe944cc3a24045ea3c5759d31139ad4c18d9ec21bc6f703975309e1b53a"
+              },
+              {
+                "path": "tests/test_job45_portfolio_batch.py",
+                "hash_mode": "UTF8_LF",
+                "sha256": "b254c4f871b30eda2e7293d883c2f62c386c9104083ab7de3e33f10f60685195"
+              },
+              {
+                "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "177743fa359c0a8d0da7d6976ac441054fa902aaf5f1dde544d286e109112aac"
+              },
+              {
+                "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-trigger-decision.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "1e62b5eedce1641fd6db5a496c1b49541fc6c2ee58858bd83b46642d3204e47f"
+              },
+              {
+                "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-architecture-model.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "4161f2b9b99eebd47ed0b33533d1e4e9c85fe935e369af97a7eaa4d2866d8b61"
+              },
+              {
+                "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4.formation.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "06db4980aaa9caca2694696ead623505a548f82e1dd5ad5c0130f77a12c6947e"
+              },
+              {
+                "path": "MODEL/modules/Portfolio_Execution/V39/MODULE_VERSION.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "ae70bf14820612f49d0a4355096d40ca05ac91e66200ebca8275e403414ea1e6"
+              }
+            ],
+            "original_R3_sources_and_results_unchanged": true,
+            "old_model_candidates_unchanged": 221,
+            "adoption": false
+          }
+        },
+        "output_fingerprint": "62210184ff810c62689ef3714454e6bcf42925e0f8650d2a5fde845d58af2b96",
+        "consumed_inputs": {
+          "R3_REPLAY_DIRECT_COMPRESSION": "a80bbc20967331f1beb220d2bd4a974fd8721d4982ee2a54743ff789ea74f88f",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json": "ede886755717261479c778d2dceb092d751f276f810507313e03396bbb1e6b4e",
+          "R3_REGISTER_RESEARCH_EVIDENCE": "599b61ae591caeea91cd8e255baffda3084f68ef390fa7615acb4ce2c3cea840",
+          "R3_REGISTER_RESEARCH_EVIDENCE:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json": "fcfe6ae19bbb33318e06c2f5ff11108c14a2fa0c3de56788db8015fcaa5c4b95",
+          "R3_REGISTER_RESEARCH_EVIDENCE:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3.formation.json": "7b798f3660f2c25a7c4f45a9b0e8b645a12176523c5bd55c70cc75328c7d9486",
+          "A_R3_OUTCOME_REGISTRATION_REVIEW": "f030c54c02aab0f9962e2923d3deb7f1f47f38478a853e61d6b80f77cdffa0eb"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "CODE/research/job45_portfolio_batch.py",
+          "tests/test_job45_portfolio_batch.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-trigger-decision.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-architecture-model.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4.formation.json",
+          "MODEL/modules/Portfolio_Execution/V39/MODULE_VERSION.json"
+        ],
+        "skill": "SKILLS/optimize/SKILL.md",
+        "plan_version": 23,
+        "material_effects": {
+          "CODE/research/job45_portfolio_batch.py": "ca6a6fe944cc3a24045ea3c5759d31139ad4c18d9ec21bc6f703975309e1b53a",
+          "tests/test_job45_portfolio_batch.py": "b254c4f871b30eda2e7293d883c2f62c386c9104083ab7de3e33f10f60685195",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json": "cd55b3839805cd5d39589c9728fb0c91d5ddbf429094b224e08604f7f89eb44b",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-trigger-decision.json": "3669b5888f1ca45df51c80c6c7fee59c301b6ea9e26d1d167e410e9ce02ef1b8",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-architecture-model.json": "43762f2dec4b0b79742abe3ead572ae180d3d2cb6b43e424c08498a1b511297a",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4.formation.json": "de1d87b0f6aac483cf4a5ec0b02b6ddbcd501fd04d281b8a83fcd42ec5ad9140",
+          "MODEL/modules/Portfolio_Execution/V39/MODULE_VERSION.json": "1493164b3be47dde468239e99d8a306a25e0b9170a2d4d38a1b327b885772026"
+        },
+        "material_text_identities": {
+          "CODE/research/job45_portfolio_batch.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "ca6a6fe944cc3a24045ea3c5759d31139ad4c18d9ec21bc6f703975309e1b53a"
+          },
+          "tests/test_job45_portfolio_batch.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "b254c4f871b30eda2e7293d883c2f62c386c9104083ab7de3e33f10f60685195"
+          },
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "177743fa359c0a8d0da7d6976ac441054fa902aaf5f1dde544d286e109112aac"
+          },
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-trigger-decision.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "1e62b5eedce1641fd6db5a496c1b49541fc6c2ee58858bd83b46642d3204e47f"
+          },
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-architecture-model.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "4161f2b9b99eebd47ed0b33533d1e4e9c85fe935e369af97a7eaa4d2866d8b61"
+          },
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4.formation.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "06db4980aaa9caca2694696ead623505a548f82e1dd5ad5c0130f77a12c6947e"
+          },
+          "MODEL/modules/Portfolio_Execution/V39/MODULE_VERSION.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "ae70bf14820612f49d0a4355096d40ca05ac91e66200ebca8275e403414ea1e6"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "turn_id": "01a10b2b-7595-7893-9485-d97cf990e2f8",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\04\\rollout-2026-10-04T19-37-46-01a106b4-ac34-7aa0-92ac-d4b9d4388910.jsonl",
+          "writer_ownership_certified": false
+        }
       }
     },
     "executions": [
@@ -9111,6 +9269,28 @@
           "R3_REGISTER_RESEARCH_EVIDENCE": "599b61ae591caeea91cd8e255baffda3084f68ef390fa7615acb4ce2c3cea840",
           "R3_REGISTER_RESEARCH_EVIDENCE:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json": "fcfe6ae19bbb33318e06c2f5ff11108c14a2fa0c3de56788db8015fcaa5c4b95",
           "R3_REGISTER_RESEARCH_EVIDENCE:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3.formation.json": "7b798f3660f2c25a7c4f45a9b0e8b645a12176523c5bd55c70cc75328c7d9486"
+        }
+      },
+      {
+        "unit_id": "G_CLOSURE",
+        "plan_version": 23,
+        "output_fingerprint": "ca629f6fbd7a8f7487536cc9b742b4bbe35d66c476f668de6839313ed2ba3fd9",
+        "consumed_inputs": {
+          "M_CLOSURE_METADATA": "c8d431df37766849a98e3d9f1ac6012d578ee2cb71a45cd07720252153469708",
+          "A_CLOSURE_REVIEW": "3fdcc74b432d63f13662035075b68f090c4c99f934a85d5b84841dde442aeea3"
+        }
+      },
+      {
+        "unit_id": "R4_BUILD_PORTFOLIO_BATCH",
+        "plan_version": 23,
+        "output_fingerprint": "62210184ff810c62689ef3714454e6bcf42925e0f8650d2a5fde845d58af2b96",
+        "consumed_inputs": {
+          "R3_REPLAY_DIRECT_COMPRESSION": "a80bbc20967331f1beb220d2bd4a974fd8721d4982ee2a54743ff789ea74f88f",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json": "ede886755717261479c778d2dceb092d751f276f810507313e03396bbb1e6b4e",
+          "R3_REGISTER_RESEARCH_EVIDENCE": "599b61ae591caeea91cd8e255baffda3084f68ef390fa7615acb4ce2c3cea840",
+          "R3_REGISTER_RESEARCH_EVIDENCE:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json": "fcfe6ae19bbb33318e06c2f5ff11108c14a2fa0c3de56788db8015fcaa5c4b95",
+          "R3_REGISTER_RESEARCH_EVIDENCE:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3.formation.json": "7b798f3660f2c25a7c4f45a9b0e8b645a12176523c5bd55c70cc75328c7d9486",
+          "A_R3_OUTCOME_REGISTRATION_REVIEW": "f030c54c02aab0f9962e2923d3deb7f1f47f38478a853e61d6b80f77cdffa0eb"
         }
       }
     ],
@@ -9382,5 +9562,5 @@
       "R4_REPLAY_PORTFOLIO_BATCH"
     ]
   ],
-  "plan_sha256": "d9d0409928dda4d55789d3f186098b0b2dfcf43a4b34b8c866ff946da48de5f9"
+  "plan_sha256": "375a22b374cce845f4c4f8f50cf6ef2670f345c1789a535bd5c1bd8858559eb8"
 }
