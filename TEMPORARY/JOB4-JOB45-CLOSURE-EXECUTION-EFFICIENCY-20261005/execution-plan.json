@@ -154,7 +154,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 23,
+  "version": 24,
   "amendments": [
     {
       "version": 2,
@@ -399,6 +399,16 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "G_CLOSURE"
+    },
+    {
+      "version": 24,
+      "parent_plan_sha256": "375a22b374cce845f4c4f8f50cf6ef2670f345c1789a535bd5c1bd8858559eb8",
+      "kind": "LOCAL_RETRY",
+      "reason": "Actual independent native review found R4_ADAPTER_STRING_REPO_FAILURE. Preserve original review and exact seven-source backup; normalize string repo to Path before delegation and verify successful final R4 typing/factory restoration. No science or full architecture change.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "R4_BUILD_PORTFOLIO_BATCH"
     }
   ],
   "units": [
@@ -9562,5 +9572,5 @@
       "R4_REPLAY_PORTFOLIO_BATCH"
     ]
   ],
-  "plan_sha256": "375a22b374cce845f4c4f8f50cf6ef2670f345c1789a535bd5c1bd8858559eb8"
+  "plan_sha256": "6ce8ee668cd47e65b0cede226f893de350b7a679ab3c00a9f73666b905006fa9"
 }
