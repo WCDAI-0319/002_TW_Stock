@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
@@ -11,7 +11,6 @@ authority_mode: GOVERNANCE_TRANSITION
 transition_from_job: JOB4
 transition_to_job: JOB4_5
 job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
-execution_scope: ROADMAP_JOB
 uses_2026_outcomes: false
 terminal_status_sync_required: true
 terminal_status_sync_token: JOB4JOB45ONE1
@@ -29,3 +28,10 @@ execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
 read_paths: RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.md, RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json, RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-composition.json, RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json, MODEL/LATEST_MODEL.md, CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 11a9d73bd127a318199c5412848a410c2a8c3033
+skill_route_class: research
+resolved_skill_chain: SKILLS/execution-planner/SKILL.md
+execution_scope: ROADMAP_JOB
+executor_status: ACTIVE
+executor_note: RUNNING lock acquired; executor continues in the current control flow
+running_main_base: f8699b8322d81e4cb5817c7b4786748761d5be0a
+running_input_blob: 11a9d73bd127a318199c5412848a410c2a8c3033
