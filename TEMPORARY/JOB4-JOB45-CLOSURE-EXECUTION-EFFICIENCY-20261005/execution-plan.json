@@ -154,7 +154,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 41,
+  "version": 43,
   "amendments": [
     {
       "version": 2,
@@ -609,6 +609,26 @@
         "A_R5_FIXED_OUTCOME_REVIEW"
       ],
       "subject_unit_id": null
+    },
+    {
+      "version": 42,
+      "parent_plan_sha256": "f66432e92405abf99b019127a6624a4ad061ff731042fc25d040a67ce920db75",
+      "kind": "SELECTIVE_INVALIDATION",
+      "reason": "Sole LATEST owner records completeV41 serious research composition; immutableV38/Gclosure result unchanged. Recompute exactread consumers.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "G_CLOSURE"
+    },
+    {
+      "version": 43,
+      "parent_plan_sha256": "3324dc77d5f4986c7d65318d090764a2dd6ea2f02dbf9c1f69bf8ec2dfd9f4c3",
+      "kind": "LOCAL_RETRY",
+      "reason": "Actual newV41 cutover rejects forbidden hash_mode/sha256 metadata copied from ordinary records into two fullModel Candidates. Preserve exact7 generated sources, originalv42 plan and actualfailedchecker. Move hashes to already-owned RESULTS model transaction; keep exacttwo definitions/params and4fixedprotocolcase sets. Rebind only new snapshot/report/protocol/root source pins, then freshmodelchecks; no economic replay occurred.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "R5_FIXED_SURVIVOR_PREREGISTRATION"
     }
   ],
   "units": [
@@ -20687,7 +20707,7 @@
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.formation.json"
         ],
         "skill": "SKILLS/validation/SKILL.md",
-        "plan_version": 33,
+        "plan_version": 42,
         "material_effects": {
           "MODEL/modules/Select/V17/MODULE_VERSION.json": "be8121cf50428345c72b91847ba4cbeefa28bce62d689bffcf68285cf0538746",
           "MODEL/modules/Entry/V20/MODULE_VERSION.json": "59dd567b1fd2f45ab873b29de0dc8dbdb7911dd9118a3a2cf22ad5c3004c0b5a",
@@ -20695,7 +20715,7 @@
           "MODEL/modules/Allocation_M/V34/MODULE_VERSION.json": "8e84ff26dca6c34f2cff56e1a0efe8af7b62f65467e9e989427af680e260a245",
           "MODEL/modules/Sizing/V23/MODULE_VERSION.json": "b22a953cc9692577a55df5d3cf5874937e61f878815df9f9a9c232349331a794",
           "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d",
-          "MODEL/LATEST_MODEL.md": "24349c2d3d578778121be3b6bae5ae9b8a930cb7501aca9582ee5f2ba39e6c69",
+          "MODEL/LATEST_MODEL.md": "cafe7f6cf017e8cf50497e2ddd32b7f51ac8bd5abba94913d83ab18fbc0b53a9",
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json": "4ed12510d102242942750869ae77b3b4f5ff4fd14a0119cdae75b9e63213683c",
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.source.json": "609a0bdaa04a9458715a0f0f96d69e13b48b7cfff85c8ffcf0c8cea9e14b6f42",
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.formation.json": "3f2f73a17b0e347592e9b64341e5ff27a99ddb20f50b42376abbb0214ed13a44"
@@ -20727,7 +20747,7 @@
           },
           "MODEL/LATEST_MODEL.md": {
             "hash_mode": "UTF8_LF",
-            "sha256": "95edb9365f50b253e8343c4223906e7759ec9a75cdeb4c37f9b1514cf42d0642"
+            "sha256": "7a85cf56574bbdd5929c663fb4993afad314dfc22a8860c8c00ae9529f06997e"
           },
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json": {
             "hash_mode": "UTF8_LF",
@@ -23552,6 +23572,15 @@
           "R4_NEARBY_EVIDENCE_COVERAGE": "dc0f219855216c4d54829e3ddbc0c1bd6678d5b365026051d5616a47cdc5930a",
           "R4_NEARBY_EVIDENCE_COVERAGE:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-replay.formation.json": "01fb943aef6618340aa725dd0f615be3d6d680031e43fa9009e98e2829e76346"
         }
+      },
+      {
+        "unit_id": "G_CLOSURE",
+        "plan_version": 42,
+        "output_fingerprint": "ca629f6fbd7a8f7487536cc9b742b4bbe35d66c476f668de6839313ed2ba3fd9",
+        "consumed_inputs": {
+          "M_CLOSURE_METADATA": "c8d431df37766849a98e3d9f1ac6012d578ee2cb71a45cd07720252153469708",
+          "A_CLOSURE_REVIEW": "3fdcc74b432d63f13662035075b68f090c4c99f934a85d5b84841dde442aeea3"
+        }
       }
     ],
     "reads": {},
@@ -24148,5 +24177,5 @@
       "A_R5_FIXED_OUTCOME_REVIEW"
     ]
   ],
-  "plan_sha256": "f66432e92405abf99b019127a6624a4ad061ff731042fc25d040a67ce920db75"
+  "plan_sha256": "620f6fb5c03f541f0fce04fe79fd5a21412c9b28100579d3cddb773e8dc0b070"
 }
