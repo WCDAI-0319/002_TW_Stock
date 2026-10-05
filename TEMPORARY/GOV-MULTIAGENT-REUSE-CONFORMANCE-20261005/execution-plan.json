@@ -134,7 +134,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 10,
+  "version": 11,
   "amendments": [
     {
       "version": 2,
@@ -244,6 +244,16 @@
         "A_REVIEW_BACKLOG"
       ],
       "subject_unit_id": null
+    },
+    {
+      "version": 11,
+      "parent_plan_sha256": "99c4ddaf78e5597643073e1a7879b0ede38a6becf4724b78603ae0e194a656d4",
+      "kind": "LOCAL_RETRY",
+      "reason": "Same independent reviewer confirms residual R1 runtime-neutral DONE fact rewrite and F2 same activated child under distinct batons; repair only original pending immutability/actor independence seams, preserve prior receipts, lock and retry counters",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "G_CORE"
     }
   ],
   "units": [
@@ -5717,7 +5727,7 @@
     "checks": {},
     "retry_binding": null
   },
-  "plan_sha256": "99c4ddaf78e5597643073e1a7879b0ede38a6becf4724b78603ae0e194a656d4",
+  "plan_sha256": "545e4e78f7d6bfce415256e166d6b99c3d89b34b53cd23c3bb69e6a923d0bfbe",
   "routing_facts": {
     "G_CORE": {
       "mode": "COORDINATOR",
