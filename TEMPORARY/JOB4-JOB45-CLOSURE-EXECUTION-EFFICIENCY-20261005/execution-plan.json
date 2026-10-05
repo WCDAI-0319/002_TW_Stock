@@ -154,7 +154,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 24,
+  "version": 25,
   "amendments": [
     {
       "version": 2,
@@ -409,6 +409,16 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "R4_BUILD_PORTFOLIO_BATCH"
+    },
+    {
+      "version": 25,
+      "parent_plan_sha256": "6ce8ee668cd47e65b0cede226f893de350b7a679ab3c00a9f73666b905006fa9",
+      "kind": "LOCAL_RETRY",
+      "reason": "Actual first reviewer returned LOCAL_REPAIR and was not recorded DONE. Source-only string-repo normalization now passes meaningful red/green and69 regressions; original seven-source backup and actual native findings preserved. Reuse unchanged completeV39 scientific/native acceptance and review exact repaired adapter plus source pin refresh.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "A_R4_SOURCE_ARCHITECTURE_REVIEW"
     }
   ],
   "units": [
@@ -8960,7 +8970,7 @@
             "status": "SOURCE_FULL_ARCHITECTURE_COMPONENT_PASS_INDEPENDENT_REVIEW_REMAINS",
             "preregistered_material_architecture_candidates": 4,
             "scientific_replays": 0,
-            "source_regressions": 68,
+            "source_regressions": 69,
             "model_full_regressions": 70,
             "model_lifecycle_cutover": "PASS",
             "model_dependencies": "PASS",
@@ -8993,17 +9003,17 @@
               {
                 "path": "CODE/research/job45_portfolio_batch.py",
                 "hash_mode": "UTF8_LF",
-                "sha256": "ca6a6fe944cc3a24045ea3c5759d31139ad4c18d9ec21bc6f703975309e1b53a"
+                "sha256": "cd20d8e20f2b739025e76f6afac0ffadc4db136aa2823b037ee3bc74b84228d6"
               },
               {
                 "path": "tests/test_job45_portfolio_batch.py",
                 "hash_mode": "UTF8_LF",
-                "sha256": "b254c4f871b30eda2e7293d883c2f62c386c9104083ab7de3e33f10f60685195"
+                "sha256": "5212cc3917ad0e84ac8fb4d556cb0132fed5ddfb02baeb04c810b044bf511f3c"
               },
               {
                 "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
                 "hash_mode": "UTF8_LF",
-                "sha256": "177743fa359c0a8d0da7d6976ac441054fa902aaf5f1dde544d286e109112aac"
+                "sha256": "748b0d2ffce7d84f12e265b0b2a423b4aa796a60b243a033c068c5108e5c4e76"
               },
               {
                 "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-trigger-decision.json",
@@ -9028,10 +9038,16 @@
             ],
             "original_R3_sources_and_results_unchanged": true,
             "old_model_candidates_unchanged": 221,
-            "adoption": false
+            "adoption": false,
+            "adapter_local_repair": {
+              "finding": "R4_ADAPTER_STRING_REPO_FAILURE",
+              "red": "New successful string-repo regression failed with original source",
+              "green": "69 source/guard/adapter tests PASS after entry Path normalization",
+              "scientific_change": false
+            }
           }
         },
-        "output_fingerprint": "62210184ff810c62689ef3714454e6bcf42925e0f8650d2a5fde845d58af2b96",
+        "output_fingerprint": "192e42126da795fcb3ecbaf74f1219dcb29e00497983f1452c0621fcfdf8f652",
         "consumed_inputs": {
           "R3_REPLAY_DIRECT_COMPRESSION": "a80bbc20967331f1beb220d2bd4a974fd8721d4982ee2a54743ff789ea74f88f",
           "R3_REPLAY_DIRECT_COMPRESSION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json": "ede886755717261479c778d2dceb092d751f276f810507313e03396bbb1e6b4e",
@@ -9051,11 +9067,11 @@
           "MODEL/modules/Portfolio_Execution/V39/MODULE_VERSION.json"
         ],
         "skill": "SKILLS/optimize/SKILL.md",
-        "plan_version": 23,
+        "plan_version": 24,
         "material_effects": {
-          "CODE/research/job45_portfolio_batch.py": "ca6a6fe944cc3a24045ea3c5759d31139ad4c18d9ec21bc6f703975309e1b53a",
-          "tests/test_job45_portfolio_batch.py": "b254c4f871b30eda2e7293d883c2f62c386c9104083ab7de3e33f10f60685195",
-          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json": "cd55b3839805cd5d39589c9728fb0c91d5ddbf429094b224e08604f7f89eb44b",
+          "CODE/research/job45_portfolio_batch.py": "cd20d8e20f2b739025e76f6afac0ffadc4db136aa2823b037ee3bc74b84228d6",
+          "tests/test_job45_portfolio_batch.py": "5212cc3917ad0e84ac8fb4d556cb0132fed5ddfb02baeb04c810b044bf511f3c",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json": "3127abd8ca1c7000014a11069bbd6e02b7487931d7e612e364b70bee8af993aa",
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-trigger-decision.json": "3669b5888f1ca45df51c80c6c7fee59c301b6ea9e26d1d167e410e9ce02ef1b8",
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-architecture-model.json": "43762f2dec4b0b79742abe3ead572ae180d3d2cb6b43e424c08498a1b511297a",
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4.formation.json": "de1d87b0f6aac483cf4a5ec0b02b6ddbcd501fd04d281b8a83fcd42ec5ad9140",
@@ -9064,15 +9080,15 @@
         "material_text_identities": {
           "CODE/research/job45_portfolio_batch.py": {
             "hash_mode": "UTF8_LF",
-            "sha256": "ca6a6fe944cc3a24045ea3c5759d31139ad4c18d9ec21bc6f703975309e1b53a"
+            "sha256": "cd20d8e20f2b739025e76f6afac0ffadc4db136aa2823b037ee3bc74b84228d6"
           },
           "tests/test_job45_portfolio_batch.py": {
             "hash_mode": "UTF8_LF",
-            "sha256": "b254c4f871b30eda2e7293d883c2f62c386c9104083ab7de3e33f10f60685195"
+            "sha256": "5212cc3917ad0e84ac8fb4d556cb0132fed5ddfb02baeb04c810b044bf511f3c"
           },
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json": {
             "hash_mode": "UTF8_LF",
-            "sha256": "177743fa359c0a8d0da7d6976ac441054fa902aaf5f1dde544d286e109112aac"
+            "sha256": "748b0d2ffce7d84f12e265b0b2a423b4aa796a60b243a033c068c5108e5c4e76"
           },
           "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-trigger-decision.json": {
             "hash_mode": "UTF8_LF",
@@ -9294,6 +9310,19 @@
         "unit_id": "R4_BUILD_PORTFOLIO_BATCH",
         "plan_version": 23,
         "output_fingerprint": "62210184ff810c62689ef3714454e6bcf42925e0f8650d2a5fde845d58af2b96",
+        "consumed_inputs": {
+          "R3_REPLAY_DIRECT_COMPRESSION": "a80bbc20967331f1beb220d2bd4a974fd8721d4982ee2a54743ff789ea74f88f",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json": "ede886755717261479c778d2dceb092d751f276f810507313e03396bbb1e6b4e",
+          "R3_REGISTER_RESEARCH_EVIDENCE": "599b61ae591caeea91cd8e255baffda3084f68ef390fa7615acb4ce2c3cea840",
+          "R3_REGISTER_RESEARCH_EVIDENCE:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json": "fcfe6ae19bbb33318e06c2f5ff11108c14a2fa0c3de56788db8015fcaa5c4b95",
+          "R3_REGISTER_RESEARCH_EVIDENCE:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3.formation.json": "7b798f3660f2c25a7c4f45a9b0e8b645a12176523c5bd55c70cc75328c7d9486",
+          "A_R3_OUTCOME_REGISTRATION_REVIEW": "f030c54c02aab0f9962e2923d3deb7f1f47f38478a853e61d6b80f77cdffa0eb"
+        }
+      },
+      {
+        "unit_id": "R4_BUILD_PORTFOLIO_BATCH",
+        "plan_version": 24,
+        "output_fingerprint": "192e42126da795fcb3ecbaf74f1219dcb29e00497983f1452c0621fcfdf8f652",
         "consumed_inputs": {
           "R3_REPLAY_DIRECT_COMPRESSION": "a80bbc20967331f1beb220d2bd4a974fd8721d4982ee2a54743ff789ea74f88f",
           "R3_REPLAY_DIRECT_COMPRESSION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json": "ede886755717261479c778d2dceb092d751f276f810507313e03396bbb1e6b4e",
@@ -9572,5 +9601,5 @@
       "R4_REPLAY_PORTFOLIO_BATCH"
     ]
   ],
-  "plan_sha256": "6ce8ee668cd47e65b0cede226f893de350b7a679ab3c00a9f73666b905006fa9"
+  "plan_sha256": "50d6520cf68e2b69f87590755ea1a7be03a31c2de9a93021cb88dd60d3e2bbee"
 }
