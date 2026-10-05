@@ -1,0 +1,2098 @@
+{
+  "task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+  "unit_id": "R5_HELD_ROUTINE_NORMAL10",
+  "source_identity": "JOB45_PORTFOLIO_WIDE_BATCH_EXECUTION_STUDY",
+  "requires_model_version": true,
+  "candidate_formation_count": 0,
+  "baseline_change_count": 0,
+  "compared_cases": 1,
+  "completed_cases": 1,
+  "sessions": 2194,
+  "failures": [],
+  "metrics": {
+    "JOB45_FIXED_V5::HELD_ROUTINE_GROSS_DELTA_250::V1::COST_10": {
+      "same_chain_cagr": 0.614282429696045,
+      "terminal_wealth": 74441596.44694209,
+      "final_return": 73.44159644694209,
+      "years": 9,
+      "sessions": 2194,
+      "annual": {
+        "2017": 0.4339556530896025,
+        "2018": 0.2604842797590976,
+        "2019": 0.21395343747886186,
+        "2020": 2.742359745275544,
+        "2021": 1.1137175334657923,
+        "2022": -0.04627981453012975,
+        "2023": 0.6583132220161076,
+        "2024": 0.5661053182480589,
+        "2025": 0.7315678338373914
+      },
+      "cagr_convention": "Nominal development calendar years; annual boundary NAV carries prior wallet; no reset.",
+      "mdd": -0.3142669212699255,
+      "strongest_year": 2020,
+      "strongest_year_excluded_cagr": 0.45322803727907957,
+      "top1_net_pnl_share": 0.21350156476166673,
+      "top3_net_pnl_share": 0.35147460560518196,
+      "top1_positive_pnl_share": 0.10256557481185204,
+      "top3_positive_pnl_share": 0.16884745081801367,
+      "largest_contributor": "2344",
+      "attribution_subtraction_terminal_wealth": 58761700.68692509,
+      "largest_contributor_removal_replay_performed": false,
+      "strongest_year_exclusion_is_diagnostic": true,
+      "mean_holdings": 12.182771194165907,
+      "max_holdings": 15,
+      "mean_effective_holdings": 12.013347279433743,
+      "capital_utilization": 0.7328752279446064,
+      "idle_cash": 0.26712477205539364,
+      "mean_source_G": 0.756517775752051,
+      "structural_G_cash": 0.2434822242479489,
+      "unused_G_open": 0.023404640080047424,
+      "fees": 7497257.854782741,
+      "two_sided_turnover_notional": 7497257854.782741,
+      "two_sided_annual_turnover_on_mean_NAV": 50.80693567412464,
+      "actions": 21596,
+      "max_daily_actions": 28,
+      "activation_mean_fraction": 0.12936158792087174,
+      "below_stage_30_cagr": false,
+      "research_only": true,
+      "uses_2026_outcomes": false,
+      "benchmark": {
+        "annual": {
+          "2017": 0.17969462381478274,
+          "2018": -0.049510615455337414,
+          "2019": 0.3351565969823449,
+          "2020": 0.3108440481411119,
+          "2021": 0.21970900699444207,
+          "2022": -0.21341593507213996,
+          "2023": 0.27397789124914973,
+          "2024": 0.4867147167748114,
+          "2025": 0.3685342040622257
+        },
+        "terminal_factor": 4.880301649707567,
+        "same_chain_cagr": 0.19259799273100175,
+        "convention": "Canonical gross reinvested 0050 total-return index, same2194-session clock; five evidenced suspension marks only. No fund-NAV or tradable-fill claim."
+      },
+      "year_boundary_carries": [
+        {
+          "from_date": "2017-12-29",
+          "to_date": "2018-01-02",
+          "wallet_sha256": "785c904f04bb8da465721776d42fb9bf09f432b52a58cbdf122da41554558fb6",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 67,
+          "holdings": 15
+        },
+        {
+          "from_date": "2018-12-28",
+          "to_date": "2019-01-02",
+          "wallet_sha256": "e1f983280b8c4fa3da2945520bdd6530e6b5cbbd9b462c5a5429cfeb2a688d1c",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 35,
+          "holdings": 15
+        },
+        {
+          "from_date": "2019-12-31",
+          "to_date": "2020-01-02",
+          "wallet_sha256": "d15c8e5554c845d762a58d570d09c86af852e6d0d1d699d5e1a7f788356f5d14",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 69,
+          "holdings": 15
+        },
+        {
+          "from_date": "2020-12-31",
+          "to_date": "2021-01-04",
+          "wallet_sha256": "eefb641e0ed788924c4e316747e8aba08f1bcf8b190fc69ee4a4d6d0a705473a",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 20,
+          "holdings": 1
+        },
+        {
+          "from_date": "2021-12-30",
+          "to_date": "2022-01-03",
+          "wallet_sha256": "d13c57842b964996640996e6d0914d143f343c3f6a7afed7ce9e3e33466da60a",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 50,
+          "holdings": 15
+        },
+        {
+          "from_date": "2022-12-30",
+          "to_date": "2023-01-03",
+          "wallet_sha256": "756a837c2e6e84daafc15b6573ae40e7fcf0655bb8019cdacdcccf298ca011f1",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 75,
+          "holdings": 15
+        },
+        {
+          "from_date": "2023-12-29",
+          "to_date": "2024-01-02",
+          "wallet_sha256": "91e2de04e0036aff0b87d4bea4e570473d36c3d74d447db13fac95060d0aebb1",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 49,
+          "holdings": 15
+        },
+        {
+          "from_date": "2024-12-31",
+          "to_date": "2025-01-02",
+          "wallet_sha256": "d889ba22991445e99877a2fa44e3a64f081a9633b9067ae906f5625fd0c7060d",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 57,
+          "holdings": 15
+        }
+      ],
+      "action_attribution": {
+        "ADD": 7574,
+        "G_REDUCTION": 5866,
+        "RANK_DEMOTION_REDUCE": 4351,
+        "NEW_ENTRY": 2242,
+        "REPLACEMENT": 1314,
+        "EXIT": 321
+      },
+      "current_pool_pnl": {
+        "ACTIVATION": -154133.63060231204,
+        "MAIN": 73595730.07754403
+      },
+      "origin_pool_lifetime_pnl": {
+        "ACTIVATION": -307653.2401240749,
+        "MAIN": 73749249.68706577
+      },
+      "main_empty_sessions": 366,
+      "activation_close_holding_sessions": 317,
+      "actual_lot_promotion_events": 167,
+      "final_wallet": {
+        "cash": 0.0,
+        "lots": [
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-10-16::9627",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-10-16",
+            "quantity": 1232.3772219563211,
+            "cost_basis": 41.1,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-10-22::9646",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-10-22",
+            "quantity": 328.0249300153138,
+            "cost_basis": 43.7,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-03::9683",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-03",
+            "quantity": 388.0776990187896,
+            "cost_basis": 55.5,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-05::9698",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-05",
+            "quantity": 875.4737093538051,
+            "cost_basis": 48.6,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-10::9717",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-10",
+            "quantity": 244.0577817061219,
+            "cost_basis": 61.4,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-12::9728",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-12",
+            "quantity": 4085.5585615532946,
+            "cost_basis": 63.1,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-13::9734",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-13",
+            "quantity": 1066.3951487759396,
+            "cost_basis": 66.0,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-17::9740",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-17",
+            "quantity": 316.6781404358085,
+            "cost_basis": 66.3,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-24::9747",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-24",
+            "quantity": 5110.235519982616,
+            "cost_basis": 53.0,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-26::9754",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-26",
+            "quantity": 7471.317415711002,
+            "cost_basis": 57.0,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-27::9762",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-27",
+            "quantity": 3276.667483843816,
+            "cost_basis": 55.2,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-28::9769",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-28",
+            "quantity": 2825.8804772353537,
+            "cost_basis": 57.3,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-01::9773",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-01",
+            "quantity": 2852.4830264120997,
+            "cost_basis": 57.9,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-03::9782",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-03",
+            "quantity": 3027.938113378396,
+            "cost_basis": 57.3,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-08::9794",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-08",
+            "quantity": 99543.62346305979,
+            "cost_basis": 63.5,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-10::9799",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-10",
+            "quantity": 34175.00138425779,
+            "cost_basis": 71.0,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-11::9803",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-11",
+            "quantity": 44711.54504939327,
+            "cost_basis": 69.6,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-12::9805",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-12",
+            "quantity": 366703.2529140379,
+            "cost_basis": 69.2,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-18::9806",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-18",
+            "quantity": 137289.79729357673,
+            "cost_basis": 75.0,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-23::9807",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-23",
+            "quantity": 185705.5958641419,
+            "cost_basis": 74.0,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          }
+        ],
+        "fill_sequence": 9807
+      },
+      "exclusion_codes": [],
+      "actual_removal_replay": false,
+      "compression_diagnostics": {
+        "successful_policy_commits": 2193,
+        "exact_unchanged_target_sessions": 66,
+        "target_rows_suppressed": 3435,
+        "fallback_sessions": 360,
+        "feasibility_bypass_sessions": 1
+      }
+    }
+  },
+  "definition_reference": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+  "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2",
+  "data_state": "PIT_UNVERIFIED",
+  "research_qualification": "PIT_PROXY_RESEARCH_ONLY",
+  "job_complete": false,
+  "uses_2026_outcomes": false,
+  "freeze_authorized": false,
+  "artifacts": [
+    {
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/daily.csv.gz",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "ba7afca111164b22e3034926f36779d38f4025d2bbf43012d4fddd0ad026afcd",
+      "rows": 2194
+    },
+    {
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/actions.csv.gz",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "41a369ac9e1fc9da46df03884ba22eeacb4eba22348404b3ce550022df0610cc",
+      "rows": 21668
+    },
+    {
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/attribution.csv.gz",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "b61c204a5dd1c4a8075d204ca7f9c2544b13a8e82bf039dc5cd31982648c0947",
+      "rows": 38099
+    },
+    {
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/accepted.csv.gz",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "77a0978fe02bbfc7adf5c8ea489344d36a216daac6f84a2da3c3d6f4d9aef575",
+      "rows": 4849
+    },
+    {
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/summary.csv",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "0aa12b8cd6fdc56ee70b284c22e8afde000ad1a728116a0c690824d71b2124b8",
+      "rows": 1
+    },
+    {
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/annual.csv",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "d255cd7ec20672ba5c86c7b1fa48afe878548fcfcd0f76bfffdae9786d581e37",
+      "rows": 9
+    },
+    {
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/promotions.csv.gz",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "f4f10a986418742647c39c109fdcb70019d71014ae67c49fceb93832812829af",
+      "rows": 167
+    },
+    {
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/pre_seam_diagnostics.csv.gz",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "aaf0ecba39ab32e6bc77c1c41117e3f98c0d9d832c5b4def65b35f949d479d38",
+      "rows": 2193
+    }
+  ],
+  "accepted_metadata_role_boundary": "Known metadata includes actual funded accepted identities and native lifecycle links of funded promotions. A native link is not another funded lot or a reconstructed Run1 acceptance; promotions.csv binds the existing exact accepted identity and lot to that link.",
+  "exclusion_scope": null,
+  "state": "COMPLETE_DECLARED_RESEARCH_STUDY__REVIEW_REMAINS",
+  "inherited_sealed_baseline_replayed": false,
+  "same_session_routine_netting": "NO_ELIGIBLE_CONFLICT_OBSERVED",
+  "records": [
+    {
+      "source_identity": "R5_FIXED_COST_RESULT::JOB45_FIXED_V5::HELD_ROUTINE_GROSS_DELTA_250::V1::COST_10",
+      "candidate_id": "JOB45_FIXED_V5::HELD_ROUTINE_GROSS_DELTA_250::V1",
+      "requires_registration": true,
+      "requires_model_version": true,
+      "disposition": "RESEARCH_ONLY",
+      "outcome": "COMPLETED",
+      "metric_reference": "JOB45_FIXED_V5::HELD_ROUTINE_GROSS_DELTA_250::V1::COST_10",
+      "material_architecture_change": true
+    }
+  ],
+  "existing_material_architecture_candidates_measured": 1,
+  "full_model_definition_owner": "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json",
+  "existing_full_candidates_measured": 1,
+  "data_catalog": [
+    {
+      "source": "Fixed frozen-V5 accepted continuous quantity engine and causal wrapper; no source trust upgrade.",
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/daily.csv.gz",
+      "period": "2017-01-03 through2025-12-31 (all2194sessions)",
+      "frequency": "Exact event/daily/annual schema",
+      "schema": {
+        "columns": [
+          "cell",
+          "cost_bps",
+          "date",
+          "nav",
+          "holdings",
+          "stocks",
+          "cash",
+          "stock_fraction",
+          "effective_holdings",
+          "fees",
+          "turnover_notional",
+          "action_count",
+          "cash_injections",
+          "G_cap",
+          "true_main_empty",
+          "routing_phase",
+          "activation_fraction",
+          "pending_lots",
+          "open_stock_fraction",
+          "unused_G_open",
+          "target_K",
+          "target_effective_holdings",
+          "max_holdings_during_execution",
+          "held_marks",
+          "g_band_fallback",
+          "declared_band_bps"
+        ],
+        "rows": 2194
+      },
+      "available_at_rule": "Generated after historical replay; diagnostic only. Source close/revenue M+1/11/earliest observed next open/native Exit clocks unchanged.",
+      "revision_risk": "Original source revision, entitlement, universe and availability uncertainty unchanged.",
+      "pit_status": "PIT_UNVERIFIED / PIT_PROXY_RESEARCH_ONLY",
+      "sha256_provenance": {
+        "hash_mode": "RAW_BYTES",
+        "sha256": "ba7afca111164b22e3034926f36779d38f4025d2bbf43012d4fddd0ad026afcd",
+        "definition": {
+          "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "ca9bb4a1bea943c50034548415177cbfa080b555784b910f738a4376455d37cd"
+        },
+        "input_bindings": [
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "3711039314c2c01349504dcae9315e29566b61458e0a06084bff9620ee387cb0"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d"
+          },
+          {
+            "path": "CODE/research/job4_rotation_replay.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "77f75e990538b71e1addd76d6bdba6de6038ee728ec93d3f71c5b57b8f98e78e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_execution.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "54e73a586fbbecd4d91d1088d67718cf928c2680cb5e3aaca2cd993c6313f11a"
+          },
+          {
+            "path": "CODE/research/job4_rotation_feasible_band.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "907af870605f2bec9da9ecedb4a5a7beb3094263bae1672f14f66e7d3b7e23cf"
+          },
+          {
+            "path": "CODE/research/job4_rotation_extended_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "967ccf333debf43352217ee5f074ec720e64457fc9c23703b5392a59004efcb7"
+          },
+          {
+            "path": "CODE/research/job4_rotation_exit_clock.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_metrics.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "4ab9de32955d5100bc94257a27925284b4aecec1cf67e7c05171070639118829"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7"
+          },
+          {
+            "path": "tests/test_job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "bdae5c4a17ffd70f0eb03f52de99fbe69dcd251f868875b0796af66c911afe67"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "f9c5131a3bd72f4aa65db8f62b988f215a71daafa42770fac12db4cc2b710e3d"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "00c8f43528a3e01dc549ef3341a7562608c54036d88012fac05d0eec5c2df213"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "29e83bfdbb2224bfa880ca6f88b53d9297cb3363b988e442de68862b783d0ba0"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "ed9c9bbd018c56032b4f9d0babd66fd8933f1ba7cd64901eb910ec777cfe095f"
+          },
+          {
+            "path": "CODE/research/job45_portfolio_batch.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "cd20d8e20f2b739025e76f6afac0ffadc4db136aa2823b037ee3bc74b84228d6"
+          },
+          {
+            "path": "tests/test_job45_portfolio_batch.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5212cc3917ad0e84ac8fb4d556cb0132fed5ddfb02baeb04c810b044bf511f3c"
+          },
+          {
+            "path": "CODE/research/job45_held_routine_batch.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "b6170dd9e48cfa5748403287e75c8a42fb7945efcd7992b1361b0427d6d3b01a"
+          },
+          {
+            "path": "tests/test_job45_held_routine_batch.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "d869a4977ec25b32ca8b61d1aa9a763334252b8c16b023e45878975103e9a6f2"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6257e5abc822788f6df5fa77c586c02a5db617d4af114510881ea63ac4fec11f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "748b0d2ffce7d84f12e265b0b2a423b4aa796a60b243a033c068c5108e5c4e76"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "4400834555c056cad6969b62717d7b9f1c7b088911cba0910b7ea89dba1b8823"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "edd50ff0097054d2f3a79e13ca810314f73bc26e22214c44309c139190c2ca52"
+          }
+        ]
+      },
+      "known_limitations": [
+        "Fractional modeled fills, proportional assumed fees, no capacity/integer-lot/PIT certification.",
+        "0050 gross research index; suspension/tradability qualifications retained.",
+        "Hindsight contributor exclusion and strongest-year omission are diagnostics; no decision-time alpha, adoption or2026."
+      ]
+    },
+    {
+      "source": "Fixed frozen-V5 accepted continuous quantity engine and causal wrapper; no source trust upgrade.",
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/actions.csv.gz",
+      "period": "2017-01-03 through2025-12-31 (all2194sessions)",
+      "frequency": "Exact event/daily/annual schema",
+      "schema": {
+        "columns": [
+          "cell",
+          "cost_bps",
+          "code",
+          "direction",
+          "reason",
+          "causal_facts",
+          "routing_cause",
+          "priority",
+          "price",
+          "notional",
+          "fees",
+          "delta_quantity",
+          "lot_ids",
+          "decision_date",
+          "execution_date",
+          "lot_id",
+          "accepted_identity",
+          "quantity",
+          "realized_pnl"
+        ],
+        "rows": 21668
+      },
+      "available_at_rule": "Generated after historical replay; diagnostic only. Source close/revenue M+1/11/earliest observed next open/native Exit clocks unchanged.",
+      "revision_risk": "Original source revision, entitlement, universe and availability uncertainty unchanged.",
+      "pit_status": "PIT_UNVERIFIED / PIT_PROXY_RESEARCH_ONLY",
+      "sha256_provenance": {
+        "hash_mode": "RAW_BYTES",
+        "sha256": "41a369ac9e1fc9da46df03884ba22eeacb4eba22348404b3ce550022df0610cc",
+        "definition": {
+          "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "ca9bb4a1bea943c50034548415177cbfa080b555784b910f738a4376455d37cd"
+        },
+        "input_bindings": [
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "3711039314c2c01349504dcae9315e29566b61458e0a06084bff9620ee387cb0"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d"
+          },
+          {
+            "path": "CODE/research/job4_rotation_replay.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "77f75e990538b71e1addd76d6bdba6de6038ee728ec93d3f71c5b57b8f98e78e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_execution.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "54e73a586fbbecd4d91d1088d67718cf928c2680cb5e3aaca2cd993c6313f11a"
+          },
+          {
+            "path": "CODE/research/job4_rotation_feasible_band.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "907af870605f2bec9da9ecedb4a5a7beb3094263bae1672f14f66e7d3b7e23cf"
+          },
+          {
+            "path": "CODE/research/job4_rotation_extended_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "967ccf333debf43352217ee5f074ec720e64457fc9c23703b5392a59004efcb7"
+          },
+          {
+            "path": "CODE/research/job4_rotation_exit_clock.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_metrics.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "4ab9de32955d5100bc94257a27925284b4aecec1cf67e7c05171070639118829"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7"
+          },
+          {
+            "path": "tests/test_job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "bdae5c4a17ffd70f0eb03f52de99fbe69dcd251f868875b0796af66c911afe67"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "f9c5131a3bd72f4aa65db8f62b988f215a71daafa42770fac12db4cc2b710e3d"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "00c8f43528a3e01dc549ef3341a7562608c54036d88012fac05d0eec5c2df213"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "29e83bfdbb2224bfa880ca6f88b53d9297cb3363b988e442de68862b783d0ba0"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "ed9c9bbd018c56032b4f9d0babd66fd8933f1ba7cd64901eb910ec777cfe095f"
+          },
+          {
+            "path": "CODE/research/job45_portfolio_batch.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "cd20d8e20f2b739025e76f6afac0ffadc4db136aa2823b037ee3bc74b84228d6"
+          },
+          {
+            "path": "tests/test_job45_portfolio_batch.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5212cc3917ad0e84ac8fb4d556cb0132fed5ddfb02baeb04c810b044bf511f3c"
+          },
+          {
+            "path": "CODE/research/job45_held_routine_batch.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "b6170dd9e48cfa5748403287e75c8a42fb7945efcd7992b1361b0427d6d3b01a"
+          },
+          {
+            "path": "tests/test_job45_held_routine_batch.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "d869a4977ec25b32ca8b61d1aa9a763334252b8c16b023e45878975103e9a6f2"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6257e5abc822788f6df5fa77c586c02a5db617d4af114510881ea63ac4fec11f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "748b0d2ffce7d84f12e265b0b2a423b4aa796a60b243a033c068c5108e5c4e76"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "4400834555c056cad6969b62717d7b9f1c7b088911cba0910b7ea89dba1b8823"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "edd50ff0097054d2f3a79e13ca810314f73bc26e22214c44309c139190c2ca52"
+          }
+        ]
+      },
+      "known_limitations": [
+        "Fractional modeled fills, proportional assumed fees, no capacity/integer-lot/PIT certification.",
+        "0050 gross research index; suspension/tradability qualifications retained.",
+        "Hindsight contributor exclusion and strongest-year omission are diagnostics; no decision-time alpha, adoption or2026."
+      ]
+    },
+    {
+      "source": "Fixed frozen-V5 accepted continuous quantity engine and causal wrapper; no source trust upgrade.",
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/attribution.csv.gz",
+      "period": "2017-01-03 through2025-12-31 (all2194sessions)",
+      "frequency": "Exact event/daily/annual schema",
+      "schema": {
+        "columns": [
+          "cell",
+          "cost_bps",
+          "grain",
+          "date",
+          "code",
+          "pnl",
+          "capital_fraction",
+          "pool",
+          "year",
+          "accepted_identity"
+        ],
+        "rows": 38099
+      },
+      "available_at_rule": "Generated after historical replay; diagnostic only. Source close/revenue M+1/11/earliest observed next open/native Exit clocks unchanged.",
+      "revision_risk": "Original source revision, entitlement, universe and availability uncertainty unchanged.",
+      "pit_status": "PIT_UNVERIFIED / PIT_PROXY_RESEARCH_ONLY",
+      "sha256_provenance": {
+        "hash_mode": "RAW_BYTES",
+        "sha256": "b61c204a5dd1c4a8075d204ca7f9c2544b13a8e82bf039dc5cd31982648c0947",
+        "definition": {
+          "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "ca9bb4a1bea943c50034548415177cbfa080b555784b910f738a4376455d37cd"
+        },
+        "input_bindings": [
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "3711039314c2c01349504dcae9315e29566b61458e0a06084bff9620ee387cb0"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d"
+          },
+          {
+            "path": "CODE/research/job4_rotation_replay.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "77f75e990538b71e1addd76d6bdba6de6038ee728ec93d3f71c5b57b8f98e78e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_execution.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "54e73a586fbbecd4d91d1088d67718cf928c2680cb5e3aaca2cd993c6313f11a"
+          },
+          {
+            "path": "CODE/research/job4_rotation_feasible_band.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "907af870605f2bec9da9ecedb4a5a7beb3094263bae1672f14f66e7d3b7e23cf"
+          },
+          {
+            "path": "CODE/research/job4_rotation_extended_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "967ccf333debf43352217ee5f074ec720e64457fc9c23703b5392a59004efcb7"
+          },
+          {
+            "path": "CODE/research/job4_rotation_exit_clock.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_metrics.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "4ab9de32955d5100bc94257a27925284b4aecec1cf67e7c05171070639118829"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7"
+          },
+          {
+            "path": "tests/test_job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "bdae5c4a17ffd70f0eb03f52de99fbe69dcd251f868875b0796af66c911afe67"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "f9c5131a3bd72f4aa65db8f62b988f215a71daafa42770fac12db4cc2b710e3d"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "00c8f43528a3e01dc549ef3341a7562608c54036d88012fac05d0eec5c2df213"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "29e83bfdbb2224bfa880ca6f88b53d9297cb3363b988e442de68862b783d0ba0"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "ed9c9bbd018c56032b4f9d0babd66fd8933f1ba7cd64901eb910ec777cfe095f"
+          },
+          {
+            "path": "CODE/research/job45_portfolio_batch.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "cd20d8e20f2b739025e76f6afac0ffadc4db136aa2823b037ee3bc74b84228d6"
+          },
+          {
+            "path": "tests/test_job45_portfolio_batch.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5212cc3917ad0e84ac8fb4d556cb0132fed5ddfb02baeb04c810b044bf511f3c"
+          },
+          {
+            "path": "CODE/research/job45_held_routine_batch.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "b6170dd9e48cfa5748403287e75c8a42fb7945efcd7992b1361b0427d6d3b01a"
+          },
+          {
+            "path": "tests/test_job45_held_routine_batch.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "d869a4977ec25b32ca8b61d1aa9a763334252b8c16b023e45878975103e9a6f2"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6257e5abc822788f6df5fa77c586c02a5db617d4af114510881ea63ac4fec11f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "748b0d2ffce7d84f12e265b0b2a423b4aa796a60b243a033c068c5108e5c4e76"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "4400834555c056cad6969b62717d7b9f1c7b088911cba0910b7ea89dba1b8823"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "edd50ff0097054d2f3a79e13ca810314f73bc26e22214c44309c139190c2ca52"
+          }
+        ]
+      },
+      "known_limitations": [
+        "Fractional modeled fills, proportional assumed fees, no capacity/integer-lot/PIT certification.",
+        "0050 gross research index; suspension/tradability qualifications retained.",
+        "Hindsight contributor exclusion and strongest-year omission are diagnostics; no decision-time alpha, adoption or2026."
+      ]
+    },
+    {
+      "source": "Fixed frozen-V5 accepted continuous quantity engine and causal wrapper; no source trust upgrade.",
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/accepted.csv.gz",
+      "period": "2017-01-03 through2025-12-31 (all2194sessions)",
+      "frequency": "Exact event/daily/annual schema",
+      "schema": {
+        "columns": [
+          "cell",
+          "cost_bps",
+          "identity",
+          "code",
+          "signal_date",
+          "accepted_entry_date",
+          "entry_tier",
+          "repeat_key",
+          "origin_pool",
+          "source_path",
+          "source_sha256",
+          "lifecycle_rule",
+          "repeat_ordinal",
+          "native_tier"
+        ],
+        "rows": 4849
+      },
+      "available_at_rule": "Generated after historical replay; diagnostic only. Source close/revenue M+1/11/earliest observed next open/native Exit clocks unchanged.",
+      "revision_risk": "Original source revision, entitlement, universe and availability uncertainty unchanged.",
+      "pit_status": "PIT_UNVERIFIED / PIT_PROXY_RESEARCH_ONLY",
+      "sha256_provenance": {
+        "hash_mode": "RAW_BYTES",
+        "sha256": "77a0978fe02bbfc7adf5c8ea489344d36a216daac6f84a2da3c3d6f4d9aef575",
+        "definition": {
+          "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "ca9bb4a1bea943c50034548415177cbfa080b555784b910f738a4376455d37cd"
+        },
+        "input_bindings": [
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "3711039314c2c01349504dcae9315e29566b61458e0a06084bff9620ee387cb0"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d"
+          },
+          {
+            "path": "CODE/research/job4_rotation_replay.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "77f75e990538b71e1addd76d6bdba6de6038ee728ec93d3f71c5b57b8f98e78e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_execution.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "54e73a586fbbecd4d91d1088d67718cf928c2680cb5e3aaca2cd993c6313f11a"
+          },
+          {
+            "path": "CODE/research/job4_rotation_feasible_band.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "907af870605f2bec9da9ecedb4a5a7beb3094263bae1672f14f66e7d3b7e23cf"
+          },
+          {
+            "path": "CODE/research/job4_rotation_extended_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "967ccf333debf43352217ee5f074ec720e64457fc9c23703b5392a59004efcb7"
+          },
+          {
+            "path": "CODE/research/job4_rotation_exit_clock.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_metrics.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "4ab9de32955d5100bc94257a27925284b4aecec1cf67e7c05171070639118829"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7"
+          },
+          {
+            "path": "tests/test_job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "bdae5c4a17ffd70f0eb03f52de99fbe69dcd251f868875b0796af66c911afe67"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "f9c5131a3bd72f4aa65db8f62b988f215a71daafa42770fac12db4cc2b710e3d"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "00c8f43528a3e01dc549ef3341a7562608c54036d88012fac05d0eec5c2df213"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "29e83bfdbb2224bfa880ca6f88b53d9297cb3363b988e442de68862b783d0ba0"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "ed9c9bbd018c56032b4f9d0babd66fd8933f1ba7cd64901eb910ec777cfe095f"
+          },
+          {
+            "path": "CODE/research/job45_portfolio_batch.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "cd20d8e20f2b739025e76f6afac0ffadc4db136aa2823b037ee3bc74b84228d6"
+          },
+          {
+            "path": "tests/test_job45_portfolio_batch.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5212cc3917ad0e84ac8fb4d556cb0132fed5ddfb02baeb04c810b044bf511f3c"
+          },
+          {
+            "path": "CODE/research/job45_held_routine_batch.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "b6170dd9e48cfa5748403287e75c8a42fb7945efcd7992b1361b0427d6d3b01a"
+          },
+          {
+            "path": "tests/test_job45_held_routine_batch.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "d869a4977ec25b32ca8b61d1aa9a763334252b8c16b023e45878975103e9a6f2"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6257e5abc822788f6df5fa77c586c02a5db617d4af114510881ea63ac4fec11f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "748b0d2ffce7d84f12e265b0b2a423b4aa796a60b243a033c068c5108e5c4e76"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "4400834555c056cad6969b62717d7b9f1c7b088911cba0910b7ea89dba1b8823"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "edd50ff0097054d2f3a79e13ca810314f73bc26e22214c44309c139190c2ca52"
+          }
+        ]
+      },
+      "known_limitations": [
+        "Fractional modeled fills, proportional assumed fees, no capacity/integer-lot/PIT certification.",
+        "0050 gross research index; suspension/tradability qualifications retained.",
+        "Hindsight contributor exclusion and strongest-year omission are diagnostics; no decision-time alpha, adoption or2026."
+      ]
+    },
+    {
+      "source": "Fixed frozen-V5 accepted continuous quantity engine and causal wrapper; no source trust upgrade.",
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/summary.csv",
+      "period": "2017-01-03 through2025-12-31 (all2194sessions)",
+      "frequency": "Exact event/daily/annual schema",
+      "schema": {
+        "columns": [
+          "cell",
+          "cost_bps",
+          "state",
+          "same_chain_cagr",
+          "terminal_wealth",
+          "mdd",
+          "fees",
+          "actions"
+        ],
+        "rows": 1
+      },
+      "available_at_rule": "Generated after historical replay; diagnostic only. Source close/revenue M+1/11/earliest observed next open/native Exit clocks unchanged.",
+      "revision_risk": "Original source revision, entitlement, universe and availability uncertainty unchanged.",
+      "pit_status": "PIT_UNVERIFIED / PIT_PROXY_RESEARCH_ONLY",
+      "sha256_provenance": {
+        "hash_mode": "RAW_BYTES",
+        "sha256": "0aa12b8cd6fdc56ee70b284c22e8afde000ad1a728116a0c690824d71b2124b8",
+        "definition": {
+          "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "ca9bb4a1bea943c50034548415177cbfa080b555784b910f738a4376455d37cd"
+        },
+        "input_bindings": [
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "3711039314c2c01349504dcae9315e29566b61458e0a06084bff9620ee387cb0"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d"
+          },
+          {
+            "path": "CODE/research/job4_rotation_replay.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "77f75e990538b71e1addd76d6bdba6de6038ee728ec93d3f71c5b57b8f98e78e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_execution.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "54e73a586fbbecd4d91d1088d67718cf928c2680cb5e3aaca2cd993c6313f11a"
+          },
+          {
+            "path": "CODE/research/job4_rotation_feasible_band.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "907af870605f2bec9da9ecedb4a5a7beb3094263bae1672f14f66e7d3b7e23cf"
+          },
+          {
+            "path": "CODE/research/job4_rotation_extended_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "967ccf333debf43352217ee5f074ec720e64457fc9c23703b5392a59004efcb7"
+          },
+          {
+            "path": "CODE/research/job4_rotation_exit_clock.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_metrics.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "4ab9de32955d5100bc94257a27925284b4aecec1cf67e7c05171070639118829"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7"
+          },
+          {
+            "path": "tests/test_job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "bdae5c4a17ffd70f0eb03f52de99fbe69dcd251f868875b0796af66c911afe67"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "f9c5131a3bd72f4aa65db8f62b988f215a71daafa42770fac12db4cc2b710e3d"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "00c8f43528a3e01dc549ef3341a7562608c54036d88012fac05d0eec5c2df213"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "29e83bfdbb2224bfa880ca6f88b53d9297cb3363b988e442de68862b783d0ba0"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "ed9c9bbd018c56032b4f9d0babd66fd8933f1ba7cd64901eb910ec777cfe095f"
+          },
+          {
+            "path": "CODE/research/job45_portfolio_batch.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "cd20d8e20f2b739025e76f6afac0ffadc4db136aa2823b037ee3bc74b84228d6"
+          },
+          {
+            "path": "tests/test_job45_portfolio_batch.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5212cc3917ad0e84ac8fb4d556cb0132fed5ddfb02baeb04c810b044bf511f3c"
+          },
+          {
+            "path": "CODE/research/job45_held_routine_batch.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "b6170dd9e48cfa5748403287e75c8a42fb7945efcd7992b1361b0427d6d3b01a"
+          },
+          {
+            "path": "tests/test_job45_held_routine_batch.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "d869a4977ec25b32ca8b61d1aa9a763334252b8c16b023e45878975103e9a6f2"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6257e5abc822788f6df5fa77c586c02a5db617d4af114510881ea63ac4fec11f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "748b0d2ffce7d84f12e265b0b2a423b4aa796a60b243a033c068c5108e5c4e76"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "4400834555c056cad6969b62717d7b9f1c7b088911cba0910b7ea89dba1b8823"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "edd50ff0097054d2f3a79e13ca810314f73bc26e22214c44309c139190c2ca52"
+          }
+        ]
+      },
+      "known_limitations": [
+        "Fractional modeled fills, proportional assumed fees, no capacity/integer-lot/PIT certification.",
+        "0050 gross research index; suspension/tradability qualifications retained.",
+        "Hindsight contributor exclusion and strongest-year omission are diagnostics; no decision-time alpha, adoption or2026."
+      ]
+    },
+    {
+      "source": "Fixed frozen-V5 accepted continuous quantity engine and causal wrapper; no source trust upgrade.",
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/annual.csv",
+      "period": "2017-01-03 through2025-12-31 (all2194sessions)",
+      "frequency": "Exact event/daily/annual schema",
+      "schema": {
+        "columns": [
+          "cell",
+          "cost_bps",
+          "year",
+          "return_",
+          "benchmark_return",
+          "benchmark_deficit"
+        ],
+        "rows": 9
+      },
+      "available_at_rule": "Generated after historical replay; diagnostic only. Source close/revenue M+1/11/earliest observed next open/native Exit clocks unchanged.",
+      "revision_risk": "Original source revision, entitlement, universe and availability uncertainty unchanged.",
+      "pit_status": "PIT_UNVERIFIED / PIT_PROXY_RESEARCH_ONLY",
+      "sha256_provenance": {
+        "hash_mode": "RAW_BYTES",
+        "sha256": "d255cd7ec20672ba5c86c7b1fa48afe878548fcfcd0f76bfffdae9786d581e37",
+        "definition": {
+          "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "ca9bb4a1bea943c50034548415177cbfa080b555784b910f738a4376455d37cd"
+        },
+        "input_bindings": [
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "3711039314c2c01349504dcae9315e29566b61458e0a06084bff9620ee387cb0"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d"
+          },
+          {
+            "path": "CODE/research/job4_rotation_replay.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "77f75e990538b71e1addd76d6bdba6de6038ee728ec93d3f71c5b57b8f98e78e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_execution.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "54e73a586fbbecd4d91d1088d67718cf928c2680cb5e3aaca2cd993c6313f11a"
+          },
+          {
+            "path": "CODE/research/job4_rotation_feasible_band.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "907af870605f2bec9da9ecedb4a5a7beb3094263bae1672f14f66e7d3b7e23cf"
+          },
+          {
+            "path": "CODE/research/job4_rotation_extended_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "967ccf333debf43352217ee5f074ec720e64457fc9c23703b5392a59004efcb7"
+          },
+          {
+            "path": "CODE/research/job4_rotation_exit_clock.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_metrics.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "4ab9de32955d5100bc94257a27925284b4aecec1cf67e7c05171070639118829"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7"
+          },
+          {
+            "path": "tests/test_job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "bdae5c4a17ffd70f0eb03f52de99fbe69dcd251f868875b0796af66c911afe67"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "f9c5131a3bd72f4aa65db8f62b988f215a71daafa42770fac12db4cc2b710e3d"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "00c8f43528a3e01dc549ef3341a7562608c54036d88012fac05d0eec5c2df213"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "29e83bfdbb2224bfa880ca6f88b53d9297cb3363b988e442de68862b783d0ba0"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "ed9c9bbd018c56032b4f9d0babd66fd8933f1ba7cd64901eb910ec777cfe095f"
+          },
+          {
+            "path": "CODE/research/job45_portfolio_batch.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "cd20d8e20f2b739025e76f6afac0ffadc4db136aa2823b037ee3bc74b84228d6"
+          },
+          {
+            "path": "tests/test_job45_portfolio_batch.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5212cc3917ad0e84ac8fb4d556cb0132fed5ddfb02baeb04c810b044bf511f3c"
+          },
+          {
+            "path": "CODE/research/job45_held_routine_batch.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "b6170dd9e48cfa5748403287e75c8a42fb7945efcd7992b1361b0427d6d3b01a"
+          },
+          {
+            "path": "tests/test_job45_held_routine_batch.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "d869a4977ec25b32ca8b61d1aa9a763334252b8c16b023e45878975103e9a6f2"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6257e5abc822788f6df5fa77c586c02a5db617d4af114510881ea63ac4fec11f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "748b0d2ffce7d84f12e265b0b2a423b4aa796a60b243a033c068c5108e5c4e76"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "4400834555c056cad6969b62717d7b9f1c7b088911cba0910b7ea89dba1b8823"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "edd50ff0097054d2f3a79e13ca810314f73bc26e22214c44309c139190c2ca52"
+          }
+        ]
+      },
+      "known_limitations": [
+        "Fractional modeled fills, proportional assumed fees, no capacity/integer-lot/PIT certification.",
+        "0050 gross research index; suspension/tradability qualifications retained.",
+        "Hindsight contributor exclusion and strongest-year omission are diagnostics; no decision-time alpha, adoption or2026."
+      ]
+    },
+    {
+      "source": "Fixed frozen-V5 accepted continuous quantity engine and causal wrapper; no source trust upgrade.",
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/promotions.csv.gz",
+      "period": "2017-01-03 through2025-12-31 (all2194sessions)",
+      "frequency": "Exact event/daily/annual schema",
+      "schema": {
+        "columns": [
+          "cell",
+          "cost_bps",
+          "lot_id",
+          "execution_date",
+          "native_lifecycle_identity",
+          "accepted_identity_preserved"
+        ],
+        "rows": 167
+      },
+      "available_at_rule": "Generated after historical replay; diagnostic only. Source close/revenue M+1/11/earliest observed next open/native Exit clocks unchanged.",
+      "revision_risk": "Original source revision, entitlement, universe and availability uncertainty unchanged.",
+      "pit_status": "PIT_UNVERIFIED / PIT_PROXY_RESEARCH_ONLY",
+      "sha256_provenance": {
+        "hash_mode": "RAW_BYTES",
+        "sha256": "f4f10a986418742647c39c109fdcb70019d71014ae67c49fceb93832812829af",
+        "definition": {
+          "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "ca9bb4a1bea943c50034548415177cbfa080b555784b910f738a4376455d37cd"
+        },
+        "input_bindings": [
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "3711039314c2c01349504dcae9315e29566b61458e0a06084bff9620ee387cb0"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d"
+          },
+          {
+            "path": "CODE/research/job4_rotation_replay.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "77f75e990538b71e1addd76d6bdba6de6038ee728ec93d3f71c5b57b8f98e78e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_execution.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "54e73a586fbbecd4d91d1088d67718cf928c2680cb5e3aaca2cd993c6313f11a"
+          },
+          {
+            "path": "CODE/research/job4_rotation_feasible_band.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "907af870605f2bec9da9ecedb4a5a7beb3094263bae1672f14f66e7d3b7e23cf"
+          },
+          {
+            "path": "CODE/research/job4_rotation_extended_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "967ccf333debf43352217ee5f074ec720e64457fc9c23703b5392a59004efcb7"
+          },
+          {
+            "path": "CODE/research/job4_rotation_exit_clock.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_metrics.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "4ab9de32955d5100bc94257a27925284b4aecec1cf67e7c05171070639118829"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7"
+          },
+          {
+            "path": "tests/test_job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "bdae5c4a17ffd70f0eb03f52de99fbe69dcd251f868875b0796af66c911afe67"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "f9c5131a3bd72f4aa65db8f62b988f215a71daafa42770fac12db4cc2b710e3d"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "00c8f43528a3e01dc549ef3341a7562608c54036d88012fac05d0eec5c2df213"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "29e83bfdbb2224bfa880ca6f88b53d9297cb3363b988e442de68862b783d0ba0"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "ed9c9bbd018c56032b4f9d0babd66fd8933f1ba7cd64901eb910ec777cfe095f"
+          },
+          {
+            "path": "CODE/research/job45_portfolio_batch.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "cd20d8e20f2b739025e76f6afac0ffadc4db136aa2823b037ee3bc74b84228d6"
+          },
+          {
+            "path": "tests/test_job45_portfolio_batch.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5212cc3917ad0e84ac8fb4d556cb0132fed5ddfb02baeb04c810b044bf511f3c"
+          },
+          {
+            "path": "CODE/research/job45_held_routine_batch.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "b6170dd9e48cfa5748403287e75c8a42fb7945efcd7992b1361b0427d6d3b01a"
+          },
+          {
+            "path": "tests/test_job45_held_routine_batch.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "d869a4977ec25b32ca8b61d1aa9a763334252b8c16b023e45878975103e9a6f2"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6257e5abc822788f6df5fa77c586c02a5db617d4af114510881ea63ac4fec11f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "748b0d2ffce7d84f12e265b0b2a423b4aa796a60b243a033c068c5108e5c4e76"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "4400834555c056cad6969b62717d7b9f1c7b088911cba0910b7ea89dba1b8823"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "edd50ff0097054d2f3a79e13ca810314f73bc26e22214c44309c139190c2ca52"
+          }
+        ]
+      },
+      "known_limitations": [
+        "Fractional modeled fills, proportional assumed fees, no capacity/integer-lot/PIT certification.",
+        "0050 gross research index; suspension/tradability qualifications retained.",
+        "Hindsight contributor exclusion and strongest-year omission are diagnostics; no decision-time alpha, adoption or2026."
+      ]
+    },
+    {
+      "source": "Fixed frozen-V5 accepted continuous quantity engine and causal wrapper; no source trust upgrade.",
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/pre_seam_diagnostics.csv.gz",
+      "period": "2017-01-03 through2025-12-31 (all2194sessions)",
+      "frequency": "Exact event/daily/annual schema",
+      "schema": {
+        "columns": [
+          "cell",
+          "cost_bps",
+          "decision_date",
+          "execution_date",
+          "session",
+          "cap",
+          "nav",
+          "policy",
+          "target_signature",
+          "target_signature_unchanged",
+          "target_vector_json",
+          "effective_band_bps",
+          "compression_bypass",
+          "routine_target_rows_suppressed",
+          "suppressed_delta_notional",
+          "original_proposal_actions",
+          "final_seam_actions",
+          "original_proposal_validation_only",
+          "mandatory_events_preserved",
+          "routine_portfolio_delta_bps",
+          "aggregate_routine_portfolio_delta_bps",
+          "routine_execution_age",
+          "previous_actual_routine_execution_session",
+          "batch_release",
+          "batch_mode",
+          "routine_budget_scope",
+          "routine_clock_reset_scope",
+          "latest_validated_target_only",
+          "gross_delta_accumulated_across_previews",
+          "new_entry_replacement_targets_preserved"
+        ],
+        "rows": 2193
+      },
+      "available_at_rule": "Generated after historical replay; diagnostic only. Source close/revenue M+1/11/earliest observed next open/native Exit clocks unchanged.",
+      "revision_risk": "Original source revision, entitlement, universe and availability uncertainty unchanged.",
+      "pit_status": "PIT_UNVERIFIED / PIT_PROXY_RESEARCH_ONLY",
+      "sha256_provenance": {
+        "hash_mode": "RAW_BYTES",
+        "sha256": "aaf0ecba39ab32e6bc77c1c41117e3f98c0d9d832c5b4def65b35f949d479d38",
+        "definition": {
+          "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "ca9bb4a1bea943c50034548415177cbfa080b555784b910f738a4376455d37cd"
+        },
+        "input_bindings": [
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "3711039314c2c01349504dcae9315e29566b61458e0a06084bff9620ee387cb0"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d"
+          },
+          {
+            "path": "CODE/research/job4_rotation_replay.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "77f75e990538b71e1addd76d6bdba6de6038ee728ec93d3f71c5b57b8f98e78e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_execution.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "54e73a586fbbecd4d91d1088d67718cf928c2680cb5e3aaca2cd993c6313f11a"
+          },
+          {
+            "path": "CODE/research/job4_rotation_feasible_band.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "907af870605f2bec9da9ecedb4a5a7beb3094263bae1672f14f66e7d3b7e23cf"
+          },
+          {
+            "path": "CODE/research/job4_rotation_extended_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "967ccf333debf43352217ee5f074ec720e64457fc9c23703b5392a59004efcb7"
+          },
+          {
+            "path": "CODE/research/job4_rotation_exit_clock.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_metrics.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "4ab9de32955d5100bc94257a27925284b4aecec1cf67e7c05171070639118829"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7"
+          },
+          {
+            "path": "tests/test_job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "bdae5c4a17ffd70f0eb03f52de99fbe69dcd251f868875b0796af66c911afe67"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "f9c5131a3bd72f4aa65db8f62b988f215a71daafa42770fac12db4cc2b710e3d"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "00c8f43528a3e01dc549ef3341a7562608c54036d88012fac05d0eec5c2df213"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "29e83bfdbb2224bfa880ca6f88b53d9297cb3363b988e442de68862b783d0ba0"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "ed9c9bbd018c56032b4f9d0babd66fd8933f1ba7cd64901eb910ec777cfe095f"
+          },
+          {
+            "path": "CODE/research/job45_portfolio_batch.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "cd20d8e20f2b739025e76f6afac0ffadc4db136aa2823b037ee3bc74b84228d6"
+          },
+          {
+            "path": "tests/test_job45_portfolio_batch.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5212cc3917ad0e84ac8fb4d556cb0132fed5ddfb02baeb04c810b044bf511f3c"
+          },
+          {
+            "path": "CODE/research/job45_held_routine_batch.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "b6170dd9e48cfa5748403287e75c8a42fb7945efcd7992b1361b0427d6d3b01a"
+          },
+          {
+            "path": "tests/test_job45_held_routine_batch.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "d869a4977ec25b32ca8b61d1aa9a763334252b8c16b023e45878975103e9a6f2"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6257e5abc822788f6df5fa77c586c02a5db617d4af114510881ea63ac4fec11f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "748b0d2ffce7d84f12e265b0b2a423b4aa796a60b243a033c068c5108e5c4e76"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "4400834555c056cad6969b62717d7b9f1c7b088911cba0910b7ea89dba1b8823"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "edd50ff0097054d2f3a79e13ca810314f73bc26e22214c44309c139190c2ca52"
+          }
+        ]
+      },
+      "known_limitations": [
+        "Fractional modeled fills, proportional assumed fees, no capacity/integer-lot/PIT certification.",
+        "0050 gross research index; suspension/tradability qualifications retained.",
+        "Hindsight contributor exclusion and strongest-year omission are diagnostics; no decision-time alpha, adoption or2026."
+      ]
+    }
+  ],
+  "data_manual_check": {
+    "id": "source_inventory_pit_and_rebuild",
+    "status": "PASS",
+    "exact_raw_artifacts": 8,
+    "definition": {
+      "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "ca9bb4a1bea943c50034548415177cbfa080b555784b910f738a4376455d37cd"
+    },
+    "source_qualification_unchanged": true,
+    "rebuild_recipe": "Exact retained protocol and accepted entrypoint, original9part book/native/fixedG manifests; only separately planned justified retry. No repeated numerical derivation."
+  },
+  "fixed_candidate_full_performance_check": {
+    "id": "fixed_candidate_full_performance",
+    "status": "COMPONENT_ACCOUNTING_PASS",
+    "observations": [
+      {
+        "candidate_id": "JOB45_FIXED_V5::HELD_ROUTINE_GROSS_DELTA_250::V1",
+        "cost_bps": 10.0,
+        "cagr": 0.614282429696045,
+        "wealth": 74441596.44694209,
+        "actions": 21596,
+        "mdd": -0.3142669212699255,
+        "fees": 7497257.854782741,
+        "normalized_turnover": 50.80693567412464,
+        "actual_removal_replay": false
+      }
+    ],
+    "fullcalendar": true,
+    "zero_cash_injections": true,
+    "exact_annual_carries": 8,
+    "holdings_limit": 15,
+    "adoption": false,
+    "independent_economic_acceptance_pending": true
+  }
+}
