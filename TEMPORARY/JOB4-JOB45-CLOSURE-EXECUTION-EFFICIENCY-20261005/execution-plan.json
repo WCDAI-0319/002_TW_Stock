@@ -154,8 +154,21 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 1,
-  "amendments": [],
+  "version": 2,
+  "amendments": [
+    {
+      "version": 2,
+      "parent_plan_sha256": "e893587754d3b4c468faf616ee0cfa31e4aaeeabd58e72e3a1ceac46bcc7e64f",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Independent reviewer requested separately bounded immutable ACK/retirement control projections absent from scientific child read scope; no new canonical write or authority.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "A_CLOSURE_CONTROL_PAIR"
+      ],
+      "subject_unit_id": null
+    }
+  ],
   "units": [
     {
       "unit_id": "M_CLOSURE_METADATA",
@@ -700,6 +713,149 @@
         "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
         "domain": "canonical-integration",
         "routing_mode": "COORDINATOR"
+      }
+    },
+    {
+      "unit_id": "A_CLOSURE_CONTROL_PAIR",
+      "goal": "Independently verify exact W14 COMPLETE ACK78057f3e8ae7a71cd3ce53d6df741503dcac9b69 and transport retirement8a5743d8bf2873f7b9d18b64aa5084300be26a29 against final main deac20aa9712d5fe5fb1ea9649b818edc0970eda and exact CI37211576713; read the control pair only at these named immutable commits",
+      "task_type": "validation",
+      "reads": [
+        "CENTRAL/CODEX_JOB_STATE.md",
+        "CENTRAL/CODEX_INPUT.md"
+      ],
+      "validates": [],
+      "mutates": [],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "SCIENCE": {
+          "unit": "A_CLOSURE_REVIEW",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [],
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "A_CLOSURE_CONTROL_PAIR",
+        "parent_task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "goal": "Independently verify exact W14 COMPLETE ACK78057f3e8ae7a71cd3ce53d6df741503dcac9b69 and transport retirement8a5743d8bf2873f7b9d18b64aa5084300be26a29 against final main deac20aa9712d5fe5fb1ea9649b818edc0970eda and exact CI37211576713; read the control pair only at these named immutable commits",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "A_CLOSURE_REVIEW"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a10928-5992-72f1-b8e8-71f8a3468701",
+          "reused": true
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; DETERMINISTIC_FLOOR_FALLBACK",
+        "reused_agent_or_thread": true,
+        "reuse_handle_or_baton_pointer": "01a10928-5992-72f1-b8e8-71f8a3468701",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": false,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "A_CLOSURE_CONTROL_PAIR",
+            "goal": "Independently verify exact W14 COMPLETE ACK78057f3e8ae7a71cd3ce53d6df741503dcac9b69 and transport retirement8a5743d8bf2873f7b9d18b64aa5084300be26a29 against final main deac20aa9712d5fe5fb1ea9649b818edc0970eda and exact CI37211576713; read the control pair only at these named immutable commits",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "A_CLOSURE_REVIEW"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "36c925ba0a7cd11bc1f13c50c7dd291bc8debc1e13b74112d24167e35210bb18"
+          },
+          "input_fingerprint": "36c925ba0a7cd11bc1f13c50c7dd291bc8debc1e13b74112d24167e35210bb18",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "CENTRAL/CODEX_JOB_STATE.md",
+          "CENTRAL/CODEX_INPUT.md"
+        ],
+        "shared_state": [],
+        "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "domain": "independent-review",
+        "routing_mode": "CHILD"
       }
     }
   ],
@@ -1248,11 +1404,155 @@
         "domain": "canonical-integration",
         "routing_mode": "COORDINATOR"
       }
+    },
+    "A_CLOSURE_CONTROL_PAIR": {
+      "unit_id": "A_CLOSURE_CONTROL_PAIR",
+      "goal": "Independently verify exact W14 COMPLETE ACK78057f3e8ae7a71cd3ce53d6df741503dcac9b69 and transport retirement8a5743d8bf2873f7b9d18b64aa5084300be26a29 against final main deac20aa9712d5fe5fb1ea9649b818edc0970eda and exact CI37211576713; read the control pair only at these named immutable commits",
+      "task_type": "validation",
+      "reads": [
+        "CENTRAL/CODEX_JOB_STATE.md",
+        "CENTRAL/CODEX_INPUT.md"
+      ],
+      "validates": [],
+      "mutates": [],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "SCIENCE": {
+          "unit": "A_CLOSURE_REVIEW",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [],
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "A_CLOSURE_CONTROL_PAIR",
+        "parent_task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "goal": "Independently verify exact W14 COMPLETE ACK78057f3e8ae7a71cd3ce53d6df741503dcac9b69 and transport retirement8a5743d8bf2873f7b9d18b64aa5084300be26a29 against final main deac20aa9712d5fe5fb1ea9649b818edc0970eda and exact CI37211576713; read the control pair only at these named immutable commits",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "A_CLOSURE_REVIEW"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a10928-5992-72f1-b8e8-71f8a3468701",
+          "reused": true
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; DETERMINISTIC_FLOOR_FALLBACK",
+        "reused_agent_or_thread": true,
+        "reuse_handle_or_baton_pointer": "01a10928-5992-72f1-b8e8-71f8a3468701",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": false,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "A_CLOSURE_CONTROL_PAIR",
+            "goal": "Independently verify exact W14 COMPLETE ACK78057f3e8ae7a71cd3ce53d6df741503dcac9b69 and transport retirement8a5743d8bf2873f7b9d18b64aa5084300be26a29 against final main deac20aa9712d5fe5fb1ea9649b818edc0970eda and exact CI37211576713; read the control pair only at these named immutable commits",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "A_CLOSURE_REVIEW"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "36c925ba0a7cd11bc1f13c50c7dd291bc8debc1e13b74112d24167e35210bb18"
+          },
+          "input_fingerprint": "36c925ba0a7cd11bc1f13c50c7dd291bc8debc1e13b74112d24167e35210bb18",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "CENTRAL/CODEX_JOB_STATE.md",
+          "CENTRAL/CODEX_INPUT.md"
+        ],
+        "shared_state": [],
+        "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "domain": "independent-review",
+        "routing_mode": "CHILD"
+      }
     }
   },
   "order": [
     "A_CLOSURE_REVIEW",
     "M_CLOSURE_METADATA",
+    "A_CLOSURE_CONTROL_PAIR",
     "G_CLOSURE"
   ],
   "scope_paths": [
@@ -1568,8 +1868,134 @@
     "failure_class": "CREDENTIALS_UNAVAILABLE"
   },
   "ledger": {
-    "units": {},
-    "executions": [],
+    "units": {
+      "M_CLOSURE_METADATA": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "measurements": [
+              {
+                "path": "MODEL/LATEST_MODEL.md",
+                "exists": true,
+                "type": "regular",
+                "bytes": 10007,
+                "sha256_raw": "31678deeab2c47bd85da14a563e5c21a91d5c69543f4bb9ad8543d819f3f4971",
+                "sha256_utf8_lf": "66d17fad0bc360a6a0e7b67daa77f36c659505c8d063c94de90011fcab2058ff"
+              },
+              {
+                "path": "MODEL/modules/Portfolio_Execution/V37/MODULE_VERSION.json",
+                "exists": true,
+                "type": "regular",
+                "bytes": 529027,
+                "sha256_raw": "77a9db05d49f073f022d1e6886d1ae94ae79e2bea40302c8f0690b2f8bb33d05",
+                "sha256_utf8_lf": "4c12e58219d7fc77a4493334a13d967282c826d6a2327af0aedf8578b3314ed3"
+              },
+              {
+                "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.md",
+                "exists": true,
+                "type": "regular",
+                "bytes": 12550,
+                "sha256_raw": "d5c6f7f6d0edb647a7941ebf5baf1968a54c4726807773c632f2d4f18076173c",
+                "sha256_utf8_lf": "1bcbb9f4db6b11f0d3ed32a921c8bd0bc21881e63d7df5fcf10eb4631bb77d7e"
+              },
+              {
+                "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json",
+                "exists": true,
+                "type": "regular",
+                "bytes": 18493557,
+                "sha256_raw": "236c91c343cf8864dedfad47d8bb5a26c00aa37ca07a430679df1b75cedb2f3a",
+                "sha256_utf8_lf": "02d3c083ccb6b8d40b0d1f0409c3675a4f487da268db68fcf68b9ac71c582bc4"
+              },
+              {
+                "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json",
+                "exists": true,
+                "type": "regular",
+                "bytes": 14686,
+                "sha256_raw": "1575557030a8fdb74c62ef05d230ed3df0fc36efe0de67bd0eb8be70677c2a56",
+                "sha256_utf8_lf": "984589d0ae034b0d844696960c056192575e4647493628c78536e7803e6bb36e"
+              },
+              {
+                "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
+                "exists": true,
+                "type": "regular",
+                "bytes": 226409,
+                "sha256_raw": "3087c8cdfe3d2b92c269c9c6824a8a7c5b11a10adf35243927590531addc9547",
+                "sha256_utf8_lf": "ffad8770b95ab80893bfd2f5c4dc89256b0d8b7a46e0309bf40832c7f21350b1"
+              },
+              {
+                "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-composition.json",
+                "exists": true,
+                "type": "regular",
+                "bytes": 3557,
+                "sha256_raw": "00533cad9972a774d4d724d82edcf48be01da9027320fee386aef974ec270cb9",
+                "sha256_utf8_lf": "4b4c23d549aac3fce438140f57147c7c494529b4cfd83c78eb4c39fc35c79cc5"
+              },
+              {
+                "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json",
+                "exists": true,
+                "type": "regular",
+                "bytes": 5190,
+                "sha256_raw": "06a5ea490d0aa5322050f2b86dc28eab6fd3b9580a3e9e59380d772adbd87dff",
+                "sha256_utf8_lf": "e6bc0ba2ea56b158938631b02b4e2026c2e199b9a8a93f96901d23b092650fe5"
+              },
+              {
+                "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+                "exists": true,
+                "type": "regular",
+                "bytes": 66048,
+                "sha256_raw": "5bcfc6640711175ed36cbf064daaa4ab8d4ed7533fa2fcb1f144354bbfbe9e2e",
+                "sha256_utf8_lf": "3711039314c2c01349504dcae9315e29566b61458e0a06084bff9620ee387cb0"
+              },
+              {
+                "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+                "exists": true,
+                "type": "regular",
+                "bytes": 2055209,
+                "sha256_raw": "72e8b16f97d853f3ed3f283d970b100dc3554778aab05666759e9ad2b7f609e9",
+                "sha256_utf8_lf": "d0267c1eb9fed57cf64e28c86f15afd144dae6f233706633f46dd3e650545474"
+              },
+              {
+                "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-robustness.json",
+                "exists": true,
+                "type": "regular",
+                "bytes": 11006174,
+                "sha256_raw": "6ef9404f906e5a22e667e638112c6c26391d729c1f6b93329220894f0b05e501",
+                "sha256_utf8_lf": "c61a9e52a60c81abde4ee746ae3f6b572b80a76e0e821c4bb661d1a8806fb8c1"
+              }
+            ]
+          }
+        },
+        "output_fingerprint": "c8d431df37766849a98e3d9f1ac6012d578ee2cb71a45cd07720252153469708",
+        "consumed_inputs": {},
+        "runtime_profile": "LUNA_LOW",
+        "mutations": [],
+        "skill": null,
+        "plan_version": 1,
+        "material_effects": {},
+        "material_text_identities": {},
+        "native_runtime": {
+          "model": "gpt-6-luna",
+          "reasoning": "low",
+          "thread_id": "01a1090c-d0da-7c11-936a-b1edc0a333a9",
+          "turn_id": "01a10b6a-d856-7392-8400-07c5ae82e115",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\05\\rollout-2026-10-05T06-33-17-01a1090c-d0da-7c11-936a-b1edc0a333a9.jsonl",
+          "writer_ownership_certified": false,
+          "parent_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "agent_path": "/root/retention_metadata",
+          "unit_id": "M_CLOSURE_METADATA",
+          "unit_scope_sha256": "8d7d39ee429a2063487ba91da7cd056b508bd42d00019b43797e3f60eb8e8379"
+        }
+      }
+    },
+    "executions": [
+      {
+        "unit_id": "M_CLOSURE_METADATA",
+        "plan_version": 1,
+        "output_fingerprint": "c8d431df37766849a98e3d9f1ac6012d578ee2cb71a45cd07720252153469708",
+        "consumed_inputs": {}
+      }
+    ],
     "reads": {},
     "artifacts": {},
     "derivations": {},
@@ -1623,6 +2049,24 @@
       "shared_state": [
         "canonical-repository"
       ]
+    },
+    "A_CLOSURE_CONTROL_PAIR": {
+      "mode": "CHILD",
+      "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+      "domain": "independent-review",
+      "handles": [
+        {
+          "handle": "01a10928-5992-72f1-b8e8-71f8a3468701",
+          "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+          "domain": "independent-review",
+          "available": true,
+          "trustworthy": true,
+          "profile": "SOL_XHIGH"
+        }
+      ],
+      "new_agent_reason": null,
+      "baton_pointer": null,
+      "shared_state": []
     }
   },
   "execution_waves": [
@@ -1631,8 +2075,9 @@
       "M_CLOSURE_METADATA"
     ],
     [
+      "A_CLOSURE_CONTROL_PAIR",
       "G_CLOSURE"
     ]
   ],
-  "plan_sha256": "e893587754d3b4c468faf616ee0cfa31e4aaeeabd58e72e3a1ceac46bcc7e64f"
+  "plan_sha256": "666f46f20051e5581c3cdd0ed04c26d0111d7dda155db3d402c9b97ba111a421"
 }
