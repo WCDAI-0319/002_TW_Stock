@@ -4,7 +4,7 @@ task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: 90515ef60703e0962ee3c38c40514a3a178b9f45
-dispatch_parent_commit: 5beafa3b6f649ceab26dbe98f43ad586f70ffb84
+dispatch_parent_commit: 1cf64309cb70489e46ee0ec7a7ca3f1ca7568a0e
 mainline_job: JOB4
 reopen_from_job: JOB4
 reopen_job: JOB4
@@ -26,4 +26,4 @@ runtime_reasoning_effort: xhigh
 executor_thread_id: 01a106b4-ac34-7aa0-92ac-d4b9d4388910
 execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: ea18ee31b9520db755c2fd65bdd60fe9d3a38d30
+input_hash_or_blob: 2f895a5dd58cf03575ac6a522c40d11217abc50c

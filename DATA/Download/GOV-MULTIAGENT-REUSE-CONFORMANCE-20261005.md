@@ -47,14 +47,14 @@ Required outcome:
 10. Reuse existing child_contract, validate_child_result, routing_manifest/runtime receipt and related seams where possible.
 11. Extend an existing governance/routing audit; do not add a parallel checker framework.
 
-Cross-layer audit must inspect and classify PASS / DIRECT_REGRESSION_REPAIR / BACKLOG_ONLY:
-- JOB53 reuse-first/parallel policy vs Planner;
-- G10 runtime recommendation vs actual child activation;
-- G3 same-lock deterministic repair vs residual generic repeated-user-Go requirements;
-- G9 Jev optional/fallback vs any service-availability blocker;
-- Unit/Milestone/Terminal validation layering vs stale unconditional terminal-cost triggers;
-- stale duplicate/contradictory stage/check ownership;
-- checkpoint trigger wording vs actual invocation scope, including NEXT_RUNTIME_RECOMMENDATION;
-- single-writer vs child mutation handling.
+Cross-layer audit is deliberately narrow. Inspect and classify only these governance-quality classes as PASS / DIRECT_REGRESSION_REPAIR / BACKLOG_ONLY:
+1. OWNERSHIP / RESPONSIBILITY AMBIGUITY — multiple or unclear owners, responsibility overlap, or policy saying one owner while implementation behaves as another.
+2. GOVERNANCE CONFLICT — two active rules/semantics require incompatible behavior, including a policy-to-implementation contradiction such as JOB53 versus Planner.
+3. GOVERNANCE DUPLICATION — duplicate rules, checks, decision owners, lifecycle owners, or multiple mechanisms enforcing the same logical requirement without a justified distinct role.
+4. LAYERING / PARALLEL GOVERNANCE — a second/parallel Planner, checker, registry, controller, stage, or workflow layer that repeats an existing canonical owner/mechanism and adds friction without a distinct necessary responsibility.
+
+Do not turn this into a generic functional audit of G3/G9/G10/CI/Jev/runtime. Those areas are inspected only when evidence places them in one of the four classes above. The Multi-Agent regression itself remains a direct required repair and its policy-to-implementation conformance test is mandatory.
+
+For every finding, identify the canonical owner, conflicting/duplicate implementation or rule, exact evidence, disposition, and whether repair can simplify by removing/merging/rerouting rather than adding another layer.
 
 Repair only confirmed direct regressions inside this task. No Job4.5 research, model/data/scientific changes, Freeze, production, Job5/6, 2026, history rewrite or destructive cleanup.
