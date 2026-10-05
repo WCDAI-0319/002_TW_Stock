@@ -1,6 +1,7 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: user-authorized same-lock Planner transition-bootstrap repair; consume exact grant and continue without acquisition preflight
+executor_status: PENDING
+executor_note: USER_PAUSED_BY_USER: stop current Job4.5 execution at durable plan checkpoint; preserve all completed evidence and same RUNNING lock; do not execute additional research until explicit resume
+executor_checkpoint: USER_PAUSE_PLAN_V62
 task_id: JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
