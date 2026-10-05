@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: PENDING
-executor_note: SOURCE_AUTHORITY_REQUIRED: first GOVERNANCE_TRANSITION plan rejected by reopen-only repair-proof guard. Research intent excludes tools/** and canonical edits before first plan remain forbidden. Request explicit same-lock one-time bootstrap/source repair for tools/execution_planner.py and tests/test_execution_planner.py only, proposed patch SHA256 374785c64f61da0738446ea48c310e40fcd2f2518132dee61d2ad06cb6b5d311, through gpt-dispatch lawful authority/procedure. 13 isolated checks PASS; main unchanged; plan unpublished; Job4 closure and Job45 execution not started. Evidence tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/bootstrap-blocker.json.
+executor_status: ACTIVE
+executor_note: user-authorized same-lock Planner transition-bootstrap repair; consume exact grant and continue without acquisition preflight
 task_id: JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
@@ -35,3 +35,12 @@ resolved_skill_chain: SKILLS/execution-planner/SKILL.md
 execution_scope: ROADMAP_JOB
 running_main_base: f8699b8322d81e4cb5817c7b4786748761d5be0a
 running_input_blob: 11a9d73bd127a318199c5412848a410c2a8c3033
+planner_transition_bootstrap_repair_grant: DATA/Download/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/planner-transition-bootstrap-repair-authorization.json
+planner_transition_bootstrap_repair_grant_blob: 80ce09436e2745d0fc0014a0c8e9c8d625883229
+planner_transition_bootstrap_repair_authorization_id: JOB4_JOB45_TRANSITION_BOOTSTRAP_REPAIR_20261005
+planner_transition_bootstrap_repair_grant_consumed: false
+planner_transition_bootstrap_repair_original_lock_commit: f23983b03b58ac417c6e35815ec7c3b295f8706d
+planner_transition_bootstrap_repair_prior_base: f8699b8322d81e4cb5817c7b4786748761d5be0a
+planner_transition_bootstrap_repair_prior_input_blob: 11a9d73bd127a318199c5412848a410c2a8c3033
+planner_transition_bootstrap_repair_proposed_patch_sha256: 374785c64f61da0738446ea48c310e40fcd2f2518132dee61d2ad06cb6b5d311
+planner_transition_bootstrap_repair_grant_publication_commit: c93ad880cd48cdfa1702ffd8aa341d96d81722fd
