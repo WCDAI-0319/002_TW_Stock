@@ -58,3 +58,16 @@ The preregistered local-budget question is addressed. No further concrete pre-R5
 V41 preserves227 priorCandidates andtransfers exact MIN150/cooldown2 definitions to serious fullModel state. Together withgross250/350, four fixedsurvivors have accepted preregistration for8 new5/25bps cases and4 actual2344 funding-only exclusions at10bps. Normal10 andsealedV5/B50 costs/actualV5 top1/top3 controls are reused. Five freshmodelchecks including70 regressions passed. Actual independent canonical review andseparately scopedseven-before-image inverse proof passed. Original Model-slim failure andthetwo removalclassification markers are preserved andresolved; parameters andcase sets were unchanged. No numericaloutcome, selection, adoption orcompletion is claimed atthis checkpoint.
 
 R5 entry-marker recovery: four initial processes exited1 at the existing published-definition state guard, before source loading or any numerical session/output. Exactfour protocol before-images,logs andexits are preserved. Four top-level states now match DEFINITION_VALIDATED_FOR_EXECUTION. Fresh entry preconditions andstrict lifecycle projection pass; actual independent canonical delta andunchanged Model-inverse acceptance pass. Cases/parameters/Model/sourcecode/native guards remain unchanged. Twelve newcases still await the governed retry at this checkpoint. Task remains RUNNING.
+
+## R5 actual fixed robustness accepted
+
+All12 new cases completed2194sessions/9years,8exact zero-injection annual carries,2193 successful policy commits andzero guard failures. Actual funding-only2344 removal preserves source Main witnesses and rejects funded/accepted2344. Normal10 andsealed V5/B50 costs andactualV5 exclusions are reused; actual native independent review passed.
+
+| Fixed policy | CAGR5bps | CAGR10bps | CAGR25bps | Actual2344 removal CAGR10bps |
+| --- | ---: | ---: | ---: | ---: |
+| GROSS_ROUTINE_DELTA_250 | 65.227060% | 61.272353% | 49.984106% | 57.275071% |
+| GROSS_ROUTINE_DELTA_350 | 65.175808% | 61.225707% | 49.964931% | 57.271803% |
+| MINIMUM_DELTA_150 | 63.059912% | 59.447646% | 48.967732% | 55.578226% |
+| ROUTINE_COOLDOWN_2 | 63.524118% | 59.932710% | 49.521380% | 56.744801% |
+
+Gross250 remains the nominal normal10 return leader and retains its relative return through measured costs and matchedV5 funding removal. Gross350 trades a small return/MDD loss versus250 for fewer actions; MIN150 andcooldown2 remain explicit efficiency/downside return tradeoffs. Strongest2020, annual benchmark deficits andcontributor dependence remain diagnostics. Zero-cost gross return is unmeasured; observed cost response is not one-knob causal elasticity. Actual independent review identifies153 non-bypass G250epochs per5/25bps andactualremoval where entry/replacement triggers subthreshold held-routine orders. One fixed held-routine250/maxwait5 screen is required; counts are exposure, not predictedbenefit. No adoption orJob45 completion at this checkpoint.

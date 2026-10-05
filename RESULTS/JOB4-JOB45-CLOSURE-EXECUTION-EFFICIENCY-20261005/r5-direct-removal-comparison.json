@@ -1,0 +1,3878 @@
+{
+  "task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+  "unit_id": "R5_DIRECT_REMOVAL",
+  "source_identity": "JOB45_DIRECT_NEW_FROZEN_V5_EXECUTION_STUDY",
+  "requires_model_version": false,
+  "candidate_formation_count": 0,
+  "baseline_change_count": 0,
+  "compared_cases": 2,
+  "completed_cases": 2,
+  "sessions": 2194,
+  "failures": [],
+  "metrics": {
+    "JOB45_FIXED_V5::MINIMUM_DELTA_150::V1::COST_10": {
+      "same_chain_cagr": 0.5557822571332764,
+      "terminal_wealth": 53399762.87969171,
+      "final_return": 52.399762879691714,
+      "years": 9,
+      "sessions": 2194,
+      "annual": {
+        "2017": 0.4041051657471284,
+        "2018": 0.24922185761875904,
+        "2019": 0.21907914575055942,
+        "2020": 2.6764953832093075,
+        "2021": 1.0846542716532817,
+        "2022": -0.05394779852849241,
+        "2023": 0.6410943777734595,
+        "2024": 0.5585197687093928,
+        "2025": 0.34660175569917673
+      },
+      "cagr_convention": "Nominal development calendar years; annual boundary NAV carries prior wallet; no reset.",
+      "mdd": -0.31431755723906996,
+      "strongest_year": 2020,
+      "strongest_year_excluded_cagr": 0.39721475398602335,
+      "top1_net_pnl_share": 0.09692704054732278,
+      "top3_net_pnl_share": 0.24468923350813299,
+      "top1_positive_pnl_share": 0.03985278413682008,
+      "top3_positive_pnl_share": 0.10060708702689194,
+      "largest_contributor": "2609",
+      "attribution_subtraction_terminal_wealth": 48320808.93838173,
+      "largest_contributor_removal_replay_performed": true,
+      "strongest_year_exclusion_is_diagnostic": true,
+      "mean_holdings": 12.228350045578852,
+      "max_holdings": 15,
+      "mean_effective_holdings": 12.048481863965257,
+      "capital_utilization": 0.7195552225659312,
+      "idle_cash": 0.2804447774340688,
+      "mean_source_G": 0.756517775752051,
+      "structural_G_cash": 0.2434822242479489,
+      "unused_G_open": 0.03673340833833659,
+      "fees": 6593839.96871694,
+      "two_sided_turnover_notional": 6593839968.71694,
+      "two_sided_annual_turnover_on_mean_NAV": 48.333379057734604,
+      "actions": 17511,
+      "max_daily_actions": 28,
+      "activation_mean_fraction": 0.13187322126004059,
+      "below_stage_30_cagr": false,
+      "research_only": true,
+      "uses_2026_outcomes": false,
+      "benchmark": {
+        "annual": {
+          "2017": 0.17969462381478274,
+          "2018": -0.049510615455337414,
+          "2019": 0.3351565969823449,
+          "2020": 0.3108440481411119,
+          "2021": 0.21970900699444207,
+          "2022": -0.21341593507213996,
+          "2023": 0.27397789124914973,
+          "2024": 0.4867147167748114,
+          "2025": 0.3685342040622257
+        },
+        "terminal_factor": 4.880301649707567,
+        "same_chain_cagr": 0.19259799273100175,
+        "convention": "Canonical gross reinvested 0050 total-return index, same2194-session clock; five evidenced suspension marks only. No fund-NAV or tradable-fill claim."
+      },
+      "year_boundary_carries": [
+        {
+          "from_date": "2017-12-29",
+          "to_date": "2018-01-02",
+          "wallet_sha256": "acff45bd92708f8b626ccd0ab919f9e9f21de8d7ad2663d164f6c272b41b3527",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 43,
+          "holdings": 15
+        },
+        {
+          "from_date": "2018-12-28",
+          "to_date": "2019-01-02",
+          "wallet_sha256": "f91b2457d13596a0ae595ad82104639f53a9d2da6c9b0a805d8c4db8c8c00063",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 32,
+          "holdings": 15
+        },
+        {
+          "from_date": "2019-12-31",
+          "to_date": "2020-01-02",
+          "wallet_sha256": "e0a00148f9670922c439127ac4cdb135940f6064ab1b2e471052617fecf5678e",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 48,
+          "holdings": 15
+        },
+        {
+          "from_date": "2020-12-31",
+          "to_date": "2021-01-04",
+          "wallet_sha256": "f6db7e1aeee130eb35a29637fd8b2511aaf3932297ca1ba86af5a5854243697d",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 17,
+          "holdings": 1
+        },
+        {
+          "from_date": "2021-12-30",
+          "to_date": "2022-01-03",
+          "wallet_sha256": "b59e870f04ba3a29f232082d95f03bb59f28af12e710a9850c7e61c2044793d4",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 40,
+          "holdings": 15
+        },
+        {
+          "from_date": "2022-12-30",
+          "to_date": "2023-01-03",
+          "wallet_sha256": "1dcdd2527a12662d465972e729e73798464f4c0e7db56e6cbff66a383ea056c1",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 62,
+          "holdings": 15
+        },
+        {
+          "from_date": "2023-12-29",
+          "to_date": "2024-01-02",
+          "wallet_sha256": "b04d8bfa2063d44451073098f12c2db56df477dd1cf1d989eb329890c67f840d",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 41,
+          "holdings": 15
+        },
+        {
+          "from_date": "2024-12-31",
+          "to_date": "2025-01-02",
+          "wallet_sha256": "754feca6732f1b15b21450c98027b8da2bee2482c0fd7c5fba2451b21a066348",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 24,
+          "holdings": 15
+        }
+      ],
+      "action_attribution": {
+        "ADD": 5270,
+        "G_REDUCTION": 5222,
+        "RANK_DEMOTION_REDUCE": 3152,
+        "NEW_ENTRY": 2254,
+        "REPLACEMENT": 1365,
+        "EXIT": 305
+      },
+      "current_pool_pnl": {
+        "ACTIVATION": 92798.02904094932,
+        "MAIN": 52306964.85065052
+      },
+      "origin_pool_lifetime_pnl": {
+        "ACTIVATION": 42058.88860301291,
+        "MAIN": 52357703.991088465
+      },
+      "main_empty_sessions": 378,
+      "activation_close_holding_sessions": 329,
+      "actual_lot_promotion_events": 126,
+      "final_wallet": {
+        "cash": 0.0,
+        "lots": [
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::2349::2025-12-15::7454",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::2349",
+              "code": "2349",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "2349::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-15",
+            "quantity": 139329.00830109583,
+            "cost_basis": 14.6,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3081::2025-12-15::7455",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3081",
+              "code": "3081",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3081::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-15",
+            "quantity": 4028.8409421712427,
+            "cost_basis": 588.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3105::2025-12-15::7456",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3105",
+              "code": "3105",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3105::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-15",
+            "quantity": 15070.550551487248,
+            "cost_basis": 176.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3163::2025-12-15::7457",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3163",
+              "code": "3163",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3163::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-15",
+            "quantity": 6890.642326548825,
+            "cost_basis": 388.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3229::2025-12-15::7458",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3229",
+              "code": "3229",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3229::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-15",
+            "quantity": 77585.71216262675,
+            "cost_basis": 23.9,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3551::2025-12-15::7459",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3551",
+              "code": "3551",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3551::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-15",
+            "quantity": 12990.074542530878,
+            "cost_basis": 212.5,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::4764::2025-12-15::7460",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::4764",
+              "code": "4764",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "4764::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-15",
+            "quantity": 23715.446399956825,
+            "cost_basis": 98.9,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::6465::2025-12-15::7464",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::6465",
+              "code": "6465",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "6465::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-15",
+            "quantity": 66909.9621031812,
+            "cost_basis": 34.9,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::6624::2025-12-15::7465",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::6624",
+              "code": "6624",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "6624::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-15",
+            "quantity": 40873.64722514345,
+            "cost_basis": 64.5,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::8110::2025-12-15::7467",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::8110",
+              "code": "8110",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "8110::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-15",
+            "quantity": 48232.029041577705,
+            "cost_basis": 52.7,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::2349::2025-12-17::7469",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::2349",
+              "code": "2349",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "2349::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-17",
+            "quantity": 6893.480524542034,
+            "cost_basis": 15.1,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3081::2025-12-17::7470",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3081",
+              "code": "3081",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3081::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-17",
+            "quantity": 35.75093116279923,
+            "cost_basis": 613.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3105::2025-12-17::7471",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3105",
+              "code": "3105",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3105::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-17",
+            "quantity": 712.670438076274,
+            "cost_basis": 168.5,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3163::2025-12-17::7472",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3163",
+              "code": "3163",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3163::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-17",
+            "quantity": 539.1186505851355,
+            "cost_basis": 352.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::4764::2025-12-17::7473",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::4764",
+              "code": "4764",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "4764::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-17",
+            "quantity": 1588.1160011705958,
+            "cost_basis": 98.7,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::6465::2025-12-17::7475",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::6465",
+              "code": "6465",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "6465::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-17",
+            "quantity": 1219.3319650749204,
+            "cost_basis": 38.1,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::8110::2025-12-17::7476",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::8110",
+              "code": "8110",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "8110::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-17",
+            "quantity": 1758.1232673750872,
+            "cost_basis": 50.9,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::2349::2025-12-18::7477",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::2349",
+              "code": "2349",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "2349::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-18",
+            "quantity": 46950.44590039221,
+            "cost_basis": 13.9,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3229::2025-12-18::7478",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3229",
+              "code": "3229",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3229::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-18",
+            "quantity": 31293.024763318852,
+            "cost_basis": 25.55,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3551::2025-12-23::7481",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3551",
+              "code": "3551",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3551::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-23",
+            "quantity": 4547.013829618481,
+            "cost_basis": 197.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::2349::2025-12-24::7484",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::2349",
+              "code": "2349",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "2349::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-24",
+            "quantity": 47250.65569171629,
+            "cost_basis": 15.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3081::2025-12-24::7485",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3081",
+              "code": "3081",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3081::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-24",
+            "quantity": 1004.6590195637285,
+            "cost_basis": 599.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3105::2025-12-24::7486",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3105",
+              "code": "3105",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3105::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-24",
+            "quantity": 2935.0137104684245,
+            "cost_basis": 192.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3163::2025-12-24::7487",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3163",
+              "code": "3163",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3163::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-24",
+            "quantity": 1395.1772176063187,
+            "cost_basis": 395.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3229::2025-12-24::7488",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3229",
+              "code": "3229",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3229::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-24",
+            "quantity": 22637.493312705894,
+            "cost_basis": 27.9,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::4764::2025-12-24::7489",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::4764",
+              "code": "4764",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "4764::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-24",
+            "quantity": 7779.057716350735,
+            "cost_basis": 114.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::6465::2025-12-24::7492",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::6465",
+              "code": "6465",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "6465::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-24",
+            "quantity": 19653.411701738125,
+            "cost_basis": 39.8,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::6624::2025-12-24::7493",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::6624",
+              "code": "6624",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "6624::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-24",
+            "quantity": 12313.250206112085,
+            "cost_basis": 62.7,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::8110::2025-12-24::7495",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::8110",
+              "code": "8110",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "8110::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-24",
+            "quantity": 14517.734898876775,
+            "cost_basis": 54.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-24::5521::2025-12-26::7496",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-24::5521",
+              "code": "5521",
+              "signal_date": "2025-12-24",
+              "accepted_entry_date": "2025-12-26",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "5521::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-26",
+            "quantity": 116836.81913758081,
+            "cost_basis": 25.8,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::2349::2025-12-29::7497",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::2349",
+              "code": "2349",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "2349::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-29",
+            "quantity": 2157.441045359707,
+            "cost_basis": 15.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3105::2025-12-29::7498",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3105",
+              "code": "3105",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3105::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-29",
+            "quantity": 693.9853495168815,
+            "cost_basis": 190.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3163::2025-12-29::7499",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3163",
+              "code": "3163",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3163::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-29",
+            "quantity": 33.28206646016668,
+            "cost_basis": 391.5,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3229::2025-12-29::7500",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3229",
+              "code": "3229",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3229::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-29",
+            "quantity": 2029.8854606639547,
+            "cost_basis": 27.85,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3551::2025-12-29::7501",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3551",
+              "code": "3551",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3551::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-29",
+            "quantity": 384.0700370192796,
+            "cost_basis": 201.5,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-26::4768::2025-12-29::7502",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-26::4768",
+              "code": "4768",
+              "signal_date": "2025-12-26",
+              "accepted_entry_date": "2025-12-29",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "4768::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-29",
+            "quantity": 7476.872622917037,
+            "cost_basis": 387.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-24::5521::2025-12-29::7503",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-24::5521",
+              "code": "5521",
+              "signal_date": "2025-12-24",
+              "accepted_entry_date": "2025-12-26",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "5521::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-29",
+            "quantity": 42632.83944216208,
+            "cost_basis": 23.9,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::6465::2025-12-29::7504",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::6465",
+              "code": "6465",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "6465::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-29",
+            "quantity": 5398.699226538786,
+            "cost_basis": 37.6,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::2349::2025-12-30::7505",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::2349",
+              "code": "2349",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "2349::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-30",
+            "quantity": 2747.9316437426564,
+            "cost_basis": 14.65,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3081::2025-12-30::7506",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3081",
+              "code": "3081",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3081::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-30",
+            "quantity": 168.22219571565395,
+            "cost_basis": 593.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3551::2025-12-30::7507",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3551",
+              "code": "3551",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3551::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-30",
+            "quantity": 50.999199360323956,
+            "cost_basis": 196.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-29::4530::2025-12-30::7508",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-29::4530",
+              "code": "4530",
+              "signal_date": "2025-12-29",
+              "accepted_entry_date": "2025-12-30",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "4530::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-30",
+            "quantity": 104591.15117316792,
+            "cost_basis": 28.55,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::4764::2025-12-30::7509",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::4764",
+              "code": "4764",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "4764::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-30",
+            "quantity": 558.1514436548824,
+            "cost_basis": 112.5,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-26::4768::2025-12-30::7510",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-26::4768",
+              "code": "4768",
+              "signal_date": "2025-12-26",
+              "accepted_entry_date": "2025-12-29",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "4768::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-30",
+            "quantity": 2344.933271284878,
+            "cost_basis": 368.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-24::5521::2025-12-30::7512",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-24::5521",
+              "code": "5521",
+              "signal_date": "2025-12-24",
+              "accepted_entry_date": "2025-12-26",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "5521::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-30",
+            "quantity": 4636.888596064211,
+            "cost_basis": 22.8,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::6624::2025-12-30::7513",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::6624",
+              "code": "6624",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "6624::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-30",
+            "quantity": 493.0280784604174,
+            "cost_basis": 68.2,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::8110::2025-12-30::7514",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::8110",
+              "code": "8110",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "8110::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-30",
+            "quantity": 804.4060920774175,
+            "cost_basis": 53.8,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3551::2025-12-31::7515",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3551",
+              "code": "3551",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3551::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-31",
+            "quantity": 96.33060772665469,
+            "cost_basis": 197.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-29::4530::2025-12-31::7516",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-29::4530",
+              "code": "4530",
+              "signal_date": "2025-12-29",
+              "accepted_entry_date": "2025-12-30",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "4530::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-31",
+            "quantity": 26028.490228722883,
+            "cost_basis": 29.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::4764::2025-12-31::7517",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::4764",
+              "code": "4764",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "4764::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-31",
+            "quantity": 2514.466654763143,
+            "cost_basis": 103.5,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-30::5498::2025-12-31::7518",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-30::5498",
+              "code": "5498",
+              "signal_date": "2025-12-30",
+              "accepted_entry_date": "2025-12-31",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "5498::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-31",
+            "quantity": 56215.78474744944,
+            "cost_basis": 53.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-24::5521::2025-12-31::7519",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-24::5521",
+              "code": "5521",
+              "signal_date": "2025-12-24",
+              "accepted_entry_date": "2025-12-26",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "5521::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-31",
+            "quantity": 1047.4774877525833,
+            "cost_basis": 22.45,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::6465::2025-12-31::7520",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::6465",
+              "code": "6465",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "6465::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-31",
+            "quantity": 4461.933599777109,
+            "cost_basis": 38.5,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-30::7717::2025-12-31::7521",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-30::7717",
+              "code": "7717",
+              "signal_date": "2025-12-30",
+              "accepted_entry_date": "2025-12-31",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "7717::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-31",
+            "quantity": 7962.142353314089,
+            "cost_basis": 373.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          }
+        ],
+        "fill_sequence": 7521
+      },
+      "exclusion_codes": [
+        "2344"
+      ],
+      "actual_removal_replay": true,
+      "compression_diagnostics": {
+        "successful_policy_commits": 2193,
+        "exact_unchanged_target_sessions": 59,
+        "target_rows_suppressed": 0,
+        "fallback_sessions": 443,
+        "feasibility_bypass_sessions": 0
+      }
+    },
+    "JOB45_FIXED_V5::ROUTINE_COOLDOWN_2::V1::COST_10": {
+      "same_chain_cagr": 0.5674480095606913,
+      "terminal_wealth": 57113437.80552226,
+      "final_return": 56.11343780552226,
+      "years": 9,
+      "sessions": 2194,
+      "annual": {
+        "2017": 0.42827611351674144,
+        "2018": 0.24115980696434658,
+        "2019": 0.2167114239058081,
+        "2020": 2.8412427246662273,
+        "2021": 1.000124205960729,
+        "2022": -0.03584716730660664,
+        "2023": 0.6370037007506064,
+        "2024": 0.6412282314496462,
+        "2025": 0.3305083428208029
+      },
+      "cagr_convention": "Nominal development calendar years; annual boundary NAV carries prior wallet; no reset.",
+      "mdd": -0.28260000321775736,
+      "strongest_year": 2020,
+      "strongest_year_excluded_cagr": 0.40130708868019505,
+      "top1_net_pnl_share": 0.09464907062200432,
+      "top3_net_pnl_share": 0.2387406193760384,
+      "top1_positive_pnl_share": 0.04015358655272735,
+      "top3_positive_pnl_share": 0.10128247494422668,
+      "largest_contributor": "2609",
+      "attribution_subtraction_terminal_wealth": 51802353.06782394,
+      "largest_contributor_removal_replay_performed": true,
+      "strongest_year_exclusion_is_diagnostic": true,
+      "mean_holdings": 12.246581586144028,
+      "max_holdings": 15,
+      "mean_effective_holdings": 12.062329816469822,
+      "capital_utilization": 0.7203689884041741,
+      "idle_cash": 0.27963101159582593,
+      "mean_source_G": 0.756517775752051,
+      "structural_G_cash": 0.2434822242479489,
+      "unused_G_open": 0.03593546473938163,
+      "fees": 6823060.058755024,
+      "two_sided_turnover_notional": 6823060058.755024,
+      "two_sided_annual_turnover_on_mean_NAV": 47.861480303552185,
+      "actions": 19708,
+      "max_daily_actions": 28,
+      "activation_mean_fraction": 0.13276035514237386,
+      "below_stage_30_cagr": false,
+      "research_only": true,
+      "uses_2026_outcomes": false,
+      "benchmark": {
+        "annual": {
+          "2017": 0.17969462381478274,
+          "2018": -0.049510615455337414,
+          "2019": 0.3351565969823449,
+          "2020": 0.3108440481411119,
+          "2021": 0.21970900699444207,
+          "2022": -0.21341593507213996,
+          "2023": 0.27397789124914973,
+          "2024": 0.4867147167748114,
+          "2025": 0.3685342040622257
+        },
+        "terminal_factor": 4.880301649707567,
+        "same_chain_cagr": 0.19259799273100175,
+        "convention": "Canonical gross reinvested 0050 total-return index, same2194-session clock; five evidenced suspension marks only. No fund-NAV or tradable-fill claim."
+      },
+      "year_boundary_carries": [
+        {
+          "from_date": "2017-12-29",
+          "to_date": "2018-01-02",
+          "wallet_sha256": "a8eff0dec2b5df39305de2f0e4e8890fdaa55a95417c298e5e955d8fef61bc58",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 60,
+          "holdings": 15
+        },
+        {
+          "from_date": "2018-12-28",
+          "to_date": "2019-01-02",
+          "wallet_sha256": "94ae3aae3615ad42d517ae718a0994e1403edf9dbb6845db6fbbf5e7218afaca",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 34,
+          "holdings": 15
+        },
+        {
+          "from_date": "2019-12-31",
+          "to_date": "2020-01-02",
+          "wallet_sha256": "8ef1a9a92c51881206319a04652ef4629faa17c75fb7c3670f30f4dced75e699",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 48,
+          "holdings": 15
+        },
+        {
+          "from_date": "2020-12-31",
+          "to_date": "2021-01-04",
+          "wallet_sha256": "dc1f9ee4e41ab6de35ad5d54e2bffd0094a9b56c95ed218ad2c362a25fe27e71",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 13,
+          "holdings": 1
+        },
+        {
+          "from_date": "2021-12-30",
+          "to_date": "2022-01-03",
+          "wallet_sha256": "e6563f8bd4959e565f350b97daba987ddd40b82848e1ad3d96f509dae84d25dd",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 50,
+          "holdings": 15
+        },
+        {
+          "from_date": "2022-12-30",
+          "to_date": "2023-01-03",
+          "wallet_sha256": "cbd7d40f5ddca7364a88169a79817032f684768a3abaefa6c1bdde937623592c",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 65,
+          "holdings": 15
+        },
+        {
+          "from_date": "2023-12-29",
+          "to_date": "2024-01-02",
+          "wallet_sha256": "335bc70972fc9387a7a06f3918714ab3e768af4fd9e2d4ae3514036ae5a2020f",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 45,
+          "holdings": 15
+        },
+        {
+          "from_date": "2024-12-31",
+          "to_date": "2025-01-02",
+          "wallet_sha256": "d262e648c56f5af3eab1415504042d648f9de2bdf5c7a80a8b6755e75d2aeb4c",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 47,
+          "holdings": 15
+        }
+      ],
+      "action_attribution": {
+        "ADD": 6585,
+        "G_REDUCTION": 5241,
+        "RANK_DEMOTION_REDUCE": 3969,
+        "NEW_ENTRY": 2264,
+        "REPLACEMENT": 1398,
+        "EXIT": 314
+      },
+      "current_pool_pnl": {
+        "ACTIVATION": 291288.0145210797,
+        "MAIN": 55822149.79100095
+      },
+      "origin_pool_lifetime_pnl": {
+        "ACTIVATION": 213709.66170637973,
+        "MAIN": 55899728.14381567
+      },
+      "main_empty_sessions": 378,
+      "activation_close_holding_sessions": 329,
+      "actual_lot_promotion_events": 138,
+      "final_wallet": {
+        "cash": 0.0,
+        "lots": [
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::2349::2025-12-15::8781",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::2349",
+              "code": "2349",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "2349::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-15",
+            "quantity": 184811.68871588365,
+            "cost_basis": 14.6,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3081::2025-12-15::8782",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3081",
+              "code": "3081",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3081::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-15",
+            "quantity": 4284.738359375212,
+            "cost_basis": 588.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3105::2025-12-15::8783",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3105",
+              "code": "3105",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3105::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-15",
+            "quantity": 16112.02280958667,
+            "cost_basis": 176.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3163::2025-12-15::8784",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3163",
+              "code": "3163",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3163::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-15",
+            "quantity": 7338.655427231519,
+            "cost_basis": 388.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3229::2025-12-15::8785",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3229",
+              "code": "3229",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3229::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-15",
+            "quantity": 101642.35793309902,
+            "cost_basis": 23.9,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3551::2025-12-15::8786",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3551",
+              "code": "3551",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3551::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-15",
+            "quantity": 14068.610309322085,
+            "cost_basis": 212.5,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::4764::2025-12-15::8787",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::4764",
+              "code": "4764",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "4764::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-15",
+            "quantity": 25470.865814409,
+            "cost_basis": 98.9,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::6465::2025-12-15::8791",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::6465",
+              "code": "6465",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "6465::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-15",
+            "quantity": 73424.74913705535,
+            "cost_basis": 34.9,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::6624::2025-12-15::8792",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::6624",
+              "code": "6624",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "6624::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-15",
+            "quantity": 44832.20633903923,
+            "cost_basis": 64.5,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::8110::2025-12-15::8794",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::8110",
+              "code": "8110",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "8110::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-15",
+            "quantity": 52678.91966142319,
+            "cost_basis": 52.7,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::2349::2025-12-17::8796",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::2349",
+              "code": "2349",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "2349::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-17",
+            "quantity": 9143.794191928022,
+            "cost_basis": 15.1,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3081::2025-12-17::8797",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3081",
+              "code": "3081",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3081::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-17",
+            "quantity": 38.02170111339272,
+            "cost_basis": 613.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3105::2025-12-17::8798",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3105",
+              "code": "3105",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3105::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-17",
+            "quantity": 761.9205625417463,
+            "cost_basis": 168.5,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3163::2025-12-17::8799",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3163",
+              "code": "3163",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3163::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-17",
+            "quantity": 574.1708571630193,
+            "cost_basis": 352.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::4764::2025-12-17::8800",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::4764",
+              "code": "4764",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "4764::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-17",
+            "quantity": 1705.6684863248227,
+            "cost_basis": 98.7,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::6465::2025-12-17::8802",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::6465",
+              "code": "6465",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "6465::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-17",
+            "quantity": 1338.0540182096693,
+            "cost_basis": 38.1,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::8110::2025-12-17::8803",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::8110",
+              "code": "8110",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "8110::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-17",
+            "quantity": 1920.2184979008955,
+            "cost_basis": 50.9,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::2349::2025-12-19::8804",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::2349",
+              "code": "2349",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "2349::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-19",
+            "quantity": 14906.411420400538,
+            "cost_basis": 13.7,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3229::2025-12-19::8805",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3229",
+              "code": "3229",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3229::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-19",
+            "quantity": 14569.137647316618,
+            "cost_basis": 25.15,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3551::2025-12-19::8806",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3551",
+              "code": "3551",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3551::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-19",
+            "quantity": 587.3483736859495,
+            "cost_basis": 199.5,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::6465::2025-12-19::8807",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::6465",
+              "code": "6465",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "6465::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-19",
+            "quantity": 1562.44143576454,
+            "cost_basis": 36.65,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::2349::2025-12-23::8809",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::2349",
+              "code": "2349",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "2349::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-23",
+            "quantity": 46161.726312271225,
+            "cost_basis": 15.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3081::2025-12-23::8810",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3081",
+              "code": "3081",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3081::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-23",
+            "quantity": 1278.9519579439834,
+            "cost_basis": 598.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3105::2025-12-23::8811",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3105",
+              "code": "3105",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3105::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-23",
+            "quantity": 2869.313748134588,
+            "cost_basis": 194.5,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3163::2025-12-23::8812",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3163",
+              "code": "3163",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3163::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-23",
+            "quantity": 1561.4369833192413,
+            "cost_basis": 385.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3229::2025-12-23::8813",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3229",
+              "code": "3229",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3229::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-23",
+            "quantity": 26622.05576598255,
+            "cost_basis": 26.9,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3551::2025-12-23::8814",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3551",
+              "code": "3551",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3551::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-23",
+            "quantity": 4352.916963851789,
+            "cost_basis": 197.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::4764::2025-12-23::8815",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::4764",
+              "code": "4764",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "4764::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-23",
+            "quantity": 7708.58330378846,
+            "cost_basis": 114.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::6465::2025-12-23::8819",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::6465",
+              "code": "6465",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "6465::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-23",
+            "quantity": 18794.74912763198,
+            "cost_basis": 40.4,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::6624::2025-12-23::8820",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::6624",
+              "code": "6624",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "6624::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-23",
+            "quantity": 12580.877945838598,
+            "cost_basis": 62.6,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::8110::2025-12-23::8822",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::8110",
+              "code": "8110",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "8110::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-23",
+            "quantity": 15054.80263243128,
+            "cost_basis": 54.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3105::2025-12-26::8824",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3105",
+              "code": "3105",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3105::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-26",
+            "quantity": 971.3161652058956,
+            "cost_basis": 190.5,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-24::5521::2025-12-26::8826",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-24::5521",
+              "code": "5521",
+              "signal_date": "2025-12-24",
+              "accepted_entry_date": "2025-12-26",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "5521::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-26",
+            "quantity": 125280.32900163672,
+            "cost_basis": 25.8,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::6465::2025-12-26::8827",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::6465",
+              "code": "6465",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "6465::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-26",
+            "quantity": 8537.948409433655,
+            "cost_basis": 38.25,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::2349::2025-12-29::8828",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::2349",
+              "code": "2349",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "2349::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-29",
+            "quantity": 7366.691988132612,
+            "cost_basis": 15.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3105::2025-12-29::8829",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3105",
+              "code": "3105",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3105::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-29",
+            "quantity": 47.665396468488744,
+            "cost_basis": 190.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3551::2025-12-29::8830",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3551",
+              "code": "3551",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3551::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-29",
+            "quantity": 172.40319311197976,
+            "cost_basis": 201.5,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::4764::2025-12-29::8831",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::4764",
+              "code": "4764",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "4764::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-29",
+            "quantity": 523.6961976903339,
+            "cost_basis": 116.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-26::4768::2025-12-29::8832",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-26::4768",
+              "code": "4768",
+              "signal_date": "2025-12-26",
+              "accepted_entry_date": "2025-12-29",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "4768::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-29",
+            "quantity": 8347.632558540286,
+            "cost_basis": 387.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-24::5521::2025-12-29::8833",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-24::5521",
+              "code": "5521",
+              "signal_date": "2025-12-24",
+              "accepted_entry_date": "2025-12-26",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "5521::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-29",
+            "quantity": 45402.38680808577,
+            "cost_basis": 23.9,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::6465::2025-12-29::8834",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::6465",
+              "code": "6465",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "6465::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-29",
+            "quantity": 775.9812698078671,
+            "cost_basis": 37.6,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::8110::2025-12-29::8835",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::8110",
+              "code": "8110",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "8110::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-29",
+            "quantity": 200.48177795403456,
+            "cost_basis": 55.4,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-29::4530::2025-12-30::8836",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-29::4530",
+              "code": "4530",
+              "signal_date": "2025-12-29",
+              "accepted_entry_date": "2025-12-30",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "4530::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-30",
+            "quantity": 111751.3223908648,
+            "cost_basis": 28.55,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3551::2025-12-31::8837",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::3551",
+              "code": "3551",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "3551::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-31",
+            "quantity": 143.7784698123637,
+            "cost_basis": 197.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-29::4530::2025-12-31::8838",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-29::4530",
+              "code": "4530",
+              "signal_date": "2025-12-29",
+              "accepted_entry_date": "2025-12-30",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "4530::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-31",
+            "quantity": 27952.23363791398,
+            "cost_basis": 29.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::4764::2025-12-31::8839",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-12::4764",
+              "code": "4764",
+              "signal_date": "2025-12-12",
+              "accepted_entry_date": "2025-12-15",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "4764::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-31",
+            "quantity": 3260.832612504755,
+            "cost_basis": 103.5,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-26::4768::2025-12-31::8840",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-26::4768",
+              "code": "4768",
+              "signal_date": "2025-12-26",
+              "accepted_entry_date": "2025-12-29",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "4768::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-31",
+            "quantity": 2157.228695998149,
+            "cost_basis": 384.5,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-30::5498::2025-12-31::8841",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-30::5498",
+              "code": "5498",
+              "signal_date": "2025-12-30",
+              "accepted_entry_date": "2025-12-31",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "5498::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-31",
+            "quantity": 60125.29930321326,
+            "cost_basis": 53.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-24::5521::2025-12-31::8842",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-24::5521",
+              "code": "5521",
+              "signal_date": "2025-12-24",
+              "accepted_entry_date": "2025-12-26",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "5521::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-31",
+            "quantity": 5956.909673355358,
+            "cost_basis": 22.45,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-30::7717::2025-12-31::8843",
+            "accepted": {
+              "identity": "ACTIVATION_BOOK_ROW::46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89::2025-12-30::7717",
+              "code": "7717",
+              "signal_date": "2025-12-30",
+              "accepted_entry_date": "2025-12-31",
+              "entry_tier": "UNAVAILABLE_FULL_UNIVERSE_NATIVE_TIER",
+              "repeat_key": "7717::ACTIVATION",
+              "origin_pool": "ACTIVATION",
+              "source_path": "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz",
+              "source_sha256": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+              "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-31",
+            "quantity": 8515.867816103388,
+            "cost_basis": 373.0,
+            "current_pool": "ACTIVATION",
+            "lifecycle_state": "OPEN"
+          }
+        ],
+        "fill_sequence": 8843
+      },
+      "exclusion_codes": [
+        "2344"
+      ],
+      "actual_removal_replay": true,
+      "compression_diagnostics": {
+        "successful_policy_commits": 2193,
+        "exact_unchanged_target_sessions": 59,
+        "target_rows_suppressed": 5594,
+        "fallback_sessions": 387,
+        "feasibility_bypass_sessions": 102
+      }
+    }
+  },
+  "definition_reference": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json",
+  "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2",
+  "data_state": "PIT_UNVERIFIED",
+  "research_qualification": "PIT_PROXY_RESEARCH_ONLY",
+  "job_complete": false,
+  "uses_2026_outcomes": false,
+  "freeze_authorized": false,
+  "artifacts": [
+    {
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/daily.csv.gz",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "2a093937e45324812bb8205d8db2f561d10cf4e69d920de60437f04d6c4ee574",
+      "rows": 4388
+    },
+    {
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/actions.csv.gz",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "2116baa2f7af8008a2619a5e4bb8b083ba8e1d4b00238ca71891616bc52eb892",
+      "rows": 37339
+    },
+    {
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/attribution.csv.gz",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "54ad00f2dd7e3653c376824e3f610aaee21db7a382177d27a96d9dd0fd0ad01c",
+      "rows": 75309
+    },
+    {
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/accepted.csv.gz",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "17a16523da1e26115c418554b6093b75e8fc9c4475b6d7aa68190cb94949f896",
+      "rows": 8574
+    },
+    {
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/summary.csv",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "62030df24a35d66142ed62e56694fdcb5fb729728ee3efe3143a3a6f685d4b8b",
+      "rows": 2
+    },
+    {
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/annual.csv",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "cfdd8818fa5ce839d94b238ed0cca184aa916b58148b3acc5ae3cca3c4d5cedd",
+      "rows": 18
+    },
+    {
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/promotions.csv.gz",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "8cc00dbaee1a1a5c638519268b132723643daad10e4fe0a0fb18250778c2f4da",
+      "rows": 264
+    },
+    {
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/pre_seam_diagnostics.csv.gz",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "b76b647c01f6273c0b8254008c3f91010b3b90cf070a30a0ec282a1ac9856c44",
+      "rows": 4386
+    }
+  ],
+  "accepted_metadata_role_boundary": "Known metadata includes actual funded accepted identities and native lifecycle links of funded promotions. A native link is not another funded lot or a reconstructed Run1 acceptance; promotions.csv binds the existing exact accepted identity and lot to that link.",
+  "exclusion_scope": "Funding legality only; source Main witnesses preserved.",
+  "state": "COMPLETE_DECLARED_RESEARCH_STUDY__REVIEW_REMAINS",
+  "inherited_sealed_baseline_replayed": false,
+  "same_session_routine_netting": "NO_ELIGIBLE_CONFLICT_OBSERVED",
+  "records": [
+    {
+      "source_identity": "R5_ACTUAL_REMOVAL_RESULT::JOB45_FIXED_V5::MINIMUM_DELTA_150::V1::COST_10",
+      "candidate_id": "JOB45_FIXED_V5::MINIMUM_DELTA_150::V1",
+      "requires_registration": false,
+      "requires_model_version": false,
+      "disposition": "RESEARCH_ONLY",
+      "outcome": "COMPLETED",
+      "metric_reference": "JOB45_FIXED_V5::MINIMUM_DELTA_150::V1::COST_10",
+      "diagnostic_only": true,
+      "actual_removal_replay": true,
+      "excluded_codes": [
+        "2344"
+      ],
+      "material_architecture_change": false,
+      "qualification": "POSTHOC_FUNDING_EXCLUSION_DIAGNOSTIC_NOT_DECISION_ALPHA"
+    },
+    {
+      "source_identity": "R5_ACTUAL_REMOVAL_RESULT::JOB45_FIXED_V5::ROUTINE_COOLDOWN_2::V1::COST_10",
+      "candidate_id": "JOB45_FIXED_V5::ROUTINE_COOLDOWN_2::V1",
+      "requires_registration": false,
+      "requires_model_version": false,
+      "disposition": "RESEARCH_ONLY",
+      "outcome": "COMPLETED",
+      "metric_reference": "JOB45_FIXED_V5::ROUTINE_COOLDOWN_2::V1::COST_10",
+      "diagnostic_only": true,
+      "actual_removal_replay": true,
+      "excluded_codes": [
+        "2344"
+      ],
+      "material_architecture_change": false,
+      "qualification": "POSTHOC_FUNDING_EXCLUSION_DIAGNOSTIC_NOT_DECISION_ALPHA"
+    }
+  ],
+  "existing_full_candidates_measured": 2,
+  "full_model_definition_owner": "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+  "data_catalog": [
+    {
+      "source": "Fixed frozen-V5 accepted continuous quantity engine and causal wrapper; no source trust upgrade.",
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/daily.csv.gz",
+      "period": "2017-01-03 through2025-12-31 (all2194sessions)",
+      "frequency": "Exact event/daily/annual schema",
+      "schema": {
+        "columns": [
+          "cell",
+          "cost_bps",
+          "date",
+          "nav",
+          "holdings",
+          "stocks",
+          "cash",
+          "stock_fraction",
+          "effective_holdings",
+          "fees",
+          "turnover_notional",
+          "action_count",
+          "cash_injections",
+          "G_cap",
+          "true_main_empty",
+          "routing_phase",
+          "activation_fraction",
+          "pending_lots",
+          "open_stock_fraction",
+          "unused_G_open",
+          "target_K",
+          "target_effective_holdings",
+          "max_holdings_during_execution",
+          "held_marks",
+          "g_band_fallback",
+          "declared_band_bps"
+        ],
+        "rows": 4388
+      },
+      "available_at_rule": "Generated after historical replay; diagnostic only. Source close/revenue M+1/11/earliest observed next open/native Exit clocks unchanged.",
+      "revision_risk": "Original source revision, entitlement, universe and availability uncertainty unchanged.",
+      "pit_status": "PIT_UNVERIFIED / PIT_PROXY_RESEARCH_ONLY",
+      "sha256_provenance": {
+        "hash_mode": "RAW_BYTES",
+        "sha256": "2a093937e45324812bb8205d8db2f561d10cf4e69d920de60437f04d6c4ee574",
+        "definition": {
+          "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "5fc7ae9334bac8e3140a83ae50d133a91b41cac38480953e4ba0500acea7438f"
+        },
+        "input_bindings": [
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "3711039314c2c01349504dcae9315e29566b61458e0a06084bff9620ee387cb0"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d"
+          },
+          {
+            "path": "CODE/research/job4_rotation_replay.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "77f75e990538b71e1addd76d6bdba6de6038ee728ec93d3f71c5b57b8f98e78e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_execution.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "54e73a586fbbecd4d91d1088d67718cf928c2680cb5e3aaca2cd993c6313f11a"
+          },
+          {
+            "path": "CODE/research/job4_rotation_feasible_band.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "907af870605f2bec9da9ecedb4a5a7beb3094263bae1672f14f66e7d3b7e23cf"
+          },
+          {
+            "path": "CODE/research/job4_rotation_extended_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "967ccf333debf43352217ee5f074ec720e64457fc9c23703b5392a59004efcb7"
+          },
+          {
+            "path": "CODE/research/job4_rotation_exit_clock.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_metrics.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "4ab9de32955d5100bc94257a27925284b4aecec1cf67e7c05171070639118829"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7"
+          },
+          {
+            "path": "tests/test_job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "bdae5c4a17ffd70f0eb03f52de99fbe69dcd251f868875b0796af66c911afe67"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "f9c5131a3bd72f4aa65db8f62b988f215a71daafa42770fac12db4cc2b710e3d"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V40/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "9991e0e1b9e3a28d5c375f7a751978cf3bf1feb2843fca1de6d01f2e88c1a5a4"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6257e5abc822788f6df5fa77c586c02a5db617d4af114510881ea63ac4fec11f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "ed9c9bbd018c56032b4f9d0babd66fd8933f1ba7cd64901eb910ec777cfe095f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "29e83bfdbb2224bfa880ca6f88b53d9297cb3363b988e442de68862b783d0ba0"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6ad84b3e5b377d5ae5edf02910317dc58b4b9e0613559e182030bac9d1aef526"
+          },
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5c533fb8fdf811711dac6dfa9e61d70e1f3a3cfe2e56a91ab46a589c82e0b8e4"
+          },
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5fa01f6987a4a1d4e0f5357fe3e8c69c26092b0331b53968219e550a8334cd0e"
+          }
+        ]
+      },
+      "known_limitations": [
+        "Fractional modeled fills, proportional assumed fees, no capacity/integer-lot/PIT certification.",
+        "0050 gross research index; suspension/tradability qualifications retained.",
+        "Hindsight contributor exclusion and strongest-year omission are diagnostics; no decision-time alpha, adoption or2026."
+      ]
+    },
+    {
+      "source": "Fixed frozen-V5 accepted continuous quantity engine and causal wrapper; no source trust upgrade.",
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/actions.csv.gz",
+      "period": "2017-01-03 through2025-12-31 (all2194sessions)",
+      "frequency": "Exact event/daily/annual schema",
+      "schema": {
+        "columns": [
+          "cell",
+          "cost_bps",
+          "code",
+          "direction",
+          "reason",
+          "causal_facts",
+          "routing_cause",
+          "priority",
+          "price",
+          "notional",
+          "fees",
+          "delta_quantity",
+          "lot_ids",
+          "decision_date",
+          "execution_date",
+          "lot_id",
+          "accepted_identity",
+          "quantity",
+          "realized_pnl"
+        ],
+        "rows": 37339
+      },
+      "available_at_rule": "Generated after historical replay; diagnostic only. Source close/revenue M+1/11/earliest observed next open/native Exit clocks unchanged.",
+      "revision_risk": "Original source revision, entitlement, universe and availability uncertainty unchanged.",
+      "pit_status": "PIT_UNVERIFIED / PIT_PROXY_RESEARCH_ONLY",
+      "sha256_provenance": {
+        "hash_mode": "RAW_BYTES",
+        "sha256": "2116baa2f7af8008a2619a5e4bb8b083ba8e1d4b00238ca71891616bc52eb892",
+        "definition": {
+          "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "5fc7ae9334bac8e3140a83ae50d133a91b41cac38480953e4ba0500acea7438f"
+        },
+        "input_bindings": [
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "3711039314c2c01349504dcae9315e29566b61458e0a06084bff9620ee387cb0"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d"
+          },
+          {
+            "path": "CODE/research/job4_rotation_replay.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "77f75e990538b71e1addd76d6bdba6de6038ee728ec93d3f71c5b57b8f98e78e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_execution.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "54e73a586fbbecd4d91d1088d67718cf928c2680cb5e3aaca2cd993c6313f11a"
+          },
+          {
+            "path": "CODE/research/job4_rotation_feasible_band.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "907af870605f2bec9da9ecedb4a5a7beb3094263bae1672f14f66e7d3b7e23cf"
+          },
+          {
+            "path": "CODE/research/job4_rotation_extended_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "967ccf333debf43352217ee5f074ec720e64457fc9c23703b5392a59004efcb7"
+          },
+          {
+            "path": "CODE/research/job4_rotation_exit_clock.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_metrics.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "4ab9de32955d5100bc94257a27925284b4aecec1cf67e7c05171070639118829"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7"
+          },
+          {
+            "path": "tests/test_job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "bdae5c4a17ffd70f0eb03f52de99fbe69dcd251f868875b0796af66c911afe67"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "f9c5131a3bd72f4aa65db8f62b988f215a71daafa42770fac12db4cc2b710e3d"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V40/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "9991e0e1b9e3a28d5c375f7a751978cf3bf1feb2843fca1de6d01f2e88c1a5a4"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6257e5abc822788f6df5fa77c586c02a5db617d4af114510881ea63ac4fec11f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "ed9c9bbd018c56032b4f9d0babd66fd8933f1ba7cd64901eb910ec777cfe095f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "29e83bfdbb2224bfa880ca6f88b53d9297cb3363b988e442de68862b783d0ba0"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6ad84b3e5b377d5ae5edf02910317dc58b4b9e0613559e182030bac9d1aef526"
+          },
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5c533fb8fdf811711dac6dfa9e61d70e1f3a3cfe2e56a91ab46a589c82e0b8e4"
+          },
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5fa01f6987a4a1d4e0f5357fe3e8c69c26092b0331b53968219e550a8334cd0e"
+          }
+        ]
+      },
+      "known_limitations": [
+        "Fractional modeled fills, proportional assumed fees, no capacity/integer-lot/PIT certification.",
+        "0050 gross research index; suspension/tradability qualifications retained.",
+        "Hindsight contributor exclusion and strongest-year omission are diagnostics; no decision-time alpha, adoption or2026."
+      ]
+    },
+    {
+      "source": "Fixed frozen-V5 accepted continuous quantity engine and causal wrapper; no source trust upgrade.",
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/attribution.csv.gz",
+      "period": "2017-01-03 through2025-12-31 (all2194sessions)",
+      "frequency": "Exact event/daily/annual schema",
+      "schema": {
+        "columns": [
+          "cell",
+          "cost_bps",
+          "grain",
+          "date",
+          "code",
+          "pnl",
+          "capital_fraction",
+          "pool",
+          "year",
+          "accepted_identity"
+        ],
+        "rows": 75309
+      },
+      "available_at_rule": "Generated after historical replay; diagnostic only. Source close/revenue M+1/11/earliest observed next open/native Exit clocks unchanged.",
+      "revision_risk": "Original source revision, entitlement, universe and availability uncertainty unchanged.",
+      "pit_status": "PIT_UNVERIFIED / PIT_PROXY_RESEARCH_ONLY",
+      "sha256_provenance": {
+        "hash_mode": "RAW_BYTES",
+        "sha256": "54ad00f2dd7e3653c376824e3f610aaee21db7a382177d27a96d9dd0fd0ad01c",
+        "definition": {
+          "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "5fc7ae9334bac8e3140a83ae50d133a91b41cac38480953e4ba0500acea7438f"
+        },
+        "input_bindings": [
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "3711039314c2c01349504dcae9315e29566b61458e0a06084bff9620ee387cb0"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d"
+          },
+          {
+            "path": "CODE/research/job4_rotation_replay.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "77f75e990538b71e1addd76d6bdba6de6038ee728ec93d3f71c5b57b8f98e78e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_execution.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "54e73a586fbbecd4d91d1088d67718cf928c2680cb5e3aaca2cd993c6313f11a"
+          },
+          {
+            "path": "CODE/research/job4_rotation_feasible_band.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "907af870605f2bec9da9ecedb4a5a7beb3094263bae1672f14f66e7d3b7e23cf"
+          },
+          {
+            "path": "CODE/research/job4_rotation_extended_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "967ccf333debf43352217ee5f074ec720e64457fc9c23703b5392a59004efcb7"
+          },
+          {
+            "path": "CODE/research/job4_rotation_exit_clock.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_metrics.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "4ab9de32955d5100bc94257a27925284b4aecec1cf67e7c05171070639118829"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7"
+          },
+          {
+            "path": "tests/test_job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "bdae5c4a17ffd70f0eb03f52de99fbe69dcd251f868875b0796af66c911afe67"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "f9c5131a3bd72f4aa65db8f62b988f215a71daafa42770fac12db4cc2b710e3d"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V40/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "9991e0e1b9e3a28d5c375f7a751978cf3bf1feb2843fca1de6d01f2e88c1a5a4"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6257e5abc822788f6df5fa77c586c02a5db617d4af114510881ea63ac4fec11f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "ed9c9bbd018c56032b4f9d0babd66fd8933f1ba7cd64901eb910ec777cfe095f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "29e83bfdbb2224bfa880ca6f88b53d9297cb3363b988e442de68862b783d0ba0"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6ad84b3e5b377d5ae5edf02910317dc58b4b9e0613559e182030bac9d1aef526"
+          },
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5c533fb8fdf811711dac6dfa9e61d70e1f3a3cfe2e56a91ab46a589c82e0b8e4"
+          },
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5fa01f6987a4a1d4e0f5357fe3e8c69c26092b0331b53968219e550a8334cd0e"
+          }
+        ]
+      },
+      "known_limitations": [
+        "Fractional modeled fills, proportional assumed fees, no capacity/integer-lot/PIT certification.",
+        "0050 gross research index; suspension/tradability qualifications retained.",
+        "Hindsight contributor exclusion and strongest-year omission are diagnostics; no decision-time alpha, adoption or2026."
+      ]
+    },
+    {
+      "source": "Fixed frozen-V5 accepted continuous quantity engine and causal wrapper; no source trust upgrade.",
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/accepted.csv.gz",
+      "period": "2017-01-03 through2025-12-31 (all2194sessions)",
+      "frequency": "Exact event/daily/annual schema",
+      "schema": {
+        "columns": [
+          "cell",
+          "cost_bps",
+          "identity",
+          "code",
+          "signal_date",
+          "accepted_entry_date",
+          "entry_tier",
+          "repeat_key",
+          "origin_pool",
+          "source_path",
+          "source_sha256",
+          "lifecycle_rule",
+          "repeat_ordinal",
+          "native_tier"
+        ],
+        "rows": 8574
+      },
+      "available_at_rule": "Generated after historical replay; diagnostic only. Source close/revenue M+1/11/earliest observed next open/native Exit clocks unchanged.",
+      "revision_risk": "Original source revision, entitlement, universe and availability uncertainty unchanged.",
+      "pit_status": "PIT_UNVERIFIED / PIT_PROXY_RESEARCH_ONLY",
+      "sha256_provenance": {
+        "hash_mode": "RAW_BYTES",
+        "sha256": "17a16523da1e26115c418554b6093b75e8fc9c4475b6d7aa68190cb94949f896",
+        "definition": {
+          "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "5fc7ae9334bac8e3140a83ae50d133a91b41cac38480953e4ba0500acea7438f"
+        },
+        "input_bindings": [
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "3711039314c2c01349504dcae9315e29566b61458e0a06084bff9620ee387cb0"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d"
+          },
+          {
+            "path": "CODE/research/job4_rotation_replay.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "77f75e990538b71e1addd76d6bdba6de6038ee728ec93d3f71c5b57b8f98e78e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_execution.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "54e73a586fbbecd4d91d1088d67718cf928c2680cb5e3aaca2cd993c6313f11a"
+          },
+          {
+            "path": "CODE/research/job4_rotation_feasible_band.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "907af870605f2bec9da9ecedb4a5a7beb3094263bae1672f14f66e7d3b7e23cf"
+          },
+          {
+            "path": "CODE/research/job4_rotation_extended_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "967ccf333debf43352217ee5f074ec720e64457fc9c23703b5392a59004efcb7"
+          },
+          {
+            "path": "CODE/research/job4_rotation_exit_clock.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_metrics.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "4ab9de32955d5100bc94257a27925284b4aecec1cf67e7c05171070639118829"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7"
+          },
+          {
+            "path": "tests/test_job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "bdae5c4a17ffd70f0eb03f52de99fbe69dcd251f868875b0796af66c911afe67"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "f9c5131a3bd72f4aa65db8f62b988f215a71daafa42770fac12db4cc2b710e3d"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V40/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "9991e0e1b9e3a28d5c375f7a751978cf3bf1feb2843fca1de6d01f2e88c1a5a4"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6257e5abc822788f6df5fa77c586c02a5db617d4af114510881ea63ac4fec11f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "ed9c9bbd018c56032b4f9d0babd66fd8933f1ba7cd64901eb910ec777cfe095f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "29e83bfdbb2224bfa880ca6f88b53d9297cb3363b988e442de68862b783d0ba0"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6ad84b3e5b377d5ae5edf02910317dc58b4b9e0613559e182030bac9d1aef526"
+          },
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5c533fb8fdf811711dac6dfa9e61d70e1f3a3cfe2e56a91ab46a589c82e0b8e4"
+          },
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5fa01f6987a4a1d4e0f5357fe3e8c69c26092b0331b53968219e550a8334cd0e"
+          }
+        ]
+      },
+      "known_limitations": [
+        "Fractional modeled fills, proportional assumed fees, no capacity/integer-lot/PIT certification.",
+        "0050 gross research index; suspension/tradability qualifications retained.",
+        "Hindsight contributor exclusion and strongest-year omission are diagnostics; no decision-time alpha, adoption or2026."
+      ]
+    },
+    {
+      "source": "Fixed frozen-V5 accepted continuous quantity engine and causal wrapper; no source trust upgrade.",
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/summary.csv",
+      "period": "2017-01-03 through2025-12-31 (all2194sessions)",
+      "frequency": "Exact event/daily/annual schema",
+      "schema": {
+        "columns": [
+          "cell",
+          "cost_bps",
+          "state",
+          "same_chain_cagr",
+          "terminal_wealth",
+          "mdd",
+          "fees",
+          "actions"
+        ],
+        "rows": 2
+      },
+      "available_at_rule": "Generated after historical replay; diagnostic only. Source close/revenue M+1/11/earliest observed next open/native Exit clocks unchanged.",
+      "revision_risk": "Original source revision, entitlement, universe and availability uncertainty unchanged.",
+      "pit_status": "PIT_UNVERIFIED / PIT_PROXY_RESEARCH_ONLY",
+      "sha256_provenance": {
+        "hash_mode": "RAW_BYTES",
+        "sha256": "62030df24a35d66142ed62e56694fdcb5fb729728ee3efe3143a3a6f685d4b8b",
+        "definition": {
+          "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "5fc7ae9334bac8e3140a83ae50d133a91b41cac38480953e4ba0500acea7438f"
+        },
+        "input_bindings": [
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "3711039314c2c01349504dcae9315e29566b61458e0a06084bff9620ee387cb0"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d"
+          },
+          {
+            "path": "CODE/research/job4_rotation_replay.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "77f75e990538b71e1addd76d6bdba6de6038ee728ec93d3f71c5b57b8f98e78e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_execution.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "54e73a586fbbecd4d91d1088d67718cf928c2680cb5e3aaca2cd993c6313f11a"
+          },
+          {
+            "path": "CODE/research/job4_rotation_feasible_band.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "907af870605f2bec9da9ecedb4a5a7beb3094263bae1672f14f66e7d3b7e23cf"
+          },
+          {
+            "path": "CODE/research/job4_rotation_extended_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "967ccf333debf43352217ee5f074ec720e64457fc9c23703b5392a59004efcb7"
+          },
+          {
+            "path": "CODE/research/job4_rotation_exit_clock.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_metrics.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "4ab9de32955d5100bc94257a27925284b4aecec1cf67e7c05171070639118829"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7"
+          },
+          {
+            "path": "tests/test_job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "bdae5c4a17ffd70f0eb03f52de99fbe69dcd251f868875b0796af66c911afe67"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "f9c5131a3bd72f4aa65db8f62b988f215a71daafa42770fac12db4cc2b710e3d"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V40/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "9991e0e1b9e3a28d5c375f7a751978cf3bf1feb2843fca1de6d01f2e88c1a5a4"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6257e5abc822788f6df5fa77c586c02a5db617d4af114510881ea63ac4fec11f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "ed9c9bbd018c56032b4f9d0babd66fd8933f1ba7cd64901eb910ec777cfe095f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "29e83bfdbb2224bfa880ca6f88b53d9297cb3363b988e442de68862b783d0ba0"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6ad84b3e5b377d5ae5edf02910317dc58b4b9e0613559e182030bac9d1aef526"
+          },
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5c533fb8fdf811711dac6dfa9e61d70e1f3a3cfe2e56a91ab46a589c82e0b8e4"
+          },
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5fa01f6987a4a1d4e0f5357fe3e8c69c26092b0331b53968219e550a8334cd0e"
+          }
+        ]
+      },
+      "known_limitations": [
+        "Fractional modeled fills, proportional assumed fees, no capacity/integer-lot/PIT certification.",
+        "0050 gross research index; suspension/tradability qualifications retained.",
+        "Hindsight contributor exclusion and strongest-year omission are diagnostics; no decision-time alpha, adoption or2026."
+      ]
+    },
+    {
+      "source": "Fixed frozen-V5 accepted continuous quantity engine and causal wrapper; no source trust upgrade.",
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/annual.csv",
+      "period": "2017-01-03 through2025-12-31 (all2194sessions)",
+      "frequency": "Exact event/daily/annual schema",
+      "schema": {
+        "columns": [
+          "cell",
+          "cost_bps",
+          "year",
+          "return_",
+          "benchmark_return",
+          "benchmark_deficit"
+        ],
+        "rows": 18
+      },
+      "available_at_rule": "Generated after historical replay; diagnostic only. Source close/revenue M+1/11/earliest observed next open/native Exit clocks unchanged.",
+      "revision_risk": "Original source revision, entitlement, universe and availability uncertainty unchanged.",
+      "pit_status": "PIT_UNVERIFIED / PIT_PROXY_RESEARCH_ONLY",
+      "sha256_provenance": {
+        "hash_mode": "RAW_BYTES",
+        "sha256": "cfdd8818fa5ce839d94b238ed0cca184aa916b58148b3acc5ae3cca3c4d5cedd",
+        "definition": {
+          "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "5fc7ae9334bac8e3140a83ae50d133a91b41cac38480953e4ba0500acea7438f"
+        },
+        "input_bindings": [
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "3711039314c2c01349504dcae9315e29566b61458e0a06084bff9620ee387cb0"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d"
+          },
+          {
+            "path": "CODE/research/job4_rotation_replay.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "77f75e990538b71e1addd76d6bdba6de6038ee728ec93d3f71c5b57b8f98e78e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_execution.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "54e73a586fbbecd4d91d1088d67718cf928c2680cb5e3aaca2cd993c6313f11a"
+          },
+          {
+            "path": "CODE/research/job4_rotation_feasible_band.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "907af870605f2bec9da9ecedb4a5a7beb3094263bae1672f14f66e7d3b7e23cf"
+          },
+          {
+            "path": "CODE/research/job4_rotation_extended_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "967ccf333debf43352217ee5f074ec720e64457fc9c23703b5392a59004efcb7"
+          },
+          {
+            "path": "CODE/research/job4_rotation_exit_clock.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_metrics.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "4ab9de32955d5100bc94257a27925284b4aecec1cf67e7c05171070639118829"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7"
+          },
+          {
+            "path": "tests/test_job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "bdae5c4a17ffd70f0eb03f52de99fbe69dcd251f868875b0796af66c911afe67"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "f9c5131a3bd72f4aa65db8f62b988f215a71daafa42770fac12db4cc2b710e3d"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V40/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "9991e0e1b9e3a28d5c375f7a751978cf3bf1feb2843fca1de6d01f2e88c1a5a4"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6257e5abc822788f6df5fa77c586c02a5db617d4af114510881ea63ac4fec11f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "ed9c9bbd018c56032b4f9d0babd66fd8933f1ba7cd64901eb910ec777cfe095f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "29e83bfdbb2224bfa880ca6f88b53d9297cb3363b988e442de68862b783d0ba0"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6ad84b3e5b377d5ae5edf02910317dc58b4b9e0613559e182030bac9d1aef526"
+          },
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5c533fb8fdf811711dac6dfa9e61d70e1f3a3cfe2e56a91ab46a589c82e0b8e4"
+          },
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5fa01f6987a4a1d4e0f5357fe3e8c69c26092b0331b53968219e550a8334cd0e"
+          }
+        ]
+      },
+      "known_limitations": [
+        "Fractional modeled fills, proportional assumed fees, no capacity/integer-lot/PIT certification.",
+        "0050 gross research index; suspension/tradability qualifications retained.",
+        "Hindsight contributor exclusion and strongest-year omission are diagnostics; no decision-time alpha, adoption or2026."
+      ]
+    },
+    {
+      "source": "Fixed frozen-V5 accepted continuous quantity engine and causal wrapper; no source trust upgrade.",
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/promotions.csv.gz",
+      "period": "2017-01-03 through2025-12-31 (all2194sessions)",
+      "frequency": "Exact event/daily/annual schema",
+      "schema": {
+        "columns": [
+          "cell",
+          "cost_bps",
+          "lot_id",
+          "execution_date",
+          "native_lifecycle_identity",
+          "accepted_identity_preserved"
+        ],
+        "rows": 264
+      },
+      "available_at_rule": "Generated after historical replay; diagnostic only. Source close/revenue M+1/11/earliest observed next open/native Exit clocks unchanged.",
+      "revision_risk": "Original source revision, entitlement, universe and availability uncertainty unchanged.",
+      "pit_status": "PIT_UNVERIFIED / PIT_PROXY_RESEARCH_ONLY",
+      "sha256_provenance": {
+        "hash_mode": "RAW_BYTES",
+        "sha256": "8cc00dbaee1a1a5c638519268b132723643daad10e4fe0a0fb18250778c2f4da",
+        "definition": {
+          "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "5fc7ae9334bac8e3140a83ae50d133a91b41cac38480953e4ba0500acea7438f"
+        },
+        "input_bindings": [
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "3711039314c2c01349504dcae9315e29566b61458e0a06084bff9620ee387cb0"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d"
+          },
+          {
+            "path": "CODE/research/job4_rotation_replay.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "77f75e990538b71e1addd76d6bdba6de6038ee728ec93d3f71c5b57b8f98e78e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_execution.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "54e73a586fbbecd4d91d1088d67718cf928c2680cb5e3aaca2cd993c6313f11a"
+          },
+          {
+            "path": "CODE/research/job4_rotation_feasible_band.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "907af870605f2bec9da9ecedb4a5a7beb3094263bae1672f14f66e7d3b7e23cf"
+          },
+          {
+            "path": "CODE/research/job4_rotation_extended_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "967ccf333debf43352217ee5f074ec720e64457fc9c23703b5392a59004efcb7"
+          },
+          {
+            "path": "CODE/research/job4_rotation_exit_clock.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_metrics.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "4ab9de32955d5100bc94257a27925284b4aecec1cf67e7c05171070639118829"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7"
+          },
+          {
+            "path": "tests/test_job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "bdae5c4a17ffd70f0eb03f52de99fbe69dcd251f868875b0796af66c911afe67"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "f9c5131a3bd72f4aa65db8f62b988f215a71daafa42770fac12db4cc2b710e3d"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V40/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "9991e0e1b9e3a28d5c375f7a751978cf3bf1feb2843fca1de6d01f2e88c1a5a4"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6257e5abc822788f6df5fa77c586c02a5db617d4af114510881ea63ac4fec11f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "ed9c9bbd018c56032b4f9d0babd66fd8933f1ba7cd64901eb910ec777cfe095f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "29e83bfdbb2224bfa880ca6f88b53d9297cb3363b988e442de68862b783d0ba0"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6ad84b3e5b377d5ae5edf02910317dc58b4b9e0613559e182030bac9d1aef526"
+          },
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5c533fb8fdf811711dac6dfa9e61d70e1f3a3cfe2e56a91ab46a589c82e0b8e4"
+          },
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5fa01f6987a4a1d4e0f5357fe3e8c69c26092b0331b53968219e550a8334cd0e"
+          }
+        ]
+      },
+      "known_limitations": [
+        "Fractional modeled fills, proportional assumed fees, no capacity/integer-lot/PIT certification.",
+        "0050 gross research index; suspension/tradability qualifications retained.",
+        "Hindsight contributor exclusion and strongest-year omission are diagnostics; no decision-time alpha, adoption or2026."
+      ]
+    },
+    {
+      "source": "Fixed frozen-V5 accepted continuous quantity engine and causal wrapper; no source trust upgrade.",
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/pre_seam_diagnostics.csv.gz",
+      "period": "2017-01-03 through2025-12-31 (all2194sessions)",
+      "frequency": "Exact event/daily/annual schema",
+      "schema": {
+        "columns": [
+          "cell",
+          "cost_bps",
+          "decision_date",
+          "execution_date",
+          "session",
+          "cap",
+          "nav",
+          "policy",
+          "target_signature",
+          "target_signature_unchanged",
+          "target_vector_json",
+          "effective_band_bps",
+          "compression_bypass",
+          "routine_target_rows_suppressed",
+          "suppressed_delta_notional",
+          "original_proposal_actions",
+          "final_seam_actions",
+          "original_proposal_validation_only",
+          "mandatory_events_preserved"
+        ],
+        "rows": 4386
+      },
+      "available_at_rule": "Generated after historical replay; diagnostic only. Source close/revenue M+1/11/earliest observed next open/native Exit clocks unchanged.",
+      "revision_risk": "Original source revision, entitlement, universe and availability uncertainty unchanged.",
+      "pit_status": "PIT_UNVERIFIED / PIT_PROXY_RESEARCH_ONLY",
+      "sha256_provenance": {
+        "hash_mode": "RAW_BYTES",
+        "sha256": "b76b647c01f6273c0b8254008c3f91010b3b90cf070a30a0ec282a1ac9856c44",
+        "definition": {
+          "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "5fc7ae9334bac8e3140a83ae50d133a91b41cac38480953e4ba0500acea7438f"
+        },
+        "input_bindings": [
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "3711039314c2c01349504dcae9315e29566b61458e0a06084bff9620ee387cb0"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d"
+          },
+          {
+            "path": "CODE/research/job4_rotation_replay.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "77f75e990538b71e1addd76d6bdba6de6038ee728ec93d3f71c5b57b8f98e78e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_execution.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "54e73a586fbbecd4d91d1088d67718cf928c2680cb5e3aaca2cd993c6313f11a"
+          },
+          {
+            "path": "CODE/research/job4_rotation_feasible_band.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "907af870605f2bec9da9ecedb4a5a7beb3094263bae1672f14f66e7d3b7e23cf"
+          },
+          {
+            "path": "CODE/research/job4_rotation_extended_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "967ccf333debf43352217ee5f074ec720e64457fc9c23703b5392a59004efcb7"
+          },
+          {
+            "path": "CODE/research/job4_rotation_exit_clock.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_metrics.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "4ab9de32955d5100bc94257a27925284b4aecec1cf67e7c05171070639118829"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7"
+          },
+          {
+            "path": "tests/test_job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "bdae5c4a17ffd70f0eb03f52de99fbe69dcd251f868875b0796af66c911afe67"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "f9c5131a3bd72f4aa65db8f62b988f215a71daafa42770fac12db4cc2b710e3d"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V40/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "9991e0e1b9e3a28d5c375f7a751978cf3bf1feb2843fca1de6d01f2e88c1a5a4"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6257e5abc822788f6df5fa77c586c02a5db617d4af114510881ea63ac4fec11f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "ed9c9bbd018c56032b4f9d0babd66fd8933f1ba7cd64901eb910ec777cfe095f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "29e83bfdbb2224bfa880ca6f88b53d9297cb3363b988e442de68862b783d0ba0"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6ad84b3e5b377d5ae5edf02910317dc58b4b9e0613559e182030bac9d1aef526"
+          },
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5c533fb8fdf811711dac6dfa9e61d70e1f3a3cfe2e56a91ab46a589c82e0b8e4"
+          },
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5fa01f6987a4a1d4e0f5357fe3e8c69c26092b0331b53968219e550a8334cd0e"
+          }
+        ]
+      },
+      "known_limitations": [
+        "Fractional modeled fills, proportional assumed fees, no capacity/integer-lot/PIT certification.",
+        "0050 gross research index; suspension/tradability qualifications retained.",
+        "Hindsight contributor exclusion and strongest-year omission are diagnostics; no decision-time alpha, adoption or2026."
+      ]
+    }
+  ],
+  "data_manual_check": {
+    "id": "source_inventory_pit_and_rebuild",
+    "status": "PASS",
+    "exact_raw_artifacts": 8,
+    "definition": {
+      "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "5fc7ae9334bac8e3140a83ae50d133a91b41cac38480953e4ba0500acea7438f"
+    },
+    "source_qualification_unchanged": true,
+    "rebuild_recipe": "Exact retained protocol and accepted entrypoint, original9part book/native/fixedG manifests; only separately planned justified retry. No repeated numerical derivation."
+  },
+  "fixed_candidate_full_performance_check": {
+    "id": "fixed_candidate_full_performance",
+    "status": "COMPONENT_ACCOUNTING_PASS",
+    "observations": [
+      {
+        "candidate_id": "JOB45_FIXED_V5::MINIMUM_DELTA_150::V1",
+        "cost_bps": 10.0,
+        "cagr": 0.5557822571332764,
+        "wealth": 53399762.87969171,
+        "actions": 17511,
+        "mdd": -0.31431755723906996,
+        "fees": 6593839.96871694,
+        "normalized_turnover": 48.333379057734604,
+        "actual_removal_replay": true
+      },
+      {
+        "candidate_id": "JOB45_FIXED_V5::ROUTINE_COOLDOWN_2::V1",
+        "cost_bps": 10.0,
+        "cagr": 0.5674480095606913,
+        "wealth": 57113437.80552226,
+        "actions": 19708,
+        "mdd": -0.28260000321775736,
+        "fees": 6823060.058755024,
+        "normalized_turnover": 47.861480303552185,
+        "actual_removal_replay": true
+      }
+    ],
+    "fullcalendar": true,
+    "zero_cash_injections": true,
+    "exact_annual_carries": 8,
+    "holdings_limit": 15,
+    "adoption": false,
+    "independent_economic_acceptance_pending": true
+  }
+}

@@ -1,0 +1,3510 @@
+{
+  "task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+  "unit_id": "R5_DIRECT_COST",
+  "source_identity": "JOB45_DIRECT_NEW_FROZEN_V5_EXECUTION_STUDY",
+  "requires_model_version": true,
+  "candidate_formation_count": 0,
+  "baseline_change_count": 0,
+  "compared_cases": 4,
+  "completed_cases": 4,
+  "sessions": 2194,
+  "failures": [],
+  "metrics": {
+    "JOB45_FIXED_V5::MINIMUM_DELTA_150::V1::COST_5": {
+      "same_chain_cagr": 0.6305991189474867,
+      "terminal_wealth": 81493848.94260015,
+      "final_return": 80.49384894260015,
+      "years": 9,
+      "sessions": 2194,
+      "annual": {
+        "2017": 0.42315756907083313,
+        "2018": 0.27662865881938625,
+        "2019": 0.24708282144979288,
+        "2020": 2.706127433340233,
+        "2021": 1.1348739993344554,
+        "2022": -0.03829316812329109,
+        "2023": 0.6774118330897032,
+        "2024": 0.599269275818475,
+        "2025": 0.7620383759017098
+      },
+      "cagr_convention": "Nominal development calendar years; annual boundary NAV carries prior wallet; no reset.",
+      "mdd": -0.3044458066022947,
+      "strongest_year": 2020,
+      "strongest_year_excluded_cagr": 0.4715518201189155,
+      "top1_net_pnl_share": 0.21397217246535474,
+      "top3_net_pnl_share": 0.3448180801106175,
+      "top1_positive_pnl_share": 0.10625786501658113,
+      "top3_positive_pnl_share": 0.17123550501691126,
+      "largest_contributor": "2344",
+      "attribution_subtraction_terminal_wealth": 64270405.214253895,
+      "largest_contributor_removal_replay_performed": false,
+      "strongest_year_exclusion_is_diagnostic": true,
+      "mean_holdings": 12.157702825888787,
+      "max_holdings": 15,
+      "mean_effective_holdings": 11.981160600538184,
+      "capital_utilization": 0.720141362352041,
+      "idle_cash": 0.27985863764795904,
+      "mean_source_G": 0.756517775752051,
+      "structural_G_cash": 0.2434822242479489,
+      "unused_G_open": 0.03614334916707569,
+      "fees": 3725503.5797604285,
+      "two_sided_turnover_notional": 7451007159.520858,
+      "two_sided_annual_turnover_on_mean_NAV": 47.56246551722658,
+      "actions": 17400,
+      "max_daily_actions": 28,
+      "activation_mean_fraction": 0.1269192775739692,
+      "below_stage_30_cagr": false,
+      "research_only": true,
+      "uses_2026_outcomes": false,
+      "benchmark": {
+        "annual": {
+          "2017": 0.17969462381478274,
+          "2018": -0.049510615455337414,
+          "2019": 0.3351565969823449,
+          "2020": 0.3108440481411119,
+          "2021": 0.21970900699444207,
+          "2022": -0.21341593507213996,
+          "2023": 0.27397789124914973,
+          "2024": 0.4867147167748114,
+          "2025": 0.3685342040622257
+        },
+        "terminal_factor": 4.880301649707567,
+        "same_chain_cagr": 0.19259799273100175,
+        "convention": "Canonical gross reinvested 0050 total-return index, same2194-session clock; five evidenced suspension marks only. No fund-NAV or tradable-fill claim."
+      },
+      "year_boundary_carries": [
+        {
+          "from_date": "2017-12-29",
+          "to_date": "2018-01-02",
+          "wallet_sha256": "59f108807325f7d11d0aa10188fa5b2492604e186f92dcc43e54e5602dfdb18a",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 43,
+          "holdings": 15
+        },
+        {
+          "from_date": "2018-12-28",
+          "to_date": "2019-01-02",
+          "wallet_sha256": "497741832df4d90ca98471eafcc31e8f3c0701a01198b73cb6ce99c2c40cc608",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 32,
+          "holdings": 15
+        },
+        {
+          "from_date": "2019-12-31",
+          "to_date": "2020-01-02",
+          "wallet_sha256": "d6df90d7fa5e8642ed4195b52a6e966d48a67e8d644bd8cd6722808593f37df7",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 48,
+          "holdings": 15
+        },
+        {
+          "from_date": "2020-12-31",
+          "to_date": "2021-01-04",
+          "wallet_sha256": "d4f192470bbab4f975c85f35cd0ceb36602a43cda94cba348920a5d9e18bc429",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 17,
+          "holdings": 1
+        },
+        {
+          "from_date": "2021-12-30",
+          "to_date": "2022-01-03",
+          "wallet_sha256": "71f90d23bcc841c9e3c636bfe9aa4e0efdd9b07ce395d2b9648d488d716727a8",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 40,
+          "holdings": 15
+        },
+        {
+          "from_date": "2022-12-30",
+          "to_date": "2023-01-03",
+          "wallet_sha256": "e49952d7c070a09d8330bd0fa0245714b35bd5f47d7f6f76d176200aad1329bf",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 62,
+          "holdings": 15
+        },
+        {
+          "from_date": "2023-12-29",
+          "to_date": "2024-01-02",
+          "wallet_sha256": "52606e6d4c7c0a1cf686a233420125fe85c2c25d9ae9af718db831084f0cddd8",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 41,
+          "holdings": 15
+        },
+        {
+          "from_date": "2024-12-31",
+          "to_date": "2025-01-02",
+          "wallet_sha256": "e2b96da4a3fdc965dbbe5e01ab027e2b96d46f85169d33a388b8b9a8e7c24cc9",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 24,
+          "holdings": 15
+        }
+      ],
+      "action_attribution": {
+        "ADD": 5235,
+        "G_REDUCTION": 5168,
+        "RANK_DEMOTION_REDUCE": 3161,
+        "NEW_ENTRY": 2231,
+        "REPLACEMENT": 1360,
+        "EXIT": 302
+      },
+      "current_pool_pnl": {
+        "ACTIVATION": -120697.6011749272,
+        "MAIN": 80614546.5437747
+      },
+      "origin_pool_lifetime_pnl": {
+        "ACTIVATION": -143720.0963473114,
+        "MAIN": 80637569.0389471
+      },
+      "main_empty_sessions": 366,
+      "activation_close_holding_sessions": 317,
+      "actual_lot_promotion_events": 126,
+      "final_wallet": {
+        "cash": 0.0,
+        "lots": [
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-10-16::7353",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-10-16",
+            "quantity": 2270.291743048524,
+            "cost_basis": 41.1,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-05::7392",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-05",
+            "quantity": 1021.4442024721442,
+            "cost_basis": 48.6,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-10::7402",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-10",
+            "quantity": 274.7833041405408,
+            "cost_basis": 61.4,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-12::7411",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-12",
+            "quantity": 4754.543067810245,
+            "cost_basis": 63.1,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-13::7417",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-13",
+            "quantity": 1241.5019889267303,
+            "cost_basis": 66.0,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-24::7426",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-24",
+            "quantity": 5757.9943435929745,
+            "cost_basis": 53.0,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-26::7431",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-26",
+            "quantity": 8251.737571197054,
+            "cost_basis": 57.0,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-27::7437",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-27",
+            "quantity": 5865.940154732425,
+            "cost_basis": 55.2,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-01::7443",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-01",
+            "quantity": 5654.0610428977525,
+            "cost_basis": 57.9,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-03::7448",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-03",
+            "quantity": 3598.212306183528,
+            "cost_basis": 57.3,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-08::7456",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-08",
+            "quantity": 116463.77950161752,
+            "cost_basis": 63.5,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-10::7459",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-10",
+            "quantity": 42019.01755846998,
+            "cost_basis": 71.0,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-11::7461",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-11",
+            "quantity": 51992.50699975852,
+            "cost_basis": 69.6,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-12::7463",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-12",
+            "quantity": 383722.17815903196,
+            "cost_basis": 69.2,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-18::7464",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-18",
+            "quantity": 150341.208814255,
+            "cost_basis": 75.0,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-23::7465",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-23",
+            "quantity": 203379.13995131003,
+            "cost_basis": 74.0,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          }
+        ],
+        "fill_sequence": 7465
+      },
+      "exclusion_codes": [],
+      "actual_removal_replay": false,
+      "compression_diagnostics": {
+        "successful_policy_commits": 2193,
+        "exact_unchanged_target_sessions": 66,
+        "target_rows_suppressed": 0,
+        "fallback_sessions": 442,
+        "feasibility_bypass_sessions": 0
+      }
+    },
+    "JOB45_FIXED_V5::MINIMUM_DELTA_150::V1::COST_25": {
+      "same_chain_cagr": 0.48967732060163893,
+      "terminal_wealth": 36126829.846706815,
+      "final_return": 35.12682984670681,
+      "years": 9,
+      "sessions": 2194,
+      "annual": {
+        "2017": 0.3117228355372581,
+        "2018": 0.17275271276045934,
+        "2019": 0.14241696543211213,
+        "2020": 2.350198153934537,
+        "2021": 0.9435886093372132,
+        "2022": -0.10064083500234022,
+        "2023": 0.5253856855472567,
+        "2024": 0.4418723412722223,
+        "2025": 0.5960342314056353
+      },
+      "cagr_convention": "Nominal development calendar years; annual boundary NAV carries prior wallet; no reset.",
+      "mdd": -0.3431033533517459,
+      "strongest_year": 2020,
+      "strongest_year_excluded_cagr": 0.3461545387647287,
+      "top1_net_pnl_share": 0.21384152654197525,
+      "top3_net_pnl_share": 0.39623908205254854,
+      "top1_positive_pnl_share": 0.09056864374623276,
+      "top3_positive_pnl_share": 0.1678197721512584,
+      "largest_contributor": "2344",
+      "attribution_subtraction_terminal_wealth": 28615254.929706812,
+      "largest_contributor_removal_replay_performed": false,
+      "strongest_year_exclusion_is_diagnostic": true,
+      "mean_holdings": 12.157702825888787,
+      "max_holdings": 15,
+      "mean_effective_holdings": 11.98217230350086,
+      "capital_utilization": 0.720390107336426,
+      "idle_cash": 0.27960989266357394,
+      "mean_source_G": 0.756517775752051,
+      "structural_G_cash": 0.2434822242479489,
+      "unused_G_open": 0.03589353204323207,
+      "fees": 10056250.5030321,
+      "two_sided_turnover_notional": 4022500201.21284,
+      "two_sided_annual_turnover_on_mean_NAV": 46.99831492048052,
+      "actions": 17508,
+      "max_daily_actions": 28,
+      "activation_mean_fraction": 0.12691422964284496,
+      "below_stage_30_cagr": false,
+      "research_only": true,
+      "uses_2026_outcomes": false,
+      "benchmark": {
+        "annual": {
+          "2017": 0.17969462381478274,
+          "2018": -0.049510615455337414,
+          "2019": 0.3351565969823449,
+          "2020": 0.3108440481411119,
+          "2021": 0.21970900699444207,
+          "2022": -0.21341593507213996,
+          "2023": 0.27397789124914973,
+          "2024": 0.4867147167748114,
+          "2025": 0.3685342040622257
+        },
+        "terminal_factor": 4.880301649707567,
+        "same_chain_cagr": 0.19259799273100175,
+        "convention": "Canonical gross reinvested 0050 total-return index, same2194-session clock; five evidenced suspension marks only. No fund-NAV or tradable-fill claim."
+      },
+      "year_boundary_carries": [
+        {
+          "from_date": "2017-12-29",
+          "to_date": "2018-01-02",
+          "wallet_sha256": "3b6c3c67c726d04c82953bae7fe38a52931b03128fb5b9b5d3df640c287bdba3",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 43,
+          "holdings": 15
+        },
+        {
+          "from_date": "2018-12-28",
+          "to_date": "2019-01-02",
+          "wallet_sha256": "a898881c69c71a028abe337b642fb80e8a1e80c308404985092f401abc281f4e",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 32,
+          "holdings": 15
+        },
+        {
+          "from_date": "2019-12-31",
+          "to_date": "2020-01-02",
+          "wallet_sha256": "8360d69317cbe2bfd7b7c1da633cc1e3514c5906c31d03e8ff23a329539aa005",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 48,
+          "holdings": 15
+        },
+        {
+          "from_date": "2020-12-31",
+          "to_date": "2021-01-04",
+          "wallet_sha256": "36ba65476f40aa895aaddfa367bec7d54dd36049365e124bb5047293d8bcdfdf",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 17,
+          "holdings": 1
+        },
+        {
+          "from_date": "2021-12-30",
+          "to_date": "2022-01-03",
+          "wallet_sha256": "f1b5c12d65006df4d800922ea208aa269894c0e359a0c2b23524fb41c88092de",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 40,
+          "holdings": 15
+        },
+        {
+          "from_date": "2022-12-30",
+          "to_date": "2023-01-03",
+          "wallet_sha256": "6607fbbc2a69b81b3da3e31de074fd318d9f2c8cc72efaf68ff535812f2ff357",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 61,
+          "holdings": 15
+        },
+        {
+          "from_date": "2023-12-29",
+          "to_date": "2024-01-02",
+          "wallet_sha256": "4d034919491f571d19f718b407f868062609195878e786aa1edcd684e7b5803c",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 41,
+          "holdings": 15
+        },
+        {
+          "from_date": "2024-12-31",
+          "to_date": "2025-01-02",
+          "wallet_sha256": "525373e12355ea99cbe88de0f19d4adabb78a53226242e7b0c832714bd08d7ca",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 24,
+          "holdings": 15
+        }
+      ],
+      "action_attribution": {
+        "ADD": 5285,
+        "G_REDUCTION": 5180,
+        "RANK_DEMOTION_REDUCE": 3211,
+        "NEW_ENTRY": 2231,
+        "REPLACEMENT": 1356,
+        "EXIT": 303
+      },
+      "current_pool_pnl": {
+        "ACTIVATION": -295512.1086353534,
+        "MAIN": 35422341.95534201
+      },
+      "origin_pool_lifetime_pnl": {
+        "ACTIVATION": -393185.9486719166,
+        "MAIN": 35520015.79537856
+      },
+      "main_empty_sessions": 366,
+      "activation_close_holding_sessions": 317,
+      "actual_lot_promotion_events": 125,
+      "final_wallet": {
+        "cash": 0.0,
+        "lots": [
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-10-16::7398",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-10-16",
+            "quantity": 1018.0485628488057,
+            "cost_basis": 41.1,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-05::7437",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-05",
+            "quantity": 457.3522446588557,
+            "cost_basis": 48.6,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-10::7447",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-10",
+            "quantity": 122.81843201910982,
+            "cost_basis": 61.4,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-12::7456",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-12",
+            "quantity": 2123.5570418741527,
+            "cost_basis": 63.1,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-13::7462",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-13",
+            "quantity": 553.383208919748,
+            "cost_basis": 66.0,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-24::7471",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-24",
+            "quantity": 2570.0576727348007,
+            "cost_basis": 53.0,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-26::7476",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-26",
+            "quantity": 3680.4833787510584,
+            "cost_basis": 57.0,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-27::7482",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-27",
+            "quantity": 2608.020966466765,
+            "cost_basis": 55.2,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-01::7488",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-01",
+            "quantity": 2506.6654562565104,
+            "cost_basis": 57.9,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-03::7493",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-03",
+            "quantity": 1604.1897402463112,
+            "cost_basis": 57.3,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-08::7501",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-08",
+            "quantity": 51860.09486700544,
+            "cost_basis": 63.5,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-10::7504",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-10",
+            "quantity": 18685.902594003896,
+            "cost_basis": 71.0,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-11::7506",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-11",
+            "quantity": 23022.37872936639,
+            "cost_basis": 69.6,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-12::7508",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-12",
+            "quantity": 169973.96021444612,
+            "cost_basis": 69.2,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-18::7509",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-18",
+            "quantity": 66567.27150362205,
+            "cost_basis": 75.0,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-23::7510",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-23",
+            "quantity": 90016.6367754823,
+            "cost_basis": 74.0,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          }
+        ],
+        "fill_sequence": 7510
+      },
+      "exclusion_codes": [],
+      "actual_removal_replay": false,
+      "compression_diagnostics": {
+        "successful_policy_commits": 2193,
+        "exact_unchanged_target_sessions": 66,
+        "target_rows_suppressed": 0,
+        "fallback_sessions": 450,
+        "feasibility_bypass_sessions": 0
+      }
+    },
+    "JOB45_FIXED_V5::ROUTINE_COOLDOWN_2::V1::COST_5": {
+      "same_chain_cagr": 0.6352411750051268,
+      "terminal_wealth": 83605784.48279126,
+      "final_return": 82.60578448279126,
+      "years": 9,
+      "sessions": 2194,
+      "annual": {
+        "2017": 0.45047451733109223,
+        "2018": 0.26700419970755207,
+        "2019": 0.24457012353796537,
+        "2020": 2.892207855216926,
+        "2021": 1.048830429711693,
+        "2022": -0.01989345127327169,
+        "2023": 0.6723676581857285,
+        "2024": 0.6812003237194928,
+        "2025": 0.663421231872328
+      },
+      "cagr_convention": "Nominal development calendar years; annual boundary NAV carries prior wallet; no reset.",
+      "mdd": -0.2821809185632205,
+      "strongest_year": 2020,
+      "strongest_year_excluded_cagr": 0.46725310649560625,
+      "top1_net_pnl_share": 0.17957345064969474,
+      "top3_net_pnl_share": 0.31616228272232305,
+      "top1_positive_pnl_share": 0.0894481264565052,
+      "top3_positive_pnl_share": 0.15748499426505716,
+      "largest_contributor": "2344",
+      "attribution_subtraction_terminal_wealth": 68771978.71959142,
+      "largest_contributor_removal_replay_performed": false,
+      "strongest_year_exclusion_is_diagnostic": true,
+      "mean_holdings": 12.182771194165907,
+      "max_holdings": 15,
+      "mean_effective_holdings": 11.997239899760194,
+      "capital_utilization": 0.7206297183331792,
+      "idle_cash": 0.27937028166682076,
+      "mean_source_G": 0.756517775752051,
+      "structural_G_cash": 0.2434822242479489,
+      "unused_G_open": 0.03567719443360705,
+      "fees": 3881298.8003155263,
+      "two_sided_turnover_notional": 7762597600.631053,
+      "two_sided_annual_turnover_on_mean_NAV": 47.2136347048702,
+      "actions": 19597,
+      "max_daily_actions": 28,
+      "activation_mean_fraction": 0.12779008899700514,
+      "below_stage_30_cagr": false,
+      "research_only": true,
+      "uses_2026_outcomes": false,
+      "benchmark": {
+        "annual": {
+          "2017": 0.17969462381478274,
+          "2018": -0.049510615455337414,
+          "2019": 0.3351565969823449,
+          "2020": 0.3108440481411119,
+          "2021": 0.21970900699444207,
+          "2022": -0.21341593507213996,
+          "2023": 0.27397789124914973,
+          "2024": 0.4867147167748114,
+          "2025": 0.3685342040622257
+        },
+        "terminal_factor": 4.880301649707567,
+        "same_chain_cagr": 0.19259799273100175,
+        "convention": "Canonical gross reinvested 0050 total-return index, same2194-session clock; five evidenced suspension marks only. No fund-NAV or tradable-fill claim."
+      },
+      "year_boundary_carries": [
+        {
+          "from_date": "2017-12-29",
+          "to_date": "2018-01-02",
+          "wallet_sha256": "7485af8e229d2c5e8aab165c5de41ed70cb8f4b439f6c73f120dc4de93b0aa41",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 60,
+          "holdings": 15
+        },
+        {
+          "from_date": "2018-12-28",
+          "to_date": "2019-01-02",
+          "wallet_sha256": "e0a9911c5343984d1c27b803ea6f7287e4c5c057da1e60b84055c01d78b1bdc4",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 34,
+          "holdings": 15
+        },
+        {
+          "from_date": "2019-12-31",
+          "to_date": "2020-01-02",
+          "wallet_sha256": "09fe05b42518758c01781398ca21b3a51c103e139994be518bb0725256a9e9ad",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 48,
+          "holdings": 15
+        },
+        {
+          "from_date": "2020-12-31",
+          "to_date": "2021-01-04",
+          "wallet_sha256": "b618b26c07006c3ddd3c24bfa425f53b21ced77180b4b902d36509bdc20d0933",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 14,
+          "holdings": 1
+        },
+        {
+          "from_date": "2021-12-30",
+          "to_date": "2022-01-03",
+          "wallet_sha256": "2037d61688435cfd46b26aee29892a83510f90830148366cac8ffabb2de4d72e",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 50,
+          "holdings": 15
+        },
+        {
+          "from_date": "2022-12-30",
+          "to_date": "2023-01-03",
+          "wallet_sha256": "6cb0a0153ff5a1bf869d518c4e792b0c89e47558bf18601def72d30b19b61aac",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 65,
+          "holdings": 15
+        },
+        {
+          "from_date": "2023-12-29",
+          "to_date": "2024-01-02",
+          "wallet_sha256": "b0505a90a7d4856d646d0bfb0b7fb394197365d6351ad6ff6ea5fb76e9dbf1ea",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 45,
+          "holdings": 15
+        },
+        {
+          "from_date": "2024-12-31",
+          "to_date": "2025-01-02",
+          "wallet_sha256": "8ec4aeb02ef1f02b06446711ae8fc8f501584b3596a0785df0bc77db88264bcc",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 47,
+          "holdings": 15
+        }
+      ],
+      "action_attribution": {
+        "ADD": 6547,
+        "G_REDUCTION": 5236,
+        "RANK_DEMOTION_REDUCE": 3938,
+        "NEW_ENTRY": 2242,
+        "REPLACEMENT": 1386,
+        "EXIT": 312
+      },
+      "current_pool_pnl": {
+        "ACTIVATION": 68567.87899275083,
+        "MAIN": 82537216.603798
+      },
+      "origin_pool_lifetime_pnl": {
+        "ACTIVATION": 19373.008367912786,
+        "MAIN": 82586411.47442284
+      },
+      "main_empty_sessions": 366,
+      "activation_close_holding_sessions": 317,
+      "actual_lot_promotion_events": 138,
+      "final_wallet": {
+        "cash": 0.0,
+        "lots": [
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-10-16::8639",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-10-16",
+            "quantity": 2054.7727673423205,
+            "cost_basis": 41.1,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-10-22::8657",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-10-22",
+            "quantity": 548.9342523052601,
+            "cost_basis": 43.7,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-05::8697",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-05",
+            "quantity": 1171.545856344777,
+            "cost_basis": 48.6,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-10::8714",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-10",
+            "quantity": 326.0383455383217,
+            "cost_basis": 61.4,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-11::8718",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-11",
+            "quantity": 13.080748065765018,
+            "cost_basis": 64.9,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-13::8729",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-13",
+            "quantity": 6724.756834357184,
+            "cost_basis": 66.0,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-17::8735",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-17",
+            "quantity": 418.38095612213306,
+            "cost_basis": 66.3,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-24::8742",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-24",
+            "quantity": 6741.848249451615,
+            "cost_basis": 53.0,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-26::8749",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-26",
+            "quantity": 9858.366929891814,
+            "cost_basis": 57.0,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-28::8757",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-28",
+            "quantity": 8037.486451634091,
+            "cost_basis": 57.3,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-03::8767",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-03",
+            "quantity": 3616.6661497103128,
+            "cost_basis": 57.3,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-09::8775",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-09",
+            "quantity": 112448.11445580795,
+            "cost_basis": 71.0,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-11::8779",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-11",
+            "quantity": 90690.96187877102,
+            "cost_basis": 69.6,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-15::8782",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-15",
+            "quantity": 405928.9175473976,
+            "cost_basis": 72.0,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-18::8783",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-18",
+            "quantity": 154068.7817172795,
+            "cost_basis": 75.0,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-22::8784",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-22",
+            "quantity": 6514.162831268145,
+            "cost_basis": 73.9,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-24::8785",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-24",
+            "quantity": 203013.75161698423,
+            "cost_basis": 73.6,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          }
+        ],
+        "fill_sequence": 8785
+      },
+      "exclusion_codes": [],
+      "actual_removal_replay": false,
+      "compression_diagnostics": {
+        "successful_policy_commits": 2193,
+        "exact_unchanged_target_sessions": 66,
+        "target_rows_suppressed": 5574,
+        "fallback_sessions": 382,
+        "feasibility_bypass_sessions": 98
+      }
+    },
+    "JOB45_FIXED_V5::ROUTINE_COOLDOWN_2::V1::COST_25": {
+      "same_chain_cagr": 0.49521379689433376,
+      "terminal_wealth": 37353359.0211375,
+      "final_return": 36.3533590211375,
+      "years": 9,
+      "sessions": 2194,
+      "annual": {
+        "2017": 0.33850275269855135,
+        "2018": 0.1683079662483622,
+        "2019": 0.13356883959066157,
+        "2020": 2.511824145144064,
+        "2021": 0.8611388791806633,
+        "2022": -0.08162892991469928,
+        "2023": 0.5352460381623514,
+        "2024": 0.5231377947330003,
+        "2025": 0.5012680418834787
+      },
+      "cagr_convention": "Nominal development calendar years; annual boundary NAV carries prior wallet; no reset.",
+      "mdd": -0.3161999171964047,
+      "strongest_year": 2020,
+      "strongest_year_excluded_cagr": 0.34384633958907473,
+      "top1_net_pnl_share": 0.17860508970663092,
+      "top3_net_pnl_share": 0.3677675839889256,
+      "top1_positive_pnl_share": 0.07625016695314693,
+      "top3_positive_pnl_share": 0.1570075059180688,
+      "largest_contributor": "2344",
+      "attribution_subtraction_terminal_wealth": 30860464.072029874,
+      "largest_contributor_removal_replay_performed": false,
+      "strongest_year_exclusion_is_diagnostic": true,
+      "mean_holdings": 12.182771194165907,
+      "max_holdings": 15,
+      "mean_effective_holdings": 11.99712854955693,
+      "capital_utilization": 0.7205859575731923,
+      "idle_cash": 0.2794140424268077,
+      "mean_source_G": 0.756517775752051,
+      "structural_G_cash": 0.2434822242479489,
+      "unused_G_open": 0.035721035390609494,
+      "fees": 10493707.043487849,
+      "two_sided_turnover_notional": 4197482817.3951397,
+      "two_sided_annual_turnover_on_mean_NAV": 46.67675019531981,
+      "actions": 19567,
+      "max_daily_actions": 28,
+      "activation_mean_fraction": 0.12776678130709837,
+      "below_stage_30_cagr": false,
+      "research_only": true,
+      "uses_2026_outcomes": false,
+      "benchmark": {
+        "annual": {
+          "2017": 0.17969462381478274,
+          "2018": -0.049510615455337414,
+          "2019": 0.3351565969823449,
+          "2020": 0.3108440481411119,
+          "2021": 0.21970900699444207,
+          "2022": -0.21341593507213996,
+          "2023": 0.27397789124914973,
+          "2024": 0.4867147167748114,
+          "2025": 0.3685342040622257
+        },
+        "terminal_factor": 4.880301649707567,
+        "same_chain_cagr": 0.19259799273100175,
+        "convention": "Canonical gross reinvested 0050 total-return index, same2194-session clock; five evidenced suspension marks only. No fund-NAV or tradable-fill claim."
+      },
+      "year_boundary_carries": [
+        {
+          "from_date": "2017-12-29",
+          "to_date": "2018-01-02",
+          "wallet_sha256": "4a4fddeaeaa308531253339ea9658e3719613a03c61d5e79242f61b5ce986fc7",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 60,
+          "holdings": 15
+        },
+        {
+          "from_date": "2018-12-28",
+          "to_date": "2019-01-02",
+          "wallet_sha256": "5ddab7008df7254e0956bfe7106886d71b7f8415a449b1965f08b6dc1a4ac4f7",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 34,
+          "holdings": 15
+        },
+        {
+          "from_date": "2019-12-31",
+          "to_date": "2020-01-02",
+          "wallet_sha256": "c8168ef3e93c2a37dfefd46c16fa7051692cc40aef007e89c603ea4c996d4121",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 48,
+          "holdings": 15
+        },
+        {
+          "from_date": "2020-12-31",
+          "to_date": "2021-01-04",
+          "wallet_sha256": "6c9a62f4f23d4eb2518f36a6e45902f2f151369be2389eb4ff0997de7b48e6e6",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 14,
+          "holdings": 1
+        },
+        {
+          "from_date": "2021-12-30",
+          "to_date": "2022-01-03",
+          "wallet_sha256": "ab3ff52154572ef522e2368f6e18eac621e76a815fc2efc3039af603f86e0882",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 50,
+          "holdings": 15
+        },
+        {
+          "from_date": "2022-12-30",
+          "to_date": "2023-01-03",
+          "wallet_sha256": "2c6a9a2dcc16823f53f41fdfbfd86c6b3caa2f2808b9f9185037d83eee2f5f37",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 64,
+          "holdings": 15
+        },
+        {
+          "from_date": "2023-12-29",
+          "to_date": "2024-01-02",
+          "wallet_sha256": "a7c7399194fc6a401197d9219ea2c49443d50bde2a7b1a188adebbf872cd7cd9",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 45,
+          "holdings": 15
+        },
+        {
+          "from_date": "2024-12-31",
+          "to_date": "2025-01-02",
+          "wallet_sha256": "ca1c79a4c5373c90cd12c92c89ad6bd428e18d96d6045c08f147698f7493b749",
+          "exact_wallet_state_preserved": true,
+          "cash_injections": 0.0,
+          "open_lots": 47,
+          "holdings": 15
+        }
+      ],
+      "action_attribution": {
+        "ADD": 6536,
+        "G_REDUCTION": 5230,
+        "RANK_DEMOTION_REDUCE": 3925,
+        "NEW_ENTRY": 2242,
+        "REPLACEMENT": 1386,
+        "EXIT": 312
+      },
+      "current_pool_pnl": {
+        "ACTIVATION": -244182.75142676965,
+        "MAIN": 36597541.77256413
+      },
+      "origin_pool_lifetime_pnl": {
+        "ACTIVATION": -381556.1656602365,
+        "MAIN": 36734915.186797604
+      },
+      "main_empty_sessions": 366,
+      "activation_close_holding_sessions": 317,
+      "actual_lot_promotion_events": 137,
+      "final_wallet": {
+        "cash": 0.0,
+        "lots": [
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-10-16::8622",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-10-16",
+            "quantity": 928.2578442299364,
+            "cost_basis": 41.1,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-10-22::8640",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-10-22",
+            "quantity": 247.48103076625983,
+            "cost_basis": 43.7,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-05::8680",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-05",
+            "quantity": 528.2075068726161,
+            "cost_basis": 48.6,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-10::8697",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-10",
+            "quantity": 146.59105658630887,
+            "cost_basis": 61.4,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-11::8701",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-11",
+            "quantity": 5.5897910539661275,
+            "cost_basis": 64.9,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-13::8712",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-13",
+            "quantity": 3022.9198755510165,
+            "cost_basis": 66.0,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-17::8718",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-17",
+            "quantity": 186.8912335854456,
+            "cost_basis": 66.3,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-24::8725",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-24",
+            "quantity": 3028.765429316898,
+            "cost_basis": 53.0,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-26::8732",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-26",
+            "quantity": 4426.01563691802,
+            "cost_basis": 57.0,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-11-28::8740",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-11-28",
+            "quantity": 3605.626644600506,
+            "cost_basis": 57.3,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-03::8750",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-03",
+            "quantity": 1622.9869962581945,
+            "cost_basis": 57.3,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-09::8758",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-09",
+            "quantity": 50462.01418756112,
+            "cost_basis": 71.0,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-11::8762",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-11",
+            "quantity": 40558.25010324444,
+            "cost_basis": 69.6,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-15::8765",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-15",
+            "quantity": 181233.43676913262,
+            "cost_basis": 72.0,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-18::8766",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-18",
+            "quantity": 68752.17400410572,
+            "cost_basis": 75.0,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-22::8767",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-22",
+            "quantity": 2906.948280244138,
+            "cost_basis": 73.9,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          },
+          {
+            "lot_id": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888::2025-12-24::8768",
+            "accepted": {
+              "identity": "NATIVE_CURRENT_SOURCE_ROW::622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd::79888",
+              "code": "2344",
+              "signal_date": "2025-10-15",
+              "accepted_entry_date": "2025-10-16",
+              "entry_tier": "UNAVAILABLE_CURRENT_NATIVE_TIER",
+              "repeat_key": "2344::MONSTER50::MONSTER50_CORE",
+              "origin_pool": "MAIN",
+              "source_path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+              "source_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+              "lifecycle_rule": "M50_TERMINAL_40BD::C_DYNAMIC_TREND20_NATIVE_CURRENT",
+              "native_tier": "MONSTER50_CORE",
+              "repeat_ordinal": 0
+            },
+            "fill_date": "2025-12-24",
+            "quantity": 90557.68648088683,
+            "cost_basis": 73.6,
+            "current_pool": "MAIN",
+            "lifecycle_state": "OPEN"
+          }
+        ],
+        "fill_sequence": 8768
+      },
+      "exclusion_codes": [],
+      "actual_removal_replay": false,
+      "compression_diagnostics": {
+        "successful_policy_commits": 2193,
+        "exact_unchanged_target_sessions": 66,
+        "target_rows_suppressed": 5609,
+        "fallback_sessions": 379,
+        "feasibility_bypass_sessions": 97
+      }
+    }
+  },
+  "definition_reference": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json",
+  "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2",
+  "data_state": "PIT_UNVERIFIED",
+  "research_qualification": "PIT_PROXY_RESEARCH_ONLY",
+  "job_complete": false,
+  "uses_2026_outcomes": false,
+  "freeze_authorized": false,
+  "artifacts": [
+    {
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/daily.csv.gz",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "12a3b8eb7490a2e28d0035f9bbfd93a4bdf5e7749d1dc05c8daf9670330bb43c",
+      "rows": 8776
+    },
+    {
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/actions.csv.gz",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "2c851ae501427566f595d96b287c53c14a4bd115ed1e0f7c79b6d65dbd55d95a",
+      "rows": 74315
+    },
+    {
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/attribution.csv.gz",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "4ceb4f7f1242ddb6fda59a059b2a69331d47c66942b6d09e9653b51b546d7a57",
+      "rows": 149937
+    },
+    {
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/accepted.csv.gz",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "9a535fa8884dc144d69d0a6468da936828e70cf66db47ce1115ecb5758ff015d",
+      "rows": 17091
+    },
+    {
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/summary.csv",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "50216791b67321c26116dee327158e03c516c8fb953a5c681d279e766547c697",
+      "rows": 4
+    },
+    {
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/annual.csv",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "c32d76e22746cde5cbc05867598b3e1888ec8561cf8b2f7e13e24dc3eaefe875",
+      "rows": 36
+    },
+    {
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/promotions.csv.gz",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "3ca098162492a6d220ddd590860176e791e6c5bd20ec8a3fd8db26fd75e6aeb9",
+      "rows": 526
+    },
+    {
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/pre_seam_diagnostics.csv.gz",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "b6c7a78ade74660f6497a01707a1f5ca1b900613dad2939a1cd4f47e9841f96b",
+      "rows": 8772
+    }
+  ],
+  "accepted_metadata_role_boundary": "Known metadata includes actual funded accepted identities and native lifecycle links of funded promotions. A native link is not another funded lot or a reconstructed Run1 acceptance; promotions.csv binds the existing exact accepted identity and lot to that link.",
+  "exclusion_scope": null,
+  "state": "COMPLETE_DECLARED_RESEARCH_STUDY__REVIEW_REMAINS",
+  "inherited_sealed_baseline_replayed": false,
+  "same_session_routine_netting": "NO_ELIGIBLE_CONFLICT_OBSERVED",
+  "records": [
+    {
+      "source_identity": "R5_FIXED_COST_RESULT::JOB45_FIXED_V5::MINIMUM_DELTA_150::V1::COST_5",
+      "candidate_id": "JOB45_FIXED_V5::MINIMUM_DELTA_150::V1",
+      "requires_registration": true,
+      "requires_model_version": true,
+      "disposition": "RESEARCH_ONLY",
+      "outcome": "COMPLETED",
+      "metric_reference": "JOB45_FIXED_V5::MINIMUM_DELTA_150::V1::COST_5"
+    },
+    {
+      "source_identity": "R5_FIXED_COST_RESULT::JOB45_FIXED_V5::MINIMUM_DELTA_150::V1::COST_25",
+      "candidate_id": "JOB45_FIXED_V5::MINIMUM_DELTA_150::V1",
+      "requires_registration": true,
+      "requires_model_version": true,
+      "disposition": "RESEARCH_ONLY",
+      "outcome": "COMPLETED",
+      "metric_reference": "JOB45_FIXED_V5::MINIMUM_DELTA_150::V1::COST_25"
+    },
+    {
+      "source_identity": "R5_FIXED_COST_RESULT::JOB45_FIXED_V5::ROUTINE_COOLDOWN_2::V1::COST_5",
+      "candidate_id": "JOB45_FIXED_V5::ROUTINE_COOLDOWN_2::V1",
+      "requires_registration": true,
+      "requires_model_version": true,
+      "disposition": "RESEARCH_ONLY",
+      "outcome": "COMPLETED",
+      "metric_reference": "JOB45_FIXED_V5::ROUTINE_COOLDOWN_2::V1::COST_5"
+    },
+    {
+      "source_identity": "R5_FIXED_COST_RESULT::JOB45_FIXED_V5::ROUTINE_COOLDOWN_2::V1::COST_25",
+      "candidate_id": "JOB45_FIXED_V5::ROUTINE_COOLDOWN_2::V1",
+      "requires_registration": true,
+      "requires_model_version": true,
+      "disposition": "RESEARCH_ONLY",
+      "outcome": "COMPLETED",
+      "metric_reference": "JOB45_FIXED_V5::ROUTINE_COOLDOWN_2::V1::COST_25"
+    }
+  ],
+  "existing_full_candidates_measured": 2,
+  "full_model_definition_owner": "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+  "data_catalog": [
+    {
+      "source": "Fixed frozen-V5 accepted continuous quantity engine and causal wrapper; no source trust upgrade.",
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/daily.csv.gz",
+      "period": "2017-01-03 through2025-12-31 (all2194sessions)",
+      "frequency": "Exact event/daily/annual schema",
+      "schema": {
+        "columns": [
+          "cell",
+          "cost_bps",
+          "date",
+          "nav",
+          "holdings",
+          "stocks",
+          "cash",
+          "stock_fraction",
+          "effective_holdings",
+          "fees",
+          "turnover_notional",
+          "action_count",
+          "cash_injections",
+          "G_cap",
+          "true_main_empty",
+          "routing_phase",
+          "activation_fraction",
+          "pending_lots",
+          "open_stock_fraction",
+          "unused_G_open",
+          "target_K",
+          "target_effective_holdings",
+          "max_holdings_during_execution",
+          "held_marks",
+          "g_band_fallback",
+          "declared_band_bps"
+        ],
+        "rows": 8776
+      },
+      "available_at_rule": "Generated after historical replay; diagnostic only. Source close/revenue M+1/11/earliest observed next open/native Exit clocks unchanged.",
+      "revision_risk": "Original source revision, entitlement, universe and availability uncertainty unchanged.",
+      "pit_status": "PIT_UNVERIFIED / PIT_PROXY_RESEARCH_ONLY",
+      "sha256_provenance": {
+        "hash_mode": "RAW_BYTES",
+        "sha256": "12a3b8eb7490a2e28d0035f9bbfd93a4bdf5e7749d1dc05c8daf9670330bb43c",
+        "definition": {
+          "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "09b1303ddd5ec2d493e2251e308fa15ee3945b25293bfe966e4a5ea9d59821a7"
+        },
+        "input_bindings": [
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "3711039314c2c01349504dcae9315e29566b61458e0a06084bff9620ee387cb0"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d"
+          },
+          {
+            "path": "CODE/research/job4_rotation_replay.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "77f75e990538b71e1addd76d6bdba6de6038ee728ec93d3f71c5b57b8f98e78e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_execution.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "54e73a586fbbecd4d91d1088d67718cf928c2680cb5e3aaca2cd993c6313f11a"
+          },
+          {
+            "path": "CODE/research/job4_rotation_feasible_band.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "907af870605f2bec9da9ecedb4a5a7beb3094263bae1672f14f66e7d3b7e23cf"
+          },
+          {
+            "path": "CODE/research/job4_rotation_extended_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "967ccf333debf43352217ee5f074ec720e64457fc9c23703b5392a59004efcb7"
+          },
+          {
+            "path": "CODE/research/job4_rotation_exit_clock.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_metrics.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "4ab9de32955d5100bc94257a27925284b4aecec1cf67e7c05171070639118829"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7"
+          },
+          {
+            "path": "tests/test_job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "bdae5c4a17ffd70f0eb03f52de99fbe69dcd251f868875b0796af66c911afe67"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "f9c5131a3bd72f4aa65db8f62b988f215a71daafa42770fac12db4cc2b710e3d"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V40/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "9991e0e1b9e3a28d5c375f7a751978cf3bf1feb2843fca1de6d01f2e88c1a5a4"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6257e5abc822788f6df5fa77c586c02a5db617d4af114510881ea63ac4fec11f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "ed9c9bbd018c56032b4f9d0babd66fd8933f1ba7cd64901eb910ec777cfe095f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "29e83bfdbb2224bfa880ca6f88b53d9297cb3363b988e442de68862b783d0ba0"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6ad84b3e5b377d5ae5edf02910317dc58b4b9e0613559e182030bac9d1aef526"
+          },
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5c533fb8fdf811711dac6dfa9e61d70e1f3a3cfe2e56a91ab46a589c82e0b8e4"
+          },
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5fa01f6987a4a1d4e0f5357fe3e8c69c26092b0331b53968219e550a8334cd0e"
+          }
+        ]
+      },
+      "known_limitations": [
+        "Fractional modeled fills, proportional assumed fees, no capacity/integer-lot/PIT certification.",
+        "0050 gross research index; suspension/tradability qualifications retained.",
+        "Hindsight contributor exclusion and strongest-year omission are diagnostics; no decision-time alpha, adoption or2026."
+      ]
+    },
+    {
+      "source": "Fixed frozen-V5 accepted continuous quantity engine and causal wrapper; no source trust upgrade.",
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/actions.csv.gz",
+      "period": "2017-01-03 through2025-12-31 (all2194sessions)",
+      "frequency": "Exact event/daily/annual schema",
+      "schema": {
+        "columns": [
+          "cell",
+          "cost_bps",
+          "code",
+          "direction",
+          "reason",
+          "causal_facts",
+          "routing_cause",
+          "priority",
+          "price",
+          "notional",
+          "fees",
+          "delta_quantity",
+          "lot_ids",
+          "decision_date",
+          "execution_date",
+          "lot_id",
+          "accepted_identity",
+          "quantity",
+          "realized_pnl"
+        ],
+        "rows": 74315
+      },
+      "available_at_rule": "Generated after historical replay; diagnostic only. Source close/revenue M+1/11/earliest observed next open/native Exit clocks unchanged.",
+      "revision_risk": "Original source revision, entitlement, universe and availability uncertainty unchanged.",
+      "pit_status": "PIT_UNVERIFIED / PIT_PROXY_RESEARCH_ONLY",
+      "sha256_provenance": {
+        "hash_mode": "RAW_BYTES",
+        "sha256": "2c851ae501427566f595d96b287c53c14a4bd115ed1e0f7c79b6d65dbd55d95a",
+        "definition": {
+          "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "09b1303ddd5ec2d493e2251e308fa15ee3945b25293bfe966e4a5ea9d59821a7"
+        },
+        "input_bindings": [
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "3711039314c2c01349504dcae9315e29566b61458e0a06084bff9620ee387cb0"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d"
+          },
+          {
+            "path": "CODE/research/job4_rotation_replay.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "77f75e990538b71e1addd76d6bdba6de6038ee728ec93d3f71c5b57b8f98e78e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_execution.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "54e73a586fbbecd4d91d1088d67718cf928c2680cb5e3aaca2cd993c6313f11a"
+          },
+          {
+            "path": "CODE/research/job4_rotation_feasible_band.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "907af870605f2bec9da9ecedb4a5a7beb3094263bae1672f14f66e7d3b7e23cf"
+          },
+          {
+            "path": "CODE/research/job4_rotation_extended_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "967ccf333debf43352217ee5f074ec720e64457fc9c23703b5392a59004efcb7"
+          },
+          {
+            "path": "CODE/research/job4_rotation_exit_clock.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_metrics.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "4ab9de32955d5100bc94257a27925284b4aecec1cf67e7c05171070639118829"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7"
+          },
+          {
+            "path": "tests/test_job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "bdae5c4a17ffd70f0eb03f52de99fbe69dcd251f868875b0796af66c911afe67"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "f9c5131a3bd72f4aa65db8f62b988f215a71daafa42770fac12db4cc2b710e3d"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V40/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "9991e0e1b9e3a28d5c375f7a751978cf3bf1feb2843fca1de6d01f2e88c1a5a4"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6257e5abc822788f6df5fa77c586c02a5db617d4af114510881ea63ac4fec11f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "ed9c9bbd018c56032b4f9d0babd66fd8933f1ba7cd64901eb910ec777cfe095f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "29e83bfdbb2224bfa880ca6f88b53d9297cb3363b988e442de68862b783d0ba0"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6ad84b3e5b377d5ae5edf02910317dc58b4b9e0613559e182030bac9d1aef526"
+          },
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5c533fb8fdf811711dac6dfa9e61d70e1f3a3cfe2e56a91ab46a589c82e0b8e4"
+          },
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5fa01f6987a4a1d4e0f5357fe3e8c69c26092b0331b53968219e550a8334cd0e"
+          }
+        ]
+      },
+      "known_limitations": [
+        "Fractional modeled fills, proportional assumed fees, no capacity/integer-lot/PIT certification.",
+        "0050 gross research index; suspension/tradability qualifications retained.",
+        "Hindsight contributor exclusion and strongest-year omission are diagnostics; no decision-time alpha, adoption or2026."
+      ]
+    },
+    {
+      "source": "Fixed frozen-V5 accepted continuous quantity engine and causal wrapper; no source trust upgrade.",
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/attribution.csv.gz",
+      "period": "2017-01-03 through2025-12-31 (all2194sessions)",
+      "frequency": "Exact event/daily/annual schema",
+      "schema": {
+        "columns": [
+          "cell",
+          "cost_bps",
+          "grain",
+          "date",
+          "code",
+          "pnl",
+          "capital_fraction",
+          "pool",
+          "year",
+          "accepted_identity"
+        ],
+        "rows": 149937
+      },
+      "available_at_rule": "Generated after historical replay; diagnostic only. Source close/revenue M+1/11/earliest observed next open/native Exit clocks unchanged.",
+      "revision_risk": "Original source revision, entitlement, universe and availability uncertainty unchanged.",
+      "pit_status": "PIT_UNVERIFIED / PIT_PROXY_RESEARCH_ONLY",
+      "sha256_provenance": {
+        "hash_mode": "RAW_BYTES",
+        "sha256": "4ceb4f7f1242ddb6fda59a059b2a69331d47c66942b6d09e9653b51b546d7a57",
+        "definition": {
+          "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "09b1303ddd5ec2d493e2251e308fa15ee3945b25293bfe966e4a5ea9d59821a7"
+        },
+        "input_bindings": [
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "3711039314c2c01349504dcae9315e29566b61458e0a06084bff9620ee387cb0"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d"
+          },
+          {
+            "path": "CODE/research/job4_rotation_replay.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "77f75e990538b71e1addd76d6bdba6de6038ee728ec93d3f71c5b57b8f98e78e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_execution.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "54e73a586fbbecd4d91d1088d67718cf928c2680cb5e3aaca2cd993c6313f11a"
+          },
+          {
+            "path": "CODE/research/job4_rotation_feasible_band.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "907af870605f2bec9da9ecedb4a5a7beb3094263bae1672f14f66e7d3b7e23cf"
+          },
+          {
+            "path": "CODE/research/job4_rotation_extended_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "967ccf333debf43352217ee5f074ec720e64457fc9c23703b5392a59004efcb7"
+          },
+          {
+            "path": "CODE/research/job4_rotation_exit_clock.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_metrics.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "4ab9de32955d5100bc94257a27925284b4aecec1cf67e7c05171070639118829"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7"
+          },
+          {
+            "path": "tests/test_job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "bdae5c4a17ffd70f0eb03f52de99fbe69dcd251f868875b0796af66c911afe67"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "f9c5131a3bd72f4aa65db8f62b988f215a71daafa42770fac12db4cc2b710e3d"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V40/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "9991e0e1b9e3a28d5c375f7a751978cf3bf1feb2843fca1de6d01f2e88c1a5a4"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6257e5abc822788f6df5fa77c586c02a5db617d4af114510881ea63ac4fec11f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "ed9c9bbd018c56032b4f9d0babd66fd8933f1ba7cd64901eb910ec777cfe095f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "29e83bfdbb2224bfa880ca6f88b53d9297cb3363b988e442de68862b783d0ba0"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6ad84b3e5b377d5ae5edf02910317dc58b4b9e0613559e182030bac9d1aef526"
+          },
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5c533fb8fdf811711dac6dfa9e61d70e1f3a3cfe2e56a91ab46a589c82e0b8e4"
+          },
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5fa01f6987a4a1d4e0f5357fe3e8c69c26092b0331b53968219e550a8334cd0e"
+          }
+        ]
+      },
+      "known_limitations": [
+        "Fractional modeled fills, proportional assumed fees, no capacity/integer-lot/PIT certification.",
+        "0050 gross research index; suspension/tradability qualifications retained.",
+        "Hindsight contributor exclusion and strongest-year omission are diagnostics; no decision-time alpha, adoption or2026."
+      ]
+    },
+    {
+      "source": "Fixed frozen-V5 accepted continuous quantity engine and causal wrapper; no source trust upgrade.",
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/accepted.csv.gz",
+      "period": "2017-01-03 through2025-12-31 (all2194sessions)",
+      "frequency": "Exact event/daily/annual schema",
+      "schema": {
+        "columns": [
+          "cell",
+          "cost_bps",
+          "identity",
+          "code",
+          "signal_date",
+          "accepted_entry_date",
+          "entry_tier",
+          "repeat_key",
+          "origin_pool",
+          "source_path",
+          "source_sha256",
+          "lifecycle_rule",
+          "repeat_ordinal",
+          "native_tier"
+        ],
+        "rows": 17091
+      },
+      "available_at_rule": "Generated after historical replay; diagnostic only. Source close/revenue M+1/11/earliest observed next open/native Exit clocks unchanged.",
+      "revision_risk": "Original source revision, entitlement, universe and availability uncertainty unchanged.",
+      "pit_status": "PIT_UNVERIFIED / PIT_PROXY_RESEARCH_ONLY",
+      "sha256_provenance": {
+        "hash_mode": "RAW_BYTES",
+        "sha256": "9a535fa8884dc144d69d0a6468da936828e70cf66db47ce1115ecb5758ff015d",
+        "definition": {
+          "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "09b1303ddd5ec2d493e2251e308fa15ee3945b25293bfe966e4a5ea9d59821a7"
+        },
+        "input_bindings": [
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "3711039314c2c01349504dcae9315e29566b61458e0a06084bff9620ee387cb0"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d"
+          },
+          {
+            "path": "CODE/research/job4_rotation_replay.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "77f75e990538b71e1addd76d6bdba6de6038ee728ec93d3f71c5b57b8f98e78e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_execution.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "54e73a586fbbecd4d91d1088d67718cf928c2680cb5e3aaca2cd993c6313f11a"
+          },
+          {
+            "path": "CODE/research/job4_rotation_feasible_band.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "907af870605f2bec9da9ecedb4a5a7beb3094263bae1672f14f66e7d3b7e23cf"
+          },
+          {
+            "path": "CODE/research/job4_rotation_extended_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "967ccf333debf43352217ee5f074ec720e64457fc9c23703b5392a59004efcb7"
+          },
+          {
+            "path": "CODE/research/job4_rotation_exit_clock.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_metrics.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "4ab9de32955d5100bc94257a27925284b4aecec1cf67e7c05171070639118829"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7"
+          },
+          {
+            "path": "tests/test_job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "bdae5c4a17ffd70f0eb03f52de99fbe69dcd251f868875b0796af66c911afe67"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "f9c5131a3bd72f4aa65db8f62b988f215a71daafa42770fac12db4cc2b710e3d"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V40/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "9991e0e1b9e3a28d5c375f7a751978cf3bf1feb2843fca1de6d01f2e88c1a5a4"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6257e5abc822788f6df5fa77c586c02a5db617d4af114510881ea63ac4fec11f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "ed9c9bbd018c56032b4f9d0babd66fd8933f1ba7cd64901eb910ec777cfe095f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "29e83bfdbb2224bfa880ca6f88b53d9297cb3363b988e442de68862b783d0ba0"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6ad84b3e5b377d5ae5edf02910317dc58b4b9e0613559e182030bac9d1aef526"
+          },
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5c533fb8fdf811711dac6dfa9e61d70e1f3a3cfe2e56a91ab46a589c82e0b8e4"
+          },
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5fa01f6987a4a1d4e0f5357fe3e8c69c26092b0331b53968219e550a8334cd0e"
+          }
+        ]
+      },
+      "known_limitations": [
+        "Fractional modeled fills, proportional assumed fees, no capacity/integer-lot/PIT certification.",
+        "0050 gross research index; suspension/tradability qualifications retained.",
+        "Hindsight contributor exclusion and strongest-year omission are diagnostics; no decision-time alpha, adoption or2026."
+      ]
+    },
+    {
+      "source": "Fixed frozen-V5 accepted continuous quantity engine and causal wrapper; no source trust upgrade.",
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/summary.csv",
+      "period": "2017-01-03 through2025-12-31 (all2194sessions)",
+      "frequency": "Exact event/daily/annual schema",
+      "schema": {
+        "columns": [
+          "cell",
+          "cost_bps",
+          "state",
+          "same_chain_cagr",
+          "terminal_wealth",
+          "mdd",
+          "fees",
+          "actions"
+        ],
+        "rows": 4
+      },
+      "available_at_rule": "Generated after historical replay; diagnostic only. Source close/revenue M+1/11/earliest observed next open/native Exit clocks unchanged.",
+      "revision_risk": "Original source revision, entitlement, universe and availability uncertainty unchanged.",
+      "pit_status": "PIT_UNVERIFIED / PIT_PROXY_RESEARCH_ONLY",
+      "sha256_provenance": {
+        "hash_mode": "RAW_BYTES",
+        "sha256": "50216791b67321c26116dee327158e03c516c8fb953a5c681d279e766547c697",
+        "definition": {
+          "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "09b1303ddd5ec2d493e2251e308fa15ee3945b25293bfe966e4a5ea9d59821a7"
+        },
+        "input_bindings": [
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "3711039314c2c01349504dcae9315e29566b61458e0a06084bff9620ee387cb0"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d"
+          },
+          {
+            "path": "CODE/research/job4_rotation_replay.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "77f75e990538b71e1addd76d6bdba6de6038ee728ec93d3f71c5b57b8f98e78e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_execution.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "54e73a586fbbecd4d91d1088d67718cf928c2680cb5e3aaca2cd993c6313f11a"
+          },
+          {
+            "path": "CODE/research/job4_rotation_feasible_band.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "907af870605f2bec9da9ecedb4a5a7beb3094263bae1672f14f66e7d3b7e23cf"
+          },
+          {
+            "path": "CODE/research/job4_rotation_extended_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "967ccf333debf43352217ee5f074ec720e64457fc9c23703b5392a59004efcb7"
+          },
+          {
+            "path": "CODE/research/job4_rotation_exit_clock.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_metrics.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "4ab9de32955d5100bc94257a27925284b4aecec1cf67e7c05171070639118829"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7"
+          },
+          {
+            "path": "tests/test_job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "bdae5c4a17ffd70f0eb03f52de99fbe69dcd251f868875b0796af66c911afe67"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "f9c5131a3bd72f4aa65db8f62b988f215a71daafa42770fac12db4cc2b710e3d"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V40/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "9991e0e1b9e3a28d5c375f7a751978cf3bf1feb2843fca1de6d01f2e88c1a5a4"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6257e5abc822788f6df5fa77c586c02a5db617d4af114510881ea63ac4fec11f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "ed9c9bbd018c56032b4f9d0babd66fd8933f1ba7cd64901eb910ec777cfe095f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "29e83bfdbb2224bfa880ca6f88b53d9297cb3363b988e442de68862b783d0ba0"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6ad84b3e5b377d5ae5edf02910317dc58b4b9e0613559e182030bac9d1aef526"
+          },
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5c533fb8fdf811711dac6dfa9e61d70e1f3a3cfe2e56a91ab46a589c82e0b8e4"
+          },
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5fa01f6987a4a1d4e0f5357fe3e8c69c26092b0331b53968219e550a8334cd0e"
+          }
+        ]
+      },
+      "known_limitations": [
+        "Fractional modeled fills, proportional assumed fees, no capacity/integer-lot/PIT certification.",
+        "0050 gross research index; suspension/tradability qualifications retained.",
+        "Hindsight contributor exclusion and strongest-year omission are diagnostics; no decision-time alpha, adoption or2026."
+      ]
+    },
+    {
+      "source": "Fixed frozen-V5 accepted continuous quantity engine and causal wrapper; no source trust upgrade.",
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/annual.csv",
+      "period": "2017-01-03 through2025-12-31 (all2194sessions)",
+      "frequency": "Exact event/daily/annual schema",
+      "schema": {
+        "columns": [
+          "cell",
+          "cost_bps",
+          "year",
+          "return_",
+          "benchmark_return",
+          "benchmark_deficit"
+        ],
+        "rows": 36
+      },
+      "available_at_rule": "Generated after historical replay; diagnostic only. Source close/revenue M+1/11/earliest observed next open/native Exit clocks unchanged.",
+      "revision_risk": "Original source revision, entitlement, universe and availability uncertainty unchanged.",
+      "pit_status": "PIT_UNVERIFIED / PIT_PROXY_RESEARCH_ONLY",
+      "sha256_provenance": {
+        "hash_mode": "RAW_BYTES",
+        "sha256": "c32d76e22746cde5cbc05867598b3e1888ec8561cf8b2f7e13e24dc3eaefe875",
+        "definition": {
+          "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "09b1303ddd5ec2d493e2251e308fa15ee3945b25293bfe966e4a5ea9d59821a7"
+        },
+        "input_bindings": [
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "3711039314c2c01349504dcae9315e29566b61458e0a06084bff9620ee387cb0"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d"
+          },
+          {
+            "path": "CODE/research/job4_rotation_replay.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "77f75e990538b71e1addd76d6bdba6de6038ee728ec93d3f71c5b57b8f98e78e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_execution.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "54e73a586fbbecd4d91d1088d67718cf928c2680cb5e3aaca2cd993c6313f11a"
+          },
+          {
+            "path": "CODE/research/job4_rotation_feasible_band.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "907af870605f2bec9da9ecedb4a5a7beb3094263bae1672f14f66e7d3b7e23cf"
+          },
+          {
+            "path": "CODE/research/job4_rotation_extended_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "967ccf333debf43352217ee5f074ec720e64457fc9c23703b5392a59004efcb7"
+          },
+          {
+            "path": "CODE/research/job4_rotation_exit_clock.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_metrics.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "4ab9de32955d5100bc94257a27925284b4aecec1cf67e7c05171070639118829"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7"
+          },
+          {
+            "path": "tests/test_job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "bdae5c4a17ffd70f0eb03f52de99fbe69dcd251f868875b0796af66c911afe67"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "f9c5131a3bd72f4aa65db8f62b988f215a71daafa42770fac12db4cc2b710e3d"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V40/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "9991e0e1b9e3a28d5c375f7a751978cf3bf1feb2843fca1de6d01f2e88c1a5a4"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6257e5abc822788f6df5fa77c586c02a5db617d4af114510881ea63ac4fec11f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "ed9c9bbd018c56032b4f9d0babd66fd8933f1ba7cd64901eb910ec777cfe095f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "29e83bfdbb2224bfa880ca6f88b53d9297cb3363b988e442de68862b783d0ba0"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6ad84b3e5b377d5ae5edf02910317dc58b4b9e0613559e182030bac9d1aef526"
+          },
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5c533fb8fdf811711dac6dfa9e61d70e1f3a3cfe2e56a91ab46a589c82e0b8e4"
+          },
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5fa01f6987a4a1d4e0f5357fe3e8c69c26092b0331b53968219e550a8334cd0e"
+          }
+        ]
+      },
+      "known_limitations": [
+        "Fractional modeled fills, proportional assumed fees, no capacity/integer-lot/PIT certification.",
+        "0050 gross research index; suspension/tradability qualifications retained.",
+        "Hindsight contributor exclusion and strongest-year omission are diagnostics; no decision-time alpha, adoption or2026."
+      ]
+    },
+    {
+      "source": "Fixed frozen-V5 accepted continuous quantity engine and causal wrapper; no source trust upgrade.",
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/promotions.csv.gz",
+      "period": "2017-01-03 through2025-12-31 (all2194sessions)",
+      "frequency": "Exact event/daily/annual schema",
+      "schema": {
+        "columns": [
+          "cell",
+          "cost_bps",
+          "lot_id",
+          "execution_date",
+          "native_lifecycle_identity",
+          "accepted_identity_preserved"
+        ],
+        "rows": 526
+      },
+      "available_at_rule": "Generated after historical replay; diagnostic only. Source close/revenue M+1/11/earliest observed next open/native Exit clocks unchanged.",
+      "revision_risk": "Original source revision, entitlement, universe and availability uncertainty unchanged.",
+      "pit_status": "PIT_UNVERIFIED / PIT_PROXY_RESEARCH_ONLY",
+      "sha256_provenance": {
+        "hash_mode": "RAW_BYTES",
+        "sha256": "3ca098162492a6d220ddd590860176e791e6c5bd20ec8a3fd8db26fd75e6aeb9",
+        "definition": {
+          "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "09b1303ddd5ec2d493e2251e308fa15ee3945b25293bfe966e4a5ea9d59821a7"
+        },
+        "input_bindings": [
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "3711039314c2c01349504dcae9315e29566b61458e0a06084bff9620ee387cb0"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d"
+          },
+          {
+            "path": "CODE/research/job4_rotation_replay.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "77f75e990538b71e1addd76d6bdba6de6038ee728ec93d3f71c5b57b8f98e78e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_execution.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "54e73a586fbbecd4d91d1088d67718cf928c2680cb5e3aaca2cd993c6313f11a"
+          },
+          {
+            "path": "CODE/research/job4_rotation_feasible_band.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "907af870605f2bec9da9ecedb4a5a7beb3094263bae1672f14f66e7d3b7e23cf"
+          },
+          {
+            "path": "CODE/research/job4_rotation_extended_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "967ccf333debf43352217ee5f074ec720e64457fc9c23703b5392a59004efcb7"
+          },
+          {
+            "path": "CODE/research/job4_rotation_exit_clock.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_metrics.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "4ab9de32955d5100bc94257a27925284b4aecec1cf67e7c05171070639118829"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7"
+          },
+          {
+            "path": "tests/test_job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "bdae5c4a17ffd70f0eb03f52de99fbe69dcd251f868875b0796af66c911afe67"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "f9c5131a3bd72f4aa65db8f62b988f215a71daafa42770fac12db4cc2b710e3d"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V40/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "9991e0e1b9e3a28d5c375f7a751978cf3bf1feb2843fca1de6d01f2e88c1a5a4"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6257e5abc822788f6df5fa77c586c02a5db617d4af114510881ea63ac4fec11f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "ed9c9bbd018c56032b4f9d0babd66fd8933f1ba7cd64901eb910ec777cfe095f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "29e83bfdbb2224bfa880ca6f88b53d9297cb3363b988e442de68862b783d0ba0"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6ad84b3e5b377d5ae5edf02910317dc58b4b9e0613559e182030bac9d1aef526"
+          },
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5c533fb8fdf811711dac6dfa9e61d70e1f3a3cfe2e56a91ab46a589c82e0b8e4"
+          },
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5fa01f6987a4a1d4e0f5357fe3e8c69c26092b0331b53968219e550a8334cd0e"
+          }
+        ]
+      },
+      "known_limitations": [
+        "Fractional modeled fills, proportional assumed fees, no capacity/integer-lot/PIT certification.",
+        "0050 gross research index; suspension/tradability qualifications retained.",
+        "Hindsight contributor exclusion and strongest-year omission are diagnostics; no decision-time alpha, adoption or2026."
+      ]
+    },
+    {
+      "source": "Fixed frozen-V5 accepted continuous quantity engine and causal wrapper; no source trust upgrade.",
+      "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/pre_seam_diagnostics.csv.gz",
+      "period": "2017-01-03 through2025-12-31 (all2194sessions)",
+      "frequency": "Exact event/daily/annual schema",
+      "schema": {
+        "columns": [
+          "cell",
+          "cost_bps",
+          "decision_date",
+          "execution_date",
+          "session",
+          "cap",
+          "nav",
+          "policy",
+          "target_signature",
+          "target_signature_unchanged",
+          "target_vector_json",
+          "effective_band_bps",
+          "compression_bypass",
+          "routine_target_rows_suppressed",
+          "suppressed_delta_notional",
+          "original_proposal_actions",
+          "final_seam_actions",
+          "original_proposal_validation_only",
+          "mandatory_events_preserved"
+        ],
+        "rows": 8772
+      },
+      "available_at_rule": "Generated after historical replay; diagnostic only. Source close/revenue M+1/11/earliest observed next open/native Exit clocks unchanged.",
+      "revision_risk": "Original source revision, entitlement, universe and availability uncertainty unchanged.",
+      "pit_status": "PIT_UNVERIFIED / PIT_PROXY_RESEARCH_ONLY",
+      "sha256_provenance": {
+        "hash_mode": "RAW_BYTES",
+        "sha256": "b6c7a78ade74660f6497a01707a1f5ca1b900613dad2939a1cd4f47e9841f96b",
+        "definition": {
+          "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "09b1303ddd5ec2d493e2251e308fa15ee3945b25293bfe966e4a5ea9d59821a7"
+        },
+        "input_bindings": [
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "3711039314c2c01349504dcae9315e29566b61458e0a06084bff9620ee387cb0"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d"
+          },
+          {
+            "path": "CODE/research/job4_rotation_replay.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "77f75e990538b71e1addd76d6bdba6de6038ee728ec93d3f71c5b57b8f98e78e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_execution.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "54e73a586fbbecd4d91d1088d67718cf928c2680cb5e3aaca2cd993c6313f11a"
+          },
+          {
+            "path": "CODE/research/job4_rotation_feasible_band.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "907af870605f2bec9da9ecedb4a5a7beb3094263bae1672f14f66e7d3b7e23cf"
+          },
+          {
+            "path": "CODE/research/job4_rotation_extended_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "967ccf333debf43352217ee5f074ec720e64457fc9c23703b5392a59004efcb7"
+          },
+          {
+            "path": "CODE/research/job4_rotation_exit_clock.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e"
+          },
+          {
+            "path": "CODE/research/job4_rotation_metrics.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "4ab9de32955d5100bc94257a27925284b4aecec1cf67e7c05171070639118829"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054"
+          },
+          {
+            "path": "CODE/research/job45_execution_compression_study.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7"
+          },
+          {
+            "path": "tests/test_job45_execution_compression.py",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "bdae5c4a17ffd70f0eb03f52de99fbe69dcd251f868875b0796af66c911afe67"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "f9c5131a3bd72f4aa65db8f62b988f215a71daafa42770fac12db4cc2b710e3d"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V40/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "9991e0e1b9e3a28d5c375f7a751978cf3bf1feb2843fca1de6d01f2e88c1a5a4"
+          },
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6257e5abc822788f6df5fa77c586c02a5db617d4af114510881ea63ac4fec11f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "ed9c9bbd018c56032b4f9d0babd66fd8933f1ba7cd64901eb910ec777cfe095f"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "29e83bfdbb2224bfa880ca6f88b53d9297cb3363b988e442de68862b783d0ba0"
+          },
+          {
+            "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-comparison.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "6ad84b3e5b377d5ae5edf02910317dc58b4b9e0613559e182030bac9d1aef526"
+          },
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5c533fb8fdf811711dac6dfa9e61d70e1f3a3cfe2e56a91ab46a589c82e0b8e4"
+          },
+          {
+            "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion-protocol.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "5fa01f6987a4a1d4e0f5357fe3e8c69c26092b0331b53968219e550a8334cd0e"
+          }
+        ]
+      },
+      "known_limitations": [
+        "Fractional modeled fills, proportional assumed fees, no capacity/integer-lot/PIT certification.",
+        "0050 gross research index; suspension/tradability qualifications retained.",
+        "Hindsight contributor exclusion and strongest-year omission are diagnostics; no decision-time alpha, adoption or2026."
+      ]
+    }
+  ],
+  "data_manual_check": {
+    "id": "source_inventory_pit_and_rebuild",
+    "status": "PASS",
+    "exact_raw_artifacts": 8,
+    "definition": {
+      "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "09b1303ddd5ec2d493e2251e308fa15ee3945b25293bfe966e4a5ea9d59821a7"
+    },
+    "source_qualification_unchanged": true,
+    "rebuild_recipe": "Exact retained protocol and accepted entrypoint, original9part book/native/fixedG manifests; only separately planned justified retry. No repeated numerical derivation."
+  },
+  "fixed_candidate_full_performance_check": {
+    "id": "fixed_candidate_full_performance",
+    "status": "COMPONENT_ACCOUNTING_PASS",
+    "observations": [
+      {
+        "candidate_id": "JOB45_FIXED_V5::MINIMUM_DELTA_150::V1",
+        "cost_bps": 5.0,
+        "cagr": 0.6305991189474867,
+        "wealth": 81493848.94260015,
+        "actions": 17400,
+        "mdd": -0.3044458066022947,
+        "fees": 3725503.5797604285,
+        "normalized_turnover": 47.56246551722658,
+        "actual_removal_replay": false
+      },
+      {
+        "candidate_id": "JOB45_FIXED_V5::MINIMUM_DELTA_150::V1",
+        "cost_bps": 25.0,
+        "cagr": 0.48967732060163893,
+        "wealth": 36126829.846706815,
+        "actions": 17508,
+        "mdd": -0.3431033533517459,
+        "fees": 10056250.5030321,
+        "normalized_turnover": 46.99831492048052,
+        "actual_removal_replay": false
+      },
+      {
+        "candidate_id": "JOB45_FIXED_V5::ROUTINE_COOLDOWN_2::V1",
+        "cost_bps": 5.0,
+        "cagr": 0.6352411750051268,
+        "wealth": 83605784.48279126,
+        "actions": 19597,
+        "mdd": -0.2821809185632205,
+        "fees": 3881298.8003155263,
+        "normalized_turnover": 47.2136347048702,
+        "actual_removal_replay": false
+      },
+      {
+        "candidate_id": "JOB45_FIXED_V5::ROUTINE_COOLDOWN_2::V1",
+        "cost_bps": 25.0,
+        "cagr": 0.49521379689433376,
+        "wealth": 37353359.0211375,
+        "actions": 19567,
+        "mdd": -0.3161999171964047,
+        "fees": 10493707.043487849,
+        "normalized_turnover": 46.67675019531981,
+        "actual_removal_replay": false
+      }
+    ],
+    "fullcalendar": true,
+    "zero_cash_injections": true,
+    "exact_annual_carries": 8,
+    "holdings_limit": 15,
+    "adoption": false,
+    "independent_economic_acceptance_pending": true
+  }
+}
