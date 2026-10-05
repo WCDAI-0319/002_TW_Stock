@@ -1,10 +1,10 @@
-status: COMPLETE
-task_id: GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005
+status: READY
+task_id: GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 7e77f80d94b1b757a1452b9a873c2cee0ac0bd8f
-dispatch_parent_commit: 88bedd87cc5dab9dc1c521bd9137f9eba5293441
+dispatch_base_commit: 90515ef60703e0962ee3c38c40514a3a178b9f45
+dispatch_parent_commit: 5beafa3b6f649ceab26dbe98f43ad586f70ffb84
 mainline_job: JOB4
 reopen_from_job: JOB4
 reopen_job: JOB4
@@ -13,64 +13,57 @@ job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
 execution_scope: ROADMAP_JOB
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: GOVPREJ45FIX1
-ingress: DATA/Download/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.md
+terminal_status_sync_token: GOVMULTIAG1
+ingress: DATA/Download/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.md
 intent_schema: EXECUTION_INTENT_V1
 recommended_level: LEVEL_4
 recommended_runtime_display: GPT-6.1 Sol / XHigh
 recommended_profile: SOL_XHIGH
-recommended_profile_reason: cross-cutting governance seam simplification; LEVEL_4 is the task ceiling/default and child work must down-route when lawful
+recommended_profile_reason: cross-layer orchestration regression repair; LEVEL_4 is the ceiling/default while lawful child work must route to lower levels
 execution_profile: SOL_XHIGH
 runtime_model: gpt-6.1-sol
 runtime_reasoning_effort: xhigh
 executor_thread_id: 01a106b4-ac34-7aa0-92ac-d4b9d4388910
 execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
 
-# Pre-Job4.5 governance repair thin intent
+# Multi-Agent reuse/conformance regression repair
 
-The exact user requirements are captured in the task-bound ingress. Execution
-Planner owns decomposition, exact mutation scope, child Skills, reuse, validation
-ordering and per-unit runtime. This is one governance task, not a new framework.
+The exact user requirements and inherited JOB53 behavior are bound in the task ingress.
+Execution Planner owns decomposition and implementation HOW inside this envelope.
+Do not open Job4.5 research.
 
 ```execution-intent
 {
-  "goal": "Simplify and repair the existing TW_Stock governance/execution seams so the next research phase can run without the Job4 round's terminal, Planner/grant, Jev and AI-routing overdo, then perform bounded logical cleanup and stop at the explicit Job4 -> Job4.5 user decision gate.",
+  "goal": "Restore the existing JOB53 reuse-first Multi-Agent orchestration behavior in Execution Planner and add executable cross-layer governance conformance checks so policy/implementation regressions cannot silently pass.",
   "priorities": [
-    "Repair existing Execution Planner/router/lifecycle/finalizer seams instead of adding a parallel governance system.",
-    "Preserve every scientific correctness guard while removing administrative transport friction and repeated user-Go repairs.",
-    "Make current-state ownership and terminal closure one-shot, concise and machine-verifiable.",
-    "Make Jev advisory and make per-unit AI routing observable and actually usable below the whole-task ceiling.",
-    "Use one canonical artifact per logical object and perform only safe logical cleanup at this natural Job4 terminal node.",
-    "Finish governance validation before any Job4.5 research or transition action."
+    "Reuse existing canonical JOB53 policy and existing router/child/runtime seams; do not create a parallel framework.",
+    "Restore real decomposition/reuse/new-agent/parallel-wave behavior while preserving the single canonical writer.",
+    "Prevent agent explosion by maximizing same-lineage/domain handle reuse and forbidding stage/fold/Candidate/substep fan-out.",
+    "Make AI-level routing operational through actual child runtime receipts rather than recommendation metadata only.",
+    "Find and classify other direct policy-to-implementation contradictions introduced by recent governance changes, repairing only confirmed in-scope regressions."
   ],
   "hard_boundaries": [
-    "Do not start Job4.5 research, Candidate search, replay or strategy optimization.",
-    "Do not transition Job4 -> Job4.5; that decision is reserved for a fresh explicit user command after this task is validated.",
-    "Do not alter scientific research conclusions, KPIs, 2017-2025 measured results, causal Exit timing, G semantics, wallet/accounting semantics, <=15 holdings, PIT truth labels or 2026 sealing.",
-    "Do not Freeze, promote to production, open Job5/Job6 or access 2026 outcomes.",
-    "Do not add a second Planner, checker, controller, maintenance Skill, governance stack or duplicate canonical document.",
-    "Do not reset retry budgets or bypass exact task/input/base/writer identity.",
-    "Do not rewrite Git history, delete refs, delete unique evidence or perform destructive physical pack slimming in this task.",
-    "Jev is advisory only and cannot create legality, waive deterministic gates or grant a reserved action.",
-    "Logical cleanup must preserve final results, lineage, restore/rebuild classification and unique evidence.",
-    "Single-writer and exact-SHA CI plus matching ACK remain terminal requirements."
+    "Do not start Job4.5 research or transition Job4 to Job4.5.",
+    "Do not alter strategy/model/data/scientific semantics, historical results, PIT labels, G semantics, Exit timing, wallet/accounting, holdings limits or 2026 sealing.",
+    "Do not create a second Planner, coordinator, checker framework, persistent global agent registry, watcher or daemon.",
+    "Do not allow child agents to replace the canonical repository writer for mutation.",
+    "Do not authorize agent creation for stage, fold, Candidate or small-substep changes inside the same lineage/domain.",
+    "Do not permit recursive child-to-child cascade spawning.",
+    "Do not weaken exact identity, bounded retry, source/hash lineage, manual-only runtime gates, exact-SHA CI or matching ACK.",
+    "Do not rewrite Git history/refs or delete unique evidence."
   ],
   "acceptance": [
-    "G0: terminal ACK/current-state synchronization is deterministic and regression-tested; stale active_task/current-status pre-ACK state cannot survive successful terminal closure.",
-    "G1: ordinary research Candidate lifecycle is lightweight while promoted/material architecture survivors retain full lifecycle integrity.",
-    "G2: Planner can append newly discovered lawful child work within the original intent envelope without a fresh user grant, while exact scope/retry/reserved gates remain fail-closed.",
-    "G3: bounded same-lock deterministic repair can self-repair/verify/continue without repeated user Go when all preauthorization conditions hold, and negative cases still stop.",
-    "G4: user grant, immutable authority base, canonical current plan and historical plan evidence are cleanly separated and successor proof preserves the consumption chain.",
-    "G5: definition/evidence/disposition/current-composition ownership roles are explicit and audited with hash/lineage/transaction consistency.",
-    "G6-G8: Unit/Milestone/Terminal validation layers, transitive terminal dependency closure and sealed-receipt terminal consumption prevent both early terminal-cost overdo and late sparse/dependency rediscovery.",
-    "G9: Jev is optional advisory with deterministic skip and authorized independent-review fallback; unavailability is nonblocking and not repeatedly logged as pseudo-work.",
-    "G10: per-unit recommended and actual model/effort are recorded, lower levels are used where lawful, escalation is justified, runtime/tokens are recorded when available, and a unjustified 100%-XHigh run fails routing validation.",
-    "G11: CURRENT_STATUS contains only current truth, blocker/boundary/next gate and exact cold pointers; historical checkpoint narrative is not duplicated there.",
-    "G12-G14: logical cleanup/retention classification is applied under Single Canonical Artifact Rule; only safe authorized cleanup executes; physical Git history/pack slimming is measurement-only and remains a separate conditional decision.",
-    "OPEN_PROBLEMS is reconciled to DO_NOW / CONDITIONAL / DEFER dispositions without turning deferred backlog into current execution authority.",
-    "Existing governance/responsibility/model/research regression suites pass with added focused positive/negative coverage for every repaired seam.",
-    "Final exact-main-SHA governance CI passes and the matching COMPLETE ACK retires task transport.",
-    "Terminal state returns to an explicit user gate for Job4 -> Job4.5; no Job4.5 research has started."
+    "Planner-level behavior reuses an available trustworthy same-lineage/domain handle before replacement and proves it with positive and negative tests.",
+    "When reuse is unavailable, replacement requires an existing permitted new-agent reason and exact compact baton; same-domain fan-out does not create one agent per unit.",
+    "The unit dependency graph produces lawful execution waves: independent non-overlapping work may run in parallel while dependencies/shared-state/shared-write work remains serial.",
+    "Canonical mutation remains single-writer; child agents are limited to lawful delegated work and validated structured results return to the coordinator for integration.",
+    "Actual child runtime receipts bind parent provenance, actual model/effort and routed profile; eligible lower-tier work is demonstrably executed below the whole-task ceiling when lawful.",
+    "A synthetic anti-explosion regression demonstrates large same-domain unit counts do not cause large new-agent counts.",
+    "Existing router/child-contract/runtime mechanisms are reused; no duplicate orchestration framework or global agent registry is added.",
+    "An existing governance/routing audit is extended with executable policy-to-implementation conformance checks and its negative fixture catches the pre-patch hard-coded-parent behavior.",
+    "The conformance sweep classifies other recent governance policy/implementation seams PASS, DIRECT_REGRESSION_REPAIR or BACKLOG_ONLY, with exact evidence and no unrelated scope expansion.",
+    "Existing critical governance and scientific guards pass, followed by exact-main-SHA governance CI and matching COMPLETE ACK.",
+    "Task terminal returns to the user; Job4 remains the mainline and Job4.5 research remains unopened."
   ],
   "reserved_decisions": [
     "JOB4_TO_JOB4_5_TRANSITION",
@@ -85,20 +78,22 @@ ordering and per-unit runtime. This is one governance task, not a new framework.
     "HARD_GUARD_RELAXATION",
     "HISTORY_REWRITE",
     "REF_DELETE",
-    "UNIQUE_EVIDENCE_DELETE",
-    "DESTRUCTIVE_PHYSICAL_SLIMMING"
+    "UNIQUE_EVIDENCE_DELETE"
   ],
   "authority_envelope": {
     "paths": [
-      "README.md",
-      "CENTRAL/**",
-      "SKILLS/**",
-      "tools/**",
+      "CENTRAL/WORKSPACE_POLICY.md",
+      "CENTRAL/SKILL_ROUTING_POLICY.json",
+      "CENTRAL/OPEN_PROBLEMS.md",
+      "SKILLS/execution-planner/SKILL.md",
+      "tools/execution_planner.py",
+      "tools/work_unit_router.py",
+      "tools/gov_ai_routing_audit.py",
+      "tools/workflow_policy_projection.py",
+      "tools/runtime_levels.py",
+      "tools/host_execution_evidence.py",
       "tests/**",
-      ".github/**",
-      "TEMPORARY/**",
-      "DATA/derived/**",
-      "HISTORY/backup/**",
+      ".github/workflows/governance.yml",
       "RESULTS/**"
     ],
     "actions": [
@@ -107,15 +102,14 @@ ordering and per-unit runtime. This is one governance task, not a new framework.
     ]
   },
   "dynamic_branches": {
-    "GOVERNANCE_CORE": {
+    "ORCHESTRATION_REPAIR": {
       "paths": [
-        "README.md",
-        "CENTRAL/**",
-        "SKILLS/**",
-        "tools/**",
-        "tests/**",
-        ".github/**",
-        "RESULTS/**"
+        "SKILLS/execution-planner/SKILL.md",
+        "tools/execution_planner.py",
+        "tools/work_unit_router.py",
+        "tools/runtime_levels.py",
+        "tools/host_execution_evidence.py",
+        "tests/**"
       ],
       "actions": [
         "GOVERNANCE_SEMANTICS",
@@ -123,25 +117,27 @@ ordering and per-unit runtime. This is one governance task, not a new framework.
       ],
       "task_type": "governance_repair"
     },
-    "LOGICAL_CLEANUP": {
+    "CONFORMANCE_AUDIT": {
       "paths": [
-        "TEMPORARY/**",
-        "DATA/derived/**",
-        "HISTORY/backup/**",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/OPEN_PROBLEMS.md",
+        "tools/gov_ai_routing_audit.py",
+        "tools/workflow_policy_projection.py",
+        "tests/**",
         "RESULTS/**"
       ],
       "actions": [
-        "GOVERNANCE_SEMANTICS"
+        "GOVERNANCE_SEMANTICS",
+        "MODEL_VALIDATE"
       ],
-      "task_type": "repository_cleanup"
+      "task_type": "governance_audit"
     },
     "GOVERNANCE_VALIDATION": {
       "paths": [
-        "CENTRAL/**",
-        "SKILLS/**",
         "tools/**",
         "tests/**",
-        ".github/**",
+        ".github/workflows/governance.yml",
         "RESULTS/**"
       ],
       "actions": [
