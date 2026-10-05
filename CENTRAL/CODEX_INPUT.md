@@ -1,4 +1,4 @@
-status: READY
+status: COMPLETE
 task_id: GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
