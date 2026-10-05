@@ -1,0 +1,494 @@
+{
+  "task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+  "unit_id": "R0_R2_INVENTORY_ATTRIBUTION",
+  "records": [
+    {
+      "source_identity": "ACTION_ATTRIBUTION::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+      "requires_model_version": false,
+      "exact_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+      "source_report": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+      "cost_bps": 10,
+      "sessions": 2194,
+      "actions": 22229,
+      "lot_or_quantity_event_rows": 22305,
+      "raw_event_reason_counts": {
+        "NEW_ENTRY": 2242,
+        "RANK_DEMOTION_REDUCE": 4456,
+        "ADD": 7934,
+        "G_REDUCTION": 6060,
+        "EXIT": 325,
+        "REPLACEMENT": 1288
+      },
+      "formal_order_reason_counts": {
+        "NEW_ENTRY": 2242,
+        "RANK_DEMOTION_REDUCE": 4456,
+        "ADD": 7934,
+        "G_REDUCTION": 6060,
+        "EXIT": 249,
+        "REPLACEMENT": 1288
+      },
+      "action_definition": "Native EXIT accepted-lot rows grouped by execution_date/code/direction; quantity-seam orders remain separate. Reconciles exact inherited daily action_count, without dropping lot events, fees or turnover.",
+      "reason_notional": {
+        "NEW_ENTRY": 1783491918.887717,
+        "RANK_DEMOTION_REDUCE": 491763548.3598206,
+        "ADD": 1935828973.5487003,
+        "G_REDUCTION": 2000523158.0260127,
+        "EXIT": 87265053.57124177,
+        "REPLACEMENT": 1146212899.4288368
+      },
+      "reason_fees": {
+        "NEW_ENTRY": 1783491.9188877118,
+        "RANK_DEMOTION_REDUCE": 491763.54835981986,
+        "ADD": 1935828.9735487015,
+        "G_REDUCTION": 2000523.1580260117,
+        "EXIT": 87265.05357124176,
+        "REPLACEMENT": 1146212.8994288372
+      },
+      "causal_fact_counts_nonexclusive": {
+        "MOMENTUM_STRENGTH_ADD": 4935,
+        "I_CONFIRMATION_ADD": 502,
+        "RANK_PROMOTION_ADD": 4440,
+        "TARGET_DELTA_ADD__NO_NEW_OBSERVED_FACT": 1152,
+        "G_RECOVERY_ADD": 3565,
+        "NEW_SIGNAL_ADD": 6052,
+        "CAPITAL_RELEASE_ADD": 105
+      },
+      "routing_cause_counts": {
+        "NONE": 21751,
+        "ACTIVATION_DAILY_QUALITY_EXIT": 357,
+        "ACTIVATION_SURRENDER_TO_MAIN": 74,
+        "ACTIVATION_PROMOTION_TO_MAIN": 47
+      },
+      "replacement_action_count": 1288,
+      "same_session_buy_sell_code_groups": 9,
+      "near_repeat_code_session_gaps": {
+        "1": 15723,
+        "2": 2807,
+        "3": 915,
+        "4": 352,
+        "5": 142
+      },
+      "near_repeat_role": "Diagnostic code-level groups; not proof of unchanged target or avoidable accepted-lot lifecycle.",
+      "unchanged_target_identifiability": "UNAVAILABLE_IN_RETAINED_LEDGER; exact pre-seam target instrumentation required.",
+      "reconciled_to_original_action_fee_turnover_totals": true,
+      "same_session_direction_definition": "For this diagnostic only, native EXIT has effective direction SELL. Count execution_date/code groups containing both BUY and SELL. Preserve raw directions, phase actions and all accepted-lot events.",
+      "same_session_buy_sell_groups_include_mandatory_native_exit": 9,
+      "routine_only_buy_sell_conflicts": 0,
+      "routine_duplicate_code_date_orders": 0,
+      "conflict_netting_disposition": "NO_ELIGIBLE_ROUTINE_CONFLICT_OBSERVED; native lifecycle Exit cannot be erased."
+    },
+    {
+      "source_identity": "ACTION_ATTRIBUTION::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_V2",
+      "requires_model_version": false,
+      "exact_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_V2",
+      "source_report": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+      "cost_bps": 10,
+      "sessions": 2194,
+      "actions": 28914,
+      "lot_or_quantity_event_rows": 29004,
+      "raw_event_reason_counts": {
+        "NEW_ENTRY": 2242,
+        "RANK_DEMOTION_REDUCE": 5471,
+        "ADD": 12152,
+        "G_REDUCTION": 7711,
+        "EXIT": 340,
+        "REPLACEMENT": 1088
+      },
+      "formal_order_reason_counts": {
+        "NEW_ENTRY": 2242,
+        "RANK_DEMOTION_REDUCE": 5471,
+        "ADD": 12152,
+        "G_REDUCTION": 7711,
+        "EXIT": 250,
+        "REPLACEMENT": 1088
+      },
+      "action_definition": "Native EXIT accepted-lot rows grouped by execution_date/code/direction; quantity-seam orders remain separate. Reconciles exact inherited daily action_count, without dropping lot events, fees or turnover.",
+      "reason_notional": {
+        "NEW_ENTRY": 1787652131.513941,
+        "RANK_DEMOTION_REDUCE": 478863856.03629696,
+        "ADD": 1990941384.5995507,
+        "G_REDUCTION": 2263535685.2434916,
+        "EXIT": 87733153.14633305,
+        "REPLACEMENT": 955022241.6892756
+      },
+      "reason_fees": {
+        "NEW_ENTRY": 1787652.1315139416,
+        "RANK_DEMOTION_REDUCE": 478863.8560362972,
+        "ADD": 1990941.3845995476,
+        "G_REDUCTION": 2263535.6852434925,
+        "EXIT": 87733.15314633305,
+        "REPLACEMENT": 955022.241689277
+      },
+      "causal_fact_counts_nonexclusive": {
+        "MOMENTUM_STRENGTH_ADD": 6630,
+        "I_CONFIRMATION_ADD": 502,
+        "RANK_PROMOTION_ADD": 5809,
+        "TARGET_DELTA_ADD__NO_NEW_OBSERVED_FACT": 2092,
+        "G_RECOVERY_ADD": 3574,
+        "NEW_SIGNAL_ADD": 8344,
+        "CAPITAL_RELEASE_ADD": 122
+      },
+      "routing_cause_counts": {
+        "NONE": 28433,
+        "ACTIVATION_DAILY_QUALITY_EXIT": 357,
+        "ACTIVATION_SURRENDER_TO_MAIN": 74,
+        "ACTIVATION_PROMOTION_TO_MAIN": 50
+      },
+      "replacement_action_count": 1088,
+      "same_session_buy_sell_code_groups": 9,
+      "near_repeat_code_session_gaps": {
+        "1": 26654,
+        "2": 38,
+        "4": 8,
+        "3": 7,
+        "5": 8
+      },
+      "near_repeat_role": "Diagnostic code-level groups; not proof of unchanged target or avoidable accepted-lot lifecycle.",
+      "unchanged_target_identifiability": "UNAVAILABLE_IN_RETAINED_LEDGER; exact pre-seam target instrumentation required.",
+      "reconciled_to_original_action_fee_turnover_totals": true,
+      "same_session_direction_definition": "For this diagnostic only, native EXIT has effective direction SELL. Count execution_date/code groups containing both BUY and SELL. Preserve raw directions, phase actions and all accepted-lot events.",
+      "same_session_buy_sell_groups_include_mandatory_native_exit": 9,
+      "routine_only_buy_sell_conflicts": 0,
+      "routine_duplicate_code_date_orders": 0,
+      "conflict_netting_disposition": "NO_ELIGIBLE_ROUTINE_CONFLICT_OBSERVED; native lifecycle Exit cannot be erased."
+    },
+    {
+      "source_identity": "ACTION_ATTRIBUTION::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M70_I_B50_V1::G_FEASIBLE_V3",
+      "requires_model_version": false,
+      "exact_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M70_I_B50_V1::G_FEASIBLE_V3",
+      "source_report": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+      "cost_bps": 10,
+      "sessions": 2194,
+      "actions": 19397,
+      "lot_or_quantity_event_rows": 19466,
+      "raw_event_reason_counts": {
+        "NEW_ENTRY": 2242,
+        "RANK_DEMOTION_REDUCE": 3515,
+        "ADD": 6469,
+        "G_REDUCTION": 5579,
+        "EXIT": 316,
+        "REPLACEMENT": 1345
+      },
+      "formal_order_reason_counts": {
+        "NEW_ENTRY": 2242,
+        "RANK_DEMOTION_REDUCE": 3515,
+        "ADD": 6469,
+        "G_REDUCTION": 5579,
+        "EXIT": 247,
+        "REPLACEMENT": 1345
+      },
+      "action_definition": "Native EXIT accepted-lot rows grouped by execution_date/code/direction; quantity-seam orders remain separate. Reconciles exact inherited daily action_count, without dropping lot events, fees or turnover.",
+      "reason_notional": {
+        "NEW_ENTRY": 1765016902.2572024,
+        "RANK_DEMOTION_REDUCE": 465342825.9364354,
+        "ADD": 1855911010.9592545,
+        "G_REDUCTION": 1868709082.1715539,
+        "EXIT": 87115890.62360577,
+        "REPLACEMENT": 1206007326.6262717
+      },
+      "reason_fees": {
+        "NEW_ENTRY": 1765016.9022572036,
+        "RANK_DEMOTION_REDUCE": 465342.825936436,
+        "ADD": 1855911.0109592509,
+        "G_REDUCTION": 1868709.0821715547,
+        "EXIT": 87115.89062360575,
+        "REPLACEMENT": 1206007.3266262691
+      },
+      "causal_fact_counts_nonexclusive": {
+        "MOMENTUM_STRENGTH_ADD": 4318,
+        "I_CONFIRMATION_ADD": 502,
+        "RANK_PROMOTION_ADD": 3974,
+        "TARGET_DELTA_ADD__NO_NEW_OBSERVED_FACT": 836,
+        "G_RECOVERY_ADD": 3546,
+        "NEW_SIGNAL_ADD": 5289,
+        "CAPITAL_RELEASE_ADD": 79
+      },
+      "routing_cause_counts": {
+        "NONE": 18921,
+        "ACTIVATION_DAILY_QUALITY_EXIT": 357,
+        "ACTIVATION_SURRENDER_TO_MAIN": 74,
+        "ACTIVATION_PROMOTION_TO_MAIN": 45
+      },
+      "replacement_action_count": 1345,
+      "same_session_buy_sell_code_groups": 7,
+      "near_repeat_code_session_gaps": {
+        "1": 12221,
+        "2": 2721,
+        "3": 1086,
+        "4": 562,
+        "5": 326
+      },
+      "near_repeat_role": "Diagnostic code-level groups; not proof of unchanged target or avoidable accepted-lot lifecycle.",
+      "unchanged_target_identifiability": "UNAVAILABLE_IN_RETAINED_LEDGER; exact pre-seam target instrumentation required.",
+      "reconciled_to_original_action_fee_turnover_totals": true,
+      "same_session_direction_definition": "For this diagnostic only, native EXIT has effective direction SELL. Count execution_date/code groups containing both BUY and SELL. Preserve raw directions, phase actions and all accepted-lot events.",
+      "same_session_buy_sell_groups_include_mandatory_native_exit": 7,
+      "routine_only_buy_sell_conflicts": 0,
+      "routine_duplicate_code_date_orders": 0,
+      "conflict_netting_disposition": "NO_ELIGIBLE_ROUTINE_CONFLICT_OBSERVED; native lifecycle Exit cannot be erased."
+    },
+    {
+      "source_identity": "ACTION_ATTRIBUTION::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_OFF_V2",
+      "requires_model_version": false,
+      "exact_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_OFF_V2",
+      "source_report": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+      "cost_bps": 10,
+      "sessions": 2194,
+      "actions": 8950,
+      "lot_or_quantity_event_rows": 9148,
+      "raw_event_reason_counts": {
+        "NEW_ENTRY": 536,
+        "ADD": 4339,
+        "RANK_DEMOTION_REDUCE": 1390,
+        "EXIT": 240,
+        "REPLACEMENT": 246,
+        "G_REDUCTION": 2397
+      },
+      "formal_order_reason_counts": {
+        "NEW_ENTRY": 536,
+        "ADD": 4339,
+        "RANK_DEMOTION_REDUCE": 1390,
+        "EXIT": 42,
+        "REPLACEMENT": 246,
+        "G_REDUCTION": 2397
+      },
+      "action_definition": "Native EXIT accepted-lot rows grouped by execution_date/code/direction; quantity-seam orders remain separate. Reconciles exact inherited daily action_count, without dropping lot events, fees or turnover.",
+      "reason_notional": {
+        "NEW_ENTRY": 136364320.5223054,
+        "ADD": 456791936.3322259,
+        "RANK_DEMOTION_REDUCE": 145209176.53824437,
+        "EXIT": 13367292.786734162,
+        "REPLACEMENT": 97603420.59208815,
+        "G_REDUCTION": 337162824.6554851
+      },
+      "reason_fees": {
+        "NEW_ENTRY": 136364.32052230553,
+        "ADD": 456791.93633222656,
+        "RANK_DEMOTION_REDUCE": 145209.17653824453,
+        "EXIT": 13367.292786734164,
+        "REPLACEMENT": 97603.42059208818,
+        "G_REDUCTION": 337162.82465548493
+      },
+      "causal_fact_counts_nonexclusive": {
+        "NEW_SIGNAL_ADD": 2752,
+        "G_RECOVERY_ADD": 1276,
+        "RANK_PROMOTION_ADD": 1914,
+        "MOMENTUM_STRENGTH_ADD": 2328,
+        "TARGET_DELTA_ADD__NO_NEW_OBSERVED_FACT": 600,
+        "CAPITAL_RELEASE_ADD": 67,
+        "I_CONFIRMATION_ADD": 12
+      },
+      "routing_cause_counts": {
+        "NONE": 8950
+      },
+      "replacement_action_count": 246,
+      "same_session_buy_sell_code_groups": 17,
+      "near_repeat_code_session_gaps": {
+        "1": 8362,
+        "2": 24,
+        "3": 2,
+        "5": 2,
+        "4": 1
+      },
+      "near_repeat_role": "Diagnostic code-level groups; not proof of unchanged target or avoidable accepted-lot lifecycle.",
+      "unchanged_target_identifiability": "UNAVAILABLE_IN_RETAINED_LEDGER; exact pre-seam target instrumentation required.",
+      "reconciled_to_original_action_fee_turnover_totals": true,
+      "same_session_direction_definition": "For this diagnostic only, native EXIT has effective direction SELL. Count execution_date/code groups containing both BUY and SELL. Preserve raw directions, phase actions and all accepted-lot events.",
+      "same_session_buy_sell_groups_include_mandatory_native_exit": 17,
+      "routine_only_buy_sell_conflicts": 0,
+      "routine_duplicate_code_date_orders": 0,
+      "conflict_netting_disposition": "NO_ELIGIBLE_ROUTINE_CONFLICT_OBSERVED; native lifecycle Exit cannot be erased."
+    },
+    {
+      "source_identity": "ACTION_ATTRIBUTION::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B25_V2::G_FEASIBLE_V3",
+      "requires_model_version": false,
+      "exact_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B25_V2::G_FEASIBLE_V3",
+      "source_report": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+      "cost_bps": 10,
+      "sessions": 2194,
+      "actions": 19044,
+      "lot_or_quantity_event_rows": 19217,
+      "raw_event_reason_counts": {
+        "NEW_ENTRY": 1687,
+        "RANK_DEMOTION_REDUCE": 4009,
+        "ADD": 6923,
+        "REPLACEMENT": 1038,
+        "EXIT": 216,
+        "G_REDUCTION": 5344
+      },
+      "formal_order_reason_counts": {
+        "NEW_ENTRY": 1687,
+        "RANK_DEMOTION_REDUCE": 4009,
+        "ADD": 6923,
+        "REPLACEMENT": 1038,
+        "EXIT": 43,
+        "G_REDUCTION": 5344
+      },
+      "action_definition": "Native EXIT accepted-lot rows grouped by execution_date/code/direction; quantity-seam orders remain separate. Reconciles exact inherited daily action_count, without dropping lot events, fees or turnover.",
+      "reason_notional": {
+        "NEW_ENTRY": 360046951.8567444,
+        "RANK_DEMOTION_REDUCE": 147211049.7729773,
+        "ADD": 481550498.47463745,
+        "REPLACEMENT": 232665909.81485307,
+        "EXIT": 14658070.89454856,
+        "G_REDUCTION": 447768274.6406674
+      },
+      "reason_fees": {
+        "NEW_ENTRY": 360046.9518567449,
+        "RANK_DEMOTION_REDUCE": 147211.0497729771,
+        "ADD": 481550.49847463664,
+        "REPLACEMENT": 232665.9098148531,
+        "EXIT": 14658.07089454856,
+        "G_REDUCTION": 447768.2746406677
+      },
+      "causal_fact_counts_nonexclusive": {
+        "NEW_SIGNAL_ADD": 6042,
+        "G_RECOVERY_ADD": 3172,
+        "MOMENTUM_STRENGTH_ADD": 4209,
+        "RANK_PROMOTION_ADD": 3780,
+        "CAPITAL_RELEASE_ADD": 140,
+        "TARGET_DELTA_ADD__NO_NEW_OBSERVED_FACT": 526,
+        "I_CONFIRMATION_ADD": 405
+      },
+      "routing_cause_counts": {
+        "NONE": 19044
+      },
+      "replacement_action_count": 1038,
+      "same_session_buy_sell_code_groups": 16,
+      "near_repeat_code_session_gaps": {
+        "2": 2362,
+        "1": 13949,
+        "3": 677,
+        "4": 252,
+        "5": 78
+      },
+      "near_repeat_role": "Diagnostic code-level groups; not proof of unchanged target or avoidable accepted-lot lifecycle.",
+      "unchanged_target_identifiability": "UNAVAILABLE_IN_RETAINED_LEDGER; exact pre-seam target instrumentation required.",
+      "reconciled_to_original_action_fee_turnover_totals": true,
+      "same_session_direction_definition": "For this diagnostic only, native EXIT has effective direction SELL. Count execution_date/code groups containing both BUY and SELL. Preserve raw directions, phase actions and all accepted-lot events.",
+      "same_session_buy_sell_groups_include_mandatory_native_exit": 16,
+      "routine_only_buy_sell_conflicts": 0,
+      "routine_duplicate_code_date_orders": 0,
+      "conflict_netting_disposition": "NO_ELIGIBLE_ROUTINE_CONFLICT_OBSERVED; native lifecycle Exit cannot be erased."
+    }
+  ],
+  "candidate_formation_count": 0,
+  "baseline_change_count": 0,
+  "uses_2026_outcomes": false,
+  "science_replays": 0,
+  "cause_x_lever_matrix": [
+    {
+      "cause": "MANDATORY_NATIVE_EXIT_OR_G_REDUCTION",
+      "levers": [
+        "NONE_SUPPRESSIBLE"
+      ],
+      "boundary": "Preserve accepted-lot close clock and hard G/RED reductions."
+    },
+    {
+      "cause": "NEW_ENTRY_REFILL_SEED",
+      "levers": [
+        "minimum_delta_notional",
+        "refill_batching_delay",
+        "near_repeat_suppression"
+      ],
+      "boundary": "Timing only; alpha rankings/eligibility and accepted-lot provenance fixed."
+    },
+    {
+      "cause": "ROUTINE_RERANK_ADD_REDUCE",
+      "levers": [
+        "minimum_delta_notional",
+        "rerank_persistence",
+        "minimum_rank_improvement",
+        "near_repeat_suppression",
+        "unchanged_target_suppression"
+      ],
+      "boundary": "Require pre-seam target/rank facts; never infer unchanged target posthoc."
+    },
+    {
+      "cause": "REPLACEMENT",
+      "levers": [
+        "replacement_hysteresis",
+        "minimum_rank_improvement",
+        "rerank_persistence"
+      ],
+      "boundary": "Defer paired routine switch together; do not violate 15 holdings or mandatory reductions."
+    },
+    {
+      "cause": "SAME_SESSION_CONFLICT",
+      "levers": [
+        "same_session_conflict_netting"
+      ],
+      "boundary": "Net only economically/identity-equivalent routine orders; native lot Exit is not nettable away."
+    },
+    {
+      "cause": "BAND_G_TRANSITION",
+      "levers": [
+        "minimum_delta_notional"
+      ],
+      "boundary": "Retain exact feasible-band zero-band fallback and every other hard guard."
+    }
+  ],
+  "sources": [
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "ffad8770b95ab80893bfd2f5c4dc89256b0d8b7a46e0309bf40832c7f21350b1"
+    },
+    {
+      "path": "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d"
+    },
+    {
+      "path": "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "8350768f39221ae2d4de4ba39a27b99f10163d6f399eee4b6018e1ebbf30619f"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "d0267c1eb9fed57cf64e28c86f15afd144dae6f233706633f46dd3e650545474"
+    },
+    {
+      "path": "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/daily.csv.gz",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "df72279e15fa5ecaf04ca735cfbb74c8ff4e110d7ad8658fdc0a8726ae1cb2dd"
+    },
+    {
+      "path": "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/actions.csv.gz",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "f32ee0340c048fcc635af3d5f3f55ca780b2dacf2436deac37dcad680149204a"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "a7e2a7ec5f12f2ba4b4edf41d496f7376b7f6c16fbe4b76c34b2ff2bdd1f5787"
+    },
+    {
+      "path": "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/daily.csv.gz",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "608f74efc6cb57b87c5c60d4cfcec6b461948d519490ec797db634be39cf3804"
+    },
+    {
+      "path": "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/actions.csv.gz",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "dcaa835df79b5d1bf4e080c88a9238314341d5495ff6fdf287247e19ef0557f3"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "871a599870280b4bf81ffdd5e7f0f397d3932028477e449d68c9f636a1ccb746"
+    },
+    {
+      "path": "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/daily.csv.gz",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "3e17e1ded8393da4f5c32995e2501f62a425fedee7e43355808f67e940f10c58"
+    },
+    {
+      "path": "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/actions.csv.gz",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "c8291725e89f41ec12e83137f69c3762d1c787acb3492f9ab1be035f3d1daa24"
+    }
+  ],
+  "primary_cause_rule": "Keep native reason/routing/causal facts separate; causal fact counts overlap. No invented single cause for unavailable target history."
+}

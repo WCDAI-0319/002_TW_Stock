@@ -7,13 +7,13 @@ Job: JOB4_5
 Job Complete: false
 terminal_status_sync_token: JOB4JOB45ONE1
 
-Job4 closure and exact V5 baseline adoption passed independent post-change review, component lifecycle/dependency/reference/ownership checks and70 model regressions. Six complete successors preserve definitions and Freeze. Job4.5 is ACTIVE under the original lock. R0-R7 work remains outstanding; no fixed Action10 gate applies.
+Job4 closure and exact V5 baseline adoption passed independent post-change review, component lifecycle/dependency/reference/ownership checks and70 model regressions. Six complete successors preserve definitions and Freeze. Job4.5 is ACTIVE under the original lock. R0-R2 passed independent review after two bounded diagnostic repairs; 83 sealed cells and16 inherited conclusions are retained. V5 formal actions22229 reconcile to lot events, fees and turnover. Its9 true same-session opposing-direction groups all include mandatory native Exit; no eligible routine netting conflict was observed. One historical gzip pin remains explicitly unmatched and cannot be relied on as freshly verified. R3-R7 remain outstanding; no fixed Action10 gate applies.
 
 Current Jev capability: CREDENTIALS_UNAVAILABLE. No old task-specific fallback is inherited. Fresh deterministic/independent in-envelope work continues. Final current-task exact-main CI/ACK and transport retirement remain pending.
 
 ## Next Gate
 
-Execute bounded R0-R2 inventory/attribution, then attributable execution compression and robustness under the same input/base/thread/lock. The reserved next transition is Job4.5 -> Job5. No Freeze, production or2026 access.
+Implement and guard-test the published R3 direct compression definitions, then run only new2017-2025 continuous-wallet Candidates and subsequent robustness under the same input/base/thread/lock. Preserve the frozen V5 alpha, native Exit/G/cash/fees/15 holdings and exact zero-band fallback. The reserved next transition is Job4.5 -> Job5. No Freeze, production or2026 access.
 
 ## Exact recovery pointers
 

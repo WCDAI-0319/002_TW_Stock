@@ -1,0 +1,427 @@
+{
+  "task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+  "unit_id": "R0_R2_INVENTORY_ATTRIBUTION",
+  "records": [
+    {
+      "source_identity": "PARETO_BASELINE::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+      "requires_model_version": false,
+      "role": "CURRENT_V5_RETURN_LEADER",
+      "exact_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+      "normal10bps": {
+        "same_chain_cagr": 0.6115358151573478,
+        "terminal_wealth": 73309398.53787944,
+        "mdd": -0.31517852350681375,
+        "actions": 22229,
+        "annual": {
+          "2017": 0.43444926483919843,
+          "2018": 0.25189353532330516,
+          "2019": 0.2129724217496003,
+          "2020": 2.7478383251945275,
+          "2021": 1.111557308710314,
+          "2022": -0.048471146998229186,
+          "2023": 0.6485188529147876,
+          "2024": 0.567308474880474,
+          "2025": 0.7298245550392697
+        },
+        "annual_benchmark_deficit_years": [
+          2019
+        ],
+        "strong_market2024_2025_factor": 2.711168685169392,
+        "final_return": 72.30939853787943,
+        "fees": 7445085.55182233,
+        "two_sided_turnover_notional": 7445085551.8223295,
+        "two_sided_annual_turnover_on_mean_NAV": 51.053817194877155,
+        "replacement_action_count": 1288
+      },
+      "cost_sensitivity": [
+        {
+          "cost_bps": 5.0,
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_reference": "w13-feasible-band-comparison.json::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3::COST_5",
+          "same_chain_cagr": 0.6510659043991387,
+          "terminal_wealth": 91175820.70486513,
+          "mdd": -0.3048360173936291,
+          "actions": 22238
+        },
+        {
+          "cost_bps": 10.0,
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_reference": "w13-feasible-band-comparison.json::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3::COST_10",
+          "same_chain_cagr": 0.6115358151573478,
+          "terminal_wealth": 73309398.53787944,
+          "mdd": -0.31517852350681375,
+          "actions": 22229
+        },
+        {
+          "cost_bps": 25.0,
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_reference": "w13-feasible-band-comparison.json::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3::COST_25",
+          "same_chain_cagr": 0.4984140980952647,
+          "terminal_wealth": 38079098.196458675,
+          "mdd": -0.34529421789997694,
+          "actions": 22191
+        }
+      ],
+      "cagr_delta_pp_vs_v5": 0.0,
+      "actions_saved_vs_v5": 0,
+      "actions_per_cagr_unit": 36349.465475346675,
+      "turnover_per_cagr_unit": 12174406416.256607,
+      "cagr_pp_change_per_action_saved": null,
+      "fee_drag_per_gross_return": null,
+      "gross_return_unavailable": "No zero-cost replay is asserted.",
+      "adoption": false,
+      "material_return_loss_reserved_to_user": true
+    },
+    {
+      "source_identity": "PARETO_BASELINE::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_V2",
+      "requires_model_version": false,
+      "role": "HEALTHY_UNBANDED_ROUTING_COMPARATOR",
+      "exact_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_V2",
+      "normal10bps": {
+        "same_chain_cagr": 0.6112926127777321,
+        "terminal_wealth": 73209888.2749588,
+        "mdd": -0.31562467501694724,
+        "actions": 28914,
+        "annual": {
+          "2017": 0.4355396366065234,
+          "2018": 0.2502018650532565,
+          "2019": 0.21333409778170376,
+          "2020": 2.7527191806493563,
+          "2021": 1.1135489485963812,
+          "2022": -0.047587561246589694,
+          "2023": 0.6502661616469967,
+          "2024": 0.5646668034051472,
+          "2025": 0.7235929602531046
+        },
+        "annual_benchmark_deficit_years": [
+          2019
+        ],
+        "strong_market2024_2025_factor": 2.69684868749084,
+        "final_return": 72.2098882749588,
+        "fees": 7563748.452228891,
+        "two_sided_turnover_notional": 7563748452.228891,
+        "two_sided_annual_turnover_on_mean_NAV": 51.76064617008294,
+        "replacement_action_count": 1088
+      },
+      "cost_sensitivity": [
+        {
+          "cost_bps": 5.0,
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_reference": "w13-main-routing-survivor-cost.json::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_V2::COST_5",
+          "same_chain_cagr": 0.651442615295942,
+          "terminal_wealth": 91363217.58360478,
+          "mdd": -0.30521588975420877,
+          "actions": 28914
+        },
+        {
+          "cost_bps": 10.0,
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+          "metric_reference": "w13-main-routing-comparison.json::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_V2::COST_10",
+          "same_chain_cagr": 0.6112926127777321,
+          "terminal_wealth": 73209888.2749588,
+          "mdd": -0.31562467501694724,
+          "actions": 28914
+        },
+        {
+          "cost_bps": 25.0,
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_reference": "w13-main-routing-survivor-cost.json::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_V2::COST_25",
+          "same_chain_cagr": 0.4966155259607994,
+          "terminal_wealth": 37669704.7883886,
+          "mdd": -0.34592669630202033,
+          "actions": 28914
+        }
+      ],
+      "cagr_delta_pp_vs_v5": -0.024320237961572566,
+      "actions_saved_vs_v5": -6685,
+      "actions_per_cagr_unit": 47299.770021126074,
+      "turnover_per_cagr_unit": 12373367997.789127,
+      "cagr_pp_change_per_action_saved": 3.6380311086869957e-06,
+      "fee_drag_per_gross_return": null,
+      "gross_return_unavailable": "No zero-cost replay is asserted.",
+      "adoption": false,
+      "material_return_loss_reserved_to_user": true
+    },
+    {
+      "source_identity": "PARETO_BASELINE::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M70_I_B50_V1::G_FEASIBLE_V3",
+      "requires_model_version": false,
+      "role": "SAME_ALPHA_LOW_ACTION_B50_COMPARATOR",
+      "exact_identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M70_I_B50_V1::G_FEASIBLE_V3",
+      "normal10bps": {
+        "same_chain_cagr": 0.608053506203488,
+        "terminal_wealth": 71895955.172284,
+        "mdd": -0.31499893574054283,
+        "actions": 19397,
+        "annual": {
+          "2017": 0.43419960414399106,
+          "2018": 0.2520236950854422,
+          "2019": 0.21440400449885377,
+          "2020": 2.7463991386411113,
+          "2021": 1.109820184426395,
+          "2022": -0.0525181730727291,
+          "2023": 0.6428309819303475,
+          "2024": 0.5530053978222194,
+          "2025": 0.725531510331642
+        },
+        "annual_benchmark_deficit_years": [
+          2019
+        ],
+        "strong_market2024_2025_factor": 2.6797597496573666,
+        "final_return": 70.895955172284,
+        "fees": 7248103.038574321,
+        "two_sided_turnover_notional": 7248103038.574321,
+        "two_sided_annual_turnover_on_mean_NAV": 50.235967642488916,
+        "replacement_action_count": 1345
+      },
+      "cost_sensitivity": [
+        {
+          "cost_bps": 5.0,
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_reference": "w13-band-neighborhood-comparison.json::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M70_I_B50_V1::G_FEASIBLE_V3::COST_5",
+          "same_chain_cagr": 0.6467920112639696,
+          "terminal_wealth": 89073550.49679118,
+          "mdd": -0.3047195519100906,
+          "actions": 19379
+        },
+        {
+          "cost_bps": 10.0,
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_reference": "w13-band-neighborhood-comparison.json::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M70_I_B50_V1::G_FEASIBLE_V3::COST_10",
+          "same_chain_cagr": 0.608053506203488,
+          "terminal_wealth": 71895955.172284,
+          "mdd": -0.31499893574054283,
+          "actions": 19397
+        },
+        {
+          "cost_bps": 25.0,
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+          "metric_reference": "w13-band-neighborhood-comparison.json::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::LOCAL_HYBRID_M70_I_B50_V1::G_FEASIBLE_V3::COST_25",
+          "same_chain_cagr": 0.4973286625079829,
+          "terminal_wealth": 37831559.3968859,
+          "mdd": -0.34493674676096564,
+          "actions": 19394
+        }
+      ],
+      "cagr_delta_pp_vs_v5": -0.3482308953859814,
+      "actions_saved_vs_v5": 2832,
+      "actions_per_cagr_unit": 31900.153197223244,
+      "turnover_per_cagr_unit": 11920173084.486267,
+      "cagr_pp_change_per_action_saved": -0.00012296288678883524,
+      "fee_drag_per_gross_return": null,
+      "gross_return_unavailable": "No zero-cost replay is asserted.",
+      "adoption": false,
+      "material_return_loss_reserved_to_user": true
+    },
+    {
+      "source_identity": "PARETO_BASELINE::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_OFF_V2",
+      "requires_model_version": false,
+      "role": "ABSOLUTE_LOW_ACTION_TRADEOFF_COMPARATOR",
+      "exact_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_OFF_V2",
+      "normal10bps": {
+        "same_chain_cagr": 0.3643601720581875,
+        "terminal_wealth": 16381787.884599004,
+        "mdd": -0.41953832294426585,
+        "actions": 8950,
+        "annual": {
+          "2017": 0.0,
+          "2018": 0.02245060675166055,
+          "2019": -0.063198375486474,
+          "2020": 0.3736428851596296,
+          "2021": 1.9056871370293922,
+          "2022": -0.010522780807657894,
+          "2023": 0.3285259864140484,
+          "2024": 0.5288927278979085,
+          "2025": 1.1320420482305926
+        },
+        "annual_benchmark_deficit_years": [
+          2017,
+          2019
+        ],
+        "strong_market2024_2025_factor": 3.259663583112315,
+        "final_return": 15.381787884599003,
+        "fees": 1186498.9714270837,
+        "two_sided_turnover_notional": 1186498971.4270835,
+        "two_sided_annual_turnover_on_mean_NAV": 39.95149389430048,
+        "replacement_action_count": 246
+      },
+      "cost_sensitivity": [
+        {
+          "cost_bps": 5.0,
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_reference": "w13-main-routing-survivor-cost.json::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_OFF_V2::COST_5",
+          "same_chain_cagr": 0.3881676799689162,
+          "terminal_wealth": 19141561.296516094,
+          "mdd": -0.4023060660613619,
+          "actions": 8950
+        },
+        {
+          "cost_bps": 10.0,
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+          "metric_reference": "w13-main-routing-comparison.json::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_OFF_V2::COST_10",
+          "same_chain_cagr": 0.3643601720581875,
+          "terminal_wealth": 16381787.884599004,
+          "mdd": -0.41953832294426585,
+          "actions": 8950
+        },
+        {
+          "cost_bps": 25.0,
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-survivor-cost.json",
+          "metric_reference": "w13-main-routing-survivor-cost.json::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::SEED_REFILL_OFF_V2::COST_25",
+          "same_chain_cagr": 0.2953710525936628,
+          "terminal_wealth": 10269461.93744915,
+          "mdd": -0.47005202590860373,
+          "actions": 8950
+        }
+      ],
+      "cagr_delta_pp_vs_v5": -24.71756430991603,
+      "actions_saved_vs_v5": 13279,
+      "actions_per_cagr_unit": 24563.606799951518,
+      "turnover_per_cagr_unit": 3256390413.707463,
+      "cagr_pp_change_per_action_saved": -0.00186140253858845,
+      "fee_drag_per_gross_return": null,
+      "gross_return_unavailable": "No zero-cost replay is asserted.",
+      "adoption": false,
+      "material_return_loss_reserved_to_user": true
+    },
+    {
+      "source_identity": "PARETO_BASELINE::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B25_V2::G_FEASIBLE_V3",
+      "requires_model_version": false,
+      "role": "STRONG_MARKET_TRADEOFF_COMPARATOR",
+      "exact_identity": "BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B25_V2::G_FEASIBLE_V3",
+      "normal10bps": {
+        "same_chain_cagr": 0.3866411781849315,
+        "terminal_wealth": 18952950.883956634,
+        "mdd": -0.2964037409500341,
+        "actions": 19044,
+        "annual": {
+          "2017": 0.0,
+          "2018": -0.07147142853414412,
+          "2019": 0.19613713152954437,
+          "2020": 0.7206309231181971,
+          "2021": 0.9916331515149239,
+          "2022": -0.07060180651195935,
+          "2023": 0.5819376915648626,
+          "2024": 0.9757521311710107,
+          "2025": 0.7142725292405077
+        },
+        "annual_benchmark_deficit_years": [
+          2017,
+          2018,
+          2019
+        ],
+        "strong_market2024_2025_factor": 3.3869776030548517,
+        "final_return": 17.952950883956632,
+        "fees": 1683900.755454428,
+        "two_sided_turnover_notional": 1683900755.4544275,
+        "two_sided_annual_turnover_on_mean_NAV": 46.544644415247156,
+        "replacement_action_count": 1038
+      },
+      "cost_sensitivity": [
+        {
+          "cost_bps": 5.0,
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_reference": "w13-feasible-band-comparison.json::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B25_V2::G_FEASIBLE_V3::COST_5",
+          "same_chain_cagr": 0.41440014490254096,
+          "terminal_wealth": 22654299.065700803,
+          "mdd": -0.28900953763911064,
+          "actions": 19044
+        },
+        {
+          "cost_bps": 10.0,
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_reference": "w13-feasible-band-comparison.json::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B25_V2::G_FEASIBLE_V3::COST_10",
+          "same_chain_cagr": 0.3866411781849315,
+          "terminal_wealth": 18952950.883956634,
+          "mdd": -0.2964037409500341,
+          "actions": 19044
+        },
+        {
+          "cost_bps": 25.0,
+          "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "metric_reference": "w13-feasible-band-comparison.json::BOOK_I20_R1_BROAD_HURDLE_ONLY_V1::HYBRID_B25_V2::G_FEASIBLE_V3::COST_25",
+          "same_chain_cagr": 0.3065469186382772,
+          "terminal_wealth": 11094943.381630175,
+          "mdd": -0.3457201075356604,
+          "actions": 19038
+        }
+      ],
+      "cagr_delta_pp_vs_v5": -22.48946369724163,
+      "actions_saved_vs_v5": 3185,
+      "actions_per_cagr_unit": 49254.97095110548,
+      "turnover_per_cagr_unit": 4355202835.247448,
+      "cagr_pp_change_per_action_saved": -0.007061056105884342,
+      "fee_drag_per_gross_return": null,
+      "gross_return_unavailable": "No zero-cost replay is asserted.",
+      "adoption": false,
+      "material_return_loss_reserved_to_user": true
+    }
+  ],
+  "candidate_formation_count": 0,
+  "baseline_change_count": 0,
+  "uses_2026_outcomes": false,
+  "science_replays": 0,
+  "current_baseline": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+  "selection": "COMPARISON_ONLY_NOT_R6_FINALISTS",
+  "sources": [
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "ffad8770b95ab80893bfd2f5c4dc89256b0d8b7a46e0309bf40832c7f21350b1"
+    },
+    {
+      "path": "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d"
+    },
+    {
+      "path": "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "8350768f39221ae2d4de4ba39a27b99f10163d6f399eee4b6018e1ebbf30619f"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "d0267c1eb9fed57cf64e28c86f15afd144dae6f233706633f46dd3e650545474"
+    },
+    {
+      "path": "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/daily.csv.gz",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "df72279e15fa5ecaf04ca735cfbb74c8ff4e110d7ad8658fdc0a8726ae1cb2dd"
+    },
+    {
+      "path": "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/actions.csv.gz",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "f32ee0340c048fcc635af3d5f3f55ca780b2dacf2436deac37dcad680149204a"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "a7e2a7ec5f12f2ba4b4edf41d496f7376b7f6c16fbe4b76c34b2ff2bdd1f5787"
+    },
+    {
+      "path": "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/daily.csv.gz",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "608f74efc6cb57b87c5c60d4cfcec6b461948d519490ec797db634be39cf3804"
+    },
+    {
+      "path": "DATA/derived/job4_capital_rotation_20261002/w13_main_routing/actions.csv.gz",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "dcaa835df79b5d1bf4e080c88a9238314341d5495ff6fdf287247e19ef0557f3"
+    },
+    {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-band-neighborhood-comparison.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "871a599870280b4bf81ffdd5e7f0f397d3932028477e449d68c9f636a1ccb746"
+    },
+    {
+      "path": "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/daily.csv.gz",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "3e17e1ded8393da4f5c32995e2501f62a425fedee7e43355808f67e940f10c58"
+    },
+    {
+      "path": "DATA/derived/job4_capital_rotation_20261002/w13_band_neighborhood/actions.csv.gz",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "c8291725e89f41ec12e83137f69c3762d1c787acb3492f9ab1be035f3d1daa24"
+    }
+  ]
+}
