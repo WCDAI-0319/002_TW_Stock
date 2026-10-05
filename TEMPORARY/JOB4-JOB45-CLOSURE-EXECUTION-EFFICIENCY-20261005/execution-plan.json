@@ -154,7 +154,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 2,
+  "version": 3,
   "amendments": [
     {
       "version": 2,
@@ -165,6 +165,18 @@
       "invalidated_checks": [],
       "added": [
         "A_CLOSURE_CONTROL_PAIR"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 3,
+      "parent_plan_sha256": "666f46f20051e5581c3cdd0ed04c26d0111d7dda155db3d402c9b97ba111a421",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Generated exact unchanged-definition baseline transaction passed component audits and 70 regressions; independent post-change semantic validation is needed before Job4 control transition",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "A_CLOSURE_ADOPTION_REVIEW"
       ],
       "subject_unit_id": null
     }
@@ -851,6 +863,227 @@
         "read_paths": [
           "CENTRAL/CODEX_JOB_STATE.md",
           "CENTRAL/CODEX_INPUT.md"
+        ],
+        "shared_state": [],
+        "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "domain": "independent-review",
+        "routing_mode": "CHILD"
+      }
+    },
+    {
+      "unit_id": "A_CLOSURE_ADOPTION_REVIEW",
+      "goal": "Independently verify exact authorized baseline adoption and six complete successor snapshots: unchanged definitions/other Candidates/lanes/Freeze/dependencies, reverse completeness, retained limitations and Job4 closure predicate; Task remains RUNNING and Job4.5 science remains outstanding",
+      "task_type": "validation",
+      "reads": [
+        "AGENTS.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "MODEL/LATEST_MODEL.md",
+        "MODEL/modules/Allocation_M/V33/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V34/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V19/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V20/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V24/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V25/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V37/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+        "MODEL/modules/Select/V16/MODULE_VERSION.json",
+        "MODEL/modules/Select/V17/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V22/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V23/MODULE_VERSION.json",
+        "README.md",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.md",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-robustness.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-composition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.md",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.formation.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.source.json"
+      ],
+      "validates": [],
+      "mutates": [],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "A_CLOSURE_REVIEW": {
+          "unit": "A_CLOSURE_REVIEW",
+          "projection": [
+            "result"
+          ]
+        },
+        "A_CLOSURE_CONTROL_PAIR": {
+          "unit": "A_CLOSURE_CONTROL_PAIR",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [],
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "A_CLOSURE_ADOPTION_REVIEW",
+        "parent_task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "goal": "Independently verify exact authorized baseline adoption and six complete successor snapshots: unchanged definitions/other Candidates/lanes/Freeze/dependencies, reverse completeness, retained limitations and Job4 closure predicate; Task remains RUNNING and Job4.5 science remains outstanding",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "A_CLOSURE_REVIEW",
+          "A_CLOSURE_CONTROL_PAIR"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a10928-5992-72f1-b8e8-71f8a3468701",
+          "reused": true
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; DETERMINISTIC_FLOOR_FALLBACK",
+        "reused_agent_or_thread": true,
+        "reuse_handle_or_baton_pointer": "01a10928-5992-72f1-b8e8-71f8a3468701",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": false,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "A_CLOSURE_ADOPTION_REVIEW",
+            "goal": "Independently verify exact authorized baseline adoption and six complete successor snapshots: unchanged definitions/other Candidates/lanes/Freeze/dependencies, reverse completeness, retained limitations and Job4 closure predicate; Task remains RUNNING and Job4.5 science remains outstanding",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "A_CLOSURE_REVIEW",
+              "A_CLOSURE_CONTROL_PAIR"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "9f57dfe8fa54e8b5ee1c9af1bdefa3dab1922ac0f8577f1e1d86de05fbb6fe9f"
+          },
+          "input_fingerprint": "9f57dfe8fa54e8b5ee1c9af1bdefa3dab1922ac0f8577f1e1d86de05fbb6fe9f",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "AGENTS.md",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/AI_RUNTIME_LEVELS.json",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "MODEL/LATEST_MODEL.md",
+          "MODEL/modules/Allocation_M/V33/MODULE_VERSION.json",
+          "MODEL/modules/Allocation_M/V34/MODULE_VERSION.json",
+          "MODEL/modules/Entry/V19/MODULE_VERSION.json",
+          "MODEL/modules/Entry/V20/MODULE_VERSION.json",
+          "MODEL/modules/Exit/V24/MODULE_VERSION.json",
+          "MODEL/modules/Exit/V25/MODULE_VERSION.json",
+          "MODEL/modules/Portfolio_Execution/V37/MODULE_VERSION.json",
+          "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+          "MODEL/modules/Select/V16/MODULE_VERSION.json",
+          "MODEL/modules/Select/V17/MODULE_VERSION.json",
+          "MODEL/modules/Sizing/V22/MODULE_VERSION.json",
+          "MODEL/modules/Sizing/V23/MODULE_VERSION.json",
+          "README.md",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.md",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-robustness.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-composition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.md",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.formation.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.source.json"
         ],
         "shared_state": [],
         "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
@@ -1547,13 +1780,235 @@
         "domain": "independent-review",
         "routing_mode": "CHILD"
       }
+    },
+    "A_CLOSURE_ADOPTION_REVIEW": {
+      "unit_id": "A_CLOSURE_ADOPTION_REVIEW",
+      "goal": "Independently verify exact authorized baseline adoption and six complete successor snapshots: unchanged definitions/other Candidates/lanes/Freeze/dependencies, reverse completeness, retained limitations and Job4 closure predicate; Task remains RUNNING and Job4.5 science remains outstanding",
+      "task_type": "validation",
+      "reads": [
+        "AGENTS.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "MODEL/LATEST_MODEL.md",
+        "MODEL/modules/Allocation_M/V33/MODULE_VERSION.json",
+        "MODEL/modules/Allocation_M/V34/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V19/MODULE_VERSION.json",
+        "MODEL/modules/Entry/V20/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V24/MODULE_VERSION.json",
+        "MODEL/modules/Exit/V25/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V37/MODULE_VERSION.json",
+        "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+        "MODEL/modules/Select/V16/MODULE_VERSION.json",
+        "MODEL/modules/Select/V17/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V22/MODULE_VERSION.json",
+        "MODEL/modules/Sizing/V23/MODULE_VERSION.json",
+        "README.md",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.md",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-robustness.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-composition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.md",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.formation.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.source.json"
+      ],
+      "validates": [],
+      "mutates": [],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE"
+      ],
+      "inputs": {
+        "A_CLOSURE_REVIEW": {
+          "unit": "A_CLOSURE_REVIEW",
+          "projection": [
+            "result"
+          ]
+        },
+        "A_CLOSURE_CONTROL_PAIR": {
+          "unit": "A_CLOSURE_CONTROL_PAIR",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [],
+      "skills": [
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "A_CLOSURE_ADOPTION_REVIEW",
+        "parent_task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "goal": "Independently verify exact authorized baseline adoption and six complete successor snapshots: unchanged definitions/other Candidates/lanes/Freeze/dependencies, reverse completeness, retained limitations and Job4 closure predicate; Task remains RUNNING and Job4.5 science remains outstanding",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "A_CLOSURE_REVIEW",
+          "A_CLOSURE_CONTROL_PAIR"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a10928-5992-72f1-b8e8-71f8a3468701",
+          "reused": true
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; DETERMINISTIC_FLOOR_FALLBACK",
+        "reused_agent_or_thread": true,
+        "reuse_handle_or_baton_pointer": "01a10928-5992-72f1-b8e8-71f8a3468701",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": false,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "A_CLOSURE_ADOPTION_REVIEW",
+            "goal": "Independently verify exact authorized baseline adoption and six complete successor snapshots: unchanged definitions/other Candidates/lanes/Freeze/dependencies, reverse completeness, retained limitations and Job4 closure predicate; Task remains RUNNING and Job4.5 science remains outstanding",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "A_CLOSURE_REVIEW",
+              "A_CLOSURE_CONTROL_PAIR"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "9f57dfe8fa54e8b5ee1c9af1bdefa3dab1922ac0f8577f1e1d86de05fbb6fe9f"
+          },
+          "input_fingerprint": "9f57dfe8fa54e8b5ee1c9af1bdefa3dab1922ac0f8577f1e1d86de05fbb6fe9f",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "AGENTS.md",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/AI_RUNTIME_LEVELS.json",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "MODEL/LATEST_MODEL.md",
+          "MODEL/modules/Allocation_M/V33/MODULE_VERSION.json",
+          "MODEL/modules/Allocation_M/V34/MODULE_VERSION.json",
+          "MODEL/modules/Entry/V19/MODULE_VERSION.json",
+          "MODEL/modules/Entry/V20/MODULE_VERSION.json",
+          "MODEL/modules/Exit/V24/MODULE_VERSION.json",
+          "MODEL/modules/Exit/V25/MODULE_VERSION.json",
+          "MODEL/modules/Portfolio_Execution/V37/MODULE_VERSION.json",
+          "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+          "MODEL/modules/Select/V16/MODULE_VERSION.json",
+          "MODEL/modules/Select/V17/MODULE_VERSION.json",
+          "MODEL/modules/Sizing/V22/MODULE_VERSION.json",
+          "MODEL/modules/Sizing/V23/MODULE_VERSION.json",
+          "README.md",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.md",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-robustness.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-composition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.md",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.formation.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.source.json"
+        ],
+        "shared_state": [],
+        "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "domain": "independent-review",
+        "routing_mode": "CHILD"
+      }
     }
   },
   "order": [
     "A_CLOSURE_REVIEW",
     "M_CLOSURE_METADATA",
     "A_CLOSURE_CONTROL_PAIR",
-    "G_CLOSURE"
+    "G_CLOSURE",
+    "A_CLOSURE_ADOPTION_REVIEW"
   ],
   "scope_paths": [
     "MODEL/LATEST_MODEL.md",
@@ -2345,6 +2800,24 @@
       "new_agent_reason": null,
       "baton_pointer": null,
       "shared_state": []
+    },
+    "A_CLOSURE_ADOPTION_REVIEW": {
+      "mode": "CHILD",
+      "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+      "domain": "independent-review",
+      "handles": [
+        {
+          "handle": "01a10928-5992-72f1-b8e8-71f8a3468701",
+          "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+          "domain": "independent-review",
+          "available": true,
+          "trustworthy": true,
+          "profile": "SOL_XHIGH"
+        }
+      ],
+      "new_agent_reason": null,
+      "baton_pointer": null,
+      "shared_state": []
     }
   },
   "execution_waves": [
@@ -2355,7 +2828,10 @@
     [
       "A_CLOSURE_CONTROL_PAIR",
       "G_CLOSURE"
+    ],
+    [
+      "A_CLOSURE_ADOPTION_REVIEW"
     ]
   ],
-  "plan_sha256": "666f46f20051e5581c3cdd0ed04c26d0111d7dda155db3d402c9b97ba111a421"
+  "plan_sha256": "5e7c7f07269983f9b513816f617060d8d39c66baad39d06ac64517a820f8b584"
 }
