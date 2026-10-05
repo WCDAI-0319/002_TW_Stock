@@ -33,6 +33,15 @@ Its one canonical result/manifest owns validation and exact CI/ACK, not this bac
 | OP-EXECUTOR-OWNERSHIP-HANDOFF | DEFER | Reopen only on recurring verified ownership incidents; preserve same-lock identity. |
 | OP-RECOVERY-JEV-RESTART-POINT | DEFER | Consider only with several deterministically legal restart points; a unique recovery path skips advice. |
 
+## Focused reuse conformance finding
+
+Owner: `CENTRAL/WORKSPACE_POLICY.md`; evidence owner:
+`RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.json`.
+
+| Finding | Disposition | Evidence and reopening condition |
+| --- | --- | --- |
+| B1: `NEXT_RUNTIME_RECOMMENDATION` names per-unit routing and terminal next-runtime review | BACKLOG_ONLY | `tools/work_unit_router.py` and the canonical checkpoint projection use one name for distinct invocation scopes. No permission bypass was demonstrated. Clarify naming only when an actual scope ambiguity is evidenced; retain the existing checkpoint owner and deterministic guards. |
+
 ## Retention and boundary
 
 KEEP final results, unique science/source evidence, lineage and rollback. Mark

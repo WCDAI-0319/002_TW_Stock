@@ -1,24 +1,25 @@
 # Current Status
 
-Task: GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005
+Task: GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005
 Task Status: COMPLETE
 Job: JOB4
 Job Complete: false
-terminal_status_sync_token: GOVPREJ45FIX1
+terminal_status_sync_token: GOVMULTIAG1
 
-Governance terminal evidence is prepared. The exact main-SHA CI and matching
-COMPLETE ACK in gpt-dispatch own durable publication closure.
-Scientific results remain PIT_PROXY/PIT_UNVERIFIED under their existing authority.
+The bounded reuse/parallel repair and independent review are sealed. The machine
+manifest owns selected verification evidence; exact final-main governance CI and
+matching COMPLETE ACK own durable publication closure. Scientific evidence and
+existing PIT labels remain unchanged.
 
 ## Next Gate
 
-GOVPREJ45FIX1: after verified terminal CI/ACK, wait for a fresh explicit user
-decision on Job4 -> Job4.5. No Job4.5 research, Freeze, production, Job5/6 or 2026
-outcome access is currently authorized.
+GOVMULTIAG1: after verified terminal CI/ACK, wait for a fresh explicit user decision
+on Job4 -> Job4.5. Job4.5 research, Freeze, production, Job5/6 and 2026 remain reserved.
+This governance terminal authorizes no additional governance task or research READY.
 
 ## Canonical pointers
 
-- Task result and exact evidence: `RESULTS/GOV-PRE-JOB45-GOVERNANCE-SIMPLIFICATION-20261005.json`
+- Task evidence: `RESULTS/GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005.json`
 - Task/Job pointer: `CENTRAL/ACTIVE_JOB_CONTRACT.json`
 - Authority and roadmap: `CENTRAL/MAINLINE_AUTHORIZATION.json`, `CENTRAL/ROADMAP.md`
-- Deferred backlog: `CENTRAL/OPEN_PROBLEMS.md`
+- Deferred B1 naming concern: `CENTRAL/OPEN_PROBLEMS.md`

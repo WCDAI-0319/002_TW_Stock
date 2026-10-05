@@ -8,6 +8,7 @@ The caller must verify actual runtime handle availability before dispatch.
 from __future__ import annotations
 
 from dataclasses import dataclass
+import fnmatch
 from typing import Any, Mapping, Sequence
 
 try:
@@ -47,6 +48,8 @@ class WorkUnit:
     domain: str = ""
     scope_paths: tuple[str, ...] = ()
     parallel_with: tuple[str, ...] = ()
+    read_paths: tuple[str, ...] = ()
+    shared_state: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -264,6 +267,8 @@ def route_work_unit(
         "new_agent_reason_if_any": reason, "continuing_owner": bool(continuing_owner_handle),
         "parallel_with": list(unit.parallel_with),
         "scope_paths": list(unit.scope_paths), "jev_checkpoint": checkpoint,
+        "read_paths": list(unit.read_paths), "shared_state": list(unit.shared_state),
+        "lineage": unit.lineage, "domain": unit.domain,
     }
 
 
@@ -298,7 +303,8 @@ def audit_runtime_execution(decisions, records, root=None):
 
 def routing_manifest(task_id: str, decisions: Sequence[Mapping[str, Any]], *,
                      repeated_context_bytes: int | None = None,
-                     compact_baton_bytes: int | None = None) -> dict[str, Any]:
+                     compact_baton_bytes: int | None = None,
+                     completed_units: Sequence[str] = ()) -> dict[str, Any]:
     """Audit routing decisions and genuine parallel independence (no shared scope/dependency)."""
     if any(value is not None and (not isinstance(value, int) or value < 0)
            for value in (repeated_context_bytes, compact_baton_bytes)):
@@ -306,22 +312,70 @@ def routing_manifest(task_id: str, decisions: Sequence[Mapping[str, Any]], *,
     by_id = {d["work_unit_id"]: d for d in decisions}
     if len(by_id) != len(decisions) or any(d["parent_task_id"] != task_id for d in decisions):
         raise CheckpointError("routing decisions must have unique IDs and matching parent task")
+    replacements={}
+    for d in decisions:
+        if d['work_unit_id'] not in completed_units and d.get('new_agent_reason_if_any') and d.get('lineage') and d.get('domain'):
+            replacements.setdefault((d['lineage'],d['domain']),set()).add(d['reuse_handle_or_baton_pointer'])
+    if any(len(actors)>1 for actors in replacements.values()):
+        raise CheckpointError('same lineage/domain cannot fan out replacements by stage or substep')
+    pending = {n:set(d.get('dependencies',())) for n,d in by_id.items()}
+    if any(deps-set(by_id) for deps in pending.values()):
+        raise CheckpointError('routing dependency is undeclared')
+    ancestors = {}
+    def visit(n, trail=()):
+        if n in trail: raise CheckpointError('routing dependency cycle')
+        if n not in ancestors:
+            ancestors[n] = set(pending[n])
+            for dep in pending[n]: ancestors[n].update(visit(dep,trail+(n,)))
+        return ancestors[n]
+    for n in by_id: visit(n)
+    def actor(decision):
+        if decision.get('new_agent_reason_if_any') and not decision.get('reused_agent_or_thread'):
+            return decision.get('activated_thread_id') or decision.get('reuse_handle_or_baton_pointer')
+        return decision.get('reuse_handle_or_baton_pointer')
+    def overlap(first,second):
+        for a in first:
+            for b in second:
+                a=a.replace('\\','/').casefold();b=b.replace('\\','/').casefold()
+                if (fnmatch.fnmatchcase(a,b) or fnmatch.fnmatchcase(b,a)
+                        or ('*' in a and '*' in b and
+                            (a.split('*',1)[0].startswith(b.split('*',1)[0])
+                             or b.split('*',1)[0].startswith(a.split('*',1)[0])))):
+                    return True
+        return False
+    def independent(a,b):
+        x,y=by_id[a],by_id[b]
+        return not (a in ancestors[b] or b in ancestors[a]
+            or actor(x) == actor(y)
+            or set(x.get('shared_state',())) & set(y.get('shared_state',()))
+            or overlap(x.get('scope_paths',()),y.get('scope_paths',()))
+            or overlap(x.get('scope_paths',()),y.get('read_paths',()))
+            or overlap(y.get('scope_paths',()),x.get('read_paths',())))
     parallel = []
     for decision in decisions:
         for peer_id in decision.get("parallel_with", []):
             if peer_id not in by_id or peer_id == decision["work_unit_id"]:
                 raise CheckpointError("parallel peer must name a distinct routed work unit")
-            peer = by_id[peer_id]
-            independent = (not set(decision.get("scope_paths", ())) & set(peer.get("scope_paths", ()))
-                           and peer_id not in decision.get("dependencies", ())
-                           and decision["work_unit_id"] not in peer.get("dependencies", ()))
-            if not independent:
-                raise CheckpointError("parallel units share scope or dependency")
+            if not independent(decision['work_unit_id'],peer_id):
+                raise CheckpointError("parallel units share scope, actor, state or dependency")
             parallel.append(sorted((decision["work_unit_id"], peer_id)))
+    waves=[]
+    while pending:
+        ready=sorted(n for n,deps in pending.items() if not deps)
+        if not ready: raise CheckpointError('routing dependency cycle')
+        wave=[]
+        for n in ready:
+            if all(independent(n,other) for other in wave): wave.append(n)
+        waves.append(wave)
+        for n in wave: del pending[n]
+        for deps in pending.values(): deps.difference_update(wave)
     return {"schema_version": 1, "parent_task_id": task_id, "work_units": list(decisions),
+            "execution_waves": waves,
             "stats": {"reused_handle_count": sum(bool(d["reused_agent_or_thread"]) for d in decisions),
                       "continuing_owner_count": sum(bool(d.get("continuing_owner")) for d in decisions),
                       "new_agent_count": sum(bool(d["new_agent_reason_if_any"]) for d in decisions),
+                      "distinct_reused_handles": len({d['reuse_handle_or_baton_pointer'] for d in decisions if d['reused_agent_or_thread']}),
+                      "planned_new_actor_count": len({actor(d) for d in decisions if d['new_agent_reason_if_any']}),
                       "compact_baton_bytes": compact_baton_bytes,
                       "repeated_context_bytes": repeated_context_bytes,
                       "independent_parallel_pairs": [list(pair) for pair in sorted({tuple(p) for p in parallel})]}}

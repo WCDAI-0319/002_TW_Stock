@@ -47,6 +47,40 @@ def compile_units(units=None, source=None):
                                 adviser=lambda _: {'result': {'choice': 'CANONICAL'}, 'confidence': .8})
 
 
+class RoutingAmendmentAuthorityTests(unittest.TestCase):
+    def test_pending_routing_survives_published_json_round_trip(self):
+        from tests.test_multiagent_conformance import compile_rows,row,facts
+        plan=json.loads(json.dumps(compile_rows([row('M')],{})))
+        planner.ExecutionLedger(plan).refresh_routing({'M':facts()},reason='verified recovered host')
+        self.assertEqual('PASS',planner.verify_plan(plan)['status'])
+        self.assertEqual('metadata-child',plan['units'][0]['runtime']['reuse_handle_or_baton_pointer'])
+
+    def test_root_handle_cannot_masquerade_as_reused_child(self):
+        from tests.test_multiagent_conformance import compile_rows,row,facts
+        with self.assertRaisesRegex(ValueError,'canonical writer'):
+            compile_rows([row('M')],{'M':facts('root-native')})
+
+    def test_refining_pending_actor_cannot_rewrite_done_receipt_or_task_binding(self):
+        from tests.test_multiagent_conformance import compile_rows,row,facts
+        before=compile_rows([row('A'),row('B')],{})
+        ledger=planner.ExecutionLedger(before)
+        ledger.record_unit('A',{'result':1},runtime_profile='LUNA_LOW')
+        after=copy.deepcopy(before)
+        planner.ExecutionLedger(after).refresh_routing({'B':facts()},reason='verified pending handle')
+        for mutate in (lambda p:p['binding'].update(input_blob='c'*40),
+                       lambda p:p['ledger']['units']['A']['outputs'].update(result=2),
+                       lambda p:p['ledger'].update(retry_binding={'store':'replacement-owner'})):
+            broken=copy.deepcopy(after);mutate(broken);planner._seal(broken)
+            with self.assertRaises(ValueError):planner.validate_plan_transition(before,broken)
+
+    def test_explicit_routing_cannot_erase_its_host_facts(self):
+        from tests.test_multiagent_conformance import compile_rows,row,facts
+        plan=compile_rows([row('M')],{'M':facts()})
+        plan['routing_facts']={};planner._seal(plan)
+        with self.assertRaisesRegex(ValueError,'routing facts'):
+            planner.verify_derived_plan(ROOT,plan)
+
+
 class InitialPlanRepairOwnershipTests(unittest.TestCase):
     def setUp(self):
         self.md = {**metadata(), 'authority_mode': 'GOVERNANCE_REOPEN',

@@ -50,12 +50,26 @@ In ORCHESTRATED mode it executes only its own HOW and returns DONE, LOCAL_REPAIR
 NEED_CAPABILITY or REPLAN_REQUIRED; it does not schedule a sibling or rewrite
 authority. Capability needs return to this Planner for a lawful delta amendment.
 
-Use the continuing writer or a trustworthy available same-lineage/domain handle
-before a replacement. Apply WORKSPACE_POLICY's Agent Reuse And Parallel Dispatch
-guards. Parallel work requires independent scope and no dependency/shared writer;
-group related units and checks to minimize repeated initialization. The runtime
-library records recommended/resolved/actual separately: a recommendation is not
-host availability or activation. Native evidence and exact-unit manual gates apply.
+Recover task-local host handles and native capability facts before compilation.
+Pass them as inventory `routing_facts`, keyed by Unit, to the existing router;
+apply WORKSPACE_POLICY's Agent Reuse And Parallel Dispatch guards. Each fact names
+CHILD or COORDINATOR, task lineage/domain, available/trustworthy handles with their
+profile, a permitted replacement reason and exact compact baton when needed, and
+shared-state identities. Canonical mutations select the original coordinator.
+Pending same-domain Units share the current handle inventory, independent of stage
+names; completed Units retain their historical fact snapshots.
+
+Execute pending members of the derived `execution_waves`, skipping DONE members:
+ready read-only Units may share a wave
+when actors, dependencies, read/write scope and shared state permit it. Resume
+each selected native handle with its compact child contract. Record its result
+through `record_unit`; the native receipt must match the selected actor, direct
+parent, unit scope and routed model/effort. Runtime recommendations alone prove
+neither availability nor activation. Cost fields remain null when unavailable.
+For a permitted new child, publish the host-returned native thread ID as
+`activated_thread_id` in its pending routing facts before recording its result.
+Verify that exact ID against native evidence; copying a planned baton into a
+receipt does not establish activation.
 
 Execute causal attempts through `ExecutionLedger.guarded_execute` and the existing
 `job_controller.execute_guarded_attempt` / retry store. Publish reservation before
@@ -100,6 +114,14 @@ last resort, never the fallback for an early failure. RESERVED_OR_AUTHORITY_CHAN
 uses the existing user gate. External/base drift requires exact identity and
 affected-input proof; otherwise fail closed at that boundary. No amendment resets
 retry accounting or broadens intent, acceptance or reserved decisions.
+
+Use `ExecutionLedger.refresh_routing` for fresh host facts affecting pending Units.
+Publish its ROUTING_FACTS amendment through the same PLAN_ACCOUNTING seam before
+activation. This refines runtime selection and waves while preserving completed
+Unit definitions/receipts, original authority and retry accounting. A dynamic
+Unit may supply its routing facts to `instantiate` within its authorized branch;
+normalize against pending same-domain facts before selecting its actor. Name
+every affected pending subject in the amendment, including inherited peer changes.
 
 A dynamic branch class may instantiate previously unknown units after owner,
 action, exact mutation scope, dependencies, Skill/runtime and checks are compiled

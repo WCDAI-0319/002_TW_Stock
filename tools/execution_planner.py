@@ -14,6 +14,7 @@ import json
 import re
 import subprocess
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 if __package__ in (None, ''):
@@ -238,7 +239,7 @@ def compile_plan(root, metadata, intent, inventory, *, units=None, adviser=None,
     if any(a not in policy['action_owner_routing']['actions'] for a in authority['actions']):
         raise PlanError('unknown authority action')
     trace.append(COMPILE_STAGES[2])
-    if set(inventory) - {'reads', 'mutations', 'validations', 'artifacts', 'protected_rollback'}:
+    if set(inventory) - {'reads', 'mutations', 'validations', 'artifacts', 'protected_rollback', 'routing_facts'}:
         raise PlanError('undeclared inventory class')
     for p in inventory['reads'] + inventory['validations']: path_guard(p)
     trace.append(COMPILE_STAGES[3])
@@ -276,8 +277,9 @@ def compile_plan(root, metadata, intent, inventory, *, units=None, adviser=None,
                 'base_commit': binding['base_commit'], 'physical_copy_required': protected}
     trace.append(COMPILE_STAGES[8])
     cache = {} if cache is None else cache
+    routing = _routing_inventory(root, binding, rows, inventory.get('routing_facts', {}))
     for row in rows:
-        row['runtime'] = _route_unit(root, binding, row, cache=cache)
+        row['runtime'] = _route_unit(root, binding, row, cache=cache, routing_facts=routing.get(row['unit_id']))
     trace.append(COMPILE_STAGES[9])
     artifact_map = {}
     for artifact in inventory['artifacts']:
@@ -317,6 +319,8 @@ def compile_plan(root, metadata, intent, inventory, *, units=None, adviser=None,
             'terminal_plan': terminal_plan, 'jev': advice,
             'ledger': {'units': {}, 'executions': [], 'reads': {}, 'artifacts': {},
                        'derivations': {}, 'checks': {}, 'retry_binding': None}}
+    plan['routing_facts'] = routing
+    plan['execution_waves'] = _execution_waves(plan)
     _seal(plan); verify_plan(plan)
     return plan
 
@@ -352,19 +356,94 @@ def _runtime_unit(binding, row):
                                      scope_paths=tuple(row['mutates']))
 
 
-def _route_unit(root, binding, row, *, cache):
+def _routing_inventory(root, binding, rows, facts, *, completed_units=()):
+    """Host discoveries are task-local inputs, never scope or activation authority."""
+    if not isinstance(facts, dict) or set(facts)-{r['unit_id'] for r in rows}:
+        raise PlanError('routing facts name undeclared units')
+    result=copy.deepcopy(facts); groups={}; known={}; completed=set(completed_units)
+    profiles=runtime_levels.routing_settings(root)['profiles']
+    for name,f in result.items():
+        if (not isinstance(f,dict) or set(f)-{'mode','lineage','domain','handles','new_agent_reason','baton_pointer','shared_state','activated_thread_id'}
+                or f.get('mode') not in {'CHILD','COORDINATOR'}
+                or f.get('lineage')!=binding['task_id'] or not isinstance(f.get('domain'),str) or not f['domain']
+                or not isinstance(f.get('handles'),list)
+                or not isinstance(f.get('shared_state'),list)
+                or any(not isinstance(x,str) or not x for x in f['shared_state'])):
+            raise PlanError('invalid task-local routing facts')
+        if 'activated_thread_id' in f and (f['mode']!='CHILD'
+                or not isinstance(f['activated_thread_id'],str) or not f['activated_thread_id']
+                or f['activated_thread_id']==binding['executor_thread_id']):
+            raise PlanError('invalid host-returned activation thread binding')
+        local_known={}
+        for h in f['handles']:
+            if (not isinstance(h,dict) or set(h)!={'handle','lineage','domain','available','trustworthy','profile'}
+                    or any(not isinstance(h.get(k),str) or not h[k] for k in ('handle','lineage','domain'))
+                    or type(h['available']) is not bool or type(h['trustworthy']) is not bool
+                    or h['profile'] not in profiles): raise PlanError('invalid reusable native capability facts')
+            if h['handle']==binding['executor_thread_id']:
+                raise PlanError('canonical writer cannot masquerade as reusable child')
+            current=local_known if name in completed else known
+            if h['handle'] in current and current[h['handle']]!=h:
+                raise PlanError('conflicting host facts for one handle')
+            current[h['handle']]=h
+        if f['mode']=='CHILD' and name not in completed: groups.setdefault((f['lineage'],f['domain']),[]).append(f)
+        elif f['mode']=='COORDINATOR' and (f['handles'] or f.get('new_agent_reason') or f.get('baton_pointer')):
+            raise PlanError('canonical writer cannot consume child/replacement facts')
+    for group, entries in groups.items():
+        handles={h['handle']:h for h in known.values() if (h['lineage'],h['domain'])==group}
+        # Preserve foreign facts too: they explain rejection without claiming reuse.
+        for f in entries:
+            f['handles']=sorted({h['handle']:h for h in f['handles']+list(handles.values())}.values(),key=lambda h:h['handle'])
+        batons={f.get('baton_pointer') for f in entries if f.get('baton_pointer')}
+        if len(batons)>1 and not any(h['available'] and h['trustworthy'] for h in handles.values()):
+            raise PlanError('same lineage/domain cannot fan out replacement batons by stage or substep')
+    return result
+
+
+def _execution_waves(plan):
+    return work_unit_router.routing_manifest(plan['binding']['task_id'],[r['runtime'] for r in plan['units']],
+        completed_units=[n for n,r in plan['ledger']['units'].items() if r['state']=='DONE'])['execution_waves']
+
+
+def _route_unit(root, binding, row, *, cache, routing_facts=None):
     unit = _runtime_unit(binding, row)
     floor, _ = work_unit_router.minimum_floor(unit, root)
     profiles = runtime_levels.routing_settings(root)['profiles']
     configured = binding.get('configured_profile')
     if configured and profiles.index(configured) < profiles.index(floor):
         raise PlanError('acquired executor below child capability floor; resolve exact-unit capability before execution')
-    # The same writer continues. No agent is spawned and no model is activated.
-    # Runtime's unique deterministic floor skips a redundant unit-level Jev call;
-    # material alternatives are optimized once at the whole-plan boundary.
-    return work_unit_router.route_work_unit(unit, root=root,
-            continuing_owner_handle=binding['executor_thread_id'], cache=cache,
+    f=_routing_inventory(root,binding,[row],{row['unit_id']:routing_facts})[row['unit_id']] if routing_facts is not None else None
+    kwargs={'continuing_owner_handle':binding['executor_thread_id']}
+    if f:
+        unit=replace(unit,lineage=f['lineage'],domain=f['domain'],
+                     read_paths=tuple(row['reads']+row['validates']),shared_state=tuple(f['shared_state']))
+        if f['mode']=='CHILD':
+            if row['mutates'] or row['side_effects']: raise PlanError('child cannot replace canonical writer')
+            handles=[work_unit_router.ReuseHandle(h['handle'],h['lineage'],h['domain'],
+                     h['available'] and h['profile']==floor,h['trustworthy']) for h in f['handles']]
+            kwargs=dict(handles=handles,new_agent_reason=f.get('new_agent_reason'),baton_pointer=f.get('baton_pointer'))
+    else:
+        unit=replace(unit,read_paths=tuple(row['reads']+row['validates']))
+    decision=work_unit_router.route_work_unit(unit, root=root, **kwargs, cache=cache,
             evidence_hashes={'unit': digest(row)}, planner_deterministic_floor=True)
+    if f:
+        decision['routing_mode']=f['mode']
+        if 'activated_thread_id' in f: decision['activated_thread_id']=f['activated_thread_id']
+    return decision
+
+
+def verify_routed_activation(decision, native, executor):
+    """Explicit routing is enforced against native evidence; labels prove no switch."""
+    if not decision.get('routing_mode'): return  # exact-base legacy receipt
+    selected=decision['reuse_handle_or_baton_pointer']
+    if decision['continuing_owner']:
+        if native.get('thread_id')!=executor: raise PlanError('selected canonical writer differs from actual native thread')
+    elif decision['reused_agent_or_thread']:
+        if native.get('thread_id')!=selected: raise PlanError('actual native activation differs from selected child')
+    elif (not decision.get('activated_thread_id') or native.get('thread_id')==executor
+            or native.get('thread_id')!=decision['activated_thread_id']
+            or not decision.get('new_agent_reason_if_any')):
+        raise PlanError('new selected child lacks exact host-returned native activation binding')
 
 
 def _compile_checks(root, metadata, rows, policy):
@@ -416,7 +495,12 @@ def verify_plan(plan):
 def verify_derived_plan(root, plan):
     """Re-derive legality; a caller-computed content hash is not a signature."""
     verify_plan(plan); policy = _policy(root)
+    routing=_routing_inventory(root,plan['binding'],plan['units'],plan.get('routing_facts',{}),
+        completed_units=[n for n,r in plan['ledger']['units'].items() if r['state']=='DONE'])
+    if routing!=plan.get('routing_facts',{}): raise PlanError('routing facts hide available same-domain handles')
     for row in plan['units']:
+        if row['runtime'].get('routing_mode') and row['unit_id'] not in routing:
+            raise PlanError('explicit actor lacks task-local routing facts')
         discovered = {k: v for k, v in row.items() if k not in ('skills', 'runtime')}
         _validate_unit(discovered, plan['authority_envelope'], policy)
         if row['skills'] != _unit_skills(discovered, policy): raise PlanError('illegal derived Skill selection')
@@ -428,6 +512,13 @@ def verify_derived_plan(root, plan):
         effective = row['runtime'].get('effective_profile')
         if effective not in profiles or profiles.index(effective) < profiles.index(floor):
             raise PlanError('illegal derived runtime floor/manual activation')
+        if row['unit_id'] in routing:
+            derived=_route_unit(root,plan['binding'],discovered,cache={},routing_facts=routing[row['unit_id']])
+            for key in ('routing_mode','reused_agent_or_thread','reuse_handle_or_baton_pointer','continuing_owner',
+                        'new_agent_reason_if_any','read_paths','shared_state','lineage','domain','effective_profile','activated_thread_id'):
+                if row['runtime'].get(key)!=derived.get(key): raise PlanError('illegal derived actor/runtime routing')
+    if 'execution_waves' in plan and plan['execution_waves']!=_execution_waves(plan):
+        raise PlanError('illegal derived execution waves')
     expected = list(dict.fromkeys([PLANNER_SKILL] + [s for r in plan['units'] for s in r['skills']]))
     if plan['skills'] != expected: raise PlanError('undeclared task Skill')
     if plan['owner_classes'] != {p: _owner(p, policy) for p in plan['scope_paths']}:
@@ -570,6 +661,7 @@ class ExecutionLedger:
             expected = runtime_levels.routing_settings(self.root)['details'][runtime_profile]
             if (native['model'], native['reasoning']) != expected:
                 raise PlanError('actual native unit runtime differs from invoked profile')
+            verify_routed_activation(row['runtime'],native,self.plan['binding']['executor_thread_id'])
         consumed = self._consumed(row); prior = records.get(unit_id)
         amendment = self.plan['amendments'][-1] if self.plan['amendments'] else {}
         if prior and prior['state'] == 'DONE' and not (amendment.get('subject_unit_id') == unit_id
@@ -801,7 +893,39 @@ class ExecutionLedger:
             if record.get('predicate') in affected: record['state'] = 'INVALIDATED'
         return self._amend(reason, 'CHECKER_OR_POLICY_INVALIDATION', invalidated_checks=affected)
 
-    def instantiate(self, branch_class, unit, *, reason):
+    def refresh_routing(self, facts, *, reason):
+        """Refine pending host facts on the same lock; DONE receipts are immutable."""
+        if not reason: raise PlanError('routing amendment requires exact host evidence reason')
+        completed={n for n,r in self.plan['ledger']['units'].items() if r['state']=='DONE'}
+        if set(facts)&completed: raise PlanError('completed routing cannot be amended')
+        root=self.root or Path(__file__).resolve().parents[1]
+        merged=copy.deepcopy({**self.plan.get('routing_facts',{}),**facts})
+        # A fresh availability observation supersedes the same pending handle fact.
+        observed={}
+        for f in facts.values():
+            for h in f.get('handles',[]):
+                if h['handle'] in observed and observed[h['handle']]!=h: raise PlanError('conflicting fresh host facts')
+                observed[h['handle']]=h
+        for name,f in merged.items():
+            if name not in completed: f['handles']=[copy.deepcopy(observed.get(h['handle'],h)) for h in f['handles']]
+        routing=_routing_inventory(root,self.plan['binding'],self.plan['units'],merged,completed_units=completed)
+        proposed={r['unit_id']:_route_unit(root,self.plan['binding'],
+                  {k:v for k,v in r.items() if k not in {'runtime','skills'}},cache={},routing_facts=routing.get(r['unit_id']))
+                  for r in self.plan['units'] if r['unit_id'] in routing and r['unit_id'] not in completed}
+        for name in completed:
+            if routing.get(name)!=self.plan.get('routing_facts',{}).get(name):
+                raise PlanError('routing amendment changes completed actor facts')
+        affected={n for n,f in routing.items() if f!=self.plan.get('routing_facts',{}).get(n)}
+        affected.update(n for n,r in proposed.items() if r!=self.plan['units_by_id'][n]['runtime'])
+        self.plan['routing_facts']=routing
+        for name,value in proposed.items():
+            if name not in completed:
+                self.plan['units_by_id'][name]['runtime']=value
+                next(r for r in self.plan['units'] if r['unit_id']==name)['runtime']=value
+        self.plan['execution_waves']=_execution_waves(self.plan)
+        return self._amend(reason,'ROUTING_FACTS',added=sorted(set(facts)|affected))
+
+    def instantiate(self, branch_class, unit, *, reason, routing_facts=None):
         if not reason: raise PlanError('dynamic amendment requires exact evidence reason')
         branch = self.plan['dynamic_branches'].get(branch_class)
         if not branch: raise PlanError('dynamic class is not authorized')
@@ -816,7 +940,17 @@ class ExecutionLedger:
         if set(unit['mutates']) & set(self.plan['scope_paths']): raise PlanError('dynamic unit duplicates canonical writer')
         row = copy.deepcopy(unit); row['skills'] = _unit_skills(row, policy)
         root = self.root or Path(__file__).resolve().parents[1]
-        row['runtime'] = _route_unit(root, self.plan['binding'], row, cache={})
+        completed={n for n,r in self.plan['ledger']['units'].items() if r['state']=='DONE'}
+        supplied=copy.deepcopy(self.plan.get('routing_facts',{}))
+        if routing_facts is not None: supplied[row['unit_id']]=copy.deepcopy(routing_facts)
+        routing=_routing_inventory(root,self.plan['binding'],self.plan['units']+[row],supplied,completed_units=completed)
+        proposed={r['unit_id']:_route_unit(root,self.plan['binding'],
+            {k:v for k,v in r.items() if k not in {'runtime','skills'}},cache={},routing_facts=routing[r['unit_id']])
+            for r in self.plan['units'] if r['unit_id'] in routing and r['unit_id'] not in completed
+            and routing[r['unit_id']]!=self.plan.get('routing_facts',{}).get(r['unit_id'])}
+        affected={n for n,f in routing.items() if n!=row['unit_id'] and f!=self.plan.get('routing_facts',{}).get(n)}
+        affected.update(n for n,r in proposed.items() if r!=self.plan['units_by_id'][n]['runtime'])
+        row['runtime'] = _route_unit(root, self.plan['binding'], row, cache={},routing_facts=routing.get(row['unit_id']))
         _topological(self.plan['units'] + [row])
         if row.get('output_path') and any(a['path'] == row['output_path'] for a in self.plan['artifact_map'].values()):
             raise PlanError('dynamic output duplicates canonical artifact')
@@ -836,6 +970,12 @@ class ExecutionLedger:
         for c in _compile_checks(root, metadata, [row], policy):
             if c['key'] not in existing: self.plan['checks'].append(c)
         self.plan['terminal_plan']['required_predicates'] = [c['key'] for c in self.plan['checks']]
+        self.plan['routing_facts']=routing
+        for name,value in proposed.items():
+            self.plan['units_by_id'][name]['runtime']=value
+            next(r for r in self.plan['units'] if r['unit_id']==name)['runtime']=value
+        self.plan['execution_waves']=_execution_waves(self.plan)
+        if affected: self._amend(reason,'ROUTING_FACTS',added=sorted(affected))
         return self._amend(reason, 'DYNAMIC_BRANCH', added=[row['unit_id']])
 
 
@@ -2302,8 +2442,26 @@ def validate_plan_transition(previous, candidate):
     if not added and _sealed_payload(previous) != _sealed_payload(candidate):
         raise PlanError('plan changed without amendment')
     if set(previous['units_by_id']) - set(candidate['units_by_id']): raise PlanError('prior units erased')
+    routing_units={name for event in added if event.get('kind')=='ROUTING_FACTS' for name in event.get('added',[])}
+    old_facts=previous.get('routing_facts',{});new_facts=candidate.get('routing_facts',{})
+    if set(old_facts)-set(new_facts): raise PlanError('existing routing facts erased')
+    new_units=set(candidate['units_by_id'])-set(previous['units_by_id'])
+    changed_facts={n for n in new_facts if new_facts[n]!=old_facts.get(n)}
+    completed={n for n,r in previous['ledger']['units'].items() if r['state']=='DONE'}
+    if (routing_units|changed_facts)&completed:
+        raise PlanError('completed routing facts or subjects cannot be amended')
+    if changed_facts-routing_units-new_units: raise PlanError('routing facts changed without pending amendment')
     for unit_id, row in previous['units_by_id'].items():
-        if candidate['units_by_id'][unit_id] != row: raise PlanError('existing unit authority changed')
+        new=candidate['units_by_id'][unit_id]
+        if new!=row:
+            if (unit_id not in routing_units or previous['ledger']['units'].get(unit_id,{}).get('state')=='DONE'
+                    or {k:v for k,v in new.items() if k!='runtime'}!={k:v for k,v in row.items() if k!='runtime'}):
+                raise PlanError('existing unit authority changed')
+    if routing_units:
+        for name,record in previous['ledger']['units'].items():
+            if candidate['ledger']['units'].get(name)!=record: raise PlanError('routing amendment rewrote completed receipt')
+        if candidate['ledger']['retry_binding']!=previous['ledger']['retry_binding']:
+            raise PlanError('routing amendment changed retry counters')
     for field in ('reads', 'artifacts', 'derivations', 'checks', 'units'):
         if set(previous['ledger'][field]) - set(candidate['ledger'][field]): raise PlanError('prior ledger evidence erased')
     for field in ('reads', 'artifacts', 'derivations'):
@@ -2410,6 +2568,7 @@ def _verify_package_structure(root, manifest, metadata):
                     or not actual.get('thread_id') or not actual.get('turn_id')
                     or (actual.get('model'), actual.get('reasoning')) != expected):
                 raise PlanError('actual native unit runtime receipt missing/mismatched')
+            verify_routed_activation(plan['units_by_id'][unit_id]['runtime'],actual,plan['binding']['executor_thread_id'])
             if actual['thread_id'] != plan['binding']['executor_thread_id']:
                 row = plan['units_by_id'][unit_id]
                 if (row['mutates'] or row['side_effects'] or not actual.get('agent_path')

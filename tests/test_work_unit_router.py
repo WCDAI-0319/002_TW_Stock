@@ -1,5 +1,6 @@
 import json
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from tools.jev_adapter import JevUnavailable
@@ -117,13 +118,24 @@ class WorkUnitRouterTests(unittest.TestCase):
     def test_parallel_scopes_and_dependency_guard(self):
         common = dict(adviser=unavailable, new_agent_reason="independent_domain", baton_pointer="baton.json")
         first = route_work_unit(unit("A", parallel_with=("B",)), **common)
-        second = route_work_unit(unit("B"), **common)
+        second = route_work_unit(unit("B",domain='independent-review'),
+                                 **{**common,'baton_pointer':'independent-review-baton.json'})
         manifest = routing_manifest(TASK, [first, second], compact_baton_bytes=100)
         self.assertEqual(2, manifest["stats"]["new_agent_count"])
         self.assertEqual([["A", "B"]], manifest["stats"]["independent_parallel_pairs"])
         second["scope_paths"] = first["scope_paths"]
         with self.assertRaisesRegex(CheckpointError, "share scope"):
             routing_manifest(TASK, [first, second])
+
+    def test_existing_audit_catches_planner_bypassing_reuse(self):
+        from tools import execution_planner as ep, gov_ai_routing_audit as audit
+        root=Path(__file__).resolve().parents[1]
+        self.assertEqual('PASS',audit.orchestration_conformance(root)['status'])
+        real=ep._route_unit
+        def old(root,binding,row,*,cache,routing_facts=None):
+            return real(root,binding,row,cache=cache)
+        with patch.object(ep,'_route_unit',side_effect=old),self.assertRaisesRegex(ValueError,'reuse'):
+            audit.orchestration_conformance(root)
 
 
 if __name__ == "__main__":
