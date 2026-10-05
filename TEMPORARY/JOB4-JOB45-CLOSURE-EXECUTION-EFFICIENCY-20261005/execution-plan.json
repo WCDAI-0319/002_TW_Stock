@@ -24171,6 +24171,808 @@
           "unit_id": "A_R5_MODEL_SLIM_REPAIR_PROOF",
           "unit_scope_sha256": "1cbbbe6b9ab75a2ebf72a7d214295c6e821dd579ca00e2f731b9f7a206948293"
         }
+      },
+      "R5_DIRECT_COST": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "status": "FIXED_STUDY_COMPLETE_REVIEW_REMAINS",
+            "completed_cases": 4,
+            "sessions": 2194,
+            "failures": [],
+            "evidence": [
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/daily.csv.gz",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "12a3b8eb7490a2e28d0035f9bbfd93a4bdf5e7749d1dc05c8daf9670330bb43c"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/actions.csv.gz",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "2c851ae501427566f595d96b287c53c14a4bd115ed1e0f7c79b6d65dbd55d95a"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/attribution.csv.gz",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "4ceb4f7f1242ddb6fda59a059b2a69331d47c66942b6d09e9653b51b546d7a57"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/accepted.csv.gz",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "9a535fa8884dc144d69d0a6468da936828e70cf66db47ce1115ecb5758ff015d"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/summary.csv",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "50216791b67321c26116dee327158e03c516c8fb953a5c681d279e766547c697"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/annual.csv",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "c32d76e22746cde5cbc05867598b3e1888ec8561cf8b2f7e13e24dc3eaefe875"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/promotions.csv.gz",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "3ca098162492a6d220ddd590860176e791e6c5bd20ec8a3fd8db26fd75e6aeb9"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/pre_seam_diagnostics.csv.gz",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "b6c7a78ade74660f6497a01707a1f5ca1b900613dad2939a1cd4f47e9841f96b"
+              },
+              {
+                "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-comparison.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "ab6b8a007929f24e8df24c03fe2b764b7018f8526c3bf91a7c37d99fc5a9077f"
+              }
+            ],
+            "manual_observations": {
+              "id": "fixed_candidate_full_performance",
+              "status": "COMPONENT_ACCOUNTING_PASS",
+              "observations": [
+                {
+                  "candidate_id": "JOB45_FIXED_V5::MINIMUM_DELTA_150::V1",
+                  "cost_bps": 5.0,
+                  "cagr": 0.6305991189474867,
+                  "wealth": 81493848.94260015,
+                  "actions": 17400,
+                  "mdd": -0.3044458066022947,
+                  "fees": 3725503.5797604285,
+                  "normalized_turnover": 47.56246551722658,
+                  "actual_removal_replay": false
+                },
+                {
+                  "candidate_id": "JOB45_FIXED_V5::MINIMUM_DELTA_150::V1",
+                  "cost_bps": 25.0,
+                  "cagr": 0.48967732060163893,
+                  "wealth": 36126829.846706815,
+                  "actions": 17508,
+                  "mdd": -0.3431033533517459,
+                  "fees": 10056250.5030321,
+                  "normalized_turnover": 46.99831492048052,
+                  "actual_removal_replay": false
+                },
+                {
+                  "candidate_id": "JOB45_FIXED_V5::ROUTINE_COOLDOWN_2::V1",
+                  "cost_bps": 5.0,
+                  "cagr": 0.6352411750051268,
+                  "wealth": 83605784.48279126,
+                  "actions": 19597,
+                  "mdd": -0.2821809185632205,
+                  "fees": 3881298.8003155263,
+                  "normalized_turnover": 47.2136347048702,
+                  "actual_removal_replay": false
+                },
+                {
+                  "candidate_id": "JOB45_FIXED_V5::ROUTINE_COOLDOWN_2::V1",
+                  "cost_bps": 25.0,
+                  "cagr": 0.49521379689433376,
+                  "wealth": 37353359.0211375,
+                  "actions": 19567,
+                  "mdd": -0.3161999171964047,
+                  "fees": 10493707.043487849,
+                  "normalized_turnover": 46.67675019531981,
+                  "actual_removal_replay": false
+                }
+              ],
+              "fullcalendar": true,
+              "zero_cash_injections": true,
+              "exact_annual_carries": 8,
+              "holdings_limit": 15,
+              "adoption": false,
+              "independent_economic_acceptance_pending": true
+            },
+            "data_manual_check": {
+              "id": "source_inventory_pit_and_rebuild",
+              "status": "PASS",
+              "exact_raw_artifacts": 8,
+              "definition": {
+                "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "09b1303ddd5ec2d493e2251e308fa15ee3945b25293bfe966e4a5ea9d59821a7"
+              },
+              "source_qualification_unchanged": true,
+              "rebuild_recipe": "Exact retained protocol and accepted entrypoint, original9part book/native/fixedG manifests; only separately planned justified retry. No repeated numerical derivation."
+            },
+            "adoption": false
+          }
+        },
+        "output_fingerprint": "67092f716d22eb8c983b20cda803b44f5c69858e58987cd0a8fad1cf8c88e9e4",
+        "consumed_inputs": {
+          "R5_FIXED_SURVIVOR_PREREGISTRATION": "d24d9ad18b3456faed2a1cc2649eb2d7168d5db0aa6f6e9ae21a499894c460eb",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor-model.json": "f304e17db177722fcedc1d7c83f5cd8aca04bd631dc0aa18afc07efd27f8aec3",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor.formation.json": "7707509cbd67f511e3aff012a8a86ec7b9844002a3dcb0701504f8ee33e3f744",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json": "fadc4354ec932c808a20d013adb1a3581b313969d1dd8c914b069f0c5bc617e2",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json": "774bf901dde6e163d1a4bb94bb4111ed2aed1a05c1f3f61368bd71b2f1084ce4",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json": "fbc60a07c5a6711e4b6ba6d862baa03cc3cb382250d9ef4d6e7761597196936c",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-definition.json": "97d2e0b6f8ab7d4e1943313e9ea1bb958f6ffac2e63b63386e12c856cd790149",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-definition.json": "5c6b37497253760c7d6731abbbbd0402f381e9ddc131d8b207c7bca576da0f33",
+          "A_R5_FIXED_DEFINITION_REVIEW": "186f4bfb26a5f1a39059bca3a50fc3f83790436fc1614409a859d29ff0348c52"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/daily.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/actions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/attribution.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/accepted.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/summary.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/annual.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/promotions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/pre_seam_diagnostics.csv.gz",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-comparison.json"
+        ],
+        "skill": "SKILLS/performance/SKILL.md",
+        "plan_version": 50,
+        "material_effects": {
+          "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/daily.csv.gz": "12a3b8eb7490a2e28d0035f9bbfd93a4bdf5e7749d1dc05c8daf9670330bb43c",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/actions.csv.gz": "2c851ae501427566f595d96b287c53c14a4bd115ed1e0f7c79b6d65dbd55d95a",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/attribution.csv.gz": "4ceb4f7f1242ddb6fda59a059b2a69331d47c66942b6d09e9653b51b546d7a57",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/accepted.csv.gz": "9a535fa8884dc144d69d0a6468da936828e70cf66db47ce1115ecb5758ff015d",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/summary.csv": "50216791b67321c26116dee327158e03c516c8fb953a5c681d279e766547c697",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/annual.csv": "c32d76e22746cde5cbc05867598b3e1888ec8561cf8b2f7e13e24dc3eaefe875",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/promotions.csv.gz": "3ca098162492a6d220ddd590860176e791e6c5bd20ec8a3fd8db26fd75e6aeb9",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/pre_seam_diagnostics.csv.gz": "b6c7a78ade74660f6497a01707a1f5ca1b900613dad2939a1cd4f47e9841f96b",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-comparison.json": "43a6c0cb112e1cc68b52402b8b487e9a6fa379f6d7404f58fd03b561530151da"
+        },
+        "material_text_identities": {
+          "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/summary.csv": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "e4e3ce4085770bae57b480fd9c8f5b9a0ba977f3a155f5af4e4fd5bd6b55c0e5"
+          },
+          "DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/annual.csv": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "98e55b58e04241803fc2a76a3038a7cf15e20e3ee3b39926634838b1f9847320"
+          },
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-comparison.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "ab6b8a007929f24e8df24c03fe2b764b7018f8526c3bf91a7c37d99fc5a9077f"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "turn_id": "01a10b2b-7595-7893-9485-d97cf990e2f8",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\04\\rollout-2026-10-04T19-37-46-01a106b4-ac34-7aa0-92ac-d4b9d4388910.jsonl",
+          "writer_ownership_certified": false
+        }
+      },
+      "R5_DIRECT_REMOVAL": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "status": "FIXED_STUDY_COMPLETE_REVIEW_REMAINS",
+            "completed_cases": 2,
+            "sessions": 2194,
+            "failures": [],
+            "evidence": [
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/daily.csv.gz",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "2a093937e45324812bb8205d8db2f561d10cf4e69d920de60437f04d6c4ee574"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/actions.csv.gz",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "2116baa2f7af8008a2619a5e4bb8b083ba8e1d4b00238ca71891616bc52eb892"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/attribution.csv.gz",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "54ad00f2dd7e3653c376824e3f610aaee21db7a382177d27a96d9dd0fd0ad01c"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/accepted.csv.gz",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "17a16523da1e26115c418554b6093b75e8fc9c4475b6d7aa68190cb94949f896"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/summary.csv",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "62030df24a35d66142ed62e56694fdcb5fb729728ee3efe3143a3a6f685d4b8b"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/annual.csv",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "cfdd8818fa5ce839d94b238ed0cca184aa916b58148b3acc5ae3cca3c4d5cedd"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/promotions.csv.gz",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "8cc00dbaee1a1a5c638519268b132723643daad10e4fe0a0fb18250778c2f4da"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/pre_seam_diagnostics.csv.gz",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "b76b647c01f6273c0b8254008c3f91010b3b90cf070a30a0ec282a1ac9856c44"
+              },
+              {
+                "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-comparison.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "fa7e7340addac964cd645bb863cf751f30dd423ef106ad857fe4eeb1fa9256ff"
+              }
+            ],
+            "manual_observations": {
+              "id": "fixed_candidate_full_performance",
+              "status": "COMPONENT_ACCOUNTING_PASS",
+              "observations": [
+                {
+                  "candidate_id": "JOB45_FIXED_V5::MINIMUM_DELTA_150::V1",
+                  "cost_bps": 10.0,
+                  "cagr": 0.5557822571332764,
+                  "wealth": 53399762.87969171,
+                  "actions": 17511,
+                  "mdd": -0.31431755723906996,
+                  "fees": 6593839.96871694,
+                  "normalized_turnover": 48.333379057734604,
+                  "actual_removal_replay": true
+                },
+                {
+                  "candidate_id": "JOB45_FIXED_V5::ROUTINE_COOLDOWN_2::V1",
+                  "cost_bps": 10.0,
+                  "cagr": 0.5674480095606913,
+                  "wealth": 57113437.80552226,
+                  "actions": 19708,
+                  "mdd": -0.28260000321775736,
+                  "fees": 6823060.058755024,
+                  "normalized_turnover": 47.861480303552185,
+                  "actual_removal_replay": true
+                }
+              ],
+              "fullcalendar": true,
+              "zero_cash_injections": true,
+              "exact_annual_carries": 8,
+              "holdings_limit": 15,
+              "adoption": false,
+              "independent_economic_acceptance_pending": true
+            },
+            "data_manual_check": {
+              "id": "source_inventory_pit_and_rebuild",
+              "status": "PASS",
+              "exact_raw_artifacts": 8,
+              "definition": {
+                "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "5fc7ae9334bac8e3140a83ae50d133a91b41cac38480953e4ba0500acea7438f"
+              },
+              "source_qualification_unchanged": true,
+              "rebuild_recipe": "Exact retained protocol and accepted entrypoint, original9part book/native/fixedG manifests; only separately planned justified retry. No repeated numerical derivation."
+            },
+            "adoption": false
+          }
+        },
+        "output_fingerprint": "92e17a46631f7beed6f95c69f21b7f980fe0859bdbcf6f2a6b574c269db1c5d1",
+        "consumed_inputs": {
+          "R5_FIXED_SURVIVOR_PREREGISTRATION": "d24d9ad18b3456faed2a1cc2649eb2d7168d5db0aa6f6e9ae21a499894c460eb",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor-model.json": "f304e17db177722fcedc1d7c83f5cd8aca04bd631dc0aa18afc07efd27f8aec3",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor.formation.json": "7707509cbd67f511e3aff012a8a86ec7b9844002a3dcb0701504f8ee33e3f744",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json": "fadc4354ec932c808a20d013adb1a3581b313969d1dd8c914b069f0c5bc617e2",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json": "774bf901dde6e163d1a4bb94bb4111ed2aed1a05c1f3f61368bd71b2f1084ce4",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json": "fbc60a07c5a6711e4b6ba6d862baa03cc3cb382250d9ef4d6e7761597196936c",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-definition.json": "97d2e0b6f8ab7d4e1943313e9ea1bb958f6ffac2e63b63386e12c856cd790149",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-definition.json": "5c6b37497253760c7d6731abbbbd0402f381e9ddc131d8b207c7bca576da0f33",
+          "A_R5_FIXED_DEFINITION_REVIEW": "186f4bfb26a5f1a39059bca3a50fc3f83790436fc1614409a859d29ff0348c52"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/daily.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/actions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/attribution.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/accepted.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/summary.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/annual.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/promotions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/pre_seam_diagnostics.csv.gz",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-comparison.json"
+        ],
+        "skill": "SKILLS/performance/SKILL.md",
+        "plan_version": 50,
+        "material_effects": {
+          "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/daily.csv.gz": "2a093937e45324812bb8205d8db2f561d10cf4e69d920de60437f04d6c4ee574",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/actions.csv.gz": "2116baa2f7af8008a2619a5e4bb8b083ba8e1d4b00238ca71891616bc52eb892",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/attribution.csv.gz": "54ad00f2dd7e3653c376824e3f610aaee21db7a382177d27a96d9dd0fd0ad01c",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/accepted.csv.gz": "17a16523da1e26115c418554b6093b75e8fc9c4475b6d7aa68190cb94949f896",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/summary.csv": "62030df24a35d66142ed62e56694fdcb5fb729728ee3efe3143a3a6f685d4b8b",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/annual.csv": "cfdd8818fa5ce839d94b238ed0cca184aa916b58148b3acc5ae3cca3c4d5cedd",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/promotions.csv.gz": "8cc00dbaee1a1a5c638519268b132723643daad10e4fe0a0fb18250778c2f4da",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/pre_seam_diagnostics.csv.gz": "b76b647c01f6273c0b8254008c3f91010b3b90cf070a30a0ec282a1ac9856c44",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-comparison.json": "529c34389b5ae14733b741a943b0d6f3cb863914c70b61fdefe3692c96c26e9b"
+        },
+        "material_text_identities": {
+          "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/summary.csv": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "028160ba919d8cf6a23ac1f49fcfa396a0a7eef824ecda00f347e9ee56046dcf"
+          },
+          "DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/annual.csv": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "658417e73b66d9f1b41e66149f69eb657c8073edb716a3fcf6d3b8de2f6855e4"
+          },
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-comparison.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "fa7e7340addac964cd645bb863cf751f30dd423ef106ad857fe4eeb1fa9256ff"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "turn_id": "01a10b2b-7595-7893-9485-d97cf990e2f8",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\04\\rollout-2026-10-04T19-37-46-01a106b4-ac34-7aa0-92ac-d4b9d4388910.jsonl",
+          "writer_ownership_certified": false
+        }
+      },
+      "R5_BATCH_COST": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "status": "FIXED_STUDY_COMPLETE_REVIEW_REMAINS",
+            "completed_cases": 4,
+            "sessions": 2194,
+            "failures": [],
+            "evidence": [
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/daily.csv.gz",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "101d5f83476f877a97c6ea18c221aeea4281f1047bcfe118a2647b5496c27168"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/actions.csv.gz",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "cbe3b959a034416d248103c5566a6501e96d8f11783bf59d5c94f79b259df12c"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/attribution.csv.gz",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "bd6f6bf701f1ee54349a4f5d7f2109892200397ef583035cec4a6bb397782cd6"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/accepted.csv.gz",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "a4dda43b120512beb52735c55d915c530ad89e84f9acc6af0a41b51640e6bad6"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/summary.csv",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "2e6daff8bed1c1dbaeba6fc9573b98ec13119f57fe8b484e60c300a80f6f1e2e"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/annual.csv",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "fc4fa500adca22125a9a29856217cd0d9a7486241c67cd9c5a797c8ae784e221"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/promotions.csv.gz",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "e538bcd8b377a6e0270b27f53ee365c0ffa910450fdbf926ac75d9a4a5d9f010"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/pre_seam_diagnostics.csv.gz",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "b7303fdba2d8fd7d62027123ae05907d25c2d934617e4b06ff01abdca5266b76"
+              },
+              {
+                "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-comparison.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "0a0943b67e7ff83b5d075ce3bdf1068ced8bc8d5c0494d299791ce6f20c639d7"
+              }
+            ],
+            "manual_observations": {
+              "id": "fixed_candidate_full_performance",
+              "status": "COMPONENT_ACCOUNTING_PASS",
+              "observations": [
+                {
+                  "candidate_id": "JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_250::V1",
+                  "cost_bps": 5.0,
+                  "cagr": 0.6522706045656328,
+                  "wealth": 91776309.06265469,
+                  "actions": 21896,
+                  "mdd": -0.3047094002020905,
+                  "fees": 4415805.514725186,
+                  "normalized_turnover": 51.057296415059405,
+                  "actual_removal_replay": false
+                },
+                {
+                  "candidate_id": "JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_250::V1",
+                  "cost_bps": 25.0,
+                  "cagr": 0.49984105676973156,
+                  "wealth": 38406713.03991299,
+                  "actions": 21846,
+                  "mdd": -0.34507031503051444,
+                  "fees": 11369580.742166542,
+                  "normalized_turnover": 50.367773644397325,
+                  "actual_removal_replay": false
+                },
+                {
+                  "candidate_id": "JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_350::V1",
+                  "cost_bps": 5.0,
+                  "cagr": 0.6517580781938106,
+                  "wealth": 91520409.62641566,
+                  "actions": 21649,
+                  "mdd": -0.3075947047391323,
+                  "fees": 4403594.128292205,
+                  "normalized_turnover": 50.98775303197372,
+                  "actual_removal_replay": false
+                },
+                {
+                  "candidate_id": "JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_350::V1",
+                  "cost_bps": 25.0,
+                  "cagr": 0.49964930527406337,
+                  "wealth": 38362543.681872144,
+                  "actions": 21613,
+                  "mdd": -0.347688540334399,
+                  "fees": 11357829.244810691,
+                  "normalized_turnover": 50.29836024706134,
+                  "actual_removal_replay": false
+                }
+              ],
+              "fullcalendar": true,
+              "zero_cash_injections": true,
+              "exact_annual_carries": 8,
+              "holdings_limit": 15,
+              "adoption": false,
+              "independent_economic_acceptance_pending": true
+            },
+            "data_manual_check": {
+              "id": "source_inventory_pit_and_rebuild",
+              "status": "PASS",
+              "exact_raw_artifacts": 8,
+              "definition": {
+                "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-definition.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "e1b53476b33b9b12da50e3c140b4957127f880ff485808973c1447548024dfda"
+              },
+              "source_qualification_unchanged": true,
+              "rebuild_recipe": "Exact retained protocol and accepted entrypoint, original9part book/native/fixedG manifests; only separately planned justified retry. No repeated numerical derivation."
+            },
+            "adoption": false
+          }
+        },
+        "output_fingerprint": "0d42ed467ad47c0e56d7c6db4799f9edbb1a15ffbf100d013de08340e7d1b56b",
+        "consumed_inputs": {
+          "R5_FIXED_SURVIVOR_PREREGISTRATION": "d24d9ad18b3456faed2a1cc2649eb2d7168d5db0aa6f6e9ae21a499894c460eb",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor-model.json": "f304e17db177722fcedc1d7c83f5cd8aca04bd631dc0aa18afc07efd27f8aec3",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor.formation.json": "7707509cbd67f511e3aff012a8a86ec7b9844002a3dcb0701504f8ee33e3f744",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json": "fadc4354ec932c808a20d013adb1a3581b313969d1dd8c914b069f0c5bc617e2",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json": "774bf901dde6e163d1a4bb94bb4111ed2aed1a05c1f3f61368bd71b2f1084ce4",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json": "fbc60a07c5a6711e4b6ba6d862baa03cc3cb382250d9ef4d6e7761597196936c",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-definition.json": "97d2e0b6f8ab7d4e1943313e9ea1bb958f6ffac2e63b63386e12c856cd790149",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-definition.json": "5c6b37497253760c7d6731abbbbd0402f381e9ddc131d8b207c7bca576da0f33",
+          "A_R5_FIXED_DEFINITION_REVIEW": "186f4bfb26a5f1a39059bca3a50fc3f83790436fc1614409a859d29ff0348c52"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/daily.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/actions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/attribution.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/accepted.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/summary.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/annual.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/promotions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/pre_seam_diagnostics.csv.gz",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-comparison.json"
+        ],
+        "skill": "SKILLS/performance/SKILL.md",
+        "plan_version": 50,
+        "material_effects": {
+          "DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/daily.csv.gz": "101d5f83476f877a97c6ea18c221aeea4281f1047bcfe118a2647b5496c27168",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/actions.csv.gz": "cbe3b959a034416d248103c5566a6501e96d8f11783bf59d5c94f79b259df12c",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/attribution.csv.gz": "bd6f6bf701f1ee54349a4f5d7f2109892200397ef583035cec4a6bb397782cd6",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/accepted.csv.gz": "a4dda43b120512beb52735c55d915c530ad89e84f9acc6af0a41b51640e6bad6",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/summary.csv": "2e6daff8bed1c1dbaeba6fc9573b98ec13119f57fe8b484e60c300a80f6f1e2e",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/annual.csv": "fc4fa500adca22125a9a29856217cd0d9a7486241c67cd9c5a797c8ae784e221",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/promotions.csv.gz": "e538bcd8b377a6e0270b27f53ee365c0ffa910450fdbf926ac75d9a4a5d9f010",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/pre_seam_diagnostics.csv.gz": "b7303fdba2d8fd7d62027123ae05907d25c2d934617e4b06ff01abdca5266b76",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-comparison.json": "f3e1211b469519dc79451d661d119a6acec02f60ecae2367c89ea230d2d22fbb"
+        },
+        "material_text_identities": {
+          "DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/summary.csv": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "2dde24784c58ae60eef31e47cdebb5e90eed6655bcf638171f7c04a942d6b748"
+          },
+          "DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/annual.csv": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "60bd1fbb2607417984d20e4586d6903d32afcd84e6176b719cf742cd143037ab"
+          },
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-comparison.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "0a0943b67e7ff83b5d075ce3bdf1068ced8bc8d5c0494d299791ce6f20c639d7"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "turn_id": "01a10b2b-7595-7893-9485-d97cf990e2f8",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\04\\rollout-2026-10-04T19-37-46-01a106b4-ac34-7aa0-92ac-d4b9d4388910.jsonl",
+          "writer_ownership_certified": false
+        }
+      },
+      "R5_BATCH_REMOVAL": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "status": "FIXED_STUDY_COMPLETE_REVIEW_REMAINS",
+            "completed_cases": 2,
+            "sessions": 2194,
+            "failures": [],
+            "evidence": [
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/daily.csv.gz",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "0eaf021c5fa3a16e0d4f78248509ef8c3dbaf1dbc88c71d7187ff311f593a8e7"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/actions.csv.gz",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "52e7b99acf2a3bf96d26e63463c71d4bb9d272815c08176f45a6b38feab05549"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/attribution.csv.gz",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "8822c94fd5269f8ad1dfd4c3bbb9c19e61269f9b1c9daa5bddb4a1bc5cadefe7"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/accepted.csv.gz",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "6f3399506c732cc7aa54dd01b2369ff96f02a30751c50478c02f98b5b39cef94"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/summary.csv",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "29bb05b9b14aaa8a100f8a18a4bcf56557aab43a602bfca381d2eb79cdea4d67"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/annual.csv",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "9fe2efed5478eeb844efa68cb9afb32c664afabb7e13e7ebfcb390a58c1d8e51"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/promotions.csv.gz",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "11025386cbf5b0275af0e7d30cc0cc11fae4cf3f503f51b1721e46efa7e06650"
+              },
+              {
+                "path": "DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/pre_seam_diagnostics.csv.gz",
+                "hash_mode": "RAW_BYTES",
+                "sha256": "50515b21c3e8ee9e13d38216fcc40ea9cea1b94c9234ba2129e4162250890ce2"
+              },
+              {
+                "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-comparison.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "26a7fe44a797e9f33c6c4e1a58bd15f82070d417011bdd1625ae1753c34bd6c1"
+              }
+            ],
+            "manual_observations": {
+              "id": "fixed_candidate_full_performance",
+              "status": "COMPONENT_ACCOUNTING_PASS",
+              "observations": [
+                {
+                  "candidate_id": "JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_250::V1",
+                  "cost_bps": 10.0,
+                  "cagr": 0.5727507085052057,
+                  "wealth": 58876096.10183833,
+                  "actions": 22034,
+                  "mdd": -0.3150264512804074,
+                  "fees": 7684596.717120101,
+                  "normalized_turnover": 51.88920755482077,
+                  "actual_removal_replay": true
+                },
+                {
+                  "candidate_id": "JOB45_FIXED_V5::GROSS_ROUTINE_DELTA_350::V1",
+                  "cost_bps": 10.0,
+                  "cagr": 0.5727180267301857,
+                  "wealth": 58865086.00438292,
+                  "actions": 21790,
+                  "mdd": -0.3178429649973511,
+                  "fees": 7664669.9730874915,
+                  "normalized_turnover": 51.79782382311386,
+                  "actual_removal_replay": true
+                }
+              ],
+              "fullcalendar": true,
+              "zero_cash_injections": true,
+              "exact_annual_carries": 8,
+              "holdings_limit": 15,
+              "adoption": false,
+              "independent_economic_acceptance_pending": true
+            },
+            "data_manual_check": {
+              "id": "source_inventory_pit_and_rebuild",
+              "status": "PASS",
+              "exact_raw_artifacts": 8,
+              "definition": {
+                "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-definition.json",
+                "hash_mode": "UTF8_LF",
+                "sha256": "ef00f9a779e09cf9ae90cfbc955dec7d4a5715d8ea4e8af6252945e595793d58"
+              },
+              "source_qualification_unchanged": true,
+              "rebuild_recipe": "Exact retained protocol and accepted entrypoint, original9part book/native/fixedG manifests; only separately planned justified retry. No repeated numerical derivation."
+            },
+            "adoption": false
+          }
+        },
+        "output_fingerprint": "46cbd473446464110f44b22cfa5e5e8cbcb0b3bb231aeffd440bb7ca5eccdc3f",
+        "consumed_inputs": {
+          "R5_FIXED_SURVIVOR_PREREGISTRATION": "d24d9ad18b3456faed2a1cc2649eb2d7168d5db0aa6f6e9ae21a499894c460eb",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor-model.json": "f304e17db177722fcedc1d7c83f5cd8aca04bd631dc0aa18afc07efd27f8aec3",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor.formation.json": "7707509cbd67f511e3aff012a8a86ec7b9844002a3dcb0701504f8ee33e3f744",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json": "fadc4354ec932c808a20d013adb1a3581b313969d1dd8c914b069f0c5bc617e2",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json": "774bf901dde6e163d1a4bb94bb4111ed2aed1a05c1f3f61368bd71b2f1084ce4",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json": "fbc60a07c5a6711e4b6ba6d862baa03cc3cb382250d9ef4d6e7761597196936c",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-definition.json": "97d2e0b6f8ab7d4e1943313e9ea1bb958f6ffac2e63b63386e12c856cd790149",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-definition.json": "5c6b37497253760c7d6731abbbbd0402f381e9ddc131d8b207c7bca576da0f33",
+          "A_R5_FIXED_DEFINITION_REVIEW": "186f4bfb26a5f1a39059bca3a50fc3f83790436fc1614409a859d29ff0348c52"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/daily.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/actions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/attribution.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/accepted.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/summary.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/annual.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/promotions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/pre_seam_diagnostics.csv.gz",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-comparison.json"
+        ],
+        "skill": "SKILLS/performance/SKILL.md",
+        "plan_version": 50,
+        "material_effects": {
+          "DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/daily.csv.gz": "0eaf021c5fa3a16e0d4f78248509ef8c3dbaf1dbc88c71d7187ff311f593a8e7",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/actions.csv.gz": "52e7b99acf2a3bf96d26e63463c71d4bb9d272815c08176f45a6b38feab05549",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/attribution.csv.gz": "8822c94fd5269f8ad1dfd4c3bbb9c19e61269f9b1c9daa5bddb4a1bc5cadefe7",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/accepted.csv.gz": "6f3399506c732cc7aa54dd01b2369ff96f02a30751c50478c02f98b5b39cef94",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/summary.csv": "29bb05b9b14aaa8a100f8a18a4bcf56557aab43a602bfca381d2eb79cdea4d67",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/annual.csv": "9fe2efed5478eeb844efa68cb9afb32c664afabb7e13e7ebfcb390a58c1d8e51",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/promotions.csv.gz": "11025386cbf5b0275af0e7d30cc0cc11fae4cf3f503f51b1721e46efa7e06650",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/pre_seam_diagnostics.csv.gz": "50515b21c3e8ee9e13d38216fcc40ea9cea1b94c9234ba2129e4162250890ce2",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-comparison.json": "f60bc4e607715a1ea0bc1689c98529fc48b0f2912e434b9eb8c87e5f2113a66a"
+        },
+        "material_text_identities": {
+          "DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/summary.csv": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "6b541937369235039999309d0fca13bb5596be0a91b96589caa85ec42d6b4633"
+          },
+          "DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/annual.csv": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "1b8ee5d32ce998edfb11b76a83599f936366ac11904927ad8907c228a837a3f4"
+          },
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-comparison.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "26a7fe44a797e9f33c6c4e1a58bd15f82070d417011bdd1625ae1753c34bd6c1"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "turn_id": "01a10b2b-7595-7893-9485-d97cf990e2f8",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\04\\rollout-2026-10-04T19-37-46-01a106b4-ac34-7aa0-92ac-d4b9d4388910.jsonl",
+          "writer_ownership_certified": false
+        }
+      },
+      "R5_FIXED_EVIDENCE_COVERAGE": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "status": "FULL_FIXED_EVIDENCE_COMPONENT_PASS_INDEPENDENT_REVIEW_PENDING",
+            "performance": {
+              "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
+              "hash_mode": "UTF8_LF",
+              "sha256": "edd50ff0097054d2f3a79e13ca810314f73bc26e22214c44309c139190c2ca52"
+            },
+            "coverage": {
+              "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-fixed-replay.formation.json",
+              "hash_mode": "UTF8_LF",
+              "sha256": "bd041d7749265d572966faa3b5d9ce10ee159c1e42dcc74dd4520fa54493f2b7"
+            },
+            "events": 21,
+            "sources": 34,
+            "dispositions": 392,
+            "serious_measured_candidates": 4,
+            "new_cases": 12,
+            "actual_removal": "2344 funding-only",
+            "adoption": false
+          }
+        },
+        "output_fingerprint": "0d4a2f33d66dc5aa52be2b10fb3d5f793046591d1d36c0695845e5c2604b90fa",
+        "consumed_inputs": {
+          "R5_DIRECT_COST": "67092f716d22eb8c983b20cda803b44f5c69858e58987cd0a8fad1cf8c88e9e4",
+          "R5_DIRECT_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/daily.csv.gz": "12a3b8eb7490a2e28d0035f9bbfd93a4bdf5e7749d1dc05c8daf9670330bb43c",
+          "R5_DIRECT_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/actions.csv.gz": "2c851ae501427566f595d96b287c53c14a4bd115ed1e0f7c79b6d65dbd55d95a",
+          "R5_DIRECT_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/attribution.csv.gz": "4ceb4f7f1242ddb6fda59a059b2a69331d47c66942b6d09e9653b51b546d7a57",
+          "R5_DIRECT_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/accepted.csv.gz": "9a535fa8884dc144d69d0a6468da936828e70cf66db47ce1115ecb5758ff015d",
+          "R5_DIRECT_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/summary.csv": "50216791b67321c26116dee327158e03c516c8fb953a5c681d279e766547c697",
+          "R5_DIRECT_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/annual.csv": "c32d76e22746cde5cbc05867598b3e1888ec8561cf8b2f7e13e24dc3eaefe875",
+          "R5_DIRECT_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/promotions.csv.gz": "3ca098162492a6d220ddd590860176e791e6c5bd20ec8a3fd8db26fd75e6aeb9",
+          "R5_DIRECT_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/pre_seam_diagnostics.csv.gz": "b6c7a78ade74660f6497a01707a1f5ca1b900613dad2939a1cd4f47e9841f96b",
+          "R5_DIRECT_COST:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-comparison.json": "43a6c0cb112e1cc68b52402b8b487e9a6fa379f6d7404f58fd03b561530151da",
+          "R5_DIRECT_REMOVAL": "92e17a46631f7beed6f95c69f21b7f980fe0859bdbcf6f2a6b574c269db1c5d1",
+          "R5_DIRECT_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/daily.csv.gz": "2a093937e45324812bb8205d8db2f561d10cf4e69d920de60437f04d6c4ee574",
+          "R5_DIRECT_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/actions.csv.gz": "2116baa2f7af8008a2619a5e4bb8b083ba8e1d4b00238ca71891616bc52eb892",
+          "R5_DIRECT_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/attribution.csv.gz": "54ad00f2dd7e3653c376824e3f610aaee21db7a382177d27a96d9dd0fd0ad01c",
+          "R5_DIRECT_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/accepted.csv.gz": "17a16523da1e26115c418554b6093b75e8fc9c4475b6d7aa68190cb94949f896",
+          "R5_DIRECT_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/summary.csv": "62030df24a35d66142ed62e56694fdcb5fb729728ee3efe3143a3a6f685d4b8b",
+          "R5_DIRECT_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/annual.csv": "cfdd8818fa5ce839d94b238ed0cca184aa916b58148b3acc5ae3cca3c4d5cedd",
+          "R5_DIRECT_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/promotions.csv.gz": "8cc00dbaee1a1a5c638519268b132723643daad10e4fe0a0fb18250778c2f4da",
+          "R5_DIRECT_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/pre_seam_diagnostics.csv.gz": "b76b647c01f6273c0b8254008c3f91010b3b90cf070a30a0ec282a1ac9856c44",
+          "R5_DIRECT_REMOVAL:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-comparison.json": "529c34389b5ae14733b741a943b0d6f3cb863914c70b61fdefe3692c96c26e9b",
+          "R5_BATCH_COST": "0d42ed467ad47c0e56d7c6db4799f9edbb1a15ffbf100d013de08340e7d1b56b",
+          "R5_BATCH_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/daily.csv.gz": "101d5f83476f877a97c6ea18c221aeea4281f1047bcfe118a2647b5496c27168",
+          "R5_BATCH_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/actions.csv.gz": "cbe3b959a034416d248103c5566a6501e96d8f11783bf59d5c94f79b259df12c",
+          "R5_BATCH_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/attribution.csv.gz": "bd6f6bf701f1ee54349a4f5d7f2109892200397ef583035cec4a6bb397782cd6",
+          "R5_BATCH_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/accepted.csv.gz": "a4dda43b120512beb52735c55d915c530ad89e84f9acc6af0a41b51640e6bad6",
+          "R5_BATCH_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/summary.csv": "2e6daff8bed1c1dbaeba6fc9573b98ec13119f57fe8b484e60c300a80f6f1e2e",
+          "R5_BATCH_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/annual.csv": "fc4fa500adca22125a9a29856217cd0d9a7486241c67cd9c5a797c8ae784e221",
+          "R5_BATCH_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/promotions.csv.gz": "e538bcd8b377a6e0270b27f53ee365c0ffa910450fdbf926ac75d9a4a5d9f010",
+          "R5_BATCH_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/pre_seam_diagnostics.csv.gz": "b7303fdba2d8fd7d62027123ae05907d25c2d934617e4b06ff01abdca5266b76",
+          "R5_BATCH_COST:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-comparison.json": "f3e1211b469519dc79451d661d119a6acec02f60ecae2367c89ea230d2d22fbb",
+          "R5_BATCH_REMOVAL": "46cbd473446464110f44b22cfa5e5e8cbcb0b3bb231aeffd440bb7ca5eccdc3f",
+          "R5_BATCH_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/daily.csv.gz": "0eaf021c5fa3a16e0d4f78248509ef8c3dbaf1dbc88c71d7187ff311f593a8e7",
+          "R5_BATCH_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/actions.csv.gz": "52e7b99acf2a3bf96d26e63463c71d4bb9d272815c08176f45a6b38feab05549",
+          "R5_BATCH_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/attribution.csv.gz": "8822c94fd5269f8ad1dfd4c3bbb9c19e61269f9b1c9daa5bddb4a1bc5cadefe7",
+          "R5_BATCH_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/accepted.csv.gz": "6f3399506c732cc7aa54dd01b2369ff96f02a30751c50478c02f98b5b39cef94",
+          "R5_BATCH_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/summary.csv": "29bb05b9b14aaa8a100f8a18a4bcf56557aab43a602bfca381d2eb79cdea4d67",
+          "R5_BATCH_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/annual.csv": "9fe2efed5478eeb844efa68cb9afb32c664afabb7e13e7ebfcb390a58c1d8e51",
+          "R5_BATCH_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/promotions.csv.gz": "11025386cbf5b0275af0e7d30cc0cc11fae4cf3f503f51b1721e46efa7e06650",
+          "R5_BATCH_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/pre_seam_diagnostics.csv.gz": "50515b21c3e8ee9e13d38216fcc40ea9cea1b94c9234ba2129e4162250890ce2",
+          "R5_BATCH_REMOVAL:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-comparison.json": "f60bc4e607715a1ea0bc1689c98529fc48b0f2912e434b9eb8c87e5f2113a66a"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-fixed-replay.formation.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json"
+        ],
+        "skill": "SKILLS/optimize/SKILL.md",
+        "plan_version": 50,
+        "material_effects": {
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-fixed-replay.formation.json": "fed53a90b4775e4e19672c1322e3042287b8b4cf064e6a555e90cb3d27c402e4",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json": "46dec77d62185727a756884efdb58338ef589e07dbfe0d29a967037a3d99335f"
+        },
+        "material_text_identities": {
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-fixed-replay.formation.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "bd041d7749265d572966faa3b5d9ce10ee159c1e42dcc74dd4520fa54493f2b7"
+          },
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "edd50ff0097054d2f3a79e13ca810314f73bc26e22214c44309c139190c2ca52"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "turn_id": "01a10b2b-7595-7893-9485-d97cf990e2f8",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\04\\rollout-2026-10-04T19-37-46-01a106b4-ac34-7aa0-92ac-d4b9d4388910.jsonl",
+          "writer_ownership_certified": false
+        }
       }
     },
     "executions": [
@@ -24615,6 +25417,117 @@
           "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json": "fbc60a07c5a6711e4b6ba6d862baa03cc3cb382250d9ef4d6e7761597196936c",
           "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-definition.json": "97d2e0b6f8ab7d4e1943313e9ea1bb958f6ffac2e63b63386e12c856cd790149",
           "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-definition.json": "5c6b37497253760c7d6731abbbbd0402f381e9ddc131d8b207c7bca576da0f33"
+        }
+      },
+      {
+        "unit_id": "R5_DIRECT_COST",
+        "plan_version": 50,
+        "output_fingerprint": "67092f716d22eb8c983b20cda803b44f5c69858e58987cd0a8fad1cf8c88e9e4",
+        "consumed_inputs": {
+          "R5_FIXED_SURVIVOR_PREREGISTRATION": "d24d9ad18b3456faed2a1cc2649eb2d7168d5db0aa6f6e9ae21a499894c460eb",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor-model.json": "f304e17db177722fcedc1d7c83f5cd8aca04bd631dc0aa18afc07efd27f8aec3",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor.formation.json": "7707509cbd67f511e3aff012a8a86ec7b9844002a3dcb0701504f8ee33e3f744",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json": "fadc4354ec932c808a20d013adb1a3581b313969d1dd8c914b069f0c5bc617e2",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json": "774bf901dde6e163d1a4bb94bb4111ed2aed1a05c1f3f61368bd71b2f1084ce4",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json": "fbc60a07c5a6711e4b6ba6d862baa03cc3cb382250d9ef4d6e7761597196936c",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-definition.json": "97d2e0b6f8ab7d4e1943313e9ea1bb958f6ffac2e63b63386e12c856cd790149",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-definition.json": "5c6b37497253760c7d6731abbbbd0402f381e9ddc131d8b207c7bca576da0f33",
+          "A_R5_FIXED_DEFINITION_REVIEW": "186f4bfb26a5f1a39059bca3a50fc3f83790436fc1614409a859d29ff0348c52"
+        }
+      },
+      {
+        "unit_id": "R5_DIRECT_REMOVAL",
+        "plan_version": 50,
+        "output_fingerprint": "92e17a46631f7beed6f95c69f21b7f980fe0859bdbcf6f2a6b574c269db1c5d1",
+        "consumed_inputs": {
+          "R5_FIXED_SURVIVOR_PREREGISTRATION": "d24d9ad18b3456faed2a1cc2649eb2d7168d5db0aa6f6e9ae21a499894c460eb",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor-model.json": "f304e17db177722fcedc1d7c83f5cd8aca04bd631dc0aa18afc07efd27f8aec3",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor.formation.json": "7707509cbd67f511e3aff012a8a86ec7b9844002a3dcb0701504f8ee33e3f744",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json": "fadc4354ec932c808a20d013adb1a3581b313969d1dd8c914b069f0c5bc617e2",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json": "774bf901dde6e163d1a4bb94bb4111ed2aed1a05c1f3f61368bd71b2f1084ce4",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json": "fbc60a07c5a6711e4b6ba6d862baa03cc3cb382250d9ef4d6e7761597196936c",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-definition.json": "97d2e0b6f8ab7d4e1943313e9ea1bb958f6ffac2e63b63386e12c856cd790149",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-definition.json": "5c6b37497253760c7d6731abbbbd0402f381e9ddc131d8b207c7bca576da0f33",
+          "A_R5_FIXED_DEFINITION_REVIEW": "186f4bfb26a5f1a39059bca3a50fc3f83790436fc1614409a859d29ff0348c52"
+        }
+      },
+      {
+        "unit_id": "R5_BATCH_COST",
+        "plan_version": 50,
+        "output_fingerprint": "0d42ed467ad47c0e56d7c6db4799f9edbb1a15ffbf100d013de08340e7d1b56b",
+        "consumed_inputs": {
+          "R5_FIXED_SURVIVOR_PREREGISTRATION": "d24d9ad18b3456faed2a1cc2649eb2d7168d5db0aa6f6e9ae21a499894c460eb",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor-model.json": "f304e17db177722fcedc1d7c83f5cd8aca04bd631dc0aa18afc07efd27f8aec3",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor.formation.json": "7707509cbd67f511e3aff012a8a86ec7b9844002a3dcb0701504f8ee33e3f744",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json": "fadc4354ec932c808a20d013adb1a3581b313969d1dd8c914b069f0c5bc617e2",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json": "774bf901dde6e163d1a4bb94bb4111ed2aed1a05c1f3f61368bd71b2f1084ce4",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json": "fbc60a07c5a6711e4b6ba6d862baa03cc3cb382250d9ef4d6e7761597196936c",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-definition.json": "97d2e0b6f8ab7d4e1943313e9ea1bb958f6ffac2e63b63386e12c856cd790149",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-definition.json": "5c6b37497253760c7d6731abbbbd0402f381e9ddc131d8b207c7bca576da0f33",
+          "A_R5_FIXED_DEFINITION_REVIEW": "186f4bfb26a5f1a39059bca3a50fc3f83790436fc1614409a859d29ff0348c52"
+        }
+      },
+      {
+        "unit_id": "R5_BATCH_REMOVAL",
+        "plan_version": 50,
+        "output_fingerprint": "46cbd473446464110f44b22cfa5e5e8cbcb0b3bb231aeffd440bb7ca5eccdc3f",
+        "consumed_inputs": {
+          "R5_FIXED_SURVIVOR_PREREGISTRATION": "d24d9ad18b3456faed2a1cc2649eb2d7168d5db0aa6f6e9ae21a499894c460eb",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor-model.json": "f304e17db177722fcedc1d7c83f5cd8aca04bd631dc0aa18afc07efd27f8aec3",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor.formation.json": "7707509cbd67f511e3aff012a8a86ec7b9844002a3dcb0701504f8ee33e3f744",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json": "fadc4354ec932c808a20d013adb1a3581b313969d1dd8c914b069f0c5bc617e2",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json": "774bf901dde6e163d1a4bb94bb4111ed2aed1a05c1f3f61368bd71b2f1084ce4",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json": "fbc60a07c5a6711e4b6ba6d862baa03cc3cb382250d9ef4d6e7761597196936c",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-definition.json": "97d2e0b6f8ab7d4e1943313e9ea1bb958f6ffac2e63b63386e12c856cd790149",
+          "R5_FIXED_SURVIVOR_PREREGISTRATION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-definition.json": "5c6b37497253760c7d6731abbbbd0402f381e9ddc131d8b207c7bca576da0f33",
+          "A_R5_FIXED_DEFINITION_REVIEW": "186f4bfb26a5f1a39059bca3a50fc3f83790436fc1614409a859d29ff0348c52"
+        }
+      },
+      {
+        "unit_id": "R5_FIXED_EVIDENCE_COVERAGE",
+        "plan_version": 50,
+        "output_fingerprint": "0d4a2f33d66dc5aa52be2b10fb3d5f793046591d1d36c0695845e5c2604b90fa",
+        "consumed_inputs": {
+          "R5_DIRECT_COST": "67092f716d22eb8c983b20cda803b44f5c69858e58987cd0a8fad1cf8c88e9e4",
+          "R5_DIRECT_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/daily.csv.gz": "12a3b8eb7490a2e28d0035f9bbfd93a4bdf5e7749d1dc05c8daf9670330bb43c",
+          "R5_DIRECT_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/actions.csv.gz": "2c851ae501427566f595d96b287c53c14a4bd115ed1e0f7c79b6d65dbd55d95a",
+          "R5_DIRECT_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/attribution.csv.gz": "4ceb4f7f1242ddb6fda59a059b2a69331d47c66942b6d09e9653b51b546d7a57",
+          "R5_DIRECT_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/accepted.csv.gz": "9a535fa8884dc144d69d0a6468da936828e70cf66db47ce1115ecb5758ff015d",
+          "R5_DIRECT_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/summary.csv": "50216791b67321c26116dee327158e03c516c8fb953a5c681d279e766547c697",
+          "R5_DIRECT_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/annual.csv": "c32d76e22746cde5cbc05867598b3e1888ec8561cf8b2f7e13e24dc3eaefe875",
+          "R5_DIRECT_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/promotions.csv.gz": "3ca098162492a6d220ddd590860176e791e6c5bd20ec8a3fd8db26fd75e6aeb9",
+          "R5_DIRECT_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_direct_cost/pre_seam_diagnostics.csv.gz": "b6c7a78ade74660f6497a01707a1f5ca1b900613dad2939a1cd4f47e9841f96b",
+          "R5_DIRECT_COST:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-comparison.json": "43a6c0cb112e1cc68b52402b8b487e9a6fa379f6d7404f58fd03b561530151da",
+          "R5_DIRECT_REMOVAL": "92e17a46631f7beed6f95c69f21b7f980fe0859bdbcf6f2a6b574c269db1c5d1",
+          "R5_DIRECT_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/daily.csv.gz": "2a093937e45324812bb8205d8db2f561d10cf4e69d920de60437f04d6c4ee574",
+          "R5_DIRECT_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/actions.csv.gz": "2116baa2f7af8008a2619a5e4bb8b083ba8e1d4b00238ca71891616bc52eb892",
+          "R5_DIRECT_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/attribution.csv.gz": "54ad00f2dd7e3653c376824e3f610aaee21db7a382177d27a96d9dd0fd0ad01c",
+          "R5_DIRECT_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/accepted.csv.gz": "17a16523da1e26115c418554b6093b75e8fc9c4475b6d7aa68190cb94949f896",
+          "R5_DIRECT_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/summary.csv": "62030df24a35d66142ed62e56694fdcb5fb729728ee3efe3143a3a6f685d4b8b",
+          "R5_DIRECT_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/annual.csv": "cfdd8818fa5ce839d94b238ed0cca184aa916b58148b3acc5ae3cca3c4d5cedd",
+          "R5_DIRECT_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/promotions.csv.gz": "8cc00dbaee1a1a5c638519268b132723643daad10e4fe0a0fb18250778c2f4da",
+          "R5_DIRECT_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_direct_removal/pre_seam_diagnostics.csv.gz": "b76b647c01f6273c0b8254008c3f91010b3b90cf070a30a0ec282a1ac9856c44",
+          "R5_DIRECT_REMOVAL:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-comparison.json": "529c34389b5ae14733b741a943b0d6f3cb863914c70b61fdefe3692c96c26e9b",
+          "R5_BATCH_COST": "0d42ed467ad47c0e56d7c6db4799f9edbb1a15ffbf100d013de08340e7d1b56b",
+          "R5_BATCH_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/daily.csv.gz": "101d5f83476f877a97c6ea18c221aeea4281f1047bcfe118a2647b5496c27168",
+          "R5_BATCH_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/actions.csv.gz": "cbe3b959a034416d248103c5566a6501e96d8f11783bf59d5c94f79b259df12c",
+          "R5_BATCH_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/attribution.csv.gz": "bd6f6bf701f1ee54349a4f5d7f2109892200397ef583035cec4a6bb397782cd6",
+          "R5_BATCH_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/accepted.csv.gz": "a4dda43b120512beb52735c55d915c530ad89e84f9acc6af0a41b51640e6bad6",
+          "R5_BATCH_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/summary.csv": "2e6daff8bed1c1dbaeba6fc9573b98ec13119f57fe8b484e60c300a80f6f1e2e",
+          "R5_BATCH_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/annual.csv": "fc4fa500adca22125a9a29856217cd0d9a7486241c67cd9c5a797c8ae784e221",
+          "R5_BATCH_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/promotions.csv.gz": "e538bcd8b377a6e0270b27f53ee365c0ffa910450fdbf926ac75d9a4a5d9f010",
+          "R5_BATCH_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_batch_cost/pre_seam_diagnostics.csv.gz": "b7303fdba2d8fd7d62027123ae05907d25c2d934617e4b06ff01abdca5266b76",
+          "R5_BATCH_COST:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-comparison.json": "f3e1211b469519dc79451d661d119a6acec02f60ecae2367c89ea230d2d22fbb",
+          "R5_BATCH_REMOVAL": "46cbd473446464110f44b22cfa5e5e8cbcb0b3bb231aeffd440bb7ca5eccdc3f",
+          "R5_BATCH_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/daily.csv.gz": "0eaf021c5fa3a16e0d4f78248509ef8c3dbaf1dbc88c71d7187ff311f593a8e7",
+          "R5_BATCH_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/actions.csv.gz": "52e7b99acf2a3bf96d26e63463c71d4bb9d272815c08176f45a6b38feab05549",
+          "R5_BATCH_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/attribution.csv.gz": "8822c94fd5269f8ad1dfd4c3bbb9c19e61269f9b1c9daa5bddb4a1bc5cadefe7",
+          "R5_BATCH_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/accepted.csv.gz": "6f3399506c732cc7aa54dd01b2369ff96f02a30751c50478c02f98b5b39cef94",
+          "R5_BATCH_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/summary.csv": "29bb05b9b14aaa8a100f8a18a4bcf56557aab43a602bfca381d2eb79cdea4d67",
+          "R5_BATCH_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/annual.csv": "9fe2efed5478eeb844efa68cb9afb32c664afabb7e13e7ebfcb390a58c1d8e51",
+          "R5_BATCH_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/promotions.csv.gz": "11025386cbf5b0275af0e7d30cc0cc11fae4cf3f503f51b1721e46efa7e06650",
+          "R5_BATCH_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_batch_removal/pre_seam_diagnostics.csv.gz": "50515b21c3e8ee9e13d38216fcc40ea9cea1b94c9234ba2129e4162250890ce2",
+          "R5_BATCH_REMOVAL:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-comparison.json": "f60bc4e607715a1ea0bc1689c98529fc48b0f2912e434b9eb8c87e5f2113a66a"
         }
       }
     ],
