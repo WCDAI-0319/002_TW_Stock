@@ -154,7 +154,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 17,
+  "version": 18,
   "amendments": [
     {
       "version": 2,
@@ -329,6 +329,18 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "A_R3_SOURCE_DEFINITION_REVIEW"
+    },
+    {
+      "version": 18,
+      "parent_plan_sha256": "20a7652dbfd832f954a2b0bb38fa8b9c760c91b3c1b451f9dee4df3f4887387d",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Prospective Candidate definitions accepted independently; exact actual replay evidence needs separate lightweight registration and completeness ownership before later robustness selection.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "R3_REGISTER_RESEARCH_EVIDENCE"
+      ],
+      "subject_unit_id": null
     }
   ],
   "units": [
@@ -2401,6 +2413,241 @@
         "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
         "domain": "independent-review",
         "routing_mode": "CHILD"
+      }
+    },
+    {
+      "unit_id": "R3_REGISTER_RESEARCH_EVIDENCE",
+      "task_type": "optimize",
+      "goal": "Register the eight new ordinary research-only frozen-V5 Candidate definitions and their actual completed, blocked or incomplete outcomes using RESEARCH_RECORD_V1, exact source/result/parent hashes and typed reverse formation coverage. Preserve all failed attempts and return-loss decision authority. Validate finite definition/disposition ownership, acyclic parent lineage and root mixed baseline/research lifecycle. Serious-survivor full-model snapshots and adoption remain later decisions.",
+      "reads": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_execution.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
+        "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+        "tests/test_job4_rotation_execution.py",
+        "tests/test_job4_rotation_feasible_band.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+        "CODE/research/job45_execution_compression.py",
+        "CODE/research/job45_execution_compression_study.py",
+        "tests/test_job45_execution_compression.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json",
+        "DATA/derived/job45_execution_efficiency_20261005/r3_direct/daily.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r3_direct/actions.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r3_direct/attribution.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r3_direct/accepted.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r3_direct/summary.csv",
+        "DATA/derived/job45_execution_efficiency_20261005/r3_direct/annual.csv",
+        "DATA/derived/job45_execution_efficiency_20261005/r3_direct/promotions.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r3_direct/pre_seam_diagnostics.csv.gz",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+        "tools/model_lifecycle_audit.py",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json"
+      ],
+      "validates": [
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json"
+      ],
+      "mutates": [
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3.formation.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE",
+        "MODEL_SEMANTIC_CHANGE"
+      ],
+      "inputs": {
+        "R3_REPLAY_DIRECT_COMPRESSION": {
+          "unit": "R3_REPLAY_DIRECT_COMPRESSION",
+          "projection": [
+            "result"
+          ]
+        },
+        "A_R3_SOURCE_DEFINITION_REVIEW": {
+          "unit": "A_R3_SOURCE_DEFINITION_REVIEW",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3.formation.json"
+      ],
+      "output_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "R3_REGISTER_RESEARCH_EVIDENCE",
+        "parent_task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "goal": "Register the eight new ordinary research-only frozen-V5 Candidate definitions and their actual completed, blocked or incomplete outcomes using RESEARCH_RECORD_V1, exact source/result/parent hashes and typed reverse formation coverage. Preserve all failed attempts and return-loss decision authority. Validate finite definition/disposition ownership, acyclic parent lineage and root mixed baseline/research lifecycle. Serious-survivor full-model snapshots and adoption remain later decisions.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "R3_REPLAY_DIRECT_COMPRESSION",
+          "A_R3_SOURCE_DEFINITION_REVIEW"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3.formation.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "R3_REGISTER_RESEARCH_EVIDENCE",
+            "goal": "Register the eight new ordinary research-only frozen-V5 Candidate definitions and their actual completed, blocked or incomplete outcomes using RESEARCH_RECORD_V1, exact source/result/parent hashes and typed reverse formation coverage. Preserve all failed attempts and return-loss decision authority. Validate finite definition/disposition ownership, acyclic parent lineage and root mixed baseline/research lifecycle. Serious-survivor full-model snapshots and adoption remain later decisions.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "R3_REPLAY_DIRECT_COMPRESSION",
+              "A_R3_SOURCE_DEFINITION_REVIEW"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "0d08ad33f82a0904be595f8902dd625129dfb52aee7c86170afde76d78ba4d83"
+          },
+          "input_fingerprint": "0d08ad33f82a0904be595f8902dd625129dfb52aee7c86170afde76d78ba4d83",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CODE/research/job4_rotation_replay.py",
+          "CODE/research/job4_rotation_execution.py",
+          "CODE/research/job4_rotation_feasible_band.py",
+          "CODE/research/job4_rotation_extended_study.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_metrics.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
+          "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+          "tests/test_job4_rotation_execution.py",
+          "tests/test_job4_rotation_feasible_band.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+          "CODE/research/job45_execution_compression.py",
+          "CODE/research/job45_execution_compression_study.py",
+          "tests/test_job45_execution_compression.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/daily.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/actions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/attribution.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/accepted.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/summary.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/annual.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/promotions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/pre_seam_diagnostics.csv.gz",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+          "tools/model_lifecycle_audit.py",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json"
+        ],
+        "shared_state": [
+          "canonical-repository"
+        ],
+        "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "domain": "canonical-integration",
+        "routing_mode": "COORDINATOR"
       }
     }
   ],
@@ -4475,6 +4722,241 @@
         "domain": "independent-review",
         "routing_mode": "CHILD"
       }
+    },
+    "R3_REGISTER_RESEARCH_EVIDENCE": {
+      "unit_id": "R3_REGISTER_RESEARCH_EVIDENCE",
+      "task_type": "optimize",
+      "goal": "Register the eight new ordinary research-only frozen-V5 Candidate definitions and their actual completed, blocked or incomplete outcomes using RESEARCH_RECORD_V1, exact source/result/parent hashes and typed reverse formation coverage. Preserve all failed attempts and return-loss decision authority. Validate finite definition/disposition ownership, acyclic parent lineage and root mixed baseline/research lifecycle. Serious-survivor full-model snapshots and adoption remain later decisions.",
+      "reads": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_execution.py",
+        "CODE/research/job4_rotation_feasible_band.py",
+        "CODE/research/job4_rotation_extended_study.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
+        "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+        "tests/test_job4_rotation_execution.py",
+        "tests/test_job4_rotation_feasible_band.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+        "CODE/research/job45_execution_compression.py",
+        "CODE/research/job45_execution_compression_study.py",
+        "tests/test_job45_execution_compression.py",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json",
+        "DATA/derived/job45_execution_efficiency_20261005/r3_direct/daily.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r3_direct/actions.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r3_direct/attribution.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r3_direct/accepted.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r3_direct/summary.csv",
+        "DATA/derived/job45_execution_efficiency_20261005/r3_direct/annual.csv",
+        "DATA/derived/job45_execution_efficiency_20261005/r3_direct/promotions.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r3_direct/pre_seam_diagnostics.csv.gz",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+        "tools/model_lifecycle_audit.py",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json"
+      ],
+      "validates": [
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json"
+      ],
+      "mutates": [
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3.formation.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "MODEL_VALIDATE",
+        "MODEL_SEMANTIC_CHANGE"
+      ],
+      "inputs": {
+        "R3_REPLAY_DIRECT_COMPRESSION": {
+          "unit": "R3_REPLAY_DIRECT_COMPRESSION",
+          "projection": [
+            "result"
+          ]
+        },
+        "A_R3_SOURCE_DEFINITION_REVIEW": {
+          "unit": "A_R3_SOURCE_DEFINITION_REVIEW",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3.formation.json"
+      ],
+      "output_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/validation/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "R3_REGISTER_RESEARCH_EVIDENCE",
+        "parent_task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "goal": "Register the eight new ordinary research-only frozen-V5 Candidate definitions and their actual completed, blocked or incomplete outcomes using RESEARCH_RECORD_V1, exact source/result/parent hashes and typed reverse formation coverage. Preserve all failed attempts and return-loss decision authority. Validate finite definition/disposition ownership, acyclic parent lineage and root mixed baseline/research lifecycle. Serious-survivor full-model snapshots and adoption remain later decisions.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "R3_REPLAY_DIRECT_COMPRESSION",
+          "A_R3_SOURCE_DEFINITION_REVIEW"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3.formation.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "R3_REGISTER_RESEARCH_EVIDENCE",
+            "goal": "Register the eight new ordinary research-only frozen-V5 Candidate definitions and their actual completed, blocked or incomplete outcomes using RESEARCH_RECORD_V1, exact source/result/parent hashes and typed reverse formation coverage. Preserve all failed attempts and return-loss decision authority. Validate finite definition/disposition ownership, acyclic parent lineage and root mixed baseline/research lifecycle. Serious-survivor full-model snapshots and adoption remain later decisions.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "R3_REPLAY_DIRECT_COMPRESSION",
+              "A_R3_SOURCE_DEFINITION_REVIEW"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "0d08ad33f82a0904be595f8902dd625129dfb52aee7c86170afde76d78ba4d83"
+          },
+          "input_fingerprint": "0d08ad33f82a0904be595f8902dd625129dfb52aee7c86170afde76d78ba4d83",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CODE/research/job4_rotation_replay.py",
+          "CODE/research/job4_rotation_execution.py",
+          "CODE/research/job4_rotation_feasible_band.py",
+          "CODE/research/job4_rotation_extended_study.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_metrics.py",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-decision-package.json",
+          "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json",
+          "tests/test_job4_rotation_execution.py",
+          "tests/test_job4_rotation_feasible_band.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r0-inventory.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
+          "CODE/research/job45_execution_compression.py",
+          "CODE/research/job45_execution_compression_study.py",
+          "tests/test_job45_execution_compression.py",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/daily.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/actions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/attribution.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/accepted.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/summary.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/annual.csv",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/promotions.csv.gz",
+          "DATA/derived/job45_execution_efficiency_20261005/r3_direct/pre_seam_diagnostics.csv.gz",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
+          "tools/model_lifecycle_audit.py",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json"
+        ],
+        "shared_state": [
+          "canonical-repository"
+        ],
+        "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "domain": "canonical-integration",
+        "routing_mode": "COORDINATOR"
+      }
     }
   },
   "order": [
@@ -4487,7 +4969,8 @@
     "A_R0_R2_REVIEW",
     "R3_BUILD_DIRECT_COMPRESSION",
     "A_R3_SOURCE_DEFINITION_REVIEW",
-    "R3_REPLAY_DIRECT_COMPRESSION"
+    "R3_REPLAY_DIRECT_COMPRESSION",
+    "R3_REGISTER_RESEARCH_EVIDENCE"
   ],
   "scope_paths": [
     "CODE/research/job45_execution_compression.py",
@@ -4516,6 +4999,8 @@
     "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json",
     "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
     "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json",
+    "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+    "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3.formation.json",
     "tests/test_job45_execution_compression.py"
   ],
   "owner_classes": {
@@ -4545,7 +5030,9 @@
     "DATA/derived/job45_execution_efficiency_20261005/r3_direct/annual.csv": "DATA_AUTHORITY",
     "DATA/derived/job45_execution_efficiency_20261005/r3_direct/promotions.csv.gz": "EVIDENCE",
     "DATA/derived/job45_execution_efficiency_20261005/r3_direct/pre_seam_diagnostics.csv.gz": "EVIDENCE",
-    "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json": "EVIDENCE"
+    "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json": "EVIDENCE",
+    "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json": "EVIDENCE",
+    "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3.formation.json": "EVIDENCE"
   },
   "skills": [
     "SKILLS/execution-planner/SKILL.md",
@@ -4624,6 +5111,11 @@
       "identity": "OUTPUT:R3_REPLAY_DIRECT_COMPRESSION",
       "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json",
       "fingerprint": "50c727ee3eef27abae856d04a65e38bbf4c0f86e3426a2418ceb3435609ddb7a"
+    },
+    "OUTPUT:R3_REGISTER_RESEARCH_EVIDENCE": {
+      "identity": "OUTPUT:R3_REGISTER_RESEARCH_EVIDENCE",
+      "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json",
+      "fingerprint": "c9a767876d89b216166bb19c0c696ee71c51e1795e6c872a7ad5356009aedfd4"
     }
   },
   "checks": [
@@ -6338,6 +6830,17 @@
       "new_agent_reason": null,
       "baton_pointer": null,
       "shared_state": []
+    },
+    "R3_REGISTER_RESEARCH_EVIDENCE": {
+      "mode": "COORDINATOR",
+      "lineage": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+      "domain": "canonical-integration",
+      "handles": [],
+      "new_agent_reason": null,
+      "baton_pointer": null,
+      "shared_state": [
+        "canonical-repository"
+      ]
     }
   },
   "execution_waves": [
@@ -6362,7 +6865,10 @@
     [
       "A_R3_SOURCE_DEFINITION_REVIEW",
       "R3_REPLAY_DIRECT_COMPRESSION"
+    ],
+    [
+      "R3_REGISTER_RESEARCH_EVIDENCE"
     ]
   ],
-  "plan_sha256": "20a7652dbfd832f954a2b0bb38fa8b9c760c91b3c1b451f9dee4df3f4887387d"
+  "plan_sha256": "80ddcc5d3ddb71f1cec3497fee73b21e9b8787710c0fa0a6d00cc4c55624f810"
 }
