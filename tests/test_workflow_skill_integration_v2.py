@@ -275,6 +275,452 @@ class CompleteSparseRecoveryTests(unittest.TestCase):
         self.assertTrue(all(not (self.root/p).exists() for p in self.effects))
 
 
+class TypedHashDependencyRecoveryTests(unittest.TestCase):
+    """Recover historical hash objects through real committed Git dependencies."""
+    def setUp(self):
+        import hashlib
+        from tests.test_execution_planner import compile_units, unit
+        from tools import execution_planner as ep
+        self.temp = tempfile.TemporaryDirectory(); self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.git('init', '--initial-branch=main')
+        self.git('config', 'user.email', 'fixture@example.invalid')
+        self.git('config', 'user.name', 'typed hash fixture')
+        self.git('config', 'core.autocrlf', 'false')
+        row = unit('READ_HASH_OWNER'); row['reads'] = ['RESULTS/hash-owner.json']
+        self.plan = compile_units([row])
+        self.metadata = {'task_id': self.plan['binding']['task_id']}
+        for relative in set(self.plan['skills']) | {p for c in self.plan['checks'] for p in c['sources']}:
+            self.save(relative, (ROOT/relative).read_bytes())
+        self.files = {'DATA/text.csv': b'v\r\n1\r\n',
+                      'DATA/raw.bin': b'\x00\xff\r\n', 'DATA/flat.csv': b'flat\n',
+                      'RESULTS/bundle/evidence.csv': b'owner-relative\n'}
+        for relative, raw in self.files.items(): self.save(relative, raw)
+        self.owner = {'evidence_hash_mode': 'UTF8_LF', 'evidence_hashes': {
+            relative: (hashlib.sha256(raw).hexdigest() if relative.endswith('flat.csv') else
+                       {'sha256': hashlib.sha256(raw.replace(b'\r\n', b'\n') if relative.endswith('.csv') else raw).hexdigest(),
+                        'hash_mode': 'UTF8_LF' if relative.endswith('.csv') else 'RAW_BYTES'})
+            for relative, raw in self.files.items() if relative.startswith('DATA/')},
+            'files': [{'path':'bundle/evidence.csv', 'hash_mode':'UTF8_LF',
+                       'sha256':hashlib.sha256(self.files['RESULTS/bundle/evidence.csv']).hexdigest()}]}
+        self.commit_owner()
+
+    def git(self, *args):
+        return subprocess.check_output(['git', *args], cwd=self.root, stderr=subprocess.PIPE).decode('utf8').strip()
+
+    def save(self, relative, raw):
+        path = self.root/relative; path.parent.mkdir(parents=True, exist_ok=True); path.write_bytes(raw)
+
+    def commit_owner(self):
+        self.save('RESULTS/hash-owner.json', json.dumps(self.owner).encode())
+        self.git('add', '.'); self.git('commit', '--allow-empty', '-m', 'exact historical hash owner')
+
+    def dependencies(self):
+        from tools import execution_planner as ep
+        entries = {}
+        for row in subprocess.check_output(['git', 'ls-files', '-s', '-z'], cwd=self.root).split(b'\0'):
+            if row:
+                info, path = row.split(b'\t', 1); mode, blob, _ = info.decode().split()
+                entries[path.decode()] = (mode, blob)
+        return ep.committed_dependency_paths(self.root, self.plan, self.metadata, entries, self.plan['skills'])
+
+    def test_mixed_typed_text_binary_and_flat_hashes_recover_exact_dependencies(self):
+        original = copy.deepcopy(self.plan)
+        self.assertTrue(set(self.files) <= set(self.dependencies()))
+        self.assertEqual(original, self.plan)
+
+    def test_malformed_typed_hashes_fail_closed(self):
+        from tools import execution_planner as ep
+        original = copy.deepcopy(self.owner)
+        for bad in ({'hash_mode': 'UTF8_LF'}, {'sha256': {}},
+                    {'sha256': 'a'*64, 'hash_mode': 'UNKNOWN'},
+                    {'sha256': 'a'*64, 'permission': True}):
+            self.owner = copy.deepcopy(original)
+            self.owner['evidence_hashes']['DATA/text.csv'] = bad
+            self.commit_owner()
+            with self.subTest(bad=bad), self.assertRaises(ep.PlanError): self.dependencies()
+
+    def test_typed_hash_mismatch_and_physical_drift_remain_rejected(self):
+        from tools import execution_planner as ep
+        original = copy.deepcopy(self.owner)
+        self.owner['evidence_hashes']['DATA/raw.bin']['sha256'] = 'a'*64
+        self.commit_owner()
+        with self.assertRaisesRegex(ep.PlanError, 'evidence hash mismatch'): self.dependencies()
+        self.owner = original; self.commit_owner()
+        self.save('DATA/raw.bin', b'physical drift')
+        with self.assertRaisesRegex(ep.PlanError, 'physical drift'): self.dependencies()
+
+    def test_owner_relative_ambiguity_missing_canonical_owner_and_escape_reject(self):
+        from tools import execution_planner as ep
+        self.save('bundle/evidence.csv', b'foreign repo-root owner')
+        self.commit_owner()
+        with self.assertRaisesRegex(ep.PlanError, 'ambiguous'): self.dependencies()
+        self.git('rm', 'bundle/evidence.csv'); self.git('commit', '-m', 'remove fixture ambiguity')
+        original = copy.deepcopy(self.owner)
+        for canonical in ('DATA', 'TEMPORARY', 'docs'):
+            self.owner = copy.deepcopy(original)
+            self.save('RESULTS/'+canonical+'/missing.csv', b'cannot substitute canonical repo root')
+            self.owner['files'][0]['path'] = canonical+'/missing.csv'
+            self.commit_owner()
+            with self.subTest(canonical=canonical), self.assertRaisesRegex(ep.PlanError, 'missing exact tracked owner'):
+                self.dependencies()
+        self.owner = original; self.owner['files'][0]['path'] = '../escape.csv'
+        self.commit_owner()
+        with self.assertRaises(ep.PlanError): self.dependencies()
+
+    def test_windows_owner_relative_inventory_is_exact_and_never_a_root_alias(self):
+        from tools import execution_planner as ep
+        original=copy.deepcopy(self.owner)
+        self.owner['files'][0]['path']='bundle\\evidence.csv';self.commit_owner()
+        self.assertIn('RESULTS/bundle/evidence.csv',self.dependencies())
+        for relative in ('DATA\\missing.csv','..\\escape.csv','C:\\escape.csv','\\absolute.csv'):
+            self.owner=copy.deepcopy(original);self.owner['files'][0]['path']=relative;self.commit_owner()
+            with self.subTest(path=relative),self.assertRaises(ep.PlanError):self.dependencies()
+        self.owner=copy.deepcopy(original);self.owner['files'][0]['path']='bundle\\evidence.csv'
+        self.save('bundle/evidence.csv',b'ambiguous');self.commit_owner()
+        with self.assertRaisesRegex(ep.PlanError,'ambiguous'):self.dependencies()
+
+    def test_input_globs_distinguish_single_segment_and_recursive_scope(self):
+        from tools import skill_router
+        self.save('DATA/top.json', b'{"top":true}')
+        self.save('DATA/derived/historical.json', b'{"path":"HISTORY/retired.json","sha256":"' + b'a'*64 + b'"}')
+        self.commit_owner()
+        check={'id':'scope','skill':'SKILLS/rule_audit/SKILL.md','inputs':['DATA/*.json'],
+               'sources':[],'argv':['python','check.py']}
+        context={'input_blob':'b'*40,'status':'COMPLETE'}
+        md={'task_id':self.metadata['task_id'],'dispatch_base_commit':'a'*40}
+        scoped=skill_router.check_input_fingerprint(self.root,md,{},check,context)['payload']['inputs']
+        self.assertIn('DATA/top.json',scoped)
+        self.assertNotIn('DATA/derived/historical.json',scoped)
+        recursive=skill_router.check_input_fingerprint(self.root,md,{},
+            {**check,'inputs':['DATA/**']},context)['payload']['inputs']
+        self.assertIn('DATA/top.json',recursive)
+        self.assertIn('DATA/derived/historical.json',recursive)
+
+    def test_pinned_historical_reference_verifies_original_git_object(self):
+        import hashlib
+        from tools import execution_planner as ep
+        relative='HISTORY/backup/old/source.py'; raw=b'preserved source\n'
+        self.save(relative,raw); self.commit_owner()
+        pin={'path':relative,'git_commit':self.git('rev-parse','HEAD'),
+             'git_blob':self.git('rev-parse','HEAD:'+relative),
+             'sha256':hashlib.sha256(raw).hexdigest(),'hash_mode':'UTF8_LF'}
+        self.git('rm',relative); self.owner['matching_historical_sources']=[pin]; self.commit_owner()
+        self.assertNotIn(relative,self.dependencies())
+        for key,bad in (('git_commit','a'*40),('git_blob','b'*40),
+                        ('sha256','c'*64),('hash_mode','UNKNOWN'),('hash_mode',{}),('git_commit',None)):
+            self.owner['matching_historical_sources']=[{**pin,key:bad}]; self.commit_owner()
+            with self.subTest(key=key),self.assertRaises(ep.PlanError):self.dependencies()
+        self.owner['matching_historical_sources']=[{k:v for k,v in pin.items() if k!='git_blob'}]
+        self.commit_owner()
+        with self.assertRaises(ep.PlanError):self.dependencies()
+        for bad in ([{k:v for k,v in pin.items() if k!='sha256'}],
+                    [{k:v for k,v in pin.items() if k!='path'}],[None],pin,'invalid'):
+            self.owner['matching_historical_sources']=bad; self.commit_owner()
+            with self.subTest(bad=bad),self.assertRaises(ep.PlanError):self.dependencies()
+        del self.owner['matching_historical_sources']
+        self.owner['current_source']=pin; self.commit_owner()
+        with self.assertRaisesRegex(ep.PlanError,'missing exact tracked owner'):self.dependencies()
+        self.save(relative,b'new current bytes\n'); self.commit_owner()
+        with self.assertRaisesRegex(ep.PlanError,'committed evidence hash mismatch'):self.dependencies()
+        self.save(relative,raw); self.commit_owner()
+        self.save(relative,b'uncommitted physical drift')
+        with self.assertRaisesRegex(ep.PlanError,'physical drift'):self.dependencies()
+
+    def test_foreign_transaction_runtime_observations_are_not_current_dependencies(self):
+        from tools import execution_planner as ep
+        from tests.test_execution_planner import compile_units,unit
+        foreign='OLD_TASK'; owner='RESULTS/'+foreign+'/transaction.json'
+        row=unit('READ_HASH_OWNER'); row['reads']=[owner]; self.plan=compile_units([row])
+        observation={'path':'tools/.runtime/codex/'+foreign+'/checks.log',
+                     'sha256':'a'*64,'hash_mode':'RAW_BYTES',
+                     'historical_observation':'Ignored historical stdout; canonical outcome is this transaction.'}
+        record={'task_id':foreign,'fresh_receipt_hashes':[observation]}
+        def commit(record):
+            self.save(owner,json.dumps(record).encode()); self.commit_owner()
+        commit(record)
+        self.assertIn(owner,self.dependencies())
+        for bad in ({**record,'task_id':self.metadata['task_id']},
+                    {'task_id':foreign,'evidence':[observation]},
+                    {**record,'fresh_receipt_hashes':[{**observation,'path':'DATA/missing.csv'}]},
+                    {**record,'fresh_receipt_hashes':[{**observation,'historical_observation':''}]},
+                    {**record,'fresh_receipt_hashes':[{**observation,'sha256':None}]},
+                    {**record,'fresh_receipt_hashes':[{k:v for k,v in observation.items() if k!='sha256'}]},
+                    {**record,'fresh_receipt_hashes':[{k:v for k,v in observation.items() if k!='path'}]},
+                    {**record,'fresh_receipt_hashes':[None]},
+                    {**record,'fresh_receipt_hashes':observation},
+                    {**record,'task_id':self.metadata['task_id'],
+                     'nested':{'task_id':foreign,'fresh_receipt_hashes':[observation]},'fresh_receipt_hashes':[]}):
+            commit(bad)
+            with self.subTest(record=bad),self.assertRaises(ep.PlanError):self.dependencies()
+
+    def test_shallow_checkout_fetches_only_exact_pinned_historical_commit(self):
+        import hashlib
+        relative='HISTORY/retired/source.py'; raw=b'original source\n'
+        self.save(relative,raw); self.commit_owner()
+        commit=self.git('rev-parse','HEAD')
+        pin={'path':relative,'git_commit':commit,'git_blob':self.git('rev-parse','HEAD:'+relative),
+             'sha256':hashlib.sha256(raw).hexdigest(),'hash_mode':'RAW_BYTES'}
+        self.git('rm',relative); self.owner['matching_historical_sources']=[pin]; self.commit_owner()
+        clone=self.root/'shallow'; original=self.root
+        subprocess.run(['git','clone','--depth=1',original.as_uri(),str(clone)],check=True,capture_output=True)
+        self.root=clone
+        try:
+            self.assertEqual('true',self.git('rev-parse','--is-shallow-repository'))
+            self.assertNotEqual(0,subprocess.run(['git','cat-file','-e',commit],cwd=clone,capture_output=True).returncode)
+            self.assertNotIn(relative,self.dependencies())
+            self.assertEqual(pin['git_blob'],self.git('rev-parse',commit+':'+relative))
+            self.assertFalse((clone/relative).exists())
+        finally:self.root=original
+
+    def test_declared_local_carrier_recovers_inventory_without_claiming_raw_availability(self):
+        import hashlib
+        from tools import execution_planner as ep
+        from tests.test_execution_planner import compile_units,unit
+        relative='DATA/derived/local/bundle/carrier.csv.gz'; raw=b'\x00\xfflocal carrier'
+        sha=hashlib.sha256(raw).hexdigest(); inventory='DATA/derived/local/runtime_artifact_manifest.csv'
+        header='relative_path,sha256,size,status\n'
+        exact=f'{relative},{sha},{len(raw)},LOCAL_RUNTIME_CARRIER_PRESERVED_NOT_TRACKED\n'
+        self.owner['files'].append({'path':relative,'sha256':sha,'hash_mode':'RAW_BYTES'})
+        self.save(inventory,(header+exact).encode()); self.commit_owner()
+        self.assertIn(inventory,self.dependencies()); self.assertNotIn(relative,self.dependencies())
+        self.owner['files'][-1]['hash_mode']='UTF8_LF'; self.commit_owner()
+        with self.assertRaises(ep.PlanError):self.dependencies()
+        self.owner['files'][-1]['hash_mode']='RAW_BYTES'; self.commit_owner()
+        self.git('rm',inventory); self.git('commit','-m','missing carrier inventory')
+        with self.assertRaisesRegex(ep.PlanError,'missing exact tracked owner'):self.dependencies()
+        self.save(inventory,(header+exact).encode()); self.commit_owner()
+        nested='DATA/derived/local/bundle/runtime_artifact_manifest.csv'
+        self.save(nested,(header+exact).encode()); self.commit_owner()
+        with self.assertRaisesRegex(ep.PlanError,'ambiguous'):self.dependencies()
+        self.git('rm',nested); self.git('commit','-m','remove ambiguous fixture inventory')
+        (self.root/'.git/info/exclude').write_text('/'+relative+'\n')
+        self.save(relative,raw)
+        self.assertIn(inventory,self.dependencies())
+        self.save(relative,b'changed local bytes')
+        with self.assertRaisesRegex(ep.PlanError,'local carrier'):self.dependencies()
+        (self.root/relative).unlink()
+        for bad in (exact.replace(sha,'a'*64),exact.replace(str(len(raw)), '0'),
+                    exact.replace('LOCAL_RUNTIME_CARRIER_PRESERVED_NOT_TRACKED','UNKNOWN'),exact+exact,
+                    exact.replace(relative,'DATA/derived/foreign/carrier.csv.gz')):
+            self.save(inventory,(header+bad).encode()); self.commit_owner()
+            with self.subTest(row=bad),self.assertRaises(ep.PlanError):self.dependencies()
+        self.save(inventory,(header+exact).encode()); self.commit_owner()
+        self.save(inventory,(header+exact.replace(sha,'b'*64)).encode()); self.git('add',inventory)
+        with self.assertRaisesRegex(ep.PlanError,'index'):self.dependencies()
+        self.git('reset','HEAD','--',inventory); self.save(inventory,(header+exact).encode())
+        row=unit('READ_HASH_OWNER'); row['reads']=['RESULTS/hash-owner.json',relative]
+        self.plan=compile_units([row])
+        with self.assertRaisesRegex(ep.PlanError,'missing exact tracked owner'):self.dependencies()
+
+    def test_historical_candidate_and_extracted_source_roles_keep_original_pins(self):
+        import hashlib
+        from tools import execution_planner as ep
+        from tools.model_reference_ownership_audit import MANIFEST,TASK_ID
+        from tests.test_execution_planner import compile_units,unit,intent
+        relative='CODE/research/original.py'; raw=b'old source\n'
+        self.save(relative,raw); self.commit_owner(); commit=self.git('rev-parse','HEAD')
+        pin={'path':relative,'git_commit':commit,'git_blob':self.git('rev-parse','HEAD:'+relative),
+             'sha256':hashlib.sha256(raw).hexdigest(),'hash_mode':'RAW_BYTES'}
+        self.git('rm',relative);self.commit_owner();event_commit=self.git('rev-parse','HEAD')
+        snapshot='MODEL/modules/Fixture/V1/MODULE_VERSION.json'
+        row=unit('READ_HASH_OWNER'); row['reads']=[snapshot]; row['actions'].append('MODEL_VALIDATE')
+        source=intent();source['authority_envelope']['actions'].append('MODEL_VALIDATE')
+        self.plan=compile_units([row],source)
+        for p in set(self.plan['skills']) | {p for c in self.plan['checks'] for p in c['sources']}:
+            self.save(p,(ROOT/p).read_bytes())
+        candidate={'research_role':'HISTORICAL_RESEARCH_CANDIDATE',
+                   'historical_provenance':{'commit':event_commit,'task_id':'OLD_TASK'},
+                   'definition':{'source_implementation':[pin]}}
+        def store(value):self.save(snapshot,json.dumps({'candidates':[value]}).encode());self.commit_owner()
+        store(candidate);self.assertNotIn(relative,self.dependencies())
+        store({**candidate,'definition':{'sources':[pin]}});self.assertNotIn(relative,self.dependencies())
+        for bad in ({**candidate,'research_role':'CURRENT_CANDIDATE'},
+                    {**candidate,'historical_provenance':{'commit':'invalid','task_id':'OLD_TASK'}},
+                    {**candidate,'historical_provenance':{'commit':'c'*40,'task_id':'OLD_TASK'}},
+                    {**candidate,'historical_provenance':{'commit':commit,'task_id':''}},
+                    {**candidate,'historical_provenance':{'commit':commit,'task_id':'../OLD_TASK'}},
+                    {**candidate,'historical_provenance':{'commit':commit,'task_id':self.metadata['task_id']}}):
+            store(bad)
+            with self.subTest(candidate=bad),self.assertRaises(ep.PlanError):self.dependencies()
+        self.save(snapshot,json.dumps({'current_source':candidate}).encode());self.commit_owner()
+        with self.assertRaisesRegex(ep.PlanError,'missing exact tracked owner'):self.dependencies()
+        store({**candidate,'definition':{},'sources':[pin]})
+        with self.assertRaisesRegex(ep.PlanError,'missing exact tracked owner'):self.dependencies()
+        store({**candidate,'definition':{'nested':{'definition':{'sources':[pin]}}}})
+        with self.assertRaisesRegex(ep.PlanError,'missing exact tracked owner'):self.dependencies()
+        store(candidate)
+        fragment={'pointer':'/candidates/0/definition/source_implementation',
+                  'classification':'CODE_POINTER','value':[pin]}
+        def extraction(fragment):return [{'candidate_entries':[{'removed':[fragment]}]}]
+        extracted={'schema_version':1,'task_id':TASK_ID,'snapshots':extraction(fragment)}
+        self.save(MANIFEST,json.dumps(extracted).encode());self.commit_owner()
+        row['reads'].append(MANIFEST);self.plan=compile_units([row],source)
+        self.assertNotIn(relative,self.dependencies())
+        for bad in ({**extracted,'schema_version':2},
+                    {**extracted,'snapshots':extraction({**fragment,'classification':'UNKNOWN'})},
+                    {**extracted,'snapshots':extraction({**fragment,'pointer':'/current/source_implementation'})},
+                    {**extracted,'snapshots':[],'current_sources':[fragment]}):
+            self.save(MANIFEST,json.dumps(bad).encode());self.commit_owner()
+            with self.subTest(manifest=bad),self.assertRaises(ep.PlanError):self.dependencies()
+
+    def test_certified_foreign_unit_sources_preserve_declarations_only(self):
+        import hashlib
+        from tools import execution_planner as ep
+        from tests.test_execution_planner import compile_units,unit
+        foreign='OLD-TASK'; owner='RESULTS/'+foreign+'/unit.json'
+        source='MODEL/old-source.md'
+        row=unit('OLD_UNIT',mutation=owner);row['reads']=[source];row['output_path']=owner
+        old=compile_units([row]);old['binding']['task_id']=foreign
+        receipt={'task_id':foreign,'input_blob':old['binding']['input_blob'],
+                 'base_commit':old['binding']['base_commit'],'unit_id':'OLD_UNIT',
+                 'sources':[{'path':source,'sha256':'c'*64}]}
+        raw=json.dumps(receipt).encode();self.save(owner,raw)
+        old['ledger']['units']['OLD_UNIT']={'state':'DONE',
+            'material_effects':{owner:hashlib.sha256(raw).hexdigest()},
+            'outputs':{'value':{'path':owner,'sha256':hashlib.sha256(raw).hexdigest()}}}
+        ep._seal(old)
+        archive={'task_id':foreign,'status':'COMPLETE','input_blob':old['binding']['input_blob'],
+                 'base_commit':old['binding']['base_commit'],'execution_plan':old,
+                 'historical_observation':{'path':'tools/retired-checker.py','sha256':'c'*64}}
+        root_owner='RESULTS/'+foreign+'.json'
+        def publish(record,root_record):
+            self.save(owner,json.dumps(record).encode());self.save(root_owner,json.dumps(root_record).encode())
+            self.git('add','.');self.git('commit','--allow-empty','-m','preserve foreign unit observations')
+        def dependencies():
+            self.plan['binding']['base_commit']=self.git('rev-parse','HEAD');ep._seal(self.plan)
+            return self.dependencies()
+        publish(receipt,archive)
+        read=unit('READ_HISTORY');read['reads']=[owner];self.plan=compile_units([read])
+        self.plan['binding']['base_commit']=self.git('rev-parse','HEAD');ep._seal(self.plan)
+        original=copy.deepcopy(self.plan)
+        paths=dependencies()
+        self.assertIn(owner,paths);self.assertIn(root_owner,paths)
+        self.assertNotIn(source,paths);self.assertEqual(original,self.plan)
+        read['reads']=[root_owner];self.plan=compile_units([read])
+        self.assertIn(owner,dependencies())  # Root first establishes its role on demand.
+        read['reads']=[owner];self.plan=compile_units([read])
+        self.git('config','core.autocrlf','true')
+        self.assertIn(owner,dependencies())  # LF original raw receipt survives CRLF checkout.
+        for key,bad in [('task_id',self.metadata['task_id']),('input_blob','d'*40),
+                        ('base_commit','e'*40),('unit_id','OTHER')]:
+            changed=copy.deepcopy(receipt);changed[key]=bad;publish(changed,archive)
+            with self.subTest(key=key),self.assertRaises(ep.PlanError):dependencies()
+        for edit in ('hash','state','reads','plan','duplicate','wrong-slot','output-path','text-identity'):
+            changed=copy.deepcopy(receipt);root_record=copy.deepcopy(archive)
+            if edit=='hash':root_record['execution_plan']['ledger']['units']['OLD_UNIT']['material_effects'][owner]='f'*64
+            elif edit=='state':root_record['execution_plan']['ledger']['units']['OLD_UNIT']['state']='RUNNING'
+            elif edit=='reads':root_record['execution_plan']['units'][0]['reads']=[];root_record['execution_plan']['units_by_id']['OLD_UNIT']['reads']=[]
+            elif edit=='plan':root_record['execution_plan']['plan_sha256']='f'*64
+            elif edit=='duplicate':changed['sources'].append(copy.deepcopy(changed['sources'][0]))
+            elif edit=='output-path':root_record['execution_plan']['units'][0]['output_path']='RESULTS/other.json';root_record['execution_plan']['units_by_id']['OLD_UNIT']['output_path']='RESULTS/other.json'
+            elif edit=='text-identity':root_record['execution_plan']['ledger']['units']['OLD_UNIT']['material_text_identities']={owner:{}}
+            else:changed['nested']={'sources':changed.pop('sources')}
+            if edit!='plan':ep._seal(root_record['execution_plan'])
+            publish(changed,root_record)
+            with self.subTest(edit=edit),self.assertRaises(ep.PlanError):dependencies()
+        publish(receipt,archive)
+        read['reads'].append(source);self.plan=compile_units([read])
+        with self.assertRaisesRegex(ep.PlanError,'missing exact tracked owner'):dependencies()
+
+    def test_exact_historical_checker_review_preserves_observations_only(self):
+        import hashlib
+        from tools import execution_planner as ep
+        from tests.test_execution_planner import compile_units,unit,intent
+        directory='DATA/derived/gov_model_lifecycle_reconcile_20260930/'
+        owner=directory+'independent_review.json';terminal=directory+'terminal_manifest.json'
+        task='GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930'
+        review={'task_id':task,'status':'ACCEPTED_METADATA_RECONCILIATION',
+                'guard_source_pins':[{'path':'tools/old-checker.py','sha256':'c'*64,'hash_mode':'UTF8_LF'}]}
+        row=unit('READ_REVIEW');row['reads']=[owner];row['actions'].append('MODEL_VALIDATE')
+        source=intent();source['authority_envelope']['actions'].append('MODEL_VALIDATE')
+        self.plan=compile_units([row],source)
+        for p in set(self.plan['skills']) | {p for c in self.plan['checks'] for p in c['sources']}:
+            self.save(p,(ROOT/p).read_bytes())
+        def publish(value,edit=None):
+            raw=json.dumps(value).encode();self.save(owner,raw);sha=hashlib.sha256(raw).hexdigest()
+            archive={'schema_version':1,'task_id':task,'status':'COMPLETE',
+                'verification':{'independent_review':{'path':owner,'sha256':sha,'hash_mode':'UTF8_LF'}},
+                'semantic_review':{'review_record_path':owner,'review_record_sha256':sha,'hash_mode':'UTF8_LF'}}
+            if edit:edit(archive)
+            self.save(terminal,json.dumps(archive).encode());self.commit_owner()
+            self.plan['binding']['base_commit']=self.git('rev-parse','HEAD');ep._seal(self.plan)
+        publish(review);paths=self.dependencies()
+        self.assertIn(owner,paths);self.assertIn(terminal,paths);self.assertNotIn('tools/old-checker.py',paths)
+        for key,bad in [('task_id',self.metadata['task_id']),('status','CURRENT_REVIEW')]:
+            changed=copy.deepcopy(review);changed[key]=bad;publish(changed)
+            with self.subTest(key=key),self.assertRaises(ep.PlanError):self.dependencies()
+        for bad in ({'path':'tools/old-checker.py','sha256':'bad','hash_mode':'UTF8_LF'},
+                    {'path':'tools/old-checker.py','sha256':'c'*64,'hash_mode':{}},
+                    {'path':'DATA/old.csv','sha256':'c'*64,'hash_mode':'UTF8_LF'},
+                    {'path':'tools/old-checker.py','sha256':'c'*64,'hash_mode':'UTF8_LF','git_commit':'a'*40}):
+            changed=copy.deepcopy(review);changed['guard_source_pins']=[bad];publish(changed)
+            with self.subTest(pin=bad),self.assertRaises(ep.PlanError):self.dependencies()
+        changed=copy.deepcopy(review);changed['guard_source_pins']*=2;publish(changed)
+        with self.assertRaisesRegex(ep.PlanError,'duplicate'):self.dependencies()
+        for edit in (lambda a:a.update(schema_version=2),lambda a:a.update(status='RUNNING'),
+                     lambda a:a['semantic_review'].update(review_record_sha256='f'*64)):
+            publish(review,edit)
+            with self.assertRaises(ep.PlanError):self.dependencies()
+        changed=copy.deepcopy(review);changed['nested']={'guard_source_pins':changed.pop('guard_source_pins')};publish(changed)
+        with self.assertRaises(ep.PlanError):self.dependencies()
+        publish(review);base=self.plan['binding']['base_commit']
+        self.save(owner,json.dumps({**review,'note':'changed after base'}).encode());self.commit_owner()
+        self.assertEqual(base,self.plan['binding']['base_commit'])
+        with self.assertRaises(ep.PlanError):self.dependencies()
+
+    def test_raw_text_hash_can_bind_exact_git_checkout_representation(self):
+        import hashlib,sys
+        from tools import execution_planner as ep
+        relative='DATA/checkout.csv'; raw=b'v\r\n1\r\n'
+        self.git('config','core.autocrlf','true')
+        self.save(relative,raw)
+        self.owner['files'].append({'path':relative,'hash_mode':'RAW_BYTES',
+                                   'sha256':hashlib.sha256(raw).hexdigest()})
+        self.commit_owner()
+        committed=subprocess.check_output(['git','cat-file','blob','HEAD:'+relative],cwd=self.root)
+        self.assertNotEqual(raw,committed)
+        self.assertIn(relative,self.dependencies())
+        self.git('config','core.autocrlf','false')
+        self.assertIn(relative,self.dependencies())  # LF host proves the original Git CRLF representation.
+        self.assertEqual('false',self.git('config','core.autocrlf'))
+        self.git('config','core.eol','crlf')
+        self.assertIn(relative,self.dependencies())
+        self.assertEqual('crlf',self.git('config','core.eol'))
+        self.git('config','core.autocrlf','true')
+        original=copy.deepcopy(self.owner)
+        self.owner['files'][-1]['sha256']=hashlib.sha256(raw.replace(b'\r\n',b'\n')).hexdigest();self.commit_owner()
+        self.assertIn(relative,self.dependencies())  # CRLF host also retains the LF original receipt.
+        self.owner['files'][-1]['sha256']=hashlib.sha256(b'v\r\n1\n').hexdigest();self.commit_owner()
+        with self.assertRaisesRegex(ep.PlanError,'evidence hash mismatch'):self.dependencies()
+        self.owner=copy.deepcopy(original);self.commit_owner()
+        nul='DATA/with-null-byte.csv';self.save(nul,b'v\x00\r\n1\r\n')
+        self.owner['files'].append({'path':nul,'hash_mode':'RAW_BYTES','sha256':hashlib.sha256(b'v\x00\n1\n').hexdigest()})
+        self.commit_owner()
+        with self.assertRaisesRegex(ep.PlanError,'evidence hash mismatch'):self.dependencies()
+        self.owner=copy.deepcopy(original);self.git('rm',nul);self.commit_owner()
+        for attributes in (b'*.csv -text\n',b'*.csv text eol=lf\n'):
+            self.save('.gitattributes',attributes);self.commit_owner()
+            # -text may store the exact CRLF blob; force the LF source object to
+            # exercise the declared attributes rather than a direct raw match.
+            self.save(relative,raw.replace(b'\r\n',b'\n'));self.commit_owner()
+            with self.subTest(attributes=attributes),self.assertRaisesRegex(ep.PlanError,'evidence hash mismatch'):
+                self.dependencies()
+            self.git('rm','.gitattributes');self.save(relative,raw);self.commit_owner()
+        self.save(relative,b'changed content\r\n')
+        with self.assertRaisesRegex(ep.PlanError,'physical drift'):self.dependencies()
+        self.save(relative,raw)
+        self.save('.gitattributes',b'*.csv filter=forbidden\n');self.commit_owner()
+        with self.assertRaisesRegex(ep.PlanError,'evidence hash mismatch'):self.dependencies()
+        self.git('rm','.gitattributes');self.commit_owner()
+        marker=self.root/'filter-executed.txt'
+        command=f'"{sys.executable}" -c "import sys; from pathlib import Path; Path(\'{marker.as_posix()}\').write_text(\'executed\'); sys.stdout.buffer.write(sys.stdin.buffer.read())"'
+        self.git('config','filter.forbidden.smudge',command)
+        self.save('DATA/.gitattributes',b'*.csv filter=forbidden\n')
+        with self.assertRaisesRegex(ep.PlanError,'evidence hash mismatch'):self.dependencies()
+        self.assertFalse(marker.exists(),'untracked attributes must not execute a filter')
+
+
 class RegistrySparsePreparationTests(unittest.TestCase):
     """Real sparse recovery and auditor; authority seam has separate Git tests."""
     def setUp(self):

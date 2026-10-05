@@ -53,12 +53,39 @@ responsibility, governance and model regression results plus projection, scope,
 dependency, reference and lifecycle audits. Focused repair evidence is additional
 evidence; it does not substitute for those full terminal predicates.
 
-Independent review established three defects: unchecked owner content/parent
+Independent review initially established three defects: unchecked owner content/parent
 identity, stale nested terminal Task identity and unbound focused advisory evidence.
 Each received an in-scope correction and positive/negative regression coverage.
 The same independent reviewer checks the repaired source and final package; its
 native identity, exact reviewed source hashes and unresolved count are recorded in
 the machine manifest. No unresolved material review finding may close this task.
+
+The first exact-main CI failed during sparse dependency recovery. Its run and
+log hash are preserved in the machine manifest. Bounded compatibility repairs
+cover typed hash objects, owner-relative file inventories, component input globs,
+exact pinned historical sources and explicitly historical ignored-runtime receipt
+observations. An exactly inventoried local runtime carrier recovers its committed
+inventory without claiming that CI has the raw bytes. Required current raw reads,
+unregistered missing owners, changed hashes, physical drift and malformed references
+still reject; historical observations grant no current PASS.
+An old unit's top-level source declarations are preserved as observations only
+when its foreign canonical task, sealed DONE ledger, exact output/material hash,
+Task/input/base/unit identity and complete declared read set agree. Both receipt
+owners must retain their exact Git blobs from this task's immutable base. This
+proves receipt preservation; it does not claim availability of old source bytes
+or scientific acceptance. Explicit current reads retain normal strict recovery.
+The matching frozen foreign task archive retains its historical plan and transport
+observations. The historical lifecycle review retains checker-pin observations
+only after its canonical terminal manifest verifies the exact review hash and role.
+These preserved records do not certify today's checker or scientific conclusions.
+Known text may also bind its exact Git checkout representation, preserving original
+RAW_BYTES hashes across LF storage and CRLF checkout. This requires identical
+canonical text, exact checkout-byte hash and verified attributes without custom
+filters or encoding changes; binary evidence retains exact raw-byte verification.
+The proof uses Git's finite LF/CRLF checkout projections with process-local
+configuration, so Linux and Windows can verify the same original raw receipt.
+It preserves declared attributes, changes no repository configuration, and rejects
+mixed or incorrect raw hashes that neither exact projection produces.
 
 ## Logical retention and physical pressure
 

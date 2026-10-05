@@ -392,6 +392,17 @@ def skill_semantics_hash(root, relative):
     return _canonical_hash({'prose':prose,'procedure':{k:v for k,v in procedure.items() if k not in ('checks','major_checks')}})
 
 
+def input_path_matches(relative, pattern):
+    """Repo input globs: * matches one segment, ** matches recursive paths."""
+    parts=relative.split('/'); scope=pattern.split('/')
+    def match(i,j):
+        if j==len(scope):return i==len(parts)
+        if scope[j]=='**':
+            return match(i,j+1) or (i<len(parts) and match(i+1,j))
+        return i<len(parts) and fnmatch.fnmatchcase(parts[i],scope[j]) and match(i+1,j+1)
+    return match(0,0)
+
+
 def check_input_fingerprint(root, metadata, policy, check, context):
     """Skill-owned input projection; undeclared input scope is never reusable."""
     inputs=check.get('inputs')
@@ -443,7 +454,7 @@ def check_input_fingerprint(root, metadata, policy, check, context):
         elif (Path(root)/'.git').exists():
             if '_path_inventory' not in context:
                 context['_path_inventory']=subprocess.check_output(['git','ls-files','-z','--cached','--others','--exclude-standard'],cwd=root).decode('utf8').split('\0')
-            paths=sorted(Path(root)/p for p in set(context['_path_inventory']) if p and fnmatch.fnmatchcase(p,pattern))
+            paths=sorted(Path(root)/p for p in set(context['_path_inventory']) if p and input_path_matches(p,pattern))
         else:
             search=pattern+'/*' if pattern.endswith('/**') else pattern
             paths=sorted(p for p in Path(root).glob(search) if (p.is_file() or p.is_symlink()) and '__pycache__' not in p.parts)
