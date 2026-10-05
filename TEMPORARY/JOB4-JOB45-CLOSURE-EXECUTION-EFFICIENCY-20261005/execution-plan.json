@@ -8765,6 +8765,173 @@
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\04\\rollout-2026-10-04T19-37-46-01a106b4-ac34-7aa0-92ac-d4b9d4388910.jsonl",
           "writer_ownership_certified": false
         }
+      },
+      "A_R3_OUTCOME_REGISTRATION_REVIEW": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "status": "PASS",
+            "unresolved_findings": 0,
+            "findings": [],
+            "reviewed_plan_version": 19,
+            "reviewed_plan_sha256": "87d3c9aeace5b7cd10e59f69eaca0cfd4cff6cffa7794024fd1e4b265967a2fa",
+            "verification": {
+              "replay": "All eight cases contain the same 2194 unique sessions from 2017-01-03 through 2025-12-31, nine annual rows, eight preserved annual carries and zero failures.",
+              "guards": "Zero cash injections; nonnegative cash; maximum holdings and execution holdings 15. Maximum open G excess is 5.56e-16. Every case has 2193 unique successful policy sessions; original-proposal validation and mandatory-event preservation flags hold, and zero-band fallbacks disable compression.",
+              "accounting": "Phase-correct formal actions equal seam orders plus unique native Exit code/date actions. All eight counts match daily and report totals. All lot fees and turnover remain included. NAV, terminal wealth, CAGR, MDD, summary and annual values reconcile within floating-point rounding.",
+              "identity": "Accepted identities are unique per case, signal dates do not follow accepted entry dates, routine decisions precede execution, and all promotion records preserve existing accepted identities.",
+              "artifacts": "All eight RAW_BYTES hashes and streamed row counts match the report.",
+              "registration": "The existing audit_research_records procedure returns no errors for eight unique RESEARCH_RECORD_V1 records. Definition/disposition semantic hashes, exact owners, V38 parents, input/result bindings and completed metric references match.",
+              "typed_coverage": "Twenty-four exact formation rows and their 48 source/formation classifications bind the eight research events. Root totals remain nine events, eleven sources and 294 dispositions. Report, registration and formation contain no nonfinite JSON numbers.",
+              "state": "Actual Task and terminal scope remain RUNNING. PIT_UNVERIFIED and PIT_PROXY_RESEARCH_ONLY are preserved.",
+              "numerical_rerun": false
+            },
+            "normal10_results": [
+              {
+                "policy": "MINIMUM_DELTA_75",
+                "cagr": 0.6074800409662697,
+                "actions": 20329
+              },
+              {
+                "policy": "MINIMUM_DELTA_150",
+                "cagr": 0.5944764618207985,
+                "actions": 17411
+              },
+              {
+                "policy": "ROUTINE_COOLDOWN_2",
+                "cagr": 0.5993270988748081,
+                "actions": 19594
+              },
+              {
+                "policy": "RERANK_PERSISTENCE_2",
+                "cagr": 0.5859898910514989,
+                "actions": 19845
+              },
+              {
+                "policy": "RANK_IMPROVEMENT_2",
+                "cagr": 0.3838053179787446,
+                "actions": 15152
+              },
+              {
+                "policy": "ADMISSION_PERSISTENCE_2",
+                "cagr": 0.4898784176092996,
+                "actions": 20355
+              },
+              {
+                "policy": "REPLACEMENT_PERSISTENCE_2",
+                "cagr": 0.30812710963120993,
+                "actions": 13422
+              },
+              {
+                "policy": "UNCHANGED_TARGET_SUPPRESSION",
+                "cagr": 0.611534256638868,
+                "actions": 22228
+              }
+            ],
+            "scoped_judgments": {
+              "R3_interpretation": "No material return-preserving efficiency improvement is demonstrated. No R3 row improves V5's exact return/actions pair. Unchanged-target suppression saves one action, or 0.0044986%, with CAGR delta -0.0001558518 percentage points and wealth delta -0.0008704%. The other policies provide larger action savings with lower return.",
+              "B50_comparison": "Sealed B50 has CAGR 0.608053506203488 and 19397 actions. It exceeds MINIMUM_DELTA_75 return while using fewer actions. Other R3 rows retain fee, downside or efficiency tradeoffs; this is not a blanket rejection or an invented acceptable-loss threshold.",
+              "R4_transfer_questions": "Portfolio-wide successful-session cadence 2/5 and aggregate gross routine-delta coalescing 100/250 NAV bps with maximum wait 5 are distinct, bounded execution-causal synchronization questions worth testing. Their benefit is unproved.",
+              "R4_required_definition": [
+                "Execute the latest fully validated target and accepted identity; do not accumulate stale target vectors or count the same pending delta repeatedly.",
+                "Define aggregate delta as gross absolute executable routine notional relative to current NAV, without signed cancellation hiding mandatory exposure.",
+                "Specify continuous cadence, pending-opportunity age and maximum-wait/reset semantics; previews and retries cannot advance clocks.",
+                "Preserve original mandatory Exit/G, cash, cap, 15-slot and source-clock rules. Infeasible deferral returns the original proposal; native zero-band fallback disables deferral.",
+                "Commit state only after the full successful native step. Preserve R3 sources and evidence.",
+                "Complete material architecture snapshots and independent source review before replay; no current-composition adoption is implied."
+              ],
+              "simpler_alternative": "Reuse V5 and sealed B50 as comparison anchors. Additional variants of the already tested per-code suppression rules are less directly informative than the proposed portfolio synchronization questions."
+            },
+            "declined_to_judge": [
+              "Acceptable material CAGR or terminal-wealth loss remains the user's decision.",
+              "Serious-survivor 5/10/25bps, contributor-removal and broader robustness acceptance have not been established by this normal10 replay.",
+              "R4 implementation correctness and numerical benefit: no R4 code or results were reviewed.",
+              "Formal PIT/source certification, production fills, capacity and integer-lot feasibility remain outside this proxy research acceptance.",
+              "No adoption, current Jev substitution, Job45 completion or terminal CI/ACK acceptance."
+            ],
+            "source_hash_mode": "UTF8_LF",
+            "source_bindings": {
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "29e83bfdbb2224bfa880ca6f88b53d9297cb3363b988e442de68862b783d0ba0"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "ed9c9bbd018c56032b4f9d0babd66fd8933f1ba7cd64901eb910ec777cfe095f"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3.formation.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "573c94f3900e3cabc645cbfa00a728e6c5d121ee53d95917087fe115612eb795"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-definition.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "00c8f43528a3e01dc549ef3341a7562608c54036d88012fac05d0eec5c2df213"
+              },
+              "CODE/research/job45_execution_compression.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054"
+              },
+              "CODE/research/job45_execution_compression_study.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7"
+              },
+              "tests/test_job45_execution_compression.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce"
+              },
+              "tools/model_lifecycle_audit.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "22b1fddb0ee5b751ab8c7ef7a075fc63563ec024408bf1d00c2957962c10673d"
+              },
+              "SKILLS/validation/SKILL.md": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "b9e68d03f4c05ff40ec1626a2e49d2f688e3d32548c7f516cf99f29c50a64fb0"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445"
+              }
+            },
+            "reviewer_thread_id": "01a10928-5992-72f1-b8e8-71f8a3468701",
+            "native_receipt": null,
+            "runtime_cost": null
+          }
+        },
+        "output_fingerprint": "f030c54c02aab0f9962e2923d3deb7f1f47f38478a853e61d6b80f77cdffa0eb",
+        "consumed_inputs": {
+          "R3_REPLAY_DIRECT_COMPRESSION": "a80bbc20967331f1beb220d2bd4a974fd8721d4982ee2a54743ff789ea74f88f",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:DATA/derived/job45_execution_efficiency_20261005/r3_direct/daily.csv.gz": "0c29260008b486c4b3f3d6b454020e83013a464fe43e2c0fa50b0608fc491ba1",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:DATA/derived/job45_execution_efficiency_20261005/r3_direct/actions.csv.gz": "9a816d02a48b63a2473ddcfe061529711c6d24526b1a748d2d400069af4ed3ea",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:DATA/derived/job45_execution_efficiency_20261005/r3_direct/attribution.csv.gz": "70cebe24fc5a509cf07d086215793ee9190e83cd3795910b77c283aee88e910b",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:DATA/derived/job45_execution_efficiency_20261005/r3_direct/accepted.csv.gz": "c7b93cdba6f608fc334ea4840683b748036598cce1508e6aad6fd620c1f538ce",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:DATA/derived/job45_execution_efficiency_20261005/r3_direct/summary.csv": "0d117ec1fd9dcfce32d34467c32f57fec991a2c0e8f2dbcfc963f37234cece10",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:DATA/derived/job45_execution_efficiency_20261005/r3_direct/annual.csv": "a5bb664bc9ab681cdd55dd0294280dc06b311543f702da5f50bb5c28a0068436",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:DATA/derived/job45_execution_efficiency_20261005/r3_direct/promotions.csv.gz": "03ec4da79c59e819fdc8e0ff6aa587f8169a5de41d75f343daf5f7ba67a4d64d",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:DATA/derived/job45_execution_efficiency_20261005/r3_direct/pre_seam_diagnostics.csv.gz": "6c2580fbd76e0a8de18cc0870f64fd85192144d9d2d08726c672e210b77922cf",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json": "ede886755717261479c778d2dceb092d751f276f810507313e03396bbb1e6b4e",
+          "R3_REGISTER_RESEARCH_EVIDENCE": "599b61ae591caeea91cd8e255baffda3084f68ef390fa7615acb4ce2c3cea840",
+          "R3_REGISTER_RESEARCH_EVIDENCE:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json": "fcfe6ae19bbb33318e06c2f5ff11108c14a2fa0c3de56788db8015fcaa5c4b95",
+          "R3_REGISTER_RESEARCH_EVIDENCE:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3.formation.json": "7b798f3660f2c25a7c4f45a9b0e8b645a12176523c5bd55c70cc75328c7d9486"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [],
+        "skill": "SKILLS/validation/SKILL.md",
+        "plan_version": 22,
+        "material_effects": {},
+        "material_text_identities": {},
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a10928-5992-72f1-b8e8-71f8a3468701",
+          "turn_id": "01a10c01-31ca-7b70-b299-2a51d87efb0c",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\05\\rollout-2026-10-05T07-03-21-01a10928-5992-72f1-b8e8-71f8a3468701.jsonl",
+          "writer_ownership_certified": false,
+          "parent_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "agent_path": "/root/governance_review",
+          "unit_id": "A_R3_OUTCOME_REGISTRATION_REVIEW",
+          "unit_scope_sha256": "6f602d9cc8808f6c193f0cbc9d835dc17837b3c860108c5590ffd4896f46fe15"
+        }
       }
     },
     "executions": [
@@ -8924,6 +9091,26 @@
           "R3_REPLAY_DIRECT_COMPRESSION:file:DATA/derived/job45_execution_efficiency_20261005/r3_direct/pre_seam_diagnostics.csv.gz": "6c2580fbd76e0a8de18cc0870f64fd85192144d9d2d08726c672e210b77922cf",
           "R3_REPLAY_DIRECT_COMPRESSION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json": "ede886755717261479c778d2dceb092d751f276f810507313e03396bbb1e6b4e",
           "A_R3_SOURCE_DEFINITION_REVIEW": "ca621f7d1e5d2bfff51d480950a4ae9d4c00f481e8435d49473462bb6cbbd0a6"
+        }
+      },
+      {
+        "unit_id": "A_R3_OUTCOME_REGISTRATION_REVIEW",
+        "plan_version": 22,
+        "output_fingerprint": "f030c54c02aab0f9962e2923d3deb7f1f47f38478a853e61d6b80f77cdffa0eb",
+        "consumed_inputs": {
+          "R3_REPLAY_DIRECT_COMPRESSION": "a80bbc20967331f1beb220d2bd4a974fd8721d4982ee2a54743ff789ea74f88f",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:DATA/derived/job45_execution_efficiency_20261005/r3_direct/daily.csv.gz": "0c29260008b486c4b3f3d6b454020e83013a464fe43e2c0fa50b0608fc491ba1",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:DATA/derived/job45_execution_efficiency_20261005/r3_direct/actions.csv.gz": "9a816d02a48b63a2473ddcfe061529711c6d24526b1a748d2d400069af4ed3ea",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:DATA/derived/job45_execution_efficiency_20261005/r3_direct/attribution.csv.gz": "70cebe24fc5a509cf07d086215793ee9190e83cd3795910b77c283aee88e910b",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:DATA/derived/job45_execution_efficiency_20261005/r3_direct/accepted.csv.gz": "c7b93cdba6f608fc334ea4840683b748036598cce1508e6aad6fd620c1f538ce",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:DATA/derived/job45_execution_efficiency_20261005/r3_direct/summary.csv": "0d117ec1fd9dcfce32d34467c32f57fec991a2c0e8f2dbcfc963f37234cece10",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:DATA/derived/job45_execution_efficiency_20261005/r3_direct/annual.csv": "a5bb664bc9ab681cdd55dd0294280dc06b311543f702da5f50bb5c28a0068436",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:DATA/derived/job45_execution_efficiency_20261005/r3_direct/promotions.csv.gz": "03ec4da79c59e819fdc8e0ff6aa587f8169a5de41d75f343daf5f7ba67a4d64d",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:DATA/derived/job45_execution_efficiency_20261005/r3_direct/pre_seam_diagnostics.csv.gz": "6c2580fbd76e0a8de18cc0870f64fd85192144d9d2d08726c672e210b77922cf",
+          "R3_REPLAY_DIRECT_COMPRESSION:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-direct-comparison.json": "ede886755717261479c778d2dceb092d751f276f810507313e03396bbb1e6b4e",
+          "R3_REGISTER_RESEARCH_EVIDENCE": "599b61ae591caeea91cd8e255baffda3084f68ef390fa7615acb4ce2c3cea840",
+          "R3_REGISTER_RESEARCH_EVIDENCE:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3-research-records.json": "fcfe6ae19bbb33318e06c2f5ff11108c14a2fa0c3de56788db8015fcaa5c4b95",
+          "R3_REGISTER_RESEARCH_EVIDENCE:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r3.formation.json": "7b798f3660f2c25a7c4f45a9b0e8b645a12176523c5bd55c70cc75328c7d9486"
         }
       }
     ],
