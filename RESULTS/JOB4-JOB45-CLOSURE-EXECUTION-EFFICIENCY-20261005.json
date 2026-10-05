@@ -325,6 +325,34 @@
         "identity_key": "coverage_id",
         "materiality_key": "requires_model_version",
         "role": "FORMATION_COVERAGE"
+      },
+      {
+        "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "ca9bb4a1bea943c50034548415177cbfa080b555784b910f738a4376455d37cd",
+        "format": "json",
+        "records_pointer": "/records",
+        "identity_key": "source_identity",
+        "materiality_key": "requires_model_version"
+      },
+      {
+        "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "0edc51931656b3925255e322931fde935cd206e1098fe9ed8183c3c865ab2ec1",
+        "format": "json",
+        "records_pointer": "/records",
+        "identity_key": "source_identity",
+        "materiality_key": "requires_model_version"
+      },
+      {
+        "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+        "hash_mode": "UTF8_LF",
+        "sha256": "0f2ffb3b8583331f189d8fc57e34f4a6d4fe9d1048c8c20a612402a9808d057c",
+        "format": "json",
+        "records_pointer": "/records",
+        "identity_key": "coverage_id",
+        "materiality_key": "requires_model_version",
+        "role": "FORMATION_COVERAGE"
       }
     ],
     "source_dispositions": [
@@ -3071,6 +3099,34 @@
         "classification": "DIAGNOSTIC_ONLY",
         "event_id": null,
         "reason": "ExistingfullCandidatefixedcostevidence; actualhindsightfundingremoval/performanceinterpretationdiagnostic. No newdefinition/adoption."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+        "source_identity": "R5_HELD_ROUTINE_DEFINITION::JOB45_FIXED_V5::HELD_ROUTINE_GROSS_DELTA_250::V1",
+        "classification": "MATERIAL_CANDIDATE",
+        "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R5_HELD_ROUTINE_ARCHITECTURE::JOB45_FIXED_V5::HELD_ROUTINE_GROSS_DELTA_250::V1",
+        "reason": "Exact one complete preregistered material held-routine architecture and typed mirror; no adoption."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+        "source_identity": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json::R5_HELD_ROUTINE_DEFINITION::JOB45_FIXED_V5::HELD_ROUTINE_GROSS_DELTA_250::V1",
+        "classification": "MATERIAL_CANDIDATE",
+        "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R5_HELD_ROUTINE_ARCHITECTURE::JOB45_FIXED_V5::HELD_ROUTINE_GROSS_DELTA_250::V1",
+        "reason": "Exact one complete preregistered material held-routine architecture and typed mirror; no adoption."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+        "source_identity": "R5_HELD_ROUTINE_FULL_ARCHITECTURE::JOB45_FIXED_V5::HELD_ROUTINE_GROSS_DELTA_250::V1",
+        "classification": "MATERIAL_CANDIDATE",
+        "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R5_HELD_ROUTINE_ARCHITECTURE::JOB45_FIXED_V5::HELD_ROUTINE_GROSS_DELTA_250::V1",
+        "reason": "Exact one complete preregistered material held-routine architecture and typed mirror; no adoption."
+      },
+      {
+        "source_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json",
+        "source_identity": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json::R5_HELD_ROUTINE_FULL_ARCHITECTURE::JOB45_FIXED_V5::HELD_ROUTINE_GROSS_DELTA_250::V1",
+        "classification": "MATERIAL_CANDIDATE",
+        "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R5_HELD_ROUTINE_ARCHITECTURE::JOB45_FIXED_V5::HELD_ROUTINE_GROSS_DELTA_250::V1",
+        "reason": "Exact one complete preregistered material held-routine architecture and typed mirror; no adoption."
       }
     ],
     "events": [
@@ -4706,6 +4762,20 @@
             "module": "Portfolio / Execution"
           }
         ]
+      },
+      {
+        "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R5_HELD_ROUTINE_ARCHITECTURE::JOB45_FIXED_V5::HELD_ROUTINE_GROSS_DELTA_250::V1",
+        "event_type": "CANDIDATE_FORMED",
+        "candidate_id": "JOB45_FIXED_V5::HELD_ROUTINE_GROSS_DELTA_250::V1",
+        "transaction_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R5_HELD_ROUTINE_ARCHITECTURE_TRANSACTION",
+        "snapshots": [
+          {
+            "path": "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json",
+            "hash_mode": "UTF8_LF",
+            "sha256": "b380652dc966da86ae2c4865063335a19b23532de626e326cd629938058b81c3",
+            "module": "Portfolio / Execution"
+          }
+        ]
       }
     ]
   },
@@ -4749,7 +4819,10 @@
       "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-comparison.json",
       "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-comparison.json",
       "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json",
-      "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-fixed-replay.formation.json"
+      "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-fixed-replay.formation.json",
+      "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json",
+      "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json",
+      "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json"
     ],
     "research_baseline_authorizations": [
       {
@@ -4764,7 +4837,7 @@
       }
     ]
   },
-  "phase": "JOB45_R5_HELD_ROUTINE_QUESTION_PREREGISTRATION_PENDING",
+  "phase": "JOB45_R5_HELD_ROUTINE_SOURCE_ACCEPTANCE_PENDING",
   "uses_2026_outcomes": false,
   "freeze_authorized": false,
   "production_authorized": false,
@@ -8093,6 +8166,182 @@
         "unit_scope_sha256": "b6bda19495c20537f49ef8a012b7ca9cbc98d0d8533c121ed5fa59aa42eb1bdc"
       },
       "adoption": false
+    },
+    "A_R5_HELD_ROUTINE_SOURCE_REVIEW": {
+      "actual_native_report": {
+        "task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+        "unit_id": "A_R5_HELD_ROUTINE_SOURCE_REVIEW",
+        "state": "DONE",
+        "result": {
+          "status": "PASS",
+          "unresolved_findings": 0,
+          "findings": [],
+          "reviewer_thread_id": "01a10928-5992-72f1-b8e8-71f8a3468701",
+          "selected_profile": "SOL_XHIGH",
+          "native_receipt": null,
+          "runtime_cost": null,
+          "canonical_mutations": [],
+          "scientific_replays": 0,
+          "observations": {
+            "acceptance_scope": "Source, fixed protocol and complete V42 architecture acceptance before numerical execution.",
+            "clock_choice": "Explicit coupled architecture: both gross-trigger population and actual-execution reset clock become held-only. This does not isolate gross-scope change alone.",
+            "policy_semantics": {
+              "original_validation": "Original native proposal validates before deferral at job45_held_routine_batch.py:32 through CompressionPolicy.rebalance.",
+              "eligible_population": "Current tradable already-held ADD/RANK_DEMOTION_REDUCE only. NEW_ENTRY, REPLACEMENT, native Exit and G targets remain outside suppression.",
+              "gross": "Absolute latest target-weight differences against actual quoted post-Exit quantities; no signed cancellation, stored target queue or accumulated preview delta.",
+              "release": "First actual held-order epoch, held gross >=250 NAVbps, or >=5 successful policy epochs since the last actual held-routine execution.",
+              "commit": "Held clock resets only for actual eligible held orders after the complete core step succeeds. Entry/replacement and no-order evaluations do not reset it.",
+              "fallback": "Native zero-band restores the original proposal. Adjusted cap or 15-slot infeasibility restores the original proposal; exact post-cost band conflicts retain the existing native retry.",
+              "identity_and_accounting": "Current accepted metadata, source clocks, actual quantities, cash, fees and mandatory events remain validated by the unchanged native engine."
+            },
+            "verification": {
+              "new_tests": {
+                "command": "python -B -m unittest tests.test_job45_held_routine_batch",
+                "tests": 13,
+                "status": "PASS",
+                "elapsed_seconds": 0.076
+              },
+              "in_memory_native_checks": [
+                "Real native Exit followed by exact G-band retry",
+                "One year-boundary carry without duplication",
+                "One successful policy commit and held-clock reset from the final fallback orders",
+                "Late core failure leaves policy state and diagnostics uncommitted",
+                "Global rebalance alias restored after success and failure",
+                "Adjusted 16th-slot case restores the full original proposal with native cash/fee accounting",
+                "Successful string-repository adapter selects the held factory and restores both factories",
+                "Material-owner typing and NumPy numeric scalar fidelity"
+              ],
+              "synthetic_fixture_note": "An initial synthetic fixture produced no funded holdings because its quality score did not pass the unchanged admission rule. Corrected synthetic inputs passed; this was not a source defect.",
+              "prior_library_checks": "Accepted 69 parent checks reused without rerunning them or old science.",
+              "fresh_allowed_input_pin_matches": 17,
+              "stable_material_bindings": 22
+            },
+            "model_and_protocol": {
+              "old_candidates_exactly_preserved": 229,
+              "total_candidates": 230,
+              "new_candidates": 1,
+              "old_lanes_freeze_dependencies_and_baseline": "Exactly unchanged.",
+              "old_research_state": "Exactly preserved with one added held-routine research-state entry.",
+              "lineage": "V42 names V41 as its immediate predecessor; the new definition references the unchanged V38 frozen-parent Candidate.",
+              "case_set": "Exactly one normal10bps case, no exclusions and no 2026 outcomes.",
+              "definition_transfer": "Protocol, material record and primary V42 Candidate agree on definition and parameters.",
+              "typed_coverage": "One CANDIDATE_FORMED event and two matching material formation-coverage records bind the exact V42 snapshot and transaction.",
+              "current_disposition": "Preregistered research only; numerical result remains unobserved and no adoption is asserted."
+            },
+            "declined_to_judge": [
+              "Economic benefit, return loss, robustness, universal optimality and final research-center selection require actual outcome evidence.",
+              "Concurrent calls sharing one Python interpreter are outside the isolated-process wrapper execution contract.",
+              "Parent-reported component-audit logs were not independently reread outside this unit's allowed paths.",
+              "Eight inherited protocol pins outside the current read scope retain prior sealed acceptance; they were not freshly reread.",
+              "No current Jev result, adoption, Freeze, Job completion or terminal CI/ACK certification is claimed."
+            ]
+          },
+          "source_bindings": {
+            "CODE/research/job45_held_routine_batch.py": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "b6170dd9e48cfa5748403287e75c8a42fb7945efcd7992b1361b0427d6d3b01a"
+            },
+            "tests/test_job45_held_routine_batch.py": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "d869a4977ec25b32ca8b61d1aa9a763334252b8c16b023e45878975103e9a6f2"
+            },
+            "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "ca9bb4a1bea943c50034548415177cbfa080b555784b910f738a4376455d37cd"
+            },
+            "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "0edc51931656b3925255e322931fde935cd206e1098fe9ed8183c3c865ab2ec1"
+            },
+            "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "0f2ffb3b8583331f189d8fc57e34f4a6d4fe9d1048c8c20a612402a9808d057c"
+            },
+            "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "b380652dc966da86ae2c4865063335a19b23532de626e326cd629938058b81c3"
+            },
+            "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "6257e5abc822788f6df5fa77c586c02a5db617d4af114510881ea63ac4fec11f"
+            },
+            "CODE/research/job45_portfolio_batch.py": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "cd20d8e20f2b739025e76f6afac0ffadc4db136aa2823b037ee3bc74b84228d6"
+            },
+            "CODE/research/job45_execution_compression.py": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054"
+            },
+            "CODE/research/job45_execution_compression_study.py": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7"
+            },
+            "CODE/research/job4_rotation_replay.py": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "77f75e990538b71e1addd76d6bdba6de6038ee728ec93d3f71c5b57b8f98e78e"
+            },
+            "CODE/research/job4_rotation_execution.py": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "54e73a586fbbecd4d91d1088d67718cf928c2680cb5e3aaca2cd993c6313f11a"
+            },
+            "CODE/research/job4_rotation_feasible_band.py": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "907af870605f2bec9da9ecedb4a5a7beb3094263bae1672f14f66e7d3b7e23cf"
+            },
+            "CODE/research/job4_rotation_extended_study.py": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "967ccf333debf43352217ee5f074ec720e64457fc9c23703b5392a59004efcb7"
+            },
+            "CODE/research/job4_rotation_exit_clock.py": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e"
+            },
+            "tests/test_job45_execution_compression.py": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce"
+            },
+            "tests/test_job45_portfolio_batch.py": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "5212cc3917ad0e84ac8fb4d556cb0132fed5ddfb02baeb04c810b044bf511f3c"
+            },
+            "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "f9c5131a3bd72f4aa65db8f62b988f215a71daafa42770fac12db4cc2b710e3d"
+            },
+            "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "748b0d2ffce7d84f12e265b0b2a423b4aa796a60b243a033c068c5108e5c4e76"
+            },
+            "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "4400834555c056cad6969b62717d7b9f1c7b088911cba0910b7ea89dba1b8823"
+            },
+            "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "edd50ff0097054d2f3a79e13ca810314f73bc26e22214c44309c139190c2ca52"
+            },
+            "SKILLS/validation/SKILL.md": {
+              "hash_mode": "UTF8_LF",
+              "sha256": "b9e68d03f4c05ff40ec1626a2e49d2f688e3d32548c7f516cf99f29c50a64fb0"
+            }
+          }
+        }
+      },
+      "native_runtime": {
+        "model": "gpt-6.1-sol",
+        "reasoning": "xhigh",
+        "thread_id": "01a10928-5992-72f1-b8e8-71f8a3468701",
+        "turn_id": "01a10ce3-0ce7-7bc3-9388-0928ec2c4b5b",
+        "source": "NATIVE_TURN_CONTEXT",
+        "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\05\\rollout-2026-10-05T07-03-21-01a10928-5992-72f1-b8e8-71f8a3468701.jsonl",
+        "writer_ownership_certified": false,
+        "parent_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+        "agent_path": "/root/governance_review",
+        "unit_id": "A_R5_HELD_ROUTINE_SOURCE_REVIEW",
+        "unit_scope_sha256": "a04ad2f3aca421978a432e206b5f2656fc8d5d45114a7dd62b864024675e3b53"
+      },
+      "adoption": false
     }
   },
   "r4_committed_artifact_proof": {
@@ -8168,10 +8417,10 @@
   },
   "current_execution_plan_reference": {
     "execution_plan_path": "TEMPORARY/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/execution-plan.json",
-    "execution_plan_blob": "b71b645dca577fb4bf8b65e717b6b1434f82ca89",
-    "execution_plan_version": "50",
-    "execution_plan_sha256": "7ed00c875acf7c3ee4c13622bfa58ae7c3addbc825c532c5f6cfeb6a00a2033b",
-    "execution_plan_dispatch_commit": "ff653f5e7594d0f322213d8db6c9ed6275b4cbe5"
+    "execution_plan_blob": "7ab17c9a4ecc354c82c2bd25c7c1198c38734e0d",
+    "execution_plan_version": "56",
+    "execution_plan_sha256": "15d70fa0d944f3d042406ae12b3b509f5d587ff3fef9626d21e7e066589c2d01",
+    "execution_plan_dispatch_commit": "192605c27aed748f5be6d317b2505ee281b08c52"
   },
   "r4_nearby_replay_activity": {
     "state": "DONE",

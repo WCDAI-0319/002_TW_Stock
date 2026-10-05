@@ -1,0 +1,48 @@
+{
+  "task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+  "unit_id": "R5_HELD_ROUTINE_BUILD",
+  "transaction_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R5_HELD_ROUTINE_ARCHITECTURE_TRANSACTION",
+  "records": [
+    {
+      "source_identity": "R5_HELD_ROUTINE_FULL_ARCHITECTURE::JOB45_FIXED_V5::HELD_ROUTINE_GROSS_DELTA_250::V1",
+      "candidate_id": "JOB45_FIXED_V5::HELD_ROUTINE_GROSS_DELTA_250::V1",
+      "requires_model_version": true,
+      "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R5_HELD_ROUTINE_ARCHITECTURE::JOB45_FIXED_V5::HELD_ROUTINE_GROSS_DELTA_250::V1",
+      "event_type": "CANDIDATE_FORMED",
+      "exact_definition_owner": "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json#JOB45_FIXED_V5::HELD_ROUTINE_GROSS_DELTA_250::V1"
+    }
+  ],
+  "events": [
+    {
+      "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R5_HELD_ROUTINE_ARCHITECTURE::JOB45_FIXED_V5::HELD_ROUTINE_GROSS_DELTA_250::V1",
+      "event_type": "CANDIDATE_FORMED",
+      "candidate_id": "JOB45_FIXED_V5::HELD_ROUTINE_GROSS_DELTA_250::V1",
+      "transaction_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R5_HELD_ROUTINE_ARCHITECTURE_TRANSACTION",
+      "snapshots": [
+        {
+          "path": "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "b380652dc966da86ae2c4865063335a19b23532de626e326cd629938058b81c3",
+          "module": "Portfolio / Execution"
+        }
+      ]
+    }
+  ],
+  "candidate_formation_count": 1,
+  "baseline_change_count": 0,
+  "previous_snapshot": {
+    "path": "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+    "hash_mode": "UTF8_LF",
+    "sha256": "6257e5abc822788f6df5fa77c586c02a5db617d4af114510881ea63ac4fec11f"
+  },
+  "new_snapshot": {
+    "path": "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json",
+    "hash_mode": "UTF8_LF",
+    "sha256": "b380652dc966da86ae2c4865063335a19b23532de626e326cd629938058b81c3"
+  },
+  "all229_prior_candidates_exactly_unchanged": true,
+  "lanes_Freeze_dependencies_unchanged": true,
+  "current_baseline_unchanged": "JOB4_RESEARCH_BASELINE_V5",
+  "uses_2026_outcomes": false,
+  "coupled_clock_scope_architecture": true
+}

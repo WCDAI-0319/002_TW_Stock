@@ -25,7 +25,7 @@ cannot supersede a row or create another current Module owner.
 | Recovery | `MODEL/modules/Recovery/V2/MODULE_VERSION.json` |
 | Allocation / M | `MODEL/modules/Allocation_M/V34/MODULE_VERSION.json` |
 | Sizing | `MODEL/modules/Sizing/V23/MODULE_VERSION.json` |
-| Portfolio / Execution | `MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json` |
+| Portfolio / Execution | `MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json` |
 
 ## Current Boundary Pins
 
@@ -88,3 +88,5 @@ Job4.5 bounded portfolio-wide batching preregisters four material execution arch
 Complete Portfolio / ExecutionV40 preserves the V38 baseline and221 original Candidates, records four accepted R4 dispositions without definition changes, and preregisters only nearby current-gross200/350bps,maxwait5. No adoption or Job transition. Evidence: `RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-nearby-budget-model.json`.
 
 Complete Portfolio / ExecutionV41 preserves all227 priorCandidates and adds exact alreadymeasured MIN150/cooldown2 serious research definitions. Fixedcost5/25 and actual2344 removal preregistered; no parameter/adoption/Freeze or Job transition. Evidence: `RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor-model.json`.
+
+Complete Portfolio / ExecutionV42 preserves all229 prior Candidates and the V5 baseline, adding one fixed held-routine250NAVbps/maxwait5 architecture with an explicit held-only actual-order clock. Source review and normal10 measurement pending; no adoption or Job transition. Evidence: `RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json`.
