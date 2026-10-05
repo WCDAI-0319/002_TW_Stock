@@ -344,7 +344,9 @@ def load_skill_procedure(root, relative):
     return procedure
 
 
-def selected_check_commands(root, metadata, policy, *, changed_paths=()):
+def selected_check_commands(root, metadata, policy, *, changed_paths=(), validation_layer='TERMINAL'):
+    if validation_layer not in {'UNIT', 'MILESTONE', 'TERMINAL'}:
+        raise RoutingError('unknown validation layer')
     required = completion_project_skills(root, metadata, policy, changed_paths=changed_paths)
     selected = _project_tokens(_entries(metadata.get('use_skills')),policy)
     if set(selected) != set(required) or len(selected) != len(set(selected)):
@@ -357,11 +359,16 @@ def selected_check_commands(root, metadata, policy, *, changed_paths=()):
     result = []
     for relative in required:
         procedure = load_skill_procedure(root, relative)
-        checks = procedure['checks'] + (procedure['major_checks'] if major or predicates is not None else [])
+        checks = procedure['checks'] + (procedure['major_checks'] if validation_layer == 'TERMINAL' and (major or predicates is not None) else [])
         ids = [c.get('id') for c in checks]
         if not all(isinstance(x, str) and x for x in ids) or len(ids) != len(set(ids)):
             raise RoutingError('duplicate/invalid skill check id')
         for check in checks:
+            layers = check.get('validation_layers', ['MILESTONE','TERMINAL'])
+            if (not isinstance(layers,list) or not layers or set(layers)-{'UNIT','MILESTONE','TERMINAL'}
+                    or 'TERMINAL' not in layers):
+                raise RoutingError('invalid Skill validation layers')
+            if validation_layer not in layers: continue
             if predicates is not None and relative+':'+check['id'] not in predicates:continue
             if check.get('statuses') and metadata.get('terminal_status','COMPLETE') not in check['statuses']:continue
             if check.get('execution_scopes') and metadata.get('execution_scope') not in check['execution_scopes']:continue
@@ -369,7 +376,7 @@ def selected_check_commands(root, metadata, policy, *, changed_paths=()):
             if not isinstance(argv, list) or not argv or not all(isinstance(a, str) and a for a in argv):
                 raise RoutingError('invalid skill-owned argv')
             result.append({**check, 'skill': relative})
-    if predicates is not None and {c['skill']+':'+c['id'] for c in result} != predicates:
+    if validation_layer == 'TERMINAL' and predicates is not None and {c['skill']+':'+c['id'] for c in result} != predicates:
         raise RoutingError('verified unit terminal predicates omitted')
     return result
 
@@ -468,6 +475,24 @@ def _compiled_task_metadata(root, metadata, input_blob, terminal_manifest='', *,
         from execution_planner import load_task_manifest, verify_package
     if manifest is None:
         manifest = load_task_manifest(_repo_file(root, terminal_manifest))
+    if not metadata.get('execution_plan_blob'):
+        # Thin input owns immutable intent, while the verified current pointer
+        # owns published plan transport. Public terminal CLI consumes both.
+        pointer = load_task_manifest(_repo_file(root,'CENTRAL/ACTIVE_JOB_CONTRACT.json'))
+        owner = pointer.get('current_task',{})
+        if (pointer.get('task_id') != metadata.get('task_id')
+                or owner.get('task_id') != metadata.get('task_id')
+                or owner.get('input_blob') != input_blob
+                or pointer.get('base_commit') != metadata.get('dispatch_base_commit')
+                or owner.get('dispatch_base_commit') != metadata.get('dispatch_base_commit')):
+            raise RoutingError('thin terminal CLI canonical pointer identity mismatch')
+        _verify_checkpoint_authority(root,pointer)
+        proof = {k:v for k,v in owner.items() if k == 'dispatch_lock_commit'
+                 or k.startswith(('execution_plan_','planner_','executor_handoff_','retry_journal_',
+                                  'bounded_repair_','terminal_text_identity_','w14_'))}
+        if any(k in metadata and metadata[k] != v for k,v in proof.items()):
+            raise RoutingError('thin terminal CLI conflicting current transport proof')
+        metadata = {**proof,**metadata}
     _, compiled = verify_package(root, manifest, metadata={**metadata, 'input_blob': input_blob},
         verify_checks=verify_checks, return_compiled_metadata=True)
     return compiled
@@ -833,9 +858,12 @@ def _verify_checkpoint_authority(root, pointer):
                 or any(rebound.get(key) != metadata.get(key) for key in identity)
                 or rebound.get('running_input_blob') != metadata['input_blob']
                 or rebound.get('running_main_base') != pointer['base_commit']
-                or rebound.get('planner_repair_original_lock_commit') != metadata['dispatch_lock_commit']
+                or (rebound.get('planner_repair_original_lock_commit') != metadata['dispatch_lock_commit']
+                    and rebound.get('planner_bootstrap_repair_original_lock_commit') != metadata['dispatch_lock_commit'])
                 or git('rev-parse', rebind + ':CENTRAL/CODEX_INPUT.md') != metadata['input_blob']):
             raise RoutingError('RUNNING checkpoint original-lock rebind mismatch')
+        if rebound.get('planner_bootstrap_repair_original_lock_commit'):
+            _verify_bootstrap_rebind(root, metadata, lock, rebound, rebind, git)
     try:
         from tools import execution_planner as planner
     except ModuleNotFoundError:
@@ -858,6 +886,62 @@ def _verify_checkpoint_authority(root, pointer):
             'dispatch_lock_commit': metadata['dispatch_lock_commit'],
             'execution_plan_blob': metadata['execution_plan_blob'], 'plan_version': plan['version'],
             'terminal_completion_verified': False}
+
+
+def _verify_bootstrap_rebind(root, metadata, lock, rebound, rebind, git):
+    """Recover the exact consumed grant; a matching label alone grants nothing."""
+    try:
+        from tools.job_controller import _decision_json
+    except ModuleNotFoundError:
+        from job_controller import _decision_json
+    prefix = 'planner_bootstrap_repair_'
+    if any(metadata.get(key) != value for key,value in rebound.items() if key.startswith(prefix)):
+        raise RoutingError('bootstrap rebind canonical consumed proof drift')
+    path = 'DATA/Download/'+metadata['task_id']+'/initial-plan-bootstrap-repair-authorization.json'
+    publication = rebound.get(prefix+'grant_publication_commit', '')
+    if not re.fullmatch('[0-9a-f]{40}', publication) or rebound.get(prefix+'grant') != path:
+        raise RoutingError('bootstrap rebind exact grant pointer missing')
+    original_blob = git('rev-parse', publication+':'+path)
+    grant = _decision_json(git('cat-file', 'blob', original_blob))
+    consumed_blob = git('rev-parse', rebind+':'+path)
+    consumed = _decision_json(git('cat-file', 'blob', consumed_blob))
+    receipt = consumed.get('consumption', {})
+    if ({k:v for k,v in consumed.items() if k != 'consumption'} != grant
+            or 'consumption' in grant or receipt.get('count') != 1
+            or grant.get('kind') != 'USER_EXPLICIT_SAME_LOCK_PLANNER_BLOCKER_REPAIR'
+            or grant.get('task_id') != metadata['task_id']
+            or grant.get('original_lock_commit') != metadata['dispatch_lock_commit']
+            or grant.get('current_input_blob') != lock.get('running_input_blob')
+            or grant.get('running_main_base') != lock.get('running_main_base')
+            or grant.get('executor_thread_id') != metadata['executor_thread_id']
+            or grant.get('execution_checkout') != metadata['execution_checkout']
+            or grant.get('user_authority', {}).get('source') != 'DIRECT_USER_MESSAGE'
+            or grant.get('one_time_pre_plan_repair', {}).get('max_consumptions') != 1
+            or rebound.get(prefix+'grant_consumed') != 'true'
+            or rebound.get(prefix+'grant_blob') != consumed_blob
+            or rebound.get(prefix+'original_authorization_blob') != original_blob
+            or receipt.get('original_authorization_blob') != original_blob
+            or receipt.get('prior_base') != lock.get('running_main_base')
+            or receipt.get('prior_input_blob') != lock.get('running_input_blob')
+            or receipt.get('repair_commit') != metadata['dispatch_base_commit']
+            or receipt.get('focused_exit_code') != 0
+            or receipt.get('directly_invalidated_planner_regressions_exit_code') != 0):
+        raise RoutingError('bootstrap rebind consumed authority mismatch')
+    checkpoint = receipt['repair_commit']
+    allowed = grant['one_time_pre_plan_repair']['allowed_main_paths']
+    if (allowed != ['tools/execution_planner.py', 'tests/test_execution_planner.py']
+            or git('rev-parse', checkpoint+'^') != grant['running_main_base']
+            or set(git('diff', '--name-only', checkpoint+'^', checkpoint).splitlines()) != set(allowed)):
+        raise RoutingError('bootstrap rebind source checkpoint exceeded exact grant')
+    before = _parse_metadata(git('cat-file', 'blob', grant['current_input_blob']))
+    after = _parse_metadata(git('cat-file', 'blob', metadata['input_blob']))
+    if {k:v for k,v in before.items() if k != 'dispatch_base_commit'} != {k:v for k,v in after.items() if k != 'dispatch_base_commit'}:
+        raise RoutingError('bootstrap rebind changed original task intent')
+    prior_text = git('cat-file', 'blob', grant['current_input_blob'])
+    new_text = git('cat-file', 'blob', metadata['input_blob'])
+    normalized = re.sub(r'^dispatch_base_commit:.*$', 'dispatch_base_commit: '+metadata['dispatch_base_commit'], prior_text, flags=re.M)
+    if normalized != new_text:
+        raise RoutingError('bootstrap rebind changed original intent body')
 
 
 def prepare_ci_recovery(root):
@@ -893,11 +977,22 @@ def prepare_ci_recovery(root):
     policy=committed('CENTRAL/SKILL_ROUTING_POLICY.json')
     path=pointer['terminal_manifest'];package=committed(path)
     effects=[]
+    dependencies=[]
     if metadata.get('intent_schema')=='EXECUTION_INTENT_V1':
-        try:from tools.execution_planner import committed_task_effect_paths
-        except ModuleNotFoundError:from execution_planner import committed_task_effect_paths
+        try:from tools import execution_planner as planner
+        except ModuleNotFoundError:import execution_planner as planner
         _verify_checkpoint_authority(root,pointer)
-        metadata,effects=committed_task_effect_paths(root,package,metadata,entries)
+        # Recover declared read/check/Skill closure before any full effect or
+        # domain validator. HEAD/index identities are verified by the planner.
+        plan=planner.resolve_task_plan(root,package,metadata)
+        # Preserve strict historical one-use recovery grants before the new
+        # read-only dependency closure can materialize anything.
+        planner.committed_registry_reference_paths(root,plan,metadata,entries,plan['skills'])
+        dependencies=planner.committed_dependency_paths(root,plan,metadata,entries,plan['skills'])
+        if dependencies:
+            subprocess.run(['git','sparse-checkout','add','--stdin'],cwd=root,
+                input='\n'.join('/'+p for p in dependencies)+'\n',text=True,check=True,capture_output=True)
+        metadata,effects=planner.committed_task_effect_paths(root,package,metadata,entries)
     else:
         metadata=_compiled_task_metadata(root,metadata,metadata['input_blob'],manifest=package,verify_checks=False)
     selected=completion_project_skills(root,metadata,policy)
@@ -913,7 +1008,7 @@ def prepare_ci_recovery(root):
                       ('base_commit',pointer['base_commit']),('authorized_input_blob',metadata['input_blob'])]:
         if package.get(key)!=value:raise RoutingError('task recovery receipt binding mismatch')
     folders={Path(path).parent.as_posix()} if path.startswith('DATA/derived/') else set()
-    exact_files={path,*effects,*references}
+    exact_files={path,*effects,*references,*dependencies}
     if '.' in folders:raise RoutingError('task recovery cannot expand the repository root')
     if 'SKILLS/backup/SKILL.md' in selected:
         backup_path=package['backup_manifest'];backup=committed(backup_path)

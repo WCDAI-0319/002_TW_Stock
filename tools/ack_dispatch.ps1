@@ -66,6 +66,19 @@ if (-not $TestMode) {
     if ($LASTEXITCODE -ne 0) { throw 'ACK actual caller checkout/origin mismatch' }
     $committedContract = (Invoke-PublicationGit show HEAD:CENTRAL/ACTIVE_JOB_CONTRACT.json | Out-String) | ConvertFrom-Json
     if ($committedContract.task_id -cne $TaskId -or $committedContract.status -cne $Status) { throw 'ACK committed terminal task/status mismatch' }
+    if ($committedContract.current_task.intent_schema -ceq 'EXECUTION_INTENT_V1') {
+        $committedAuthority = (Invoke-PublicationGit show HEAD:CENTRAL/MAINLINE_AUTHORIZATION.json | Out-String) | ConvertFrom-Json
+        if ($null -ne $committedAuthority.active_task_id -or $committedAuthority.mainline_job -cne $committedContract.mainline_job) { throw 'ACK committed current-state ownership mismatch' }
+        $syncRows = @($input | Select-String '^terminal_status_sync_token:\s*(.+)$')
+        if ($syncRows.Count -ne 1) { throw 'ACK terminal status sync token missing' }
+        & (Join-Path $PSScriptRoot 'validate_terminal_current_status.ps1') -RepoPath $RepoPath -Token $syncRows[0].Matches[0].Groups[1].Value.Trim()
+        if ($LASTEXITCODE -ne 0) { throw 'ACK terminal current status mismatch' }
+        foreach ($path in @('CENTRAL/CURRENT_STATUS.md','CENTRAL/ACTIVE_JOB_CONTRACT.json','CENTRAL/MAINLINE_AUTHORIZATION.json')) {
+            $committedBlob = (Invoke-PublicationGit rev-parse "HEAD`:$path").Trim()
+            $physicalBlob = (Invoke-PublicationGit hash-object --path=$path $path).Trim()
+            if ($committedBlob -cne $physicalBlob) { throw "ACK uncommitted terminal truth: $path" }
+        }
+    }
     Invoke-PublicationGit fetch origin main
     if ($LASTEXITCODE -ne 0) { throw "terminal ACK requires fetching origin/main for remote CI verification" }
     $head = (Invoke-PublicationGit rev-parse HEAD).Trim()

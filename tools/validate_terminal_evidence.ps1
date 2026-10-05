@@ -72,7 +72,14 @@ if ((Test-Path -LiteralPath $runtimeInput -PathType Leaf) -and (Test-Path -Liter
                     $schemaArguments = @('--require-current-schema')
                 }
             }
-            $auditOutput = & $python (Join-Path $RepoPath 'tools/jev_checkpoints.py') --validate-policy $routingPolicyPath --audit-manifest $resolvedManifest @schemaArguments 2>&1 | Out-String
+            $intentRows = @($metadata | Select-String '^intent_schema:\s*EXECUTION_INTENT_V1$')
+            if ($intentRows.Count -eq 1) {
+                $focusedManifest = Get-Content -LiteralPath $resolvedManifest -Raw | ConvertFrom-Json
+                if ($focusedManifest.schema_version -ne 3 -or $focusedManifest.task_id -cne $TaskId -or $focusedManifest.status -cne $Status) {
+                    throw 'NOT_TERMINAL:focused_terminal_review_missing'
+                }
+            }
+            $auditOutput = & $python (Join-Path $RepoPath 'tools/jev_checkpoints.py') --validate-policy $routingPolicyPath --audit-manifest $resolvedManifest --repo $RepoPath @schemaArguments 2>&1 | Out-String
             if ($LASTEXITCODE -ne 0) { throw "NOT_TERMINAL:jev_checkpoint_audit_failed:$($auditOutput.Trim())" }
         }
     }

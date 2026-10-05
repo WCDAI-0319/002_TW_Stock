@@ -188,6 +188,30 @@ BLOCKER_EVIDENCE_HEADINGS = (
 )
 
 
+def terminal_current_state(authorization, pointer, task_id, status):
+    """Prepare canonical terminal truth before the exact-main CI and ACK gate."""
+    if (status not in {'COMPLETE', 'BLOCKED', 'FAILED'} or not task_id
+            or pointer.get('task_id') != task_id
+            or authorization.get('active_task_id') not in {None, task_id}
+            or pointer.get('mainline_job') != authorization.get('mainline_job')):
+        raise ValueError('terminal current-state task/Job ownership mismatch')
+    current = pointer.get('current_task', {})
+    if current.get('intent_schema') == 'EXECUTION_INTENT_V1' and (
+            current.get('task_id') != task_id or current.get('mainline_job') != pointer.get('mainline_job')
+            or current.get('dispatch_base_commit') != pointer.get('base_commit')
+            or not re.fullmatch('[a-f0-9]{40}',current.get('input_blob',''))):
+        raise ValueError('terminal current-state nested task identity mismatch')
+    authorization = dict(authorization); pointer = dict(pointer)
+    authorization.update(active_task_id=None, last_terminal_task_id=task_id, last_terminal_task_status=status)
+    if status == 'COMPLETE':
+        authorization.update(last_completed_task_id=task_id,last_completed_task_status=status)
+    pointer.update(status=status, last_terminal_task_id=task_id, last_terminal_task_status=status)
+    if isinstance(pointer.get('current_task'), dict):
+        pointer['current_task'] = {**pointer['current_task'], 'status':status}
+    return {'authorization':authorization, 'pointer':pointer,
+            'task_status':status, 'job_complete':False}
+
+
 def controller_metadata() -> dict[str, Any]:
     """Describe the controller's deliberately narrow operating boundary."""
     return {
@@ -290,7 +314,20 @@ def main() -> int:
     for name in ('task','input-blob','base'):
         pending.add_argument('--' + name, required=True)
     pending.add_argument('--request', type=Path, required=True)
+    terminal = subparsers.add_parser('verify-terminal-state', help='Task terminal synchronization, without Job promotion')
+    terminal.add_argument('--repo', type=Path, required=True)
+    terminal.add_argument('--task', required=True)
+    terminal.add_argument('--status', choices=['COMPLETE','BLOCKED','FAILED'], required=True)
     args = parser.parse_args()
+
+    if args.command == 'verify-terminal-state':
+        authority = _decision_json((args.repo/'CENTRAL/MAINLINE_AUTHORIZATION.json').read_bytes())
+        pointer = _decision_json((args.repo/'CENTRAL/ACTIVE_JOB_CONTRACT.json').read_bytes())
+        result = terminal_current_state(authority, pointer, args.task, args.status)
+        if result['authorization'] != authority or result['pointer'] != pointer:
+            raise ValueError('terminal current state was not synchronized before publication')
+        print(json.dumps({'status':'PASS','task_id':args.task,'task_status':args.status,'job_complete':False}))
+        return 0
 
     if args.command == 'validate-reserved-action':
         result = verify_reserved_action(args.repo, _decision_json(args.request.read_bytes()))

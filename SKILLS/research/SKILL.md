@@ -7,6 +7,16 @@ description: Procedure for research after selection by CENTRAL/WORKSPACE_POLICY.
 
 Start with a Problem Brief: problem, evidence, primary/secondary/interaction attribution, frozen modules, allowed scope, PIT limits, deliverable, and user decision. A candidate is evidence only, stored under the owning `RESULTS/` or `DATA/derived/` path, and may not become canonical.
 
+An ordinary Candidate's canonical research record is lightweight:
+`RESEARCH_RECORD_V1` with identity, definition/parameters, exact parent/input/source
+and result hashes, disposition and its named owners. Owners select one exact JSON
+row (Candidate fragment or JSON pointer); definition and
+disposition each carry a canonical semantic projection SHA256, and parent hashes
+identify actual canonical Candidate rows. These projections avoid self-hash cycles.
+Use the existing task evidence owner, not a second registry. This records research without adopting current model
+composition. Full snapshots remain required for promotion, baseline adoption or
+material architecture survivors. Preserve legacy event/snapshot bytes and coverage.
+
 Research is confined to its assigned Job and never uses 2026 outcomes before Job 5. Diagnose before proposing a change; keep unassigned modules frozen; record caveats and interactions. Hand off an evidence-backed hypothesis to `SKILLS/optimize/SKILL.md`, not directly to validation, Freeze, or release.
 
 ## Complete procedure and completion evidence

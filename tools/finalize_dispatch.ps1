@@ -56,6 +56,8 @@ if ($LASTEXITCODE -ne 0 -or $freshInputBlob -ne $InputBlob) { throw 'NOT_TERMINA
 if ((Get-DispatchValue $dispatchInput 'intent_schema') -ceq 'EXECUTION_INTENT_V1') {
     $plannerPointer = Get-Content -LiteralPath (Join-Path $root 'CENTRAL/ACTIVE_JOB_CONTRACT.json') -Raw | ConvertFrom-Json
     $plannerPython = Resolve-PythonExecutable
+    & $plannerPython -B (Join-Path $PSScriptRoot 'job_controller.py') verify-terminal-state --repo $root --task $TaskId --status $Status
+    if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:current_state_sync_failed' }
     & $plannerPython (Join-Path $PSScriptRoot 'execution_planner.py') verify-package --repo $root --manifest (Join-Path $root $plannerPointer.terminal_manifest)
     if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:execution_plan_integrity_failed' }
 }

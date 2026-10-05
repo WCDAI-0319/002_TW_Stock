@@ -203,6 +203,7 @@ def evaluate_checkpoint(
     if adviser is None:
         record.update({"state": "SKIPPED", "skip_reason": "jev_unavailable"})
         record['failure_class'] = 'CREDENTIALS_UNAVAILABLE'
+        if cache is not None: cache[key] = copy.deepcopy(record)
         return record
 
     payload = {
@@ -227,8 +228,10 @@ def evaluate_checkpoint(
         if type(error).__name__ == 'JevUnavailable':
             record.update({'state':'SKIPPED','skip_reason':'jev_unavailable',
                            'failure_class':str(error) if str(error) in {'CREDENTIALS_UNAVAILABLE','SERVICE_UNAVAILABLE','HTTP_401','HTTP_403','HTTP_429','HTTP_500','HTTP_502','HTTP_503','HTTP_504'} else 'SERVICE_FAILURE'})
+            if cache is not None: cache[key] = copy.deepcopy(record)
             return record
         record.update({"state": "SKIPPED", "skip_reason": "malformed_output"})
+        if cache is not None: cache[key] = copy.deepcopy(record)
         return record
 
     forbidden_fields = sorted(str(name) for name in response if str(name).startswith("authorizes_") or str(name) in {"authorize", "authority_override"})
@@ -320,7 +323,52 @@ def load_jev_policy(path: Path) -> dict[str, Any]:
     return jev
 
 
-def audit_manifest(manifest: Mapping[str, Any]) -> None:
+def audit_manifest(manifest: Mapping[str, Any], *, resolved_plan=None) -> None:
+    if manifest.get('schema_version') == 3:
+        # Prospective focused review replaces a checklist of unrelated SKIPPED
+        # calls. Legacy schemas keep their exact historical coverage contract.
+        review = manifest.get('terminal_path_review', {})
+        if (not manifest.get('task_id') or review.get('task_id') != manifest['task_id']
+                or review.get('input_blob') != manifest.get('authorized_input_blob')
+                or review.get('base_commit') != manifest.get('base_commit')
+                or review.get('result') != 'PASS' or review.get('unresolved_findings') != 0
+                or not isinstance(review.get('source_bindings'), dict) or not review['source_bindings']):
+            raise CheckpointError('focused terminal review binding/result missing')
+        if review.get('kind') == 'INDEPENDENT_REVIEW':
+            native = review.get('native_runtime', {})
+            executor = manifest.get('executor_thread_id')
+            if (not executor or native.get('source') != 'NATIVE_TURN_CONTEXT' or not native.get('turn_id')
+                    or not native.get('thread_id') or native['thread_id'] == executor
+                    or native.get('parent_thread_id') != executor or not native.get('agent_path')):
+                raise CheckpointError('focused independent review native provenance missing')
+            if manifest.get('current_execution_plan_reference') and resolved_plan is None:
+                raise CheckpointError('focused independent review needs canonical resolved plan')
+            plan = resolved_plan if resolved_plan is not None else manifest.get('execution_plan',{})
+            unit = plan.get('ledger',{}).get('units',{}).get(native.get('unit_id'),{})
+            result = unit.get('outputs',{}).get('result',{})
+            if (unit.get('state') != 'DONE' or unit.get('native_runtime') != native or result.get('status') != 'PASS'
+                    or result.get('unresolved_findings') != 0 or result.get('source_bindings') != review['source_bindings']):
+                raise CheckpointError('focused independent review differs from sealed native unit result')
+        elif review.get('kind') == 'JEV_ADVISORY':
+            record = review.get('jev_record', {})
+            if (record.get('checkpoint') != 'NEXT_TASK_REVIEW' or record.get('state') not in {'INVOKED','REUSED'}
+                    or record.get('result') != {'choice':'PASS','unresolved_findings':0}
+                    or record.get('material_effect') is not False
+                    or record.get('jev_invoked') is not (record.get('state') == 'INVOKED')
+                    or record.get('decision_class') != CHECKPOINTS['NEXT_TASK_REVIEW']['decision_class']
+                    or record.get('risk_level') != CHECKPOINTS['NEXT_TASK_REVIEW']['risk_level']):
+                raise CheckpointError('focused Jev review advisory missing')
+            scope = record.get('input_scope',{}); facts = record.get('deterministic_facts',{})
+            identity = {'task_id':manifest['task_id'],'input_blob':manifest['authorized_input_blob'],
+                        'base_commit':manifest['base_commit'],'source_bindings':review['source_bindings']}
+            evidence = {p:b.get('sha256') for p,b in review['source_bindings'].items()}
+            if (any(scope.get(k) != v for k,v in identity.items())
+                    or record.get('input_fingerprint') != fingerprint_input('NEXT_TASK_REVIEW',scope,evidence,facts)
+                    or record.get('input_evidence_hashes_or_compact_fingerprint') != {'sha256':record['input_fingerprint']}):
+                raise CheckpointError('focused Jev review advisory task/source fingerprint mismatch')
+        else:
+            raise CheckpointError('focused terminal review needs independent reviewer or Jev')
+        return
     if manifest.get("schema_version") not in {1,2} or not manifest.get("task_id"):
         raise CheckpointError("manifest schema_version and task_id are required")
     records = manifest.get("checkpoints")
@@ -403,15 +451,48 @@ def main() -> int:
     parser.add_argument("--audit-manifest", type=Path)
     parser.add_argument("--validate-policy", type=Path)
     parser.add_argument('--require-current-schema', action='store_true')
+    parser.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[1])
     args = parser.parse_args()
     try:
         if args.validate_policy:
             load_jev_policy(args.validate_policy)
         if args.audit_manifest:
             manifest=json.loads(args.audit_manifest.read_text(encoding='utf-8'))
-            if args.require_current_schema and manifest.get('schema_version')!=2:
+            if args.require_current_schema and manifest.get('schema_version') not in {2,3}:
                 raise CheckpointError('current thin-envelope terminal requires Jev manifest schema 2')
-            audit_manifest(manifest)
+            resolved_plan = None
+            if manifest.get('schema_version') == 3 and manifest.get('current_execution_plan_reference'):
+                try: from tools.execution_planner import resolve_task_plan
+                except ModuleNotFoundError: from execution_planner import resolve_task_plan
+                pointer = json.loads((args.repo/'CENTRAL/ACTIVE_JOB_CONTRACT.json').read_text(encoding='utf8'))
+                resolved_plan = resolve_task_plan(args.repo,manifest,pointer['current_task'])
+            audit_manifest(manifest,resolved_plan=resolved_plan)
+            if manifest.get('schema_version') == 3:
+                import subprocess
+                root = args.repo.resolve(); review = manifest['terminal_path_review']
+                pointer = json.loads((root/'CENTRAL/ACTIVE_JOB_CONTRACT.json').read_text(encoding='utf8'))
+                if (pointer.get('task_id') != manifest['task_id'] or pointer.get('base_commit') != manifest['base_commit']
+                        or pointer.get('current_task', {}).get('input_blob') != manifest['authorized_input_blob']):
+                    raise CheckpointError('focused terminal review differs from canonical task authority')
+                for relative, binding in review['source_bindings'].items():
+                    if not isinstance(binding,dict): raise CheckpointError('focused review source binding malformed')
+                    if (not isinstance(relative,str) or Path(relative).is_absolute() or '\\' in relative
+                            or ':' in relative or '..' in Path(relative).parts):
+                        raise CheckpointError('focused terminal review source outside repo')
+                    source = root/relative
+                    if not source.is_file() or source.is_symlink():
+                        raise CheckpointError('focused terminal review source missing')
+                    raw = source.read_bytes()
+                    if binding.get('hash_mode') == 'UTF8_LF': raw = raw.replace(b'\r\n',b'\n')
+                    elif binding.get('hash_mode') != 'RAW_BYTES': raise CheckpointError('focused review hash mode invalid')
+                    if hashlib.sha256(raw).hexdigest() != binding.get('sha256'):
+                        raise CheckpointError('focused terminal review source changed: '+relative)
+                changed = set(subprocess.check_output(['git','diff','--name-only',manifest['base_commit'],'--'],cwd=root,text=True).splitlines())
+                transport = {'CENTRAL/ACTIVE_JOB_CONTRACT.json','CENTRAL/MAINLINE_AUTHORIZATION.json',
+                             'CENTRAL/CURRENT_STATUS.md','CENTRAL/ARCHITECTURE_REVIEW_STATE.json',
+                             'RESULTS/'+manifest['task_id']+'.json'}
+                if changed-transport-set(review['source_bindings']):
+                    raise CheckpointError('focused terminal review omitted task source/authority effects')
     except (OSError, json.JSONDecodeError, CheckpointError) as error:
         parser.error(str(error))
     print("PASS")

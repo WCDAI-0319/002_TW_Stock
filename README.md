@@ -41,6 +41,7 @@ unless a task explicitly requires a cited legacy artifact.
 - `DATA/` contains data catalogs, source manifests, canonical raw/derived data, and local-only bootstrap archives; derived audit matrices are evidence, not parallel policy.
 - `MODEL/` contains `ARCHITECTURE.md`, the active `LATEST_MODEL.md` composition, complete functional Module Version snapshots under `modules/`, and legacy detail/pins that are non-authoritative for current Version selection.
 - `RESULTS/` contains compact reports, completed audit evidence, and job outputs.
+- Ordinary research Candidates have one lightweight definition/evidence/disposition record in their task evidence. Promoted/material model events retain complete Module Version transactions; `MODEL/LATEST_MODEL.md` alone owns current composition.
 - `CODE/` contains implementation.
 - `tests/` contains verification.
 - `SKILLS/` contains repo-local skills after explicit inheritance audit.
@@ -55,6 +56,7 @@ unless a task explicitly requires a cited legacy artifact.
 - `PENDING` is only for a genuine user decision/input. `INTERRUPTED` is only for an unavailable external result/dependency, an unavoidable session ending, or a recoverable blocker; phase completion, backup, checkpoint, duration, and preference to stop are not valid reasons. `Continue` resumes either genuine state to ACTIVE on the same lock without a second preflight. Detailed lifecycle semantics are owned by `CENTRAL/WORKSPACE_POLICY.md`.
 - An involuntary hard termination cannot always publish an activity transition; the normal intentional path must therefore transition before yielding.
 - Before the lock is acquired, preflight is read-only. A `STOP` result is reported, never repaired by the executor. Once locked, ordinary checks and task-owned changes continue until a genuine terminal publish.
+- Unit/Milestone/Terminal validation, lawful dynamic children, bounded same-lock repair, optional advisory review and retention rules are owned by `CENTRAL/WORKSPACE_POLICY.md`; Planner and selected Skills supply the procedure. Terminal Task status is synchronized before exact CI/ACK; Job completion and transition remain separate gates.
 - `tools/.runtime/codex/` is an ignored runtime-copy location retained for executor internals, not a watcher service.
 
 ## Bootstrap State

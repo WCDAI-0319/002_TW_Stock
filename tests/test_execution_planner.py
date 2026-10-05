@@ -162,7 +162,9 @@ class ResearchPlannerCompatibilityTests(unittest.TestCase):
         self.assertTrue(set(runtime_types).issubset(planner.runtime_levels.routing_settings(ROOT)['task_floors']))
         for row in plan['units']:
             self.assertEqual(planner._unit_skills(row, planner._policy(ROOT)), row['skills'])
-            self.assertEqual('SOL_XHIGH', row['runtime']['effective_profile'])
+            expected = {'research':'SOL_HIGH', 'optimize':'SOL_XHIGH',
+                        'validation':'SOL_XHIGH', 'documentation':'LUNA_LOW'}[row['task_type']]
+            self.assertEqual(expected, row['runtime']['effective_profile'])
         self.assertIn('SKILLS/optimize/SKILL.md', plan['skills'])
         self.assertIn('SKILLS/validation/SKILL.md', plan['skills'])
         self.assertIn('SKILLS/rule_audit/SKILL.md', plan['skills'])

@@ -75,6 +75,16 @@ def native_runtime(thread_id,repo,session_home=None):
         try:record=json.loads(line)
         except ValueError:continue
         if record.get('type')=='turn_context':latest=record['payload']
+    if latest is None:
+        # A one-turn child may emit more than the tail window. Stream metadata
+        # from the native journal rather than mistaking a large result for a
+        # missing runtime; content is never interpreted as execution evidence.
+        with path.open('rb') as stream:
+            for line in stream:
+                if b'"turn_context"' not in line: continue
+                try: record=json.loads(line)
+                except ValueError: continue
+                if record.get('type')=='turn_context': latest=record['payload']
     if not latest or Path(latest.get('cwd','')).resolve()!=Path(repo).resolve():
         raise ValueError('fresh native runtime cwd/turn metadata unavailable')
     return {'model':latest.get('model'),'reasoning':latest.get('effort'),

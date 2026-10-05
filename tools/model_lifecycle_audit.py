@@ -19,7 +19,7 @@ TERMINAL = {'COMPLETE', 'BLOCKED', 'FAILED'}
 MATERIAL = {'MATERIAL_CANDIDATE', 'BASELINE_CHANGE', 'CANDIDATE_DEFINITION_CHANGED'}
 NONMATERIAL = {'DIAGNOSTIC_ONLY', 'REUSED_UNCHANGED', 'NO_MODEL_CHANGE'}
 EVENT_TYPES = {'CANDIDATE_FORMED', 'BASELINE_CHANGED', 'CANDIDATE_DEFINITION_CHANGED',
-               'CANDIDATE_DISPOSITION_CHANGED', 'RESEARCH_FINALIST', 'RESEARCH_BASELINE'}
+               'CANDIDATE_DISPOSITION_CHANGED', 'RESEARCH_FINALIST', 'RESEARCH_BASELINE', 'RESEARCH_CANDIDATE'}
 VERSION_ROW = re.compile(r'^\|\s*([^|]+?)\s*\|\s*`(MODEL/modules/[^`]+/MODULE_VERSION\.json)`\s*\|', re.M)
 
 
@@ -344,6 +344,101 @@ def latest_chains(root):
     return chains
 
 
+def _candidate_owner(payload, candidate_id, fragment=None):
+    """Resolve one canonical row, never a parent/reference carrying just an ID."""
+    if fragment and fragment.startswith('/'):
+        for part in fragment.split('/')[1:]:
+            part = part.replace('~1','/').replace('~0','~')
+            payload = payload[int(part)] if isinstance(payload,list) else payload[part]
+        require(isinstance(payload,dict) and payload.get('candidate_id') == candidate_id
+                and isinstance(payload.get('definition'),dict), 'RESEARCH_RECORD_OWNER_IDENTITY_MISMATCH')
+        return payload
+    require(fragment in {None, candidate_id}, 'RESEARCH_RECORD_OWNER_FRAGMENT_MISMATCH')
+    matches = []
+    def visit(value):
+        if isinstance(value,dict):
+            if value.get('candidate_id') == candidate_id and isinstance(value.get('definition'),dict):
+                matches.append(value)
+            for child in value.values(): visit(child)
+        elif isinstance(value,list):
+            for child in value: visit(child)
+    visit(payload)
+    require(len(matches) == 1, 'RESEARCH_RECORD_OWNER_IDENTITY_AMBIGUOUS')
+    return matches[0]
+
+
+def audit_research_records(root, records, *, task_id):
+    """Lightweight prospective Candidates own definitions, evidence and disposition.
+
+    Promotion/material architecture events still use the full snapshot path.
+    This procedure neither registers a current composition nor rewrites history.
+    """
+    try:
+        require(isinstance(records, list), 'RESEARCH_RECORDS_MISSING')
+        ids = [r.get('candidate_id') for r in records if isinstance(r, dict)]
+        require(len(ids) == len(records) and all(string(i) for i in ids)
+                and len(ids) == len(set(ids)), 'RESEARCH_RECORD_IDENTITY_AMBIGUOUS')
+        for row in records:
+            cid = row['candidate_id']
+            require(row.get('task_id') == task_id, 'RESEARCH_RECORD_FOREIGN_TASK:'+cid)
+            require(isinstance(row.get('definition'), dict) and row['definition']
+                    and isinstance(row.get('parameters'), dict), 'RESEARCH_RECORD_DEFINITION_MISSING:'+cid)
+            require(row.get('disposition') in {'REJECTED', 'RETAINED', 'RESEARCH_ONLY', 'SURVIVOR'},
+                    'RESEARCH_RECORD_REQUIRES_FULL_SNAPSHOT:'+cid)
+            require(not row.get('material_architecture_change') and not row.get('baseline_adoption')
+                    and not row.get('promotion') and not row.get('current_composition_owner'),
+                    'RESEARCH_RECORD_CANNOT_OWN_CURRENT_COMPOSITION:'+cid)
+            for key in ('definition_owner', 'evidence_owner', 'disposition_owner'):
+                owner = row.get(key)
+                require(string(owner) and len(owner.split('#')) <= 2, 'RESEARCH_RECORD_OWNER_MISSING:'+key)
+                relative = owner.split('#')[0]
+                require(not Path(relative).is_absolute() and not PureWindowsPath(relative).is_absolute()
+                        and '\\' not in relative and '..' not in Path(relative).parts,
+                        'RESEARCH_RECORD_OWNER_OUTSIDE_REPO:'+key)
+            try: from job_controller import _decision_json
+            except ModuleNotFoundError: from tools.job_controller import _decision_json
+            for owner_key,fields,hash_key in [
+                ('definition_owner',('candidate_id','task_id','definition','parameters'),'definition_sha256'),
+                ('disposition_owner',('candidate_id','task_id','disposition'),'disposition_sha256')]:
+                relative,separator,fragment = row[owner_key].partition('#')
+                require(separator and fragment, 'RESEARCH_RECORD_OWNER_FRAGMENT_MISSING:'+owner_key)
+                owner = _candidate_owner(_decision_json(file_path(root,relative).read_bytes()),cid,fragment)
+                declared = {k:row[k] for k in fields}
+                require(declared == {k:owner.get(k) for k in fields}, 'RESEARCH_RECORD_OWNER_CONTENT_MISMATCH:'+owner_key)
+                # A self-owning terminal row uses this finite semantic projection;
+                # whole-file input/result and parent evidence retain exact hashes.
+                expected_hash = hashlib.sha256(json.dumps(declared,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+                require(row.get(hash_key) == expected_hash, 'RESEARCH_RECORD_OWNER_HASH_MISMATCH:'+owner_key)
+            require(row['evidence_owner'] in [b.get('path') for b in row.get('result_bindings', [])],
+                    'RESEARCH_RECORD_EVIDENCE_OWNER_MISMATCH:'+cid)
+            parents = row.get('parents')
+            require(isinstance(parents, list), 'RESEARCH_RECORD_PARENTS_MISSING:'+cid)
+            parent_ids = []
+            for parent in parents:
+                require(isinstance(parent, dict) and string(parent.get('candidate_id')),
+                        'RESEARCH_RECORD_PARENT_BINDING_MISSING:'+cid)
+                parent_ids.append(parent['candidate_id'])
+                raw = checked_bytes(root, {**parent, 'hash_mode':parent.get('hash_mode', 'RAW_BYTES')})
+                _candidate_owner(_decision_json(raw),parent['candidate_id'],parent.get('record_pointer'))
+            require(cid not in parent_ids and len(parent_ids) == len(set(parent_ids)),
+                    'RESEARCH_RECORD_PARENT_CYCLE_OR_DUPLICATE:'+cid)
+            for key in ('input_bindings', 'result_bindings'):
+                bindings = row.get(key)
+                require(isinstance(bindings, list) and bindings, 'RESEARCH_RECORD_BINDINGS_MISSING:'+key)
+                require(len({b.get('path') for b in bindings}) == len(bindings), 'RESEARCH_RECORD_BINDINGS_DUPLICATE:'+key)
+                for binding in bindings:
+                    checked_bytes(root, {**binding, 'hash_mode':binding.get('hash_mode', 'RAW_BYTES')})
+        edges = {r['candidate_id']:{p['candidate_id'] for p in r['parents']} & set(ids) for r in records}
+        remaining = set(ids)
+        while remaining:
+            ready = {i for i in remaining if not edges[i] & remaining}
+            require(ready, 'RESEARCH_RECORD_PARENT_CYCLE')
+            remaining -= ready
+        return []
+    except (Invalid, OSError, ValueError, KeyError, TypeError) as exc:
+        return [str(exc) if isinstance(exc, Invalid) else 'RESEARCH_RECORD_MALFORMED:'+type(exc).__name__]
+
+
 def audit_terminal_lifecycle(root, manifest, scope):
     """Validate one exact terminal package, returning fail-closed issue strings."""
     try:
@@ -355,9 +450,9 @@ def audit_terminal_lifecycle(root, manifest, scope):
         file_path(root, scope['terminal_evidence'])
         block = manifest.get('model_lifecycle')
         require(isinstance(block, dict), 'MISSING_MODEL_LIFECYCLE_DECLARATION')
-        require(block.get('schema_version') == 1, 'LIFECYCLE_INVALID_SCHEMA')
+        require(block.get('schema_version') in {1, 2}, 'LIFECYCLE_INVALID_SCHEMA')
         disposition = block.get('disposition')
-        require(disposition in {'MODEL_EVENTS_REGISTERED', 'NO_MODEL_EVENT'}, 'LIFECYCLE_INVALID_DISPOSITION')
+        require(disposition in {'MODEL_EVENTS_REGISTERED', 'NO_MODEL_EVENT', 'RESEARCH_RECORDS_REGISTERED'}, 'LIFECYCLE_INVALID_DISPOSITION')
         inventory = block.get('evidence_inventory')
         classifications = block.get('source_dispositions')
         events = block.get('events')
@@ -400,11 +495,23 @@ def audit_terminal_lifecycle(root, manifest, scope):
         require(set(ids) == material_events, 'LIFECYCLE_UNREGISTERED_CANDIDATE')
         require(set(ids) == typed_material_events, 'LIFECYCLE_TYPED_EVENT_COVERAGE_MISMATCH')
         checked_formation_coverage(root, inventory, expected, classifications, events)
+        research = [e for e in events if e.get('record_format') == 'RESEARCH_RECORD_V1']
+        require(not research or block['schema_version'] == 2, 'RESEARCH_RECORD_REQUIRES_PROSPECTIVE_SCHEMA')
+        require(all(e.get('event_type') == 'RESEARCH_CANDIDATE' and not e.get('snapshots') for e in research),
+                'RESEARCH_RECORD_CANNOT_REPLACE_MODEL_EVENT')
+        research_errors = audit_research_records(root, research, task_id=manifest['task_id'])
+        require(not research_errors, ';'.join(research_errors))
+        snapshot_events = [e for e in events if e not in research]
+        require(not any(e.get('event_type') == 'RESEARCH_CANDIDATE' for e in snapshot_events),
+                'RESEARCH_RECORD_FORMAT_MISSING')
+        require(disposition != 'RESEARCH_RECORDS_REGISTERED' or
+                (block['schema_version'] == 2 and research and not snapshot_events),
+                'RESEARCH_RECORD_DISPOSITION_MISMATCH')
         chains = latest_chains(root)
         historical_definitions = historical_nominal_definition_owners(root,manifest,chains,inventory)
         observed_task_events = set()
         declared_candidate_bindings = {(binding.get('path'), event.get('candidate_id'))
-                                       for event in events for binding in event.get('snapshots', [])
+                                       for event in snapshot_events for binding in event.get('snapshots', [])
                                        if isinstance(binding, dict)}
         all_lineage_paths = {path for chain in chains.values() for path in chain}
         for path in sorted((root / 'MODEL/modules').glob('*/V*/MODULE_VERSION.json')):
@@ -436,7 +543,7 @@ def audit_terminal_lifecycle(root, manifest, scope):
                     if not observed:
                         require(all(current_snapshot[key] == prior_snapshot[key] for key in ('lanes', 'freeze', 'candidates')),
                                 'LIFECYCLE_FALSE_NO_EVENT_SNAPSHOT_DELTA:' + relative)
-        require(observed_task_events == set(ids), 'LIFECYCLE_SNAPSHOT_EVENT_COVERAGE_MISMATCH')
+        require(observed_task_events == {e['event_id'] for e in snapshot_events}, 'LIFECYCLE_SNAPSHOT_EVENT_COVERAGE_MISMATCH')
         if disposition == 'NO_MODEL_EVENT':
             assertion = block.get('no_candidate_assertion')
             require(not events and isinstance(assertion, dict) and string(assertion.get('reason'))
@@ -445,7 +552,7 @@ def audit_terminal_lifecycle(root, manifest, scope):
                     'LIFECYCLE_FALSE_NO_CANDIDATE_ASSERTION')
         else:
             require(events and block.get('no_candidate_assertion') is None, 'LIFECYCLE_EMPTY_OR_CONTRADICTORY_EVENTS')
-        for event in events:
+        for event in snapshot_events:
             eid = event['event_id']
             cid = event.get('candidate_id')
             tid = event.get('transaction_id')

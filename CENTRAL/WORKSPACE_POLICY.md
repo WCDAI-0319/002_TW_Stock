@@ -9,7 +9,7 @@ Planner owns semantic slices, hash/baton reuse and task context inventory.
 ## Authority Routing And Token-Efficient Recovery
 
 - One mutable fact has one canonical owner: current state in CURRENT_STATUS; active dispatch instruction/state only on origin/gpt-dispatch; formal model rules in MODEL; data semantics/PIT in DATA_CATALOG; source/hash/provenance in SOURCE_MANIFEST; terminal results in RESULTS; decisions/plans/requests in their HISTORY zones. User authority is highest. DISCUSSION_BRIEF and historical/bootstrap files are not current authority; OPEN_PROBLEMS owns only non-mainline backlog.
-- CURRENT_STATUS replaces superseded narrative with current conclusions, blockers, boundaries, next gate and exact cold evidence pointers. A task result does not close a Job.
+- CURRENT_STATUS replaces superseded narrative with current conclusions, blockers, boundaries, next gate and exact cold evidence pointers. A task result does not close a Job. Terminal main packages synchronize the exact Task status and clear only that Task's active_task_id before exact-SHA CI/ACK; ACK rejects stale or uncommitted current truth. Job completion and the next Job remain separately authorized.
 - Approved semantic ownership changes synchronize all affected canonical owners in one authorized transaction; conversation-only boundaries are not durable authority. Frozen authority is consumed by exact path/hash, not copied or reinterpreted.
 - Dispatch binds task/Job/user intent, authority/base/executor, reserved decisions and measurable acceptance. Payload integrity/existence is mandatory; arbitrary small byte limits are not.
 - One primary human result and one machine manifest per task where practical; unique evidence and required lifecycle records retain their meaning. Evidence-preserving execution/receipt/rollback minimization is HOW owned by Execution Planner and selected children. Token savings are never invented.
@@ -25,9 +25,13 @@ Jev cannot create truth, alter Job/KPI/2026/Freeze/production or reserved author
 
 Eligible checkpoints and their skip/fingerprint contracts remain checked in
 SKILL_ROUTING_POLICY and jev_checkpoints. Selected procedure owns their execution
-schedule, minimized inputs, cache and fallback. Terminal retains auditable
-checkpoint records and separate model/data readiness dimensions; next-runtime
-recommendations remain advisory, not current host capabilities.
+schedule, minimized inputs, cache and fallback. Jev is optional: a unique legal
+answer skips it and unavailable/malformed advice is cached for the unchanged
+decision fingerprint. New thin-task terminal path review accepts a hash-bound
+independent reviewer or actual Jev advice through the focused schema; no unrelated
+SKIPPED checklist is required. Scientific readiness and release proof remain
+owned by their selected Skills. Historical checkpoint schemas retain their rules.
+Next-runtime recommendations remain advisory, not current host capabilities.
 
 AI_RUNTIME_LEVELS solely owns stable LEVEL_1 through automatic LEVEL_5 mappings.
 Above LEVEL_5 requires exact parent-task AND work-unit user command; no actor,
@@ -36,6 +40,14 @@ configuration contract: fresh native model/effort mismatch is MISS_MODEL before
 RUNNING with zero retry consumption. Recheck every entry. Correct native runtime
 clears mismatch; route labels never prove availability or writer ownership.
 Execution Planner/runtime library own per-unit routing and recommendation HOW.
+The acquired model is the task's configured parent/ceiling, not a forced child
+profile. Mechanical metadata uses LEVEL_1; fixed replay LEVEL_2; bounded semantic
+research LEVEL_3; architecture, governance meaning and terminal integration
+LEVEL_4; LEVEL_5 remains the automatic maximum. Exact native child parentage and
+model/effort prove a read-only child's invocation; they never transfer the main
+writer. Record recommendation, actual invocation, escalation cause and available
+duration/tokens separately; unavailable cost is null. Unjustified all-XHigh work
+fails routing audit; immutable historical parent overrides remain evidence.
 
 ### Bounded Automatic Retry
 
@@ -78,6 +90,31 @@ Terminal/finalizer accepts the frozen ledger and receipts; it does not replan or
 rerun unchanged work. Exact-SHA CI retains universal integrity and runs only
 invalidated/fresh-required selected checks. Domain proof is not generic CI.
 Deferred architecture review is advisory and cannot interrupt lawful ACTIVE work.
+
+Validation is layered. Unit work uses focused Skill-owned checks and exact local
+regressions. Milestones integrate affected inputs and reuse stable PASS receipts.
+Terminal runs the full required lifecycle/source/conclusion/accounting checks at
+the final stable fingerprint, then consumes sealed receipts and exact CI/ACK.
+Neither an ordinary Candidate nor a small deterministic repair pays every terminal
+suite. Unknown/changed inputs still invalidate the affected predicates.
+
+Planner may append a newly discovered child only under an original dynamic class:
+exact owner/action/path/dependency/Skill/runtime/output constraints, unchanged
+intent, immutable authority base, reserved decisions and retry owner. In-envelope
+deterministic repairs with a proved cause, fixed bounded paths, checks and existing
+retry headroom continue on the same lock without another Go. Unproved scope,
+authority/scientific-rule change or an exhausted causal mechanism uses the existing
+gate. A plan successor changes representation and receipts, never user permission.
+Historical plans/grants stay exact Git evidence; the published current plan is the
+sole live representation until ACK retires transport to the task manifest.
+
+Before sparse terminal validation, recover the transitive exact Git closure of
+declared task effects, read/check sources, selected Skill dependencies, consumed
+repair sources and hash-bound Registry/model/source/evidence references. Verify
+HEAD/index/blob and evidence hashes before materialization; reject drift or unsafe
+references. Recovery grants no write or scientific authority. The task manifest's
+substance identity excludes only plan/receipt packaging verified separately, so
+sealed receipts do not require a self-referential manifest hash.
 
 ## Workflow Governance And Delegation
 
@@ -609,6 +646,15 @@ The one task-owned rollback copy/index and the verified external crash snapshot
 serve rollback only and do not create another current artifact owner. Historical
 citations retain their event meaning; they do not make old backups live authority.
 
+At a logical retention node, use KEEP for final results, unique evidence, lineage,
+rollback and unresolved provenance; REBUILDABLE-CLEANUP_CANDIDATE only for exact
+reconstructible superseded bytes with canonical references; IGNORE for generated
+runtime/cache copies. Classification is not deletion authority. Execute safe
+authorized rows under the existing Cleanup procedure, preserve every unknown row,
+and keep restore/source/hash proof. Git history/refs/pack slimming is measurement
+only unless separately explicitly authorized; file age or a large size is not
+permission. Logical canonical ownership can be slimmed without deleting bytes.
+
 ## Agent Reuse And Parallel Dispatch
 
 This section solely owns reuse/delegation guards; Execution Planner owns their
@@ -713,6 +759,16 @@ Backup owns only exact rollback pins/manifests, necessary unreconstructible byte
 Genesis Backup is required after bootstrap audits and GitHub verification.
 
 ## Audits
+
+Prospective ordinary research Candidates use one `RESEARCH_RECORD_V1` in their
+existing task evidence: exact definition/parameters, hash-bound parents and
+inputs/results, disposition, and named definition/evidence/disposition owners.
+They cannot own current composition, baseline adoption, promotion or a material
+architecture change. Those events retain complete Module Version transactions,
+lineage and snapshot validation; `MODEL/LATEST_MODEL.md` alone owns composition.
+Validation reverse-checks typed source/formation coverage for both formats.
+Historical snapshots and measured evidence are immutable; no historical event is
+reclassified to obtain lighter validation.
 
 <!-- MODEL_LIFECYCLE_COMPLETENESS: V1 -->
 

@@ -7,6 +7,12 @@ description: Procedure for rule_audit after selection by CENTRAL/WORKSPACE_POLIC
 
 Run a read-only classification before backup and governance mutation. After the scoped Backup Skill requirement is satisfied, repair authorized governance defects and run the final rule audit.
 
+Use the policy-selected rollback mode. A reachable exact Git base/blob is sufficient
+for ordinary tracked repairs; a physical backup is required only for protected
+unreconstructible state. Verify cause, exact task-owned paths and affected checks
+for a bounded same-lock repair; continue inside the published envelope. An unknown
+cause/scope, altered authority or exhausted causal budget fails at its existing gate.
+
 Rule Audit classifies governance semantics and owns task-authorized governance repair. It does not execute evidence movement; cleanup does. For each proposed disposition, identify canonical owner, live references, duplicate or unique status, guard, and rollback requirement before backup/cleanup acts.
 
 ## Authority Inputs
@@ -104,6 +110,11 @@ Invocation and dependency selection belong solely to `CENTRAL/WORKSPACE_POLICY.m
         "CENTRAL/AI_RUNTIME_LEVELS.json",
         "tools/workflow_policy_projection.py",
         "tools/runtime_levels.py"
+      ],
+      "validation_layers": [
+        "UNIT",
+        "MILESTONE",
+        "TERMINAL"
       ]
     },
     {
@@ -129,6 +140,11 @@ Invocation and dependency selection belong solely to `CENTRAL/WORKSPACE_POLICY.m
         ".github/workflows/**",
         "README.md",
         "AGENTS.md"
+      ],
+      "validation_layers": [
+        "UNIT",
+        "MILESTONE",
+        "TERMINAL"
       ]
     },
     {
@@ -162,6 +178,10 @@ Invocation and dependency selection belong solely to `CENTRAL/WORKSPACE_POLICY.m
         ".github/workflows/**",
         "README.md",
         "AGENTS.md"
+      ],
+      "validation_layers": [
+        "MILESTONE",
+        "TERMINAL"
       ]
     }
   ],
@@ -188,7 +208,8 @@ Invocation and dependency selection belong solely to `CENTRAL/WORKSPACE_POLICY.m
         "tests.test_governance_contract_audit",
         "tests.test_govauto2_continuation",
         "tests.test_job_scoped_controller",
-        "tests.test_job2_autonomy_contract"
+        "tests.test_job2_autonomy_contract",
+        "tests.test_governance_simplification"
       ],
       "sources": [
         "tests/test_preflight_governance_transition.py",
@@ -207,7 +228,8 @@ Invocation and dependency selection belong solely to `CENTRAL/WORKSPACE_POLICY.m
         "tests/test_governance_contract_audit.py",
         "tests/test_govauto2_continuation.py",
         "tests/test_job_scoped_controller.py",
-        "tests/test_job2_autonomy_contract.py"
+        "tests/test_job2_autonomy_contract.py",
+        "tests/test_governance_simplification.py"
       ],
       "inputs": [
         "tools/**",

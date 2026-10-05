@@ -126,6 +126,15 @@ class CompleteSparseRecoveryTests(unittest.TestCase):
         self.git('config','user.name','sparse fixture');self.git('config','core.autocrlf','false')
         for p in ('CENTRAL/SKILL_ROUTING_POLICY.json','CENTRAL/WORKSPACE_POLICY.md','CENTRAL/AI_RUNTIME_LEVELS.json'):
             self.save(p,(ROOT/p).read_bytes())
+        # These are real declared read/check dependencies now recovered before
+        # effects. Keep them in the fixture's immutable base, not mocked away.
+        from tools.skill_router import load_skill_procedure
+        for name in ('execution-planner','workspace-hygiene','rule_audit','research','data','validation'):
+            relative='SKILLS/'+name+'/SKILL.md'
+            self.save(relative,(ROOT/relative).read_bytes())
+            procedure=load_skill_procedure(ROOT,relative)
+            for check in procedure['checks']+procedure['major_checks']:
+                for p in check.get('sources',[]):self.save(p,(ROOT/p).read_bytes())
         self.save('.gitattributes',b'*.md text eol=lf\n*.json text eol=lf\n*.bin -text\n')
         if getattr(self,'registry_fixture',False):
             import hashlib
@@ -160,8 +169,10 @@ class CompleteSparseRecoveryTests(unittest.TestCase):
             units=rows,adviser=lambda _:{'result':{'choice':'CANONICAL'},'confidence':.8})
         self.git('checkout','main')
         for p,b in self.effects.items():self.save(p,b)
+        profile=self.plan['units'][0]['runtime']['effective_profile']
+        model,reasoning=rt.routing_settings(ROOT)['details'][profile]
         native={'source':'NATIVE_TURN_CONTEXT','thread_id':self.md['executor_thread_id'],'turn_id':'fixture-turn',
-                'model':'gpt-6.1-sol','reasoning':'xhigh'}
+                'model':model,'reasoning':reasoning}
         with patch.object(rt,'native_runtime',return_value=native):
             ledger=ep.ExecutionLedger(self.plan,root=self.root)
             for row in self.plan['units']:ledger.record_unit(row['unit_id'],{'value':1,'unconsumed':1},runtime_profile=row['runtime']['effective_profile'])

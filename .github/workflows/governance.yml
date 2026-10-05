@@ -56,7 +56,23 @@ jobs:
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
       - name: Recover exact committed task receipts
-        run: python tools/skill_router.py prepare-ci --repo .
+        # Consumed same-lock grants and their source predecessor are exact
+        # dependencies, independent of the current plan's mutable publication.
+        # Fetch before any validator; a shallow main does not contain dispatch.
+        shell: pwsh
+        run: |
+          $taskPointer = Get-Content CENTRAL/ACTIVE_JOB_CONTRACT.json -Raw | ConvertFrom-Json
+          $pins = @($taskPointer.base_commit)
+          foreach ($field in @('planner_bootstrap_repair_grant_publication_commit','planner_bootstrap_repair_prior_base','planner_bootstrap_repair_checkpoint')) {
+            $pin = $taskPointer.current_task.$field
+            if ($pin) { $pins += $pin }
+          }
+          foreach ($pin in @($pins | Select-Object -Unique)) {
+            if ($pin -cnotmatch '^[0-9a-f]{40}$') { throw 'Exact recovery commit missing' }
+            git fetch --no-tags --depth=2 origin $pin
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          python tools/skill_router.py prepare-ci --repo .
       - name: Fetch the exact task base
         run: |
           $taskPointer = Get-Content CENTRAL/ACTIVE_JOB_CONTRACT.json -Raw | ConvertFrom-Json

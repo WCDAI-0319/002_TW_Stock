@@ -11,6 +11,22 @@ For a sparse recovery, the existing Skill router invokes this procedure's owners
 
 ## Candidate profile
 
+Ordinary prospective research records use the lightweight `RESEARCH_RECORD_V1`
+path in `tools/model_lifecycle_audit.py`. Verify definition/parameters, parent
+lineage, input/result hashes, disposition and separate named owners; reject cycles,
+missing/ambiguous owner rows, changed definition/parameters/disposition projection
+hashes, and a parent hash whose canonical row does not identify that parent. Owner
+fragments select one JSON Candidate row; semantic projection hashes permit a
+self-owning terminal row without introducing a manifest hash cycle. Reject
+duplicate identity, current-composition claims or promotion/baseline/architecture
+events hidden in that format. Schema 2 reverse completeness still binds every
+typed source and independent formation expectation. Historical schema 1 remains
+unchanged. Complete snapshots/transactions are required for material model events,
+promoted definitions and architecture survivors, not every rejected experiment.
+
+Use focused Unit checks, affected Milestone integration and full Terminal checks
+at stable inputs. Full terminal proof and explicit Freeze approval remain intact.
+
 Any Candidate created within an authorized active Job Contract may run this profile; no separate user approval is required. Capture its identity, purpose/benefit, exact reproducible definition/parameters, evidence, blockers, and complete effective dependency identities. Validate structure, reproducibility, exact definition, Module Version transaction where applicable, dependency equality, PIT/trust/reference integrity, audits, and CI. Where a snapshot is required, create the next complete Module Version with unchanged lanes, the prior Freeze, and still-valid Candidates; add the Candidate, validate the completed snapshot, update `LATEST_MODEL`, and reverse-check the intended delta.
 
 Candidate validation never implies Freeze, Release, or current adoption. `LATEST_MODEL` may point to a latest snapshot containing Candidates, but the snapshot must preserve an unambiguous current/frozen definition and Candidate disposition. Research-only or non-PIT inputs are allowed only when explicit.

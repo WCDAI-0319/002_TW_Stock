@@ -71,6 +71,19 @@ Rule for reference/replacement semantics. Unknown/failed prior results are not r
 
 ## Delta replanning and validation
 
+The original user grant, input and authority base remain immutable. Current plan
+versions describe execution; old versions are exact Git evidence, never a second
+live authority. Initial publication must not consume a prior completed Task's
+repair grants. A same-lock successor verifies the exact one-use consumption,
+original intent and bounded source checkpoint, independently of the current plan.
+
+Use the deterministic child floor instead of the parent's configured profile.
+`MECHANICAL_METADATA` is allowed only for read-only path/size/hash work with no
+semantic validation, action, argv or output mutation. A different native child
+must prove direct parentage and exact unit scope; canonical writes stay with the
+original executor. Record available cost metadata without inventing token savings.
+Use the child's own Skill file as an implicit procedure read in its compact baton.
+
 Each dependency declares consumed output fields (empty projection means full
 output), output fingerprints and side effects. Compare consumed fingerprints,
 not ordinal step numbers. LOCAL_RETRY with no changed output and OUTPUT_EQUIVALENT
@@ -93,6 +106,11 @@ action, exact mutation scope, dependencies, Skill/runtime and checks are compile
 within the original class. Amend only the affected portion. Candidate discovery
 is not automatically a new task; no arbitrary Candidate-count ceiling is added.
 
+Unit checks are focused; Milestones integrate affected regressions; Terminal
+retains all selected full checks. `validation_layers` in a Skill check declares
+its applicable early layers, always retaining TERMINAL. Missing layer declarations
+do not make a full regression a mandatory Unit call.
+
 Run each selected Skill's applicable/full checks at the final stable relevant
 fingerprint. `skill_router` supplies definitions and the existing checked
 Action x Owner x Invalidation receipts. Same successful check/fingerprint executes
@@ -110,6 +128,18 @@ malformed advice records explicit fallback; it cannot waive a Skill/check, chang
 retry ceilings, certify data/model/PIT, open 2026, promote or grant reserved actions.
 
 ## Terminal
+
+Recover exact committed transitive read/check/Skill/evidence closure before full
+sparse validators. Consume sealed receipts and final lifecycle/accounting/source
+checks, not a rebuild of historical research. The root task manifest has a
+`TASK_MANIFEST_V1` substance identity: plan/receipt packaging is verified separately
+against the exact published blob and required predicates. Every scientific result
+and other material field still participates in the substance hash.
+
+Use one focused hash-bound terminal path review: authorized independent reviewer
+or actual optional Jev advice. Unique answers and unavailable advice do not create
+repeated SKIPPED pseudo-work. Before final publication synchronize task terminal
+truth and clear only its active_task_id; preserve the Job and reserved next gate.
 
 Freeze and durably publish the final ledger first. The canonical task machine
 manifest contains that exact Git plan blob, its publication commit and acceptance

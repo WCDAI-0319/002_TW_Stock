@@ -267,6 +267,35 @@ def route_work_unit(
     }
 
 
+def audit_runtime_execution(decisions, records, root=None):
+    """Audit recommendation versus actual invocation, including justified cost."""
+    settings = routing_settings(root) if root else routing_settings()
+    result = []
+    for decision in decisions:
+        record = records.get(decision['work_unit_id'], {})
+        actual = record.get('native_runtime', {})
+        profile = record.get('runtime_profile')
+        if profile not in settings['profiles'] or not isinstance(actual, Mapping):
+            raise CheckpointError('actual work-unit runtime is missing')
+        if (actual.get('model'), actual.get('reasoning')) != settings['details'][profile]:
+            raise CheckpointError('actual work-unit model/effort mismatch')
+        recommended = decision['minimum_model_floor']
+        escalation = record.get('escalation_reason')
+        if settings['profiles'].index(profile) < settings['profiles'].index(recommended):
+            raise CheckpointError('actual work-unit below deterministic floor')
+        if profile != recommended and not escalation and decision.get('deterministic_override') != 'USER_RUNTIME_OVERRIDE':
+            raise CheckpointError('higher work-unit runtime needs an escalation reason')
+        result.append({'unit_id':decision['work_unit_id'], 'recommended_profile':recommended,
+                       'actual_profile':profile, 'model':actual['model'], 'effort':actual['reasoning'],
+                       'escalation_reason':escalation, 'runtime_seconds':record.get('runtime_seconds'),
+                       'tokens':record.get('tokens')})
+    if result and all(r['actual_profile'] == 'SOL_XHIGH' for r in result) and any(
+            r['recommended_profile'] != 'SOL_XHIGH' and not r['escalation_reason'] for r in result) and not all(
+            d.get('deterministic_override') == 'USER_RUNTIME_OVERRIDE' for d in decisions):
+        raise CheckpointError('unjustified 100%-XHigh execution')
+    return {'status':'PASS','units':result,'unavailable_cost_metadata':'null means unavailable, never zero'}
+
+
 def routing_manifest(task_id: str, decisions: Sequence[Mapping[str, Any]], *,
                      repeated_context_bytes: int | None = None,
                      compact_baton_bytes: int | None = None) -> dict[str, Any]:

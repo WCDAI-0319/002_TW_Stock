@@ -136,7 +136,7 @@ def _validate_unit(row, authority, policy):
     if not isinstance(row, dict) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*', row.get('unit_id', '')):
         raise PlanError('invalid unit identity')
     allowed = {'unit_id', 'goal', 'task_type', 'reads', 'validates', 'mutates', 'reserved',
-               'actions', 'inputs', 'outputs', 'side_effects', 'argv', 'output_path'}
+               'actions', 'inputs', 'outputs', 'side_effects', 'argv', 'output_path', 'runtime_kind'}
     if set(row) - allowed: raise PlanError('undeclared unit fields')
     for field in ('reads', 'validates', 'mutates', 'reserved', 'actions', 'outputs', 'side_effects'):
         if not isinstance(row.get(field), list) or len(row[field]) != len(set(row[field])):
@@ -323,6 +323,13 @@ def compile_plan(root, metadata, intent, inventory, *, units=None, adviser=None,
 
 def _runtime_unit(binding, row):
     """Project classes select Skills; capability classes select runtime floors."""
+    if row.get('runtime_kind'):
+        if (row['runtime_kind'] != 'MECHANICAL_METADATA' or row['mutates'] or row['validates']
+                or row['actions'] or row.get('argv') or row['side_effects'] or row.get('output_path')):
+            raise PlanError('mechanical metadata cannot hide semantic or material work')
+        return work_unit_router.WorkUnit(row['unit_id'], binding['task_id'], row['goal'], 'mechanical',
+            dependencies=tuple(i['unit'] for i in row['inputs'].values()),
+            lineage=binding['task_id'], domain=row['task_type'], scope_paths=())
     capability = {
         'documentation': 'mechanical', 'research': 'ordinary_research',
         'optimize': 'hard_causal', 'validation': 'pit_semantics',
@@ -357,8 +364,7 @@ def _route_unit(root, binding, row, *, cache):
     # material alternatives are optimized once at the whole-plan boundary.
     return work_unit_router.route_work_unit(unit, root=root,
             continuing_owner_handle=binding['executor_thread_id'], cache=cache,
-            evidence_hashes={'unit': digest(row)}, planner_deterministic_floor=True,
-            user_runtime_override=binding.get('configured_profile'))
+            evidence_hashes={'unit': digest(row)}, planner_deterministic_floor=True)
 
 
 def _compile_checks(root, metadata, rows, policy):
@@ -442,7 +448,7 @@ def child_contract(plan, unit_id, skill):
     if skill not in row['skills']: raise PlanError('undeclared child Skill')
     return {'mode': 'ORCHESTRATED', 'task_id': plan['binding']['task_id'], 'plan_sha256': plan['plan_sha256'],
             'plan_version': plan['version'], 'unit_id': unit_id, 'skill': skill, 'goal': row['goal'],
-            'allowed_reads': row['reads'], 'allowed_mutations': row['mutates'],
+            'allowed_reads': list(dict.fromkeys(row['reads']+[skill])), 'allowed_mutations': row['mutates'],
             'dependencies': row['inputs'], 'outputs': row['outputs'],
             'reusable_receipts': plan['ledger']['checks'], 'acceptance': plan['terminal_plan']['acceptance']}
 
@@ -536,7 +542,7 @@ class ExecutionLedger:
                     result[name + ':file:' + path] = fingerprint
         return result
 
-    def record_unit(self, unit_id, outputs, *, runtime_profile, mutations=None, skill=None):
+    def record_unit(self, unit_id, outputs, *, runtime_profile, mutations=None, skill=None, native_thread_id=None):
         if unit_id not in self.plan['units_by_id']: raise PlanError('undeclared unit')
         row = self.plan['units_by_id'][unit_id]; records = self.plan['ledger']['units']
         if set(outputs) != set(row['outputs']): raise PlanError('undeclared or missing output')
@@ -546,7 +552,21 @@ class ExecutionLedger:
         if runtime_profile != row['runtime']['effective_profile']: raise PlanError('illegal runtime invocation')
         native = None
         if self.root and (self.root/'.git').exists():
-            native = runtime_levels.native_runtime(self.plan['binding']['executor_thread_id'], self.root)
+            thread = native_thread_id or self.plan['binding']['executor_thread_id']
+            native = runtime_levels.native_runtime(thread, self.root)
+            if thread != self.plan['binding']['executor_thread_id']:
+                if row['mutates'] or row['side_effects']:
+                    raise PlanError('child native runtime cannot replace canonical writer')
+                with Path(native['journal']).open('rb') as stream:
+                    header = json.loads(stream.readline())['payload']
+                spawn = header.get('source', {}).get('subagent', {}).get('thread_spawn', {})
+                if (header.get('parent_thread_id') != self.plan['binding']['executor_thread_id']
+                        or spawn.get('parent_thread_id') != self.plan['binding']['executor_thread_id']
+                        or spawn.get('depth') != 1 or not spawn.get('agent_path')):
+                    raise PlanError('child native runtime lacks exact parent provenance')
+                native = {**native, 'parent_thread_id':header['parent_thread_id'],
+                          'agent_path':spawn['agent_path'], 'unit_id':unit_id,
+                          'unit_scope_sha256':digest({k:v for k,v in row.items() if k not in {'runtime','skills'}})}
             expected = runtime_levels.routing_settings(self.root)['details'][runtime_profile]
             if (native['model'], native['reasoning']) != expected:
                 raise PlanError('actual native unit runtime differs from invoked profile')
@@ -608,10 +628,39 @@ class ExecutionLedger:
             path = self.root/path_guard(relative)
             if path.is_symlink(): raise PlanError('write-through canonical reference requires explicit replacement')
             if not path.is_file(): continue
+            if relative == 'RESULTS/'+self.plan['binding']['task_id']+'.json':
+                identity = self._task_manifest_identity(relative, path.read_bytes())
+                if identity is None: raise PlanError('canonical task manifest identity missing')
+                result[relative] = identity
+                continue
             text = self._canonical_text(path, path.read_bytes())
             if text is not None:
                 result[relative] = {'hash_mode': 'UTF8_LF', 'sha256': hashlib.sha256(text).hexdigest()}
         return result
+
+    @staticmethod
+    def _task_manifest_identity(relative, raw):
+        """Hash task substance once; separately verified receipts own packaging.
+
+        This exact root path projection breaks manifest -> plan -> manifest
+        self-reference. It does not apply to research evidence or other JSON.
+        """
+        from tools.job_controller import _decision_json
+        match = re.fullmatch(r'RESULTS/([A-Za-z0-9][A-Za-z0-9_.-]*)\.json', relative)
+        if not match: return None
+        try: package = _decision_json(raw)
+        except (ValueError, UnicodeDecodeError): return None
+        task_id = match[1]
+        if (not isinstance(package, dict) or package.get('task_id') != task_id
+                or package.get('terminal_evidence') != 'RESULTS/'+task_id+'.md'
+                or package.get('status') not in {'COMPLETE','BLOCKED','FAILED'}
+                or any(not re.fullmatch('[a-f0-9]{40}', package.get(k, '')) for k in
+                       ('authorized_input_blob','base_commit','original_lock_commit'))):
+            return None
+        receipt_fields = {'execution_plan','execution_plan_role','current_execution_plan_reference',
+                          'skill_completion','plan_acceptance'}
+        substance = {k:v for k,v in package.items() if k not in receipt_fields}
+        return {'hash_mode':'TASK_MANIFEST_V1','task_id':task_id,'sha256':digest(substance)}
 
     def _material_effects_match(self, row, record, *, legacy_text_bindings=None):
         actual = self._material_effects(row)
@@ -630,6 +679,8 @@ class ExecutionLedger:
     @staticmethod
     def _effect_bytes_match(relative, original_hash, identity, raw, bridge):
         """The same receipt identity rule for Git preparation and physical checks."""
+        if isinstance(identity, dict) and identity.get('hash_mode') == 'TASK_MANIFEST_V1':
+            return raw is not None and identity == ExecutionLedger._task_manifest_identity(relative, raw)
         text = ExecutionLedger._canonical_text(Path(relative),raw) if raw is not None else None
         if identity is not None:
             return (text is not None and isinstance(identity,dict) and set(identity)=={'hash_mode','sha256'}
@@ -2356,9 +2407,17 @@ def _verify_package_structure(root, manifest, metadata):
             profile = plan['units_by_id'][unit_id]['runtime']['effective_profile']
             expected = runtime_levels.routing_settings(root)['details'][profile]
             if (not isinstance(actual, dict) or actual.get('source') != 'NATIVE_TURN_CONTEXT'
-                    or actual.get('thread_id') != plan['binding']['executor_thread_id'] or not actual.get('turn_id')
+                    or not actual.get('thread_id') or not actual.get('turn_id')
                     or (actual.get('model'), actual.get('reasoning')) != expected):
                 raise PlanError('actual native unit runtime receipt missing/mismatched')
+            if actual['thread_id'] != plan['binding']['executor_thread_id']:
+                row = plan['units_by_id'][unit_id]
+                if (row['mutates'] or row['side_effects'] or not actual.get('agent_path')
+                        or actual.get('parent_thread_id') != plan['binding']['executor_thread_id']
+                        or actual.get('unit_id') != unit_id
+                        or actual.get('unit_scope_sha256') != digest({k:v for k,v in row.items() if k not in {'runtime','skills'}})):
+                    raise PlanError('actual native unit runtime child scope/parent mismatch')
+        work_unit_router.audit_runtime_execution([r['runtime'] for r in plan['units']], plan['ledger']['units'], root)
     text = _git(root, 'cat-file', 'blob', metadata['input_blob']) + '\n'
     original = skill_router._parse_metadata(text)
     if original.get('intent_schema') != INTENT_SCHEMA: raise PlanError('thin intent not original input authority')
@@ -2411,6 +2470,83 @@ def committed_task_effect_paths(root, manifest, metadata, entries):
                 raise PlanError('physical task recovery material output/side effect drift')
             files.add(relative)
     return compiled,sorted(files)
+
+
+def committed_dependency_paths(root, plan, metadata, entries, selected):
+    """Compute read-only terminal closure from exact Git owners before validation.
+
+    Recovery is not a mutation grant. Missing references, index substitution and
+    changed hash-bound evidence fail; material effects keep their separate receipts.
+    """
+    from tools.job_controller import _decision_json
+    verify_plan(plan)
+    if metadata.get('task_id') != plan['binding']['task_id'] or set(selected) != set(plan['skills']):
+        raise PlanError('dependency recovery task/Skill identity mismatch')
+    root = Path(root).resolve(); pending = set(selected); seen = set(); bindings = {}
+    for row in plan['units']: pending.update(row['reads'] + row['validates'])
+    for check in plan['checks']:
+        pending.update(check['sources'])
+        for pattern in check.get('inputs', []):
+            if pattern.startswith('@'): continue  # Named projections remain Skill-owned.
+            path_guard(pattern, pattern=True)
+            pending.update(p for p in entries if fnmatch.fnmatchcase(p, pattern))
+    def add_binding(relative, expected, mode='RAW_BYTES'):
+        path_guard(relative)
+        if mode not in {'RAW_BYTES', 'UTF8_LF'} or not re.fullmatch('[a-f0-9]{64}', expected or ''):
+            raise PlanError('dependency recovery malformed evidence binding')
+        bindings.setdefault(relative, set()).add((expected, mode)); pending.add(relative)
+    def references(value, *, model=False):
+        if isinstance(value, dict):
+            if 'path' in value and 'sha256' in value:
+                add_binding(value['path'], value['sha256'], value.get('hash_mode', 'RAW_BYTES'))
+            hashes = value.get('evidence_hashes')
+            if isinstance(hashes, dict):
+                for relative, expected in hashes.items():
+                    add_binding(relative, expected, value.get('hash_mode', value.get('evidence_hash_mode', 'UTF8_LF')))
+            for child in value.values(): references(child, model=model)
+        elif isinstance(value, list):
+            for child in value: references(child, model=model)
+        elif model and isinstance(value, str):
+            relative = value.split('#', 1)[0]
+            if relative in entries and relative.startswith(('MODEL/', 'DATA/', 'RESULTS/', 'HISTORY/')):
+                pending.add(relative)
+    while pending:
+        relative = pending.pop(); path_guard(relative)
+        if relative in seen: continue
+        entry = entries.get(relative)
+        if entry is None or entry[0] not in {'100644', '100755', '120000'}:
+            raise PlanError('dependency recovery missing exact tracked owner: '+relative)
+        if _git(root, 'rev-parse', 'HEAD:'+relative) != entry[1]:
+            raise PlanError('dependency recovery index differs from HEAD: '+relative)
+        raw = subprocess.check_output(['git', 'cat-file', 'blob', entry[1]], cwd=root)
+        if entry[0] == '120000':
+            import posixpath
+            target = raw.decode('utf8')
+            if '\n' in target or '\r' in target or target.startswith(('/', '\\')) or ':' in target:
+                raise PlanError('dependency recovery unsafe symbolic reference')
+            owner = posixpath.normpath(posixpath.join(posixpath.dirname(relative), target))
+            path_guard(owner); pending.add(owner)
+        else:
+            full = root/relative
+            if full.exists():
+                if full.is_symlink() or not full.is_file():
+                    raise PlanError('dependency recovery physical drift: '+relative)
+                physical = full.read_bytes()
+                canonical = ExecutionLedger._canonical_text(Path(relative), raw)
+                if (physical != raw and (canonical is None or
+                        ExecutionLedger._canonical_text(Path(relative), physical) != canonical)):
+                    raise PlanError('dependency recovery physical drift: '+relative)
+            if relative.endswith('.json'):
+                value = _decision_json(raw)
+                references(value, model=relative.startswith('MODEL/') and 'SKILLS/validation/SKILL.md' in selected)
+        seen.add(relative)
+    for relative, expected_rows in bindings.items():
+        raw = subprocess.check_output(['git', 'cat-file', 'blob', entries[relative][1]], cwd=root)
+        for expected, mode in expected_rows:
+            value = raw.replace(b'\r\n', b'\n') if mode == 'UTF8_LF' else raw
+            if hashlib.sha256(value).hexdigest() != expected:
+                raise PlanError('dependency recovery committed evidence hash mismatch: '+relative)
+    return sorted(seen)
 
 
 def committed_registry_reference_paths(root, plan, proof, entries, selected):
