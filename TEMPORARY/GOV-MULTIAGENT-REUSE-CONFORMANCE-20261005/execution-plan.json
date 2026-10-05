@@ -3116,8 +3116,494 @@
     "failure_class": "CREDENTIALS_UNAVAILABLE"
   },
   "ledger": {
-    "units": {},
-    "executions": [],
+    "units": {
+      "M_FACTS": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "measurement_source": "reused retention_metadata child final structured result",
+            "measurements": [
+              {
+                "path": ".github/workflows/governance.yml",
+                "bytes": 5139,
+                "sha256": "eba86013cf82541ab40409be422ecb94162b7b390743bce9fe35975fd93d8061"
+              },
+              {
+                "path": "AGENTS.md",
+                "bytes": 2827,
+                "sha256": "9545f5ad41eb2638468498c71aeb70227e1fd59f34c1611e4c267c94b2b703d5"
+              },
+              {
+                "path": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+                "bytes": 4455,
+                "sha256": "c7bbb124795f25b7d2ea2fd3ae7cfe709abc3230796f90d2be844991c49326c2"
+              },
+              {
+                "path": "CENTRAL/AI_RUNTIME_LEVELS.json",
+                "bytes": 1055,
+                "sha256": "d7fb064fee4025dc61ea7f9c0025b61e9342bcb81834924daa872f6dd2ba5b52"
+              },
+              {
+                "path": "CENTRAL/CURRENT_STATUS.md",
+                "bytes": 939,
+                "sha256": "5d9928da4a8672e1ca22b78d10d18bc6025136b6fd8b420aefc18895835da0da"
+              },
+              {
+                "path": "CENTRAL/DISPATCH_CONTRACT.md",
+                "bytes": 12676,
+                "sha256": "eb0f556c2a8b4a0f3442099974951fe2309c71ae2bac4941eb19a372279c8e9b"
+              },
+              {
+                "path": "CENTRAL/MAINLINE_AUTHORIZATION.json",
+                "bytes": 13741,
+                "sha256": "8499e3d84600a2fcf1b4563d8deebee2a557b58c2b0f0327d26b6ca7179120e7"
+              },
+              {
+                "path": "CENTRAL/ROADMAP.md",
+                "bytes": 14858,
+                "sha256": "5c9a0cca00ba7553cc56ca7f56afcb568bc9b5a28bdce9a5f63ded8624c800a5"
+              },
+              {
+                "path": "CENTRAL/SKILL_ROUTING_POLICY.json",
+                "bytes": 37565,
+                "sha256": "ac0f63b858ec938c0a6359a112c28c704c9fc60e5c857a2db6a3c0c490b1e10d"
+              },
+              {
+                "path": "CENTRAL/SPEC.md",
+                "bytes": 9115,
+                "sha256": "7dd670346d7a7dbc771c24207c19dcbb5faf71a22350b70ca29e2ec6bb12ae9a"
+              },
+              {
+                "path": "CENTRAL/WORKSPACE_POLICY.md",
+                "bytes": 61928,
+                "sha256": "e87ad927f6475a377046d1437ddce702045f6e94982553ea1ee4cfa5d0700e2b"
+              },
+              {
+                "path": "README.md",
+                "bytes": 6060,
+                "sha256": "0fbb0a0b856a0e9e32e170169348ce008acce57567dfc111bc7c455119a0a51f"
+              },
+              {
+                "path": "SKILLS/execution-planner/SKILL.md",
+                "bytes": 10512,
+                "sha256": "cf39038310a3b7da2f5f741cd55eabd10a4fdc3e4394669356152261f3b1ae28"
+              },
+              {
+                "path": "SKILLS/rule_audit/SKILL.md",
+                "bytes": 10596,
+                "sha256": "f0b4e5a883e05e5331c1d31fa1f3551e551ad6794ab5bb92fe4754ec4c64e813"
+              },
+              {
+                "path": "SKILLS/validation/SKILL.md",
+                "bytes": 14446,
+                "sha256": "7a545d6885d06e1d71b6735a7edfb2a88321a953f3debad88ecb8dc556944360"
+              },
+              {
+                "path": "SKILLS/workspace-hygiene/SKILL.md",
+                "bytes": 3133,
+                "sha256": "e6cc3b88b1e80367e028c55545cd12008d4f1513a8736b6a523e6c9c45868d28"
+              },
+              {
+                "path": "tests/test_execution_planner.py",
+                "bytes": 138713,
+                "sha256": "05a903358321db03ca5db7390a077f22bb3e256befd3b85d1ce965e1e9740240"
+              },
+              {
+                "path": "tests/test_work_unit_router.py",
+                "bytes": 7930,
+                "sha256": "093d7065d3d2822744c76c4e70371bbdacf5808586b8570e00e7727feec94a9b"
+              },
+              {
+                "path": "tools/ack_dispatch.ps1",
+                "bytes": 10597,
+                "sha256": "3408ea57d7470b17b941e79522cdfe07cd1559853797c7390e8b8482134e2549"
+              },
+              {
+                "path": "tools/execution_planner.py",
+                "bytes": 227339,
+                "sha256": "94aa44549f21800e960ce5d5e523519097ef79cf3071d55dcdf26fa8be646290"
+              },
+              {
+                "path": "tools/finalize_dispatch.ps1",
+                "bytes": 15626,
+                "sha256": "4e3c3339b9b968d81cc5784a3aedadc3d581395b3e6b6f4b47535e447c63ca24"
+              },
+              {
+                "path": "tools/gov_ai_routing_audit.py",
+                "bytes": 8635,
+                "sha256": "b0110aabbc8c457ba8983bf463047b25f2acb6600e35c5aaeaf293c49bfa57cd"
+              },
+              {
+                "path": "tools/host_execution_evidence.py",
+                "bytes": 11019,
+                "sha256": "86154dd778b8a78ac41f7904b73a9d08dce3f87c663f62154a992627afffd3c2"
+              },
+              {
+                "path": "tools/jev_checkpoints.py",
+                "bytes": 27695,
+                "sha256": "393fff649240e2420a5e4821844e110e39e66be290234c616b9acd118cf0b040"
+              },
+              {
+                "path": "tools/job_controller.py",
+                "bytes": 37237,
+                "sha256": "fde19c460d8826a38aff3d49800a03e8559fbb9cd5402328f8d476b39ab1b825"
+              },
+              {
+                "path": "tools/retry_guard.py",
+                "bytes": 21855,
+                "sha256": "98a7fbb3bb4bd1f13af96258dc7ca830f5618acc4d2db81e2187a5abae66d8a6"
+              },
+              {
+                "path": "tools/runtime_levels.py",
+                "bytes": 6037,
+                "sha256": "2a25717b7f38da9419f602d56c46be62ddb1acc9811003f19a39827b54a92fa9"
+              },
+              {
+                "path": "tools/skill_router.py",
+                "bytes": 74547,
+                "sha256": "0a22350c3a3cfa5a33cd750655a458e36311d8ae3f3c72e00deb85d1226c5ab9"
+              },
+              {
+                "path": "tools/work_unit_router.py",
+                "bytes": 19543,
+                "sha256": "372785f6a98c7a6c80f0f036bbb1a46203668250ec7f4f1ba032a2320bbe60b5"
+              },
+              {
+                "path": "tools/workflow_policy_projection.py",
+                "bytes": 5761,
+                "sha256": "57e3483ee6ae4a74cefbcc9679865676341ec68eff40b9931b105577a520ea4b"
+              }
+            ]
+          }
+        },
+        "output_fingerprint": "911bc0d88ae9dfbbd77c11ed89e60fedeabaf14f44eb5b51479750e892b135c3",
+        "consumed_inputs": {},
+        "runtime_profile": "LUNA_LOW",
+        "mutations": [],
+        "skill": "SKILLS/workspace-hygiene/SKILL.md",
+        "plan_version": 1,
+        "material_effects": {},
+        "material_text_identities": {},
+        "native_runtime": {
+          "model": "gpt-6-luna",
+          "reasoning": "low",
+          "thread_id": "01a1090c-d0da-7c11-936a-b1edc0a333a9",
+          "turn_id": "01a10a4e-1dee-7a81-b347-e66da0630277",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\05\\rollout-2026-10-05T06-33-17-01a1090c-d0da-7c11-936a-b1edc0a333a9.jsonl",
+          "writer_ownership_certified": false,
+          "parent_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "agent_path": "/root/retention_metadata",
+          "unit_id": "M_FACTS",
+          "unit_scope_sha256": "66083b9afb06781d7ae136363465d558e977241157704bb8d2789107ea20a788"
+        }
+      },
+      "A_DIAG": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "status": "DONE",
+            "unit_id": "A_DIAG",
+            "task_id": "GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005",
+            "base_commit": "90515ef60703e0962ee3c38c40514a3a178b9f45",
+            "audit_status": "NG",
+            "unresolved_direct_findings": 2,
+            "backlog_only_findings": 1,
+            "repairs_applied": 0,
+            "classes": {
+              "ownership/responsibility ambiguity": 1,
+              "governance conflict": 2,
+              "duplication": 0,
+              "parallel governance layering": 0
+            },
+            "findings": [
+              {
+                "id": "F1",
+                "classification": "DIRECT_REGRESSION_REPAIR",
+                "class": "governance conflict",
+                "severity": "important",
+                "summary": "Planner bypasses existing reuse-first routing by unconditionally selecting the root continuing owner.",
+                "owner": "tools/execution_planner.py",
+                "evidence": [
+                  "CENTRAL/WORKSPACE_POLICY.md:663",
+                  "tools/execution_planner.py:241",
+                  "tools/execution_planner.py:279",
+                  "tools/execution_planner.py:355",
+                  "tools/execution_planner.py:365",
+                  "tools/execution_planner.py:819",
+                  "tools/work_unit_router.py:92",
+                  "tools/work_unit_router.py:141"
+                ],
+                "confirmed_repro": {
+                  "method": "Read-only production-library invocation with python -B; no external adviser invocation.",
+                  "input": "A mechanical metadata WorkUnit and an available trustworthy same-task-lineage/domain child.",
+                  "planner_result": {
+                    "continuing_owner": true,
+                    "reused_agent_or_thread": false,
+                    "reuse_handle_or_baton_pointer": "root-native",
+                    "effective_profile": "LUNA_LOW"
+                  },
+                  "same_unit_existing_router_result": {
+                    "continuing_owner": false,
+                    "reused_agent_or_thread": true,
+                    "reuse_handle_or_baton_pointer": "existing-metadata-child"
+                  }
+                },
+                "implication": "The plan cannot express reusable-child selection. Its lower child profile remains a recommendation while its recorded actor is the parent; manual delegation must compensate outside the compiled routing decision.",
+                "repair": "Accept validated task-local host facts, project eligible existing ReuseHandle values into the existing router, retain the root for canonical mutation, and bind actual native activation to the explicit route."
+              },
+              {
+                "id": "F2",
+                "classification": "DIRECT_REGRESSION_REPAIR",
+                "class": "ownership/responsibility ambiguity",
+                "severity": "important",
+                "summary": "The existing parallel manifest accepts a shared actor and indirect dependency conflicts; Planner produces no executable waves.",
+                "owner": "tools/work_unit_router.py",
+                "evidence": [
+                  "CENTRAL/WORKSPACE_POLICY.md:667",
+                  "tools/work_unit_router.py:299",
+                  "tools/work_unit_router.py:315",
+                  "tools/execution_planner.py:176",
+                  "tools/execution_planner.py:315",
+                  "tools/execution_planner.py:330",
+                  "tools/execution_planner.py:348"
+                ],
+                "confirmed_repros": [
+                  "Two disjoint-scope units routed to the same reused child handle are accepted as parallel pair A/B.",
+                  "With distinct actors and graph A -> B -> C, declared parallel pair A/C is accepted because the manifest checks only immediate dependencies."
+                ],
+                "implication": "Reported parallel independence does not establish actor or graph independence. Reads/shared state are also absent from the runtime projection.",
+                "repair": "Derive deterministic ready waves in the existing routing_manifest using the full dependency graph, actor identity, read/write conflicts and explicit shared-state facts. Serialize the root writer and units sharing an actor. Allow compatible read/read work."
+              },
+              {
+                "id": "B1",
+                "classification": "BACKLOG_ONLY",
+                "class": "governance conflict",
+                "severity": "naming-only",
+                "summary": "NEXT_RUNTIME_RECOMMENDATION names both per-unit routing and terminal next-runtime review.",
+                "owner": "CENTRAL/WORKSPACE_POLICY.md",
+                "evidence": [
+                  "CENTRAL/SKILL_ROUTING_POLICY.json:120",
+                  "CENTRAL/SKILL_ROUTING_POLICY.json:327",
+                  "tools/work_unit_router.py:165",
+                  "SKILLS/execution-planner/SKILL.md:122"
+                ],
+                "disposition": "No permission bypass or blocking regression demonstrated. Preserve behavior and defer naming clarification; do not add another checkpoint owner."
+              }
+            ],
+            "why_prior_checks_missed_it": [
+              "tests/test_work_unit_router.py:96 exercises reuse directly in the library; it never supplies handle facts through Planner.",
+              "tests/test_work_unit_router.py:117 supplies parallel_with manually and covers overlapping scopes, without same-actor or transitive-dependency negatives.",
+              "tests/test_execution_planner.py:251 checks compiler stages, runtime floors, checks and terminal structure, without asserting chosen child handles or waves.",
+              "tools/gov_ai_routing_audit.py:94 checks WHEN/HOW duplication, projection and generic lifecycle bypasses; it does not execute Planner-to-router conformance.",
+              "tools/workflow_policy_projection.py:56 verifies projected tables, not whether Planner consumes those routing semantics.",
+              "Native runtime validation proves actual parentage/model and writer restrictions, but currently does not require the actual child to equal the actor recorded in the routing decision."
+            ],
+            "seam_verdicts": [
+              {
+                "seam": "JOB53 reuse/parallel",
+                "classification": "DIRECT_REGRESSION_REPAIR",
+                "findings": [
+                  "F1",
+                  "F2"
+                ],
+                "owner": "tools/execution_planner.py",
+                "evidence": [
+                  "CENTRAL/WORKSPACE_POLICY.md:658",
+                  "tools/execution_planner.py:355",
+                  "tools/work_unit_router.py:299"
+                ],
+                "note": "JOB53 is the requested seam label; no separate JOB53 authority was found in the allowed ROADMAP/SPEC surface."
+              },
+              {
+                "seam": "G10 actual child activation",
+                "classification": "DIRECT_REGRESSION_REPAIR",
+                "findings": [
+                  "F1"
+                ],
+                "owner": "tools/execution_planner.py",
+                "evidence": [
+                  "CENTRAL/WORKSPACE_POLICY.md:43",
+                  "tools/execution_planner.py:545",
+                  "tools/execution_planner.py:570",
+                  "tools/work_unit_router.py:270"
+                ],
+                "note": "Preserve existing native parentage/model/floor checks; repair recommendation-to-selected-actor-to-actual-invocation binding."
+              },
+              {
+                "seam": "G3 same-lock deterministic repair",
+                "classification": "PASS",
+                "owner": "tools/retry_guard.py",
+                "evidence": [
+                  "CENTRAL/WORKSPACE_POLICY.md:52",
+                  "tools/execution_planner.py:696",
+                  "tools/execution_planner.py:744",
+                  "tools/job_controller.py:356"
+                ],
+                "note": "Existing task/input/base binding, durable reservation and counter preservation remain the accounting authority."
+              },
+              {
+                "seam": "G9 optional adviser fallback",
+                "classification": "PASS",
+                "owner": "tools/jev_checkpoints.py",
+                "evidence": [
+                  "CENTRAL/WORKSPACE_POLICY.md:26",
+                  "tools/jev_checkpoints.py:144",
+                  "tools/jev_checkpoints.py:188",
+                  "tools/jev_checkpoints.py:203",
+                  "tools/jev_checkpoints.py:227",
+                  "tools/jev_checkpoints.py:326"
+                ],
+                "note": "Exact-fingerprint cache, deterministic skips/unavailable fallback and independently bound terminal review already exist."
+              },
+              {
+                "seam": "Unit/Milestone/Terminal boundaries",
+                "classification": "PASS",
+                "owner": "tools/skill_router.py",
+                "evidence": [
+                  "CENTRAL/WORKSPACE_POLICY.md:94",
+                  "tools/skill_router.py:347",
+                  "tools/skill_router.py:362",
+                  "tools/skill_router.py:367",
+                  "tools/execution_planner.py:842"
+                ],
+                "note": "Focused early layers and full terminal predicates are complementary; no new layer or terminal bypass is needed."
+              },
+              {
+                "seam": "stage/check duplication",
+                "classification": "PASS",
+                "owner": "tools/execution_planner.py",
+                "evidence": [
+                  "tools/execution_planner.py:27",
+                  "tools/execution_planner.py:370",
+                  "tools/execution_planner.py:522",
+                  "tools/gov_ai_routing_audit.py:116",
+                  "tests/test_execution_planner.py:354"
+                ],
+                "note": "Compiler stages describe orchestration; selected Skills own check procedures. Predicate identities and exact PASS fingerprints already deduplicate execution."
+              },
+              {
+                "seam": "checkpoint trigger versus invocation scope",
+                "classification": "BACKLOG_ONLY",
+                "findings": [
+                  "B1"
+                ],
+                "owner": "CENTRAL/WORKSPACE_POLICY.md",
+                "evidence": [
+                  "CENTRAL/SKILL_ROUTING_POLICY.json:327",
+                  "tools/work_unit_router.py:165"
+                ],
+                "note": "Naming clarification only; no demonstrated direct regression."
+              },
+              {
+                "seam": "canonical writer versus delegated workers",
+                "classification": "PASS",
+                "owner": "tools/execution_planner.py",
+                "evidence": [
+                  "CENTRAL/WORKSPACE_POLICY.md:660",
+                  "tools/execution_planner.py:444",
+                  "tools/execution_planner.py:456",
+                  "tools/execution_planner.py:557",
+                  "tests/test_execution_planner.py:315"
+                ],
+                "note": "Children cannot mutate canonical unit paths, dispatch siblings or enlarge authority. Coordinator integration remains the sole writer."
+              }
+            ],
+            "bounded_repair_suggestions": [
+              "Store routing discovery facts inside the existing task plan. Facts describe availability, trust, lineage/domain and compatible native capability; they grant no scope or writer authority.",
+              "Project those facts through WorkUnit/ReuseHandle and retain existing permitted replacement reasons plus exact compact batons. Unavailable or incompatible handles must not be reported as reused.",
+              "Derive waves in routing_manifest; verify them deterministically against graph readiness, actors, exact reads/validations/mutations and shared-state facts.",
+              "Use a ROUTING_FACTS same-lock amendment only for pending runtime choices and waves. Preserve completed rows, outputs, scope, receipts, immutable task/input/base and retry accounting.",
+              "Refresh actual activation facts after host invocation. Require the recorded native thread to match the selected existing handle or the explicitly receipted new activation; preserve direct parentage, scope and model/effort guards.",
+              "Extend gov_ai_routing_audit with executable Planner integration conformance, using existing APIs and a negative fixture that catches the hard-coded-parent baseline.",
+              "Keep one task-local representation and existing owners; add no persistent registry, daemon, controller or separate scheduling framework."
+            ],
+            "bounded_test_suggestions": [
+              "Planner selects an available trustworthy same-lineage/domain compatible handle before a requested replacement.",
+              "Foreign lineage/domain, unavailable, failed, untrustworthy or capability-incompatible handles cannot masquerade as successful reuse; replacements require permitted reasons and exact batons.",
+              "Independent domains produce one lawful ready wave; dependencies, transitive dependencies, shared actors, read/write conflicts, shared state and canonical writes remain serial.",
+              "Large same-domain unit fixtures reuse one eligible handle and do not create one activation per unit; count actual distinct activations separately from routing recommendations.",
+              "ROUTING_FACTS changes only pending routing/waves; attempts to change completed rows, scope, receipts, task/input/base, reserved gates or retry counters reject.",
+              "Native child activation must match the selected route; wrong child, parentage, model/effort or mutation ownership rejects.",
+              "Existing optional-adviser, layer-selection, check-deduplication and sibling-dispatch guards remain covered without new policy ownership."
+            ],
+            "verification": {
+              "head_matches_base": true,
+              "read_only_production_repros": 3,
+              "workspace_mutations": 0,
+              "broad_suites_run": 0,
+              "terminal_or_ci_claim": false,
+              "review_scope": "Bounded relevant slices of allowed paths only.",
+              "native_thread_id": "01a10928-5992-72f1-b8e8-71f8a3468701",
+              "runtime_seconds": null,
+              "tokens": null
+            },
+            "source_hash_mode": "UTF8_LF",
+            "source_hashes": {
+              "AGENTS.md": "47abf8d775a961c86e11d5127be94b425579683039f0f975f6eabe52c0d967ac",
+              "README.md": "66ad9dc7401668576ab015ca2658fccbb52d5fdbc065f717881d863b5bb80755",
+              "CENTRAL/WORKSPACE_POLICY.md": "e87ad927f6475a377046d1437ddce702045f6e94982553ea1ee4cfa5d0700e2b",
+              "CENTRAL/ROADMAP.md": "a65bc6448b975f166fd3967826094169ff2c74337b9185b82ef14b3f9922daf3",
+              "CENTRAL/DISPATCH_CONTRACT.md": "eb0f556c2a8b4a0f3442099974951fe2309c71ae2bac4941eb19a372279c8e9b",
+              "CENTRAL/AI_RUNTIME_LEVELS.json": "d7fb064fee4025dc61ea7f9c0025b61e9342bcb81834924daa872f6dd2ba5b52",
+              "CENTRAL/SKILL_ROUTING_POLICY.json": "93cb159154e0b1f840715eb846ecda2bd36dec674f0b395f012785afbe5faf64",
+              "SKILLS/execution-planner/SKILL.md": "cf39038310a3b7da2f5f741cd55eabd10a4fdc3e4394669356152261f3b1ae28",
+              "SKILLS/rule_audit/SKILL.md": "d5e422119b9407c1ed5496c7dd29ff24ae591ae6798d450037a1e46b7249a36a",
+              "tools/execution_planner.py": "02deefc0e4c3a7ed818fd101fad31db3144dbc185b069fa018aa4a56b20cacf9",
+              "tools/work_unit_router.py": "7cf91f29a9583e3536cc3bd344220cbfc3306e4bf76a8a73ff91336afcf60741",
+              "tools/gov_ai_routing_audit.py": "b3418d104a1cf9e0f482e717c3ad8b5dd86ab0c10ce28de0b582c2242899146e",
+              "tools/runtime_levels.py": "2a25717b7f38da9419f602d56c46be62ddb1acc9811003f19a39827b54a92fa9",
+              "tools/host_execution_evidence.py": "86154dd778b8a78ac41f7904b73a9d08dce3f87c663f62154a992627afffd3c2",
+              "tools/jev_checkpoints.py": "071149ac71fbca5c9e866a1851230b90b7d3e9134993e6ea3e2700b909f1874e",
+              "tools/skill_router.py": "8509c81aeba92b23d653e47043cd285b5c345688985487b61b31dd6be0b99a53",
+              "tools/job_controller.py": "509e024c5f9e3b8dedc206273f39a334ada9fa339fde9b65afe6b2c2730b3ba2",
+              "tools/retry_guard.py": "98a7fbb3bb4bd1f13af96258dc7ca830f5618acc4d2db81e2187a5abae66d8a6",
+              "tools/workflow_policy_projection.py": "57e3483ee6ae4a74cefbcc9679865676341ec68eff40b9931b105577a520ea4b",
+              "tests/test_execution_planner.py": "05a903358321db03ca5db7390a077f22bb3e256befd3b85d1ce965e1e9740240",
+              "tests/test_work_unit_router.py": "40b755e9dd10616d3c55e5031fee341e96e9579f435b0a81b7df90fe29f68e2e",
+              ".github/workflows/governance.yml": "2467bb2b05a3d22469360c33675bff6e4c67a05f155b3ed873d541c7a14f5f70",
+              "tools/finalize_dispatch.ps1": "5dc4c06bdd46ed52f6b8f52b4a9e5e3cf311e080cd25862ec1c18fbf472140e3",
+              "tools/ack_dispatch.ps1": "1507b8f5595a5ea56ae8dad01d126e6a7fc7dbffcf137dfadcbd79986c417570"
+            }
+          }
+        },
+        "output_fingerprint": "508b596836512eb857f186abaa37adeb1fac924a823bd1de232a600513939f6d",
+        "consumed_inputs": {},
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [],
+        "skill": "SKILLS/rule_audit/SKILL.md",
+        "plan_version": 1,
+        "material_effects": {},
+        "material_text_identities": {},
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a10928-5992-72f1-b8e8-71f8a3468701",
+          "turn_id": "01a10a4e-5ebd-73b3-9df7-e4bc4506d1e7",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\05\\rollout-2026-10-05T07-03-21-01a10928-5992-72f1-b8e8-71f8a3468701.jsonl",
+          "writer_ownership_certified": false,
+          "parent_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "agent_path": "/root/governance_review",
+          "unit_id": "A_DIAG",
+          "unit_scope_sha256": "f4d9f55c016619abf80c34cc4b8a94e20d9e40fb55b5b9584713ba3f50f8e65e"
+        }
+      }
+    },
+    "executions": [
+      {
+        "unit_id": "M_FACTS",
+        "plan_version": 1,
+        "output_fingerprint": "911bc0d88ae9dfbbd77c11ed89e60fedeabaf14f44eb5b51479750e892b135c3",
+        "consumed_inputs": {}
+      },
+      {
+        "unit_id": "A_DIAG",
+        "plan_version": 1,
+        "output_fingerprint": "508b596836512eb857f186abaa37adeb1fac924a823bd1de232a600513939f6d",
+        "consumed_inputs": {}
+      }
+    ],
     "reads": {},
     "artifacts": {},
     "derivations": {},
