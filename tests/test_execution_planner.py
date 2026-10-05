@@ -1,5 +1,6 @@
 """Behavioral and adversarial tests of the Planner product, not migration authority."""
 import copy
+import hashlib
 import json
 import os
 import re
@@ -85,7 +86,10 @@ class InitialPlanRepairOwnershipTests(unittest.TestCase):
     def setUp(self):
         self.md = {**metadata(), 'authority_mode': 'GOVERNANCE_REOPEN',
                    'reopen_from_job': 'JOB4_5'}
-        self.state = {'status': 'RUNNING', 'executor_status': 'ACTIVE'}
+        self.state = {'status': 'RUNNING', 'executor_status': 'ACTIVE',
+            'task_id': self.md['task_id'], 'running_input_blob': self.md['input_blob'],
+            'running_main_base': self.md['dispatch_base_commit'],
+            'executor_thread_id': self.md['executor_thread_id']}
         self.prior = {'task_id': 'PRIOR-TASK', 'status': 'COMPLETE',
             'mainline_job': 'JOB4_5', 'current_task': {
                 'task_id': 'PRIOR-TASK', 'status': 'COMPLETE',
@@ -111,7 +115,9 @@ class InitialPlanRepairOwnershipTests(unittest.TestCase):
         self.assertEqual({}, self.proof())
         self.assertEqual(original, self.prior)
         # Legacy contracts without a repair proof retain their existing path.
-        self.assertEqual({}, self.proof({'status': 'COMPLETE', 'mainline_job': 'JOB4_5'}))
+        legacy = {'status': 'COMPLETE', 'mainline_job': 'JOB4_5'}
+        with patch.object(planner, '_git', return_value=json.dumps(legacy)):
+            self.assertEqual({}, planner._publication_repair_proof(ROOT, self.md, self.state, legacy))
 
     def test_same_task_proof_is_preserved_and_actual_chain_still_rejects(self):
         current = self.same()
@@ -153,6 +159,302 @@ class InitialPlanRepairOwnershipTests(unittest.TestCase):
     def test_wrong_job_rejects(self):
         with self.assertRaises(planner.PlanError):
             self.proof({**self.prior, 'mainline_job': 'JOB5'})
+
+
+class InitialTransitionPlanRepairOwnershipTests(unittest.TestCase):
+    setUp = InitialPlanRepairOwnershipTests.setUp
+    proof = InitialPlanRepairOwnershipTests.proof
+
+    def transition(self):
+        return {**self.md, 'authority_mode': 'GOVERNANCE_TRANSITION',
+                'transition_from_job': 'JOB4_5', 'transition_to_job': 'JOB5',
+                'mainline_job': 'JOB5'}
+
+    def test_transition_first_plan_discards_prior_terminal_grants(self):
+        before = copy.deepcopy(self.prior)
+        self.assertEqual({}, self.proof(md=self.transition()))
+        self.assertEqual(before, self.prior)
+
+    def test_missing_wrong_or_same_transition_jobs_reject(self):
+        md = self.transition()
+        for field, value in [('transition_from_job', None), ('transition_to_job', None),
+                             ('transition_from_job', 'JOB4'), ('transition_to_job', 'JOB6'),
+                             ('transition_from_job', 'JOB5')]:
+            with self.subTest(field=field, value=value), self.assertRaises(planner.PlanError):
+                self.proof(md={**md, field: value})
+        for field in ('transition_from_job', 'transition_to_job'):
+            missing = dict(md); del missing[field]
+            with self.subTest(missing=field), self.assertRaises(planner.PlanError):
+                self.proof(md=missing)
+
+    def test_plan_transport_present_rejects_both_modes(self):
+        for md in (self.md, self.transition()):
+            for field in ('execution_plan_path', 'execution_plan_blob'):
+                with self.subTest(mode=md['authority_mode'], field=field), self.assertRaises(planner.PlanError):
+                    self.proof(md=md, state={**self.state, field: ''})
+
+    def test_foreign_legacy_nonterminal_or_pointer_drift_rejects(self):
+        for legacy in ({'status': 'ACTIVE', 'mainline_job': 'JOB4_5'},
+                       {'status': 'COMPLETE', 'mainline_job': 'JOB4_5'}):
+            with self.subTest(legacy=legacy), self.assertRaises(planner.PlanError):
+                self.proof(legacy)
+
+    def test_foreign_lock_binding_and_inactive_executor_reject(self):
+        for field, value in [('task_id', 'FOREIGN'), ('running_input_blob', '0' * 40),
+                             ('running_main_base', '0' * 40), ('executor_thread_id', 'FOREIGN'),
+                             ('executor_status', 'PENDING'), ('status', 'READY')]:
+            with self.subTest(field=field), self.assertRaises(planner.PlanError):
+                self.proof(md=self.transition(), state={**self.state, field: value})
+
+    def test_transition_prior_status_and_immutable_base_remain_guarded(self):
+        for changes in ({'status': 'ACTIVE'}, {'task_id': 'FOREIGN'},
+                        {'current_task': {**self.prior['current_task'], 'status': 'FAILED'}},
+                        {'extra': 'unexplained'}):
+            with self.subTest(changes=changes), self.assertRaises(planner.PlanError):
+                self.proof({**self.prior, **changes}, md=self.transition())
+
+
+class PlannerBootstrapRepairScopeTests(unittest.TestCase):
+    """Real Git grant/activation/consumption and exact two-source checkpoint."""
+    prefix = 'planner_transition_bootstrap_repair'
+    paths = {'tools/execution_planner.py', 'tests/test_execution_planner.py'}
+
+    def git(self, *args):
+        return subprocess.check_output(['git', *args], cwd=self.root, stderr=subprocess.DEVNULL).decode('utf8').strip()
+
+    def save(self, path, value):
+        full = self.root / path; full.parent.mkdir(parents=True, exist_ok=True)
+        full.write_bytes((json.dumps(value, sort_keys=True) if isinstance(value, dict) else value).encode('utf8'))
+
+    def commit(self, message):
+        self.git('add', '.'); self.git('commit', '-m', message)
+        return self.git('rev-parse', 'HEAD')
+
+    def save_state(self):
+        self.save('CENTRAL/CODEX_JOB_STATE.md', '\n'.join(k + ': ' + v for k, v in self.state.items()) + '\n')
+
+    def create_lock(self):
+        return self.commit('original lock')
+
+    def create_activation(self):
+        return self.commit('coordinator activation')
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(); self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.git('init'); self.git('config', 'user.name', 'Fixture'); self.git('config', 'user.email', 'fixture@example.invalid')
+        self.git('config', 'core.autocrlf', 'false')
+        for p in self.paths: self.save(p, 'before\n')
+        base = self.commit('original main')
+        self.save('CENTRAL/CODEX_INPUT.md', 'original thin intent\n')
+        input_blob = self.git('hash-object', 'CENTRAL/CODEX_INPUT.md')
+        self.binding = {'task_id': 'BOOTSTRAP-FIXTURE', 'input_blob': input_blob, 'base_commit': base,
+            'executor_thread_id': 'native-original', 'execution_checkout': str(self.root),
+            'target_repo': 'owner/repo', 'mainline_job': 'JOB4_5'}
+        self.state = {'status': 'RUNNING', 'executor_status': 'ACTIVE',
+            'task_id': self.binding['task_id'], 'running_input_blob': input_blob,
+            'running_main_base': base, 'dispatch_base_commit': base,
+            'executor_thread_id': self.binding['executor_thread_id'],
+            'execution_checkout': str(self.root), 'target_repo': 'owner/repo', 'mainline_job': 'JOB4_5'}
+        self.save_state(); self.lock = self.create_lock()
+        self.state['executor_status'] = 'PENDING'; self.save_state(); pending = self.commit('pending decision')
+        self.path = 'DATA/Download/' + self.binding['task_id'] + '/planner-transition-bootstrap-repair-authorization.json'
+        self.grant = {'schema_version': 1, 'kind': 'USER_EXPLICIT_SAME_LOCK_PLANNER_BLOCKER_REPAIR',
+            'authorization_id': 'BOOTSTRAP-ONE', 'task_id': self.binding['task_id'],
+            'current_input_blob': input_blob, 'running_main_base': base, 'expected_dispatch_head': pending,
+            'executor_thread_id': self.binding['executor_thread_id'], 'execution_checkout': str(self.root),
+            'target_repo': 'owner/repo', 'preserve_status': 'RUNNING', 'preserve_task_id': True,
+            'preserve_job': 'JOB4_5', 'preserve_research_intent': True, 'planner_plan_published': False,
+            'original_lock_commit': self.lock, 'proposed_patch_sha256': 'a' * 64,
+            'user_authority': {'source': 'DIRECT_USER_MESSAGE', 'original_user_message': 'Go'},
+            'one_time_pre_plan_repair': {'authorized': True, 'max_consumptions': 1,
+                'allowed_main_paths': sorted(self.paths), 'required_repairs': ['shared terminal boundary']},
+            'no_new_top_level_task': True, 'no_second_preflight': True, 'no_retry_budget_reset': True}
+        self.save(self.path, self.grant); self.publication = self.commit('coordinator grant')
+        self.auth = self.git('rev-parse', self.publication + ':' + self.path)
+        self.state['executor_status'] = 'ACTIVE'
+        self.state.update({self.prefix + suffix: value for suffix, value in {
+            '_grant': self.path, '_grant_blob': self.auth, '_authorization_id': 'BOOTSTRAP-ONE',
+            '_grant_consumed': 'false', '_original_lock_commit': self.lock, '_prior_base': base,
+            '_prior_input_blob': input_blob, '_proposed_patch_sha256': 'a' * 64,
+            '_grant_publication_commit': self.publication}.items()})
+        self.save_state(); self.activation = self.create_activation()
+        self.git('checkout', '--detach', base)
+        for p in self.paths: self.save(p, 'after\n')
+        self.checkpoint = self.commit('exact source repair')
+        before = {p: self.git('rev-parse', base + ':' + p) for p in self.paths}
+        after = {p: self.git('rev-parse', self.checkpoint + ':' + p) for p in self.paths}
+        raw_diff = planner._planner_bootstrap_source_delta(self.root, base, self.checkpoint)
+        self.receipt = {**copy.deepcopy(self.grant), 'consumption': {
+            'count': 1, 'original_authorization_blob': self.auth, 'original_lock_commit': self.lock,
+            'expected_dispatch_head': self.activation, 'main_checkpoint': self.checkpoint,
+            'reported_proposed_patch_sha256': 'a' * 64,
+            'source_delta_sha256': hashlib.sha256(raw_diff).hexdigest(), 'source_delta_hash_mode': 'GIT_DIFF_BINARY_RAW_V1',
+            'changed_main_paths': sorted(self.paths), 'source_before_git_blobs': before, 'source_after_git_blobs': after}}
+        self.republish()
+
+    def republish(self):
+        self.git('checkout', '--detach', self.activation)
+        self.save(self.path, self.receipt)
+        self.state.update({self.prefix + suffix: value for suffix, value in {
+            '_grant_blob': self.git('hash-object', self.path), '_grant_consumed': 'true',
+            '_original_authorization_blob': self.auth, '_checkpoint': self.checkpoint,
+            '_consumption_parent': self.activation}.items()})
+        self.save_state(); self.consumption = self.commit('one-use consumption')
+        self.git('update-ref', 'refs/remotes/origin/gpt-dispatch', self.consumption)
+        self.proof = {**self.state, self.prefix + '_consumption_commit': self.consumption,
+                      'dispatch_lock_commit': self.lock}
+        self.git('checkout', '--detach', self.checkpoint)
+
+    def verify(self, proof=None):
+        return planner._planner_bootstrap_repair_scope(self.root, self.binding, proof or self.proof)
+
+    def test_exact_consumed_two_file_repair_passes_without_research_scope(self):
+        before = copy.deepcopy(self.binding)
+        self.assertEqual(self.paths, self.verify())
+        self.assertEqual(before, self.binding)
+
+    def test_shallow_control_and_source_objects_keep_exact_parent_verification(self):
+        pending = self.grant['expected_dispatch_head']
+        (self.root / '.git/shallow').write_text('\n'.join([
+            self.consumption, self.activation, self.publication, pending, self.lock, self.checkpoint]) + '\n')
+        self.assertEqual('true', self.git('rev-parse', '--is-shallow-repository'))
+        self.assertEqual(self.paths, self.verify())
+        sibling = self.git('commit-tree', self.consumption + '^{tree}', '-p', self.activation,
+                           '-m', 'unpublished shallow sibling')
+        with self.assertRaisesRegex(planner.PlanError, 'NOT_DURABLE'):
+            self.verify({**self.proof, self.prefix + '_consumption_commit': sibling})
+
+    def test_fresh_shallow_checkout_fetches_only_exact_control_parents(self):
+        self.git('branch', 'repair', self.checkpoint)
+        self.git('branch', 'gpt-dispatch', self.consumption)
+        clone_temp = tempfile.TemporaryDirectory(); self.addCleanup(clone_temp.cleanup)
+        clone = Path(clone_temp.name) / 'checkout'
+        subprocess.run(['git', 'clone', '--depth=1', '--branch', 'repair', self.root.as_uri(), str(clone)],
+                       check=True, capture_output=True)
+        subprocess.run(['git', 'fetch', '--depth=1', 'origin',
+                        'gpt-dispatch:refs/remotes/origin/gpt-dispatch'], cwd=clone, check=True, capture_output=True)
+        self.assertNotEqual(0, subprocess.run(['git', 'cat-file', '-e', self.lock + '^{commit}'],
+                                            cwd=clone, capture_output=True).returncode)
+        self.assertEqual(self.paths, planner._planner_bootstrap_repair_scope(clone, self.binding, self.proof))
+        self.assertEqual(self.checkpoint, subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=clone).decode().strip())
+
+    def test_commit_message_parent_text_is_not_a_parent_header(self):
+        self.checkpoint = self.git('commit-tree', self.checkpoint + '^{tree}', '-p', self.binding['base_commit'],
+                                   '-m', 'repair\n\nparent ' + '0' * 40)
+        self.receipt['consumption']['main_checkpoint'] = self.checkpoint
+        self.republish()
+        self.assertEqual(self.paths, self.verify())
+
+    def test_shallow_successor_resolves_original_consumption_without_history_log(self):
+        self.git('checkout', '--detach', self.consumption)
+        self.state['executor_note'] = 'same-lock later activity'; self.save_state()
+        successor = self.commit('later activity')
+        self.git('update-ref', 'refs/remotes/origin/gpt-dispatch', successor)
+        self.git('checkout', '--detach', self.checkpoint)
+        (self.root / '.git/shallow').write_text(successor + '\n')
+        proof = dict(self.proof); del proof[self.prefix + '_consumption_commit']
+        self.assertEqual(self.paths, self.verify(proof))
+
+    def test_no_grant_has_no_exception_and_unconsumed_grant_rejects(self):
+        self.assertEqual(set(), planner._planner_bootstrap_repair_scope(self.root, self.binding, {}))
+        with self.assertRaises(planner.PlanError):
+            self.verify({**self.proof, self.prefix + '_grant_consumed': 'false'})
+
+    def test_replayed_boolean_or_wrong_proposal_consumption_rejects(self):
+        for field, value in [('count', 2), ('count', True), ('reported_proposed_patch_sha256', 'b' * 64),
+                             ('original_authorization_blob', '0' * 40), ('original_lock_commit', '0' * 40)]:
+            original = copy.deepcopy(self.receipt)
+            self.receipt['consumption'][field] = value; self.republish()
+            with self.subTest(field=field), self.assertRaises(planner.PlanError): self.verify()
+            self.receipt = original
+
+    def test_foreign_task_base_input_owner_or_blob_rejects(self):
+        for key, value in [('task_id', 'FOREIGN'), ('input_blob', '0' * 40), ('base_commit', '0' * 40),
+                           ('executor_thread_id', 'foreign'), ('execution_checkout', 'foreign'),
+                           ('target_repo', 'foreign'), ('mainline_job', 'JOB5')]:
+            with self.subTest(key=key), self.assertRaises(planner.PlanError):
+                planner._planner_bootstrap_repair_scope(self.root, {**self.binding, key: value}, self.proof)
+        with self.assertRaises(planner.PlanError): self.verify({**self.proof, self.prefix + '_grant_blob': '0' * 40})
+
+    def test_authority_extra_path_or_source_proof_mutation_rejects(self):
+        for mutate in (lambda r: r.update(preserve_research_intent=False),
+                       lambda r: r['one_time_pre_plan_repair']['allowed_main_paths'].append('tools/extra.py'),
+                       lambda r: r['consumption']['changed_main_paths'].append('tools/extra.py'),
+                       lambda r: r['consumption'].update(source_delta_sha256='0' * 64),
+                       lambda r: r['consumption']['source_after_git_blobs'].update({'tools/execution_planner.py': '0' * 40}),
+                       lambda r: r['consumption'].update(expected_dispatch_head=self.publication)):
+            original = copy.deepcopy(self.receipt); mutate(self.receipt); self.republish()
+            with self.subTest(mutate=mutate), self.assertRaises(planner.PlanError): self.verify()
+            self.receipt = original
+
+    def test_physical_index_and_symlink_drift_rejects(self):
+        p = 'tools/execution_planner.py'
+        self.save(p, 'unapproved after consumption\n')
+        with self.assertRaises(planner.PlanError): self.verify()
+        self.git('add', p); self.save(p, 'after\n')
+        with self.assertRaises(planner.PlanError): self.verify()
+        self.git('reset', 'HEAD', '--', p)
+        with patch.object(Path, 'is_symlink', return_value=True), self.assertRaises(planner.PlanError): self.verify()
+
+    def test_consumption_cannot_reset_retry_or_publish_plan(self):
+        for field, value in [('retry_accounting_b64', 'reset'), ('execution_plan_path', 'TEMPORARY/foreign.json')]:
+            self.state[field] = value; self.republish()
+            with self.subTest(field=field), self.assertRaises(planner.PlanError): self.verify()
+            del self.state[field]
+
+    def test_sibling_consumption_is_not_authoritative_publication(self):
+        sibling = self.git('commit-tree', self.consumption + '^{tree}', '-p', self.activation, '-m', 'unpublished sibling')
+        with self.assertRaises(planner.PlanError):
+            self.verify({**self.proof, self.prefix + '_consumption_commit': sibling})
+
+    def test_unpublished_candidate_checks_source_before_durability_failure(self):
+        sibling = self.git('commit-tree', self.consumption + '^{tree}', '-p', self.activation, '-m', 'unpublished candidate')
+        self.save('tools/execution_planner.py', 'unapproved executable code\n')
+        with self.assertRaisesRegex(planner.PlanError, 'physical|transform'):
+            self.verify({**self.proof, self.prefix + '_consumption_commit': sibling})
+
+    def test_disconnected_lock_and_activation_reject(self):
+        def disconnected_lock():
+            normal = self.commit('normal lock')
+            return self.git('commit-tree', normal + '^{tree}', '-m', 'disconnected lock')
+        def sibling_activation():
+            normal = self.commit('normal activation')
+            return self.git('commit-tree', normal + '^{tree}', '-p', self.publication + '^', '-m', 'sibling activation')
+        for method, substitute in [('create_lock', disconnected_lock), ('create_activation', sibling_activation)]:
+            with self.subTest(method=method), patch.object(self, method, side_effect=substitute):
+                self.setUp()
+                with self.assertRaises(planner.PlanError): self.verify()
+
+    def test_clean_filter_cannot_hide_physical_source_drift(self):
+        relative = 'tools/execution_planner.py'
+        self.save('.git/fixture-clean.py', "import sys\nsys.stdin.read()\nsys.stdout.buffer.write(b'after\\n')\n")
+        executable = sys.executable.replace('\\', '/')
+        script = str(self.root / '.git/fixture-clean.py').replace('\\', '/')
+        self.git('config', 'filter.bootstrap.clean', '"' + executable + '" "' + script + '"')
+        self.save('.git/info/attributes', relative + ' filter=bootstrap\n')
+        self.save(relative, 'unapproved executable code\n')
+        self.assertEqual(self.receipt['consumption']['source_after_git_blobs'][relative],
+                         self.git('hash-object', '--path=' + relative, relative))
+        with self.assertRaisesRegex(planner.PlanError, 'physical|transform'): self.verify()
+
+    def test_diff_receipt_is_independent_of_presentation_configuration(self):
+        for field, value in [('diff.context', '0'), ('diff.mnemonicPrefix', 'true'),
+                             ('color.ui', 'always'), ('diff.algorithm', 'histogram')]:
+            self.git('config', field, value)
+        self.assertEqual(self.paths, self.verify())
+
+    def test_separated_hunks_ignore_interhunk_configuration(self):
+        p = 'tools/execution_planner.py'
+        original = 'before_first\n\n' + ''.join('unchanged_' + str(i) + '\n' for i in range(20)) + '\nbefore_last\n'
+        self.save(p, original); base = self.commit('separated-hunk base')
+        self.save(p, original.replace('before_first', 'after_first').replace('before_last', 'after_last'))
+        checkpoint = self.commit('separated-hunk repair')
+        expected = planner._planner_bootstrap_source_delta(self.root, base, checkpoint)
+        self.assertGreaterEqual(expected.count(b'@@'), 4)
+        self.git('config', 'diff.interHunkContext', '1000')
+        self.git('config', 'diff.suppressBlankEmpty', 'true')
+        self.assertEqual(expected, planner._planner_bootstrap_source_delta(self.root, base, checkpoint))
 
 
 class ResearchPlannerCompatibilityTests(unittest.TestCase):
@@ -1947,6 +2249,14 @@ class NativePlanIntegrationTests(unittest.TestCase):
         self.assertEqual(0, first.returncode, first.stdout+first.stderr)
         relative = f'TEMPORARY/{md["task_id"]}/execution-plan.json'
         self.assertEqual([relative], helper._git(repo, 'ls-tree', '-r', '--name-only', 'origin/gpt-dispatch', '--', f'TEMPORARY/{md["task_id"]}').splitlines())
+        # The initial publication leaves the immutable prior terminal pointer
+        # intact; normal execution then initializes this lock's lifecycle.
+        contract_path = repo/'CENTRAL/ACTIVE_JOB_CONTRACT.json'
+        contract = json.loads(contract_path.read_text())
+        contract.update(task_id=md['task_id'], status='RUNNING', current_task={
+            'task_id': md['task_id'], 'status': 'RUNNING', 'input_blob': md['input_blob'],
+            'dispatch_base_commit': base})
+        contract_path.write_text(json.dumps(contract))
         (repo/'tools/fixture.py').write_text('bounded output\n')
         plan = json.loads(payload.read_text()); ledger = planner.ExecutionLedger(plan, root=repo)
         with patch.dict(os.environ, env):

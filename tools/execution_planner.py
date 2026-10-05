@@ -2366,22 +2366,234 @@ def _bounded_repair_scope(root, plan, proof, *, text_bindings=None):
         replacements=replacements, replacement_base=replacement_base) | text_paths | retry_paths | terminal_paths
 
 
+def _planner_bootstrap_source_delta(root, base, checkpoint):
+    """One portable raw-diff representation, independent of local presentation."""
+    flags = ['--binary', '--full-index', '--no-color', '--no-ext-diff', '--no-textconv',
+             '--no-renames', '--diff-algorithm=myers', '--no-indent-heuristic', '--unified=3',
+             '--src-prefix=a/', '--dst-prefix=b/', '--line-prefix=', '--no-relative', '--inter-hunk-context=0']
+    paths = ['tests/test_execution_planner.py', 'tools/execution_planner.py']
+    return b''.join(subprocess.check_output(['git', '-c', 'diff.suppressBlankEmpty=false',
+                                           'diff', *flags, base, checkpoint, '--', path],
+                                          cwd=root) for path in paths)
+
+
+def _planner_bootstrap_repair_scope(root, binding, proof):
+    """Prove a consumed pre-plan source repair without expanding research authority."""
+    prefix = 'planner_transition_bootstrap_repair'
+    publication = proof.get(prefix + '_grant_publication_commit')
+    if not publication:
+        if any(k.startswith(prefix + '_') for k in proof):
+            raise PlanError('Planner bootstrap original publication missing')
+        return set()
+    from tools.job_controller import _decision_json
+    root = Path(root).resolve()
+    paths = {'tools/execution_planner.py', 'tests/test_execution_planner.py'}
+    state_path = 'CENTRAL/CODEX_JOB_STATE.md'
+    path = 'DATA/Download/' + binding['task_id'] + '/planner-transition-bootstrap-repair-authorization.json'
+    def at(commit, relative): return _decision_json(_exact_object(root, commit, relative))
+    def state(commit): return skill_router._parse_metadata(_exact_object(root, commit, state_path))
+    def blob(commit, relative):
+        _exact_object(root, commit, relative)
+        return _git(root, 'rev-parse', commit + ':' + relative)
+    parent_cache = {}
+    def parents(commit):
+        if not re.fullmatch('[0-9a-f]{40}', commit or ''):
+            raise PlanError('Planner bootstrap exact commit missing')
+        if commit in parent_cache:
+            return parent_cache[commit]
+        if subprocess.run(['git', 'cat-file', '-e', commit + '^{commit}'], cwd=root,
+                          capture_output=True).returncode:
+            subprocess.run(['git', 'fetch', '--no-tags', '--depth=1', 'origin', commit],
+                           cwd=root, check=True, capture_output=True)
+        headers = _git(root, 'cat-file', '-p', commit).split('\n\n', 1)[0]
+        parent_cache[commit] = re.findall(r'^parent ([0-9a-f]{40})$', headers, re.M)
+        return parent_cache[commit]
+    def control_chain(head, stop):
+        # Exact parent headers survive shallow boundaries. Fetch only each
+        # missing pinned parent, and stop at this task's original lock.
+        result = []; seen = set()
+        while head != stop:
+            if head in seen:
+                raise PlanError('Planner bootstrap cyclic control ancestry')
+            seen.add(head); previous = parents(head)
+            if len(previous) != 1:
+                raise PlanError('Planner bootstrap disconnected/merged control ancestry')
+            result.append(head); head = previous[0]
+        parents(stop)
+        return result
+    def same(left, right, omitted=()):
+        return {k:v for k,v in left.items() if k not in omitted} == {k:v for k,v in right.items() if k not in omitted}
+    try:
+        grant = at(publication, path); auth = blob(publication, path)
+        permit = grant.get('one_time_pre_plan_repair', {})
+        allowed = permit.get('allowed_main_paths', [])
+        if (type(grant.get('schema_version')) is not int or grant['schema_version'] != 1
+                or grant.get('kind') != 'USER_EXPLICIT_SAME_LOCK_PLANNER_BLOCKER_REPAIR'
+                or grant.get('user_authority', {}).get('source') != 'DIRECT_USER_MESSAGE'
+                or not grant['user_authority'].get('original_user_message')
+                or grant.get('preserve_status') != 'RUNNING'
+                or any(grant.get(k) is not True for k in ('preserve_task_id', 'preserve_research_intent',
+                    'no_new_top_level_task', 'no_second_preflight', 'no_retry_budget_reset'))
+                or grant.get('planner_plan_published') is not False
+                or permit.get('authorized') is not True or type(permit.get('max_consumptions')) is not int
+                or permit['max_consumptions'] != 1 or len(allowed) != 2 or set(allowed) != paths
+                or not permit.get('required_repairs')
+                or not re.fullmatch('[0-9a-f]{64}', grant.get('proposed_patch_sha256', ''))
+                or proof.get(prefix + '_grant') != path
+                or proof.get(prefix + '_authorization_id') != grant.get('authorization_id')
+                or not grant.get('authorization_id')
+                or proof.get(prefix + '_grant_consumed') != 'true'
+                or proof.get(prefix + '_original_authorization_blob') != auth):
+            raise PlanError('Planner bootstrap exact consumed authority missing')
+        for field, key in [('task_id', 'task_id'), ('current_input_blob', 'input_blob'),
+                ('running_main_base', 'base_commit'), ('executor_thread_id', 'executor_thread_id'),
+                ('execution_checkout', 'execution_checkout'), ('target_repo', 'target_repo'),
+                ('preserve_job', 'mainline_job')]:
+            if grant.get(field) != binding[key]:
+                raise PlanError('Planner bootstrap foreign binding: ' + field)
+        lock = grant.get('original_lock_commit')
+        if (proof.get(prefix + '_original_lock_commit') != lock
+                or proof.get('dispatch_lock_commit', lock) != lock
+                or proof.get(prefix + '_prior_base') != binding['base_commit']
+                or proof.get(prefix + '_prior_input_blob') != binding['input_blob']
+                or proof.get(prefix + '_proposed_patch_sha256') != grant['proposed_patch_sha256']):
+            raise PlanError('Planner bootstrap original lock/base/proposal mismatch')
+        expected = {'status':'RUNNING', 'task_id':binding['task_id'], 'running_input_blob':binding['input_blob'],
+            'running_main_base':binding['base_commit'], 'executor_thread_id':binding['executor_thread_id'],
+            'execution_checkout':binding['execution_checkout'], 'target_repo':binding['target_repo'],
+            'mainline_job':binding['mainline_job']}
+        pending = grant.get('expected_dispatch_head'); prior = state(pending); published = state(publication)
+        activity = {'executor_status', 'executor_note', 'executor_checkpoint'}
+        control_chain(pending, lock)
+        if (parents(publication) != [pending] or not same(prior, published)
+                or not same(prior, state(lock), activity)
+                or prior.get('executor_status') != 'PENDING'
+                or set(_git(root, 'diff', '--name-only', pending, publication).splitlines()) != {path}
+                or any(state(lock).get(k) != v or prior.get(k) != v for k,v in expected.items())):
+            raise PlanError('Planner bootstrap coordinator publication/lock mismatch')
+        authoritative_chain = None
+        commit = proof.get(prefix + '_consumption_commit')
+        if not commit:
+            authoritative_chain = control_chain(_git(root, 'rev-parse', 'origin/gpt-dispatch'), lock)
+            matches = [c for c in authoritative_chain if parents(c) == [proof.get(prefix + '_consumption_parent')]]
+            if len(matches) != 1:
+                raise PlanError('Planner bootstrap exact consumption publication missing')
+            commit = matches[0]
+        receipt = at(commit, path); record = receipt.get('consumption', {})
+        parent = record.get('expected_dispatch_head'); parent_state = state(parent); consumed = state(commit)
+        chain = list(reversed(control_chain(parent, publication)))
+        if not chain or parents(chain[0]) != [publication]:
+            raise PlanError('Planner bootstrap activation publication ancestry mismatch')
+        activated = state(chain[0])
+        updates = {prefix + s for s in ('_grant_blob', '_grant_consumed', '_original_authorization_blob', '_checkpoint', '_consumption_parent')}
+        activation_fields = {prefix + s for s in ('_grant', '_grant_blob', '_authorization_id',
+            '_grant_consumed', '_original_lock_commit', '_prior_base', '_prior_input_blob',
+            '_proposed_patch_sha256', '_grant_publication_commit')} | activity
+        for previous, following in zip(chain, chain[1:]):
+            if (parents(following) != [previous] or not same(state(previous), state(following), activity)
+                    or set(_git(root, 'diff', '--name-only', previous, following).splitlines()) != {state_path}):
+                raise PlanError('Planner bootstrap intervening activity changed authority')
+        if (parents(commit) != [parent] or parent_state.get('executor_status') != 'ACTIVE'
+                or consumed.get('executor_status') != 'ACTIVE'
+                or parent_state.get(prefix + '_grant_consumed') != 'false'
+                or parent_state.get(prefix + '_grant_blob') != auth
+                or parent_state.get(prefix + '_grant_publication_commit') != publication
+                or not same(activated, published, activation_fields)
+                or not same(parent_state, activated, activity)
+                or not same(consumed, parent_state, updates)
+                or any(k.startswith('execution_plan_') for k in parent_state)
+                or set(_git(root, 'diff', '--name-only', publication, parent).splitlines()) != {state_path}
+                or set(_git(root, 'diff', '--name-only', parent, commit).splitlines()) != {state_path, path}
+                or not same(receipt, grant, {'consumption'})
+                or type(record.get('count')) is not int or record['count'] != 1
+                or record.get('original_authorization_blob') != auth
+                or record.get('original_lock_commit') != lock
+                or record.get('reported_proposed_patch_sha256') != grant['proposed_patch_sha256']
+                or blob(commit, path) != proof.get(prefix + '_grant_blob')
+                or consumed.get(prefix + '_grant_blob') != proof[prefix + '_grant_blob']
+                or consumed.get(prefix + '_grant_consumed') != 'true'
+                or consumed.get(prefix + '_original_authorization_blob') != auth
+                or consumed.get(prefix + '_consumption_parent') != parent
+                or any(consumed.get(k) != v for k,v in expected.items())):
+            raise PlanError('Planner bootstrap one-use consumption/control mismatch')
+        for control in (lock, pending, publication, parent, commit):
+            if blob(control, 'CENTRAL/CODEX_INPUT.md') != binding['input_blob']:
+                raise PlanError('Planner bootstrap original input changed')
+        checkpoint = record.get('main_checkpoint'); before = record.get('source_before_git_blobs', {})
+        after = record.get('source_after_git_blobs', {}); changed = record.get('changed_main_paths', [])
+        parents(binding['base_commit'])
+        if (parents(checkpoint) != [binding['base_commit']] or len(changed) != 2 or set(changed) != paths
+                or set(_git(root, 'diff', '--name-only', binding['base_commit'], checkpoint).splitlines()) != paths
+                or set(before) != paths or set(after) != paths
+                or proof.get(prefix + '_checkpoint') != checkpoint
+                or consumed.get(prefix + '_checkpoint') != checkpoint
+                or record.get('source_delta_hash_mode') != 'GIT_DIFF_BINARY_RAW_V1'):
+            raise PlanError('Planner bootstrap exact two-file checkpoint mismatch')
+        delta = _planner_bootstrap_source_delta(root, binding['base_commit'], checkpoint)
+        if hashlib.sha256(delta).hexdigest() != record.get('source_delta_sha256'):
+            raise PlanError('Planner bootstrap source delta hash mismatch')
+        for relative in paths:
+            if blob(binding['base_commit'], relative) != before[relative] or blob(checkpoint, relative) != after[relative]:
+                raise PlanError('Planner bootstrap before/after blob mismatch')
+            full = root / relative
+            if (not full.is_file() or not full.resolve().is_relative_to(root)
+                    or any(p.is_symlink() for p in (full, *full.parents) if p == root or p.is_relative_to(root))):
+                raise PlanError('Planner bootstrap physical/index source drift')
+            attributes = _git(root, 'check-attr', 'filter', 'working-tree-encoding', '--', relative).splitlines()
+            if len(attributes) != 2 or any(row.rsplit(': ', 1)[-1] not in {'unspecified', 'unset'} for row in attributes):
+                raise PlanError('Planner bootstrap custom source transformation')
+            physical = full.read_bytes()
+            approved = subprocess.check_output(['git', 'cat-file', 'blob', after[relative]], cwd=root)
+            physical.decode('utf8'); approved.decode('utf8')
+            if (physical.replace(b'\r\n', b'\n') != approved.replace(b'\r\n', b'\n')
+                    or _git(root, 'rev-parse', ':' + relative) != after[relative]):
+                raise PlanError('Planner bootstrap physical/index source drift')
+        if authoritative_chain is None:
+            authoritative_chain = control_chain(_git(root, 'rev-parse', 'origin/gpt-dispatch'), lock)
+        if commit not in authoritative_chain:
+            raise PlanError('PLANNER_BOOTSTRAP_CONSUMPTION_NOT_DURABLE')
+        return paths
+    except (subprocess.CalledProcessError, ValueError, KeyError, TypeError, OSError) as error:
+        if isinstance(error, PlanError): raise
+        raise PlanError('Planner bootstrap proof unavailable/invalid: ' + str(error)) from error
+
+
+def _bootstrap_repair_binding(metadata):
+    return {key:metadata[field] for field,key in [('task_id','task_id'), ('input_blob','input_blob'),
+        ('dispatch_base_commit','base_commit'), ('executor_thread_id','executor_thread_id'),
+        ('execution_checkout','execution_checkout'), ('target_repo','target_repo'), ('mainline_job','mainline_job')]}
+
+
 def _publication_repair_proof(root, metadata, state, pointer):
     """Prior terminal repairs remain evidence, never authority for a new lock."""
     prior = pointer.get('current_task', {})
-    if not prior:
-        return {}  # Legacy contracts have no repair chain to inherit.
+    if not isinstance(prior, dict):
+        raise PlanError('invalid nested task authority pointer')
     if pointer.get('task_id') == metadata['task_id']:
         if (prior.get('task_id') != metadata['task_id']
                 or prior.get('input_blob') != metadata['input_blob']
                 or prior.get('dispatch_base_commit') != metadata['dispatch_base_commit']):
             raise PlanError('same-task repair proof binding mismatch')
         return prior
-    if (state.get('execution_plan_path') or metadata.get('authority_mode') != 'GOVERNANCE_REOPEN'
+    fields = {'GOVERNANCE_REOPEN': ('reopen_from_job', 'reopen_job', True),
+              'GOVERNANCE_TRANSITION': ('transition_from_job', 'transition_to_job', False)}
+    relation = fields.get(metadata.get('authority_mode'))
+    if relation is None:
+        raise PlanError('foreign nonterminal or noninitial authority pointer')
+    source_field, target_field, legacy_defaults = relation
+    target = metadata.get(target_field, metadata['mainline_job'] if legacy_defaults else None)
+    source = metadata.get(source_field, target if legacy_defaults else None)
+    expected = {'status':'RUNNING', 'executor_status':'ACTIVE', 'task_id':metadata['task_id'],
+        'running_input_blob':metadata['input_blob'], 'running_main_base':metadata['dispatch_base_commit'],
+        'executor_thread_id':metadata['executor_thread_id']}
+    if (any(k.startswith('execution_plan_') for k in state)
+            or any(state.get(k) != v for k,v in expected.items())
             or pointer.get('status') not in {'COMPLETE', 'BLOCKED', 'FAILED'}
-            or prior.get('status') != pointer.get('status')
-            or prior.get('task_id') != pointer.get('task_id')
-            or pointer.get('mainline_job') != metadata.get('reopen_from_job', metadata['mainline_job'])):
+            or (prior and (prior.get('status') != pointer.get('status')
+                or prior.get('task_id') != pointer.get('task_id')))
+            or not isinstance(source, str) or not source or target != metadata['mainline_job']
+            or (not legacy_defaults and source == target)
+            or pointer.get('mainline_job') != source):
         raise PlanError('foreign nonterminal or noninitial authority pointer')
     original = json.loads(_git(root, 'show', metadata['dispatch_base_commit'] + ':CENTRAL/ACTIVE_JOB_CONTRACT.json'))
     if pointer != original:
@@ -2396,12 +2608,13 @@ def validate_publication(root, plan, state, input_text):
     compiled_metadata(metadata, plan, root=root)
     changed = _git(root, 'diff', '--name-only', plan['binding']['base_commit'], '--').splitlines()
     changed += _git(root, 'ls-files', '--others', '--exclude-standard').splitlines()
-    if not state.get('execution_plan_path') and changed:
+    bootstrap_paths = _planner_bootstrap_repair_scope(root, plan['binding'], state)
+    if not state.get('execution_plan_path') and set(changed) - bootstrap_paths:
         raise PlanError('canonical mutation occurred before first plan publication')
     policy = _policy(root); rule = policy['action_owner_routing']
     implicit = set(rule['implicit_lifecycle_paths']) | {'RESULTS/' + metadata['task_id'] + s for s in rule['generated_task_suffixes']}
     pointer = json.loads((Path(root)/'CENTRAL/ACTIVE_JOB_CONTRACT.json').read_text(encoding='utf8'))
-    repair_paths = _bounded_repair_scope(root, plan, _publication_repair_proof(root, metadata, state, pointer))
+    repair_paths = _bounded_repair_scope(root, plan, _publication_repair_proof(root, metadata, state, pointer)) | bootstrap_paths
     if set(changed) - set(plan['scope_paths']) - implicit - repair_paths: raise PlanError('actual mutation outside compiled plan')
     if state.get('status') != 'RUNNING' or state.get('executor_status') != 'ACTIVE':
         raise PlanError('plan publication requires owned ACTIVE lock')
@@ -2557,7 +2770,8 @@ def _verify_package_structure(root, manifest, metadata):
         raise PlanError('terminal plan differs from durable control-plane ledger')
     verify_derived_plan(root, plan)
     legacy_text_bindings = {}
-    repair_paths = _bounded_repair_scope(root, plan, metadata, text_bindings=legacy_text_bindings)
+    repair_paths = (_bounded_repair_scope(root, plan, metadata, text_bindings=legacy_text_bindings)
+                    | _planner_bootstrap_repair_scope(root, plan['binding'], metadata))
     compiled['scope_paths'] = ', '.join(sorted(set(plan['scope_paths']) | repair_paths))
     if manifest.get('status') == 'COMPLETE':
         for unit_id, record in plan['ledger']['units'].items():
@@ -3173,7 +3387,8 @@ def main():
             else:
                 changed = _git(args.repo, 'diff', '--name-only', metadata['dispatch_base_commit'], '--').splitlines()
                 changed += _git(args.repo, 'ls-files', '--others', '--exclude-standard').splitlines()
-                if changed: raise PlanError('canonical mutation occurred before exact plan publication')
+                if changed and set(changed) - _planner_bootstrap_repair_scope(args.repo, _bootstrap_repair_binding(metadata), state):
+                    raise PlanError('canonical mutation occurred before exact plan publication')
                 inventory = json.loads(args.inventory.read_text(encoding='utf8'))
                 units = json.loads(args.units.read_text(encoding='utf8')) if args.units else None
                 plan = compile_plan(args.repo, metadata, extract_intent(text), inventory, units=units)
