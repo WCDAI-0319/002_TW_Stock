@@ -516,11 +516,37 @@ def _compiled_task_metadata(root, metadata, input_blob, terminal_manifest='', *,
     return compiled
 
 
+def _verified_skill_metadata(root, metadata, input_blob, terminal_manifest='', *, manifest=None, verify_checks=True):
+    """Bind immutable input first, then accept only verified plan derivations."""
+    derived = ('scope_paths', 'task_actions', 'use_skills', 'required_skills')
+    thin = metadata.get('intent_schema') == 'EXECUTION_INTENT_V1'
+    authority_view = {k:v for k,v in metadata.items() if not thin or k not in derived}
+    verify_dispatch_metadata(root, authority_view, input_blob)
+    compiled = _compiled_task_metadata(root, metadata, input_blob, terminal_manifest,
+                                       manifest=manifest, verify_checks=verify_checks)
+    if thin:
+        for key in derived:
+            if key not in metadata or metadata[key] == compiled.get(key): continue
+            # Canonical pointers carry the published plan's scope; the verified
+            # terminal compiler additionally includes authorized repair paths.
+            if key == 'scope_paths':
+                try:
+                    from tools.execution_planner import load_task_manifest, resolve_task_plan
+                except ModuleNotFoundError:
+                    from execution_planner import load_task_manifest, resolve_task_plan
+                package = manifest
+                if package is None:
+                    package = load_task_manifest(_repo_file(root, terminal_manifest))
+                plan_scope = ', '.join(resolve_task_plan(root, package, compiled)['scope_paths'])
+                if metadata[key] == plan_scope: continue
+            raise RoutingError('dispatch metadata mismatch: ' + key)
+    return compiled
+
+
 def execute_skill_checks(root, metadata, policy, *, input_blob, status, evidence, terminal_manifest='', changed_paths=(), prior_completion=None):
     """Execute only commands defined by selected canonical Skills, without a shell."""
     metadata={**metadata,'terminal_status':status}
-    verify_dispatch_metadata(root,metadata,input_blob)
-    metadata = _compiled_task_metadata(root, metadata, input_blob, terminal_manifest, verify_checks=False)
+    metadata = _verified_skill_metadata(root, metadata, input_blob, terminal_manifest, verify_checks=False)
     checks = selected_check_commands(root, metadata, policy, changed_paths=changed_paths)
     context = {'repo': str(root), 'task_id': metadata['task_id'], 'status': status,
                'evidence': evidence, 'base': metadata.get('dispatch_base_commit', ''),
@@ -571,8 +597,7 @@ def selected_supporting_methods(metadata, policy):
 
 def verify_skill_completion(root, metadata, policy, manifest, *, input_blob, status, changed_paths=(), allow_invalidated=False):
     metadata={**metadata,'terminal_status':status}
-    verify_dispatch_metadata(root,metadata,input_blob)
-    metadata = _compiled_task_metadata(root, metadata, input_blob, manifest=manifest)
+    metadata = _verified_skill_metadata(root, metadata, input_blob, manifest=manifest)
     completion = manifest.get('skill_completion')
     if not isinstance(completion, dict): raise RoutingError('selected skill completion receipt missing')
     binding = {'task_id': metadata['task_id'], 'input_blob': input_blob,

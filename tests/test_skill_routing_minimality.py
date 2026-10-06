@@ -231,4 +231,55 @@ class DispatchReceiptBindingTests(unittest.TestCase):
             assess_construction(self.root,input_path,state_path)
 
 
+class CompiledThinReceiptBindingTests(DispatchReceiptBindingTests):
+    """Canonical CI fields must come from verified plan authority, not a flag."""
+    def setUp(self):
+        super().setUp()
+        self.metadata={'task_id':'FIXTURE','task_class':'governance_repair',
+                       'dispatch_base_commit':'a'*40,'status':'BLOCKED',
+                       'intent_schema':'EXECUTION_INTENT_V1'}
+        source='status: READY\n'+''.join(k+': '+v+'\n' for k,v in self.metadata.items() if k!='status')
+        self.blob=subprocess.check_output(['git','hash-object','-w','--stdin'],cwd=self.root,input=source.encode()).decode().strip()
+        self.derived={'scope_paths':'README.md','task_actions':'MODEL_VALIDATE',
+                      'use_skills':VALIDATION,'required_skills':VALIDATION,'planner_compiled':'true'}
+        self.canonical={**self.metadata,**self.derived}
+        self.compiled={**self.canonical,'scope_paths':'README.md, tools/skill_router.py'}
+
+    def verify(self, metadata):
+        from unittest.mock import patch
+        from tools import execution_planner as ep
+        with patch.object(router,'_compiled_task_metadata',return_value=self.compiled) as compiler, \
+             patch.object(ep,'resolve_task_plan',return_value={'scope_paths':['README.md']}):
+            result=router._verified_skill_metadata(self.root,metadata,self.blob,manifest={})
+        return result,compiler
+
+    def test_canonical_compiled_and_raw_thin_callers_use_verified_scope(self):
+        for md in (self.metadata,self.canonical,self.compiled):
+            with self.subTest(compiled=md.get('planner_compiled'),scope=md.get('scope_paths')):
+                result,compiler=self.verify(md)
+                self.assertEqual(self.compiled,result)
+                compiler.assert_called_once()
+
+    def test_each_forged_derived_field_is_rejected(self):
+        for key,value in [('scope_paths','MODEL/**'),('task_actions','DATA_READINESS'),
+                          ('use_skills','SKILLS/data/SKILL.md'),('required_skills','SKILLS/data/SKILL.md')]:
+            with self.subTest(key=key),self.assertRaisesRegex(router.RoutingError,'dispatch metadata mismatch: '+key):
+                self.verify({**self.canonical,key:value})
+
+    def test_immutable_fields_rejected_before_plan_compilation(self):
+        from unittest.mock import patch
+        for key,value in [('task_class','documentation'),('read_paths','DATA/**'),
+                          ('additional_skills',VALIDATION),('skill_route_override','documentation')]:
+            with self.subTest(key=key),patch.object(router,'_compiled_task_metadata') as compiler:
+                with self.assertRaisesRegex(router.RoutingError,'dispatch metadata mismatch: '+key):
+                    router._verified_skill_metadata(self.root,{**self.canonical,key:value},self.blob,manifest={})
+                compiler.assert_not_called()
+
+    def test_compiled_flag_cannot_replace_verified_plan(self):
+        from unittest.mock import patch
+        with patch.object(router,'_compiled_task_metadata',side_effect=ValueError('exact plan proof missing')):
+            with self.assertRaisesRegex(ValueError,'exact plan proof missing'):
+                router._verified_skill_metadata(self.root,self.canonical,self.blob,manifest={})
+
+
 if __name__=='__main__':unittest.main()
