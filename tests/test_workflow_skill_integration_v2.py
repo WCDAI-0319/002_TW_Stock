@@ -421,6 +421,35 @@ class BlockedSparseDependencyRecoveryTests(unittest.TestCase):
         self.assertFalse(any(p.startswith('tools/.runtime/') for p in paths))
         self.assertTrue(set(r['path'] for r in self.authorization['exact_done_read_recovery']['historical_runtime']['required_live_counterparts'])<=set(paths))
 
+    def add_sealed_control_carrier(self):
+        from tools import execution_planner as ep
+        self.add_sealed_review_regions()
+        path='RESULTS/'+self.metadata['task_id']+'/job4-closure.json'
+        pins=self.authorization['exact_done_read_recovery']['control_plane']['git_source_bindings']
+        self.save(path,json.dumps({'records':[{}, {'independent_reviews':{
+            'A_CLOSURE_CONTROL_PAIR':{'git_source_bindings':pins}}}]}).encode())
+        self.plan['units'][0]['reads'].append(path);ep._seal(self.plan)
+        self.commit_owner();self.manifest['user_pause_blocked']={'pause_main':self.git('rev-parse','HEAD')}
+        self.manifest['execution_plan']=copy.deepcopy(self.plan)
+        self.save('RESULTS/'+self.metadata['task_id']+'.json',json.dumps(self.manifest).encode());self.commit_owner()
+        return path,pins
+
+    def test_preserved_job4_closure_control_carrier_is_historical_only(self):
+        path,pins=self.add_sealed_control_carrier()
+        paths=self.dependencies()
+        self.assertIn(path,paths);self.assertNotIn('CENTRAL/CODEX_INPUT.md',paths)
+        self.assertNotIn('CENTRAL/CODEX_JOB_STATE.md',paths)
+
+    def test_control_carrier_drift_and_foreign_owner_fail(self):
+        from tools import execution_planner as ep
+        path,pins=self.add_sealed_control_carrier();raw=(self.root/path).read_bytes()
+        self.save(path,raw+b'\n');self.commit_owner()
+        with self.assertRaises(ep.PlanError):self.dependencies()
+        self.save(path,raw);self.commit_owner()
+        self.owner={'records':[{}, {'independent_reviews':{
+            'A_CLOSURE_CONTROL_PAIR':{'git_source_bindings':pins}}}]};self.commit_owner()
+        with self.assertRaises(ep.PlanError):self.dependencies()
+
     def test_historical_fingerprint_or_git_binding_drift_fails(self):
         from tools import execution_planner as ep
         self.add_historical_reads()

@@ -3917,6 +3917,18 @@ def committed_dependency_paths(root, plan, metadata, entries, selected, *, termi
                 and pointer[4:]==('outputs','result','git_source_bindings')):
             if value!=control_bindings:raise PlanError('blocked sparse recovery control declarations changed')
             return  # All four immutable Git bindings were verified above.
+        if (control_bindings and review_regions and
+                owner=='RESULTS/'+plan['binding']['task_id']+'/job4-closure.json'
+                and len(pointer)==5 and pointer[0]=='records' and isinstance(pointer[1],int)
+                and pointer[2:]==('independent_reviews',sealed_reads.get('CENTRAL/CODEX_INPUT.md'),'git_source_bindings')):
+            pause=terminal_manifest.get('user_pause_blocked',{}).get('pause_main')
+            if (value!=control_bindings or not isinstance(pause,str)
+                    or not re.fullmatch('[a-f0-9]{40}',pause)):
+                raise PlanError('blocked sparse recovery sealed control carrier mismatch')
+            _exact_object(root,pause,owner)
+            if _git(root,'rev-parse',pause+':'+owner)!=entries[owner][1]:
+                raise PlanError('blocked sparse recovery sealed control carrier changed')
+            return  # Exact pause blob and the same four already verified bindings.
         if slot in {'matching_historical_sources','fresh_receipt_hashes'} or historical_source:
             required=({'path','sha256','git_commit','git_blob'}
                       if slot=='matching_historical_sources' or historical_source else {'path','sha256'})
