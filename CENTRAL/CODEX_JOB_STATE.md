@@ -1,7 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: USER_AUTHORIZED_BLOCKED_TERMINAL_REVIEW_CARRIER_MIRROR_RECOVERY_ONLY: select exactly one sealed DONE review carrier mirror from blocker; no review/research rerun; then rerun CI and finish BLOCKED ACK
-executor_checkpoint: USER_PAUSE_PLAN_V62
+executor_status: PENDING
+executor_note: STOP_EXACT_REVIEW_CARRIER_MIRROR_SELECTION_ZERO_CANDIDATES: first exact blocker pin formation RAW_BYTES sha256 7707509cbd67f511e3aff012a8a86ec7b9844002a3dcb0701504f8ee33e3f744 bytes=6630; source exists, no distinct matching mirror among eight existing named task-local preservation directories. Grant remains count=0. Need exact preserved mirror path or coordinator-corrected selection authority. Metadata blocker tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/review-carrier-mirror-selection-blocker.json. No main mutation, research/review/replay, plan amendment or COMPLETE.
 task_id: JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
