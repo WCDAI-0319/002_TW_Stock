@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: PENDING
-executor_note: BLOCKED_TERMINAL_SINGLE_PIN_REFERENCE_REPAIR_LEAVES_NINE_STRICT_MISSING_OWNERS: v2 selected formation preconditions PASS hash/6630 bytes/exact unchanged two sites. Nine other exact sealed runtime pins remain missing Git OWNER dependencies and v2 requires strictness; V41 allowed-set hash differs from ledger. Grant count=0. Need coordinator-bounded exact nine/ten-pin review-site revision with corrected sealed hash. Blocker tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/review-carrier-reference-scope-blocker.json. Preserve USER_PAUSE_PLAN_V62; no main/source/science mutation, replay, review rerun or COMPLETE.
+executor_status: ACTIVE
+executor_note: USER_AUTHORIZED_BLOCKED_TERMINAL_CLOSURE_UMBRELLA: finish all remaining terminal-only CI/ACK/retirement blockers under one consumed grant; do not return for per-blocker grants unless science/model/plan boundary would be crossed
 executor_checkpoint: USER_PAUSE_PLAN_V62
 task_id: JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005
 task_class: research
@@ -106,3 +106,10 @@ blocked_terminal_review_carrier_mirror_recovery_prior_main: 3c34ff8315a31ea2eea2
 blocked_terminal_review_carrier_mirror_recovery_grant_publication_commit: bb77865455b7028762a2601bba2e192bf86616f4
 blocked_terminal_review_carrier_mirror_recovery_revision: 2
 blocked_terminal_review_carrier_mirror_recovery_superseded_unconsumed_blob: 873b222f3bc4cf8d1b7f00468046969dd2d2551e
+blocked_terminal_closure_umbrella_grant: DATA/Download/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/blocked-terminal-closure-umbrella-authorization.json
+blocked_terminal_closure_umbrella_grant_blob: a2941587f648cbfb19b76d279b275d8cb4a9c96e
+blocked_terminal_closure_umbrella_authorization_id: JOB4_JOB45_BLOCKED_TERMINAL_CLOSURE_UMBRELLA_20261006
+blocked_terminal_closure_umbrella_grant_consumed: false
+blocked_terminal_closure_umbrella_prior_main: 3c34ff8315a31ea2eea2c889948499562cef71fc
+blocked_terminal_closure_umbrella_publication_commit: 7d5b53ac19225300e4314a46f526f1e00cf886f3
+blocked_terminal_review_carrier_mirror_recovery_superseded_by: JOB4_JOB45_BLOCKED_TERMINAL_CLOSURE_UMBRELLA_20261006
