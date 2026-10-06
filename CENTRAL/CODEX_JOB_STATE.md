@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: USER_AUTHORIZED_BLOCKED_TERMINALIZATION_REPAIR_ONLY: no Job4.5 research; preserve pause plan v62; repair terminal semantics and close BLOCKED
+executor_status: PENDING
+executor_note: USER_PAUSE_PLAN_V62 retained; exact BLOCKED terminal blocked by LIFECYCLE_NEW_BASELINE_NOT_AUTHORIZED after thin-contract normalization; original four-file grant consumed once; awaiting gpt-dispatch additive same-lock checker/lineage repair grant; no research or plan continuation
 executor_checkpoint: USER_PAUSE_PLAN_V62
 task_id: JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005
 task_class: research
