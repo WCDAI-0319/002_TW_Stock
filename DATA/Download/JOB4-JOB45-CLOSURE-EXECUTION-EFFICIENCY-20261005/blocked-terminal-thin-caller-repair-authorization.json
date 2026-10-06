@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "kind": "USER_EXPLICIT_SAME_LOCK_BLOCKED_TERMINAL_THIN_CALLER_REPAIR",
+  "authorization_id": "JOB4_JOB45_BLOCKED_TERMINAL_THIN_CALLER_REPAIR_20261006",
+  "task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+  "current_input_blob": "11a9d73bd127a318199c5412848a410c2a8c3033",
+  "original_lock_commit": "f23983b03b58ac417c6e35815ec7c3b295f8706d",
+  "pause_plan_version": 62,
+  "pause_plan_blob": "44928765a8eb977131f94b00394f8463683ce753",
+  "pause_plan_sha256": "5b8905b9aefd60443cdc308f01c9875690f0f403842eda8d39f80259838c0acb",
+  "prior_main": "edf043173bb7d8a993cea0d6f81dc6b0b40204e3",
+  "expected_dispatch_head": "8ca6ddf90f163bedbfc209258e239b550a945503",
+  "executor_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+  "blocked_status_required": true,
+  "predecessor_repairs": {
+    "terminalization_checkpoint": "ccda25b10a45a485d6978cb939005b39f1570984",
+    "lineage_projection_checkpoint": "edf043173bb7d8a993cea0d6f81dc6b0b40204e3"
+  },
+  "exact_existing_baseline_authorization": {
+    "event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::JOB4_EXACT_W14_BASELINE_ADOPTED",
+    "candidate_id": "JOB4_FEASIBLE_BAND_CELL::BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+    "approved": true,
+    "decision_evidence": {
+      "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "4ed12510d102242942750869ae77b3b4f5ff4fd14a0119cdae75b9e63213683c"
+    }
+  },
+  "one_time_bounded_repair": {
+    "authorized": true,
+    "max_consumptions": 1,
+    "allowed_main_paths": [
+      "tools/model_version_audit.py",
+      "tools/skill_router.py",
+      "tests/test_model_version_audit.py",
+      "tests/test_workflow_skill_integration_v2.py"
+    ],
+    "required_semantics": [
+      "Repair only the terminal CLI/caller projection so the actual Validation Skill terminal command consumes the same canonical root-aware BLOCKED/FAILED task scope already accepted by model_lifecycle_audit. Do not redefine lifecycle baseline semantics.",
+      "The caller must derive terminal manifest/task scope from CENTRAL/ACTIVE_JOB_CONTRACT.json and the exact task identity when an explicit --manifest is absent; it must not synthesize or drop research_baseline_authorizations.",
+      "For the exact USER_PAUSE_BLOCKED package, direct canonical lifecycle audit and the real model_version_audit.py cutover CLI must produce equivalent PASS/FAIL semantics.",
+      "The only baseline authorization carried is the existing exact JOB4_EXACT_W14_BASELINE_ADOPTED row already verified by the lineage repair. Missing, mismatched, foreign, duplicated, or newly invented authorizations still fail.",
+      "COMPLETE behavior remains unchanged. This repair cannot make an unfinished plan COMPLETE and cannot bypass terminal Skill ownership/check receipts.",
+      "Do not modify SKILLS/validation/SKILL.md or terminal check definitions; repair the existing caller implementation instead.",
+      "Add integration regression invoking the same argv shape used by Validation Skill: model_version_audit.py --repo <repo> --mode cutover --task-id <task> --status BLOCKED --evidence <evidence>, with no --manifest, and prove it matches canonical audit.",
+      "Add negative integration regressions for missing carried authorization, foreign task, wrong terminal status, arbitrary new baseline, and COMPLETE bypass."
+    ],
+    "forbidden": [
+      "Any Job4.5 research, replay, Candidate/model/baseline change",
+      "R5/R6/R7 continuation",
+      "Plan v62 amendment or work-unit addition",
+      "Modification of tools/model_lifecycle_audit.py",
+      "Modification of SKILLS/validation/SKILL.md",
+      "Broad Skill/check/policy relaxation",
+      "Job4.5 COMPLETE",
+      "Job5/Job6/2026/Freeze/production authority",
+      "Second acquisition preflight, retry reset, new task lock",
+      "History/ref rewrite or unique evidence deletion"
+    ]
+  },
+  "continuation": {
+    "same_task": true,
+    "same_lock": true,
+    "same_writer": true,
+    "no_second_preflight": true,
+    "no_retry_reset": true,
+    "terminalize_blocked_only": true
+  },
+  "completion_sequence": [
+    "Consume this grant once under the existing original RUNNING lock.",
+    "Apply only the thin caller/adapter repair and focused/integration tests.",
+    "Preserve execution plan v62 byte-for-byte and preserve all scientific/model result bytes.",
+    "Retry the actual Validation Skill CLI and BLOCKED terminal finalizer.",
+    "If all existing guards pass, publish matching BLOCKED ACK and retire transport.",
+    "Only after terminal closure may GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006 be published READY."
+  ],
+  "consumption": {
+    "count": 0
+  }
+}
