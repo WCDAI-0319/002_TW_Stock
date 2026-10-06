@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: USER_AUTHORIZED_BLOCKED_TERMINAL_LINEAGE_REPAIR_ONLY: preserve plan v62 and science; carry exact existing baseline authorization through BLOCKED thin projection; then terminalize BLOCKED
+executor_status: PENDING
+executor_note: BLOCKED_TERMINAL_THIN_CALLER_SCOPE_NOT_PROJECTED; canonical scope PASS but exact thin terminal CLI fails; both repair grants consumed once and sealed at edf04317; needs separately published same-lock successor repair authority; preserve USER_PAUSE_PLAN_V62 and all science; no research authorized
 executor_checkpoint: USER_PAUSE_PLAN_V62
 task_id: JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005
 task_class: research
