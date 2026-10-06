@@ -74,6 +74,15 @@
     "After terminal closure only, publish GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006 READY."
   ],
   "consumption": {
-    "count": 0
+    "prior_main": "ccda25b10a45a485d6978cb939005b39f1570984",
+    "expected_dispatch_head": "f3900a4b96c69d2d38c74dec66559e9339925b67",
+    "source_before_git_blobs": {
+      "tools/model_lifecycle_audit.py": "89ccc9e455a803e03d83d3213ee8dcfa898a4b1d",
+      "tests/test_model_version_audit.py": "dee9d3638db088c76e09f900012710eb5ac2684c",
+      "tests/test_execution_planner.py": "f4c8cc5a299f949af2886a11e225f6bc88fd8633",
+      "tools/execution_planner.py": "ddf3d8f6457e13d90441b0959814e18c2e2c90a8"
+    },
+    "original_authorization_blob": "c223c0b177452eb0e902e0b601ddd8dc44dd8476",
+    "count": 1
   }
 }
