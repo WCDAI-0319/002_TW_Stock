@@ -12,7 +12,7 @@
   "pause_plan_version": 62,
   "pause_plan_blob": "44928765a8eb977131f94b00394f8463683ce753",
   "pause_plan_sha256": "5b8905b9aefd60443cdc308f01c9875690f0f403842eda8d39f80259838c0acb",
-  "expected_dispatch_head": "99d47633883b764b7595f13d1018fe90eeb83f67",
+  "expected_dispatch_head": "d4991b572f221fc11c02161df180266eee6c0f63",
   "executor_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
   "terminal_status": "BLOCKED",
   "exact_unfinished_units": [
@@ -73,7 +73,11 @@
       "Do not create or materialize the missing files. Do not infer acceptance from their declarations. Preserve the unfinished unit IDs and declared paths in terminal evidence.",
       "If an allegedly unfinished path exists in Git, verify it normally rather than suppressing it.",
       "Add positive regression for exact BLOCKED plan with missing unfinished output; add negative regressions for COMPLETE, wrong unfinished set, DONE unit missing output, foreign owner/reference, path outside exact declared unfinished effects, and post-terminal plan mutation.",
-      "Run the actual prepare-ci sparse recovery path against a Job4.5-like fixture and prove it no longer requests r5-held-robustness-replay.formation.json while still materializing all required DONE/terminal dependencies."
+      "Run the actual prepare-ci sparse recovery path against a Job4.5-like fixture and prove it no longer requests r5-held-robustness-replay.formation.json while still materializing all required DONE/terminal dependencies.",
+      "DONE-read recovery is limited to exact_done_read_recovery. Any other missing path referenced by a DONE unit still fails.",
+      "For A_CLOSURE_CONTROL_PAIR, verify all four immutable Git bindings exactly and require the sealed DONE output fingerprint before satisfying the two absent main reads.",
+      "For A_R5_MODEL_SLIM_REPAIR_PROOF, do not materialize or recreate the ten local-runtime before-images. Accept them only as historical declarations bound to the exact DONE unit, its v45/v50 execution fingerprints, the exact listed path/hash set, and the explicit retained-not-reread binding basis; verify all seven current canonical counterparts normally.",
+      "No historical runtime declaration may satisfy a current scientific input, MODEL source, current unit read, or fresh terminal check outside this exact DONE receipt."
     ],
     "forbidden": [
       "Any new Job4.5 research/replay or generation of unfinished outputs",
@@ -85,7 +89,9 @@
       "Broad missing-file ignore behavior",
       "Relaxation of COMPLETE sparse recovery",
       "Second acquisition preflight, retry reset, new task lock",
-      "History/ref rewrite or unique evidence deletion"
+      "History/ref rewrite or unique evidence deletion",
+      "Generic suppression of missing DONE-unit reads",
+      "Treating historical runtime declarations as current source availability or fresh scientific verification"
     ]
   },
   "continuation": {
@@ -106,5 +112,157 @@
   ],
   "consumption": {
     "count": 0
+  },
+  "revision": 2,
+  "supersedes_unconsumed_blob": "7da44423b1c66d197d22a5092353b591b1509632",
+  "exact_done_read_recovery": {
+    "control_plane": {
+      "unit_id": "A_CLOSURE_CONTROL_PAIR",
+      "ledger_state": "DONE",
+      "plan_execution_record": {
+        "plan_version": 2,
+        "output_fingerprint": "ce0cb05ef85e770caa8818d0d2662989771b184114a35fcbda7cdaf086c7c76e"
+      },
+      "allowed_paths": [
+        "CENTRAL/CODEX_INPUT.md",
+        "CENTRAL/CODEX_JOB_STATE.md"
+      ],
+      "git_source_bindings": [
+        {
+          "commit": "78057f3e8ae7a71cd3ce53d6df741503dcac9b69",
+          "path": "CENTRAL/CODEX_INPUT.md",
+          "git_blob": "6d51058d689b043ff38e0fa9de2c7479b2a973a6",
+          "hash_mode": "UTF8_LF",
+          "sha256": "95e7c8a00eb73d62da35db5bc4481db5320c217b7fab5f6f156be124b2a3f3bb"
+        },
+        {
+          "commit": "78057f3e8ae7a71cd3ce53d6df741503dcac9b69",
+          "path": "CENTRAL/CODEX_JOB_STATE.md",
+          "git_blob": "e309c234c35837f875306eb52c1f033e2b648dd4",
+          "hash_mode": "UTF8_LF",
+          "sha256": "1a38536d5bc1224675580102856176ac74d6ef3dc32667bf7a1ca483bd1b542e"
+        },
+        {
+          "commit": "8a5743d8bf2873f7b9d18b64aa5084300be26a29",
+          "path": "CENTRAL/CODEX_INPUT.md",
+          "git_blob": "6d51058d689b043ff38e0fa9de2c7479b2a973a6",
+          "hash_mode": "UTF8_LF",
+          "sha256": "95e7c8a00eb73d62da35db5bc4481db5320c217b7fab5f6f156be124b2a3f3bb"
+        },
+        {
+          "commit": "8a5743d8bf2873f7b9d18b64aa5084300be26a29",
+          "path": "CENTRAL/CODEX_JOB_STATE.md",
+          "git_blob": "1924d4cb81ab5d62c3d632b22c90a2b9afee5bea",
+          "hash_mode": "UTF8_LF",
+          "sha256": "2ab30a1a631d0607148bfb43ed10f63889a74cc894fca77291bb00235f0caff4"
+        }
+      ],
+      "rule": "Recover only from these immutable Git commit/blob/hash bindings; do not require the paths on main and do not substitute current gpt-dispatch bytes."
+    },
+    "historical_runtime": {
+      "unit_id": "A_R5_MODEL_SLIM_REPAIR_PROOF",
+      "ledger_state": "DONE",
+      "plan_execution_records": [
+        {
+          "plan_version": 45,
+          "output_fingerprint": "10fa81f7fe4e79e8b1edb11556e8cda3c2afa0d5d9e77250288f24b1f11583b8"
+        },
+        {
+          "plan_version": 50,
+          "output_fingerprint": "e062710d85003cdd9770836ea4c6c6cca42fde36b7b616f8319b07374f026c4d"
+        }
+      ],
+      "binding_basis": "Prior completed inverse-proof PASS retained; current DONE review explicitly carried these bindings and did not reread the historical runtime bytes.",
+      "allowed_historical_runtime_bindings": [
+        {
+          "path": "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor-model.json",
+          "hash_mode": "RAW_BYTES",
+          "sha256": "0654071cc6797381317a7228b1d68240c304002c4bac8160d64405cb44b8a0b3"
+        },
+        {
+          "path": "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor.formation.json",
+          "hash_mode": "RAW_BYTES",
+          "sha256": "7707509cbd67f511e3aff012a8a86ec7b9844002a3dcb0701504f8ee33e3f744"
+        },
+        {
+          "path": "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+          "hash_mode": "RAW_BYTES",
+          "sha256": "b9a1e8ec598e7740aea2bd9aa84d372aad9e8c2a91b8e0b40c3acec755b03aa2"
+        },
+        {
+          "path": "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json",
+          "hash_mode": "RAW_BYTES",
+          "sha256": "62040131903b849be3f631462b1f00d2998177d356b398205ba7b46541612d6c"
+        },
+        {
+          "path": "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json",
+          "hash_mode": "RAW_BYTES",
+          "sha256": "c1655ea175f2394b4dbaf6c88fe728753527269b227acd9475b6217791ff1587"
+        },
+        {
+          "path": "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-definition.json",
+          "hash_mode": "RAW_BYTES",
+          "sha256": "1a9930fdb2f1ec335086591011be0d75d277d05624bb5fce73e9d149650d3935"
+        },
+        {
+          "path": "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-definition.json",
+          "hash_mode": "RAW_BYTES",
+          "sha256": "32644131a740200f870b2b52835258e5ea101ff67857ee091c917ff800b90f21"
+        },
+        {
+          "path": "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/preserved-seven-source-pins.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "e6c8ecf220342c9b80732fad298935ba43fe79b1306849eb5811484604410e10"
+        },
+        {
+          "path": "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/actual-failed-cutover.log",
+          "hash_mode": "UTF8_LF",
+          "sha256": "9f71e82962f1f1b402cbe1f702f89c5f58503902b527d2a40a3430e9752d9922"
+        },
+        {
+          "path": "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/original-plan-v42.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "f94a0325869f39251ff3095d83dc6a89163cb190d314e0c3e5fcdf726d99ff9a"
+        }
+      ],
+      "required_live_counterparts": [
+        {
+          "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor-model.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "8e73e4027847b38b94ef97c04da69ab54c273c9429a3032af4d4221e7ee8e4db"
+        },
+        {
+          "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor.formation.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "93ae08a8023348ea8df3a931cdda0da88948d1b7942c84195fd2c6063d61d5d2"
+        },
+        {
+          "path": "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "6257e5abc822788f6df5fa77c586c02a5db617d4af114510881ea63ac4fec11f"
+        },
+        {
+          "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "09b1303ddd5ec2d493e2251e308fa15ee3945b25293bfe966e4a5ea9d59821a7"
+        },
+        {
+          "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "5fc7ae9334bac8e3140a83ae50d133a91b41cac38480953e4ba0500acea7438f"
+        },
+        {
+          "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-definition.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "e1b53476b33b9b12da50e3c140b4957127f880ff485808973c1447548024dfda"
+        },
+        {
+          "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-definition.json",
+          "hash_mode": "UTF8_LF",
+          "sha256": "ef00f9a779e09cf9ae90cfbc955dec7d4a5715d8ea4e8af6252945e595793d58"
+        }
+      ],
+      "rule": "Treat only these ten runtime paths as historical sealed-read declarations for this exact DONE unit. They are not current source availability or a fresh PASS. Verify the DONE ledger identity/output fingerprints and every listed live counterpart normally."
+    }
   }
 }
