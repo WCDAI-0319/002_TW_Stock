@@ -1,7 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: USER_AUTHORIZED_BLOCKED_TERMINAL_SPARSE_RECOVERY_REPAIR_V2_ONLY: preserve USER_PAUSE_PLAN_V62 and science; recover exact 12 DONE reads via immutable control-plane Git bindings and sealed historical runtime declarations; then rerun CI and finish BLOCKED ACK
-executor_checkpoint: USER_PAUSE_PLAN_V62
+executor_status: PENDING
+executor_note: BLOCKED_TERMINAL_SEALED_DONE_REVIEW_CARRIER_RECOVERY_NOT_AUTHORIZED: source checkpoint 3c34ff83 sealed count=1; actual sparse prepare-ci fails on historical runtime before-image also referenced by unchanged actual_independent_reviews and actual_independent_review_history. Needs coordinator-published additive exact mirror-location authority; blocker tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/sparse-recovery-review-carrier-blocker.json. Preserve USER_PAUSE_PLAN_V62; no research or COMPLETE.
 task_id: JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
