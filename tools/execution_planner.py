@@ -3560,6 +3560,48 @@ def committed_task_effect_paths(root, manifest, metadata, entries):
     return compiled,sorted(files)
 
 
+def _blocked_superseded_component_pins(plan, manifest):
+    """Retain an exact failed R4 observation while checking its accepted repair."""
+    component=manifest.get('r4_source_model_component_verification')
+    if component is None:return {}
+    task=plan['binding']['task_id'];uid='A_R4_SOURCE_ARCHITECTURE_REVIEW'
+    try:
+        evidence=component['evidence'];acceptance=manifest['r4_independent_source_acceptance']
+        old=acceptance['original_review'];current=acceptance['actual_native_report']
+        ledger=plan['ledger']['units'];producer=ledger['R4_BUILD_PORTFOLIO_BATCH'];reviewer=ledger[uid]
+        paths={'CODE/research/job45_portfolio_batch.py','tests/test_job45_portfolio_batch.py',
+               'RESULTS/'+task+'/r4-portfolio-batch-definition.json'}
+        declared={u['unit_id']:u for u in plan['units']}
+        if (component['status']!='SOURCE_FULL_ARCHITECTURE_COMPONENT_PASS_INDEPENDENT_REVIEW_REMAINS'
+                or len(evidence)!=7 or len({p['path'] for p in evidence})!=7
+                or manifest['r4_adapter_repair']['status']!='FIXED_INDEPENDENTLY_ACCEPTED'
+                or manifest['r4_adapter_repair']['finding']!='R4_ADAPTER_STRING_REPO_FAILURE'
+                or any(r.get('task_id')!=task or r.get('unit_id')!=uid or r.get('state')!='DONE' for r in (old,current))
+                or old['result']['status']!='LOCAL_REPAIR'
+                or not any(r.get('id')=='R4_ADAPTER_STRING_REPO_FAILURE' for r in old['result']['findings'])
+                or current['result']['status']!='PASS' or current['result']['unresolved_findings']!=0
+                or any(r.get('state')!='DONE' or digest(r['outputs'])!=r.get('output_fingerprint') for r in (producer,reviewer))
+                or current['result']!=reviewer['outputs']['result']
+                or uid not in declared or not paths<=set(declared['R4_BUILD_PORTFOLIO_BATCH']['mutates'])):
+            raise PlanError('blocked sparse recovery superseded component identity mismatch')
+        superseded={}
+        for i,pin in enumerate(evidence):
+            path=path_guard(pin['path']);before={k:v for k,v in pin.items() if k!='path'}
+            after=current['result']['source_bindings'][path]
+            if (set(before)!={'hash_mode','sha256'} or before['hash_mode']!='UTF8_LF'
+                    or not isinstance(before['sha256'],str) or not re.fullmatch('[a-f0-9]{64}',before['sha256'])
+                    or old['result']['source_bindings'].get(path)!=before
+                    or after!=producer['material_text_identities'].get(path)
+                    or after!={'hash_mode':'UTF8_LF','sha256':producer['material_effects'].get(path)}):
+                raise PlanError('blocked sparse recovery superseded component binding mismatch')
+            if before!=after:superseded[('r4_source_model_component_verification','evidence',i)]=(pin,after)
+        if {pin['path'] for pin,_ in superseded.values()}!=paths:
+            raise PlanError('blocked sparse recovery superseded component scope mismatch')
+        return superseded
+    except (KeyError,TypeError,AttributeError) as error:
+        raise PlanError('blocked sparse recovery malformed superseded component') from error
+
+
 def _blocked_sparse_declarations(root, plan, metadata, manifest):
     """Project only grant-bound future effects and two sealed historical reads."""
     if manifest.get('status') not in {'BLOCKED','FAILED'} or manifest.get('task_id')!=plan['binding']['task_id']:
@@ -3622,7 +3664,7 @@ def _blocked_sparse_declarations(root, plan, metadata, manifest):
             if path not in units[uid]['reads']+units[uid]['validates'] or path in historical:
                 raise PlanError('blocked sparse recovery historical read declaration mismatch')
             historical[path]=uid
-    review_regions=set()
+    review_regions=set();superseded={}
     umbrella=proof.get('closure_umbrella_authorization')
     if umbrella:
         rule=umbrella.get('exact_historical_review_rule',{});uid=rule.get('unit_id')
@@ -3648,7 +3690,8 @@ def _blocked_sparse_declarations(root, plan, metadata, manifest):
                     or pointer[0]=='actual_independent_reviews' and result!=ledger[uid]['outputs']['result']):
                 raise PlanError('blocked umbrella sealed native review binding mismatch')
             review_regions.add(pointer)
-    return future,historical,control_bindings,live,review_regions
+        superseded=_blocked_superseded_component_pins(plan,manifest)
+    return future,historical,control_bindings,live,review_regions,superseded
 
 
 def committed_dependency_paths(root, plan, metadata, entries, selected, *, terminal_manifest=None):
@@ -3662,9 +3705,9 @@ def committed_dependency_paths(root, plan, metadata, entries, selected, *, termi
     if metadata.get('task_id') != plan['binding']['task_id'] or set(selected) != set(plan['skills']):
         raise PlanError('dependency recovery task/Skill identity mismatch')
     root = Path(root).resolve(); pending = set(selected); seen = set(); bindings = {}; binding_owners={}
-    future={};sealed_reads={};control_bindings=[];live=[];origins={};review_regions=set()
+    future={};sealed_reads={};control_bindings=[];live=[];origins={};review_regions=set();superseded={}
     if terminal_manifest is not None:
-        future,sealed_reads,control_bindings,live,review_regions=_blocked_sparse_declarations(root,plan,metadata,terminal_manifest)
+        future,sealed_reads,control_bindings,live,review_regions,superseded=_blocked_sparse_declarations(root,plan,metadata,terminal_manifest)
     terminal_owner='RESULTS/'+plan['binding']['task_id']+'.json'
     pending.update(p for p in entries if p=='.gitattributes' or p.endswith('/.gitattributes'))
     verified_git_bindings=set(); verified_commits=set(); foreign_archives={}; certified_archives=set()
@@ -3911,6 +3954,11 @@ def committed_dependency_paths(root, plan, metadata, entries, selected, *, termi
         binding_owners.setdefault((relative,expected,mode),set()).add(owner)
     def references(value, *, owner, model=False, slot=None, record_task=None, slot_item=False,
                    candidate_commit=None, historical_source=False, provenance_owner=False, pointer=(), declarations=False, checker_review=False):
+        if owner==terminal_owner and pointer in superseded:
+            before,current=superseded[pointer]
+            if value!=before:raise PlanError('blocked sparse recovery superseded observation changed')
+            add_binding(before['path'],current['sha256'],current['hash_mode'],owner=owner)
+            return  # Historical observation only; current DONE bytes still must match.
         if (control_bindings and owner==terminal_owner and len(pointer)==7
                 and pointer[:3]==('execution_plan','ledger','units')
                 and pointer[3]==sealed_reads.get('CENTRAL/CODEX_INPUT.md')

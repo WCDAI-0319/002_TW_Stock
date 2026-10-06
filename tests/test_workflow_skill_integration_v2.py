@@ -539,6 +539,65 @@ class BlockedSparseDependencyRecoveryTests(unittest.TestCase):
         self.save(pin['path'],b'drift');self.commit_owner()
         with self.assertRaises(ep.PlanError):self.dependencies()
 
+    def component_history_fixture(self):
+        from tools import execution_planner as ep
+        task=self.metadata['task_id'];uid='A_R4_SOURCE_ARCHITECTURE_REVIEW'
+        paths=['CODE/research/job45_portfolio_batch.py','tests/test_job45_portfolio_batch.py',
+               'RESULTS/'+task+'/r4-portfolio-batch-definition.json']
+        paths+=['RESULTS/'+task+'/unchanged-'+str(i)+'.json' for i in range(4)]
+        old={p:{'hash_mode':'UTF8_LF','sha256':'a'*64} for p in paths}
+        new={p:{'hash_mode':'UTF8_LF','sha256':('b' if i<3 else 'a')*64} for i,p in enumerate(paths)}
+        original={'task_id':task,'unit_id':uid,'state':'DONE','result':{
+            'status':'LOCAL_REPAIR','source_bindings':old,'findings':[{'id':'R4_ADAPTER_STRING_REPO_FAILURE'}]}}
+        current={'task_id':task,'unit_id':uid,'state':'DONE','result':{
+            'status':'PASS','unresolved_findings':0,'source_bindings':new}}
+        producer={'state':'DONE','outputs':{'result':{'evidence':[]}},
+            'material_effects':{p:pin['sha256'] for p,pin in new.items()},'material_text_identities':new}
+        reviewer={'state':'DONE','outputs':{'result':current['result']}}
+        for row in (producer,reviewer):row['output_fingerprint']=ep.digest(row['outputs'])
+        plan={'binding':{'task_id':task},'units':[{'unit_id':'R4_BUILD_PORTFOLIO_BATCH','mutates':paths},{'unit_id':uid,'mutates':[]}],
+              'ledger':{'units':{'R4_BUILD_PORTFOLIO_BATCH':producer,uid:reviewer}}}
+        manifest={'r4_source_model_component_verification':{
+            'status':'SOURCE_FULL_ARCHITECTURE_COMPONENT_PASS_INDEPENDENT_REVIEW_REMAINS',
+            'evidence':[{'path':p,**pin} for p,pin in old.items()]},
+            'r4_independent_source_acceptance':{'original_review':original,'actual_native_report':current},
+            'r4_adapter_repair':{'status':'FIXED_INDEPENDENTLY_ACCEPTED','finding':'R4_ADAPTER_STRING_REPO_FAILURE'}}
+        return plan,manifest
+
+    def test_superseded_component_pins_keep_current_done_bindings(self):
+        from tools import execution_planner as ep
+        plan,manifest=self.component_history_fixture();before=copy.deepcopy(manifest)
+        pins=ep._blocked_superseded_component_pins(plan,manifest)
+        self.assertEqual(len(pins),3);self.assertEqual(manifest,before)
+        self.assertTrue(all(old['sha256']=='a'*64 and current['sha256']=='b'*64 for old,current in pins.values()))
+
+    def test_superseded_component_drift_unaccepted_or_wrong_current_binding_fail(self):
+        from tools import execution_planner as ep
+        for change in ('old_pin','unfinished','new_pin'):
+            plan,manifest=self.component_history_fixture()
+            if change=='old_pin':manifest['r4_source_model_component_verification']['evidence'][0]['sha256']='c'*64
+            elif change=='unfinished':plan['ledger']['units']['R4_BUILD_PORTFOLIO_BATCH']['state']='PENDING'
+            else:manifest['r4_independent_source_acceptance']['actual_native_report']['result']['source_bindings']['CODE/research/job45_portfolio_batch.py']['sha256']='c'*64
+            with self.subTest(change=change),self.assertRaises(ep.PlanError):ep._blocked_superseded_component_pins(plan,manifest)
+
+    def test_superseded_observation_does_not_exempt_fresh_or_current_source(self):
+        from tools import execution_planner as ep
+        self.add_sealed_review_regions()
+        old={'path':'DATA/live.csv','hash_mode':'UTF8_LF','sha256':'a'*64}
+        current={'hash_mode':'UTF8_LF','sha256':__import__('hashlib').sha256(b'live\n').hexdigest()}
+        self.manifest['r4_source_model_component_verification']={'evidence':[old]}
+        owner='RESULTS/'+self.metadata['task_id']+'.json'
+        def save():self.save(owner,json.dumps(self.manifest).encode());self.commit_owner()
+        save()
+        with patch.object(ep,'_blocked_superseded_component_pins',return_value={
+                ('r4_source_model_component_verification','evidence',0):(old,current)}):
+            self.assertIn('DATA/live.csv',self.dependencies())
+            self.manifest['fresh_current_source']=old;save()
+            with self.assertRaises(ep.PlanError):self.dependencies()
+            self.manifest.pop('fresh_current_source');save()
+            self.save('DATA/live.csv',b'drift\n');self.commit_owner()
+            with self.assertRaises(ep.PlanError):self.dependencies()
+
     def test_actual_prepare_ci_keeps_done_dependencies_and_missing_formation_unmaterialized(self):
         from tools import execution_planner as ep, skill_router as sr
         self.manifest.update(execution_plan=copy.deepcopy(self.plan),
