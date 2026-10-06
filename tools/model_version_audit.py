@@ -179,6 +179,34 @@ def main() -> int:
     parser.add_argument("--base", default=os.environ.get('CI_AUDIT_BASE'))
     args = parser.parse_args()
     repo = Path(args.repo)
+    if args.manifest is None and (args.task_id or args.status):
+        try:
+            try:
+                from tools.execution_planner import load_task_manifest
+            except ModuleNotFoundError as error:
+                if error.name not in {'tools','tools.execution_planner'}: raise
+                from execution_planner import load_task_manifest
+            pointer_path = repo / 'CENTRAL/ACTIVE_JOB_CONTRACT.json'
+            if pointer_path.is_file():
+                pointer = load_task_manifest(pointer_path)
+                relative = pointer.get('terminal_manifest')
+                if pointer.get('schema_version') == 3 and isinstance(relative,str):
+                    resolved = (repo / relative).resolve()
+                    if not resolved.is_relative_to(repo.resolve()):
+                        raise ValueError('terminal manifest outside repository')
+                    manifest = load_task_manifest(resolved)
+                    if manifest.get('user_pause_blocked',{}).get('kind') == 'USER_PAUSE_BLOCKED':
+                        owner = pointer.get('current_task',{})
+                        if (pointer.get('status') not in {'BLOCKED','FAILED'}
+                                or args.task_id != pointer.get('task_id')
+                                or args.status != pointer.get('status')
+                                or any(owner.get(k) != pointer.get(k) or manifest.get(k) != pointer.get(k)
+                                       for k in ('task_id','status'))):
+                            raise ValueError('paused terminal caller task/status mismatch')
+                        args.manifest = relative
+        except (OSError,ValueError,KeyError,TypeError) as error:
+            print('LIFECYCLE_TERMINAL_CALLER_INVALID:' + str(error))
+            return 2
     issues = audit(repo, args.mode, manifest_path=args.manifest, task_id=args.task_id,
                    status=args.status, evidence=args.evidence, base=args.base)
     if issues:

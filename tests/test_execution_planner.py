@@ -2340,7 +2340,7 @@ class UserPauseBlockedTerminalTests(unittest.TestCase):
                                      'model_lifecycle':{'events':[{'event_id':self.baseline['event_id'],'event_type':'BASELINE_CHANGED','candidate_id':self.baseline['candidate_id'],'baseline_authorization_evidence':self.baseline['decision_evidence']}]},
                                      'science': {'unchanged': True}, 'job45_complete': False})
         for path in self.paths: self.write(path, 'before\n')
-        for path in ('tools/model_lifecycle_audit.py','tests/test_model_version_audit.py'):self.write(path,'before\n')
+        for path in ('tools/model_lifecycle_audit.py','tests/test_model_version_audit.py','tools/model_version_audit.py','tools/skill_router.py','tests/test_workflow_skill_integration_v2.py'):self.write(path,'before\n')
         self.pause = self.commit('pause main')
         self.write('CENTRAL/CODEX_INPUT.md', 'fixture exact input\n')
         self.input = self.git('hash-object', '-w', 'CENTRAL/CODEX_INPUT.md')
@@ -2485,6 +2485,101 @@ class UserPauseBlockedTerminalTests(unittest.TestCase):
         self.receipt['source_effect_inventory']={p:{'hash_mode':'RAW_BYTES','sha256':hashlib.sha256((self.root/p).read_bytes()).hexdigest()} for p in self.paths|extra}
         self.save('CENTRAL/ACTIVE_JOB_CONTRACT.json',{'task_id':self.task,'base_commit':self.pause,'current_task':self.md})
         self.save(self.manifest_path,self.manifest)
+
+    def add_thin_caller_repair(self, activation_overrides=None, consume_and_restore_v1=False, claim_overrides=None):
+        self.add_lineage_repair()
+        lineage=self.receipt['lineage_projection_repair'];prior=lineage['source_repair_checkpoint']
+        allowed={'tools/model_version_audit.py','tools/skill_router.py','tools/execution_planner.py',
+                 'tests/test_model_version_audit.py','tests/test_workflow_skill_integration_v2.py','tests/test_execution_planner.py'}
+        path='DATA/Download/'+self.task+'/blocked-terminal-thin-caller-repair-authorization.json'
+        self.git('checkout','--',self.manifest_path)
+        self.git('checkout','--detach',lineage['completion_commit'])
+        def commit(message):
+            self.git('add','--',path,'CENTRAL/CODEX_JOB_STATE.md');self.git('commit','-m',message)
+            return self.git('rev-parse','HEAD')
+        self.state['executor_status']='PENDING';self.save_state()
+        self.git('add','CENTRAL/CODEX_JOB_STATE.md');self.git('commit','-m','pending caller')
+        old={'schema_version':1,'kind':'USER_EXPLICIT_SAME_LOCK_BLOCKED_TERMINAL_THIN_CALLER_REPAIR',
+            'authorization_id':'CALLER-ONE','task_id':self.task,'current_input_blob':self.input,
+            'original_lock_commit':self.lock,'executor_thread_id':self.md['executor_thread_id'],
+            'prior_main':prior,'expected_dispatch_head':self.git('rev-parse','HEAD'),
+            'pause_plan_version':self.plan['version'],'pause_plan_blob':self.plan_blob,'pause_plan_sha256':self.plan['plan_sha256'],
+            'blocked_status_required':True,'predecessor_repairs':{'terminalization_checkpoint':self.checkpoint,'lineage_projection_checkpoint':prior},
+            'exact_existing_baseline_authorization':self.baseline,'one_time_bounded_repair':{'authorized':True,'max_consumptions':1,
+                'allowed_main_paths':sorted(allowed-{'tools/execution_planner.py','tests/test_execution_planner.py'})},
+            'continuation':dict(same_task=True,same_lock=True,same_writer=True,no_second_preflight=True,no_retry_reset=True,terminalize_blocked_only=True),
+            'consumption':{'count':0}}
+        self.save(path,old);self.save_state();oldpub=commit('old caller grant');oldblob=self.git('rev-parse',oldpub+':'+path)
+        if consume_and_restore_v1:
+            consumed=copy.deepcopy(old);consumed['consumption']={'count':1,'original_authorization_blob':oldblob}
+            self.save(path,consumed)
+            self.state.update(executor_status='ACTIVE',blocked_terminal_thin_caller_repair_grant_consumed='true')
+            self.save_state();commit('consume earlier v1')
+            self.save(path,old)
+        self.state.update(blocked_terminal_thin_caller_repair_grant_blob=oldblob,blocked_terminal_thin_caller_repair_grant_consumed='false',executor_status='PENDING')
+        self.save_state();pending=commit('pending old caller scope')
+        grant=copy.deepcopy(old);grant.update(revision=2,supersedes_unconsumed_blob=oldblob,expected_dispatch_head=pending)
+        grant['one_time_bounded_repair']['allowed_main_paths']=sorted(allowed)
+        self.save(path,grant);self.save_state();pub=commit('revised caller grant');auth=self.git('rev-parse',pub+':'+path)
+        self.state.update(executor_status='ACTIVE',blocked_terminal_thin_caller_repair_grant_blob=auth,
+                          blocked_terminal_thin_caller_repair_grant_consumed='false')
+        self.state.update(activation_overrides or {});self.save_state();activation=commit('activate revised caller')
+        claimed=copy.deepcopy(grant);claimed['consumption']={'count':1,'original_authorization_blob':auth,
+            'expected_dispatch_head':activation,'prior_main':prior,
+            'source_before_git_blobs':{p:self.git('rev-parse',prior+':'+p) for p in allowed}}
+        self.save(path,claimed);claimblob=self.git('hash-object',path)
+        self.state.update(blocked_terminal_thin_caller_repair_grant_consumed='true',blocked_terminal_thin_caller_repair_grant_blob=claimblob,
+                          blocked_terminal_thin_caller_repair_original_authorization_blob=auth,blocked_terminal_thin_caller_repair_consumption_parent=activation)
+        self.state.update(claim_overrides or {});self.save_state();claim=commit('consume caller once before source')
+        self.git('checkout','--detach',prior)
+        for p in allowed:self.write(p,'caller successor after\n')
+        self.git('add','--',*sorted(allowed));self.git('commit','-m','caller six source checkpoint');checkpoint=self.git('rev-parse','HEAD')
+        self.git('checkout','--detach',claim)
+        claimed['completion']={'main_checkpoint':checkpoint,'changed_main_paths':sorted(allowed),
+            'source_after_git_blobs':{p:self.git('rev-parse',checkpoint+':'+p) for p in allowed},'focused_tests_exit_code':0,'actual_targeted_tests':10}
+        self.save(path,claimed);sealblob=self.git('hash-object',path)
+        self.state.update(blocked_terminal_thin_caller_repair_grant_blob=sealblob,blocked_terminal_thin_caller_repair_checkpoint=checkpoint)
+        self.save_state();seal=commit('seal caller source');self.git('update-ref','refs/remotes/origin/gpt-dispatch',seal)
+        self.git('checkout','--detach',checkpoint)
+        self.receipt['thin_caller_repair']={'grant_path':path,'grant_publication_commit':pub,'original_authorization_blob':auth,
+            'grant_consumption_commit':claim,'consumed_grant_blob':claimblob,'completion_commit':seal,'sealed_grant_blob':sealblob,
+            'prior_main':prior,'source_repair_checkpoint':checkpoint}
+        self.receipt['source_effect_inventory']={p:{'hash_mode':'RAW_BYTES','sha256':hashlib.sha256((self.root/p).read_bytes()).hexdigest()}
+            for p in self.paths|allowed|{'tools/model_lifecycle_audit.py'}}
+        self.save('CENTRAL/ACTIVE_JOB_CONTRACT.json',{'task_id':self.task,'base_commit':self.pause,'current_task':self.md})
+        self.save(self.manifest_path,self.manifest)
+
+    def test_thin_caller_exact_one_use_successor_passes(self):
+        self.add_thin_caller_repair()
+        self.assertEqual(self.baseline,self.verify()['carried_baseline_authorization'])
+        proof=self.receipt['thin_caller_repair'];original=copy.deepcopy(proof)
+        for k,v in [('prior_main',self.pause),('consumed_grant_blob',self.auth),('source_repair_checkpoint',self.checkpoint)]:
+            proof[k]=v
+            with self.subTest(k=k),self.assertRaises(planner.PlanError):self.verify()
+            proof.update(original)
+        self.manifest['status']='COMPLETE'
+        with self.assertRaises(planner.PlanError):self.verify()
+
+    def test_thin_caller_v1_consume_and_restore_cannot_be_superseded(self):
+        self.add_thin_caller_repair(consume_and_restore_v1=True)
+        with self.assertRaisesRegex(planner.PlanError,'caller.*consum'):self.verify()
+
+    def test_thin_caller_claim_state_must_match_exact_consumed_authority(self):
+        self.add_thin_caller_repair(claim_overrides={
+            'blocked_terminal_thin_caller_repair_original_authorization_blob':self.auth,
+            'blocked_terminal_thin_caller_repair_consumption_parent':self.lock})
+        with self.assertRaisesRegex(planner.PlanError,'caller.*consumption'):self.verify()
+
+    def test_thin_caller_cannot_reset_predecessor_consumption(self):
+        self.add_thin_caller_repair({'blocked_terminal_lineage_repair_grant_consumed':'false'})
+        with self.assertRaises(planner.PlanError):self.verify()
+
+    def test_thin_caller_extra_source_and_post_pause_execution_fail(self):
+        self.add_thin_caller_repair();self.write('CODE/unapproved.py','new science\n')
+        with self.assertRaises(planner.PlanError):self.verify()
+        (self.root/'CODE/unapproved.py').unlink()
+        self.consumption=self.receipt['thin_caller_repair']['completion_commit']
+        self.test_post_consumption_execution_even_if_later_restored_fails()
 
     def test_additive_lineage_carries_only_exact_existing_authorization(self):
         self.add_lineage_repair()

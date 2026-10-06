@@ -1045,3 +1045,20 @@ class RunningCheckpointCITests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+class ThinPausedCallerProjectionTests(unittest.TestCase):
+    def test_thin_caller_preserves_canonical_row_and_rejects_conflict(self):
+        from tools import skill_router,execution_planner
+        with tempfile.TemporaryDirectory() as scratch:
+            root=Path(scratch);(root/'CENTRAL').mkdir()
+            md={'task_id':'T','input_blob':'a'*40,'dispatch_base_commit':'b'*40,'intent_schema':'EXECUTION_INTENT_V1','terminal_status':'BLOCKED'}
+            row={'event_id':'T::JOB4_EXACT_W14_BASELINE_ADOPTED','candidate_id':'EXISTING','approved':True,'decision_evidence':{'path':'RESULTS/d.json','sha256':'c'*64}}
+            owner={**md,'status':'BLOCKED','execution_plan_blob':'d'*40,'research_baseline_authorizations':[row]}
+            pointer={'schema_version':3,'task_id':'T','status':'BLOCKED','base_commit':'b'*40,'current_task':owner}
+            (root/'CENTRAL/ACTIVE_JOB_CONTRACT.json').write_text(json.dumps(pointer))
+            manifest={'status':'BLOCKED','user_pause_blocked':{'thin_caller_repair':{'grant_path':'EXACT'}}}
+            def verify(_root,_manifest,**kwargs):return {'status':'PASS'},kwargs['metadata']
+            with patch.object(skill_router,'_verify_checkpoint_authority'),patch.object(execution_planner,'verify_package',side_effect=verify):
+                result=skill_router._compiled_task_metadata(root,md,md['input_blob'],manifest=manifest,verify_checks=False)
+                self.assertEqual([row],result.get('research_baseline_authorizations'))
+                with self.assertRaises(ValueError):
+                    skill_router._compiled_task_metadata(root,{**md,'research_baseline_authorizations':[{'candidate_id':'NEW'}]},md['input_blob'],manifest=manifest,verify_checks=False)

@@ -3029,6 +3029,132 @@ def verify_user_pause_blocked(root, manifest, metadata=None, plan=None):
                     or len(matching)!=1 or matching[0].get('candidate_id') != carried_baseline.get('candidate_id')
                     or matching[0].get('baseline_authorization_evidence') != carried_baseline.get('decision_evidence')):
                 raise PlanError('user pause existing baseline authorization was missing/changed')
+        caller_paths=set(); caller_checkpoint=None
+        caller=receipt.get('thin_caller_repair')
+        if caller:
+            if not lineage: raise PlanError('user pause caller repair needs sealed predecessor')
+            caller_path='DATA/Download/'+task+'/blocked-terminal-thin-caller-repair-authorization.json'
+            caller_paths={'tools/model_version_audit.py','tools/skill_router.py','tools/execution_planner.py',
+                'tests/test_model_version_audit.py','tests/test_workflow_skill_integration_v2.py','tests/test_execution_planner.py'}
+            if caller.get('grant_path') != caller_path: raise PlanError('user pause caller grant path mismatch')
+            pub=caller['grant_publication_commit']; claim=caller['grant_consumption_commit']; seal=caller['completion_commit']
+            authorization=at(pub,caller_path);claimed=at(claim,caller_path);sealed=at(seal,caller_path)
+            consumed_record=claimed.get('consumption',{});completion=sealed.get('completion',{})
+            activation=consumed_record.get('expected_dispatch_head');prior=authorization.get('expected_dispatch_head')
+            permit=authorization.get('one_time_bounded_repair',{})
+            predecessor=at(prior,caller_path)
+            if (authorization.get('schema_version') != 1 or authorization.get('revision') != 2
+                    or authorization.get('kind') != 'USER_EXPLICIT_SAME_LOCK_BLOCKED_TERMINAL_THIN_CALLER_REPAIR'
+                    or not authorization.get('authorization_id') or authorization.get('blocked_status_required') is not True
+                    or authorization.get('consumption') != {'count':0}
+                    or permit.get('authorized') is not True or type(permit.get('max_consumptions')) is not int
+                    or permit['max_consumptions'] != 1 or set(permit.get('allowed_main_paths',[])) != caller_paths
+                    or len(permit['allowed_main_paths']) != len(caller_paths)
+                    or authorization.get('supersedes_unconsumed_blob') != blob(prior,caller_path)
+                    or predecessor.get('consumption') != {'count':0}
+                    or {k:v for k,v in predecessor.items() if k not in {'expected_dispatch_head','one_time_bounded_repair'}}
+                       != {k:v for k,v in authorization.items() if k not in {'expected_dispatch_head','one_time_bounded_repair','revision','supersedes_unconsumed_blob'}}
+                    or {k:v for k,v in predecessor.get('one_time_bounded_repair',{}).items() if k!='allowed_main_paths'}
+                       != {k:v for k,v in permit.items() if k!='allowed_main_paths'}
+                    or set(predecessor.get('one_time_bounded_repair',{}).get('allowed_main_paths',[]))
+                       != caller_paths-{'tools/execution_planner.py','tests/test_execution_planner.py'}
+                    or any(authorization.get(k) != v for k,v in {
+                        'task_id':task,'current_input_blob':expected['input_blob'],'original_lock_commit':expected['original_lock_commit'],
+                        'executor_thread_id':expected['executor_thread_id'],'prior_main':lineage_checkpoint,
+                        'pause_plan_version':plan['version'],'pause_plan_blob':expected['plan_blob'],
+                        'pause_plan_sha256':expected['plan_sha256'],'exact_existing_baseline_authorization':carried_baseline,
+                        'predecessor_repairs':{'terminalization_checkpoint':checkpoint,'lineage_projection_checkpoint':lineage_checkpoint}}.items())
+                    or any(authorization.get('continuation',{}).get(k) is not True for k in
+                        ('same_task','same_lock','same_writer','no_second_preflight','no_retry_reset','terminalize_blocked_only'))
+                    or caller.get('prior_main') != lineage_checkpoint
+                    or blob(pub,caller_path) != caller['original_authorization_blob']
+                    or parents(pub) != [prior] or state(pub) != state(prior)
+                    or set(_git(root,'diff','--name-only',prior,pub).splitlines()) != {caller_path}
+                    or state(pub).get('executor_status') != 'PENDING'
+                    or state(pub).get('executor_checkpoint') != 'USER_PAUSE_PLAN_V62'
+                    or parents(activation) != [pub]
+                    or set(_git(root,'diff','--name-only',pub,activation).splitlines()) != {'CENTRAL/CODEX_JOB_STATE.md'}
+                    or state(activation).get('executor_status') != 'ACTIVE'
+                    or state(activation).get('blocked_terminal_thin_caller_repair_grant_consumed') != 'false'
+                    or state(activation).get('blocked_terminal_thin_caller_repair_grant_blob') != caller['original_authorization_blob']):
+                raise PlanError('user pause caller exact revised authority mismatch')
+            activation_updates={'executor_status','executor_note','executor_checkpoint',
+                'blocked_terminal_thin_caller_repair_grant_blob','blocked_terminal_thin_caller_repair_grant_publication_commit',
+                'blocked_terminal_thin_caller_repair_superseded_unconsumed_blob'}
+            initial_updates={'blocked_terminal_thin_caller_repair_grant_blob','blocked_terminal_thin_caller_repair_grant_consumed',
+                'blocked_terminal_thin_caller_repair_original_authorization_blob','blocked_terminal_thin_caller_repair_consumption_parent'}
+            seal_updates={'blocked_terminal_thin_caller_repair_grant_blob','blocked_terminal_thin_caller_repair_checkpoint'}
+            if ({k:v for k,v in state(activation).items() if k not in activation_updates}
+                    != {k:v for k,v in state(pub).items() if k not in activation_updates}
+                    or parents(claim) != [activation] or parents(seal) != [claim] or claim not in tail or seal not in tail
+                    or set(_git(root,'diff','--name-only',activation,claim).splitlines()) != {caller_path,'CENTRAL/CODEX_JOB_STATE.md'}
+                    or set(_git(root,'diff','--name-only',claim,seal).splitlines()) != {caller_path,'CENTRAL/CODEX_JOB_STATE.md'}
+                    or {k:v for k,v in claimed.items() if k!='consumption'} != {k:v for k,v in authorization.items() if k!='consumption'}
+                    or {k:v for k,v in sealed.items() if k!='completion'} != claimed
+                    or type(consumed_record.get('count')) is not int or consumed_record['count'] != 1
+                    or consumed_record.get('original_authorization_blob') != caller['original_authorization_blob']
+                    or consumed_record.get('prior_main') != lineage_checkpoint
+                    or blob(claim,caller_path) != caller['consumed_grant_blob'] or blob(seal,caller_path) != caller['sealed_grant_blob']
+                    or state(claim).get('blocked_terminal_thin_caller_repair_grant_consumed') != 'true'
+                    or state(claim).get('blocked_terminal_thin_caller_repair_grant_blob') != caller['consumed_grant_blob']
+                    or state(claim).get('blocked_terminal_thin_caller_repair_original_authorization_blob') != caller['original_authorization_blob']
+                    or state(claim).get('blocked_terminal_thin_caller_repair_consumption_parent') != activation
+                    or state(seal).get('blocked_terminal_thin_caller_repair_grant_blob') != caller['sealed_grant_blob']
+                    or {k:v for k,v in state(claim).items() if k not in initial_updates} != {k:v for k,v in state(activation).items() if k not in initial_updates}
+                    or {k:v for k,v in state(seal).items() if k not in seal_updates} != {k:v for k,v in state(claim).items() if k not in seal_updates}):
+                raise PlanError('user pause caller exact one-use consumption mismatch')
+            # Revision 2 supersedes an unused grant, never a consumed grant that
+            # was restored to count=0. Check every same-task historical snapshot.
+            claim_seen=False; seal_seen=False
+            for head in reversed(tail):
+                claim_seen=claim_seen or head==claim;seal_seen=seal_seen or head==seal
+                current=state(head)
+                if current.get('task_id')!=task: continue
+                if (not claim_seen and current.get('blocked_terminal_thin_caller_repair_grant_consumed')=='true'
+                        or claim_seen and current.get('blocked_terminal_thin_caller_repair_grant_consumed')!='true'):
+                    raise PlanError('user pause caller earlier consumed state or reset')
+                exists=bool(_git(root,'ls-tree','--name-only',head,'--',caller_path))
+                if exists:
+                    count=at(head,caller_path).get('consumption',{}).get('count')
+                    if type(count) is not int or count!=(1 if claim_seen else 0):
+                        raise PlanError('user pause caller earlier consumption or reset')
+                    if seal_seen and blob(head,caller_path)!=caller['sealed_grant_blob']:
+                        raise PlanError('user pause caller sealed consumption changed')
+                elif claim_seen:
+                    reference=current.get('blocked_terminal_thin_caller_repair_terminal_reference','')
+                    match=re.fullmatch(r'([a-f0-9]{40}):RESULTS/'+re.escape(task)+r'\.json#user_pause_blocked\.thin_caller_repair',reference)
+                    terminal_input=skill_router._parse_metadata(_exact_object(root,head,'CENTRAL/CODEX_INPUT.md'))
+                    if (current.get('status')!=manifest['status'] or terminal_input.get('status')!=manifest['status']
+                            or not seal_seen or not match or at(match[1],'RESULTS/'+task+'.json')!=manifest):
+                        raise PlanError('user pause caller consumed transport disappeared before terminal')
+            # A later caller grant may never reset the already sealed lineage grant.
+            for sealed_head,prefix in ((lineage['completion_commit'],'blocked_terminal_lineage_repair_'),
+                                       (seal,'blocked_terminal_thin_caller_repair_')):
+                pins={k:v for k,v in state(sealed_head).items() if k.startswith(prefix) and k!='%sgrant'%prefix}
+                after_seal=False
+                for head in reversed(tail):
+                    after_seal=after_seal or head==sealed_head
+                    current=state(head)
+                    if after_seal and current.get('task_id')==task and any(current.get(k)!=v for k,v in pins.items()):
+                        raise PlanError('user pause caller reset sealed predecessor consumption')
+            caller_checkpoint=caller['source_repair_checkpoint'];before=consumed_record.get('source_before_git_blobs',{})
+            after_caller=completion.get('source_after_git_blobs',{})
+            _exact_object(root,caller_checkpoint,'tools/execution_planner.py')
+            headers=_git(root,'cat-file','-p',caller_checkpoint).split('\n\n',1)[0]
+            if (re.findall(r'^parent ([a-f0-9]{40})$',headers,re.M) != [lineage_checkpoint]
+                    or completion.get('main_checkpoint') != caller_checkpoint
+                    or state(seal).get('blocked_terminal_thin_caller_repair_checkpoint') != caller_checkpoint
+                    or set(completion.get('changed_main_paths',[])) != caller_paths
+                    or len(completion['changed_main_paths']) != len(caller_paths)
+                    or set(_git(root,'diff','--name-only',lineage_checkpoint,caller_checkpoint).splitlines()) != caller_paths
+                    or set(before)!=caller_paths or set(after_caller)!=caller_paths
+                    or any(blob(lineage_checkpoint,p)!=before[p] or blob(caller_checkpoint,p)!=after_caller[p] for p in caller_paths)
+                    or type(completion.get('focused_tests_exit_code')) is not int or completion['focused_tests_exit_code']!=0):
+                raise PlanError('user pause caller exact source checkpoint mismatch')
+            successor.update(after_caller)
+            for p in caller_paths:
+                check_predecessors.setdefault(p,hashlib.sha256(subprocess.check_output(['git','cat-file','blob',before[p]],cwd=root)
+                    .replace(b'\r\n',b'\n')).hexdigest())
         main = _git(root,'rev-parse','HEAD'); seen = set()
         while main != checkpoint:
             if main in seen: raise PlanError('user pause cyclic main ancestry')
@@ -3036,7 +3162,7 @@ def verify_user_pause_blocked(root, manifest, metadata=None, plan=None):
             headers = _git(root,'cat-file','-p',main).split('\n\n',1)[0]
             previous = re.findall(r'^parent ([a-f0-9]{40})$',headers,re.M)
             if len(previous) != 1: raise PlanError('user pause repair is not on current main lineage')
-            allowed = extra_paths if main == lineage_checkpoint else transport
+            allowed = caller_paths if main == caller_checkpoint else extra_paths if main == lineage_checkpoint else transport
             if set(_git(root,'diff','--name-only',previous[0],main).splitlines())-allowed:
                 raise PlanError('user pause post-checkpoint canonical mutation')
             main = previous[0]
@@ -3046,7 +3172,7 @@ def verify_user_pause_blocked(root, manifest, metadata=None, plan=None):
             raise PlanError('user pause source repair before/after mismatch')
         changed = set(_git(root,'diff','--name-only',pause,'--').splitlines())
         changed.update(_git(root,'ls-files','--others','--exclude-standard').splitlines())
-        if changed-paths-extra_paths-transport: raise PlanError('user pause extra post-pause canonical mutation')
+        if changed-paths-extra_paths-caller_paths-transport: raise PlanError('user pause extra post-pause canonical mutation')
         packaging = {'status','phase','current_execution_plan_reference'}
         additions = {'schema_version','executor_thread_id','authorized_input_blob','base_commit',
             'original_lock_commit','execution_plan','execution_plan_role',
@@ -3073,16 +3199,16 @@ def verify_user_pause_blocked(root, manifest, metadata=None, plan=None):
             if hashlib.sha256(raw).hexdigest() != pin.get('sha256'):
                 raise PlanError('user pause source/effect inventory stale: '+relative)
             approved_blobs={**after,**successor}
-            if relative in paths|extra_paths and _git(root,'rev-parse',':'+relative) != approved_blobs[relative]:
+            if relative in paths|extra_paths|caller_paths and _git(root,'rev-parse',':'+relative) != approved_blobs[relative]:
                 raise PlanError('user pause repair source index differs from checkpoint')
-            if relative in paths|extra_paths:
+            if relative in paths|extra_paths|caller_paths:
                 approved = subprocess.check_output(['git','cat-file','blob',approved_blobs[relative]],cwd=root)
                 attributes = _git(root,'check-attr','filter','working-tree-encoding','--',relative).splitlines()
                 if len(attributes) != 2 or any(x.rsplit(': ',1)[-1] not in {'unspecified','unset'} for x in attributes):
                     raise PlanError('user pause custom repair source transformation')
                 if source_raw.replace(b'\r\n',b'\n') != approved.replace(b'\r\n',b'\n'):
                     raise PlanError('user pause physical repair source differs from checkpoint')
-        return {'repair_paths': sorted(paths|extra_paths), 'pause_main': pause, 'source_after_git_blobs': {**after,**successor},
+        return {'repair_paths': sorted(paths|extra_paths|caller_paths), 'pause_main': pause, 'source_after_git_blobs': {**after,**successor},
                 'carried_baseline_authorization': carried_baseline,
                 'check_source_predecessors': check_predecessors,
                 'incomplete_units': incomplete, 'scientific_acceptance': False}

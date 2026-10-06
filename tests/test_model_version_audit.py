@@ -628,5 +628,25 @@ class ReverseModelCompletenessTests(unittest.TestCase):
         self.assertTrue(any('IMMUTABLE_SNAPSHOT_CHANGED' in error for error in audit_lifecycle(self.root, base='HEAD')))
 
 
+class PausedTerminalCliProjectionTests(unittest.TestCase):
+    def test_validation_argv_without_manifest_recovers_exact_canonical_owner(self):
+        import importlib
+        with patch('sys.path',[str(ROOT/'tools'),*sys.path]):cli=importlib.import_module('tools.model_version_audit')
+        with tempfile.TemporaryDirectory() as scratch:
+            root=Path(scratch);(root/'CENTRAL').mkdir();(root/'RESULTS').mkdir();(root/'MODEL').mkdir()
+            relative='RESULTS/T.json';(root/relative).write_text(json.dumps({'task_id':'T','status':'BLOCKED','user_pause_blocked':{'kind':'USER_PAUSE_BLOCKED'}}))
+            pointer={'schema_version':3,'task_id':'T','status':'BLOCKED','terminal_manifest':relative,
+                     'current_task':{'task_id':'T','status':'BLOCKED'}}
+            (root/'CENTRAL/ACTIVE_JOB_CONTRACT.json').write_text(json.dumps(pointer))
+            (root/'MODEL/LATEST_MODEL.md').write_text('<!-- MODULE_VERSION_COMPOSITION: CUTOVER -->')
+            argv=['model_version_audit.py','--repo',str(root),'--mode','cutover','--task-id','T','--status','BLOCKED','--evidence','RESULTS/T.md']
+            with patch('sys.argv',argv),patch.object(cli,'audit',return_value=[]) as audit:
+                self.assertEqual(0,cli.main())
+            self.assertEqual(relative,audit.call_args.kwargs['manifest_path'])
+            for index,value in ((6,'FOREIGN'),(8,'COMPLETE'),(8,'FAILED')):
+                bad=list(argv);bad[index]=value
+                with self.subTest(value=value),patch('sys.argv',bad),patch.object(cli,'audit',return_value=[]) as audit:
+                    self.assertEqual(2,cli.main());audit.assert_not_called()
+
 if __name__ == '__main__':
     unittest.main()

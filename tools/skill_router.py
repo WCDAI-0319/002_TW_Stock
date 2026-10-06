@@ -501,6 +501,13 @@ def _compiled_task_metadata(root, metadata, input_blob, terminal_manifest='', *,
         proof = {k:v for k,v in owner.items() if k == 'dispatch_lock_commit'
                  or k.startswith(('execution_plan_','planner_','executor_handoff_','retry_journal_',
                                   'bounded_repair_','terminal_text_identity_','w14_'))}
+        if (pointer.get('schema_version') == 3 and pointer.get('status') in {'BLOCKED','FAILED'}
+                and manifest.get('user_pause_blocked',{}).get('thin_caller_repair')):
+            if owner.get('status') != pointer['status'] or manifest.get('status') != pointer['status']:
+                raise RoutingError('thin paused caller canonical status mismatch')
+            if 'research_baseline_authorizations' not in owner:
+                raise RoutingError('thin paused caller canonical authorization missing')
+            proof['research_baseline_authorizations'] = owner['research_baseline_authorizations']
         if any(k in metadata and metadata[k] != v for k,v in proof.items()):
             raise RoutingError('thin terminal CLI conflicting current transport proof')
         metadata = {**proof,**metadata}
