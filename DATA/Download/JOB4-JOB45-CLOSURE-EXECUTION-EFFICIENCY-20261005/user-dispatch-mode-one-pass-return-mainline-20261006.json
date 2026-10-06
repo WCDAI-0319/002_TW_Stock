@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "kind": "USER_EXPLICIT_DISPATCH_MODE_AND_ONE_PASS_RETURN_TO_MAINLINE",
+  "task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+  "current_input_blob": "11a9d73bd127a318199c5412848a410c2a8c3033",
+  "original_lock_commit": "f23983b03b58ac417c6e35815ec7c3b295f8706d",
+  "current_dispatch_head": "c0390203c527f198aafa2cce4a25ac962add51f7",
+  "observed_main_head": "806087fc72b77738c727e9a683b765f18092a8fb",
+  "user_authority": {
+    "source": "DIRECT_USER_MESSAGES",
+    "original_user_messages": [
+      "Go next. 不再要這樣一個一個修 很累 一次修完 我要回主線了",
+      "請用派工模式 不准gpt 修 github"
+    ]
+  },
+  "role_boundary": {
+    "gpt": "COORDINATOR_DISPATCH_ONLY",
+    "codex": "SOLE_REPO_EXECUTOR",
+    "gpt_main_repo_mutation_forbidden": true,
+    "gpt_may_publish_control_plane_dispatch": true
+  },
+  "gpt_direct_commits_requiring_codex_audit": [
+    {
+      "sha": "d80da053e6cb7bb7f4366ff573848cc1c80044cb",
+      "message": "repair sealed runtime review carrier dependency recovery",
+      "files": [
+        "tools/execution_planner.py",
+        "tests/test_workflow_skill_integration_v2.py"
+      ]
+    },
+    {
+      "sha": "806087fc72b77738c727e9a683b765f18092a8fb",
+      "message": "make blocked terminal sparse recovery self-contained",
+      "files": [
+        "tools/execution_planner.py",
+        "tools/skill_router.py",
+        "tests/test_workflow_skill_integration_v2.py"
+      ]
+    }
+  ],
+  "codex_required_sequence": [
+    "Audit the two GPT-direct main commits first. Retain only changes that are technically correct, in-authority, and regression-safe; otherwise revert or supersede them. Do not preserve them merely because they exist.",
+    "Under the already-consumed BLOCKED terminal closure umbrella, finish all remaining terminal-only root-cause repairs in one pass. Do not open a new per-blocker grant. Use diagnose -> patch -> focused tests -> exact-main CI until PASS unless a hard boundary is crossed.",
+    "Publish matching BLOCKED ACK and retire the consumed task transport. Job4.5 remains scientifically paused at Plan V62 until governance repair completes.",
+    "Then execute GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006 as one governance repair task: Planner materiality/aggregation, branch/review budget, actual work-unit L1/L2/L3/L4 routing, real Jev activation/smoke/checkpoint when credential is safely available, deterministic fallback, and Job4.5-like end-to-end regression proving materially fewer units/reviews/waves without weakening terminal verification.",
+    "After governance COMPLETE + exact CI/ACK, resume the paused Job4.5 checkpoint from Plan V62 and finish only the four unfinished held-robustness units plus lawful downstream R6/R7 completion work. Reuse all accepted science/evidence; no broad replay.",
+    "Continue automatically within Job4.5 until JOB_OBJECTIVE_SATISFIED, evidence-backed exhaustion, reserved user decision, genuine external dependency, or unrepairable governance/source conflict. Stop at the Job4.5 -> Job5 user gate; do not open Job5, Freeze, production, Job6, or 2026."
+  ],
+  "interaction_analysis_required": [
+    "Do not fix Planner over-decomposition, runtime routing, Jev, and terminal recovery independently only; test their interactions in one end-to-end Job4.5-like fixture.",
+    "Specifically verify that batching does not weaken invalidation, lower runtime routing does not bypass semantic-risk escalation, Jev advisory fallback cannot grant authority, and terminal sparse recovery remains strict for current/live sources while tolerating sealed historical runtime provenance and unfinished future effects."
+  ],
+  "no_additional_user_decision_required_for": [
+    "terminal-only repair under the existing closure umbrella",
+    "GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006 execution after current transport retirement",
+    "resume of the already-paused Job4.5 Plan V62 after governance COMPLETE/ACK"
+  ],
+  "still_reserved": [
+    "scientific/model semantic change outside existing Job4.5 authority",
+    "material return degradation promotion",
+    "primary KPI change",
+    "hard guard relaxation",
+    "Freeze",
+    "production",
+    "Job5",
+    "Job6",
+    "2026 outcomes",
+    "history/ref rewrite",
+    "unique evidence deletion",
+    "new paid credential/access"
+  ]
+}
