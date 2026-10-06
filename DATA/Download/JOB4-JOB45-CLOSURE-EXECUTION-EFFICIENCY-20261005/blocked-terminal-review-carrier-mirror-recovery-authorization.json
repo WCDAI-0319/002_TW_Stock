@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "kind": "USER_EXPLICIT_SAME_LOCK_BLOCKED_TERMINAL_REVIEW_CARRIER_MIRROR_RECOVERY",
+  "authorization_id": "JOB4_JOB45_BLOCKED_TERMINAL_REVIEW_CARRIER_MIRROR_RECOVERY_20261006",
+  "task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+  "current_input_blob": "11a9d73bd127a318199c5412848a410c2a8c3033",
+  "original_lock_commit": "f23983b03b58ac417c6e35815ec7c3b295f8706d",
+  "prior_main": "3c34ff8315a31ea2eea2c889948499562cef71fc",
+  "pause_plan_version": 62,
+  "pause_plan_blob": "44928765a8eb977131f94b00394f8463683ce753",
+  "pause_plan_sha256": "5b8905b9aefd60443cdc308f01c9875690f0f403842eda8d39f80259838c0acb",
+  "expected_dispatch_head": "8c4fa09e5467e78de45876d1fdece1e399ab1d6e",
+  "executor_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+  "terminal_status": "BLOCKED",
+  "blocker_record": "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/sparse-recovery-review-carrier-blocker.json",
+  "predecessor_sparse_recovery_checkpoint": "3c34ff8315a31ea2eea2c889948499562cef71fc",
+  "predecessor_sparse_recovery_grant": "DATA/Download/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/blocked-terminal-sparse-recovery-repair-authorization.json",
+  "allowed_source_pin_set": [
+    {
+      "path": "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor-model.json",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "0654071cc6797381317a7228b1d68240c304002c4bac8160d64405cb44b8a0b3"
+    },
+    {
+      "path": "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor.formation.json",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "7707509cbd67f511e3aff012a8a86ec7b9844002a3dcb0701504f8ee33e3f744"
+    },
+    {
+      "path": "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "b9a1e8ec598e7740aea2bd9aa84d372aad9e8ec2a91b8e0b40c3acec755b03aa2"
+    },
+    {
+      "path": "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-cost-definition.json",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "62040131903b849be3f631462b1f00d2998177d356b398205ba7b46541612d6c"
+    },
+    {
+      "path": "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-direct-removal-definition.json",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "c1655ea175f2394b4dbaf6c88fe728753527269b227acd9475b6217791ff1587"
+    },
+    {
+      "path": "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-cost-definition.json",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "1a9930fdb2f1ec335086591011be0d75d277d05624bb5fce73e9d149650d3935"
+    },
+    {
+      "path": "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-batch-removal-definition.json",
+      "hash_mode": "RAW_BYTES",
+      "sha256": "32644131a740200f870b2b52835258e5ea101ff67857ee091c917ff800b90f21"
+    },
+    {
+      "path": "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/preserved-seven-source-pins.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "e6c8ecf220342c9b80732fad298935ba43fe79b1306849eb5811484604410e10"
+    },
+    {
+      "path": "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/actual-failed-cutover.log",
+      "hash_mode": "UTF8_LF",
+      "sha256": "9f71e82962f1f1b402cbe1f702f89c5f58503902b527d2a40a3430e9752d9922"
+    },
+    {
+      "path": "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/original-plan-v42.json",
+      "hash_mode": "UTF8_LF",
+      "sha256": "f94a0325869f39251ff3095d83dc6a89163cb190d314e0c3e5fcdf726d99ff9a"
+    }
+  ],
+  "exact_selection_contract": {
+    "selected_pin_count": 1,
+    "required_reference_sites": [
+      "actual_independent_reviews",
+      "actual_independent_review_history"
+    ],
+    "require_same_task_terminal_package": true,
+    "require_prior_done_unit": "A_R5_MODEL_SLIM_REPAIR_PROOF",
+    "require_prior_done_review": true,
+    "require_no_fresh_review": true,
+    "require_exact_hash_match": true,
+    "require_exact_size_match": true,
+    "require_single_unique_mirror_location": true,
+    "mirror_location_must_be_existing_local_preserved_carrier": true,
+    "mirror_must_not_be_newly_generated": true,
+    "mirror_must_not_be_promoted_to_canonical_evidence": true
+  },
+  "one_time_bounded_repair": {
+    "authorized": true,
+    "max_consumptions": 1,
+    "allowed_main_paths": [
+      "tools/execution_planner.py",
+      "tests/test_execution_planner.py",
+      "tests/test_workflow_skill_integration_v2.py"
+    ],
+    "required_semantics": [
+      "Use the blocker record only to identify exactly one source pin from allowed_source_pin_set that is also referenced by unchanged actual_independent_reviews and actual_independent_review_history.",
+      "At consumption, seal an exact mirror mapping with source_runtime_path, mirror_path, hash_mode, sha256 and byte_size. The source and mirror must hash identically under the declared mode and have identical byte size.",
+      "The mirror must already exist before this grant is consumed and must be a preserved task-local carrier. Do not create, reconstruct, regenerate or edit the mirror.",
+      "The recovery verifier may treat only that exact selected source pin as a sealed DONE review carrier at the two named review-history reference sites. It remains historical provenance, not current source availability and not a fresh PASS.",
+      "All other runtime pins, current scientific sources, DONE unit reads, MODEL snapshots, terminal owners and COMPLETE behavior remain strict and unchanged.",
+      "If the blocker identifies zero or more than one candidate mirror, if hashes/sizes differ, or if the path is outside the task-local preserved carrier area, STOP without main mutation.",
+      "Add positive and negative regressions covering exact one-pin mirror, wrong hash, wrong size, second mirror ambiguity, foreign task/path, new mirror creation, review-site mismatch and COMPLETE bypass.",
+      "After source repair, rerun actual prepare-ci / exact-main CI. Do not run any scientific unit or independent review."
+    ],
+    "forbidden": [
+      "Any Job4.5 replay/research/review rerun",
+      "R5/R6/R7 continuation",
+      "Plan v62 amendment or new unit",
+      "Any Candidate/model/baseline adoption",
+      "Creating or copying new scientific evidence into canonical paths",
+      "Treating the mirror as new accepted evidence",
+      "Broad runtime-path ignore or wildcard mirror recovery",
+      "Job4.5 COMPLETE",
+      "Job5/Job6/2026/Freeze/production authority",
+      "Second acquisition preflight, retry reset, new task lock",
+      "History/ref rewrite or evidence deletion"
+    ]
+  },
+  "continuation": {
+    "same_task": true,
+    "same_lock": true,
+    "same_writer": true,
+    "no_second_preflight": true,
+    "no_retry_reset": true,
+    "terminalize_blocked_only": true
+  },
+  "completion_sequence": [
+    "Consume this grant once only after the exact one-pin/one-mirror mapping is sealed.",
+    "Apply only the verifier/test repair needed for that exact mapping.",
+    "Preserve plan v62 and all scientific bytes.",
+    "Rerun exact-main CI.",
+    "If CI passes, publish matching BLOCKED ACK and retire transport.",
+    "Only after ACK/retirement may GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006 be published READY."
+  ],
+  "consumption": {
+    "count": 0
+  }
+}
