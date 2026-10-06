@@ -3588,14 +3588,17 @@ def _blocked_superseded_component_pins(plan, manifest):
         for i,pin in enumerate(evidence):
             path=path_guard(pin['path']);before={k:v for k,v in pin.items() if k!='path'}
             after=current['result']['source_bindings'][path]
+            raw_effect=producer['material_effects'].get(path)
             if (set(before)!={'hash_mode','sha256'} or before['hash_mode']!='UTF8_LF'
                     or not isinstance(before['sha256'],str) or not re.fullmatch('[a-f0-9]{64}',before['sha256'])
                     or old['result']['source_bindings'].get(path)!=before
                     or after!=producer['material_text_identities'].get(path)
-                    or after!={'hash_mode':'UTF8_LF','sha256':producer['material_effects'].get(path)}):
+                    or set(after)!={'hash_mode','sha256'} or after['hash_mode']!='UTF8_LF'
+                    or not isinstance(after['sha256'],str) or not re.fullmatch('[a-f0-9]{64}',after['sha256'])
+                    or not isinstance(raw_effect,str) or not re.fullmatch('[a-f0-9]{64}',raw_effect)):
                 raise PlanError('blocked sparse recovery superseded component binding mismatch')
-            if before!=after:superseded[('r4_source_model_component_verification','evidence',i)]=(pin,after)
-        if {pin['path'] for pin,_ in superseded.values()}!=paths:
+            if before!=after:superseded[('r4_source_model_component_verification','evidence',i)]=(pin,after,raw_effect)
+        if {pin['path'] for pin,_,_ in superseded.values()}!=paths:
             raise PlanError('blocked sparse recovery superseded component scope mismatch')
         return superseded
     except (KeyError,TypeError,AttributeError) as error:
@@ -3955,9 +3958,10 @@ def committed_dependency_paths(root, plan, metadata, entries, selected, *, termi
     def references(value, *, owner, model=False, slot=None, record_task=None, slot_item=False,
                    candidate_commit=None, historical_source=False, provenance_owner=False, pointer=(), declarations=False, checker_review=False):
         if owner==terminal_owner and pointer in superseded:
-            before,current=superseded[pointer]
+            before,current,raw_effect=superseded[pointer]
             if value!=before:raise PlanError('blocked sparse recovery superseded observation changed')
             add_binding(before['path'],current['sha256'],current['hash_mode'],owner=owner)
+            add_binding(before['path'],raw_effect,'RAW_BYTES',owner=owner)
             return  # Historical observation only; current DONE bytes still must match.
         if (control_bindings and owner==terminal_owner and len(pointer)==7
                 and pointer[:3]==('execution_plan','ledger','units')

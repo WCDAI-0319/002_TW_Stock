@@ -569,7 +569,10 @@ class BlockedSparseDependencyRecoveryTests(unittest.TestCase):
         plan,manifest=self.component_history_fixture();before=copy.deepcopy(manifest)
         pins=ep._blocked_superseded_component_pins(plan,manifest)
         self.assertEqual(len(pins),3);self.assertEqual(manifest,before)
-        self.assertTrue(all(old['sha256']=='a'*64 and current['sha256']=='b'*64 for old,current in pins.values()))
+        self.assertTrue(all(old['sha256']=='a'*64 and current['sha256']=='b'*64 for old,current,_ in pins.values()))
+        plan['ledger']['units']['R4_BUILD_PORTFOLIO_BATCH']['material_effects'][
+            'RESULTS/'+self.metadata['task_id']+'/r4-portfolio-batch-definition.json']='c'*64
+        self.assertEqual(len(ep._blocked_superseded_component_pins(plan,manifest)),3)
 
     def test_superseded_component_drift_unaccepted_or_wrong_current_binding_fail(self):
         from tools import execution_planner as ep
@@ -589,12 +592,15 @@ class BlockedSparseDependencyRecoveryTests(unittest.TestCase):
         owner='RESULTS/'+self.metadata['task_id']+'.json'
         def save():self.save(owner,json.dumps(self.manifest).encode());self.commit_owner()
         save()
-        with patch.object(ep,'_blocked_superseded_component_pins',return_value={
-                ('r4_source_model_component_verification','evidence',0):(old,current)}):
+        projection={('r4_source_model_component_verification','evidence',0):(old,current,current['sha256'])}
+        with patch.object(ep,'_blocked_superseded_component_pins',return_value=projection):
             self.assertIn('DATA/live.csv',self.dependencies())
             self.manifest['fresh_current_source']=old;save()
             with self.assertRaises(ep.PlanError):self.dependencies()
             self.manifest.pop('fresh_current_source');save()
+            projection[('r4_source_model_component_verification','evidence',0)]=(old,current,'c'*64)
+            with self.assertRaises(ep.PlanError):self.dependencies()
+            projection[('r4_source_model_component_verification','evidence',0)]=(old,current,current['sha256'])
             self.save('DATA/live.csv',b'drift\n');self.commit_owner()
             with self.assertRaises(ep.PlanError):self.dependencies()
 
