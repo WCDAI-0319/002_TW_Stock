@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: PENDING
-executor_note: BLOCKED_TERMINAL_THIN_CALLER_SCOPE_NOT_PROJECTED; canonical scope PASS but exact thin terminal CLI fails; both repair grants consumed once and sealed at edf04317; needs separately published same-lock successor repair authority; preserve USER_PAUSE_PLAN_V62 and all science; no research authorized
+executor_status: ACTIVE
+executor_note: USER_AUTHORIZED_BLOCKED_TERMINAL_THIN_CALLER_REPAIR_ONLY: preserve plan v62 and science; repair Validation Skill CLI/caller projection to canonical BLOCKED scope; then terminalize BLOCKED
 executor_checkpoint: USER_PAUSE_PLAN_V62
 task_id: JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005
 task_class: research
@@ -76,3 +76,9 @@ blocked_terminal_lineage_repair_grant_publication_commit: 22d9ff478749d2f51baba1
 blocked_terminal_lineage_repair_consumption_parent: f3900a4b96c69d2d38c74dec66559e9339925b67
 blocked_terminal_lineage_repair_original_authorization_blob: c223c0b177452eb0e902e0b601ddd8dc44dd8476
 blocked_terminal_lineage_repair_checkpoint: edf043173bb7d8a993cea0d6f81dc6b0b40204e3
+blocked_terminal_thin_caller_repair_grant: DATA/Download/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/blocked-terminal-thin-caller-repair-authorization.json
+blocked_terminal_thin_caller_repair_grant_blob: 098e44b6476be79d674ceb4d4f4a7b9608655d36
+blocked_terminal_thin_caller_repair_authorization_id: JOB4_JOB45_BLOCKED_TERMINAL_THIN_CALLER_REPAIR_20261006
+blocked_terminal_thin_caller_repair_grant_consumed: false
+blocked_terminal_thin_caller_repair_prior_main: edf043173bb7d8a993cea0d6f81dc6b0b40204e3
+blocked_terminal_thin_caller_repair_grant_publication_commit: e02a31e1e09cb4419e0a390e678df5f3bc189ff2
