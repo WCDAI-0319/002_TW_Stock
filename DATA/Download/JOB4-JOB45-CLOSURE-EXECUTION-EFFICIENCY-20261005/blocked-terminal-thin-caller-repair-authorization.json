@@ -9,7 +9,7 @@
   "pause_plan_blob": "44928765a8eb977131f94b00394f8463683ce753",
   "pause_plan_sha256": "5b8905b9aefd60443cdc308f01c9875690f0f403842eda8d39f80259838c0acb",
   "prior_main": "edf043173bb7d8a993cea0d6f81dc6b0b40204e3",
-  "expected_dispatch_head": "8ca6ddf90f163bedbfc209258e239b550a945503",
+  "expected_dispatch_head": "84edb4c49e1dd422033be1e0a8bd25004262544a",
   "executor_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
   "blocked_status_required": true,
   "predecessor_repairs": {
@@ -32,8 +32,10 @@
     "allowed_main_paths": [
       "tools/model_version_audit.py",
       "tools/skill_router.py",
+      "tools/execution_planner.py",
       "tests/test_model_version_audit.py",
-      "tests/test_workflow_skill_integration_v2.py"
+      "tests/test_workflow_skill_integration_v2.py",
+      "tests/test_execution_planner.py"
     ],
     "required_semantics": [
       "Repair only the terminal CLI/caller projection so the actual Validation Skill terminal command consumes the same canonical root-aware BLOCKED/FAILED task scope already accepted by model_lifecycle_audit. Do not redefine lifecycle baseline semantics.",
@@ -76,5 +78,7 @@
   ],
   "consumption": {
     "count": 0
-  }
+  },
+  "revision": 2,
+  "supersedes_unconsumed_blob": "098e44b6476be79d674ceb4d4f4a7b9608655d36"
 }
