@@ -9,7 +9,7 @@
   "pause_plan_version": 62,
   "pause_plan_blob": "44928765a8eb977131f94b00394f8463683ce753",
   "pause_plan_sha256": "5b8905b9aefd60443cdc308f01c9875690f0f403842eda8d39f80259838c0acb",
-  "expected_dispatch_head": "8c4fa09e5467e78de45876d1fdece1e399ab1d6e",
+  "expected_dispatch_head": "c3872c30a2d7894a4d12a244e96be353b628a620",
   "executor_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
   "terminal_status": "BLOCKED",
   "blocker_record": "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/sparse-recovery-review-carrier-blocker.json",
@@ -69,6 +69,10 @@
   ],
   "exact_selection_contract": {
     "selected_pin_count": 1,
+    "selected_source_runtime_path": "tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-model-slim-before-repair/RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-serious-survivor.formation.json",
+    "selected_hash_mode": "RAW_BYTES",
+    "selected_sha256": "7707509cbd67f511e3aff012a8a86ec7b9844002a3dcb0701504f8ee33e3f744",
+    "selected_byte_size": 6630,
     "required_reference_sites": [
       "actual_independent_reviews",
       "actual_independent_review_history"
@@ -79,10 +83,11 @@
     "require_no_fresh_review": true,
     "require_exact_hash_match": true,
     "require_exact_size_match": true,
-    "require_single_unique_mirror_location": true,
-    "mirror_location_must_be_existing_local_preserved_carrier": true,
-    "mirror_must_not_be_newly_generated": true,
-    "mirror_must_not_be_promoted_to_canonical_evidence": true
+    "require_source_exists_at_consumption": true,
+    "require_no_mirror": true,
+    "treat_as_historical_provenance_reference_only": true,
+    "prohibit_current_source_availability_inference": true,
+    "prohibit_fresh_pass_inference": true
   },
   "one_time_bounded_repair": {
     "authorized": true,
@@ -93,13 +98,13 @@
       "tests/test_workflow_skill_integration_v2.py"
     ],
     "required_semantics": [
-      "Use the blocker record only to identify exactly one source pin from allowed_source_pin_set that is also referenced by unchanged actual_independent_reviews and actual_independent_review_history.",
-      "At consumption, seal an exact mirror mapping with source_runtime_path, mirror_path, hash_mode, sha256 and byte_size. The source and mirror must hash identically under the declared mode and have identical byte size.",
-      "The mirror must already exist before this grant is consumed and must be a preserved task-local carrier. Do not create, reconstruct, regenerate or edit the mirror.",
-      "The recovery verifier may treat only that exact selected source pin as a sealed DONE review carrier at the two named review-history reference sites. It remains historical provenance, not current source availability and not a fresh PASS.",
+      "Use only the exact selected runtime pin declared in exact_selection_contract; no mirror search, copy, reconstruction or new evidence is permitted.",
+      "At consumption, verify the existing local source path is a regular non-symlink file with RAW_BYTES sha256 7707509cbd67f511e3aff012a8a86ec7b9844002a3dcb0701504f8ee33e3f744 and byte_size 6630, and seal that observation into the one-use receipt.",
+      "Verify the same exact pin is already bound by the DONE A_R5_MODEL_SLIM_REPAIR_PROOF ledger output and is referenced only as unchanged historical provenance at actual_independent_reviews and actual_independent_review_history in the same terminal package.",
+      "The recovery verifier may suppress materialization only for this exact source pin at those two exact review-history sites. It remains historical provenance, not current source availability, not canonical evidence, and not a fresh review/PASS.",
       "All other runtime pins, current scientific sources, DONE unit reads, MODEL snapshots, terminal owners and COMPLETE behavior remain strict and unchanged.",
-      "If the blocker identifies zero or more than one candidate mirror, if hashes/sizes differ, or if the path is outside the task-local preserved carrier area, STOP without main mutation.",
-      "Add positive and negative regressions covering exact one-pin mirror, wrong hash, wrong size, second mirror ambiguity, foreign task/path, new mirror creation, review-site mismatch and COMPLETE bypass.",
+      "If either named reference site is missing, changed, foreign, duplicated incompatibly, or binds a different hash/path; if local source hash/size differs; or if any additional reference site attempts the exemption, STOP without main mutation.",
+      "Add positive and negative regressions covering exact two-site sealed reference, wrong hash, wrong size, missing/third reference site, foreign task/path, current-source use, fresh-review inference and COMPLETE bypass.",
       "After source repair, rerun actual prepare-ci / exact-main CI. Do not run any scientific unit or independent review."
     ],
     "forbidden": [
@@ -107,9 +112,9 @@
       "R5/R6/R7 continuation",
       "Plan v62 amendment or new unit",
       "Any Candidate/model/baseline adoption",
-      "Creating or copying new scientific evidence into canonical paths",
-      "Treating the mirror as new accepted evidence",
-      "Broad runtime-path ignore or wildcard mirror recovery",
+      "Creating, copying, reconstructing or mirroring the runtime carrier",
+      "Promoting the runtime carrier to canonical evidence",
+      "Broad runtime-path ignore or wildcard recovery",
       "Job4.5 COMPLETE",
       "Job5/Job6/2026/Freeze/production authority",
       "Second acquisition preflight, retry reset, new task lock",
@@ -125,14 +130,16 @@
     "terminalize_blocked_only": true
   },
   "completion_sequence": [
-    "Consume this grant once only after the exact one-pin/one-mirror mapping is sealed.",
-    "Apply only the verifier/test repair needed for that exact mapping.",
-    "Preserve plan v62 and all scientific bytes.",
+    "Consume this revised grant once only after exact local source hash/size and exact two-site historical-reference bindings pass.",
+    "Apply only the verifier/test repair needed for this exact historical provenance reference.",
+    "Preserve plan v62 and all scientific bytes; create no mirror.",
     "Rerun exact-main CI.",
     "If CI passes, publish matching BLOCKED ACK and retire transport.",
     "Only after ACK/retirement may GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006 be published READY."
   ],
   "consumption": {
     "count": 0
-  }
+  },
+  "revision": 2,
+  "supersedes_unconsumed_blob": "873b222f3bc4cf8d1b7f00468046969dd2d2551e"
 }
