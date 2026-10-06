@@ -3472,10 +3472,11 @@ def _verify_package_structure(root, manifest, metadata):
     pause_package = manifest
     # Router selection projects a reference-only RUNNING view of the same frozen
     # ledger. It may consume the verified terminal owner, never invent a pause.
-    if 'user_pause_blocked' not in manifest and metadata.get('terminal_status') in {'BLOCKED','FAILED'}:
+    terminal_status = metadata.get('terminal_status', metadata.get('status'))
+    if 'user_pause_blocked' not in manifest and terminal_status in {'BLOCKED','FAILED'}:
         pointer = load_task_manifest(Path(root)/'CENTRAL/ACTIVE_JOB_CONTRACT.json')
         candidate = load_task_manifest(Path(root)/pointer['terminal_manifest'])
-        if (pointer.get('status') != metadata['terminal_status'] or candidate.get('status') != pointer['status']
+        if (pointer.get('status') != terminal_status or candidate.get('status') != pointer['status']
                 or candidate.get('task_id') != manifest.get('task_id')
                 or candidate.get('authorized_input_blob') != manifest.get('authorized_input_blob')):
             raise PlanError('user pause terminal projection owner mismatch')

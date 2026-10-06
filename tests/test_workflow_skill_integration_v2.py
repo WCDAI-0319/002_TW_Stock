@@ -1506,6 +1506,35 @@ class RunningCheckpointCITests(unittest.TestCase):
 if __name__ == "__main__":
     unittest.main()
 class ThinPausedCallerProjectionTests(unittest.TestCase):
+    def test_canonical_blocked_status_selects_exact_pause_owner_without_cli_status(self):
+        from tools import execution_planner as ep
+        with tempfile.TemporaryDirectory() as scratch:
+            root=Path(scratch);(root/'CENTRAL').mkdir();(root/'RESULTS').mkdir()
+            md={'task_id':'T','input_blob':'a'*40,'execution_plan_blob':'b'*40,'status':'BLOCKED'}
+            projection={'task_id':'T','status':'RUNNING','authorized_input_blob':'a'*40,
+                        'current_execution_plan_reference':{}}
+            owner={'task_id':'T','status':'BLOCKED','authorized_input_blob':'a'*40,'user_pause_blocked':{'exact':'owner'}}
+            pointer={'status':'BLOCKED','terminal_manifest':'RESULTS/T.json'}
+            (root/'CENTRAL/ACTIVE_JOB_CONTRACT.json').write_text(json.dumps(pointer))
+            (root/'RESULTS/T.json').write_text(json.dumps(owner))
+            def pause(_root,actual,metadata,plan):
+                self.assertEqual(owner,actual)
+                raise ep.PlanError('exact pause owner selected')
+            with patch.object(ep,'resolve_task_plan',return_value={}), \
+                 patch.object(ep,'compiled_metadata',return_value={}), \
+                 patch.object(ep,'verify_user_pause_blocked',side_effect=pause) as proof, \
+                 patch.object(ep,'verify_derived_plan',side_effect=ep.PlanError('frozen predecessors missing')):
+                with self.assertRaisesRegex(ep.PlanError,'exact pause owner selected'):
+                    ep._verify_package_structure(root,projection,md)
+                proof.assert_called_once()
+                proof.reset_mock()
+                with self.assertRaisesRegex(ep.PlanError,'projection owner mismatch'):
+                    ep._verify_package_structure(root,projection,{**md,'terminal_status':'FAILED'})
+                proof.assert_not_called()
+                with self.assertRaisesRegex(ep.PlanError,'frozen predecessors missing'):
+                    ep._verify_package_structure(root,projection,{**md,'status':'COMPLETE'})
+                proof.assert_not_called()
+
     def test_thin_caller_preserves_canonical_row_and_rejects_conflict(self):
         from tools import skill_router,execution_planner
         with tempfile.TemporaryDirectory() as scratch:
