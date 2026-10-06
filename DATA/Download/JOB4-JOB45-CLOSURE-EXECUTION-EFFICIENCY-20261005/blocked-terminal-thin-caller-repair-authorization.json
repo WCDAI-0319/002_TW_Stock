@@ -91,5 +91,26 @@
     "original_authorization_blob": "79c1ec9d911e0c9967879f2cd5cf3e9bde1725d1"
   },
   "revision": 2,
-  "supersedes_unconsumed_blob": "098e44b6476be79d674ceb4d4f4a7b9608655d36"
+  "supersedes_unconsumed_blob": "098e44b6476be79d674ceb4d4f4a7b9608655d36",
+  "completion": {
+    "changed_main_paths": [
+      "tools/model_version_audit.py",
+      "tools/skill_router.py",
+      "tools/execution_planner.py",
+      "tests/test_model_version_audit.py",
+      "tests/test_workflow_skill_integration_v2.py",
+      "tests/test_execution_planner.py"
+    ],
+    "actual_targeted_tests": 20,
+    "source_after_git_blobs": {
+      "tools/model_version_audit.py": "d65417863be2a255d9dd8290d538532ade3cddbd",
+      "tools/skill_router.py": "7e94cae92d86f59fbc98c66e4f60c211b4ec63de",
+      "tests/test_workflow_skill_integration_v2.py": "018738ccea6e3a458c9b83f9155d24784d7661ee",
+      "tests/test_model_version_audit.py": "785aae2791ac286d960661b87650647571737fed",
+      "tools/execution_planner.py": "cc83512ddf4ddf04cfbfefc9b02b716b69c6192f",
+      "tests/test_execution_planner.py": "881a35e971ff6c280440a3796321eebe64a41d12"
+    },
+    "focused_tests_exit_code": 0,
+    "main_checkpoint": "fda88d56de6f3befd41d18d94c9bbc2ea95c9bc2"
+  }
 }
