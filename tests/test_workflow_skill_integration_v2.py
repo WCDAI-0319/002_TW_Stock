@@ -322,7 +322,8 @@ class BlockedSparseDependencyRecoveryTests(unittest.TestCase):
         # Authority lineage is exercised separately with real Git grants. This
         # seam isolates dependency origins, not the recovery implementation.
         with patch.object(ep, 'verify_user_pause_blocked', return_value={
-                'sparse_recovery_authorization': self.authorization}):
+                'sparse_recovery_authorization': self.authorization,
+                'closure_umbrella_authorization': getattr(self, 'umbrella', None)}):
             return ep.committed_dependency_paths(self.root, self.plan, self.metadata,
                 entries, self.plan['skills'], terminal_manifest=self.manifest)
 
@@ -447,6 +448,66 @@ class BlockedSparseDependencyRecoveryTests(unittest.TestCase):
         pin=row['required_live_counterparts'][0];self.save(pin['path'],b'drift\n');self.commit_owner()
         with self.assertRaises(ep.PlanError):self.dependencies()
         row['allowed_historical_runtime_bindings'].pop()
+        with self.assertRaises(ep.PlanError):self.dependencies()
+
+    def add_sealed_review_regions(self):
+        from tools import execution_planner as ep
+        self.add_historical_reads()
+        self.plan['units'][0]['reads'].append('RESULTS/'+self.metadata['task_id']+'.json');ep._seal(self.plan)
+        self.manifest['execution_plan']=copy.deepcopy(self.plan)
+        uid='A_R5_MODEL_SLIM_REPAIR_PROOF';result=copy.deepcopy(self.plan['ledger']['units'][uid]['outputs']['result'])
+        native={'task_id':self.metadata['task_id'],'unit_id':uid,'state':'DONE','result':result}
+        self.manifest['actual_independent_reviews']={uid:{'actual_native_report':copy.deepcopy(native)}}
+        previous=copy.deepcopy(native);previous['result']['prior_observation']='sealed earlier review, not current result'
+        self.manifest['actual_independent_review_history']={uid:[{'actual_native_report':previous}]}
+        self.umbrella={'exact_historical_review_rule':{'unit_id':uid,'pin_count':10,
+            'allowed_regions':['execution_plan ledger output','actual_independent_reviews','actual_independent_review_history']}}
+        self.save('RESULTS/'+self.metadata['task_id']+'.json',json.dumps(self.manifest).encode());self.commit_owner()
+
+    def test_umbrella_recovers_exact_ten_pins_in_both_sealed_review_regions(self):
+        self.add_sealed_review_regions();before=copy.deepcopy(self.manifest)
+        paths=self.dependencies()
+        self.assertFalse(any(p.startswith('tools/.runtime/') for p in paths))
+        self.assertEqual(before,self.manifest)
+        self.assertTrue(all((self.root/r['path']).exists() for r in self.authorization['exact_done_read_recovery']['historical_runtime']['required_live_counterparts']))
+
+    def test_review_regions_need_umbrella_and_exact_both_sites(self):
+        from tools import execution_planner as ep
+        self.add_sealed_review_regions();grant=self.umbrella;self.umbrella=None
+        with self.assertRaises(ep.PlanError):self.dependencies()
+        self.umbrella=grant;self.manifest['actual_independent_review_history'].clear()
+        self.save('RESULTS/'+self.metadata['task_id']+'.json',json.dumps(self.manifest).encode());self.commit_owner()
+        with self.assertRaises(ep.PlanError):self.dependencies()
+
+    def test_review_region_pin_hash_and_foreign_native_identity_fail(self):
+        from tools import execution_planner as ep
+        self.add_sealed_review_regions();uid='A_R5_MODEL_SLIM_REPAIR_PROOF'
+        report=self.manifest['actual_independent_review_history'][uid][0]['actual_native_report'];original=copy.deepcopy(report)
+        pin=next(p for p in report['result']['source_bindings'] if p.startswith('tools/.runtime/'))
+        report['result']['source_bindings'][pin]['sha256']='a'*64
+        self.save('RESULTS/'+self.metadata['task_id']+'.json',json.dumps(self.manifest).encode());self.commit_owner()
+        with self.assertRaises(ep.PlanError):self.dependencies()
+        report.clear();report.update(original);report['task_id']='FOREIGN'
+        self.save('RESULTS/'+self.metadata['task_id']+'.json',json.dumps(self.manifest).encode());self.commit_owner()
+        with self.assertRaises(ep.PlanError):self.dependencies()
+
+    def test_review_carriers_cannot_exempt_third_owner_or_fresh_check(self):
+        from tools import execution_planner as ep
+        self.add_sealed_review_regions();uid='A_R5_MODEL_SLIM_REPAIR_PROOF'
+        pin=self.authorization['exact_done_read_recovery']['historical_runtime']['allowed_historical_runtime_bindings'][0]
+        self.manifest['fresh_current_review']={'source_bindings':{pin['path']:{k:v for k,v in pin.items() if k!='path'}}}
+        self.save('RESULTS/'+self.metadata['task_id']+'.json',json.dumps(self.manifest).encode());self.commit_owner()
+        with self.assertRaises(ep.PlanError):self.dependencies()
+        self.manifest.pop('fresh_current_review');self.plan['checks'][0]['inputs'].append(pin['path']);ep._seal(self.plan)
+        self.save('RESULTS/'+self.metadata['task_id']+'.json',json.dumps(self.manifest).encode());self.commit_owner()
+        with self.assertRaises(ep.PlanError):self.dependencies()
+
+    def test_umbrella_keeps_complete_and_live_counterpart_strict(self):
+        from tools import execution_planner as ep
+        self.add_sealed_review_regions();self.manifest['status']='COMPLETE'
+        with self.assertRaises(ep.PlanError):self.dependencies()
+        self.manifest['status']='BLOCKED';pin=self.authorization['exact_done_read_recovery']['historical_runtime']['required_live_counterparts'][0]
+        self.save(pin['path'],b'drift');self.commit_owner()
         with self.assertRaises(ep.PlanError):self.dependencies()
 
     def test_actual_prepare_ci_keeps_done_dependencies_and_missing_formation_unmaterialized(self):

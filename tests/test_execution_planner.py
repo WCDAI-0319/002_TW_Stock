@@ -2606,6 +2606,62 @@ class UserPauseBlockedTerminalTests(unittest.TestCase):
             for p in self.paths|allowed|set(self.receipt['source_effect_inventory'])}
         self.save(self.manifest_path,self.manifest)
 
+    def add_closure_umbrella(self):
+        self.add_sparse_recovery_repair();base=self.receipt['sparse_recovery_repair']['source_repair_checkpoint']
+        path='DATA/Download/'+self.task+'/blocked-terminal-closure-umbrella-authorization.json'
+        self.git('checkout','--',self.manifest_path);self.git('checkout','--detach',self.receipt['sparse_recovery_repair']['completion_commit'])
+        self.state['executor_status']='PENDING';self.save_state();pending=self.commit('pending terminal umbrella')
+        allowed=['tools/execution_planner.py','tests/test_execution_planner.py','tests/test_workflow_skill_integration_v2.py']
+        grant={'schema_version':1,'kind':'USER_EXPLICIT_SAME_LOCK_BLOCKED_TERMINAL_CLOSURE_UMBRELLA',
+            'authorization_id':'ONE-CLOSURE-WINDOW','task_id':self.task,'input_blob':self.input,'original_lock_commit':self.lock,
+            'prior_main':base,'expected_dispatch_head':pending,'checkpoint':'USER_PAUSE_PLAN_V62',
+            'plan':{'version':self.plan['version'],'blob':self.plan_blob,'sha256':self.plan['plan_sha256']},
+            'repair_window':{'consume_once':True,'valid_until':'BLOCKED_ACK_AND_TRANSPORT_RETIREMENT',
+                'no_new_grant_for_terminal_only_blockers':True,'same_root_cause_max_retries':2},
+            'allowed_main_paths':allowed,'exact_historical_review_rule':{'unit_id':'A_R5_MODEL_SLIM_REPAIR_PROOF','pin_count':10,
+                'allowed_regions':['execution_plan ledger output','actual_independent_reviews','actual_independent_review_history']},
+            'consumption':{'count':0}}
+        self.save(path,grant);pub=self.commit('publish one terminal closure window');auth=self.git('rev-parse',pub+':'+path)
+        prefix='blocked_terminal_closure_umbrella_'
+        self.state.update(executor_status='ACTIVE');self.state.update({prefix+'grant_consumed':'false',prefix+'grant_blob':auth})
+        self.save_state();activation=self.commit('activate closure window')
+        claimed=copy.deepcopy(grant);claimed['consumption']={'count':1,'original_authorization_blob':auth,
+            'expected_dispatch_head':activation,'prior_main':base}
+        self.save(path,claimed);claimblob=self.git('hash-object',path)
+        self.state.update({prefix+'grant_consumed':'true',prefix+'grant_blob':claimblob,
+            prefix+'original_authorization_blob':auth,prefix+'consumption_parent':activation})
+        self.save_state();claim=self.commit('consume closure once');self.git('update-ref','refs/remotes/origin/gpt-dispatch',claim)
+        self.git('checkout','--detach',base)
+        self.write('tools/execution_planner.py','closure successor\n')
+        checkpoint=self.commit('closure source checkpoint')
+        self.receipt['closure_umbrella']={'grant_path':path,'grant_publication_commit':pub,'original_authorization_blob':auth,
+            'grant_consumption_commit':claim,'consumed_grant_blob':claimblob,'prior_main':base,
+            'source_repair_checkpoint':checkpoint}
+        self.receipt['source_effect_inventory']['tools/execution_planner.py']={'hash_mode':'RAW_BYTES',
+            'sha256':hashlib.sha256((self.root/'tools/execution_planner.py').read_bytes()).hexdigest()}
+        self.save(self.manifest_path,self.manifest)
+
+    def test_closure_umbrella_allows_bounded_successor_without_reopening_plan(self):
+        self.add_closure_umbrella();before=copy.deepcopy(self.plan)
+        proof=self.verify();self.assertFalse(proof['scientific_acceptance'])
+        self.assertEqual('ONE-CLOSURE-WINDOW',proof['closure_umbrella_authorization']['authorization_id'])
+        self.assertEqual(before,self.manifest['execution_plan'])
+        self.write('MODEL/not-authorized.json','{}');self.commit('outside umbrella source scope')
+        with self.assertRaises(planner.PlanError):self.verify()
+
+    def test_closure_umbrella_count_reset_and_changed_frozen_source_fail(self):
+        self.add_closure_umbrella();self.verify()
+        proof=self.receipt['closure_umbrella'];checkpoint=proof['source_repair_checkpoint']
+        self.write('tools/execution_planner.py','uncommitted source drift')
+        with self.assertRaises(planner.PlanError):self.verify()
+        self.git('checkout','--','tools/execution_planner.py',self.manifest_path)
+        self.git('checkout','--detach',proof['grant_consumption_commit'])
+        grant=json.loads((self.root/proof['grant_path']).read_text());grant['consumption']['count']=0
+        self.save(proof['grant_path'],grant);reset=self.commit('illegal closure grant reset')
+        self.git('update-ref','refs/remotes/origin/gpt-dispatch',reset);self.git('checkout','--detach',checkpoint)
+        self.save(self.manifest_path,self.manifest)
+        with self.assertRaises(planner.PlanError):self.verify()
+
     def test_sparse_recovery_exact_one_use_successor_and_frozen_plan(self):
         self.add_sparse_recovery_repair()
         proof=self.verify()

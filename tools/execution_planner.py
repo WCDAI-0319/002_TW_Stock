@@ -2877,6 +2877,112 @@ def _verify_pause_sparse_repair(root, manifest, receipt, expected, plan, tail):
     return paths,checkpoint,after,before,grant
 
 
+def _verify_pause_closure_umbrella(root, manifest, receipt, expected, plan, tail, transport):
+    """Keep one exact consumed terminal-only repair window open through ACK."""
+    from functools import lru_cache
+    from tools.job_controller import _decision_json
+    proof=receipt['closure_umbrella'];task=expected['task_id']
+    path='DATA/Download/'+task+'/blocked-terminal-closure-umbrella-authorization.json'
+    @lru_cache(None)
+    def at(commit,relative):return _decision_json(_exact_object(root,commit,relative))
+    @lru_cache(None)
+    def state(commit):
+        return skill_router._parse_metadata('\n'.join(x for x in _exact_object(root,commit,'CENTRAL/CODEX_JOB_STATE.md').splitlines()
+            if re.match(r'^[a-z_0-9]+:',x)))
+    def parent(commit):
+        _exact_object(root,commit,'tools/execution_planner.py')
+        return re.findall(r'^parent ([a-f0-9]{40})$',_git(root,'cat-file','-p',commit).split('\n\n',1)[0],re.M)
+    def blob(commit,relative):
+        _exact_object(root,commit,relative);return _git(root,'rev-parse',commit+':'+relative)
+    pub=proof['grant_publication_commit'];claim=proof['grant_consumption_commit']
+    grant=at(pub,path);claimed=at(claim,path);record=claimed.get('consumption',{})
+    prior=grant.get('expected_dispatch_head');activation=record.get('expected_dispatch_head');base=grant.get('prior_main')
+    allowed=set(grant.get('allowed_main_paths',[]))
+    source_allow={'.github/workflows/governance.yml'}|{'tools/'+name for name in (
+        'execution_planner.py','skill_router.py','model_version_audit.py','model_lifecycle_audit.py',
+        'model_reference_audit.py','model_reference_ownership_audit.py','module_dependency_audit.py',
+        'execution_readiness.py','finalize_dispatch.ps1','job_controller.py','jev_checkpoints.py')}|{'tests/'+name for name in (
+        'test_execution_planner.py','test_workflow_skill_integration_v2.py','test_model_version_audit.py',
+        'test_model_reference_audit.py','test_model_reference_ownership_audit.py','test_execution_recovery_guards.py',
+        'test_terminal_workflow_reliability.py','test_skill_router_architecture_review.py','test_skill_routing_minimality.py','test_jev_checkpoints.py')}
+    if (proof.get('grant_path')!=path or grant.get('schema_version')!=1
+            or grant.get('kind')!='USER_EXPLICIT_SAME_LOCK_BLOCKED_TERMINAL_CLOSURE_UMBRELLA'
+            or not grant.get('authorization_id') or manifest.get('status')!='BLOCKED'
+            or grant.get('consumption')!={'count':0} or not allowed or allowed-source_allow
+            or len(allowed)!=len(grant['allowed_main_paths'])
+            or grant.get('repair_window')!={'consume_once':True,'valid_until':'BLOCKED_ACK_AND_TRANSPORT_RETIREMENT',
+                'no_new_grant_for_terminal_only_blockers':True,'same_root_cause_max_retries':2}
+            or any(grant.get(k)!=v for k,v in {'task_id':task,'input_blob':expected['input_blob'],
+                'original_lock_commit':expected['original_lock_commit'],'checkpoint':'USER_PAUSE_PLAN_V62'}.items())
+            or grant.get('plan')!={'version':plan['version'],'blob':expected['plan_blob'],'sha256':plan['plan_sha256']}
+            or base!=receipt['sparse_recovery_repair']['source_repair_checkpoint'] or proof.get('prior_main')!=base
+            or blob(pub,path)!=proof['original_authorization_blob'] or parent(pub)!=[prior]
+            or state(pub)!=state(prior) or set(_git(root,'diff','--name-only',prior,pub).splitlines())!={path}
+            or state(pub).get('executor_status')!='PENDING' or state(pub).get('executor_checkpoint')!='USER_PAUSE_PLAN_V62'
+            or parent(activation)!=[pub] or parent(claim)!=[activation] or claim not in tail
+            or state(activation).get('executor_status')!='ACTIVE'
+            or set(_git(root,'diff','--name-only',pub,activation).splitlines())!={'CENTRAL/CODEX_JOB_STATE.md'}
+            or set(_git(root,'diff','--name-only',activation,claim).splitlines())!={path,'CENTRAL/CODEX_JOB_STATE.md'}
+            or {k:v for k,v in claimed.items() if k!='consumption'}!={k:v for k,v in grant.items() if k!='consumption'}
+            or type(record.get('count')) is not int or record['count']!=1
+            or record.get('original_authorization_blob')!=proof['original_authorization_blob']
+            or record.get('prior_main')!=base or blob(claim,path)!=proof['consumed_grant_blob']):
+        raise PlanError('user pause closure umbrella exact one-use authority mismatch')
+    prefix='blocked_terminal_closure_umbrella_'
+    activation_keys={'executor_status','executor_note','executor_checkpoint','blocked_terminal_review_carrier_mirror_recovery_superseded_by'}
+    if ({k:v for k,v in state(pub).items() if k not in activation_keys and not k.startswith(prefix)}
+            !={k:v for k,v in state(activation).items() if k not in activation_keys and not k.startswith(prefix)}
+            or state(activation).get(prefix+'grant_consumed')!='false'
+            or state(activation).get(prefix+'grant_blob')!=proof['original_authorization_blob']):
+        raise PlanError('user pause closure umbrella activation altered authority')
+    claim_keys={prefix+'grant_blob',prefix+'grant_consumed',prefix+'original_authorization_blob',prefix+'consumption_parent'}
+    if ({k:v for k,v in state(claim).items() if k not in claim_keys}
+            !={k:v for k,v in state(activation).items() if k not in claim_keys}
+            or any(state(claim).get(k)!=v for k,v in {prefix+'grant_consumed':'true',
+                prefix+'grant_blob':proof['consumed_grant_blob'],prefix+'original_authorization_blob':proof['original_authorization_blob'],
+                prefix+'consumption_parent':activation}.items())):
+        raise PlanError('user pause closure umbrella claim state mismatch')
+    superseded=grant.get('supersedes_unconsumed')
+    if superseded:
+        if superseded!='DATA/Download/'+task+'/blocked-terminal-review-carrier-mirror-recovery-authorization.json' or at(pub,superseded).get('consumption')!={'count':0}:
+            raise PlanError('user pause closure umbrella cannot supersede consumed authority')
+    consumed=False
+    for head in reversed(tail):
+        current=state(head)
+        if current.get('task_id')!=task:continue
+        consumed=consumed or head==claim
+        if (current.get(prefix+'grant_consumed')=='true' and not consumed
+                or consumed and any(current.get(k)!=state(claim).get(k) for k in claim_keys)):
+            raise PlanError('user pause closure umbrella consumed facts reset')
+        exists=bool(_git(root,'ls-tree','--name-only',head,'--',path))
+        if exists:
+            if at(head,path).get('consumption',{}).get('count')!=(1 if consumed else 0) or consumed and blob(head,path)!=proof['consumed_grant_blob']:
+                raise PlanError('user pause closure umbrella consumed grant changed')
+        elif consumed:
+            reference=current.get(prefix+'terminal_reference','')
+            match=re.fullmatch(r'([a-f0-9]{40}):RESULTS/'+re.escape(task)+r'\.json#user_pause_blocked\.closure_umbrella',reference)
+            input_md=skill_router._parse_metadata(_exact_object(root,head,'CENTRAL/CODEX_INPUT.md'))
+            if not match or current.get('status')!='BLOCKED' or input_md.get('status')!='BLOCKED' or at(match[1],'RESULTS/'+task+'.json')!=manifest:
+                raise PlanError('user pause closure umbrella disappeared before terminal')
+        if consumed and superseded and _git(root,'ls-tree','--name-only',head,'--',superseded) and blob(head,superseded)!=blob(pub,superseded):
+            raise PlanError('user pause closure umbrella superseded authority changed')
+    checkpoint=proof['source_repair_checkpoint'];after={};before={}
+    current=checkpoint;visited=set()
+    while current!=base:
+        if current in visited:raise PlanError('user pause closure umbrella source lineage cycle')
+        visited.add(current);parents=parent(current)
+        if len(parents)!=1 or set(_git(root,'diff','--name-only',parents[0],current).splitlines())-allowed-transport:
+            raise PlanError('user pause closure umbrella source scope exceeded')
+        current=parents[0]
+    for p in allowed:
+        row=_git(root,'ls-tree',checkpoint,'--',p)
+        if not row:continue
+        if not row.startswith(('100644 blob ','100755 blob ')):raise PlanError('user pause closure umbrella source mode drift')
+        after[p]=blob(checkpoint,p)
+        if _git(root,'ls-tree','--name-only',base,'--',p):before[p]=blob(base,p)
+    return allowed,base,checkpoint,after,before,grant
+
+
 def verify_user_pause_blocked(root, manifest, metadata=None, plan=None):
     """Consume an exact user pause and one-use source repair, never scientific acceptance."""
     from tools.job_controller import _decision_json
@@ -3278,14 +3384,24 @@ def verify_user_pause_blocked(root, manifest, metadata=None, plan=None):
             for p in sparse_paths:
                 check_predecessors.setdefault(p,hashlib.sha256(subprocess.check_output(['git','cat-file','blob',sparse_before[p]],cwd=root)
                     .replace(b'\r\n',b'\n')).hexdigest())
-        main = _git(root,'rev-parse','HEAD'); seen = set()
+        umbrella_paths=set();umbrella_base=None;umbrella_authorization=None
+        if receipt.get('closure_umbrella'):
+            if not sparse_checkpoint:raise PlanError('user pause closure umbrella needs exact sparse predecessor')
+            umbrella_paths,umbrella_base,umbrella_checkpoint,umbrella_after,umbrella_before,umbrella_authorization = _verify_pause_closure_umbrella(
+                root,manifest,receipt,expected,plan,tail,transport)
+            successor.update(umbrella_after)
+            for p,before_blob in umbrella_before.items():
+                check_predecessors.setdefault(p,hashlib.sha256(subprocess.check_output(['git','cat-file','blob',before_blob],cwd=root)
+                    .replace(b'\r\n',b'\n')).hexdigest())
+        main = _git(root,'rev-parse','HEAD'); seen = set();umbrella_window=bool(umbrella_paths)
         while main != checkpoint:
             if main in seen: raise PlanError('user pause cyclic main ancestry')
             seen.add(main); _exact_object(root,main,'tools/execution_planner.py')
             headers = _git(root,'cat-file','-p',main).split('\n\n',1)[0]
             previous = re.findall(r'^parent ([a-f0-9]{40})$',headers,re.M)
             if len(previous) != 1: raise PlanError('user pause repair is not on current main lineage')
-            allowed = sparse_paths if main == sparse_checkpoint else caller_paths if main == caller_checkpoint else extra_paths if main == lineage_checkpoint else transport
+            if main==umbrella_base:umbrella_window=False
+            allowed = sparse_paths if main == sparse_checkpoint else caller_paths if main == caller_checkpoint else extra_paths if main == lineage_checkpoint else transport|umbrella_paths if umbrella_window else transport
             if set(_git(root,'diff','--name-only',previous[0],main).splitlines())-allowed:
                 raise PlanError('user pause post-checkpoint canonical mutation')
             main = previous[0]
@@ -3295,7 +3411,7 @@ def verify_user_pause_blocked(root, manifest, metadata=None, plan=None):
             raise PlanError('user pause source repair before/after mismatch')
         changed = set(_git(root,'diff','--name-only',pause,'--').splitlines())
         changed.update(_git(root,'ls-files','--others','--exclude-standard').splitlines())
-        if changed-paths-extra_paths-caller_paths-sparse_paths-transport: raise PlanError('user pause extra post-pause canonical mutation')
+        if changed-paths-extra_paths-caller_paths-sparse_paths-umbrella_paths-transport: raise PlanError('user pause extra post-pause canonical mutation')
         packaging = {'status','phase','current_execution_plan_reference'}
         additions = {'schema_version','executor_thread_id','authorized_input_blob','base_commit',
             'original_lock_commit','execution_plan','execution_plan_role',
@@ -3322,17 +3438,18 @@ def verify_user_pause_blocked(root, manifest, metadata=None, plan=None):
             if hashlib.sha256(raw).hexdigest() != pin.get('sha256'):
                 raise PlanError('user pause source/effect inventory stale: '+relative)
             approved_blobs={**after,**successor}
-            if relative in paths|extra_paths|caller_paths|sparse_paths and _git(root,'rev-parse',':'+relative) != approved_blobs[relative]:
+            if relative in paths|extra_paths|caller_paths|sparse_paths|umbrella_paths and _git(root,'rev-parse',':'+relative) != approved_blobs[relative]:
                 raise PlanError('user pause repair source index differs from checkpoint')
-            if relative in paths|extra_paths|caller_paths|sparse_paths:
+            if relative in paths|extra_paths|caller_paths|sparse_paths|umbrella_paths:
                 approved = subprocess.check_output(['git','cat-file','blob',approved_blobs[relative]],cwd=root)
                 attributes = _git(root,'check-attr','filter','working-tree-encoding','--',relative).splitlines()
                 if len(attributes) != 2 or any(x.rsplit(': ',1)[-1] not in {'unspecified','unset'} for x in attributes):
                     raise PlanError('user pause custom repair source transformation')
                 if source_raw.replace(b'\r\n',b'\n') != approved.replace(b'\r\n',b'\n'):
                     raise PlanError('user pause physical repair source differs from checkpoint')
-        return {'repair_paths': sorted(paths|extra_paths|caller_paths|sparse_paths), 'pause_main': pause, 'source_after_git_blobs': {**after,**successor},
+        return {'repair_paths': sorted(paths|extra_paths|caller_paths|sparse_paths|umbrella_paths), 'pause_main': pause, 'source_after_git_blobs': {**after,**successor},
                 'sparse_recovery_authorization': sparse_authorization,
+                'closure_umbrella_authorization': umbrella_authorization,
                 'carried_baseline_authorization': carried_baseline,
                 'check_source_predecessors': check_predecessors,
                 'incomplete_units': incomplete, 'scientific_acceptance': False}
@@ -3505,7 +3622,33 @@ def _blocked_sparse_declarations(root, plan, metadata, manifest):
             if path not in units[uid]['reads']+units[uid]['validates'] or path in historical:
                 raise PlanError('blocked sparse recovery historical read declaration mismatch')
             historical[path]=uid
-    return future,historical,control_bindings,live
+    review_regions=set()
+    umbrella=proof.get('closure_umbrella_authorization')
+    if umbrella:
+        rule=umbrella.get('exact_historical_review_rule',{});uid=rule.get('unit_id')
+        row=grant.get('exact_done_read_recovery',{}).get('historical_runtime',{})
+        pins=row.get('allowed_historical_runtime_bindings',[])
+        if (uid!=row.get('unit_id') or rule.get('pin_count')!=10 or len(pins)!=10
+                or set(rule.get('allowed_regions',[]))!={'execution_plan ledger output',
+                    'actual_independent_reviews','actual_independent_review_history'}):
+            raise PlanError('blocked umbrella historical review scope mismatch')
+        current=manifest.get('actual_independent_reviews',{}).get(uid)
+        history=manifest.get('actual_independent_review_history',{}).get(uid)
+        if not isinstance(current,dict) or not isinstance(history,list) or not history:
+            raise PlanError('blocked umbrella both sealed review sites required')
+        regions=[(('actual_independent_reviews',uid,'actual_native_report','result'),current)]
+        regions.extend((('actual_independent_review_history',uid,i,'actual_native_report','result'),r)
+                       for i,r in enumerate(history))
+        for pointer,carrier in regions:
+            native=carrier.get('actual_native_report',{}) if isinstance(carrier,dict) else {}
+            result=native.get('result',{});bindings=result.get('source_bindings',{})
+            if (native.get('task_id')!=plan['binding']['task_id'] or native.get('unit_id')!=uid
+                    or native.get('state')!='DONE' or not isinstance(bindings,dict)
+                    or any(bindings.get(r['path'])!={k:v for k,v in r.items() if k!='path'} for r in pins)
+                    or pointer[0]=='actual_independent_reviews' and result!=ledger[uid]['outputs']['result']):
+                raise PlanError('blocked umbrella sealed native review binding mismatch')
+            review_regions.add(pointer)
+    return future,historical,control_bindings,live,review_regions
 
 
 def committed_dependency_paths(root, plan, metadata, entries, selected, *, terminal_manifest=None):
@@ -3519,9 +3662,9 @@ def committed_dependency_paths(root, plan, metadata, entries, selected, *, termi
     if metadata.get('task_id') != plan['binding']['task_id'] or set(selected) != set(plan['skills']):
         raise PlanError('dependency recovery task/Skill identity mismatch')
     root = Path(root).resolve(); pending = set(selected); seen = set(); bindings = {}; binding_owners={}
-    future={};sealed_reads={};control_bindings=[];live=[];origins={}
+    future={};sealed_reads={};control_bindings=[];live=[];origins={};review_regions=set()
     if terminal_manifest is not None:
-        future,sealed_reads,control_bindings,live=_blocked_sparse_declarations(root,plan,metadata,terminal_manifest)
+        future,sealed_reads,control_bindings,live,review_regions=_blocked_sparse_declarations(root,plan,metadata,terminal_manifest)
     terminal_owner='RESULTS/'+plan['binding']['task_id']+'.json'
     pending.update(p for p in entries if p=='.gitattributes' or p.endswith('/.gitattributes'))
     verified_git_bindings=set(); verified_commits=set(); foreign_archives={}; certified_archives=set()
@@ -3841,8 +3984,8 @@ def committed_dependency_paths(root, plan, metadata, entries, selected, *, termi
                 for relative,pin in sources.items():
                     if relative not in future and relative not in sealed_reads:continue
                     sealed_runtime=(relative in sealed_reads and relative not in entries
-                        and owner==terminal_owner and pointer==('execution_plan','ledger','units',
-                            sealed_reads[relative],'outputs','result'))
+                        and owner==terminal_owner and (pointer==('execution_plan','ledger','units',
+                            sealed_reads[relative],'outputs','result') or pointer in review_regions))
                     if not sealed_runtime:
                         if not isinstance(pin,dict) or 'sha256' not in pin:
                             raise PlanError('blocked sparse recovery malformed current source binding')
