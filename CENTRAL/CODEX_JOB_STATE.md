@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: PENDING
-executor_note: USER_PAUSE_PLAN_V62 retained; exact BLOCKED terminal blocked by LIFECYCLE_NEW_BASELINE_NOT_AUTHORIZED after thin-contract normalization; original four-file grant consumed once; awaiting gpt-dispatch additive same-lock checker/lineage repair grant; no research or plan continuation
+executor_status: ACTIVE
+executor_note: USER_AUTHORIZED_BLOCKED_TERMINAL_LINEAGE_REPAIR_ONLY: preserve plan v62 and science; carry exact existing baseline authorization through BLOCKED thin projection; then terminalize BLOCKED
 executor_checkpoint: USER_PAUSE_PLAN_V62
 task_id: JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005
 task_class: research
@@ -67,3 +67,9 @@ blocked_terminalization_grant_publication_commit: 7169da6f09a9ce8e8d1d249ff7fe67
 blocked_terminalization_repair_original_authorization_blob: 2b39e395cfa4dac9f6cb773fc286101c9dcce1c6
 blocked_terminalization_repair_consumption_parent: 7e4f623ace762d9f883fcfb2d8b7847079311c5d
 blocked_terminalization_repair_checkpoint: ccda25b10a45a485d6978cb939005b39f1570984
+blocked_terminal_lineage_repair_grant: DATA/Download/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/blocked-terminal-lineage-projection-repair-authorization.json
+blocked_terminal_lineage_repair_grant_blob: c223c0b177452eb0e902e0b601ddd8dc44dd8476
+blocked_terminal_lineage_repair_authorization_id: JOB4_JOB45_BLOCKED_TERMINAL_LINEAGE_PROJECTION_REPAIR_20261006
+blocked_terminal_lineage_repair_grant_consumed: false
+blocked_terminal_lineage_repair_prior_main: ccda25b10a45a485d6978cb939005b39f1570984
+blocked_terminal_lineage_repair_grant_publication_commit: 22d9ff478749d2f51baba1e750d2a3a18a0ce5b7
