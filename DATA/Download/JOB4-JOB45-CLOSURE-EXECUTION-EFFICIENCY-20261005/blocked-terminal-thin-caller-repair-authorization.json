@@ -77,7 +77,18 @@
     "Only after terminal closure may GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006 be published READY."
   ],
   "consumption": {
-    "count": 0
+    "count": 1,
+    "source_before_git_blobs": {
+      "tests/test_workflow_skill_integration_v2.py": "5a46a9c2cb9826c99c3b0f6b891b684f6e9aa39a",
+      "tools/skill_router.py": "9f565b231e7e579b357c0811f4382226448daad9",
+      "tests/test_execution_planner.py": "611ed90d83effd03dbcaf8e482422ceabf8a3bca",
+      "tools/model_version_audit.py": "b825d34729eb4ab2a5988ba3db15204e0647119d",
+      "tests/test_model_version_audit.py": "a80ac84a5d7b7fb14759c926628c61f895652bec",
+      "tools/execution_planner.py": "5a4a46e27568b96949c7479972bff1b3c1ec473b"
+    },
+    "expected_dispatch_head": "a62acac36a19a245179a02812e0f5364733bac55",
+    "prior_main": "edf043173bb7d8a993cea0d6f81dc6b0b40204e3",
+    "original_authorization_blob": "79c1ec9d911e0c9967879f2cd5cf3e9bde1725d1"
   },
   "revision": 2,
   "supersedes_unconsumed_blob": "098e44b6476be79d674ceb4d4f4a7b9608655d36"
