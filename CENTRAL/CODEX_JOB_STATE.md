@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: PENDING
-executor_note: USER_AUTHORIZED_TERMINALIZE_BLOCKED_FOR_GOVERNANCE_REPAIR: do not execute more Job4.5 research; preserve pause checkpoint and committed evidence; terminalize current task BLOCKED only
+executor_status: ACTIVE
+executor_note: USER_AUTHORIZED_BLOCKED_TERMINALIZATION_REPAIR_ONLY: no Job4.5 research; preserve pause plan v62; repair terminal semantics and close BLOCKED
 executor_checkpoint: USER_PAUSE_PLAN_V62
 task_id: JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005
 task_class: research
@@ -55,3 +55,12 @@ execution_plan_sha256: 5b8905b9aefd60443cdc308f01c9875690f0f403842eda8d39f802598
 pause_governance_handoff: DATA/Download/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/user-pause-for-governance-repair.json
 pause_governance_handoff_commit: 3c59d85bcf4896e1e88b0d698612022814032d9c
 pause_governance_next_task: GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006
+blocked_terminalization_repair_grant: DATA/Download/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/blocked-terminalization-repair-authorization.json
+blocked_terminalization_repair_grant_blob: 2b39e395cfa4dac9f6cb773fc286101c9dcce1c6
+blocked_terminalization_repair_authorization_id: JOB4_JOB45_BLOCKED_TERMINALIZATION_REPAIR_20261006
+blocked_terminalization_repair_grant_consumed: false
+blocked_terminalization_pause_main: 321165a18cf10189e4553d80f94798028f47c13e
+blocked_terminalization_pause_plan_version: 62
+blocked_terminalization_pause_plan_blob: 44928765a8eb977131f94b00394f8463683ce753
+blocked_terminalization_pause_plan_sha256: 5b8905b9aefd60443cdc308f01c9875690f0f403842eda8d39f80259838c0acb
+blocked_terminalization_grant_publication_commit: 7169da6f09a9ce8e8d1d249ff7fe679abcb69596
