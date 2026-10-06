@@ -2610,7 +2610,9 @@ class UserPauseBlockedTerminalTests(unittest.TestCase):
         self.add_sparse_recovery_repair();base=self.receipt['sparse_recovery_repair']['source_repair_checkpoint']
         path='DATA/Download/'+self.task+'/blocked-terminal-closure-umbrella-authorization.json'
         self.git('checkout','--',self.manifest_path);self.git('checkout','--detach',self.receipt['sparse_recovery_repair']['completion_commit'])
-        self.state['executor_status']='PENDING';self.save_state();pending=self.commit('pending terminal umbrella')
+        self.state['executor_status']='PENDING';self.save_state()
+        self.git('rm','--','tools/execution_planner.py')  # Real control branch contains no main source owner.
+        pending=self.commit('pending terminal umbrella')
         allowed=['tools/execution_planner.py','tests/test_execution_planner.py','tests/test_workflow_skill_integration_v2.py']
         grant={'schema_version':1,'kind':'USER_EXPLICIT_SAME_LOCK_BLOCKED_TERMINAL_CLOSURE_UMBRELLA',
             'authorization_id':'ONE-CLOSURE-WINDOW','task_id':self.task,'input_blob':self.input,'original_lock_commit':self.lock,

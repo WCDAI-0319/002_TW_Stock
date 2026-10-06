@@ -2889,8 +2889,8 @@ def _verify_pause_closure_umbrella(root, manifest, receipt, expected, plan, tail
     def state(commit):
         return skill_router._parse_metadata('\n'.join(x for x in _exact_object(root,commit,'CENTRAL/CODEX_JOB_STATE.md').splitlines()
             if re.match(r'^[a-z_0-9]+:',x)))
-    def parent(commit):
-        _exact_object(root,commit,'tools/execution_planner.py')
+    def parent(commit, *, source=False):
+        _exact_object(root,commit,'tools/execution_planner.py' if source else 'CENTRAL/CODEX_JOB_STATE.md')
         return re.findall(r'^parent ([a-f0-9]{40})$',_git(root,'cat-file','-p',commit).split('\n\n',1)[0],re.M)
     def blob(commit,relative):
         _exact_object(root,commit,relative);return _git(root,'rev-parse',commit+':'+relative)
@@ -2970,7 +2970,7 @@ def _verify_pause_closure_umbrella(root, manifest, receipt, expected, plan, tail
     current=checkpoint;visited=set()
     while current!=base:
         if current in visited:raise PlanError('user pause closure umbrella source lineage cycle')
-        visited.add(current);parents=parent(current)
+        visited.add(current);parents=parent(current,source=True)
         if len(parents)!=1 or set(_git(root,'diff','--name-only',parents[0],current).splitlines())-allowed-transport:
             raise PlanError('user pause closure umbrella source scope exceeded')
         current=parents[0]
