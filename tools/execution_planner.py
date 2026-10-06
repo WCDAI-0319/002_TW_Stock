@@ -2377,7 +2377,7 @@ def _planner_bootstrap_source_delta(root, base, checkpoint):
                                           cwd=root) for path in paths)
 
 
-def _planner_bootstrap_repair_scope(root, binding, proof):
+def _planner_bootstrap_repair_scope(root, binding, proof, *, pause_successor=None):
     """Prove a consumed pre-plan source repair without expanding research authority."""
     prefix = 'planner_transition_bootstrap_repair'
     publication = proof.get(prefix + '_grant_publication_commit')
@@ -2542,6 +2542,10 @@ def _planner_bootstrap_repair_scope(root, binding, proof):
             attributes = _git(root, 'check-attr', 'filter', 'working-tree-encoding', '--', relative).splitlines()
             if len(attributes) != 2 or any(row.rsplit(': ', 1)[-1] not in {'unspecified', 'unset'} for row in attributes):
                 raise PlanError('Planner bootstrap custom source transformation')
+            if pause_successor and relative in pause_successor['source_after_git_blobs']:
+                if blob(pause_successor['pause_main'], relative) != after[relative]:
+                    raise PlanError('Planner bootstrap pause successor predecessor mismatch')
+                after[relative] = pause_successor['source_after_git_blobs'][relative]
             physical = full.read_bytes()
             approved = subprocess.check_output(['git', 'cat-file', 'blob', after[relative]], cwd=root)
             physical.decode('utf8'); approved.decode('utf8')
@@ -2758,6 +2762,239 @@ def resolve_task_plan(root, manifest, metadata):
     return plan
 
 
+def verify_user_pause_blocked(root, manifest, metadata=None, plan=None):
+    """Consume an exact user pause and one-use source repair, never scientific acceptance."""
+    from tools.job_controller import _decision_json
+    root = Path(root).resolve()
+    try:
+        if metadata is None:
+            metadata = load_task_manifest(root/'CENTRAL/ACTIVE_JOB_CONTRACT.json')['current_task']
+        plan = plan if plan is not None else resolve_task_plan(root, manifest, metadata)
+        receipt = manifest.get('user_pause_blocked', {})
+        task = manifest.get('task_id'); binding = plan['binding']
+        if (manifest.get('status') not in {'BLOCKED', 'FAILED'}
+                or receipt.get('schema_version') != 1 or receipt.get('kind') != 'USER_PAUSE_BLOCKED'
+                or manifest.get('job45_complete') is True or manifest.get('job_complete') is True):
+            raise PlanError('user pause is only an unfinished BLOCKED/FAILED terminal')
+        expected = {'task_id': task, 'input_blob': manifest['authorized_input_blob'],
+            'base_commit': manifest['base_commit'], 'original_lock_commit': manifest['original_lock_commit'],
+            'executor_thread_id': manifest['executor_thread_id'], 'plan_version': plan['version'],
+            'plan_blob': metadata.get('execution_plan_blob'), 'plan_sha256': plan['plan_sha256']}
+        if (any(receipt.get(k) != v for k,v in expected.items())
+                or task != binding['task_id'] or expected['input_blob'] != binding['input_blob']
+                or expected['base_commit'] != binding['base_commit']
+                or expected['executor_thread_id'] != binding['executor_thread_id']
+                or expected['original_lock_commit'] != metadata.get('dispatch_lock_commit')):
+            raise PlanError('user pause exact task/input/base/lock/plan binding mismatch')
+        path = 'DATA/Download/'+task+'/blocked-terminalization-repair-authorization.json'
+        if receipt.get('grant_path') != path: raise PlanError('user pause grant owner path mismatch')
+        def at(commit, relative): return _decision_json(_exact_object(root, commit, relative))
+        def state(commit):
+            text = _exact_object(root, commit, 'CENTRAL/CODEX_JOB_STATE.md')
+            return skill_router._parse_metadata('\n'.join(line for line in text.splitlines()
+                if re.match(r'^[a-z_0-9]+:', line)))
+        def blob(commit, relative):
+            _exact_object(root, commit, relative)
+            return _git(root, 'rev-parse', commit+':'+relative)
+        def parents(commit):
+            _exact_object(root, commit, 'CENTRAL/CODEX_JOB_STATE.md')
+            headers = _git(root, 'cat-file', '-p', commit).split('\n\n', 1)[0]
+            return re.findall(r'^parent ([a-f0-9]{40})$', headers, re.M)
+        publication = receipt.get('grant_publication_commit'); grant = at(publication, path)
+        auth_blob = blob(publication, path); permit = grant.get('one_time_repair', {})
+        paths = {'tools/execution_planner.py', 'tools/jev_checkpoints.py',
+                 'tests/test_execution_planner.py', 'tests/test_jev_checkpoints.py'}
+        if (grant.get('schema_version') != 1
+                or grant.get('kind') != 'USER_EXPLICIT_SAME_LOCK_BLOCKED_TERMINALIZATION_REPAIR'
+                or grant.get('user_authority', {}).get('source') != 'DIRECT_USER_MESSAGE'
+                or not grant.get('user_authority', {}).get('original_user_messages')
+                or not grant.get('authorization_id') or grant.get('requested_terminal_status') != manifest['status']
+                or grant.get('blocker_class') != 'USER_PAUSED_FOR_GOVERNANCE_EFFICIENCY_REPAIR'
+                or permit.get('authorized') is not True or type(permit.get('max_consumptions')) is not int
+                or permit['max_consumptions'] != 1 or set(permit.get('allowed_main_paths', [])) != paths
+                or len(permit['allowed_main_paths']) != len(paths)
+                or any(grant.get(k) is not True for k in
+                    ('no_new_top_level_task', 'no_second_preflight', 'no_retry_budget_reset'))
+                or auth_blob != receipt.get('original_authorization_blob') or 'consumption' in grant):
+            raise PlanError('user pause exact one-use user authority missing')
+        mapping = {'task_id':'task_id', 'current_input_blob':'input_blob',
+            'original_lock_commit':'original_lock_commit', 'executor_thread_id':'executor_thread_id',
+            'pause_plan_version':'plan_version', 'pause_plan_blob':'plan_blob',
+            'pause_plan_sha256':'plan_sha256', 'pause_checkpoint_main':'pause_main'}
+        if any(grant.get(k) != receipt.get(v) for k,v in mapping.items()):
+            raise PlanError('user pause stale or foreign grant binding')
+        control_expected = {'status':'RUNNING', 'task_id':task, 'running_input_blob':expected['input_blob'],
+            'running_main_base':expected['base_commit'], 'executor_thread_id':expected['executor_thread_id']}
+        published = state(publication); prior = state(grant.get('expected_dispatch_head'))
+        if (parents(publication) != [grant['expected_dispatch_head']]
+                or set(_git(root,'diff','--name-only',grant['expected_dispatch_head'],publication).splitlines()) != {path}
+                or published != prior or prior.get('executor_status') != 'PENDING'
+                or prior.get('executor_checkpoint') != 'USER_PAUSE_PLAN_V62'
+                or any(prior.get(k) != v for k,v in control_expected.items())
+                or any(state(expected['original_lock_commit']).get(k) != v for k,v in control_expected.items())
+                or blob(publication,'CENTRAL/CODEX_INPUT.md') != expected['input_blob']):
+            raise PlanError('user pause publication/original lock mismatch')
+        plan_path = 'TEMPORARY/'+task+'/execution-plan.json'
+        sealed = at(publication, plan_path)
+        if (blob(publication, plan_path) != expected['plan_blob'] or sealed != plan
+                or prior.get('execution_plan_blob') != expected['plan_blob']
+                or prior.get('execution_plan_version') != str(plan['version'])
+                or prior.get('execution_plan_sha256') != plan['plan_sha256']):
+            raise PlanError('user pause plan changed or post-pause execution occurred')
+        incomplete = sorted(u['unit_id'] for u in plan['units']
+                            if plan['ledger']['units'].get(u['unit_id'], {}).get('state') != 'DONE')
+        if receipt.get('incomplete_units') != incomplete:
+            raise PlanError('user pause exact incomplete-unit set mismatch')
+        verify_plan(plan)
+        consumption = receipt.get('grant_consumption_commit'); consumed = at(consumption, path)
+        record = consumed.get('consumption', {}); parent = record.get('expected_dispatch_head')
+        parent_state = state(parent); consumed_state = state(consumption)
+        updates = {'blocked_terminalization_repair_grant_blob', 'blocked_terminalization_repair_grant_consumed',
+                   'blocked_terminalization_repair_checkpoint', 'blocked_terminalization_repair_original_authorization_blob',
+                   'blocked_terminalization_repair_consumption_parent'}
+        activation_fields = {'executor_status','executor_note','executor_checkpoint'}
+        if (parents(parent) != [publication]
+                or set(_git(root,'diff','--name-only',publication,parent).splitlines()) != {'CENTRAL/CODEX_JOB_STATE.md'}
+                or {k:v for k,v in parent_state.items() if k not in activation_fields and not k.startswith('blocked_terminalization_')}
+                   != {k:v for k,v in published.items() if k not in activation_fields and not k.startswith('blocked_terminalization_')}
+                or parent_state.get('blocked_terminalization_repair_grant_blob') != auth_blob
+                or parent_state.get('blocked_terminalization_repair_grant_consumed') != 'false'):
+            raise PlanError('user pause exact activation chain mismatch')
+        if ({k:v for k,v in consumed.items() if k != 'consumption'} != grant
+                or type(record.get('count')) is not int or record['count'] != 1
+                or record.get('original_authorization_blob') != auth_blob
+                or parents(consumption) != [parent]
+                or set(_git(root,'diff','--name-only',parent,consumption).splitlines()) != {path,'CENTRAL/CODEX_JOB_STATE.md'}
+                or parent_state.get('executor_status') != 'ACTIVE'
+                or any(parent_state.get(k) != v or consumed_state.get(k) != v for k,v in control_expected.items())
+                or {k:v for k,v in consumed_state.items() if k not in updates}
+                   != {k:v for k,v in parent_state.items() if k not in updates}
+                or consumed_state.get('blocked_terminalization_repair_grant_consumed') != 'true'
+                or blob(consumption,path) != receipt.get('consumed_grant_blob')
+                or consumed_state.get('blocked_terminalization_repair_grant_blob') != receipt['consumed_grant_blob']
+                or blob(consumption,'CENTRAL/CODEX_INPUT.md') != expected['input_blob']
+                or blob(consumption,plan_path) != expected['plan_blob']
+                or any(type(record.get(k)) is not int or record[k] != 0
+                       for k in ('focused_tests_exit_code','terminal_regressions_exit_code'))):
+            raise PlanError('user pause exact grant consumption mismatch')
+        remote = subprocess.run(['git','rev-parse','--verify','origin/gpt-dispatch'],cwd=root,capture_output=True,text=True)
+        if remote.returncode:
+            subprocess.run(['git','fetch','--no-tags','--depth=1','origin','gpt-dispatch'],cwd=root,check=True,capture_output=True)
+            remote_head = _git(root,'rev-parse','origin/gpt-dispatch')
+        else: remote_head = remote.stdout.strip()
+        tail = []; seen = set()
+        while remote_head != consumption:
+            if remote_head in {parent, publication, expected['original_lock_commit']}:
+                raise PlanError('user pause consumption is not durable')
+            if remote_head in seen: raise PlanError('user pause cyclic control ancestry')
+            seen.add(remote_head); tail.append(remote_head); previous = parents(remote_head)
+            if len(previous) != 1: raise PlanError('user pause consumption is not durable')
+            remote_head = previous[0]
+        original_input = skill_router._parse_metadata(_exact_object(root,publication,'CENTRAL/CODEX_INPUT.md'))
+        terminal_seen = False
+        for successor in reversed(tail):
+            current = state(successor)
+            if current.get('task_id') != task:
+                if terminal_seen: continue  # A later task cannot change this sealed terminal.
+                raise PlanError('user pause control ownership changed before terminal')
+            if (any(current.get(k) != v for k,v in control_expected.items() if k != 'status' and not k.startswith('running_'))
+                    or current.get('status') not in {'RUNNING',manifest['status']}
+                    or (terminal_seen and current.get('status') == 'RUNNING')
+                    or current.get('execution_plan_blob') != expected['plan_blob']
+                    or current.get('execution_plan_version') != str(plan['version'])
+                    or current.get('execution_plan_sha256') != plan['plan_sha256']):
+                raise PlanError('user pause post-consumption authority/plan execution changed')
+            actual_input = skill_router._parse_metadata(_exact_object(root,successor,'CENTRAL/CODEX_INPUT.md'))
+            if {k:v for k,v in actual_input.items() if k != 'status'} != {k:v for k,v in original_input.items() if k != 'status'}:
+                raise PlanError('user pause post-consumption intent changed')
+            if current.get('execution_plan_path'):
+                if current['execution_plan_path'] != plan_path or blob(successor,plan_path) != expected['plan_blob']:
+                    raise PlanError('user pause post-consumption execution occurred')
+            elif current.get('status') != manifest['status'] or not current.get('execution_plan_terminal_reference'):
+                raise PlanError('user pause plan transport disappeared before terminal')
+            terminal_seen = terminal_seen or current.get('status') == manifest['status']
+        ancestor = publication; seen = set()
+        while ancestor != expected['original_lock_commit']:
+            if ancestor in seen: raise PlanError('user pause cyclic original-lock ancestry')
+            seen.add(ancestor)
+            if (any(state(ancestor).get(k) != v for k,v in control_expected.items())
+                    or blob(ancestor,'CENTRAL/CODEX_INPUT.md') != expected['input_blob']):
+                raise PlanError('user pause original-lock authority changed')
+            previous = parents(ancestor)
+            if len(previous) != 1: raise PlanError('user pause disconnected original lock')
+            ancestor = previous[0]
+        pause = receipt['pause_main']; checkpoint = receipt.get('source_repair_checkpoint')
+        # Main checkpoint parent is checked from raw headers, also in shallow CI.
+        _exact_object(root, checkpoint, 'tools/execution_planner.py')
+        checkpoint_headers = _git(root,'cat-file','-p',checkpoint).split('\n\n',1)[0]
+        checkpoint_parents = re.findall(r'^parent ([a-f0-9]{40})$', checkpoint_headers,re.M)
+        if (checkpoint_parents != [pause] or record.get('main_checkpoint') != checkpoint
+                or consumed_state.get('blocked_terminalization_repair_checkpoint') != checkpoint
+                or set(record.get('changed_main_paths', [])) != paths
+                or set(_git(root,'diff','--name-only',pause,checkpoint).splitlines()) != paths):
+            raise PlanError('user pause source repair checkpoint scope mismatch')
+        transport = {'CENTRAL/ACTIVE_JOB_CONTRACT.json','CENTRAL/MAINLINE_AUTHORIZATION.json',
+            'CENTRAL/CURRENT_STATUS.md','CENTRAL/ARCHITECTURE_REVIEW_STATE.json',
+            'RESULTS/'+task+'.json', 'RESULTS/'+task+'.md'}
+        main = _git(root,'rev-parse','HEAD'); seen = set()
+        while main != checkpoint:
+            if main in seen: raise PlanError('user pause cyclic main ancestry')
+            seen.add(main); _exact_object(root,main,'tools/execution_planner.py')
+            headers = _git(root,'cat-file','-p',main).split('\n\n',1)[0]
+            previous = re.findall(r'^parent ([a-f0-9]{40})$',headers,re.M)
+            if len(previous) != 1: raise PlanError('user pause repair is not on current main lineage')
+            if set(_git(root,'diff','--name-only',previous[0],main).splitlines())-transport:
+                raise PlanError('user pause post-checkpoint canonical mutation')
+            main = previous[0]
+        before = record.get('source_before_git_blobs', {}); after = record.get('source_after_git_blobs', {})
+        if (set(before) != paths or set(after) != paths
+                or any(blob(pause,p) != before[p] or blob(checkpoint,p) != after[p] for p in paths)):
+            raise PlanError('user pause source repair before/after mismatch')
+        changed = set(_git(root,'diff','--name-only',pause,'--').splitlines())
+        changed.update(_git(root,'ls-files','--others','--exclude-standard').splitlines())
+        if changed-paths-transport: raise PlanError('user pause extra post-pause canonical mutation')
+        original = at(pause,'RESULTS/'+task+'.json')
+        packaging = {'status','phase','current_execution_plan_reference'}
+        additions = {'schema_version','executor_thread_id','authorized_input_blob','base_commit',
+            'original_lock_commit','execution_plan','execution_plan_role',
+            'final_execution_plan_publication','user_pause_blocked','terminal_path_review','skill_completion',
+            'terminal_package_verification','terminal_verification_gate','terminal_status_sync_token',
+            'task_changed_paths','unfinished_plan_units'}
+        if (any(manifest.get(k) != v for k,v in original.items() if k not in packaging)
+                or set(manifest)-set(original)-additions):
+            raise PlanError('user pause scientific manifest substance changed')
+        inventory = receipt.get('source_effect_inventory', {})
+        required = set(_git(root,'diff','--name-only',expected['base_commit'],'--').splitlines())-transport
+        if not inventory or required-set(inventory): raise PlanError('user pause source/effect inventory incomplete')
+        for relative, pin in inventory.items():
+            source = root/path_guard(relative)
+            if any(p.is_symlink() for p in (source,*source.parents) if p == root or p.is_relative_to(root)):
+                raise PlanError('user pause source/effect symlink drift')
+            if source.is_file(): raw = source.read_bytes()
+            elif _git(root,'ls-files','-v','--',relative).startswith('S '):
+                raw = subprocess.check_output(['git','cat-file','blob','HEAD:'+relative],cwd=root)
+            else: raise PlanError('user pause source/effect missing: '+relative)
+            source_raw = raw
+            if pin.get('hash_mode') == 'UTF8_LF': raw = raw.replace(b'\r\n',b'\n')
+            elif pin.get('hash_mode') != 'RAW_BYTES': raise PlanError('user pause inventory hash mode missing')
+            if hashlib.sha256(raw).hexdigest() != pin.get('sha256'):
+                raise PlanError('user pause source/effect inventory stale: '+relative)
+            if relative in paths and _git(root,'rev-parse',':'+relative) != after[relative]:
+                raise PlanError('user pause repair source index differs from checkpoint')
+            if relative in paths:
+                approved = subprocess.check_output(['git','cat-file','blob',after[relative]],cwd=root)
+                attributes = _git(root,'check-attr','filter','working-tree-encoding','--',relative).splitlines()
+                if len(attributes) != 2 or any(x.rsplit(': ',1)[-1] not in {'unspecified','unset'} for x in attributes):
+                    raise PlanError('user pause custom repair source transformation')
+                if source_raw.replace(b'\r\n',b'\n') != approved.replace(b'\r\n',b'\n'):
+                    raise PlanError('user pause physical repair source differs from checkpoint')
+        return {'repair_paths': sorted(paths), 'pause_main': pause, 'source_after_git_blobs': after,
+                'incomplete_units': incomplete, 'scientific_acceptance': False}
+    except (subprocess.CalledProcessError, ValueError, KeyError, TypeError, OSError) as error:
+        if isinstance(error, PlanError): raise
+        raise PlanError('user pause proof unavailable/invalid: '+str(error)) from error
+
+
 def _verify_package_structure(root, manifest, metadata):
     """Shared authority/source/scope checks; no material or terminal PASS verdict."""
     metadata = {**metadata, 'input_blob': metadata.get('input_blob') or manifest['authorized_input_blob']}
@@ -2770,8 +3007,21 @@ def _verify_package_structure(root, manifest, metadata):
         raise PlanError('terminal plan differs from durable control-plane ledger')
     verify_derived_plan(root, plan)
     legacy_text_bindings = {}
+    pause_package = manifest
+    # Router selection projects a reference-only RUNNING view of the same frozen
+    # ledger. It may consume the verified terminal owner, never invent a pause.
+    if 'user_pause_blocked' not in manifest and metadata.get('terminal_status') in {'BLOCKED','FAILED'}:
+        pointer = load_task_manifest(Path(root)/'CENTRAL/ACTIVE_JOB_CONTRACT.json')
+        candidate = load_task_manifest(Path(root)/pointer['terminal_manifest'])
+        if (pointer.get('status') != metadata['terminal_status'] or candidate.get('status') != pointer['status']
+                or candidate.get('task_id') != manifest.get('task_id')
+                or candidate.get('authorized_input_blob') != manifest.get('authorized_input_blob')):
+            raise PlanError('user pause terminal projection owner mismatch')
+        pause_package = candidate
+    pause = verify_user_pause_blocked(root, pause_package, metadata, plan) if 'user_pause_blocked' in pause_package else None
     repair_paths = (_bounded_repair_scope(root, plan, metadata, text_bindings=legacy_text_bindings)
-                    | _planner_bootstrap_repair_scope(root, plan['binding'], metadata))
+                    | _planner_bootstrap_repair_scope(root, plan['binding'], metadata, pause_successor=pause)
+                    | (set(pause['repair_paths']) if pause else set()))
     compiled['scope_paths'] = ', '.join(sorted(set(plan['scope_paths']) | repair_paths))
     if manifest.get('status') == 'COMPLETE':
         for unit_id, record in plan['ledger']['units'].items():

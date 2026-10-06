@@ -69,6 +69,25 @@ def complete_manifest():
 
 
 class JevCheckpointTests(unittest.TestCase):
+    def test_user_pause_blocked_requires_verified_git_receipt_and_never_bypasses_complete(self):
+        from tests.test_execution_planner import UserPauseBlockedTerminalTests
+        fixture = UserPauseBlockedTerminalTests(); fixture.setUp()
+        try:
+            manifest = fixture.manifest
+            manifest['terminal_path_review'] = {
+                'kind': 'USER_PAUSE_BLOCKED', 'task_id': fixture.task,
+                'input_blob': fixture.input, 'base_commit': fixture.pause,
+                'result': 'PASS', 'unresolved_findings': 0,
+                'source_bindings': fixture.receipt['source_effect_inventory']}
+            audit_manifest(manifest, root=fixture.root, resolved_plan=fixture.plan)
+            manifest['status'] = 'COMPLETE'
+            with self.assertRaises(CheckpointError):
+                audit_manifest(manifest, root=fixture.root, resolved_plan=fixture.plan)
+            manifest['status'] = 'BLOCKED'; manifest.pop('user_pause_blocked')
+            with self.assertRaises(CheckpointError):
+                audit_manifest(manifest, root=fixture.root, resolved_plan=fixture.plan)
+        finally: fixture.doCleanups()
+
     def test_preserved_terminal_contract_git_blob_matches_raw_reference(self):
         import hashlib, subprocess
         pointer = json.loads((ROOT / 'CENTRAL/ACTIVE_JOB_CONTRACT.json').read_text(encoding='utf-8'))

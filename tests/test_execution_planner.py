@@ -2323,4 +2323,198 @@ class NativePlanIntegrationTests(unittest.TestCase):
         self.assertEqual('PASS',planner.verify_derived_plan(repo,plan)['status'])
 
 
+class UserPauseBlockedTerminalTests(unittest.TestCase):
+    """Exact Git pause/one-use repair; unfinished science never becomes accepted."""
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(); self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name); self.task = 'PLANNER-FIXTURE'
+        self.paths = {'tools/execution_planner.py', 'tools/jev_checkpoints.py',
+                      'tests/test_execution_planner.py', 'tests/test_jev_checkpoints.py'}
+        self.git('init'); self.git('config', 'user.email', 'fixture@example.invalid')
+        self.git('config', 'user.name', 'Fixture'); self.git('config', 'core.autocrlf', 'false')
+        self.manifest_path = 'RESULTS/' + self.task + '.json'
+        self.save(self.manifest_path, {'task_id': self.task, 'status': 'RUNNING',
+                                     'science': {'unchanged': True}, 'job45_complete': False})
+        for path in self.paths: self.write(path, 'before\n')
+        self.pause = self.commit('pause main')
+        self.write('CENTRAL/CODEX_INPUT.md', 'fixture exact input\n')
+        self.input = self.git('hash-object', '-w', 'CENTRAL/CODEX_INPUT.md')
+        self.plan = compile_units([unit('U1'), unit('U2')])
+        self.plan['binding'].update(base_commit=self.pause, input_blob=self.input,
+                                   execution_checkout=str(self.root))
+        planner._seal(self.plan)
+        ledger = planner.ExecutionLedger(self.plan)
+        ledger.record_unit('U1', {'value': 1, 'unconsumed': 1},
+                           runtime_profile=self.plan['units_by_id']['U1']['runtime']['effective_profile'])
+        self.plan = ledger.plan
+        self.plan_path = 'TEMPORARY/' + self.task + '/execution-plan.json'
+        self.save(self.plan_path, self.plan)
+        self.plan_blob = self.git('hash-object', '-w', self.plan_path)
+        self.state = {'status': 'RUNNING', 'executor_status': 'PENDING',
+            'executor_checkpoint': 'USER_PAUSE_PLAN_V62', 'task_id': self.task,
+            'running_input_blob': self.input, 'running_main_base': self.pause,
+            'executor_thread_id': self.plan['binding']['executor_thread_id'],
+            'execution_plan_blob': self.plan_blob, 'execution_plan_version': str(self.plan['version']),
+            'execution_plan_sha256': self.plan['plan_sha256']}
+        self.save_state(); self.lock = self.commit('lock and exact paused plan')
+        self.grant_path = 'DATA/Download/' + self.task + '/blocked-terminalization-repair-authorization.json'
+        self.grant = {'schema_version': 1, 'kind': 'USER_EXPLICIT_SAME_LOCK_BLOCKED_TERMINALIZATION_REPAIR',
+            'authorization_id': 'PAUSE-ONE', 'task_id': self.task, 'current_input_blob': self.input,
+            'original_lock_commit': self.lock, 'pause_checkpoint_main': self.pause,
+            'pause_plan_version': self.plan['version'], 'pause_plan_blob': self.plan_blob,
+            'pause_plan_sha256': self.plan['plan_sha256'], 'expected_dispatch_head': self.lock,
+            'executor_thread_id': self.plan['binding']['executor_thread_id'],
+            'requested_terminal_status': 'BLOCKED', 'blocker_class': 'USER_PAUSED_FOR_GOVERNANCE_EFFICIENCY_REPAIR',
+            'user_authority': {'source': 'DIRECT_USER_MESSAGE', 'original_user_messages': ['Pause; terminalize only']},
+            'one_time_repair': {'authorized': True, 'max_consumptions': 1,
+                                'allowed_main_paths': sorted(self.paths)},
+            'no_new_top_level_task': True, 'no_second_preflight': True, 'no_retry_budget_reset': True}
+        self.save(self.grant_path, self.grant); self.publication = self.commit('grant publication')
+        self.auth = self.git('rev-parse', self.publication + ':' + self.grant_path)
+        self.state.update(executor_status='ACTIVE', blocked_terminalization_repair_grant_consumed='false',
+                          blocked_terminalization_repair_grant_blob=self.auth)
+        self.save_state(); self.activation = self.commit('activate terminal repair')
+        self.git('checkout', '--detach', self.pause)
+        for path in self.paths: self.write(path, 'after\n')
+        self.checkpoint = self.commit('four source repair checkpoint')
+        self.git('checkout', '--detach', self.activation)
+        consumed = {**copy.deepcopy(self.grant), 'consumption': {'count': 1,
+            'original_authorization_blob': self.auth, 'expected_dispatch_head': self.activation,
+            'main_checkpoint': self.checkpoint, 'changed_main_paths': sorted(self.paths),
+            'source_before_git_blobs': {p: self.git('rev-parse', self.pause + ':' + p) for p in self.paths},
+            'source_after_git_blobs': {p: self.git('rev-parse', self.checkpoint + ':' + p) for p in self.paths},
+            'focused_tests_exit_code': 0, 'terminal_regressions_exit_code': 0}}
+        self.save(self.grant_path, consumed)
+        self.consumed_blob = self.git('hash-object', self.grant_path)
+        self.state.update(blocked_terminalization_repair_grant_consumed='true',
+            blocked_terminalization_repair_grant_blob=self.consumed_blob,
+            blocked_terminalization_repair_checkpoint=self.checkpoint)
+        self.save_state(); self.consumption = self.commit('consume once')
+        self.git('update-ref', 'refs/remotes/origin/gpt-dispatch', self.consumption)
+        self.git('checkout', '--detach', self.checkpoint)
+        self.md = {**metadata(), 'task_id': self.task, 'input_blob': self.input,
+                   'dispatch_base_commit': self.pause, 'dispatch_lock_commit': self.lock,
+                   'execution_checkout': str(self.root), 'execution_plan_blob': self.plan_blob}
+        self.manifest = json.loads((self.root/self.manifest_path).read_text())
+        self.manifest.update(schema_version=3, status='BLOCKED', authorized_input_blob=self.input,
+            base_commit=self.pause, original_lock_commit=self.lock,
+            executor_thread_id=self.md['executor_thread_id'], execution_plan=copy.deepcopy(self.plan))
+        self.receipt = {'schema_version': 1, 'kind': 'USER_PAUSE_BLOCKED', 'task_id': self.task,
+            'input_blob': self.input, 'base_commit': self.pause, 'original_lock_commit': self.lock,
+            'executor_thread_id': self.md['executor_thread_id'], 'pause_main': self.pause,
+            'plan_version': self.plan['version'], 'plan_blob': self.plan_blob,
+            'plan_sha256': self.plan['plan_sha256'], 'incomplete_units': ['U2'],
+            'grant_path': self.grant_path, 'grant_publication_commit': self.publication,
+            'original_authorization_blob': self.auth, 'grant_consumption_commit': self.consumption,
+            'consumed_grant_blob': self.consumed_blob, 'source_repair_checkpoint': self.checkpoint,
+            'source_effect_inventory': {p: {'hash_mode': 'RAW_BYTES',
+                'sha256': hashlib.sha256((self.root/p).read_bytes()).hexdigest()} for p in self.paths}}
+        self.manifest['user_pause_blocked'] = self.receipt
+        self.save('CENTRAL/ACTIVE_JOB_CONTRACT.json', {'task_id': self.task,
+            'base_commit': self.pause, 'current_task': self.md})
+        self.save(self.manifest_path, self.manifest)
+
+    def git(self, *args):
+        return subprocess.check_output(['git', *args], cwd=self.root, stderr=subprocess.PIPE).decode().strip()
+
+    def write(self, path, text):
+        target = self.root/path; target.parent.mkdir(parents=True, exist_ok=True); target.write_text(text)
+
+    def save(self, path, value): self.write(path, json.dumps(value, indent=2) + '\n')
+    def save_state(self): self.write('CENTRAL/CODEX_JOB_STATE.md', '\n'.join(k+': '+v for k,v in self.state.items())+'\n')
+    def commit(self, message):
+        self.git('add', '.'); self.git('commit', '-m', message); return self.git('rev-parse', 'HEAD')
+    def verify(self):
+        return planner.verify_user_pause_blocked(self.root, self.manifest, self.md, self.manifest['execution_plan'])
+
+    def test_exact_partial_blocked_passes_without_execution_or_acceptance(self):
+        before = copy.deepcopy(self.plan)
+        self.assertEqual(self.paths, set(self.verify()['repair_paths']))
+        self.assertEqual(before, self.manifest['execution_plan'])
+
+    def test_same_partial_payload_under_complete_fails(self):
+        self.manifest['status'] = 'COMPLETE'
+        with self.assertRaises(planner.PlanError): self.verify()
+        with self.assertRaises(planner.PlanError): planner.verify_terminal(self.plan, {})
+
+    def test_missing_foreign_stale_and_incomplete_binding_fail(self):
+        for key, value in [('task_id', 'foreign'), ('input_blob', 'a'*40),
+                           ('base_commit', 'a'*40), ('original_lock_commit', 'a'*40),
+                           ('plan_blob', 'a'*40), ('plan_sha256', '0'*64),
+                           ('pause_main', self.checkpoint), ('incomplete_units', [])]:
+            with self.subTest(key=key):
+                original = copy.deepcopy(self.receipt); self.receipt[key] = value
+                with self.assertRaises(planner.PlanError): self.verify()
+                self.receipt.clear(); self.receipt.update(original)
+        self.manifest.pop('user_pause_blocked')
+        with self.assertRaises(planner.PlanError): self.verify()
+
+    def test_post_pause_execution_and_extra_canonical_mutation_fail(self):
+        self.manifest['execution_plan']['ledger']['executions'].append({'unit_id': 'U2'})
+        with self.assertRaises(planner.PlanError): self.verify()
+        self.manifest['execution_plan'] = copy.deepcopy(self.plan)
+        self.write('CODE/research/new_science.py', 'not authorized\n')
+        with self.assertRaises(planner.PlanError): self.verify()
+
+    def test_scientific_manifest_rewrite_or_stale_source_inventory_fail(self):
+        self.manifest['science'] = {'unchanged': False}
+        with self.assertRaises(planner.PlanError): self.verify()
+        self.manifest['science'] = {'unchanged': True}
+        self.receipt['source_effect_inventory']['tools/jev_checkpoints.py']['sha256'] = '0'*64
+        with self.assertRaises(planner.PlanError): self.verify()
+
+    def test_detached_consumption_and_rehashed_physical_source_drift_fail(self):
+        self.git('update-ref', 'refs/remotes/origin/gpt-dispatch', self.activation)
+        with self.assertRaisesRegex(planner.PlanError, 'not durable'): self.verify()
+        self.git('update-ref', 'refs/remotes/origin/gpt-dispatch', self.consumption)
+        self.write('tools/jev_checkpoints.py', 'unconsumed second repair\n')
+        self.receipt['source_effect_inventory']['tools/jev_checkpoints.py']['sha256'] = hashlib.sha256(
+            (self.root/'tools/jev_checkpoints.py').read_bytes()).hexdigest()
+        with self.assertRaisesRegex(planner.PlanError, 'physical repair source'): self.verify()
+
+    def test_post_consumption_execution_even_if_later_restored_fails(self):
+        changed = copy.deepcopy(self.plan)
+        ledger = planner.ExecutionLedger(changed)
+        ledger.record_unit('U2', {'value': 2, 'unconsumed': 2},
+            runtime_profile=changed['units_by_id']['U2']['runtime']['effective_profile'])
+        env = {**os.environ, 'GIT_INDEX_FILE': str(self.root/'.git/tail-index')}
+        def tail_commit(parent, payload):
+            subprocess.run(['git','read-tree',parent],cwd=self.root,env=env,check=True,capture_output=True)
+            plan_blob = self.plan_blob if payload == self.plan else subprocess.check_output(
+                ['git','hash-object','-w','--stdin'],cwd=self.root,input=json.dumps(payload).encode()).decode().strip()
+            state = {**self.state,'execution_plan_path':self.plan_path,'execution_plan_blob':plan_blob,
+                'execution_plan_version':str(payload['version']),'execution_plan_sha256':payload['plan_sha256']}
+            state_blob = subprocess.check_output(['git','hash-object','-w','--stdin'],cwd=self.root,
+                input=('\n'.join(k+': '+v for k,v in state.items())+'\n').encode()).decode().strip()
+            for path, value in [(self.plan_path,plan_blob),('CENTRAL/CODEX_JOB_STATE.md',state_blob)]:
+                subprocess.run(['git','update-index','--add','--cacheinfo','100644,'+value+','+path],
+                    cwd=self.root,env=env,check=True,capture_output=True)
+            tree = subprocess.check_output(['git','write-tree'],cwd=self.root,env=env).decode().strip()
+            return subprocess.check_output(['git','commit-tree',tree,'-p',parent],cwd=self.root,
+                input=b'post-pause control update\n').decode().strip()
+        bad = tail_commit(self.consumption, ledger.plan)
+        self.git('update-ref','refs/remotes/origin/gpt-dispatch',bad)
+        with self.assertRaisesRegex(planner.PlanError,'post-consumption'): self.verify()
+        restored = tail_commit(bad,self.plan)
+        self.git('update-ref','refs/remotes/origin/gpt-dispatch',restored)
+        with self.assertRaisesRegex(planner.PlanError,'post-consumption'): self.verify()
+    def test_shallow_sparse_pause_runs_through_public_jev_cli(self):
+        self.git('config', 'core.sparseCheckout', 'true')
+        self.git('update-index', '--skip-worktree', 'tools/jev_checkpoints.py')
+        (self.root/'tools/jev_checkpoints.py').unlink()
+        # Mark exactly the actual main boundary shallow, retaining pinned control
+        # objects; this exercises header ancestry without requiring a remote host.
+        (self.root/'.git/shallow').write_text(self.pause+'\n')
+        self.manifest['terminal_path_review'] = {'kind': 'USER_PAUSE_BLOCKED',
+            'task_id': self.task, 'input_blob': self.input, 'base_commit': self.pause,
+            'result': 'PASS', 'unresolved_findings': 0,
+            'source_bindings': self.receipt['source_effect_inventory']}
+        self.save(self.manifest_path, self.manifest)
+        result = subprocess.run([sys.executable, str(ROOT/'tools/jev_checkpoints.py'),
+            '--repo', str(self.root), '--audit-manifest', str(self.root/self.manifest_path),
+            '--validate-policy', str(ROOT/'CENTRAL/SKILL_ROUTING_POLICY.json'),
+            '--require-current-schema'],capture_output=True,text=True)
+        self.assertEqual(0, result.returncode, result.stdout+result.stderr)
+
+
 if __name__ == '__main__': unittest.main()

@@ -323,11 +323,28 @@ def load_jev_policy(path: Path) -> dict[str, Any]:
     return jev
 
 
-def audit_manifest(manifest: Mapping[str, Any], *, resolved_plan=None) -> None:
+def audit_manifest(manifest: Mapping[str, Any], *, resolved_plan=None, root=None) -> None:
     if manifest.get('schema_version') == 3:
         # Prospective focused review replaces a checklist of unrelated SKIPPED
         # calls. Legacy schemas keep their exact historical coverage contract.
         review = manifest.get('terminal_path_review', {})
+        if review.get('kind') == 'USER_PAUSE_BLOCKED':
+            if root is None: raise CheckpointError('user pause requires exact Git authority verification')
+            try:
+                from tools.execution_planner import verify_user_pause_blocked
+            except ModuleNotFoundError:
+                from execution_planner import verify_user_pause_blocked
+            try:
+                verify_user_pause_blocked(root, manifest, plan=resolved_plan)
+            except (ValueError, OSError) as error:
+                raise CheckpointError(str(error)) from error
+            if (review.get('task_id') != manifest['task_id']
+                    or review.get('input_blob') != manifest['authorized_input_blob']
+                    or review.get('base_commit') != manifest['base_commit']
+                    or review.get('result') != 'PASS' or review.get('unresolved_findings') != 0
+                    or review.get('source_bindings') != manifest['user_pause_blocked']['source_effect_inventory']):
+                raise CheckpointError('user pause deterministic terminal record mismatch')
+            return
         if (not manifest.get('task_id') or review.get('task_id') != manifest['task_id']
                 or review.get('input_blob') != manifest.get('authorized_input_blob')
                 or review.get('base_commit') != manifest.get('base_commit')
@@ -466,7 +483,7 @@ def main() -> int:
                 except ModuleNotFoundError: from execution_planner import resolve_task_plan
                 pointer = json.loads((args.repo/'CENTRAL/ACTIVE_JOB_CONTRACT.json').read_text(encoding='utf8'))
                 resolved_plan = resolve_task_plan(args.repo,manifest,pointer['current_task'])
-            audit_manifest(manifest,resolved_plan=resolved_plan)
+            audit_manifest(manifest,resolved_plan=resolved_plan,root=args.repo)
             if manifest.get('schema_version') == 3:
                 import subprocess
                 root = args.repo.resolve(); review = manifest['terminal_path_review']
@@ -474,7 +491,10 @@ def main() -> int:
                 if (pointer.get('task_id') != manifest['task_id'] or pointer.get('base_commit') != manifest['base_commit']
                         or pointer.get('current_task', {}).get('input_blob') != manifest['authorized_input_blob']):
                     raise CheckpointError('focused terminal review differs from canonical task authority')
-                for relative, binding in review['source_bindings'].items():
+                # The pause verifier already checks physical or exact sparse Git
+                # bytes, index/checkpoint identities and the full source inventory.
+                bindings = {} if review.get('kind') == 'USER_PAUSE_BLOCKED' else review['source_bindings']
+                for relative, binding in bindings.items():
                     if not isinstance(binding,dict): raise CheckpointError('focused review source binding malformed')
                     if (not isinstance(relative,str) or Path(relative).is_absolute() or '\\' in relative
                             or ':' in relative or '..' in Path(relative).parts):
