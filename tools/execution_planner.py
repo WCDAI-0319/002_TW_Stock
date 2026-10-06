@@ -3713,7 +3713,7 @@ def committed_dependency_paths(root, plan, metadata, entries, selected, *, termi
         future,sealed_reads,control_bindings,live,review_regions,superseded=_blocked_sparse_declarations(root,plan,metadata,terminal_manifest)
     terminal_owner='RESULTS/'+plan['binding']['task_id']+'.json'
     pending.update(p for p in entries if p=='.gitattributes' or p.endswith('/.gitattributes'))
-    verified_git_bindings=set(); verified_commits=set(); foreign_archives={}; certified_archives=set()
+    verified_git_bindings=set(); verified_commits=set(); foreign_archives={}; certified_archives=set();symbolic_owners={}
     provenance_manifest=provenance_task=None
     if 'SKILLS/validation/SKILL.md' in selected:
         from tools.model_reference_ownership_audit import MANIFEST,TASK_ID
@@ -3787,8 +3787,9 @@ def committed_dependency_paths(root, plan, metadata, entries, selected, *, termi
         task=value.get('task_id');unit_id=value.get('unit_id')
         if (not isinstance(task,str) or not re.fullmatch('[A-Za-z0-9][A-Za-z0-9_.-]*',task)
                 or task==plan['binding']['task_id'] or not owner.startswith('RESULTS/'+task+'/')
-                or not isinstance(unit_id,str) or not {'input_blob','base_commit','sources'}<=set(value)
-                or not isinstance(value['sources'],list)):return False
+                or not isinstance(unit_id,str) or not {'input_blob','base_commit'}<=set(value)
+                or 'sources' not in value and not review_regions
+                or 'sources' in value and not isinstance(value['sources'],list)):return False
         root_owner='RESULTS/'+task+'.json'
         if root_owner not in entries:return False
         if task not in foreign_archives:
@@ -3811,16 +3812,25 @@ def committed_dependency_paths(root, plan, metadata, entries, selected, *, termi
             raise PlanError('dependency recovery historical subreceipt material receipt missing')
         outputs=record.get('outputs',{})
         pins=[v for v in outputs.values() if isinstance(v,dict) and v.get('path')==owner] if isinstance(outputs,dict) else []
-        if len(pins)!=1 or pins[0].get('sha256')!=expected:
-            raise PlanError('dependency recovery historical subreceipt output binding mismatch')
         if not isinstance(record.get('material_text_identities',{}),dict):
             raise PlanError('dependency recovery malformed historical text identities')
         identity=record.get('material_text_identities',{}).get(owner)
+        mode=pins[0].get('hash_mode','RAW_BYTES') if len(pins)==1 else None
+        pin_sha=pins[0].get('sha256') if len(pins)==1 else None
+        lf_pin=(bool(review_regions) and mode=='UTF8_LF'
+                and identity=={'hash_mode':'UTF8_LF','sha256':pin_sha})
+        if (len(pins)!=1 or not isinstance(pin_sha,str) or not re.fullmatch('[a-f0-9]{64}',pin_sha)
+                or pin_sha!=expected and not lf_pin
+                or review_regions and mode not in {'RAW_BYTES','UTF8_LF'}):
+            raise PlanError('dependency recovery historical subreceipt output binding mismatch')
         matched=ExecutionLedger._effect_bytes_match(owner,expected,identity,raw,{})
         if not matched and identity is None:
             checkout=checkout_bytes(owner,raw,expected)
             matched=checkout is not None and hashlib.sha256(checkout).hexdigest()==expected
         if not matched:raise PlanError('dependency recovery historical subreceipt hash mismatch')
+        if 'sources' not in value:
+            certified_archives.add(task)
+            return True  # Exact preserved DONE effect; its fields describe that old execution.
         sources=value['sources']
         if (not isinstance(sources,list) or any(not isinstance(s,dict) or not {'path','sha256'}<=set(s) for s in sources)):
             raise PlanError('dependency recovery malformed historical source declarations: '+owner)
@@ -3855,10 +3865,38 @@ def committed_dependency_paths(root, plan, metadata, entries, selected, *, termi
             raw=subprocess.check_output(['git','cat-file','blob',entry[1]],cwd=root)
             observed=_decision_json(raw)
             if (isinstance(observed,dict) and observed.get('task_id')==task
-                    and {'input_blob','base_commit','unit_id','sources'}<=set(observed)
-                    and isinstance(observed['sources'],list)
+                    and {'input_blob','base_commit','unit_id'}<=set(observed)
+                    and (isinstance(observed.get('sources'),list) or review_regions and 'sources' not in observed)
                     and certified_declarations(receipt,observed,raw)):return True
         return False
+    def certified_legacy_sources(owner,value,raw):
+        if (not review_regions or not owner.startswith('DATA/derived/')
+                or not owner.endswith('/research_execution_manifest.json') or not isinstance(value,dict)):
+            return False
+        task=value.get('task_id')
+        if (not isinstance(task,str) or not re.fullmatch('[A-Za-z0-9][A-Za-z0-9_.-]*',task)
+                or task==plan['binding']['task_id']):return False
+        report='RESULTS/'+task+'.md'
+        registry=_decision_json(preserved_owner('CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json'))
+        matches=[r for r in registry.get('questions',[]) if isinstance(r,dict)
+            and task in r.get('established_by_tasks',[]) and owner in r.get('evidence_pointers',[])
+            and report in r.get('evidence_pointers',[]) and r.get('hash_mode')=='UTF8_LF']
+        if not matches:return False
+        preserved_owner(owner);text=preserved_owner(report)
+        if (not re.search(r'^task_id:\s*`'+re.escape(task)+r'`\s*$',text.decode('utf8'),re.M)
+                or not re.search(r'^status:\s*`COMPLETE`\s*$',text.decode('utf8'),re.M)
+                or not any(all(r.get('evidence_hashes',{}).get(p)==hashlib.sha256(b.replace(b'\r\n',b'\n')).hexdigest()
+                    for p,b in ((owner,raw),(report,text))) for r in matches)):
+            raise PlanError('dependency recovery legacy archive certificate mismatch')
+        sources=value.get('source_files')
+        if not isinstance(sources,dict) or not sources:raise PlanError('dependency recovery malformed legacy source declarations')
+        for pin in sources.values():
+            if (not isinstance(pin,dict) or set(pin) not in ({'path','sha256'},{'path','sha256','hash_mode'})
+                    or not isinstance(pin.get('sha256'),str) or not re.fullmatch('[a-f0-9]{64}',pin['sha256'])
+                    or pin.get('hash_mode','RAW_BYTES') not in {'RAW_BYTES','UTF8_LF'}):
+                raise PlanError('dependency recovery malformed legacy source binding')
+            path_guard(pin['path'])
+        return True  # Registry/report certify the archive, never its old raw-source availability.
     def certified_checker_review(owner,value,raw):
         directory='DATA/derived/gov_model_lifecycle_reconcile_20260930/'
         task='GOV-MODEL-LIFECYCLE-RECONCILE-JOB3-JOB4-JOB45-20260930'
@@ -3956,13 +3994,31 @@ def committed_dependency_paths(root, plan, metadata, entries, selected, *, termi
         origins.setdefault(relative,set()).add(('OWNER',owner))
         binding_owners.setdefault((relative,expected,mode),set()).add(owner)
     def references(value, *, owner, model=False, slot=None, record_task=None, slot_item=False,
-                   candidate_commit=None, historical_source=False, provenance_owner=False, pointer=(), declarations=False, checker_review=False):
+                   candidate_commit=None, historical_source=False, provenance_owner=False, pointer=(), declarations=False, checker_review=False,legacy_sources=False):
         if owner==terminal_owner and pointer in superseded:
             before,current,raw_effect=superseded[pointer]
             if value!=before:raise PlanError('blocked sparse recovery superseded observation changed')
             add_binding(before['path'],current['sha256'],current['hash_mode'],owner=owner)
             add_binding(before['path'],raw_effect,'RAW_BYTES',owner=owner)
             return  # Historical observation only; current DONE bytes still must match.
+        if (review_regions and owner=='RESULTS/'+plan['binding']['task_id']+'/job4-closure.json'
+                and pointer==('post_change_acceptance','reviewed_before_integration')):
+            receipt=plan['ledger']['units'].get('G_CLOSURE',{});pin=receipt.get('outputs',{}).get('result',{}).get('closure_evidence')
+            pause=terminal_manifest.get('user_pause_blocked',{}).get('pause_main')
+            if (receipt.get('state')!='DONE' or digest(receipt.get('outputs'))!=receipt.get('output_fingerprint')
+                    or not isinstance(pin,dict) or pin.get('path')!=owner or pin.get('hash_mode')!='UTF8_LF'
+                    or receipt.get('material_text_identities',{}).get(owner)!={k:v for k,v in pin.items() if k!='path'}
+                    or not isinstance(pause,str) or not re.fullmatch('[a-f0-9]{40}',pause)):
+                raise PlanError('blocked sparse recovery closure integration identity mismatch')
+            original=_decision_json(_exact_object(root,pause,owner))
+            if (_git(root,'rev-parse',pause+':'+owner)!=entries[owner][1]
+                    or value!=original.get('post_change_acceptance',{}).get('reviewed_before_integration')
+                    or not isinstance(value,dict) or set(value)!={'path','sha256','hash_mode'}
+                    or value['path']!=owner or value['hash_mode']!='UTF8_LF'
+                    or not isinstance(value['sha256'],str) or not re.fullmatch('[a-f0-9]{64}',value['sha256'])):
+                raise PlanError('blocked sparse recovery closure pre-integration observation changed')
+            add_binding(owner,pin['sha256'],'UTF8_LF',owner=owner)
+            return  # Before-integration self observation; current integrated bytes remain checked.
         if (control_bindings and owner==terminal_owner and len(pointer)==7
                 and pointer[:3]==('execution_plan','ledger','units')
                 and pointer[3]==sealed_reads.get('CENTRAL/CODEX_INPUT.md')
@@ -4073,18 +4129,19 @@ def committed_dependency_paths(root, plan, metadata, entries, selected, *, termi
             for key,child in value.items():
                 if declarations and not pointer and key=='sources':continue
                 if checker_review and not pointer and key=='guard_source_pins':continue
+                if legacy_sources and not pointer and key=='source_files':continue
                 definition_slot=(len(pointer)==3 and pointer[0]=='candidates'
                     and isinstance(pointer[1],int) and pointer[2]=='definition')
                 history=(definition_slot and key in {'source_implementation','sources'}
                     and candidate_commit is not None) or (key=='value' and fragment)
                 references(child, owner=owner, model=model, slot=key, record_task=record_task,
                     candidate_commit=candidate_commit if key=='definition' or history else None,
-                    historical_source=history,provenance_owner=provenance_owner,pointer=pointer+(key,),declarations=declarations,checker_review=checker_review)
+                    historical_source=history,provenance_owner=provenance_owner,pointer=pointer+(key,),declarations=declarations,checker_review=checker_review,legacy_sources=legacy_sources)
         elif isinstance(value, list):
             for index,child in enumerate(value):
                 references(child, owner=owner, model=model, slot=slot, record_task=record_task, slot_item=True,
                     candidate_commit=candidate_commit,historical_source=historical_source,
-                    provenance_owner=provenance_owner,pointer=pointer+(index,),declarations=declarations,checker_review=checker_review)
+                    provenance_owner=provenance_owner,pointer=pointer+(index,),declarations=declarations,checker_review=checker_review,legacy_sources=legacy_sources)
         elif model and isinstance(value, str):
             relative = value.split('#', 1)[0]
             if (relative in entries and relative.startswith(('MODEL/','DATA/','RESULTS/','HISTORY/'))
@@ -4113,8 +4170,14 @@ def committed_dependency_paths(root, plan, metadata, entries, selected, *, termi
             target = raw.decode('utf8')
             if '\n' in target or '\r' in target or target.startswith(('/', '\\')) or ':' in target:
                 raise PlanError('dependency recovery unsafe symbolic reference')
+            physical=root/relative
+            if (physical.is_symlink() and physical.readlink().as_posix()!=target
+                    or not physical.is_symlink() and physical.exists()
+                       and (not physical.is_file() or physical.read_bytes()!=raw)):
+                raise PlanError('dependency recovery physical symbolic reference drift')
             owner = posixpath.normpath(posixpath.join(posixpath.dirname(relative), target))
             path_guard(owner); pending.add(owner)
+            symbolic_owners[relative]=owner
             origins.setdefault(owner,set()).add(('OWNER',relative))
         else:
             full = root/relative
@@ -4130,26 +4193,44 @@ def committed_dependency_paths(root, plan, metadata, entries, selected, *, termi
                 value = _decision_json(raw)
                 if certified_archive(relative,value):
                     seen.add(relative);continue  # Frozen foreign history is not today's live plan or PASS.
+                declarations=certified_declarations(relative,value,raw)
+                if declarations and review_regions:
+                    seen.add(relative);continue  # Preserve the sealed old effect, not current source declarations.
                 provenance_owner=(relative==provenance_manifest and isinstance(value,dict)
                     and value.get('schema_version')==1 and value.get('task_id')==provenance_task)
                 references(value, owner=relative,
                     model=relative.startswith('MODEL/') and 'SKILLS/validation/SKILL.md' in selected,
                     record_task=value.get('task_id') if isinstance(value,dict) else None,provenance_owner=provenance_owner,
-                    declarations=certified_declarations(relative,value,raw),checker_review=certified_checker_review(relative,value,raw))
+                    declarations=declarations,checker_review=certified_checker_review(relative,value,raw),
+                    legacy_sources=certified_legacy_sources(relative,value,raw))
         seen.add(relative)
+    def binding_owner(relative):
+        trail=set()
+        while relative in symbolic_owners:
+            if relative in trail:raise PlanError('dependency recovery symbolic reference cycle')
+            trail.add(relative);relative=symbolic_owners[relative]
+        if relative not in seen or entries[relative][0] not in {'100644','100755'}:
+            raise PlanError('dependency recovery symbolic reference has no tracked content owner')
+        return relative
+    for relative in symbolic_owners:binding_owner(relative)
+    verified_content_bindings=set()
     for relative, expected_rows in bindings.items():
-        raw = subprocess.check_output(['git', 'cat-file', 'blob', entries[relative][1]], cwd=root)
+        content_owner=binding_owner(relative)
+        raw = subprocess.check_output(['git', 'cat-file', 'blob', entries[content_owner][1]], cwd=root)
         for expected, mode in expected_rows:
+            identity=(content_owner,expected,mode)
+            if identity in verified_content_bindings:continue
             value = raw.replace(b'\r\n', b'\n') if mode == 'UTF8_LF' else raw
             if hashlib.sha256(value).hexdigest() != expected:
-                canonical=ExecutionLedger._canonical_text(Path(relative),raw)
+                canonical=ExecutionLedger._canonical_text(Path(content_owner),raw)
                 checkout=None
                 if mode=='RAW_BYTES' and canonical is not None:
-                    checkout=checkout_bytes(relative,raw,expected)
-                if (checkout is None or ExecutionLedger._canonical_text(Path(relative),checkout)!=canonical
+                    checkout=checkout_bytes(content_owner,raw,expected)
+                if (checkout is None or ExecutionLedger._canonical_text(Path(content_owner),checkout)!=canonical
                         or hashlib.sha256(checkout).hexdigest()!=expected):
                     raise PlanError('dependency recovery committed evidence hash mismatch: '+relative+
                         '; declared by '+', '.join(sorted(binding_owners[(relative,expected,mode)])))
+            verified_content_bindings.add(identity)
     return sorted(seen)
 
 

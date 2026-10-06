@@ -604,6 +604,105 @@ class BlockedSparseDependencyRecoveryTests(unittest.TestCase):
             self.save('DATA/live.csv',b'drift\n');self.commit_owner()
             with self.assertRaises(ep.PlanError):self.dependencies()
 
+    def add_legacy_registry_archive(self):
+        from tools import execution_planner as ep
+        self.add_sealed_review_regions();task='OLD-TASK';owner='DATA/derived/old/research_execution_manifest.json'
+        report='RESULTS/'+task+'.md';old={'path':'DATA/absent-history.csv','sha256':'a'*64}
+        archive={'task_id':task,'source_files':{'old':old},'outputs':[copy.deepcopy(self.owner)]}
+        raw=json.dumps(archive).encode();text=('task_id: `'+task+'`\nstatus: `COMPLETE`\n').encode()
+        self.save(owner,raw);self.save(report,text)
+        hashes={owner:__import__('hashlib').sha256(raw).hexdigest(),report:__import__('hashlib').sha256(text).hexdigest()}
+        registry={'schema_version':1,'owner':'CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json','questions':[{
+            'established_by_tasks':[task],'evidence_pointers':[owner,report],'evidence_hashes':hashes,'hash_mode':'UTF8_LF'}]}
+        self.save('CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json',json.dumps(registry).encode())
+        self.plan['units'][0]['reads'].append(owner);self.commit_owner()
+        self.plan['binding']['base_commit']=self.git('rev-parse','HEAD');ep._seal(self.plan)
+        self.manifest['execution_plan']=copy.deepcopy(self.plan)
+        self.save('RESULTS/'+self.metadata['task_id']+'.json',json.dumps(self.manifest).encode());self.commit_owner()
+        return owner,archive,old
+
+    def test_registered_legacy_sources_are_history_and_outputs_stay_checked(self):
+        from tools import execution_planner as ep
+        owner,archive,old=self.add_legacy_registry_archive()
+        paths=self.dependencies();self.assertIn(owner,paths);self.assertNotIn(old['path'],paths)
+        self.save('DATA/live.csv',b'drift\n');self.commit_owner()
+        with self.assertRaises(ep.PlanError):self.dependencies()
+
+    def test_legacy_archive_drift_and_fresh_source_cannot_use_history(self):
+        from tools import execution_planner as ep
+        owner,archive,old=self.add_legacy_registry_archive()
+        self.save(owner,json.dumps(archive).encode()+b'\n');self.commit_owner()
+        with self.assertRaises(ep.PlanError):self.dependencies()
+        self.save(owner,json.dumps(archive).encode());self.commit_owner()
+        self.manifest['fresh_source']=old
+        self.save('RESULTS/'+self.metadata['task_id']+'.json',json.dumps(self.manifest).encode());self.commit_owner()
+        with self.assertRaises(ep.PlanError):self.dependencies()
+
+    def test_hash_bound_symbolic_evidence_checks_target_bytes_and_cycles(self):
+        from tools import execution_planner as ep
+        self.git('config','core.symlinks','false')
+        link='DATA/alias.csv';target='live.csv'
+        def set_link(path,text):
+            blob=subprocess.check_output(['git','hash-object','-w','--stdin'],cwd=self.root,input=text.encode()).decode().strip()
+            self.git('update-index','--add','--cacheinfo','120000,'+blob+','+path)
+            self.git('checkout-index','--force','--',path)
+        set_link(link,target);self.git('commit','-m','exact evidence alias')
+        self.owner={'path':link,'sha256':__import__('hashlib').sha256(b'live\n').hexdigest()};self.commit_owner()
+        self.assertIn('DATA/live.csv',self.dependencies())
+        self.save('DATA/live.csv',b'drift\n');self.commit_owner()
+        with self.assertRaises(ep.PlanError):self.dependencies()
+        set_link(link,'cycle.csv');set_link('DATA/cycle.csv','alias.csv');self.git('commit','-m','cyclic evidence aliases')
+        with self.assertRaisesRegex(ep.PlanError,'symbolic reference cycle'):self.dependencies()
+
+    def add_foreign_sealed_effect(self,raw_output_pin=False):
+        from tools import execution_planner as ep
+        from tests.test_execution_planner import compile_units,unit
+        self.add_sealed_review_regions();task='OLD-TASK';owner='RESULTS/'+task+'/history.json'
+        row=unit('OLD_RECEIPT',mutation=owner);row['output_path']=owner;old=compile_units([row])
+        old['binding']['task_id']=task
+        value={'task_id':task,'unit_id':row['unit_id'],'input_blob':old['binding']['input_blob'],
+               'base_commit':old['binding']['base_commit'],'source_references':[{'path':'DATA/live.csv','sha256':'a'*64}]}
+        lf=(json.dumps(value,indent=2)+'\n').encode();raw=lf.replace(b'\n',b'\r\n')
+        sha=__import__('hashlib').sha256(raw).hexdigest();lf_sha=__import__('hashlib').sha256(lf).hexdigest()
+        outputs={'artifact':{'path':owner,'hash_mode':'UTF8_LF','sha256':sha if raw_output_pin else lf_sha}}
+        old['ledger']['units'][row['unit_id']]={'state':'DONE','outputs':outputs,'output_fingerprint':ep.digest(outputs),
+            'material_effects':{owner:sha},'material_text_identities':{owner:{'hash_mode':'UTF8_LF','sha256':lf_sha}}};ep._seal(old)
+        archive={'task_id':task,'status':'COMPLETE','input_blob':old['binding']['input_blob'],
+                 'base_commit':old['binding']['base_commit'],'execution_plan':old}
+        self.save(owner,raw);self.save('RESULTS/'+task+'.json',json.dumps(archive).encode())
+        self.plan['units'][0]['reads'].append(owner);self.commit_owner();self.plan['binding']['base_commit']=self.git('rev-parse','HEAD');ep._seal(self.plan)
+        self.manifest['execution_plan']=copy.deepcopy(self.plan)
+        self.save('RESULTS/'+self.metadata['task_id']+'.json',json.dumps(self.manifest).encode());self.commit_owner()
+        return owner,raw
+
+    def test_foreign_done_effect_is_history_and_drift_fails(self):
+        from tools import execution_planner as ep
+        owner,raw=self.add_foreign_sealed_effect();self.assertIn(owner,self.dependencies())
+        self.save(owner,raw+b'\n');self.commit_owner()
+        with self.assertRaises(ep.PlanError):self.dependencies()
+
+    def test_foreign_old_raw_pin_label_is_retained_as_history(self):
+        owner,raw=self.add_foreign_sealed_effect(raw_output_pin=True)
+        self.assertIn(owner,self.dependencies())
+
+    def test_exact_preintegration_self_observation_keeps_integrated_hash(self):
+        from tools import execution_planner as ep
+        from tests.test_execution_planner import compile_units,unit
+        owner='RESULTS/'+self.metadata['task_id']+'/job4-closure.json'
+        observed={'path':owner,'hash_mode':'UTF8_LF','sha256':'a'*64}
+        raw=json.dumps({'post_change_acceptance':{'reviewed_before_integration':observed}}).encode()
+        sha=__import__('hashlib').sha256(raw).hexdigest();pin={'path':owner,'hash_mode':'UTF8_LF','sha256':sha}
+        read=unit('DONE_READ');read['reads']=[owner]
+        self.plan=compile_units([read,unit('G_CLOSURE',mutation=owner)])
+        outputs={'result':{'closure_evidence':pin}}
+        self.plan['ledger']['units']['G_CLOSURE']={'state':'DONE','outputs':outputs,'output_fingerprint':ep.digest(outputs),
+            'material_text_identities':{owner:{'hash_mode':'UTF8_LF','sha256':sha}}};ep._seal(self.plan)
+        self.save(owner,raw);self.commit_owner();self.manifest['user_pause_blocked']={'pause_main':self.git('rev-parse','HEAD')}
+        with patch.object(ep,'_blocked_sparse_declarations',return_value=({}, {}, [], [], {('sealed',)}, {})):
+            self.assertIn(owner,self.dependencies())
+            self.save(owner,raw+b'\n');self.commit_owner()
+            with self.assertRaises(ep.PlanError):self.dependencies()
+
     def test_actual_prepare_ci_keeps_done_dependencies_and_missing_formation_unmaterialized(self):
         from tools import execution_planner as ep, skill_router as sr
         self.manifest.update(execution_plan=copy.deepcopy(self.plan),
