@@ -609,7 +609,7 @@ def audit_terminal_lifecycle(root, manifest, scope):
         return [str(exc) if isinstance(exc, Invalid) else 'LIFECYCLE_MALFORMED_EVIDENCE:' + type(exc).__name__]
 
 
-def terminal_scope(contract, task_id):
+def terminal_scope(contract, task_id, *, root=None):
     """Never accidentally use the preserved research terminal for a governance task."""
     require(isinstance(contract, dict), 'LIFECYCLE_INVALID_CONTRACT')
     scopes = [contract]
@@ -618,7 +618,26 @@ def terminal_scope(contract, task_id):
                        'mainline_job': contract['governance_reopen'].get('mainline_job', contract.get('mainline_job'))})
     matches = [scope for scope in scopes if scope.get('task_id') == task_id]
     require(len(matches) == 1, 'LIFECYCLE_TERMINAL_TASK_SCOPE_MISSING_OR_AMBIGUOUS:' + str(task_id))
-    return matches[0]
+    scope=matches[0]
+    if (root is not None and scope.get('schema_version')==3
+            and scope.get('status') in {'BLOCKED','FAILED'}):
+        current=scope.get('current_task',{})
+        manifest=read_json(root,scope['terminal_manifest'])
+        if manifest.get('user_pause_blocked',{}).get('lineage_projection_repair'):
+            require(all(current.get(k)==scope.get(k) for k in ('task_id','status','mainline_job'))
+                    and current.get('dispatch_base_commit')==scope.get('base_commit'),
+                    'LIFECYCLE_PAUSE_PROJECTION_FOREIGN_TASK')
+            try:
+                from tools.execution_planner import verify_user_pause_blocked
+            except ModuleNotFoundError:
+                from execution_planner import verify_user_pause_blocked
+            proof=verify_user_pause_blocked(root,manifest)
+            approval=proof.get('carried_baseline_authorization')
+            require(isinstance(approval,dict) and current.get('research_baseline_authorizations')==[approval]
+                    and 'research_baseline_authorizations' not in scope,
+                    'LIFECYCLE_PAUSE_PROJECTION_AUTHORIZATION_MISMATCH')
+            scope={**scope,'research_baseline_authorizations':[approval]}
+    return scope
 
 
 def audit_snapshot_changes(root, base, task_id):
@@ -679,7 +698,7 @@ def audit_lifecycle(root, *, task_id=None, status=None, evidence=None, manifest_
             reopen = contract.get('governance_reopen', {})
             active_reopen = reopen.get('task_id') if reopen.get('status') in {'ACTIVE', 'RUNNING'} else None
             task_id = authority.get('active_task_id') or active_reopen or authority.get('last_terminal_task_id') or authority.get('last_completed_task_id')
-        scope = terminal_scope(contract, task_id)
+        scope = terminal_scope(contract, task_id, root=root)
         audit_snapshot_changes(root, base, task_id)
         errors = []
         audited = set()

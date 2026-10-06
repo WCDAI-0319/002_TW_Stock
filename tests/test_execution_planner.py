@@ -2333,9 +2333,14 @@ class UserPauseBlockedTerminalTests(unittest.TestCase):
         self.git('init'); self.git('config', 'user.email', 'fixture@example.invalid')
         self.git('config', 'user.name', 'Fixture'); self.git('config', 'core.autocrlf', 'false')
         self.manifest_path = 'RESULTS/' + self.task + '.json'
+        self.baseline={'event_id':self.task+'::JOB4_EXACT_W14_BASELINE_ADOPTED',
+            'candidate_id':'EXISTING','approved':True,'decision_evidence':{'path':'RESULTS/decision.json','hash_mode':'UTF8_LF','sha256':'a'*64}}
         self.save(self.manifest_path, {'task_id': self.task, 'status': 'RUNNING',
+                                     'model_lifecycle_terminal_scope':{'research_baseline_authorizations':[self.baseline]},
+                                     'model_lifecycle':{'events':[{'event_id':self.baseline['event_id'],'event_type':'BASELINE_CHANGED','candidate_id':self.baseline['candidate_id'],'baseline_authorization_evidence':self.baseline['decision_evidence']}]},
                                      'science': {'unchanged': True}, 'job45_complete': False})
         for path in self.paths: self.write(path, 'before\n')
+        for path in ('tools/model_lifecycle_audit.py','tests/test_model_version_audit.py'):self.write(path,'before\n')
         self.pause = self.commit('pause main')
         self.write('CENTRAL/CODEX_INPUT.md', 'fixture exact input\n')
         self.input = self.git('hash-object', '-w', 'CENTRAL/CODEX_INPUT.md')
@@ -2354,6 +2359,7 @@ class UserPauseBlockedTerminalTests(unittest.TestCase):
             'executor_checkpoint': 'USER_PAUSE_PLAN_V62', 'task_id': self.task,
             'running_input_blob': self.input, 'running_main_base': self.pause,
             'executor_thread_id': self.plan['binding']['executor_thread_id'],
+            'execution_plan_path': self.plan_path,
             'execution_plan_blob': self.plan_blob, 'execution_plan_version': str(self.plan['version']),
             'execution_plan_sha256': self.plan['plan_sha256']}
         self.save_state(); self.lock = self.commit('lock and exact paused plan')
@@ -2426,6 +2432,90 @@ class UserPauseBlockedTerminalTests(unittest.TestCase):
         self.git('add', '.'); self.git('commit', '-m', message); return self.git('rev-parse', 'HEAD')
     def verify(self):
         return planner.verify_user_pause_blocked(self.root, self.manifest, self.md, self.manifest['execution_plan'])
+
+    def add_lineage_repair(self, activation_overrides=None, pending_overrides=None):
+        extra={'tools/model_lifecycle_audit.py','tests/test_model_version_audit.py',
+               'tools/execution_planner.py','tests/test_execution_planner.py'}
+        self.git('checkout','--',self.manifest_path)
+        self.git('checkout','--detach',self.consumption)
+        def control_commit(message):
+            self.git('add','--','CENTRAL/CODEX_JOB_STATE.md',self.lineage_path)
+            self.git('commit','-m',message);return self.git('rev-parse','HEAD')
+        self.state['executor_status']='PENDING';self.state.update(pending_overrides or {});self.save_state()
+        self.git('add','CENTRAL/CODEX_JOB_STATE.md');self.git('commit','-m','pending additive authority')
+        pending=self.git('rev-parse','HEAD')
+        self.lineage_path='DATA/Download/'+self.task+'/blocked-terminal-lineage-projection-repair-authorization.json'
+        grant={'schema_version':1,'kind':'USER_EXPLICIT_SAME_LOCK_BLOCKED_TERMINAL_LINEAGE_PROJECTION_REPAIR',
+            'authorization_id':'ADDITIVE-ONE','task_id':self.task,'current_input_blob':self.input,
+            'original_lock_commit':self.lock,'executor_thread_id':self.md['executor_thread_id'],
+            'current_main_head':self.checkpoint,'prior_terminalization_repair_checkpoint':self.checkpoint,
+            'pause_main':self.pause,'pause_plan_version':self.plan['version'],'pause_plan_blob':self.plan_blob,
+            'pause_plan_sha256':self.plan['plan_sha256'],'expected_dispatch_head':pending,'blocked_status_required':True,
+            'exact_existing_baseline_authorization':self.baseline,
+            'one_time_bounded_repair':{'authorized':True,'max_consumptions':1,'allowed_main_paths':sorted(extra)},
+            'continuation':dict(same_task=True,same_lock=True,same_writer=True,no_second_preflight=True,no_retry_reset=True,terminalize_blocked_only=True),
+            'consumption':{'count':0}}
+        self.save(self.lineage_path,grant)
+        self.save_state();pub=control_commit('publish additive grant');auth=self.git('rev-parse',pub+':'+self.lineage_path)
+        self.state.update(blocked_terminal_lineage_repair_grant_consumed='false',blocked_terminal_lineage_repair_prior_main=self.checkpoint)
+        self.state['executor_status']='ACTIVE';self.state['blocked_terminal_lineage_repair_grant_blob']=auth
+        self.state.update(activation_overrides or {})
+        self.save_state();activation=control_commit('activate additive only')
+        claimed=copy.deepcopy(grant);claimed['consumption']={'count':1,'original_authorization_blob':auth,
+            'expected_dispatch_head':activation,'prior_main':self.checkpoint,
+            'source_before_git_blobs':{p:self.git('rev-parse',self.checkpoint+':'+p) for p in extra}}
+        self.save(self.lineage_path,claimed);consumed_blob=self.git('hash-object',self.lineage_path)
+        self.state.update(blocked_terminal_lineage_repair_grant_consumed='true',blocked_terminal_lineage_repair_grant_blob=consumed_blob)
+        self.save_state();consume=control_commit('consume additive before source')
+        self.git('checkout','--detach',self.checkpoint)
+        for path in extra:self.write(path,'lineage after\n')
+        self.git('add','--',*sorted(extra));self.git('commit','-m','additive source only');checkpoint=self.git('rev-parse','HEAD')
+        self.git('checkout','--detach',consume)
+        claimed['completion']={'main_checkpoint':checkpoint,'changed_main_paths':sorted(extra),
+            'source_after_git_blobs':{p:self.git('rev-parse',checkpoint+':'+p) for p in extra},
+            'focused_tests_exit_code':0,'actual_targeted_tests':10}
+        self.save(self.lineage_path,claimed);sealed_blob=self.git('hash-object',self.lineage_path)
+        self.state.update(blocked_terminal_lineage_repair_grant_blob=sealed_blob,blocked_terminal_lineage_repair_checkpoint=checkpoint)
+        self.save_state();seal=control_commit('seal additive checkpoint')
+        self.git('update-ref','refs/remotes/origin/gpt-dispatch',seal);self.git('checkout','--detach',checkpoint)
+        self.receipt['lineage_projection_repair']={'grant_path':self.lineage_path,'grant_publication_commit':pub,
+            'original_authorization_blob':auth,'grant_consumption_commit':consume,'consumed_grant_blob':consumed_blob,
+            'completion_commit':seal,'sealed_grant_blob':sealed_blob,'prior_main':self.checkpoint,'source_repair_checkpoint':checkpoint}
+        self.md['research_baseline_authorizations']=[copy.deepcopy(self.baseline)]
+        self.receipt['source_effect_inventory']={p:{'hash_mode':'RAW_BYTES','sha256':hashlib.sha256((self.root/p).read_bytes()).hexdigest()} for p in self.paths|extra}
+        self.save('CENTRAL/ACTIVE_JOB_CONTRACT.json',{'task_id':self.task,'base_commit':self.pause,'current_task':self.md})
+        self.save(self.manifest_path,self.manifest)
+
+    def test_additive_lineage_carries_only_exact_existing_authorization(self):
+        self.add_lineage_repair()
+        self.assertEqual(self.baseline,self.verify()['carried_baseline_authorization'])
+        for field,value in [('candidate_id','NEW'),('event_id','NEW'),('approved',False),('decision_evidence',{})]:
+            self.md['research_baseline_authorizations']=[{**self.baseline,field:value}]
+            with self.subTest(field=field),self.assertRaises(planner.PlanError):self.verify()
+        self.md.pop('research_baseline_authorizations')
+        with self.assertRaises(planner.PlanError):self.verify()
+
+    def test_additive_foreign_lineage_extra_source_and_complete_fail(self):
+        self.add_lineage_repair();proof=self.receipt['lineage_projection_repair']
+        before=copy.deepcopy(proof);proof['prior_main']=self.pause
+        with self.assertRaises(planner.PlanError):self.verify()
+        proof.update(before);self.manifest['status']='COMPLETE'
+        with self.assertRaises(planner.PlanError):self.verify()
+        self.manifest['status']='BLOCKED';self.write('CODE/extra_research.py','prohibited\n')
+        with self.assertRaises(planner.PlanError):self.verify()
+
+    def test_additive_post_pause_execution_and_restoration_still_fail(self):
+        self.add_lineage_repair()
+        self.consumption=self.receipt['lineage_projection_repair']['completion_commit']
+        self.test_post_consumption_execution_even_if_later_restored_fails()
+
+    def test_additive_activation_cannot_reset_original_consumption(self):
+        self.add_lineage_repair({'blocked_terminalization_repair_grant_consumed':'false'})
+        with self.assertRaisesRegex(planner.PlanError,'post-consumption'):self.verify()
+
+    def test_additive_pending_cannot_reset_original_consumption(self):
+        self.add_lineage_repair(pending_overrides={'blocked_terminalization_repair_grant_consumed':'false'})
+        with self.assertRaisesRegex(planner.PlanError,'post-consumption'):self.verify()
 
     def test_exact_partial_blocked_passes_without_execution_or_acceptance(self):
         before = copy.deepcopy(self.plan)

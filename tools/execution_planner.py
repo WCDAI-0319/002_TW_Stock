@@ -446,7 +446,7 @@ def verify_routed_activation(decision, native, executor):
         raise PlanError('new selected child lacks exact host-returned native activation binding')
 
 
-def _compile_checks(root, metadata, rows, policy):
+def _compile_checks(root, metadata, rows, policy, *, source_predecessors=None):
     checks = {}
     for row in rows:
         md = {'task_class': row['task_type'], 'task_id': metadata['task_id'],
@@ -458,7 +458,8 @@ def _compile_checks(root, metadata, rows, policy):
             check = {'key': c['skill'] + ':' + c['id'], 'skill': c['skill'], 'id': c['id'],
              'sources': c.get('sources', []), 'inputs': c.get('inputs', []), 'argv': c['argv'],
              'fingerprint': digest({'definition': c,
-                 'source_hashes': {p: skill_router._digest(Path(root)/p) for p in c.get('sources', [])},
+                 'source_hashes': {p: source_predecessors[p] if source_predecessors and p in source_predecessors
+                                  else skill_router._digest(Path(root)/p) for p in c.get('sources', [])},
                  'skill_semantics': skill_router.skill_semantics_hash(root, c['skill'])}),
              'unknown_inputs_fresh_required': 'inputs' not in c}
             if check['key'] in checks and checks[check['key']] != check:
@@ -492,7 +493,7 @@ def verify_plan(plan):
     return {'status': 'PASS', 'plan_sha256': plan['plan_sha256'], 'version': plan['version']}
 
 
-def verify_derived_plan(root, plan):
+def verify_derived_plan(root, plan, *, source_predecessors=None):
     """Re-derive legality; a caller-computed content hash is not a signature."""
     verify_plan(plan); policy = _policy(root)
     routing=_routing_inventory(root,plan['binding'],plan['units'],plan.get('routing_facts',{}),
@@ -525,7 +526,7 @@ def verify_derived_plan(root, plan):
         raise PlanError('illegal derived owner classes')
     md = {'task_id': plan['binding']['task_id'], 'task_class': plan['binding']['task_class'],
           'dispatch_base_commit': plan['binding']['base_commit']}
-    if plan['checks'] != _compile_checks(root, md, plan['units'], policy):
+    if plan['checks'] != _compile_checks(root, md, plan['units'], policy,source_predecessors=source_predecessors):
         raise PlanError('required check definition/source changed or omitted; exact check amendment required')
     if plan['terminal_plan']['required_predicates'] != [c['key'] for c in plan['checks']]:
         raise PlanError('required terminal predicates omitted')
@@ -2897,6 +2898,8 @@ def verify_user_pause_blocked(root, manifest, metadata=None, plan=None):
             if current.get('task_id') != task:
                 if terminal_seen: continue  # A later task cannot change this sealed terminal.
                 raise PlanError('user pause control ownership changed before terminal')
+            if any(current.get(k) != consumed_state.get(k) for k in updates):
+                raise PlanError('user pause post-consumption original consumption facts changed')
             if (any(current.get(k) != v for k,v in control_expected.items() if k != 'status' and not k.startswith('running_'))
                     or current.get('status') not in {'RUNNING',manifest['status']}
                     or (terminal_seen and current.get('status') == 'RUNNING')
@@ -2936,6 +2939,96 @@ def verify_user_pause_blocked(root, manifest, metadata=None, plan=None):
         transport = {'CENTRAL/ACTIVE_JOB_CONTRACT.json','CENTRAL/MAINLINE_AUTHORIZATION.json',
             'CENTRAL/CURRENT_STATUS.md','CENTRAL/ARCHITECTURE_REVIEW_STATE.json',
             'RESULTS/'+task+'.json', 'RESULTS/'+task+'.md'}
+        original = at(pause,'RESULTS/'+task+'.json')
+        extra_paths=set(); successor={}; lineage_checkpoint=None; carried_baseline=None; check_predecessors={}
+        lineage=receipt.get('lineage_projection_repair')
+        if lineage is not None:
+            extra_paths={'tools/model_lifecycle_audit.py','tests/test_model_version_audit.py',
+                         'tools/execution_planner.py','tests/test_execution_planner.py'}
+            extra_path='DATA/Download/'+task+'/blocked-terminal-lineage-projection-repair-authorization.json'
+            pub=lineage['grant_publication_commit']; claim=lineage['grant_consumption_commit']; seal=lineage['completion_commit']
+            authorization=at(pub,extra_path); claimed=at(claim,extra_path); sealed_grant=at(seal,extra_path)
+            permit=authorization.get('one_time_bounded_repair',{}); consumed_record=claimed.get('consumption',{})
+            completion=sealed_grant.get('completion',{}); activation=consumed_record.get('expected_dispatch_head')
+            carried_baseline=authorization.get('exact_existing_baseline_authorization')
+            if (lineage.get('grant_path') != extra_path or lineage.get('prior_main') != checkpoint
+                    or authorization.get('schema_version') != 1
+                    or authorization.get('kind') != 'USER_EXPLICIT_SAME_LOCK_BLOCKED_TERMINAL_LINEAGE_PROJECTION_REPAIR'
+                    or not authorization.get('authorization_id') or authorization.get('blocked_status_required') is not True
+                    or authorization.get('consumption') != {'count':0}
+                    or permit.get('authorized') is not True or type(permit.get('max_consumptions')) is not int
+                    or permit['max_consumptions'] != 1 or set(permit.get('allowed_main_paths',[])) != extra_paths
+                    or len(permit['allowed_main_paths']) != 4
+                    or any(authorization.get(k) != v for k,v in {
+                        'task_id':task,'current_input_blob':expected['input_blob'],'original_lock_commit':expected['original_lock_commit'],
+                        'executor_thread_id':expected['executor_thread_id'],'current_main_head':checkpoint,
+                        'prior_terminalization_repair_checkpoint':checkpoint,'pause_main':pause,
+                        'pause_plan_version':plan['version'],'pause_plan_blob':expected['plan_blob'],
+                        'pause_plan_sha256':expected['plan_sha256']}.items())
+                    or any(authorization.get('continuation',{}).get(k) is not True for k in
+                        ('same_task','same_lock','same_writer','no_second_preflight','no_retry_reset','terminalize_blocked_only'))
+                    or blob(pub,extra_path) != lineage['original_authorization_blob']
+                    or parents(pub) != [authorization['expected_dispatch_head']]
+                    or set(_git(root,'diff','--name-only',authorization['expected_dispatch_head'],pub).splitlines()) != {extra_path}
+                    or state(pub) != state(authorization['expected_dispatch_head'])
+                    or state(pub).get('executor_status') != 'PENDING'
+                    or state(pub).get('executor_checkpoint') != 'USER_PAUSE_PLAN_V62'
+                    or parents(activation) != [pub]
+                    or set(_git(root,'diff','--name-only',pub,activation).splitlines()) != {'CENTRAL/CODEX_JOB_STATE.md'}
+                    or state(activation).get('executor_status') != 'ACTIVE'
+                    or state(activation).get('blocked_terminal_lineage_repair_grant_blob') != lineage['original_authorization_blob']
+                    or state(activation).get('blocked_terminal_lineage_repair_grant_consumed') != 'false'):
+                raise PlanError('user pause additive lineage authority mismatch')
+            activation_updates={'executor_status','executor_note','executor_checkpoint',
+                'blocked_terminal_lineage_repair_grant','blocked_terminal_lineage_repair_grant_blob',
+                'blocked_terminal_lineage_repair_authorization_id','blocked_terminal_lineage_repair_grant_consumed',
+                'blocked_terminal_lineage_repair_prior_main','blocked_terminal_lineage_repair_grant_publication_commit'}
+            if {k:v for k,v in state(activation).items() if k not in activation_updates} != {k:v for k,v in state(pub).items() if k not in activation_updates}:
+                raise PlanError('user pause additive activation rewrote unrelated authority')
+            initial_updates={'blocked_terminal_lineage_repair_grant_consumed','blocked_terminal_lineage_repair_grant_blob',
+                'blocked_terminal_lineage_repair_original_authorization_blob','blocked_terminal_lineage_repair_consumption_parent'}
+            seal_updates={'blocked_terminal_lineage_repair_grant_blob','blocked_terminal_lineage_repair_checkpoint'}
+            if (parents(claim) != [activation] or parents(seal) != [claim] or claim not in tail or seal not in tail
+                    or set(_git(root,'diff','--name-only',activation,claim).splitlines()) != {extra_path,'CENTRAL/CODEX_JOB_STATE.md'}
+                    or set(_git(root,'diff','--name-only',claim,seal).splitlines()) != {extra_path,'CENTRAL/CODEX_JOB_STATE.md'}
+                    or {k:v for k,v in claimed.items() if k!='consumption'} != {k:v for k,v in authorization.items() if k!='consumption'}
+                    or {k:v for k,v in sealed_grant.items() if k!='completion'} != claimed
+                    or type(consumed_record.get('count')) is not int or consumed_record['count'] != 1
+                    or consumed_record.get('original_authorization_blob') != lineage['original_authorization_blob']
+                    or consumed_record.get('prior_main') != checkpoint
+                    or blob(claim,extra_path) != lineage['consumed_grant_blob']
+                    or blob(seal,extra_path) != lineage['sealed_grant_blob']
+                    or state(claim).get('blocked_terminal_lineage_repair_grant_consumed') != 'true'
+                    or state(claim).get('blocked_terminal_lineage_repair_grant_blob') != lineage['consumed_grant_blob']
+                    or state(seal).get('blocked_terminal_lineage_repair_grant_blob') != lineage['sealed_grant_blob']
+                    or {k:v for k,v in state(claim).items() if k not in initial_updates} != {k:v for k,v in state(activation).items() if k not in initial_updates}
+                    or {k:v for k,v in state(seal).items() if k not in seal_updates} != {k:v for k,v in state(claim).items() if k not in seal_updates}):
+                raise PlanError('user pause additive one-use consumption mismatch')
+            lineage_checkpoint=lineage['source_repair_checkpoint']; successor=completion.get('source_after_git_blobs',{})
+            _exact_object(root,lineage_checkpoint,'tools/execution_planner.py')
+            headers=_git(root,'cat-file','-p',lineage_checkpoint).split('\n\n',1)[0]
+            before=consumed_record.get('source_before_git_blobs',{})
+            if (re.findall(r'^parent ([a-f0-9]{40})$',headers,re.M) != [checkpoint]
+                    or completion.get('main_checkpoint') != lineage_checkpoint
+                    or state(seal).get('blocked_terminal_lineage_repair_checkpoint') != lineage_checkpoint
+                    or set(completion.get('changed_main_paths',[])) != extra_paths
+                    or len(completion['changed_main_paths']) != 4
+                    or set(_git(root,'diff','--name-only',checkpoint,lineage_checkpoint).splitlines()) != extra_paths
+                    or set(before) != extra_paths or set(successor) != extra_paths
+                    or any(blob(checkpoint,p) != before[p] or blob(lineage_checkpoint,p) != successor[p] for p in extra_paths)
+                    or type(completion.get('focused_tests_exit_code')) is not int or completion['focused_tests_exit_code'] != 0):
+                raise PlanError('user pause additive source checkpoint mismatch')
+            check_predecessors={p:hashlib.sha256(subprocess.check_output(['git','cat-file','blob',before[p]],cwd=root)
+                                               .replace(b'\r\n',b'\n')).hexdigest() for p in extra_paths}
+            events=original.get('model_lifecycle',{}).get('events',[])
+            matching=[e for e in events if e.get('event_id')==task+'::JOB4_EXACT_W14_BASELINE_ADOPTED'
+                      and e.get('event_type')=='BASELINE_CHANGED']
+            if (not isinstance(carried_baseline,dict) or carried_baseline.get('approved') is not True
+                    or original.get('model_lifecycle_terminal_scope',{}).get('research_baseline_authorizations') != [carried_baseline]
+                    or metadata.get('research_baseline_authorizations') != [carried_baseline]
+                    or len(matching)!=1 or matching[0].get('candidate_id') != carried_baseline.get('candidate_id')
+                    or matching[0].get('baseline_authorization_evidence') != carried_baseline.get('decision_evidence')):
+                raise PlanError('user pause existing baseline authorization was missing/changed')
         main = _git(root,'rev-parse','HEAD'); seen = set()
         while main != checkpoint:
             if main in seen: raise PlanError('user pause cyclic main ancestry')
@@ -2943,7 +3036,8 @@ def verify_user_pause_blocked(root, manifest, metadata=None, plan=None):
             headers = _git(root,'cat-file','-p',main).split('\n\n',1)[0]
             previous = re.findall(r'^parent ([a-f0-9]{40})$',headers,re.M)
             if len(previous) != 1: raise PlanError('user pause repair is not on current main lineage')
-            if set(_git(root,'diff','--name-only',previous[0],main).splitlines())-transport:
+            allowed = extra_paths if main == lineage_checkpoint else transport
+            if set(_git(root,'diff','--name-only',previous[0],main).splitlines())-allowed:
                 raise PlanError('user pause post-checkpoint canonical mutation')
             main = previous[0]
         before = record.get('source_before_git_blobs', {}); after = record.get('source_after_git_blobs', {})
@@ -2952,8 +3046,7 @@ def verify_user_pause_blocked(root, manifest, metadata=None, plan=None):
             raise PlanError('user pause source repair before/after mismatch')
         changed = set(_git(root,'diff','--name-only',pause,'--').splitlines())
         changed.update(_git(root,'ls-files','--others','--exclude-standard').splitlines())
-        if changed-paths-transport: raise PlanError('user pause extra post-pause canonical mutation')
-        original = at(pause,'RESULTS/'+task+'.json')
+        if changed-paths-extra_paths-transport: raise PlanError('user pause extra post-pause canonical mutation')
         packaging = {'status','phase','current_execution_plan_reference'}
         additions = {'schema_version','executor_thread_id','authorized_input_blob','base_commit',
             'original_lock_commit','execution_plan','execution_plan_role',
@@ -2979,16 +3072,19 @@ def verify_user_pause_blocked(root, manifest, metadata=None, plan=None):
             elif pin.get('hash_mode') != 'RAW_BYTES': raise PlanError('user pause inventory hash mode missing')
             if hashlib.sha256(raw).hexdigest() != pin.get('sha256'):
                 raise PlanError('user pause source/effect inventory stale: '+relative)
-            if relative in paths and _git(root,'rev-parse',':'+relative) != after[relative]:
+            approved_blobs={**after,**successor}
+            if relative in paths|extra_paths and _git(root,'rev-parse',':'+relative) != approved_blobs[relative]:
                 raise PlanError('user pause repair source index differs from checkpoint')
-            if relative in paths:
-                approved = subprocess.check_output(['git','cat-file','blob',after[relative]],cwd=root)
+            if relative in paths|extra_paths:
+                approved = subprocess.check_output(['git','cat-file','blob',approved_blobs[relative]],cwd=root)
                 attributes = _git(root,'check-attr','filter','working-tree-encoding','--',relative).splitlines()
                 if len(attributes) != 2 or any(x.rsplit(': ',1)[-1] not in {'unspecified','unset'} for x in attributes):
                     raise PlanError('user pause custom repair source transformation')
                 if source_raw.replace(b'\r\n',b'\n') != approved.replace(b'\r\n',b'\n'):
                     raise PlanError('user pause physical repair source differs from checkpoint')
-        return {'repair_paths': sorted(paths), 'pause_main': pause, 'source_after_git_blobs': after,
+        return {'repair_paths': sorted(paths|extra_paths), 'pause_main': pause, 'source_after_git_blobs': {**after,**successor},
+                'carried_baseline_authorization': carried_baseline,
+                'check_source_predecessors': check_predecessors,
                 'incomplete_units': incomplete, 'scientific_acceptance': False}
     except (subprocess.CalledProcessError, ValueError, KeyError, TypeError, OSError) as error:
         if isinstance(error, PlanError): raise
@@ -3005,7 +3101,6 @@ def _verify_package_structure(root, manifest, metadata):
         raise PlanError('terminal plan must bind its exact published control-plane blob')
     if 'current_execution_plan_reference' not in manifest and json.loads(_git(root, 'cat-file', 'blob', plan_blob)) != plan:
         raise PlanError('terminal plan differs from durable control-plane ledger')
-    verify_derived_plan(root, plan)
     legacy_text_bindings = {}
     pause_package = manifest
     # Router selection projects a reference-only RUNNING view of the same frozen
@@ -3019,6 +3114,9 @@ def _verify_package_structure(root, manifest, metadata):
             raise PlanError('user pause terminal projection owner mismatch')
         pause_package = candidate
     pause = verify_user_pause_blocked(root, pause_package, metadata, plan) if 'user_pause_blocked' in pause_package else None
+    # A verified one-use checker successor keeps the frozen plan's exact prior
+    # source fingerprints; selected checks still execute with current sources.
+    verify_derived_plan(root,plan,source_predecessors=pause.get('check_source_predecessors') if pause else None)
     repair_paths = (_bounded_repair_scope(root, plan, metadata, text_bindings=legacy_text_bindings)
                     | _planner_bootstrap_repair_scope(root, plan['binding'], metadata, pause_successor=pause)
                     | (set(pause['repair_paths']) if pause else set()))

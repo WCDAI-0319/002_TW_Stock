@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 from tools.model_lifecycle_audit import (
     MARKER, audit_lifecycle, audit_terminal_lifecycle, terminal_scope,
@@ -17,6 +18,29 @@ SCRIPT = ROOT / 'tools' / 'model_version_audit.py'
 
 
 class ModelVersionAuditTests(unittest.TestCase):
+    def test_exact_user_pause_baseline_projection_is_bound_and_unfinished(self):
+        row={'event_id':'FIXTURE::JOB4_EXACT_W14_BASELINE_ADOPTED','candidate_id':'EXISTING',
+             'approved':True,'decision_evidence':{'path':'RESULTS/decision.json','sha256':'a'*64}}
+        pointer={'schema_version':3,'task_id':'FIXTURE','status':'BLOCKED','mainline_job':'JOB4_5',
+            'base_commit':'b'*40,'terminal_manifest':'RESULTS/FIXTURE.json',
+            'current_task':{'task_id':'FIXTURE','status':'BLOCKED','mainline_job':'JOB4_5',
+                'dispatch_base_commit':'b'*40,'input_blob':'c'*40,'research_baseline_authorizations':[row]}}
+        with tempfile.TemporaryDirectory() as scratch:
+            root=Path(scratch);(root/'RESULTS').mkdir()
+            (root/pointer['terminal_manifest']).write_text(json.dumps({'task_id':'FIXTURE',
+                'user_pause_blocked':{'lineage_projection_repair':{'grant_path':'EXACT'}}}))
+            with patch('tools.execution_planner.verify_user_pause_blocked',return_value={'carried_baseline_authorization':row}) as proof:
+                scope=terminal_scope(pointer,'FIXTURE',root=root)
+                self.assertEqual([row],scope['research_baseline_authorizations']);proof.assert_called_once()
+                for edit in ('missing','candidate','event','evidence','foreign'):
+                    bad=copy.deepcopy(pointer)
+                    if edit=='missing':bad['current_task'].pop('research_baseline_authorizations')
+                    elif edit=='foreign':bad['current_task']['task_id']='OTHER'
+                    else:bad['current_task']['research_baseline_authorizations'][0][{'candidate':'candidate_id','event':'event_id','evidence':'decision_evidence'}[edit]]='NEW'
+                    with self.subTest(edit=edit),self.assertRaises(ValueError):terminal_scope(bad,'FIXTURE',root=root)
+                complete=copy.deepcopy(pointer);complete['status']=complete['current_task']['status']='COMPLETE'
+                self.assertNotIn('research_baseline_authorizations',terminal_scope(complete,'FIXTURE',root=root))
+
     def run_audit(self, repo, mode):
         return subprocess.run(
             [sys.executable, str(SCRIPT), '--repo', str(repo), '--mode', mode],
