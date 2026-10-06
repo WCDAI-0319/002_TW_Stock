@@ -111,7 +111,16 @@
     "Only after BLOCKED ACK/transport retirement may GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006 be published READY."
   ],
   "consumption": {
-    "count": 0
+    "expected_dispatch_head": "5211616147026a86134011d1165660719cfd0777",
+    "count": 1,
+    "prior_main": "426ac05138615597f65088597ead93a3b5343898",
+    "original_authorization_blob": "bbd6e3307673792858778032edb5c7c79ced2609",
+    "source_before_git_blobs": {
+      "tests/test_workflow_skill_integration_v2.py": "018738ccea6e3a458c9b83f9155d24784d7661ee",
+      "tools/execution_planner.py": "cc83512ddf4ddf04cfbfefc9b02b716b69c6192f",
+      "tools/skill_router.py": "7e94cae92d86f59fbc98c66e4f60c211b4ec63de",
+      "tests/test_execution_planner.py": "881a35e971ff6c280440a3796321eebe64a41d12"
+    }
   },
   "revision": 2,
   "supersedes_unconsumed_blob": "7da44423b1c66d197d22a5092353b591b1509632",
