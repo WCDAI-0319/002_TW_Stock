@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: USER_AUTHORIZED_BLOCKED_TERMINAL_THIN_CALLER_REPAIR_V2_ONLY: preserve plan v62 and science; repair caller plus exact pause-verifier awareness; then terminalize BLOCKED
+executor_status: PENDING
+executor_note: BLOCKED_TERMINAL_SPARSE_RECOVERY_REQUIRES_UNEXECUTED_PLAN_OUTPUT; exact final main 426ac05138615597f65088597ead93a3b5343898 CI run 37418528852 failed in prepare-ci: missing r5-held-robustness-replay.formation.json from unfinished A_R5_HELD_ROBUSTNESS_OUTCOME_REVIEW; all repair grants consumed/sealed, source successors not authorized; preserve USER_PAUSE_PLAN_V62, science, nine paused outputs and all live transport; needs bounded control-plane repair authority before ACK; no research authorized
 executor_checkpoint: USER_PAUSE_PLAN_V62
 task_id: JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005
 task_class: research
