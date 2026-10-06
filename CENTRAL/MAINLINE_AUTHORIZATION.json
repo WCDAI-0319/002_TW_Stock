@@ -53,16 +53,17 @@
     "JOB4-CAPITAL-ROTATION-REOPEN-20261002 acquired original RUNNING lock ac1177d1 for the user-authorized immediate-prior Job4 reopen. One-time Planner compatibility repair 5f928e92 was explicitly authorized, then the same lock was rebound at 4ac50297; no new task, Job4.5 continuation, Freeze, production, Job5/6 or 2026 outcome access is authorized.",
     "JOB4-CAPITAL-ROTATION-REOPEN-20261002 durably completed on main deac20aa9712d5fe5fb1ea9649b818edc0970eda; matching COMPLETE ACK is gpt-dispatch 78057f3e8ae7a71cd3ce53d6df741503dcac9b69 and consumed task transport was retired at 8a5743d8bf2873f7b9d18b64aa5084300be26a29. On 2026-10-05 the user explicitly required governance repair and validation before any new Job4->Job4.5 transition decision; no Job4.5 research is currently authorized.",
     "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005 acquired original lock f23983b03b58ac417c6e35815ec7c3b295f8706d under the fresh single-package Job4 closure/Job4.5 user decision. One-use first-plan source repair is consumed at ec781745f6f6bd328161de542e334cfa3e04f41e; plan version1 is published at dc3c2a1bef58c4daec5fac469ab45e420c8bc577. Job4 closure/adoption remains in progress; no Job transition is represented as completed yet.",
-    "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005 integrates independently accepted Job4 closure and exact unchanged W14 V5 baseline adoption, then opens authorized Job4.5 under the original lock; outer task remains RUNNING."
+    "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005 integrates independently accepted Job4 closure and exact unchanged W14 V5 baseline adoption, then opens authorized Job4.5 under the original lock; outer task remains RUNNING.",
+    "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005 terminalizes BLOCKED at USER_PAUSE_PLAN_V62 by direct user instruction. Plan62 remains 38/42 DONE with four unfinished units. All committed scientific evidence is retained; nine unaccepted paused outputs are preserved outside the checkout. No further Job4.5 research, selection, adoption or Job completion occurred."
   ],
   "freeze_authorized": false,
   "production_promotion_authorized": false,
   "quarantine_archive_deletion_authorized": false,
   "job4_5_transition_user_authorized": true,
-  "last_terminal_task_id": "GOV-MULTIAGENT-REUSE-CONFORMANCE-20261005",
-  "last_terminal_task_status": "COMPLETE",
-  "active_task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
-  "active_task_status": "RUNNING",
+  "last_terminal_task_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005",
+  "last_terminal_task_status": "BLOCKED",
+  "active_task_id": null,
+  "active_task_status": "BLOCKED",
   "job4_complete": true,
   "job4_5_complete": false
 }
