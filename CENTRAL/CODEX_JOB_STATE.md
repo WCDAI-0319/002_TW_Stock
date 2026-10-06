@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: PENDING
-executor_note: BLOCKED_TERMINAL_SPARSE_RECOVERY_REQUIRES_UNEXECUTED_PLAN_OUTPUT; exact final main 426ac05138615597f65088597ead93a3b5343898 CI run 37418528852 failed in prepare-ci: missing r5-held-robustness-replay.formation.json from unfinished A_R5_HELD_ROBUSTNESS_OUTCOME_REVIEW; all repair grants consumed/sealed, source successors not authorized; preserve USER_PAUSE_PLAN_V62, science, nine paused outputs and all live transport; needs bounded control-plane repair authority before ACK; no research authorized
+executor_status: ACTIVE
+executor_note: USER_AUTHORIZED_BLOCKED_TERMINAL_SPARSE_RECOVERY_REPAIR_ONLY: preserve plan v62 and science; omit only exact missing outputs of unfinished units from BLOCKED sparse recovery; then rerun CI and finish BLOCKED ACK
 executor_checkpoint: USER_PAUSE_PLAN_V62
 task_id: JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005
 task_class: research
@@ -86,3 +86,10 @@ blocked_terminal_thin_caller_repair_superseded_unconsumed_blob: 098e44b6476be79d
 blocked_terminal_thin_caller_repair_consumption_parent: a62acac36a19a245179a02812e0f5364733bac55
 blocked_terminal_thin_caller_repair_original_authorization_blob: 79c1ec9d911e0c9967879f2cd5cf3e9bde1725d1
 blocked_terminal_thin_caller_repair_checkpoint: fda88d56de6f3befd41d18d94c9bbc2ea95c9bc2
+blocked_terminal_sparse_recovery_repair_grant: DATA/Download/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/blocked-terminal-sparse-recovery-repair-authorization.json
+blocked_terminal_sparse_recovery_repair_grant_blob: 7da44423b1c66d197d22a5092353b591b1509632
+blocked_terminal_sparse_recovery_repair_authorization_id: JOB4_JOB45_BLOCKED_TERMINAL_SPARSE_RECOVERY_REPAIR_20261006
+blocked_terminal_sparse_recovery_repair_grant_consumed: false
+blocked_terminal_sparse_recovery_prior_main: 426ac05138615597f65088597ead93a3b5343898
+blocked_terminal_sparse_recovery_failed_ci_run: 37418528852
+blocked_terminal_sparse_recovery_grant_publication_commit: 33d5211a943c415e29cdd05a9abe32e0e76dd30b
