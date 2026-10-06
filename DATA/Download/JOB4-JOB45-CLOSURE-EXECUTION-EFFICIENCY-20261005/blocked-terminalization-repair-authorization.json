@@ -71,5 +71,33 @@
   ],
   "no_new_top_level_task": true,
   "no_second_preflight": true,
-  "no_retry_budget_reset": true
+  "no_retry_budget_reset": true,
+  "consumption": {
+    "source_before_git_blobs": {
+      "tests/test_jev_checkpoints.py": "e6ef1fef4cc6ce1dba1ddd5749e59fcc8bd23981",
+      "tools/jev_checkpoints.py": "52d71e551f786f6253cd973845533f4d00990f7e",
+      "tests/test_execution_planner.py": "90eff1b66d4484f9b0b251ee0b1c9ccc25d8552b",
+      "tools/execution_planner.py": "ccfc81c7924d6d9da68f2a9bd0d14d761bcab6f2"
+    },
+    "changed_main_paths": [
+      "tools/execution_planner.py",
+      "tools/jev_checkpoints.py",
+      "tests/test_execution_planner.py",
+      "tests/test_jev_checkpoints.py"
+    ],
+    "count": 1,
+    "expected_dispatch_head": "7e4f623ace762d9f883fcfb2d8b7847079311c5d",
+    "source_after_git_blobs": {
+      "tests/test_jev_checkpoints.py": "542aea38590637739df6fb1160f05c34e524906c",
+      "tools/jev_checkpoints.py": "6a03c009994f58fb5856da68fa00273ad4de2154",
+      "tests/test_execution_planner.py": "f4c8cc5a299f949af2886a11e225f6bc88fd8633",
+      "tools/execution_planner.py": "ddf3d8f6457e13d90441b0959814e18c2e2c90a8"
+    },
+    "actual_targeted_tests": 57,
+    "terminal_regressions_exit_code": 0,
+    "main_checkpoint": "ccda25b10a45a485d6978cb939005b39f1570984",
+    "focused_tests_exit_code": 0,
+    "original_authorization_blob": "2b39e395cfa4dac9f6cb773fc286101c9dcce1c6",
+    "test_output_sha256": "8999ca5b3ed27708e7a8dd21a990fcc1f70781ce7873cdaf24ba0a0c4c0ce3ea"
+  }
 }
