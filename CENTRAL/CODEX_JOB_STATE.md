@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: USER_AUTHORIZED_BLOCKED_TERMINAL_SPARSE_RECOVERY_REPAIR_ONLY: preserve plan v62 and science; omit only exact missing outputs of unfinished units from BLOCKED sparse recovery; then rerun CI and finish BLOCKED ACK
+executor_status: PENDING
+executor_note: BLOCKED_TERMINAL_DONE_READ_DEPENDENCY_RECOVERY_NOT_AUTHORIZED; sparse recovery grant remains count=0; after its 20 allowed unfinished omissions, 12 absent main owners are still referenced by DONE A_CLOSURE_CONTROL_PAIR and A_R5_MODEL_SLIM_REPAIR_PROOF; grant explicitly requires DONE missing references to fail; exact inventory tools/.runtime/codex/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/sparse-recovery-scope-blocker.json; needs bounded control-plane authority for exact dispatch and historical runtime dependency verification; preserve USER_PAUSE_PLAN_V62, committed science, nine paused outputs and live transport; no research
 executor_checkpoint: USER_PAUSE_PLAN_V62
 task_id: JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005
 task_class: research
