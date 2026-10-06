@@ -45809,7 +45809,7 @@
       },
       "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.md": {
         "hash_mode": "UTF8_LF",
-        "sha256": "b1ed5d3e2c4ab130efeac7dad152dbc23460e554c89eb28ffaff62a0c978b359"
+        "sha256": "6c799719bf5ceb28d81c94a32b9d59560485284daf2b7a83243ebc26ac416d88"
       },
       "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.formation.json": {
         "hash_mode": "UTF8_LF",
@@ -45985,7 +45985,7 @@
       },
       "tests/test_execution_planner.py": {
         "hash_mode": "UTF8_LF",
-        "sha256": "95369b6e368b9ccf09b2414e424cc0b280a66e9aa8a30095bc1af520046e35e6"
+        "sha256": "cb7467ad34de6f6372067d46d44b70a0e1529aebfef79774ee90993dbb4c9ec2"
       },
       "tests/test_jev_checkpoints.py": {
         "hash_mode": "UTF8_LF",
@@ -46009,11 +46009,11 @@
       },
       "tests/test_workflow_skill_integration_v2.py": {
         "hash_mode": "UTF8_LF",
-        "sha256": "63cf868a2be8450eb38f41bf069192790ccc3d4b1e9ac48c9047351178a918dc"
+        "sha256": "7b41474b036c515df7aead0ccca48443f7f7d510bf07aac003c1460e8a08cef9"
       },
       "tools/execution_planner.py": {
         "hash_mode": "UTF8_LF",
-        "sha256": "c5c9c349daf74ea104c850f472da81f9b8799eff559584dd14f3a59262f47f58"
+        "sha256": "5c60fae3a500d33385222d779b41885d5b9e360b2ab0cebe7e5dacd4f8b95946"
       },
       "tools/jev_checkpoints.py": {
         "hash_mode": "UTF8_LF",
@@ -46029,7 +46029,7 @@
       },
       "tools/skill_router.py": {
         "hash_mode": "UTF8_LF",
-        "sha256": "f8a8f3a2881c8606e13efcf416f89d3ae2105b94be80d099754f72a69d8d8361"
+        "sha256": "522920ae19e91a293774e823497f4e0999336cce572ea4432df20b6f088e6660"
       }
     },
     "original_authorization_blob": "2b39e395cfa4dac9f6cb773fc286101c9dcce1c6",
@@ -46059,6 +46059,65 @@
       "grant_publication_commit": "086713dc6adf1b72944104bf2c98b3dd573d6670",
       "grant_consumption_commit": "104f200491f6bf2ed4c533e1cf1628d874718086",
       "completion_commit": "4149aff478eb37ffc3823e5860d23dbc248e7354"
+    },
+    "sparse_recovery_repair": {
+      "grant_path": "DATA/Download/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/blocked-terminal-sparse-recovery-repair-authorization.json",
+      "prior_main": "426ac05138615597f65088597ead93a3b5343898",
+      "source_repair_checkpoint": "3c34ff8315a31ea2eea2c889948499562cef71fc",
+      "consumed_grant_blob": "811d6d992942283e2322593a2de63314fa582523",
+      "grant_consumption_commit": "84281e9bb3891ffa2481aaddd566d83cb488c578",
+      "original_authorization_blob": "bbd6e3307673792858778032edb5c7c79ced2609",
+      "sealed_grant_blob": "c1682ff9cc9b75390dd902dc127bc2a669d1a003",
+      "completion_commit": "8fefe84b0e3a14a447ff018e997b4f7d4141f888",
+      "grant_publication_commit": "16bb861c6eac74d1257a528e0f1180447fada07d",
+      "omitted_paths": [
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_cost/accepted.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_cost/actions.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_cost/annual.csv",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_cost/attribution.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_cost/daily.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_cost/pre_seam_diagnostics.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_cost/promotions.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_cost/summary.csv",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_removal/accepted.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_removal/actions.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_removal/annual.csv",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_removal/attribution.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_removal/daily.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_removal/pre_seam_diagnostics.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_removal/promotions.csv.gz",
+        "DATA/derived/job45_execution_efficiency_20261005/r5_held_removal/summary.csv",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-comparison.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-full-performance.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-removal-comparison.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-robustness-replay.formation.json"
+      ]
+    },
+    "closure_umbrella": {
+      "grant_path": "DATA/Download/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/blocked-terminal-closure-umbrella-authorization.json",
+      "grant_publication_commit": "7d5b53ac19225300e4314a46f526f1e00cf886f3",
+      "original_authorization_blob": "a2941587f648cbfb19b76d279b275d8cb4a9c96e",
+      "grant_consumption_commit": "c0390203c527f198aafa2cce4a25ac962add51f7",
+      "consumed_grant_blob": "7b240d7106524b65719cc7fee130142437cc85bd",
+      "prior_main": "3c34ff8315a31ea2eea2c889948499562cef71fc",
+      "source_repair_checkpoint": "af7c6961c16b326260de287bb6041987166b5b77",
+      "focused_tests": {
+        "unique_tests": 40,
+        "exit_code": 0,
+        "control_branch_regressions": 3,
+        "control_branch_exit_code": 0,
+        "no_scientific_review_rerun": true,
+        "control_carrier_regressions": 26,
+        "control_carrier_exit_code": 0,
+        "superseded_component_regressions": 29,
+        "superseded_component_exit_code": 0,
+        "raw_lf_regressions": 29,
+        "raw_lf_exit_code": 0,
+        "sealed_history_regressions": 35,
+        "sealed_history_exit_code": 0,
+        "projection_regressions": 4,
+        "projection_exit_code": 0
+      }
     }
   },
   "terminal_path_review": {
@@ -46387,7 +46446,7 @@
       },
       "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.md": {
         "hash_mode": "UTF8_LF",
-        "sha256": "b1ed5d3e2c4ab130efeac7dad152dbc23460e554c89eb28ffaff62a0c978b359"
+        "sha256": "6c799719bf5ceb28d81c94a32b9d59560485284daf2b7a83243ebc26ac416d88"
       },
       "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.formation.json": {
         "hash_mode": "UTF8_LF",
@@ -46563,7 +46622,7 @@
       },
       "tests/test_execution_planner.py": {
         "hash_mode": "UTF8_LF",
-        "sha256": "95369b6e368b9ccf09b2414e424cc0b280a66e9aa8a30095bc1af520046e35e6"
+        "sha256": "cb7467ad34de6f6372067d46d44b70a0e1529aebfef79774ee90993dbb4c9ec2"
       },
       "tests/test_jev_checkpoints.py": {
         "hash_mode": "UTF8_LF",
@@ -46587,11 +46646,11 @@
       },
       "tests/test_workflow_skill_integration_v2.py": {
         "hash_mode": "UTF8_LF",
-        "sha256": "63cf868a2be8450eb38f41bf069192790ccc3d4b1e9ac48c9047351178a918dc"
+        "sha256": "7b41474b036c515df7aead0ccca48443f7f7d510bf07aac003c1460e8a08cef9"
       },
       "tools/execution_planner.py": {
         "hash_mode": "UTF8_LF",
-        "sha256": "c5c9c349daf74ea104c850f472da81f9b8799eff559584dd14f3a59262f47f58"
+        "sha256": "5c60fae3a500d33385222d779b41885d5b9e360b2ab0cebe7e5dacd4f8b95946"
       },
       "tools/jev_checkpoints.py": {
         "hash_mode": "UTF8_LF",
@@ -46607,7 +46666,7 @@
       },
       "tools/skill_router.py": {
         "hash_mode": "UTF8_LF",
-        "sha256": "f8a8f3a2881c8606e13efcf416f89d3ae2105b94be80d099754f72a69d8d8361"
+        "sha256": "522920ae19e91a293774e823497f4e0999336cce572ea4432df20b6f088e6660"
       }
     }
   },
@@ -46771,7 +46830,7 @@
             "status": "PASS",
             "detail": "Exact frozen plan62/task/input/base/lock/pause/consumed grant verified. 38 DONE and four unfinished units remain unchanged. BLOCKED structural verification does not claim COMPLETE acceptance or fresh execution.",
             "evidence_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.md",
-            "evidence_sha256": "b1ed5d3e2c4ab130efeac7dad152dbc23460e554c89eb28ffaff62a0c978b359"
+            "evidence_sha256": "6c799719bf5ceb28d81c94a32b9d59560485284daf2b7a83243ebc26ac416d88"
           }
         ]
       },
@@ -54467,7 +54526,7 @@
               },
               "reusable": true
             },
-            "execution": "EXECUTED"
+            "execution": "REUSE_PRIOR_PASS"
           },
           {
             "id": "model_dependencies",
@@ -57014,7 +57073,7 @@
               },
               "reusable": true
             },
-            "execution": "EXECUTED"
+            "execution": "REUSE_PRIOR_PASS"
           },
           {
             "id": "model_candidate_references",
@@ -59565,7 +59624,7 @@
               },
               "reusable": true
             },
-            "execution": "EXECUTED"
+            "execution": "REUSE_PRIOR_PASS"
           },
           {
             "id": "model_reference_ownership",
@@ -62112,7 +62171,7 @@
               },
               "reusable": true
             },
-            "execution": "EXECUTED"
+            "execution": "REUSE_PRIOR_PASS"
           },
           {
             "id": "model_full_regressions",
@@ -64671,7 +64730,7 @@
               },
               "reusable": true
             },
-            "execution": "EXECUTED"
+            "execution": "REUSE_PRIOR_PASS"
           }
         ],
         "observations": [
@@ -64680,7 +64739,7 @@
             "status": "PASS",
             "detail": "Fresh lifecycle/dependency/Candidate-reference/ownership checks and72 model regressions passed. Existing22 events,43 sources and404 dispositions retained; V42 preserves230 Candidates and prior229 definitions. Freeze/dependencies unchanged. This is preservation verification, not unfinished research acceptance.",
             "evidence_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.md",
-            "evidence_sha256": "b1ed5d3e2c4ab130efeac7dad152dbc23460e554c89eb28ffaff62a0c978b359"
+            "evidence_sha256": "6c799719bf5ceb28d81c94a32b9d59560485284daf2b7a83243ebc26ac416d88"
           }
         ]
       },
@@ -64746,7 +64805,7 @@
               "tests.test_research_knowledge_ownership"
             ],
             "exit_code": 0,
-            "output_sha256": "068680756736eaf191f802f3b5ef773e1660135e4bf7f99333c52aaf9a9e82de",
+            "output_sha256": "02f535a6e88fcea59e49e0acdaf3905dc754d3e1dac3f8b91d7abd92662b9b8a",
             "source_hashes": {
               "tests/test_research_conclusion_regression.py": "a91634a5cf6899af654e41b0cf4c8783906282cdd9521ca2290a3588ac6991f2",
               "tests/test_research_knowledge_ownership.py": "f8a7e77f500fa8fef175cb7b261e609e6660617f77318cf73f56830f089a3659"
@@ -64794,7 +64853,7 @@
             "status": "PASS",
             "detail": "Fresh inherited-conclusion audit and11 research regressions passed. Sixteen prior conclusions and committed stage records remain preserved. The explicit user pause closes this task BLOCKED; four held-robustness units and R6/R7 remain unperformed. No scientific exhaustion or Job4.5 completion claim.",
             "evidence_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.md",
-            "evidence_sha256": "b1ed5d3e2c4ab130efeac7dad152dbc23460e554c89eb28ffaff62a0c978b359"
+            "evidence_sha256": "6c799719bf5ceb28d81c94a32b9d59560485284daf2b7a83243ebc26ac416d88"
           }
         ]
       },
@@ -64809,7 +64868,7 @@
             "status": "PASS",
             "detail": "Previously accepted direct mechanisms, portfolio synchronization and nearby budgets, original fixed robustness and held-normal evidence are preserved with attribution qualifications. Held-normal remains an unfinished robustness priority. No new hypothesis, replay, final model selection or adoption.",
             "evidence_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.md",
-            "evidence_sha256": "b1ed5d3e2c4ab130efeac7dad152dbc23460e554c89eb28ffaff62a0c978b359"
+            "evidence_sha256": "6c799719bf5ceb28d81c94a32b9d59560485284daf2b7a83243ebc26ac416d88"
           }
         ]
       },
@@ -64824,7 +64883,7 @@
             "status": "PASS",
             "detail": "All64 committed raw artifacts remain byte-pinned and existing provenance/PIT/rebuild qualifications retained. Nine unaccepted paused outputs were moved outside checkout and path/size/SHA256 verified with ignored local inventory. They are not canonical accepted evidence; no data trust upgrade or deletion.",
             "evidence_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.md",
-            "evidence_sha256": "b1ed5d3e2c4ab130efeac7dad152dbc23460e554c89eb28ffaff62a0c978b359"
+            "evidence_sha256": "6c799719bf5ceb28d81c94a32b9d59560485284daf2b7a83243ebc26ac416d88"
           }
         ]
       },
@@ -64839,7 +64898,7 @@
             "status": "PASS",
             "detail": "The existing27 accepted numerical cases and reused sealed controls retain full-session/annual/action/fees/accounting/guard qualifications. Held cost/removal and robustness coverage/outcome review remain unfinished. No numerical replay, additional performance acceptance or final selection occurred.",
             "evidence_path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.md",
-            "evidence_sha256": "b1ed5d3e2c4ab130efeac7dad152dbc23460e554c89eb28ffaff62a0c978b359"
+            "evidence_sha256": "6c799719bf5ceb28d81c94a32b9d59560485284daf2b7a83243ebc26ac416d88"
           }
         ]
       }
