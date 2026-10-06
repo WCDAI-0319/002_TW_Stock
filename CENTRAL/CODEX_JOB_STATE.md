@@ -1,6 +1,6 @@
 status: RUNNING
 executor_status: ACTIVE
-executor_note: USER_DISPATCH_MODE_ONE_PASS: GPT is coordinator-only; Codex is sole repo executor. Read DATA/Download/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/user-dispatch-mode-one-pass-return-mainline-20261006.json. Audit GPT-direct main commits d80da053 and 806087fc first, then finish terminal closure under the existing umbrella with no per-blocker grants; after BLOCKED ACK/retirement execute GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006 once, then resume paused Job4.5 Plan V62 and finish the remaining mainline work to the Job5 user gate.
+executor_note: USER_DISPATCH_MODE_ONE_PASS: GPT is coordinator-only; Codex is sole repo executor. GPT-direct main commits d80da053 and 806087fc were rolled back; main restored to 3c34ff8315a31ea2eea2c889948499562cef71fc. Continue from clean main: finish terminal closure under the existing umbrella with no per-blocker grants; after BLOCKED ACK/retirement execute GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006 once, then resume paused Job4.5 Plan V62 and finish remaining mainline work to the Job5 user gate.
 executor_checkpoint: USER_PAUSE_PLAN_V62
 task_id: JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005
 task_class: research
