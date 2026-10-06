@@ -1006,7 +1006,10 @@ def prepare_ci_recovery(root):
         # Preserve strict historical one-use recovery grants before the new
         # read-only dependency closure can materialize anything.
         planner.committed_registry_reference_paths(root,plan,metadata,entries,plan['skills'])
-        dependencies=planner.committed_dependency_paths(root,plan,metadata,entries,plan['skills'])
+        dependency_options={}
+        if package.get('status') in {'BLOCKED','FAILED'} and package.get('user_pause_blocked',{}).get('sparse_recovery_repair'):
+            dependency_options['terminal_manifest']=package
+        dependencies=planner.committed_dependency_paths(root,plan,metadata,entries,plan['skills'],**dependency_options)
         if dependencies:
             subprocess.run(['git','sparse-checkout','add','--stdin'],cwd=root,
                 input='\n'.join('/'+p for p in dependencies)+'\n',text=True,check=True,capture_output=True)

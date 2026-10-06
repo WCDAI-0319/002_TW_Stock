@@ -2549,6 +2549,85 @@ class UserPauseBlockedTerminalTests(unittest.TestCase):
         self.save('CENTRAL/ACTIVE_JOB_CONTRACT.json',{'task_id':self.task,'base_commit':self.pause,'current_task':self.md})
         self.save(self.manifest_path,self.manifest)
 
+    def add_sparse_recovery_repair(self):
+        self.add_thin_caller_repair()
+        self.git('add', '--', self.manifest_path, 'CENTRAL/ACTIVE_JOB_CONTRACT.json')
+        self.git('commit', '-m', 'prior BLOCKED terminal package');base=self.git('rev-parse','HEAD')
+        path='DATA/Download/'+self.task+'/blocked-terminal-sparse-recovery-repair-authorization.json'
+        allowed={'tools/execution_planner.py','tools/skill_router.py',
+                 'tests/test_execution_planner.py','tests/test_workflow_skill_integration_v2.py'}
+        self.git('checkout','--detach',self.receipt['thin_caller_repair']['completion_commit'])
+        def commit(message):
+            self.git('add','--',path,'CENTRAL/CODEX_JOB_STATE.md');self.git('commit','-m',message)
+            return self.git('rev-parse','HEAD')
+        self.state['executor_status']='PENDING';self.save_state()
+        self.git('add','CENTRAL/CODEX_JOB_STATE.md');self.git('commit','-m','pending sparse recovery')
+        old={'schema_version':1,'kind':'USER_EXPLICIT_SAME_LOCK_BLOCKED_TERMINAL_SPARSE_RECOVERY_REPAIR',
+            'authorization_id':'SPARSE-ONE','task_id':self.task,'current_input_blob':self.input,
+            'original_lock_commit':self.lock,'executor_thread_id':self.md['executor_thread_id'],
+            'exact_final_main':base,'expected_dispatch_head':self.git('rev-parse','HEAD'),
+            'pause_plan_version':self.plan['version'],'pause_plan_blob':self.plan_blob,'pause_plan_sha256':self.plan['plan_sha256'],
+            'terminal_status':'BLOCKED','one_time_bounded_repair':{'authorized':True,'max_consumptions':1,'allowed_main_paths':sorted(allowed)},
+            'continuation':dict(same_task=True,same_lock=True,same_writer=True,no_second_preflight=True,no_retry_reset=True,terminalize_blocked_only=True),
+            'consumption':{'count':0}}
+        self.save(path,old);oldpub=commit('initial unused sparse grant');oldblob=self.git('rev-parse',oldpub+':'+path)
+        self.state.update(blocked_terminal_sparse_recovery_repair_grant_consumed='false',
+                          blocked_terminal_sparse_recovery_repair_grant_blob=oldblob)
+        self.save_state();pending=commit('pending DONE dependencies')
+        grant=copy.deepcopy(old);grant.update(revision=2,supersedes_unconsumed_blob=oldblob,
+            expected_dispatch_head=pending,exact_done_read_recovery={})
+        self.save(path,grant);pub=commit('revised sparse grant');auth=self.git('rev-parse',pub+':'+path)
+        self.state.update(executor_status='ACTIVE',blocked_terminal_sparse_recovery_repair_grant_blob=auth)
+        self.save_state();activation=commit('activate revised sparse repair')
+        claimed=copy.deepcopy(grant);claimed['consumption']={'count':1,'original_authorization_blob':auth,
+            'expected_dispatch_head':activation,'prior_main':base,
+            'source_before_git_blobs':{p:self.git('rev-parse',base+':'+p) for p in allowed}}
+        self.save(path,claimed);claimblob=self.git('hash-object',path)
+        self.state.update(blocked_terminal_sparse_recovery_repair_grant_consumed='true',
+            blocked_terminal_sparse_recovery_repair_grant_blob=claimblob,
+            blocked_terminal_sparse_recovery_repair_original_authorization_blob=auth,
+            blocked_terminal_sparse_recovery_repair_consumption_parent=activation)
+        self.save_state();claim=commit('consume sparse once')
+        self.git('checkout','--detach',base)
+        for p in allowed:self.write(p,'sparse successor after\n')
+        self.git('add','--',*sorted(allowed));self.git('commit','-m','exact four sparse sources');checkpoint=self.git('rev-parse','HEAD')
+        self.git('checkout','--detach',claim)
+        claimed['completion']={'main_checkpoint':checkpoint,'changed_main_paths':sorted(allowed),
+            'source_after_git_blobs':{p:self.git('rev-parse',checkpoint+':'+p) for p in allowed},'focused_tests_exit_code':0}
+        self.save(path,claimed);sealblob=self.git('hash-object',path)
+        self.state.update(blocked_terminal_sparse_recovery_repair_grant_blob=sealblob,
+                          blocked_terminal_sparse_recovery_repair_checkpoint=checkpoint)
+        self.save_state();seal=commit('seal sparse sources');self.git('update-ref','refs/remotes/origin/gpt-dispatch',seal)
+        self.git('checkout','--detach',checkpoint)
+        self.receipt['sparse_recovery_repair']={'grant_path':path,'grant_publication_commit':pub,'original_authorization_blob':auth,
+            'grant_consumption_commit':claim,'consumed_grant_blob':claimblob,'completion_commit':seal,'sealed_grant_blob':sealblob,
+            'prior_main':base,'source_repair_checkpoint':checkpoint}
+        self.receipt['source_effect_inventory']={p:{'hash_mode':'RAW_BYTES','sha256':hashlib.sha256((self.root/p).read_bytes()).hexdigest()}
+            for p in self.paths|allowed|set(self.receipt['source_effect_inventory'])}
+        self.save(self.manifest_path,self.manifest)
+
+    def test_sparse_recovery_exact_one_use_successor_and_frozen_plan(self):
+        self.add_sparse_recovery_repair()
+        proof=self.verify()
+        self.assertEqual(2,proof['sparse_recovery_authorization']['revision'])
+        self.assertFalse(proof['scientific_acceptance'])
+        self.manifest['execution_plan']['version']+=1;planner._seal(self.manifest['execution_plan'])
+        with self.assertRaises(planner.PlanError):self.verify()
+
+    def test_sparse_recovery_claim_pins_and_sealed_consumption_cannot_change(self):
+        self.add_sparse_recovery_repair()
+        proof=self.receipt['sparse_recovery_repair'];old=proof['consumed_grant_blob'];proof['consumed_grant_blob']=self.auth
+        with self.assertRaises(planner.PlanError):self.verify()
+        proof['consumed_grant_blob']=old
+        self.git('checkout','--',self.manifest_path)
+        self.git('checkout','--detach',proof['completion_commit'])
+        grant=json.loads((self.root/proof['grant_path']).read_text());grant['consumption']['count']=0
+        self.save(proof['grant_path'],grant);head=self.commit('illegal sealed sparse reset')
+        self.git('update-ref','refs/remotes/origin/gpt-dispatch',head)
+        self.git('checkout','--detach',proof['source_repair_checkpoint'])
+        self.save(self.manifest_path,self.manifest)
+        with self.assertRaises(planner.PlanError):self.verify()
+
     def test_thin_caller_exact_one_use_successor_passes(self):
         self.add_thin_caller_repair()
         self.assertEqual(self.baseline,self.verify()['carried_baseline_authorization'])

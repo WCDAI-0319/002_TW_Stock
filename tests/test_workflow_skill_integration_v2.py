@@ -197,7 +197,7 @@ class CompleteSparseRecoveryTests(unittest.TestCase):
         # input, lock, effect, sparse checkout and material verifier remains real.
         derived=ep.verify_derived_plan
         self.addCleanup(patch.stopall)
-        patch.object(ep,'verify_derived_plan',side_effect=lambda root,plan:derived(ROOT,plan)).start()
+        patch.object(ep,'verify_derived_plan',side_effect=lambda root,plan,**kwargs:derived(ROOT,plan,**kwargs)).start()
         self.git('sparse-checkout','init','--no-cone');self.git('sparse-checkout','set','/CENTRAL/','/RESULTS/','!/DATA/')
         self.assertTrue(all(not (self.root/p).exists() for p in self.effects))
 
@@ -273,6 +273,212 @@ class CompleteSparseRecoveryTests(unittest.TestCase):
         self.save(self.manifest_path,raw.encode());self.git('add',self.manifest_path);self.git('commit','-m','duplicate manifest fixture')
         with self.assertRaisesRegex(ValueError,'duplicate'):self.recover()
         self.assertTrue(all(not (self.root/p).exists() for p in self.effects))
+
+
+class BlockedSparseDependencyRecoveryTests(unittest.TestCase):
+    """Missing future effects never become accepted or mask a live dependency."""
+    def setUp(self):
+        from tests.test_execution_planner import compile_units, unit
+        from tools import execution_planner as ep
+        self.temp = tempfile.TemporaryDirectory(); self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.git('init', '--initial-branch=main'); self.git('config', 'user.email', 'fixture@example.invalid')
+        self.git('config', 'user.name', 'blocked sparse fixture'); self.git('config', 'core.autocrlf', 'false')
+        self.future = 'RESULTS/PLANNER-FIXTURE/r5-held-robustness-replay.formation.json'
+        done = unit('DONE_READ'); done['reads'] = ['RESULTS/hash-owner.json']
+        future = unit('FUTURE', mutation=self.future)
+        review = unit('FUTURE_REVIEW'); review['reads'] = [self.future]
+        self.plan = compile_units([done, future, review])
+        self.plan['ledger']['units']['DONE_READ'] = {'state': 'DONE'}; ep._seal(self.plan)
+        self.metadata = {'task_id': self.plan['binding']['task_id']}
+        self.manifest = {'task_id': self.metadata['task_id'], 'status': 'BLOCKED',
+                         'unfinished_plan_units': ['FUTURE', 'FUTURE_REVIEW']}
+        self.authorization = {'exact_unfinished_units': [
+            {'unit_id': 'FUTURE', 'declared_missing_paths': [self.future]},
+            {'unit_id': 'FUTURE_REVIEW', 'declared_missing_paths': []}], 'exact_done_read_recovery': {}}
+        for relative in set(self.plan['skills']) | {p for c in self.plan['checks'] for p in c['sources']}:
+            self.save(relative, (ROOT/relative).read_bytes())
+        self.save('DATA/live.csv', b'live\n')
+        self.owner = {'path': 'DATA/live.csv', 'sha256': __import__('hashlib').sha256(b'live\n').hexdigest()}
+        self.commit_owner()
+
+    def git(self, *args):
+        return subprocess.check_output(['git', *args], cwd=self.root, stderr=subprocess.PIPE).decode().strip()
+
+    def save(self, relative, raw):
+        path = self.root/relative; path.parent.mkdir(parents=True, exist_ok=True); path.write_bytes(raw)
+
+    def commit_owner(self):
+        self.save('RESULTS/hash-owner.json', json.dumps(self.owner).encode())
+        self.git('add', '.'); self.git('commit', '--allow-empty', '-m', 'exact dependency fixture')
+
+    def dependencies(self):
+        from tools import execution_planner as ep
+        entries = {}
+        for row in subprocess.check_output(['git', 'ls-files', '-s', '-z'], cwd=self.root).split(b'\0'):
+            if row:
+                info, path = row.split(b'\t', 1); mode, blob, _ = info.decode().split()
+                entries[path.decode()] = (mode, blob)
+        # Authority lineage is exercised separately with real Git grants. This
+        # seam isolates dependency origins, not the recovery implementation.
+        with patch.object(ep, 'verify_user_pause_blocked', return_value={
+                'sparse_recovery_authorization': self.authorization}):
+            return ep.committed_dependency_paths(self.root, self.plan, self.metadata,
+                entries, self.plan['skills'], terminal_manifest=self.manifest)
+
+    def test_blocked_omits_only_missing_future_output_and_keeps_done_dependencies(self):
+        original = copy.deepcopy(self.plan)
+        paths = self.dependencies()
+        self.assertNotIn(self.future, paths); self.assertIn('DATA/live.csv', paths)
+        self.assertFalse((self.root/self.future).exists()); self.assertEqual(original, self.plan)
+
+    def test_complete_wrong_unfinished_set_and_done_missing_read_fail(self):
+        from tools import execution_planner as ep
+        original = copy.deepcopy(self.manifest)
+        for changes in ({'status': 'COMPLETE'}, {'unfinished_plan_units': ['FUTURE']}):
+            self.manifest.update(changes)
+            with self.subTest(changes=changes), self.assertRaises(ep.PlanError): self.dependencies()
+            self.manifest = copy.deepcopy(original)
+        self.plan['units'][0]['reads'].append(self.future); ep._seal(self.plan)
+        with self.assertRaises(ep.PlanError): self.dependencies()
+
+    def test_foreign_scientific_owner_cannot_use_future_omission(self):
+        from tools import execution_planner as ep
+        self.owner = {'path': self.future, 'sha256': 'a'*64}; self.commit_owner()
+        with self.assertRaises(ep.PlanError): self.dependencies()
+
+    def test_done_symlink_owner_cannot_use_future_omission(self):
+        from tools import execution_planner as ep
+        link='DATA/current-owner-link'
+        target='../'+self.future
+        blob=subprocess.check_output(['git','hash-object','-w','--stdin'],cwd=self.root,input=target.encode()).decode().strip()
+        self.git('update-index','--add','--cacheinfo','120000,'+blob+','+link)
+        self.git('commit','-m','exact current source link')
+        self.plan['units'][0]['reads'].append(link);ep._seal(self.plan)
+        with self.assertRaises(ep.PlanError):self.dependencies()
+
+    def test_named_fresh_check_cannot_use_future_omission(self):
+        from tools import execution_planner as ep
+        self.plan['checks'][0]['inputs'].append(self.future);ep._seal(self.plan)
+        with self.assertRaises(ep.PlanError):self.dependencies()
+
+    def test_undeclared_missing_read_and_tracked_future_hash_drift_fail(self):
+        from tools import execution_planner as ep
+        self.plan['units'][-1]['reads'].append('RESULTS/unapproved.json'); ep._seal(self.plan)
+        with self.assertRaises(ep.PlanError): self.dependencies()
+        self.plan['units'][-1]['reads'].pop(); ep._seal(self.plan)
+        self.save(self.future, b'{}\n'); self.owner = {'path': self.future, 'sha256': 'a'*64}
+        self.commit_owner()
+        with self.assertRaises(ep.PlanError): self.dependencies()
+
+    def add_historical_reads(self):
+        import hashlib
+        from tests.test_execution_planner import compile_units, unit
+        from tools import execution_planner as ep
+        control_paths=['CENTRAL/CODEX_INPUT.md','CENTRAL/CODEX_JOB_STATE.md'];control_pins=[]
+        for version in (1,2):
+            for path in control_paths:self.save(path,('sealed '+str(version)+'\n').encode())
+            self.git('add','CENTRAL');self.git('commit','-m','historical control '+str(version));commit=self.git('rev-parse','HEAD')
+            for path in control_paths:
+                raw=(self.root/path).read_bytes();control_pins.append({'commit':commit,'path':path,
+                    'git_blob':self.git('rev-parse',commit+':'+path),'hash_mode':'UTF8_LF','sha256':hashlib.sha256(raw).hexdigest()})
+        self.git('rm','--',*control_paths);self.git('commit','-m','control is not a main owner')
+        prefix='tools/.runtime/codex/'+self.metadata['task_id']+'/before/'
+        runtime_pins=[{'path':prefix+str(i)+'.bin','hash_mode':'RAW_BYTES','sha256':hashlib.sha256(str(i).encode()).hexdigest()} for i in range(10)]
+        live=[]
+        for i in range(7):
+            path='DATA/counterparts/'+str(i)+'.csv';raw=('live '+str(i)+'\n').encode();self.save(path,raw)
+            live.append({'path':path,'hash_mode':'UTF8_LF','sha256':hashlib.sha256(raw).hexdigest()})
+        rows=[unit('DONE_READ'),unit('FUTURE',mutation=self.future),unit('FUTURE_REVIEW')]
+        rows[0]['reads']=['RESULTS/hash-owner.json'];rows[-1]['reads']=[self.future]
+        control=unit('A_CLOSURE_CONTROL_PAIR');control['reads']=control_paths
+        runtime=unit('A_R5_MODEL_SLIM_REPAIR_PROOF');runtime['reads']=[r['path'] for r in runtime_pins]
+        rows.extend([control,runtime]);self.plan=compile_units(rows)
+        self.plan['ledger']['units']['DONE_READ']={'state':'DONE'}
+        specs=[('control_plane',control['unit_id'],{'git_source_bindings':control_pins},
+                {'allowed_paths':control_paths,'git_source_bindings':control_pins}),
+               ('historical_runtime',runtime['unit_id'],{'binding_basis':'Prior sealed proof retained; not reread.',
+                    'source_bindings':{r['path']:{k:v for k,v in r.items() if k!='path'} for r in runtime_pins+live}},
+                {'binding_basis':'Prior sealed proof retained; not reread.','allowed_historical_runtime_bindings':runtime_pins,
+                 'required_live_counterparts':live})]
+        for kind,uid,result,extra in specs:
+            outputs={'result':result};fp=ep.digest(outputs)
+            self.plan['ledger']['units'][uid]={'state':'DONE','outputs':outputs,'output_fingerprint':fp}
+            record={'plan_version':1,'output_fingerprint':fp}
+            self.plan['ledger']['executions'].append({'unit_id':uid,**record})
+            key='plan_execution_record' if kind=='control_plane' else 'plan_execution_records'
+            self.authorization['exact_done_read_recovery'][kind]={'unit_id':uid,'ledger_state':'DONE',
+                key:record if kind=='control_plane' else [record],**extra}
+        ep._seal(self.plan)
+        self.manifest['execution_plan']=copy.deepcopy(self.plan)
+        self.save('RESULTS/'+self.metadata['task_id']+'.json',json.dumps(self.manifest).encode());self.commit_owner()
+
+    def test_exact_historical_control_and_runtime_reads_are_not_materialized(self):
+        self.add_historical_reads()
+        paths=self.dependencies()
+        self.assertNotIn('CENTRAL/CODEX_INPUT.md',paths)
+        self.assertFalse(any(p.startswith('tools/.runtime/') for p in paths))
+        self.assertTrue(set(r['path'] for r in self.authorization['exact_done_read_recovery']['historical_runtime']['required_live_counterparts'])<=set(paths))
+
+    def test_historical_fingerprint_or_git_binding_drift_fails(self):
+        from tools import execution_planner as ep
+        self.add_historical_reads()
+        row=self.authorization['exact_done_read_recovery']['control_plane'];old=copy.deepcopy(row)
+        row['plan_execution_record']['output_fingerprint']='a'*64
+        with self.assertRaises(ep.PlanError):self.dependencies()
+        row.update(old);row['git_source_bindings'][0]['git_blob']='a'*40
+        with self.assertRaises(ep.PlanError):self.dependencies()
+
+    def test_historical_runtime_cannot_satisfy_foreign_current_source(self):
+        from tools import execution_planner as ep
+        self.add_historical_reads()
+        pin=self.authorization['exact_done_read_recovery']['historical_runtime']['allowed_historical_runtime_bindings'][0]
+        self.owner=pin;self.commit_owner()
+        with self.assertRaises(ep.PlanError):self.dependencies()
+        self.owner={'source_bindings':{pin['path']:{k:v for k,v in pin.items() if k!='path'}}};self.commit_owner()
+        with self.assertRaises(ep.PlanError):self.dependencies()
+        self.owner={'source_bindings':{pin['path']:pin['sha256']}};self.commit_owner()
+        with self.assertRaises(ep.PlanError):self.dependencies()
+
+    def test_live_counterpart_is_verified_and_historical_set_is_exact(self):
+        from tools import execution_planner as ep
+        self.add_historical_reads()
+        row=self.authorization['exact_done_read_recovery']['historical_runtime']
+        pin=row['required_live_counterparts'][0];self.save(pin['path'],b'drift\n');self.commit_owner()
+        with self.assertRaises(ep.PlanError):self.dependencies()
+        row['allowed_historical_runtime_bindings'].pop()
+        with self.assertRaises(ep.PlanError):self.dependencies()
+
+    def test_actual_prepare_ci_keeps_done_dependencies_and_missing_formation_unmaterialized(self):
+        from tools import execution_planner as ep, skill_router as sr
+        self.manifest.update(execution_plan=copy.deepcopy(self.plan),
+            user_pause_blocked={'sparse_recovery_repair':{'grant_path':'authority seam'}},
+            base_commit=self.git('rev-parse','HEAD'),authorized_input_blob=self.plan['binding']['input_blob'])
+        md={**self.metadata,'status':'BLOCKED','dispatch_base_commit':self.manifest['base_commit'],
+            'input_blob':self.manifest['authorized_input_blob'],'intent_schema':'EXECUTION_INTENT_V1',
+            'use_skills':', '.join(self.plan['skills'])}
+        owner='RESULTS/'+md['task_id']+'.json'
+        pointer={'task_id':md['task_id'],'status':'BLOCKED','base_commit':md['dispatch_base_commit'],
+                 'current_task':md,'terminal_manifest':owner}
+        self.save(owner,json.dumps(self.manifest).encode())
+        self.save('CENTRAL/ACTIVE_JOB_CONTRACT.json',json.dumps(pointer).encode())
+        self.save('CENTRAL/SKILL_ROUTING_POLICY.json',(ROOT/'CENTRAL/SKILL_ROUTING_POLICY.json').read_bytes())
+        self.commit_owner();self.git('sparse-checkout','init','--no-cone')
+        subprocess.run(['git','sparse-checkout','set','--stdin'],cwd=self.root,
+            input='/CENTRAL/\n/SKILLS/\n/tools/\n/tests/\n/RESULTS/\n',text=True,check=True,capture_output=True)
+        self.assertFalse((self.root/'DATA/live.csv').exists())
+        # Keep the existing authority/effect verification seams separate from
+        # this regression's real sparse Git and dependency recovery path.
+        with patch.object(sr,'_verify_checkpoint_authority'), \
+             patch.object(ep,'committed_registry_reference_paths',return_value=[]), \
+             patch.object(ep,'verify_user_pause_blocked',return_value={'sparse_recovery_authorization':self.authorization}), \
+             patch.object(ep,'committed_task_effect_paths',return_value=(md,[])), \
+             patch.object(sr,'_compiled_task_metadata',return_value=md), \
+             patch.object(sr,'completion_project_skills',return_value=self.plan['skills']):
+            result=sr.prepare_ci_recovery(self.root)
+        self.assertEqual('PASS',result['status']);self.assertIn('/DATA/live.csv',result['materialized_paths'])
+        self.assertNotIn('/'+self.future,result['materialized_paths'])
+        self.assertTrue((self.root/'DATA/live.csv').exists());self.assertFalse((self.root/self.future).exists())
 
 
 class TypedHashDependencyRecoveryTests(unittest.TestCase):
