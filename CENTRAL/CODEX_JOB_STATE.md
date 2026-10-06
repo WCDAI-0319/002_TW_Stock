@@ -1,7 +1,4 @@
-status: RUNNING
-executor_status: ACTIVE
-executor_note: USER_DISPATCH_MODE_ONE_PASS: GPT is coordinator-only; Codex is sole repo executor. GPT-direct main commits d80da053 and 806087fc were rolled back; main restored to 3c34ff8315a31ea2eea2c889948499562cef71fc. Continue from clean main: finish terminal closure under the existing umbrella with no per-blocker grants; after BLOCKED ACK/retirement execute GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006 once, then resume paused Job4.5 Plan V62 and finish remaining mainline work to the Job5 user gate.
-executor_checkpoint: USER_PAUSE_PLAN_V62
+status: BLOCKED
 task_id: JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
@@ -34,8 +31,6 @@ input_hash_or_blob: 11a9d73bd127a318199c5412848a410c2a8c3033
 skill_route_class: research
 resolved_skill_chain: SKILLS/execution-planner/SKILL.md
 execution_scope: ROADMAP_JOB
-running_main_base: f8699b8322d81e4cb5817c7b4786748761d5be0a
-running_input_blob: 11a9d73bd127a318199c5412848a410c2a8c3033
 planner_transition_bootstrap_repair_grant: DATA/Download/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/planner-transition-bootstrap-repair-authorization.json
 planner_transition_bootstrap_repair_grant_blob: ce5e3b624f120f356b49d356b26410ee1c1da869
 planner_transition_bootstrap_repair_authorization_id: JOB4_JOB45_TRANSITION_BOOTSTRAP_REPAIR_20261005
