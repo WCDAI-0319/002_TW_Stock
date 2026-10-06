@@ -273,5 +273,22 @@
       ],
       "rule": "Treat only these ten runtime paths as historical sealed-read declarations for this exact DONE unit. They are not current source availability or a fresh PASS. Verify the DONE ledger identity/output fingerprints and every listed live counterpart normally."
     }
+  },
+  "completion": {
+    "actual_targeted_tests": 22,
+    "changed_main_paths": [
+      "tools/skill_router.py",
+      "tools/execution_planner.py",
+      "tests/test_workflow_skill_integration_v2.py",
+      "tests/test_execution_planner.py"
+    ],
+    "main_checkpoint": "3c34ff8315a31ea2eea2c889948499562cef71fc",
+    "focused_tests_exit_code": 0,
+    "source_after_git_blobs": {
+      "tests/test_workflow_skill_integration_v2.py": "403e60a78663a2c751a5444461c3b69aaea90ee5",
+      "tests/test_execution_planner.py": "61dda044ab248cf4baa0df0c9d5e0437ba759dd6",
+      "tools/skill_router.py": "9dd330ddb4f2f84d4ca98ee2f5c73ac3e514bc72",
+      "tools/execution_planner.py": "5af5483eda5b901e8b74fd1afe66c20bcdd870c3"
+    }
   }
 }
