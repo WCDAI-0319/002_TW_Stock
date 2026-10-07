@@ -1,36 +1,29 @@
-status: COMPLETE
-task_id: GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006
-task_class: governance_repair
+status: READY
+task_id: JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007
+task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: acf95f628105491049de9301425bba39d0de97c7
-dispatch_parent_commit: 99d66d6d82af5051c7634f2cd078ea055a221e80
+dispatch_base_commit: 3dfea8bee3209cff433e3c0c5efc41d33cd6ad71
+dispatch_parent_commit: dbec73369a3910273088886b47adb124a2dc572d
 mainline_job: JOB4_5
 reopen_job: JOB4_5
 authority_mode: GOVERNANCE_REOPEN
 job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
+execution_scope: ROADMAP_JOB
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: GOVJOB45OVERDO1
-ingress: DATA/Download/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.md
+terminal_status_sync_token: JOB45V62HELD1
+ingress: DATA/Download/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.md
 intent_schema: EXECUTION_INTENT_V1
 recommended_level: LEVEL_4
 recommended_runtime_display: GPT-6.1 Sol / XHigh
 recommended_profile: SOL_XHIGH
-recommended_profile_reason: cross-cutting governance repair; LEVEL_4 parent ceiling while compiled child units must down-route by actual capability
+recommended_profile_reason: retain the existing sole Codex executor native identity as the parent ceiling; Planner must down-route fixed deterministic replays to LEVEL_2 and bounded outcome review to LEVEL_3 unless a protected semantic risk proves LEVEL_4 necessary
 execution_profile: SOL_XHIGH
 runtime_model: gpt-6.1-sol
 runtime_reasoning_effort: xhigh
 executor_thread_id: 01a106b4-ac34-7aa0-92ac-d4b9d4388910
 execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
-read_paths: CENTRAL/CURRENT_STATUS.md, CENTRAL/OPEN_PROBLEMS.md, CENTRAL/WORKSPACE_POLICY.md, CENTRAL/DISPATCH_CONTRACT.md, CENTRAL/SKILL_ROUTING_POLICY.json, CENTRAL/AI_RUNTIME_LEVELS.json, tools/execution_planner.py, tools/work_unit_router.py, tools/jev_checkpoints.py, RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json
+read_paths: CENTRAL/CURRENT_STATUS.md, CENTRAL/ROADMAP.md, CENTRAL/DISPATCH_CONTRACT.md, CENTRAL/MAINLINE_AUTHORIZATION.json, CENTRAL/ACTIVE_JOB_CONTRACT.json, CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json, MODEL/LATEST_MODEL.md, RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json, RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.md, RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.json
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 45d7f1334896cbb53eb2c1aa29de4ba3a530bc8e
-skill_route_class: governance_repair
-resolved_skill_chain: SKILLS/execution-planner/SKILL.md
-governance_stage_bundle: workspace-hygiene>rule_audit>rule_audit>workspace-hygiene
-execution_scope: ROADMAP_JOB
-execution_plan_blob: 8c4e8a1de0373b7d25c02b1eae5c63e9c799d71a
-execution_plan_version: 8
-execution_plan_sha256: 998ded7981be5d48a61c766a073d73f87bbcbf16e6e2de4e9272f21e441410c1
-execution_plan_terminal_reference: 3dfea8bee3209cff433e3c0c5efc41d33cd6ad71:RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.json#execution_plan
+input_hash_or_blob: 61da27b76d50b311f5b51d595e78f5814493ce3c
