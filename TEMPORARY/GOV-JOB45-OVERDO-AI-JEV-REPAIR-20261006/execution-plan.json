@@ -100,7 +100,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 7,
+  "version": 8,
   "amendments": [
     {
       "version": 2,
@@ -164,6 +164,16 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "GOV_REVIEW"
+    },
+    {
+      "version": 8,
+      "parent_plan_sha256": "8ff39eadf0316c389cedfd21b2c2bea691fec2dcd66fc015affa3f4029d64130",
+      "kind": "LOCAL_RETRY",
+      "reason": "Exact-main CI37562441077 failed in committed dependency recovery because the unchanged prior BLOCKED terminal root was parsed as current dependencies. Certify only exact task-base terminal pointer and published frozen plan bindings; retain strict current sources and unchanged unfinished effects. Actual45 focused tests and real sparse Git closure passed; no research or old result mutation.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "GOV_CORE"
     }
   ],
   "units": [
@@ -1766,7 +1776,7 @@
             "source_bindings": {
               "tools/execution_planner.py": {
                 "hash_mode": "UTF8_LF",
-                "sha256": "7e34bd3bcc3f0ea29af4ab45bc8e2add9d62901de3ecf3dcd435452d653b647b"
+                "sha256": "6cf3837569dbb7ec55c341c16853103cb0ddeaa2b155d51289104aae1e00651e"
               },
               "tools/work_unit_router.py": {
                 "hash_mode": "UTF8_LF",
@@ -1790,21 +1800,21 @@
               },
               "tests/test_job45_governance_integration.py": {
                 "hash_mode": "UTF8_LF",
-                "sha256": "cff906f1314b06faa5c7c910a5d04072f01d7192e36957ac01af78aad60ed15e"
+                "sha256": "3035e369603d9cb1613912990b65301a490be92b4bba19a253673a8eeb9e1328"
               }
             },
-            "focused_tests": 41,
-            "interaction_tests": 11,
-            "log_sha256": "adf258b7f825e55ca15624e774656790ba47c676d1a8481a3f4901f00eb4c937",
+            "focused_tests": 45,
+            "interaction_tests": 15,
+            "log_sha256": "cd496e17ced1740d85107bb25e2314ad8852aa720c6e4a5243af6d831c2436c1",
             "focused_argv": [
               "python",
               "-m",
               "unittest",
               "tests.test_bounded_retry_routing.ApprovedRoutingDeltaTests",
               "tests.test_gov_ai_routing_dot.ApprovedRoutingRegressionTests",
-              "tests.test_job45_governance_integration.Job45GovernanceInteractionTests"
+              "tests.test_job45_governance_integration"
             ],
-            "log_origin": "Observed successful native exec stdout, preserved verbatim; final routing compatibility repair",
+            "log_origin": "Actual subprocess stdout and stderr captured directly; exact-CI sparse historical BLOCKED archive repair",
             "atomic_fixture_units": 31,
             "compiled_fixture_units": 13,
             "material_reviews": 6,
@@ -1865,10 +1875,288 @@
               "deterministic_fallback_selected": "INTEGRATION_FIRST",
               "required_environment_setup": "Inject an existing TYPESAFE_API_KEY into the executor process environment; no purchase or credential acquisition is authorized."
             },
+            "ci_sparse_recovery": {
+              "status": "PASS",
+              "kind": "LOCAL_REAL_SPARSE_GIT_CLOSURE_NOT_REMOTE_CI",
+              "committed_head": "fe7c8838714ac0fc8342d9f5aa48709abd337b83",
+              "recovery_source_sha256": "6cf3837569dbb7ec55c341c16853103cb0ddeaa2b155d51289104aae1e00651e",
+              "dependency_paths": [
+                ".gitattributes",
+                ".github/workflows/governance.yml",
+                "AGENTS.md",
+                "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+                "CENTRAL/AI_RUNTIME_LEVELS.json",
+                "CENTRAL/CURRENT_STATUS.md",
+                "CENTRAL/DISPATCH_CONTRACT.md",
+                "CENTRAL/MAINLINE_AUTHORIZATION.json",
+                "CENTRAL/OPEN_PROBLEMS.md",
+                "CENTRAL/ROADMAP.md",
+                "CENTRAL/SKILL_ROUTING_POLICY.json",
+                "CENTRAL/SPEC.md",
+                "CENTRAL/WORKSPACE_POLICY.md",
+                "CODE/research/historical/.gitattributes",
+                "DATA/derived/gov_ai_dot61_postcheck_20261001/.gitattributes",
+                "HISTORY/backup/2026-10-02-repo-slimming/.gitattributes",
+                "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/.gitattributes",
+                "HISTORY/decisions/.gitattributes",
+                "HISTORY/decisions/2026-10-01-govauto2-incumbent-contract.json",
+                "README.md",
+                "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+                "SKILLS/backup/SKILL.md",
+                "SKILLS/backup/check.py",
+                "SKILLS/cleanup/SKILL.md",
+                "SKILLS/data/SKILL.md",
+                "SKILLS/execution-planner/SKILL.md",
+                "SKILLS/optimize/SKILL.md",
+                "SKILLS/performance/SKILL.md",
+                "SKILLS/profit_sum/SKILL.md",
+                "SKILLS/release/SKILL.md",
+                "SKILLS/research/SKILL.md",
+                "SKILLS/rule_audit/SKILL.md",
+                "SKILLS/validation/SKILL.md",
+                "SKILLS/workspace-hygiene/SKILL.md",
+                "tests/__init__.py",
+                "tests/test_bounded_retry_routing.py",
+                "tests/test_build_job4_im_addreduce_lifecycle_package.py",
+                "tests/test_dispatch_content_compliance.py",
+                "tests/test_dispatch_payload_limits.py",
+                "tests/test_dispatch_running_lock.py",
+                "tests/test_dsm_cap_first.py",
+                "tests/test_dsm_cash_reconciliation.py",
+                "tests/test_execution_planner.py",
+                "tests/test_execution_recovery_guards.py",
+                "tests/test_forward_pit_capture.py",
+                "tests/test_gov_ai_routing_dot.py",
+                "tests/test_govauto2_continuation.py",
+                "tests/test_governance_contract_audit.py",
+                "tests/test_governance_reconcile.py",
+                "tests/test_governance_simplification.py",
+                "tests/test_gpt_dispatch_write_scope.py",
+                "tests/test_historical_reconstruction_gate.py",
+                "tests/test_host_execution_evidence.py",
+                "tests/test_jev_adapter.py",
+                "tests/test_jev_checkpoints.py",
+                "tests/test_jev_delegation.py",
+                "tests/test_job2_autonomy_contract.py",
+                "tests/test_job2_block_b_causal_stacking.py",
+                "tests/test_job2_block_c_crash_validation.py",
+                "tests/test_job2_block_c_d5_materialize.py",
+                "tests/test_job2_block_c_d7_rebuild.py",
+                "tests/test_job2_block_e_allocation_candidates.py",
+                "tests/test_job2_block_e_d79_generator_recovery.py",
+                "tests/test_job2_block_e_d79_lineage.py",
+                "tests/test_job2_block_f_sizing_candidates.py",
+                "tests/test_job2_block_g_liquidity_candidates.py",
+                "tests/test_job2_block_g_portfolio_nav.py",
+                "tests/test_job2_formal_g_candidate_replay.py",
+                "tests/test_job2_g_composition_evaluation.py",
+                "tests/test_job2_g_full_composition.py",
+                "tests/test_job2_g_light_switch.py",
+                "tests/test_job2_p5p7_redesign_availability.py",
+                "tests/test_job2_p5p7_risk_materialization.py",
+                "tests/test_job2_p7_1_valuation_capture.py",
+                "tests/test_job2_p7_4_tpex_market_value_capture.py",
+                "tests/test_job2_p7_5_forward_capture.py",
+                "tests/test_job2_p7_7_twse_price_capture.py",
+                "tests/test_job2_trust_doctrine_reconciliation.py",
+                "tests/test_job2a4_formal_g_readiness.py",
+                "tests/test_job2a5_monthly_revenue_source.py",
+                "tests/test_job2a5_mops_forward_capture.py",
+                "tests/test_job2a_twg_formal_gate.py",
+                "tests/test_job3_corrective_integrated_candidates.py",
+                "tests/test_job3_exit_chunk_merge.py",
+                "tests/test_job3_i_repeat_add_orders.py",
+                "tests/test_job3_i_revenue_candidates.py",
+                "tests/test_job3_i_revenue_inventory.py",
+                "tests/test_job3_integrated_baseline_attribution.py",
+                "tests/test_job3_repeat_addon_bounds.py",
+                "tests/test_job3_rescue_candidate_registry.py",
+                "tests/test_job3_rescue_conviction_v2.py",
+                "tests/test_job3_rescue_leader_conversion.py",
+                "tests/test_job3_rescue_replacement_engine.py",
+                "tests/test_job3_rescue_ret20_add_orders.py",
+                "tests/test_job3_rescue_ret20_priority.py",
+                "tests/test_job3_rescue_ret20_revenue.py",
+                "tests/test_job3_rescue_winner_lifecycle.py",
+                "tests/test_job3_revision_0050_total_return.py",
+                "tests/test_job3_run1_d72_weak_repeat_exit.py",
+                "tests/test_job3_run1_failure_exit.py",
+                "tests/test_job3_run1_integrated_r6.py",
+                "tests/test_job3_run1_r1_targeted_coverage.py",
+                "tests/test_job3_run1_state_recovery.py",
+                "tests/test_job3_second_revision_root_cause.py",
+                "tests/test_job3_t86_forward_capture.py",
+                "tests/test_job3_t86_information_value.py",
+                "tests/test_job3_t86_rebuild_runner.py",
+                "tests/test_job3_t86_version_contract.py",
+                "tests/test_job3_third_revision_t1_relax_input.py",
+                "tests/test_job3_third_revision_t3_inputs.py",
+                "tests/test_job3_third_revision_t4_g_inputs.py",
+                "tests/test_job45_action10.py",
+                "tests/test_job45_action10_research.py",
+                "tests/test_job45_action10_summary.py",
+                "tests/test_job45_execution_abstraction.py",
+                "tests/test_job45_execution_compression.py",
+                "tests/test_job45_g_dsm_contraction.py",
+                "tests/test_job45_g_dsm_interaction.py",
+                "tests/test_job45_governance_integration.py",
+                "tests/test_job45_held_routine_batch.py",
+                "tests/test_job45_integrated_audit.py",
+                "tests/test_job45_integrated_reopen.py",
+                "tests/test_job45_integrated_score.py",
+                "tests/test_job45_portfolio_batch.py",
+                "tests/test_job45_run1_transfer_fidelity.py",
+                "tests/test_job45_source_unblock.py",
+                "tests/test_job4_baseline_v2_yellow75.py",
+                "tests/test_job4_baseline_v3_state_beta.py",
+                "tests/test_job4_capital_auction.py",
+                "tests/test_job4_capital_priority.py",
+                "tests/test_job4_capital_rotation_score.py",
+                "tests/test_job4_capital_routing.py",
+                "tests/test_job4_capital_target_reconstruction.py",
+                "tests/test_job4_concentration.py",
+                "tests/test_job4_corrective_packaging.py",
+                "tests/test_job4_corrective_research.py",
+                "tests/test_job4_factorial_accounting.py",
+                "tests/test_job4_final_integrated_search.py",
+                "tests/test_job4_g_conditioned_allocation.py",
+                "tests/test_job4_im_addreduce_lifecycle.py",
+                "tests/test_job4_opportunity_book.py",
+                "tests/test_job4_preexecution_integration.py",
+                "tests/test_job4_rotation_actual_exclusion.py",
+                "tests/test_job4_rotation_band_neighborhood_study.py",
+                "tests/test_job4_rotation_benchmark.py",
+                "tests/test_job4_rotation_cost_stress.py",
+                "tests/test_job4_rotation_execution.py",
+                "tests/test_job4_rotation_exit_clock.py",
+                "tests/test_job4_rotation_extended_study.py",
+                "tests/test_job4_rotation_feasible_band.py",
+                "tests/test_job4_rotation_feasible_band_study.py",
+                "tests/test_job4_rotation_h35_study.py",
+                "tests/test_job4_rotation_metrics.py",
+                "tests/test_job4_rotation_missing_survivor_costs.py",
+                "tests/test_job4_rotation_replay.py",
+                "tests/test_job4_rotation_routing_protocol.py",
+                "tests/test_job4_rotation_seed_refill.py",
+                "tests/test_job4_signal_time_repeat_metadata.py",
+                "tests/test_job4_target_weight_portfolio.py",
+                "tests/test_job4_v3_strong_market.py",
+                "tests/test_job78r_tier_contract.py",
+                "tests/test_job79r_profit_hold_exit.py",
+                "tests/test_job79r_trade_ledger.py",
+                "tests/test_job80r_final_contract.py",
+                "tests/test_job81r_alpha_strength.py",
+                "tests/test_job82r_rapid_stacking.py",
+                "tests/test_job_scoped_controller.py",
+                "tests/test_lean_validation.py",
+                "tests/test_legacy_market_loader.py",
+                "tests/test_legacy_ohlcv_proxy.py",
+                "tests/test_model_reference_audit.py",
+                "tests/test_model_reference_ownership_audit.py",
+                "tests/test_model_version_audit.py",
+                "tests/test_module_dependency_audit.py",
+                "tests/test_monster50_ca_accounting.py",
+                "tests/test_monster50_corporate_action_source.py",
+                "tests/test_monster50_d31_d36_research_protocol.py",
+                "tests/test_monster50_feature_snapshot.py",
+                "tests/test_monster50_incumbent_reconstruction.py",
+                "tests/test_monster50_industry_intervals.py",
+                "tests/test_monster50_job73r_r1_materialization.py",
+                "tests/test_monster50_job74r_synthesis.py",
+                "tests/test_monster50_job76r_refinement.py",
+                "tests/test_monster50_market_source.py",
+                "tests/test_monster50_outcome_safe_incumbent.py",
+                "tests/test_monster50_pit_sources.py",
+                "tests/test_monster50_prerequisite_gate.py",
+                "tests/test_monster50_research_challenger_generator.py",
+                "tests/test_monster50_research_label.py",
+                "tests/test_monster50_research_proxy_replay.py",
+                "tests/test_monster50_select_entry_generator.py",
+                "tests/test_monster50_source_provenance.py",
+                "tests/test_monster50_tuning_replay.py",
+                "tests/test_multiagent_conformance.py",
+                "tests/test_pit_evidence.py",
+                "tests/test_post_cutover_navigation.py",
+                "tests/test_preflight_governance_reopen.py",
+                "tests/test_preflight_governance_transition.py",
+                "tests/test_preflight_owned_interruption.py",
+                "tests/test_project_data_audit.py",
+                "tests/test_project_data_audit_report.py",
+                "tests/test_project_data_inventory.py",
+                "tests/test_project_data_policy_alignment.py",
+                "tests/test_project_data_trust_policy.py",
+                "tests/test_rapid20_d46_proxy_replay.py",
+                "tests/test_rapid20_d58_proxy_quick_exit.py",
+                "tests/test_rapid20_d62_proxy_failure_exit.py",
+                "tests/test_rapid20_job77r_select_entry.py",
+                "tests/test_rapid20_outcome_safe_entry.py",
+                "tests/test_rapid20_pit_sources.py",
+                "tests/test_rapid20_prior_year_entries.py",
+                "tests/test_rapid20_proxy_features.py",
+                "tests/test_relocation_validation.py",
+                "tests/test_remote_governance_verification.py",
+                "tests/test_repository_ownership_audit.py",
+                "tests/test_research_conclusion_regression.py",
+                "tests/test_research_knowledge_ownership.py",
+                "tests/test_skill_router_architecture_review.py",
+                "tests/test_skill_routing_minimality.py",
+                "tests/test_terminal_workflow_reliability.py",
+                "tests/test_tw_g_composition_config.py",
+                "tests/test_tw_g_engine.py",
+                "tests/test_tw_g_integrity.py",
+                "tests/test_tw_g_materialize.py",
+                "tests/test_tw_g_pit.py",
+                "tests/test_tw_g_pit_valid_to.py",
+                "tests/test_tw_g_sources.py",
+                "tests/test_work_unit_router.py",
+                "tests/test_workflow_policy_projection.py",
+                "tests/test_workflow_skill_integration_v2.py",
+                "tools/README.md",
+                "tools/ack_dispatch.ps1",
+                "tools/do_job_preflight.ps1",
+                "tools/exact_git_push.ps1",
+                "tools/execution_planner.py",
+                "tools/execution_readiness.py",
+                "tools/finalize_dispatch.ps1",
+                "tools/gov_ai_routing_audit.py",
+                "tools/governance_contract_audit.py",
+                "tools/gpt_dispatch_write_scope.ps1",
+                "tools/host_execution_evidence.py",
+                "tools/jev_adapter.py",
+                "tools/jev_checkpoints.py",
+                "tools/jev_live_validation.py",
+                "tools/job_authority.py",
+                "tools/job_controller.py",
+                "tools/model_lifecycle_audit.py",
+                "tools/model_reference_audit.py",
+                "tools/model_reference_ownership_audit.py",
+                "tools/model_version_audit.py",
+                "tools/module_dependency_audit.py",
+                "tools/reconcile_model_lifecycle.py",
+                "tools/record_executor_boundary.ps1",
+                "tools/relocation_validation.py",
+                "tools/remote_governance_verification.py",
+                "tools/repository_ownership_audit.py",
+                "tools/research_conclusion_regression_audit.py",
+                "tools/retry_guard.py",
+                "tools/run_project_data_audit.ps1",
+                "tools/runtime_levels.py",
+                "tools/set_executor_status.ps1",
+                "tools/skill_router.py",
+                "tools/test_executor_lifecycle.ps1",
+                "tools/validate_dispatch_content.ps1",
+                "tools/validate_terminal_current_status.ps1",
+                "tools/validate_terminal_evidence.ps1",
+                "tools/verify_model_lifecycle_reconciliation.py",
+                "tools/work_unit_router.py",
+                "tools/workflow_policy_projection.py"
+              ],
+              "paused_outputs_materialized": false
+            },
             "full_selected_terminal_checks": "PENDING_TERMINAL_UNIT"
           }
         },
-        "output_fingerprint": "a4f75aed33a8f5ec01eba1e17324ea0ede99e601d1474b25e86904dbec623cd0",
+        "output_fingerprint": "2d0066ae1bb84ef840f2844a23b4fb93c6bc9e070caae84c541675c7fe958564",
         "consumed_inputs": {},
         "runtime_profile": "SOL_XHIGH",
         "mutations": [
@@ -1881,20 +2169,20 @@
           "tests/test_job45_governance_integration.py"
         ],
         "skill": null,
-        "plan_version": 6,
+        "plan_version": 8,
         "material_effects": {
-          "tools/execution_planner.py": "f12ead35f0d48a4e15fff57817ae8a30af50d78c231d6ba73bf842f7a7560d02",
+          "tools/execution_planner.py": "0b6118204d0f2504411763b8325f76aa9989a05e7c09fdf4c5e06419702a0aec",
           "tools/work_unit_router.py": "72bf9a0f32d0369eb1056433d240f8a18ed2a0ed4a89d1c5a1bbaa53b3d7cf74",
           "tools/jev_checkpoints.py": "cac2ab59089d815a3632436fd089325826b4623141c160a4cb7c97c019647e6c",
           "CENTRAL/WORKSPACE_POLICY.md": "543d71ab4ad7454e841ccce9cd0e1835bbf6317c711daabcbbb9f255fb2647b2",
           "CENTRAL/SKILL_ROUTING_POLICY.json": "ac0f63b858ec938c0a6359a112c28c704c9fc60e5c857a2db6a3c0c490b1e10d",
           "SKILLS/execution-planner/SKILL.md": "800db99452546d7c14891a70d33b40658fd7f412288c51c7e0d3484c2545173d",
-          "tests/test_job45_governance_integration.py": "cff906f1314b06faa5c7c910a5d04072f01d7192e36957ac01af78aad60ed15e"
+          "tests/test_job45_governance_integration.py": "3035e369603d9cb1613912990b65301a490be92b4bba19a253673a8eeb9e1328"
         },
         "material_text_identities": {
           "tools/execution_planner.py": {
             "hash_mode": "UTF8_LF",
-            "sha256": "7e34bd3bcc3f0ea29af4ab45bc8e2add9d62901de3ecf3dcd435452d653b647b"
+            "sha256": "6cf3837569dbb7ec55c341c16853103cb0ddeaa2b155d51289104aae1e00651e"
           },
           "tools/work_unit_router.py": {
             "hash_mode": "UTF8_LF",
@@ -1918,7 +2206,7 @@
           },
           "tests/test_job45_governance_integration.py": {
             "hash_mode": "UTF8_LF",
-            "sha256": "cff906f1314b06faa5c7c910a5d04072f01d7192e36957ac01af78aad60ed15e"
+            "sha256": "3035e369603d9cb1613912990b65301a490be92b4bba19a253673a8eeb9e1328"
           }
         },
         "native_runtime": {
@@ -1932,7 +2220,7 @@
         }
       },
       "GOV_REVIEW": {
-        "state": "DONE",
+        "state": "INVALIDATED",
         "outputs": {
           "review": {
             "status": "PASS",
@@ -2096,7 +2384,7 @@
         }
       },
       "GOV_TERMINAL": {
-        "state": "DONE",
+        "state": "WAIT_INPUT",
         "outputs": {
           "terminal_proof": {
             "status": "LOCAL_TERMINAL_READY",
@@ -2284,6 +2572,12 @@
           "core:file:tests/test_job45_governance_integration.py": "cff906f1314b06faa5c7c910a5d04072f01d7192e36957ac01af78aad60ed15e",
           "review": "5a74e093e84f7b4ea286c40539058d20c0444daa71ae1251e5fad930a5d2a244"
         }
+      },
+      {
+        "unit_id": "GOV_CORE",
+        "plan_version": 8,
+        "output_fingerprint": "2d0066ae1bb84ef840f2844a23b4fb93c6bc9e070caae84c541675c7fe958564",
+        "consumed_inputs": {}
       }
     ],
     "reads": {
@@ -2486,6 +2780,56 @@
         ],
         "semantic_reads": 1,
         "recovery": "Same native session source inspection and implementation"
+      },
+      "47a324cbb41b4527d38caf2437d76f8694b5e1c6880193993e164c974f11d1b4": {
+        "path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\execution_planner.py",
+        "content_sha256": "0b6118204d0f2504411763b8325f76aa9989a05e7c09fdf4c5e06419702a0aec",
+        "slice": [
+          146,
+          287
+        ],
+        "semantic_reads": 1,
+        "recovery": "Same native session source inspection and implementation"
+      },
+      "58baec615e200f1ef30df60c5eefce6c7ebda65fb1bd034e3b6bbe881807c860": {
+        "path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\execution_planner.py",
+        "content_sha256": "0b6118204d0f2504411763b8325f76aa9989a05e7c09fdf4c5e06419702a0aec",
+        "slice": [
+          767,
+          816
+        ],
+        "semantic_reads": 1,
+        "recovery": "Same native session source inspection and implementation"
+      },
+      "2fa36a524570fda8ebc74f488c9be6a01f5559c5abb6755bf9282c94e7a30fc2": {
+        "path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tests\\test_job45_governance_integration.py",
+        "content_sha256": "3035e369603d9cb1613912990b65301a490be92b4bba19a253673a8eeb9e1328",
+        "slice": [
+          1,
+          210
+        ],
+        "semantic_reads": 1,
+        "recovery": "Same native session source inspection and implementation"
+      },
+      "c5bf6d5aa7ca24152c2057455b9c3ff0ec6be6d86fd3d6029e82a73bce1acc06": {
+        "path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\execution_planner.py",
+        "content_sha256": "0b6118204d0f2504411763b8325f76aa9989a05e7c09fdf4c5e06419702a0aec",
+        "slice": [
+          4049,
+          4117
+        ],
+        "semantic_reads": 1,
+        "recovery": "Same native session source inspection and implementation"
+      },
+      "d38ff6d2c903ccb0a3226d87f57d242094121510ff3ce7c76a9e2492edcd46ba": {
+        "path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tests\\test_job45_governance_integration.py",
+        "content_sha256": "3035e369603d9cb1613912990b65301a490be92b4bba19a253673a8eeb9e1328",
+        "slice": [
+          263,
+          373
+        ],
+        "semantic_reads": 1,
+        "recovery": "Same native session source inspection and implementation"
       }
     },
     "artifacts": {
@@ -2541,5 +2885,5 @@
       "GOV_TERMINAL"
     ]
   ],
-  "plan_sha256": "8ff39eadf0316c389cedfd21b2c2bea691fec2dcd66fc015affa3f4029d64130"
+  "plan_sha256": "998ded7981be5d48a61c766a073d73f87bbcbf16e6e2de4e9272f21e441410c1"
 }
