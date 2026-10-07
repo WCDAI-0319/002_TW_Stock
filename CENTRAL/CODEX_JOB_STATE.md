@@ -1,4 +1,6 @@
 status: RUNNING
+executor_status: PENDING
+executor_note: PLANNER_UNIT_COMMAND_NOT_COMPILED: R5_HELD_COST and R5_HELD_REMOVAL have no compiled argv; guarded_execute rejects before reservation/execution. Structurally valid command-binding amendment rejected: existing unit authority changed. No applicable retry-registration grant or dynamic branch exists. Exact decision required on lawful recovery outside current unchanged governance/code permissions; no science or source/governance repair executed. main remains 11d747697a2e78650f2ba59e278ecc99ae4d583c CLEAN; preserved38 DONE/4 pending/9 unaccepted outputs. Evidence tools/.runtime/codex/JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008/command-seam-blocker.json.
 task_id: JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
@@ -29,8 +31,6 @@ input_hash_or_blob: d3c229b021caa31f7a224ce2b999ed7ce785d110
 skill_route_class: research
 resolved_skill_chain: SKILLS/execution-planner/SKILL.md
 execution_scope: ROADMAP_JOB
-executor_status: ACTIVE
-executor_note: RUNNING lock acquired; executor continues in the current control flow
 running_main_base: 11d747697a2e78650f2ba59e278ecc99ae4d583c
 running_input_blob: d3c229b021caa31f7a224ce2b999ed7ce785d110
 execution_plan_path: TEMPORARY/JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008/execution-plan.json
