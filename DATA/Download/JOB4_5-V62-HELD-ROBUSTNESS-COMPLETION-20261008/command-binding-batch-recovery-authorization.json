@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "kind": "USER_EXPLICIT_SAME_LOCK_BOUNDED_REPAIR",
+  "authorization_id": "JOB45_V62_COMMAND_BINDING_BATCH_20261008",
+  "task_id": "JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008",
+  "current_input_blob": "d3c229b021caa31f7a224ce2b999ed7ce785d110",
+  "running_main_base": "11d747697a2e78650f2ba59e278ecc99ae4d583c",
+  "observed_main_head": "11d747697a2e78650f2ba59e278ecc99ae4d583c",
+  "expected_dispatch_head": "a7fcf1de476d3b19753b7fb314b81a47366913cb",
+  "original_lock_commit": "d1cdd02c3bf97f7a4624a0a461c9232104aca7f7",
+  "executor_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+  "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+  "target_repo": "WCDAI-0319/002_TW_Stock",
+  "preserve_status": "RUNNING",
+  "preserve_job": "JOB4_5",
+  "preserve_research_intent": true,
+  "preserve_execution_plan": {
+    "path": "TEMPORARY/JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008/execution-plan.json",
+    "blob": "b71d19e474bb7a35c4836d63069bad89e60e0f99",
+    "version": 1,
+    "sha256": "f4bc9731c7060a3fbaba1c8b22561fa63ae13aa8437034148278e20604a21135"
+  },
+  "user_authority": {
+    "source": "DIRECT_USER_MESSAGE",
+    "original_user_message": "Go and 成功後接續run完4.5",
+    "approved_context": "Repair only the existing same-lock PLANNER_UNIT_COMMAND_NOT_COMPILED command-binding capability, bind the two frozen R5 replay units, then continue the remaining four Job4.5 V62 units to their normal terminal under the unchanged task authority without another user continuation gate."
+  },
+  "command_bindings": [
+    {
+      "unit_id": "R5_HELD_COST",
+      "module": "CODE.research.job45_held_routine_batch",
+      "protocol": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-definition.json",
+      "report": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-comparison.json",
+      "output": "DATA/derived/job45_execution_efficiency_20261005/r5_held_cost"
+    },
+    {
+      "unit_id": "R5_HELD_REMOVAL",
+      "module": "CODE.research.job45_held_routine_batch",
+      "protocol": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-removal-definition.json",
+      "report": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-removal-comparison.json",
+      "output": "DATA/derived/job45_execution_efficiency_20261005/r5_held_removal"
+    }
+  ],
+  "one_time_bounded_repair": {
+    "authorized": true,
+    "max_consumptions": 1,
+    "allowed_main_paths": [
+      "tools/retry_guard.py",
+      "tests/test_bounded_retry_routing.py",
+      "tools/execution_planner.py",
+      "tests/test_execution_planner.py"
+    ],
+    "allowed_control_plane_paths": [
+      "CENTRAL/CODEX_JOB_STATE.md",
+      "DATA/Download/JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008/command-binding-batch-recovery-authorization.json"
+    ],
+    "required_semantics": [
+      "Preserve the published execution plan byte-for-byte and preserve task/input/base/lock/thread/checkout, all 38 accepted DONE scientific records, nine unaccepted paused outputs, retry ceilings and all existing authority.",
+      "Extend the existing checked retry-registration seam only enough to bind a pending compiled unit whose argv is absent to a fixed shell-free Python module invocation with the exact ordered flags --repo, --protocol, --report, --output and --unit-id.",
+      "The module source must be an existing non-symlink CODE/research module already declared in that unit reads. --repo must equal the bound execution checkout. --protocol must be an exact declared read. --report must equal that unit output_path and be a declared mutation. --output must be the unique common parent directory of that unit declared DATA mutations. --unit-id must exactly equal the compiled unit id. Extra flags, alternate order, shell/code flags, foreign paths, parameter overrides or undeclared sources must fail closed.",
+      "This grant binds exactly R5_HELD_COST and R5_HELD_REMOVAL to the two command_bindings carried in this authorization; no other unit may receive a command from this grant.",
+      "If retry_accounting_b64 is absent, allow exactly one initial durable retry journal creation from these two checked compiled definitions under the current policy retry ceiling. If a journal already exists, preserve its plan/events/counters byte-semantically and append the two bindings atomically. Missing journal never authorizes a generic reset.",
+      "ExecutionLedger.guarded_execute may use the durable checked retry-bound argv for an otherwise identical pending plan row whose argv is absent, but only when task/input/base/plan_sha256/unit_sha256/grant proof and mutation scope all match. A plan row with a nonempty argv remains authoritative and must match exactly.",
+      "One consumption must bind both commands atomically or bind neither. Consumption evidence must identify both units, both argv values, the before/after retry-journal digest, the unchanged execution-plan blob/hash and the exact four-file main repair checkpoint.",
+      "All legacy one-unit retry-registration grants and verification paths must remain backward compatible and all existing retry/planner regressions must pass.",
+      "After the four-file repair reaches exact-main governance CI PASS and this grant is durably consumed, execute R5_HELD_COST then R5_HELD_REMOVAL under the ordinary retry guard, then continue R5_HELD_ROBUSTNESS_COVERAGE and A_R5_HELD_ROBUSTNESS_OUTCOME_REVIEW without another user gate.",
+      "If the four frozen V62 units complete and the ledger reaches 42/42 with no required unit remaining, close Job4.5 research under the already-published acceptance; baseline/model adoption and Job5 remain separately reserved."
+    ],
+    "acceptance": [
+      "The current missing-argv failure is reproduced before repair and no scientific command runs before the repair is validated.",
+      "Exact fixed-argument bindings for R5_HELD_COST and R5_HELD_REMOVAL pass; changed module/repo/protocol/report/output/unit-id, extra flags, undeclared source, foreign mutation path and shell/code forms fail closed.",
+      "Absent durable retry accounting can be initialized exactly once from only these two checked definitions without creating a fresh retry budget after one already exists.",
+      "A durable batch consumption binds both units atomically while preserving the frozen execution plan, retry ceiling, prior events/counters and all scientific receipts.",
+      "guarded_execute executes a missing-argv plan unit only from its exact durable checked binding and rejects any mismatch.",
+      "Focused retry/planner tests plus existing relevant regressions pass and exact pushed-main governance CI succeeds before either scientific replay is executed.",
+      "After CI, the same executor continues all four remaining V62 units to the normal task terminal without another coordinator/user continuation request unless a genuinely new reserved/scientific authority blocker occurs."
+    ],
+    "forbidden": [
+      "Any mutation outside tools/retry_guard.py, tests/test_bounded_retry_routing.py, tools/execution_planner.py and tests/test_execution_planner.py for the capability repair.",
+      "Execution-plan rewrite, unit scope/action/read/mutate/goal change, research-intent change or retry-ceiling reset.",
+      "New research runner or wrapper module, shell invocation, inline code, arbitrary CLI parameters or path redirection.",
+      "Second acquisition preflight, new task, new lock, new writer, new controller or replacement retry framework.",
+      "MODEL/LATEST_MODEL.md change, strategy/source/PIT/cost/accounting semantic change, R6/R7, 2026, Freeze, production, Job5 or Job6.",
+      "Scientific replay before exact-main CI PASS for the four-file repair checkpoint."
+    ]
+  },
+  "required_recovery_sequence": [
+    "Fresh-read remote and require this exact task RUNNING on original lock d1cdd02c3bf97f7a4624a0a461c9232104aca7f7, input d3c229b021caa31f7a224ce2b999ed7ce785d110, plan b71d19e474bb7a35c4836d63069bad89e60e0f99 and executor thread 01a106b4-ac34-7aa0-92ac-d4b9d4388910.",
+    "Apply only the exact four-file command-binding/retry-journal capability repair and focused negative/positive regressions; preserve the execution plan and research bytes.",
+    "Publish the four-file main repair checkpoint, verify exact-SHA governance CI PASS, and do not execute science before that PASS.",
+    "Durably create or extend retry accounting and consume this authorization exactly once with both command bindings atomically; return executor_status ACTIVE on the same lock.",
+    "Execute R5_HELD_COST and R5_HELD_REMOVAL through the ordinary bounded retry guard, then continue R5_HELD_ROBUSTNESS_COVERAGE and A_R5_HELD_ROBUSTNESS_OUTCOME_REVIEW under the frozen plan.",
+    "Complete the normal terminal validation/exact-main CI/matching ACK/transport retirement if the task reaches COMPLETE or a genuine terminal BLOCKED state; no intermediate user Go is required."
+  ],
+  "no_new_top_level_task": true,
+  "no_second_preflight": true,
+  "no_retry_budget_reset": true
+}

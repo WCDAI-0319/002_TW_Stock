@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: PENDING
-executor_note: PLANNER_UNIT_COMMAND_NOT_COMPILED: R5_HELD_COST and R5_HELD_REMOVAL have no compiled argv; guarded_execute rejects before reservation/execution. Structurally valid command-binding amendment rejected: existing unit authority changed. No applicable retry-registration grant or dynamic branch exists. Exact decision required on lawful recovery outside current unchanged governance/code permissions; no science or source/governance repair executed. main remains 11d747697a2e78650f2ba59e278ecc99ae4d583c CLEAN; preserved38 DONE/4 pending/9 unaccepted outputs. Evidence tools/.runtime/codex/JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008/command-seam-blocker.json.
+executor_status: ACTIVE
+executor_note: USER_APPROVED_COMMAND_BINDING_BATCH_RECOVERY; SAME_LOCK_CONTINUE; EXACT_TWO_R5_BINDINGS; FOUR_FILE_REPAIR_ONLY; EXACT_MAIN_CI_BEFORE_SCIENCE; THEN_CONTINUE_V62_TO_TERMINAL_WITHOUT_ANOTHER_USER_GO
 task_id: JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
@@ -37,3 +37,8 @@ execution_plan_path: TEMPORARY/JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008/ex
 execution_plan_blob: b71d19e474bb7a35c4836d63069bad89e60e0f99
 execution_plan_version: 1
 execution_plan_sha256: f4bc9731c7060a3fbaba1c8b22561fa63ae13aa8437034148278e20604a21135
+retry_journal_append_grant: DATA/Download/JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008/command-binding-batch-recovery-authorization.json
+retry_journal_append_grant_blob: e7b7da98f86ceaf5caab04cb6499d916085b55d1
+retry_journal_append_grant_consumed: false
+retry_journal_append_observed_main_head: 11d747697a2e78650f2ba59e278ecc99ae4d583c
+retry_journal_append_authorization_id: JOB45_V62_COMMAND_BINDING_BATCH_20261008
