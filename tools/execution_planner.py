@@ -4051,8 +4051,51 @@ def committed_dependency_paths(root, plan, metadata, entries, selected, *, termi
         task=value.get('task_id')
         if (not isinstance(task,str) or not re.fullmatch('[A-Za-z0-9][A-Za-z0-9_.-]*',task)
                 or task==plan['binding']['task_id'] or owner!='RESULTS/'+task+'.json'
-                or value.get('status')!='COMPLETE' or not isinstance(value.get('execution_plan'),dict)):return False
+                or value.get('status') not in ('COMPLETE','BLOCKED','FAILED')
+                or not isinstance(value.get('execution_plan'),dict)):return False
         preserved_owner(owner)
+        if value['status'] in {'BLOCKED','FAILED'}:
+            # Consume the prior terminal owner at our acquired base. Its sealed
+            # ledger describes that execution, including effects never accepted.
+            old=value['execution_plan'];verify_plan(old);binding=old['binding']
+            pointer=_decision_json(_git(root,'show',plan['binding']['base_commit']+':CENTRAL/ACTIVE_JOB_CONTRACT.json'))
+            prior=pointer.get('current_task',{}) if isinstance(pointer,dict) else {}
+            if not isinstance(pointer,dict) or not isinstance(prior,dict):
+                raise PlanError('dependency recovery malformed historical unfinished terminal pointer')
+            expected={'task_id':task,'status':value['status'],'input_blob':binding['input_blob'],
+                'dispatch_base_commit':binding['base_commit'],'executor_thread_id':binding['executor_thread_id'],
+                'dispatch_lock_commit':value.get('original_lock_commit'),
+                'execution_plan_version':str(old['version']),'execution_plan_sha256':old['plan_sha256']}
+            unfinished=sorted(u['unit_id'] for u in old['units']
+                if old['ledger']['units'].get(u['unit_id'],{}).get('state')!='DONE')
+            role=value.get('execution_plan_role',{})
+            path='TEMPORARY/'+task+'/execution-plan.json'
+            commit=prior.get('execution_plan_dispatch_commit');blob=prior.get('execution_plan_blob')
+            if (not isinstance(prior,dict) or pointer.get('task_id')!=task or pointer.get('status')!=value['status']
+                    or any(prior.get(k)!=v for k,v in expected.items()) or binding['task_id']!=task
+                    or value.get('authorized_input_blob')!=binding['input_blob']
+                    or value.get('base_commit')!=binding['base_commit']
+                    or value.get('executor_thread_id')!=binding['executor_thread_id']
+                    or not isinstance(value.get('original_lock_commit'),str)
+                    or not re.fullmatch('[a-f0-9]{40}',value['original_lock_commit'])
+                    or value.get('unfinished_plan_units')!=unfinished
+                    or not isinstance(role,dict) or role.get('role')!='TERMINAL_CANONICAL_LEDGER'
+                    or role.get('active_authority') is not True or role.get('source_blob')!=blob
+                    or role.get('publication_commit')!=commit or prior.get('execution_plan_path')!=path
+                    or not isinstance(commit,str) or not re.fullmatch('[a-f0-9]{40}',commit)
+                    or not isinstance(blob,str) or not re.fullmatch('[a-f0-9]{40}',blob)):
+                raise PlanError('dependency recovery historical unfinished terminal certificate mismatch')
+            published=_decision_json(_exact_object(root,commit,path))
+            state=skill_router._parse_metadata(_exact_object(root,commit,'CENTRAL/CODEX_JOB_STATE.md'))
+            authority={'status':'RUNNING','task_id':task,'running_input_blob':binding['input_blob'],
+                'running_main_base':binding['base_commit'],'executor_thread_id':binding['executor_thread_id'],
+                'execution_plan_path':path,'execution_plan_blob':blob,
+                'execution_plan_version':str(old['version']),'execution_plan_sha256':old['plan_sha256']}
+            if (published!=old or _git(root,'rev-parse',commit+':'+path)!=blob
+                    or _git(root,'rev-parse',commit+':CENTRAL/CODEX_INPUT.md')!=binding['input_blob']
+                    or any(state.get(k)!=v for k,v in authority.items())):
+                raise PlanError('dependency recovery historical unfinished plan publication mismatch')
+            return True  # No old raw-source availability, current PASS or future-effect grant.
         if task in certified_archives:return True
         old=value['execution_plan'];verify_plan(old)
         for row in old['units']:

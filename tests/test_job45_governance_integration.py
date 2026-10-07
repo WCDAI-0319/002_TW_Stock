@@ -1,6 +1,9 @@
 """Synthetic phased-work regression; never runs a scientific strategy/replay."""
 import copy
+import hashlib
 import json
+import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -257,6 +260,112 @@ class Job45GovernanceInteractionTests(unittest.TestCase):
         self.assertFalse(ep.ExecutionLedger._effect_bytes_match(path, ep.digest(raw.decode()), identity,
                           json.dumps(repackaged).encode(), {}))
         self.assertIsNone(ep.ExecutionLedger._task_pointer_identity('MODEL/OTHER.json', raw))
+
+
+class FrozenBlockedArchiveRecoveryTests(unittest.TestCase):
+    """A foreign pause is historical evidence, never a current PASS or output grant."""
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.git('init', '--initial-branch=main')
+        self.git('config', 'user.email', 'fixture@example.invalid')
+        self.git('config', 'user.name', 'frozen pause fixture')
+        self.git('config', 'core.autocrlf', 'false')
+        current = unit('READ_ARCHIVE')
+        self.owner = 'RESULTS/PAUSED-FIXTURE.json'
+        self.future = 'RESULTS/PAUSED-FIXTURE/unaccepted.json'
+        current['reads'] = [self.owner]
+        from tests.test_execution_planner import compile_units
+        self.plan = compile_units([current])
+        for path in set(self.plan['skills']) | {p for c in self.plan['checks'] for p in c['sources']}:
+            self.save(path, (ROOT/path).read_bytes())
+        self.save('CENTRAL/CODEX_INPUT.md', b'paused fixture intent\n')
+        self.git('add', '.'); self.git('commit', '-m', 'fixture seed')
+        seed = self.git('rev-parse', 'HEAD')
+        old_md = {**metadata(), 'task_id': 'PAUSED-FIXTURE', 'dispatch_base_commit': seed,
+                  'input_blob': self.git('rev-parse', 'HEAD:CENTRAL/CODEX_INPUT.md')}
+        old_unit = unit('UNFINISHED', mutation=self.future)
+        old = ep.compile_plan(ROOT, old_md, intent(),
+            {'reads': [], 'validations': [], 'mutations': [self.future], 'artifacts': []}, units=[old_unit])
+        path = 'TEMPORARY/PAUSED-FIXTURE/execution-plan.json'
+        self.save(path, json.dumps(old).encode())
+        blob = self.git('hash-object', path)
+        self.save('CENTRAL/CODEX_JOB_STATE.md', ('status: RUNNING\ntask_id: PAUSED-FIXTURE\n'
+            'running_input_blob: '+old_md['input_blob']+'\nrunning_main_base: '+seed+'\n'
+            'executor_thread_id: '+old_md['executor_thread_id']+'\n'
+            'execution_plan_path: '+path+'\nexecution_plan_blob: '+blob+'\n'
+            'execution_plan_version: '+str(old['version'])+'\nexecution_plan_sha256: '+old['plan_sha256']+'\n').encode())
+        self.git('add', '.'); self.git('commit', '-m', 'publish frozen fixture plan')
+        pub = self.git('rev-parse', 'HEAD')
+        self.archive = {'task_id': old_md['task_id'], 'status': 'BLOCKED',
+            'authorized_input_blob': old_md['input_blob'], 'base_commit': seed,
+            'original_lock_commit': seed, 'executor_thread_id': old_md['executor_thread_id'],
+            'unfinished_plan_units': ['UNFINISHED'], 'job45_complete': False, 'execution_plan': old,
+            'execution_plan_role': {'role': 'TERMINAL_CANONICAL_LEDGER', 'active_authority': True,
+                                    'source_blob': blob, 'publication_commit': pub}}
+        self.archive['historical_control_record'] = {'git_source_bindings': [{
+            'commit': pub, 'path': 'CENTRAL/CODEX_INPUT.md', 'git_blob': old_md['input_blob'],
+            'hash_mode': 'UTF8_LF', 'sha256': hashlib.sha256(b'paused fixture intent\n').hexdigest()}]}
+        self.pointer = {'task_id': old_md['task_id'], 'status': 'BLOCKED', 'current_task': {
+            **old_md, 'status': 'BLOCKED', 'dispatch_lock_commit': seed,
+            'execution_plan_path': path, 'execution_plan_blob': blob,
+            'execution_plan_dispatch_commit': pub, 'execution_plan_version': str(old['version']),
+            'execution_plan_sha256': old['plan_sha256']}}
+        self.commit_archive()
+
+    def git(self, *args):
+        return subprocess.check_output(['git', *args], cwd=self.root, stderr=subprocess.PIPE).decode().strip()
+
+    def save(self, path, raw):
+        file = self.root/path; file.parent.mkdir(parents=True, exist_ok=True); file.write_bytes(raw)
+
+    def commit_archive(self):
+        self.save(self.owner, json.dumps(self.archive).encode())
+        self.save('CENTRAL/ACTIVE_JOB_CONTRACT.json', json.dumps(self.pointer).encode())
+        self.git('add', '.'); self.git('commit', '--allow-empty', '-m', 'sealed historical pause')
+        self.plan['binding']['base_commit'] = self.git('rev-parse', 'HEAD'); ep._seal(self.plan)
+
+    def dependencies(self):
+        entries = {}
+        for row in subprocess.check_output(['git', 'ls-files', '-s', '-z'], cwd=self.root).split(b'\0'):
+            if row:
+                info, path = row.split(b'\t', 1); mode, blob, _ = info.decode().split()
+                entries[path.decode()] = (mode, blob)
+        return ep.committed_dependency_paths(self.root, self.plan,
+            {'task_id': self.plan['binding']['task_id']}, entries, self.plan['skills'])
+
+    def test_exact_foreign_blocked_archive_preserves_the_unfinished_effect(self):
+        before = copy.deepcopy(self.archive)
+        paths = self.dependencies()
+        self.assertIn(self.owner, paths)
+        self.assertNotIn(self.future, paths)
+        self.assertFalse((self.root/self.future).exists())
+        self.assertEqual(before, self.archive)
+
+    def test_explicit_current_missing_source_is_not_excused_by_the_archive(self):
+        self.plan['units'][0]['reads'].append(self.future)
+        self.plan['units_by_id']['READ_ARCHIVE']['reads'] = self.plan['units'][0]['reads']
+        ep._seal(self.plan)
+        with self.assertRaisesRegex(ep.PlanError, 'missing exact tracked owner'):
+            self.dependencies()
+
+    def test_changed_owner_is_not_a_preserved_archive(self):
+        self.save(self.owner, json.dumps({**self.archive, 'extra': 'changed after task base'}).encode())
+        self.git('add', '.'); self.git('commit', '-m', 'changed old owner')
+        with self.assertRaisesRegex(ep.PlanError, 'not preserved'):
+            self.dependencies()
+
+    def test_missing_terminal_certificate_and_changed_plan_fail_closed(self):
+        original = copy.deepcopy(self.archive)
+        for mutate in (lambda: self.pointer.update(status='RUNNING'),
+                       lambda: self.archive.update(unfinished_plan_units=[]),
+                       lambda: self.archive['execution_plan_role'].update(source_blob='a'*40)):
+            self.archive = copy.deepcopy(original)
+            self.pointer['status'] = 'BLOCKED'
+            mutate(); self.commit_archive()
+            with self.subTest(archive=self.archive['unfinished_plan_units']), self.assertRaises(ep.PlanError):
+                self.dependencies()
 
 
 if __name__ == '__main__':

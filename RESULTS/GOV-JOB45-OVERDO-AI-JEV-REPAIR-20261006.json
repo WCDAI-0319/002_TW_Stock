@@ -16,7 +16,7 @@
     "source_bindings": {
       "tools/execution_planner.py": {
         "hash_mode": "UTF8_LF",
-        "sha256": "7e34bd3bcc3f0ea29af4ab45bc8e2add9d62901de3ecf3dcd435452d653b647b"
+        "sha256": "6cf3837569dbb7ec55c341c16853103cb0ddeaa2b155d51289104aae1e00651e"
       },
       "tools/work_unit_router.py": {
         "hash_mode": "UTF8_LF",
@@ -40,21 +40,21 @@
       },
       "tests/test_job45_governance_integration.py": {
         "hash_mode": "UTF8_LF",
-        "sha256": "cff906f1314b06faa5c7c910a5d04072f01d7192e36957ac01af78aad60ed15e"
+        "sha256": "3035e369603d9cb1613912990b65301a490be92b4bba19a253673a8eeb9e1328"
       }
     },
-    "focused_tests": 41,
-    "interaction_tests": 11,
-    "log_sha256": "adf258b7f825e55ca15624e774656790ba47c676d1a8481a3f4901f00eb4c937",
+    "focused_tests": 45,
+    "interaction_tests": 15,
+    "log_sha256": "cd496e17ced1740d85107bb25e2314ad8852aa720c6e4a5243af6d831c2436c1",
     "focused_argv": [
       "python",
       "-m",
       "unittest",
       "tests.test_bounded_retry_routing.ApprovedRoutingDeltaTests",
       "tests.test_gov_ai_routing_dot.ApprovedRoutingRegressionTests",
-      "tests.test_job45_governance_integration.Job45GovernanceInteractionTests"
+      "tests.test_job45_governance_integration"
     ],
-    "log_origin": "Observed successful native exec stdout, preserved verbatim; final routing compatibility repair",
+    "log_origin": "Actual subprocess stdout and stderr captured directly; exact-CI sparse historical BLOCKED archive repair",
     "atomic_fixture_units": 31,
     "compiled_fixture_units": 13,
     "material_reviews": 6,
@@ -115,6 +115,284 @@
       "deterministic_fallback_selected": "INTEGRATION_FIRST",
       "required_environment_setup": "Inject an existing TYPESAFE_API_KEY into the executor process environment; no purchase or credential acquisition is authorized."
     },
+    "ci_sparse_recovery": {
+      "status": "PASS",
+      "kind": "LOCAL_REAL_SPARSE_GIT_CLOSURE_NOT_REMOTE_CI",
+      "committed_head": "fe7c8838714ac0fc8342d9f5aa48709abd337b83",
+      "recovery_source_sha256": "6cf3837569dbb7ec55c341c16853103cb0ddeaa2b155d51289104aae1e00651e",
+      "dependency_paths": [
+        ".gitattributes",
+        ".github/workflows/governance.yml",
+        "AGENTS.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/OPEN_PROBLEMS.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CODE/research/historical/.gitattributes",
+        "DATA/derived/gov_ai_dot61_postcheck_20261001/.gitattributes",
+        "HISTORY/backup/2026-10-02-repo-slimming/.gitattributes",
+        "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/.gitattributes",
+        "HISTORY/decisions/.gitattributes",
+        "HISTORY/decisions/2026-10-01-govauto2-incumbent-contract.json",
+        "README.md",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+        "SKILLS/backup/SKILL.md",
+        "SKILLS/backup/check.py",
+        "SKILLS/cleanup/SKILL.md",
+        "SKILLS/data/SKILL.md",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/optimize/SKILL.md",
+        "SKILLS/performance/SKILL.md",
+        "SKILLS/profit_sum/SKILL.md",
+        "SKILLS/release/SKILL.md",
+        "SKILLS/research/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "tests/__init__.py",
+        "tests/test_bounded_retry_routing.py",
+        "tests/test_build_job4_im_addreduce_lifecycle_package.py",
+        "tests/test_dispatch_content_compliance.py",
+        "tests/test_dispatch_payload_limits.py",
+        "tests/test_dispatch_running_lock.py",
+        "tests/test_dsm_cap_first.py",
+        "tests/test_dsm_cash_reconciliation.py",
+        "tests/test_execution_planner.py",
+        "tests/test_execution_recovery_guards.py",
+        "tests/test_forward_pit_capture.py",
+        "tests/test_gov_ai_routing_dot.py",
+        "tests/test_govauto2_continuation.py",
+        "tests/test_governance_contract_audit.py",
+        "tests/test_governance_reconcile.py",
+        "tests/test_governance_simplification.py",
+        "tests/test_gpt_dispatch_write_scope.py",
+        "tests/test_historical_reconstruction_gate.py",
+        "tests/test_host_execution_evidence.py",
+        "tests/test_jev_adapter.py",
+        "tests/test_jev_checkpoints.py",
+        "tests/test_jev_delegation.py",
+        "tests/test_job2_autonomy_contract.py",
+        "tests/test_job2_block_b_causal_stacking.py",
+        "tests/test_job2_block_c_crash_validation.py",
+        "tests/test_job2_block_c_d5_materialize.py",
+        "tests/test_job2_block_c_d7_rebuild.py",
+        "tests/test_job2_block_e_allocation_candidates.py",
+        "tests/test_job2_block_e_d79_generator_recovery.py",
+        "tests/test_job2_block_e_d79_lineage.py",
+        "tests/test_job2_block_f_sizing_candidates.py",
+        "tests/test_job2_block_g_liquidity_candidates.py",
+        "tests/test_job2_block_g_portfolio_nav.py",
+        "tests/test_job2_formal_g_candidate_replay.py",
+        "tests/test_job2_g_composition_evaluation.py",
+        "tests/test_job2_g_full_composition.py",
+        "tests/test_job2_g_light_switch.py",
+        "tests/test_job2_p5p7_redesign_availability.py",
+        "tests/test_job2_p5p7_risk_materialization.py",
+        "tests/test_job2_p7_1_valuation_capture.py",
+        "tests/test_job2_p7_4_tpex_market_value_capture.py",
+        "tests/test_job2_p7_5_forward_capture.py",
+        "tests/test_job2_p7_7_twse_price_capture.py",
+        "tests/test_job2_trust_doctrine_reconciliation.py",
+        "tests/test_job2a4_formal_g_readiness.py",
+        "tests/test_job2a5_monthly_revenue_source.py",
+        "tests/test_job2a5_mops_forward_capture.py",
+        "tests/test_job2a_twg_formal_gate.py",
+        "tests/test_job3_corrective_integrated_candidates.py",
+        "tests/test_job3_exit_chunk_merge.py",
+        "tests/test_job3_i_repeat_add_orders.py",
+        "tests/test_job3_i_revenue_candidates.py",
+        "tests/test_job3_i_revenue_inventory.py",
+        "tests/test_job3_integrated_baseline_attribution.py",
+        "tests/test_job3_repeat_addon_bounds.py",
+        "tests/test_job3_rescue_candidate_registry.py",
+        "tests/test_job3_rescue_conviction_v2.py",
+        "tests/test_job3_rescue_leader_conversion.py",
+        "tests/test_job3_rescue_replacement_engine.py",
+        "tests/test_job3_rescue_ret20_add_orders.py",
+        "tests/test_job3_rescue_ret20_priority.py",
+        "tests/test_job3_rescue_ret20_revenue.py",
+        "tests/test_job3_rescue_winner_lifecycle.py",
+        "tests/test_job3_revision_0050_total_return.py",
+        "tests/test_job3_run1_d72_weak_repeat_exit.py",
+        "tests/test_job3_run1_failure_exit.py",
+        "tests/test_job3_run1_integrated_r6.py",
+        "tests/test_job3_run1_r1_targeted_coverage.py",
+        "tests/test_job3_run1_state_recovery.py",
+        "tests/test_job3_second_revision_root_cause.py",
+        "tests/test_job3_t86_forward_capture.py",
+        "tests/test_job3_t86_information_value.py",
+        "tests/test_job3_t86_rebuild_runner.py",
+        "tests/test_job3_t86_version_contract.py",
+        "tests/test_job3_third_revision_t1_relax_input.py",
+        "tests/test_job3_third_revision_t3_inputs.py",
+        "tests/test_job3_third_revision_t4_g_inputs.py",
+        "tests/test_job45_action10.py",
+        "tests/test_job45_action10_research.py",
+        "tests/test_job45_action10_summary.py",
+        "tests/test_job45_execution_abstraction.py",
+        "tests/test_job45_execution_compression.py",
+        "tests/test_job45_g_dsm_contraction.py",
+        "tests/test_job45_g_dsm_interaction.py",
+        "tests/test_job45_governance_integration.py",
+        "tests/test_job45_held_routine_batch.py",
+        "tests/test_job45_integrated_audit.py",
+        "tests/test_job45_integrated_reopen.py",
+        "tests/test_job45_integrated_score.py",
+        "tests/test_job45_portfolio_batch.py",
+        "tests/test_job45_run1_transfer_fidelity.py",
+        "tests/test_job45_source_unblock.py",
+        "tests/test_job4_baseline_v2_yellow75.py",
+        "tests/test_job4_baseline_v3_state_beta.py",
+        "tests/test_job4_capital_auction.py",
+        "tests/test_job4_capital_priority.py",
+        "tests/test_job4_capital_rotation_score.py",
+        "tests/test_job4_capital_routing.py",
+        "tests/test_job4_capital_target_reconstruction.py",
+        "tests/test_job4_concentration.py",
+        "tests/test_job4_corrective_packaging.py",
+        "tests/test_job4_corrective_research.py",
+        "tests/test_job4_factorial_accounting.py",
+        "tests/test_job4_final_integrated_search.py",
+        "tests/test_job4_g_conditioned_allocation.py",
+        "tests/test_job4_im_addreduce_lifecycle.py",
+        "tests/test_job4_opportunity_book.py",
+        "tests/test_job4_preexecution_integration.py",
+        "tests/test_job4_rotation_actual_exclusion.py",
+        "tests/test_job4_rotation_band_neighborhood_study.py",
+        "tests/test_job4_rotation_benchmark.py",
+        "tests/test_job4_rotation_cost_stress.py",
+        "tests/test_job4_rotation_execution.py",
+        "tests/test_job4_rotation_exit_clock.py",
+        "tests/test_job4_rotation_extended_study.py",
+        "tests/test_job4_rotation_feasible_band.py",
+        "tests/test_job4_rotation_feasible_band_study.py",
+        "tests/test_job4_rotation_h35_study.py",
+        "tests/test_job4_rotation_metrics.py",
+        "tests/test_job4_rotation_missing_survivor_costs.py",
+        "tests/test_job4_rotation_replay.py",
+        "tests/test_job4_rotation_routing_protocol.py",
+        "tests/test_job4_rotation_seed_refill.py",
+        "tests/test_job4_signal_time_repeat_metadata.py",
+        "tests/test_job4_target_weight_portfolio.py",
+        "tests/test_job4_v3_strong_market.py",
+        "tests/test_job78r_tier_contract.py",
+        "tests/test_job79r_profit_hold_exit.py",
+        "tests/test_job79r_trade_ledger.py",
+        "tests/test_job80r_final_contract.py",
+        "tests/test_job81r_alpha_strength.py",
+        "tests/test_job82r_rapid_stacking.py",
+        "tests/test_job_scoped_controller.py",
+        "tests/test_lean_validation.py",
+        "tests/test_legacy_market_loader.py",
+        "tests/test_legacy_ohlcv_proxy.py",
+        "tests/test_model_reference_audit.py",
+        "tests/test_model_reference_ownership_audit.py",
+        "tests/test_model_version_audit.py",
+        "tests/test_module_dependency_audit.py",
+        "tests/test_monster50_ca_accounting.py",
+        "tests/test_monster50_corporate_action_source.py",
+        "tests/test_monster50_d31_d36_research_protocol.py",
+        "tests/test_monster50_feature_snapshot.py",
+        "tests/test_monster50_incumbent_reconstruction.py",
+        "tests/test_monster50_industry_intervals.py",
+        "tests/test_monster50_job73r_r1_materialization.py",
+        "tests/test_monster50_job74r_synthesis.py",
+        "tests/test_monster50_job76r_refinement.py",
+        "tests/test_monster50_market_source.py",
+        "tests/test_monster50_outcome_safe_incumbent.py",
+        "tests/test_monster50_pit_sources.py",
+        "tests/test_monster50_prerequisite_gate.py",
+        "tests/test_monster50_research_challenger_generator.py",
+        "tests/test_monster50_research_label.py",
+        "tests/test_monster50_research_proxy_replay.py",
+        "tests/test_monster50_select_entry_generator.py",
+        "tests/test_monster50_source_provenance.py",
+        "tests/test_monster50_tuning_replay.py",
+        "tests/test_multiagent_conformance.py",
+        "tests/test_pit_evidence.py",
+        "tests/test_post_cutover_navigation.py",
+        "tests/test_preflight_governance_reopen.py",
+        "tests/test_preflight_governance_transition.py",
+        "tests/test_preflight_owned_interruption.py",
+        "tests/test_project_data_audit.py",
+        "tests/test_project_data_audit_report.py",
+        "tests/test_project_data_inventory.py",
+        "tests/test_project_data_policy_alignment.py",
+        "tests/test_project_data_trust_policy.py",
+        "tests/test_rapid20_d46_proxy_replay.py",
+        "tests/test_rapid20_d58_proxy_quick_exit.py",
+        "tests/test_rapid20_d62_proxy_failure_exit.py",
+        "tests/test_rapid20_job77r_select_entry.py",
+        "tests/test_rapid20_outcome_safe_entry.py",
+        "tests/test_rapid20_pit_sources.py",
+        "tests/test_rapid20_prior_year_entries.py",
+        "tests/test_rapid20_proxy_features.py",
+        "tests/test_relocation_validation.py",
+        "tests/test_remote_governance_verification.py",
+        "tests/test_repository_ownership_audit.py",
+        "tests/test_research_conclusion_regression.py",
+        "tests/test_research_knowledge_ownership.py",
+        "tests/test_skill_router_architecture_review.py",
+        "tests/test_skill_routing_minimality.py",
+        "tests/test_terminal_workflow_reliability.py",
+        "tests/test_tw_g_composition_config.py",
+        "tests/test_tw_g_engine.py",
+        "tests/test_tw_g_integrity.py",
+        "tests/test_tw_g_materialize.py",
+        "tests/test_tw_g_pit.py",
+        "tests/test_tw_g_pit_valid_to.py",
+        "tests/test_tw_g_sources.py",
+        "tests/test_work_unit_router.py",
+        "tests/test_workflow_policy_projection.py",
+        "tests/test_workflow_skill_integration_v2.py",
+        "tools/README.md",
+        "tools/ack_dispatch.ps1",
+        "tools/do_job_preflight.ps1",
+        "tools/exact_git_push.ps1",
+        "tools/execution_planner.py",
+        "tools/execution_readiness.py",
+        "tools/finalize_dispatch.ps1",
+        "tools/gov_ai_routing_audit.py",
+        "tools/governance_contract_audit.py",
+        "tools/gpt_dispatch_write_scope.ps1",
+        "tools/host_execution_evidence.py",
+        "tools/jev_adapter.py",
+        "tools/jev_checkpoints.py",
+        "tools/jev_live_validation.py",
+        "tools/job_authority.py",
+        "tools/job_controller.py",
+        "tools/model_lifecycle_audit.py",
+        "tools/model_reference_audit.py",
+        "tools/model_reference_ownership_audit.py",
+        "tools/model_version_audit.py",
+        "tools/module_dependency_audit.py",
+        "tools/reconcile_model_lifecycle.py",
+        "tools/record_executor_boundary.ps1",
+        "tools/relocation_validation.py",
+        "tools/remote_governance_verification.py",
+        "tools/repository_ownership_audit.py",
+        "tools/research_conclusion_regression_audit.py",
+        "tools/retry_guard.py",
+        "tools/run_project_data_audit.ps1",
+        "tools/runtime_levels.py",
+        "tools/set_executor_status.ps1",
+        "tools/skill_router.py",
+        "tools/test_executor_lifecycle.ps1",
+        "tools/validate_dispatch_content.ps1",
+        "tools/validate_terminal_current_status.ps1",
+        "tools/validate_terminal_evidence.ps1",
+        "tools/verify_model_lifecycle_reconciliation.py",
+        "tools/work_unit_router.py",
+        "tools/workflow_policy_projection.py"
+      ],
+      "paused_outputs_materialized": false
+    },
     "full_selected_terminal_checks": "PENDING_TERMINAL_UNIT"
   },
   "scoped_rule_audit": {
@@ -141,11 +419,11 @@
     "status": "PASS",
     "task_id": "GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006",
     "unit_id": "GOV_REVIEW",
-    "review_scope": "Previously reviewed seven core paths plus the canonical task-owned human report",
+    "review_scope": "Same-seat v8 archive-boundary correction and eight final source bindings",
     "base_commit": "acf95f628105491049de9301425bba39d0de97c7",
-    "plan_version": 7,
-    "plan_sha256": "8ff39eadf0316c389cedfd21b2c2bea691fec2dcd66fc015affa3f4029d64130",
-    "published_dispatch_commit": "942cd84d6d975d62a4fda6de4b59a360eb593d8c",
+    "plan_version": 8,
+    "plan_sha256": "998ded7981be5d48a61c766a073d73f87bbcbf16e6e2de4e9272f21e441410c1",
+    "published_dispatch_commit": "3bb90696333c70d32d810a898af1055485425c5b",
     "unresolved_count": 0,
     "unresolved_findings": 0,
     "findings": [],
@@ -164,7 +442,7 @@
     "source_bindings": {
       "tools/execution_planner.py": {
         "hash_mode": "UTF8_LF",
-        "sha256": "7e34bd3bcc3f0ea29af4ab45bc8e2add9d62901de3ecf3dcd435452d653b647b"
+        "sha256": "6cf3837569dbb7ec55c341c16853103cb0ddeaa2b155d51289104aae1e00651e"
       },
       "tools/work_unit_router.py": {
         "hash_mode": "UTF8_LF",
@@ -188,15 +466,14 @@
       },
       "tests/test_job45_governance_integration.py": {
         "hash_mode": "UTF8_LF",
-        "sha256": "cff906f1314b06faa5c7c910a5d04072f01d7192e36957ac01af78aad60ed15e"
+        "sha256": "3035e369603d9cb1613912990b65301a490be92b4bba19a253673a8eeb9e1328"
       },
       "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.md": {
         "hash_mode": "UTF8_LF",
-        "sha256": "f13c7e66437f9756b950847589660e3b855c1d138745ade62f76108043773dde"
+        "sha256": "03c3a36ee40be05bfd3a9e6ab3aac9494a75c720df4b3cd0622cff78bcd02694"
       }
     },
-    "core7_unchanged": true,
-    "prior_review_binding_match": true,
+    "core_binding_match": true,
     "native_runtime_evidence": {
       "source": "NATIVE_TURN_CONTEXT",
       "thread_id": "01a113fc-6137-7842-8542-359d18ee9d3b",
@@ -205,39 +482,41 @@
       "reasoning": "xhigh",
       "journal": "C:/Users/User/.codex/sessions/2026/10/07/rollout-2026-10-07T09-31-09-01a113fc-6137-7842-8542-359d18ee9d3b.jsonl",
       "session_meta_line": 1,
-      "fresh_turn_context_line": 319,
-      "fresh_turn_context_timestamp": "2026-10-07T02:29:28.813Z",
-      "turn_id": "01a11431-c613-7d93-b5f0-b4633e98d344",
+      "fresh_turn_context_line": 360,
+      "fresh_turn_context_timestamp": "2026-10-07T02:45:25.090Z",
+      "turn_id": "01a11440-5d93-7ed3-98a9-74612b7a919d",
       "agent_path": "/root/gov_overdo_review",
       "unit_id": "GOV_REVIEW"
     },
     "reviewed_behaviors": [
-      "The human report accurately reflects accepted core proof, prior independent review, baseline and preservation evidence.",
-      "Synthetic and historical unit/review/wave counts are distinguished; no scientific replay or measured token savings are claimed.",
-      "Reported 41 focused tests and 220 prior compatibility tests agree with actual logs and identify the affected final rerun.",
-      "Jev credential unavailability and deterministic fallback are disclosed; live invocation is not claimed.",
-      "Prior research remains BLOCKED at V62 with 38/42 DONE, four unfinished units and nine retained paused outputs; Job4.5 remains incomplete.",
-      "The report explicitly defers exact pushed-SHA CI and matching COMPLETE ACK to finalizer verification.",
-      "Already-authorized V62 coordinator dispatch remains conditional on those terminal gates; Job5/6, Freeze, production and 2026 remain reserved.",
-      "The report belongs to the existing compiled task scope. Published v7 is a LOCAL_RETRY amendment, without a new controller or scientific scope.",
-      "Previously verified batching, native floor, advisory compatibility, publication-pin and review-output guards remain accepted under unchanged core hashes."
+      "The new exception applies only to an exact foreign terminal root preserved in HEAD/index from the acquired task base, with physical drift checks.",
+      "BLOCKED or FAILED archives require matching historical terminal pointer, task/input/base/lock/thread identities, unfinished-unit set and terminal ledger role.",
+      "The frozen embedded plan must equal its exact published Git plan object and blob, with matching original input and RUNNING publication state.",
+      "Skipping archived declarations grants neither current PASS nor old-source availability nor unfinished future-output acceptance.",
+      "Explicit current missing dependencies remain independently required and fail closed.",
+      "Missing terminal certificates, changed publication pins and changed archive owners are rejected.",
+      "v8 preserves v7 binding, authority, reserved boundaries, all 13 scoped paths, unit contracts and actor routing.",
+      "Prior batching, runtime-floor, advisory compatibility, publication-pin and sole-output review findings remain resolved.",
+      "The final human report accurately distinguishes local recovery proof from remote CI and ACK verification."
     ],
     "verification": {
-      "actual_published_plan_resolution": "Plan v7 PASS against exact local Git publication",
-      "canonical_report_in_original_task_scope": true,
-      "preservation_matches_core_proof": true,
-      "observed_formal_logs": {
-        "governance_full_regressions": "238 tests PASS, 2 skipped",
-        "responsibility_regressions": "176 tests PASS",
-        "nested_execution_planner_product": "173 PASS",
-        "responsibility_audit": "PASS, total_unresolved=0",
-        "workflow_projection": "PASS",
-        "prior_core_compatibility": "220 tests PASS"
+      "independent_archive_regressions": "4 tests PASS in 12.519 seconds",
+      "observed_interaction_final_log": "45 tests PASS in 10.168 seconds",
+      "exact_published_plan_matches_runtime_payload": true,
+      "prior_v7_contract_authority_scope_and_actor_comparison": "PASS",
+      "local_sparse_proof": {
+        "status": "PASS",
+        "kind": "LOCAL_REAL_SPARSE_GIT_CLOSURE_NOT_REMOTE_CI",
+        "committed_head": "fe7c8838714ac0fc8342d9f5aa48709abd337b83",
+        "dependency_paths": 269,
+        "recovery_source_matches_current_UTF8_LF": true,
+        "paused_outputs_materialized": false
       },
-      "suite_reruns_by_reviewer": 0,
-      "review_mutations": [],
+      "long_formal_suites_repeated_by_reviewer": false,
+      "canonical_mutations": [],
       "additional_agents": 0,
-      "scientific_execution": false
+      "scientific_execution": false,
+      "remote_CI_success_claimed": false
     },
     "rule_audit_counts": {
       "Semantic Conflicts": 0,
@@ -260,8 +539,8 @@
       "Status": "PASS"
     },
     "declined_to_judge": [
-      "Intermediate inline terminal-plan packaging is not judged against v7; final re-sealing belongs to root.",
-      "Exact pushed-SHA remote CI and matching COMPLETE ACK are not yet certified by this review.",
+      "Fresh affected formal-suite completion and final terminal re-sealing remain root responsibilities.",
+      "No successful remote CI or matching COMPLETE ACK is certified by this review.",
       "Live Jev invocation and independent external pause-hold byte verification are not claimed.",
       "Job4.5 scientific validity, continuation execution and adoption remain outside this governance review."
     ]
@@ -348,7 +627,7 @@
     "source_bindings": {
       "tools/execution_planner.py": {
         "hash_mode": "UTF8_LF",
-        "sha256": "7e34bd3bcc3f0ea29af4ab45bc8e2add9d62901de3ecf3dcd435452d653b647b"
+        "sha256": "6cf3837569dbb7ec55c341c16853103cb0ddeaa2b155d51289104aae1e00651e"
       },
       "tools/work_unit_router.py": {
         "hash_mode": "UTF8_LF",
@@ -372,18 +651,18 @@
       },
       "tests/test_job45_governance_integration.py": {
         "hash_mode": "UTF8_LF",
-        "sha256": "cff906f1314b06faa5c7c910a5d04072f01d7192e36957ac01af78aad60ed15e"
+        "sha256": "3035e369603d9cb1613912990b65301a490be92b4bba19a253673a8eeb9e1328"
       },
       "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.md": {
         "hash_mode": "UTF8_LF",
-        "sha256": "f13c7e66437f9756b950847589660e3b855c1d138745ade62f76108043773dde"
+        "sha256": "03c3a36ee40be05bfd3a9e6ab3aac9494a75c720df4b3cd0622cff78bcd02694"
       }
     },
     "native_runtime": {
       "model": "gpt-6.1-sol",
       "reasoning": "xhigh",
       "thread_id": "01a113fc-6137-7842-8542-359d18ee9d3b",
-      "turn_id": "01a11431-c613-7d93-b5f0-b4633e98d344",
+      "turn_id": "01a11440-5d93-7ed3-98a9-74612b7a919d",
       "source": "NATIVE_TURN_CONTEXT",
       "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\07\\rollout-2026-10-07T09-31-09-01a113fc-6137-7842-8542-359d18ee9d3b.jsonl",
       "writer_ownership_certified": false,
@@ -416,23 +695,23 @@
     },
     "responsibility_audit": {
       "status": "PASS",
-      "duration_seconds": 0.5,
+      "duration_seconds": 0.468,
       "output_sha256": "351e68bcdee78aed560b20a3d7b950311d0bc4fdbe7fdce77f911198bb87b82f",
-      "input_fingerprint": "044ef9aef5317f7858e4a52840858c60a53ea72452b3a736616d50fd04650fcf"
+      "input_fingerprint": "cdaeb5296cda9520f940add52731da2b6c98c924caf714111c6f2c99b135b606"
     },
     "responsibility_regressions": {
       "status": "PASS",
-      "duration_seconds": 1530.125,
-      "output_sha256": "57934ee4e73f2ed4d2950c92199c54f80c03448ec8e64df1e74470e3de157db8",
-      "input_fingerprint": "714ba2be6e4335fdd6923033803f00cabd1e2e838fbd55efa92351bf6c584f3e",
+      "duration_seconds": 1560.671,
+      "output_sha256": "14cd21c8811ce1704280f226ca955ae21aa47b74f35810ef7642fe7ef8998f14",
+      "input_fingerprint": "0272aad3a9f4f8de6d3271fc2e3fd377ad7dd12966ceea2f9144737326442fea",
       "outer_suite_tests": 176,
       "nested_planner_tests": 173
     },
     "governance_full_regressions": {
       "status": "PASS",
-      "duration_seconds": 432.109,
-      "output_sha256": "59eccd88d4f40eca4d59b78cb4869c3537cd05e58bb2b14b85b901c958a62d4f",
-      "input_fingerprint": "d0b5f4ba063807ff7e13158e0696f0549494242a60dbcc40e129a44f392b7c05",
+      "duration_seconds": 430.015,
+      "output_sha256": "7b65704e97dbdc6e927a6d0d223e3a4741917614babcafbd44d39b16244fc30a",
+      "input_fingerprint": "d9017bd74bdedd0ed63e0f188bdcfcc106176da184edc8ac7dd601fdaa8dbb47",
       "outer_suite_tests": 238
     }
   },
@@ -538,7 +817,7 @@
       "TERMINAL_VERIFY",
       "CI_ACK"
     ],
-    "version": 7,
+    "version": 8,
     "amendments": [
       {
         "version": 2,
@@ -602,6 +881,16 @@
         "invalidated_checks": [],
         "added": [],
         "subject_unit_id": "GOV_REVIEW"
+      },
+      {
+        "version": 8,
+        "parent_plan_sha256": "8ff39eadf0316c389cedfd21b2c2bea691fec2dcd66fc015affa3f4029d64130",
+        "kind": "LOCAL_RETRY",
+        "reason": "Exact-main CI37562441077 failed in committed dependency recovery because the unchanged prior BLOCKED terminal root was parsed as current dependencies. Certify only exact task-base terminal pointer and published frozen plan bindings; retain strict current sources and unchanged unfinished effects. Actual45 focused tests and real sparse Git closure passed; no research or old result mutation.",
+        "invalidated": [],
+        "invalidated_checks": [],
+        "added": [],
+        "subject_unit_id": "GOV_CORE"
       }
     ],
     "units": [
@@ -2204,7 +2493,7 @@
               "source_bindings": {
                 "tools/execution_planner.py": {
                   "hash_mode": "UTF8_LF",
-                  "sha256": "7e34bd3bcc3f0ea29af4ab45bc8e2add9d62901de3ecf3dcd435452d653b647b"
+                  "sha256": "6cf3837569dbb7ec55c341c16853103cb0ddeaa2b155d51289104aae1e00651e"
                 },
                 "tools/work_unit_router.py": {
                   "hash_mode": "UTF8_LF",
@@ -2228,21 +2517,21 @@
                 },
                 "tests/test_job45_governance_integration.py": {
                   "hash_mode": "UTF8_LF",
-                  "sha256": "cff906f1314b06faa5c7c910a5d04072f01d7192e36957ac01af78aad60ed15e"
+                  "sha256": "3035e369603d9cb1613912990b65301a490be92b4bba19a253673a8eeb9e1328"
                 }
               },
-              "focused_tests": 41,
-              "interaction_tests": 11,
-              "log_sha256": "adf258b7f825e55ca15624e774656790ba47c676d1a8481a3f4901f00eb4c937",
+              "focused_tests": 45,
+              "interaction_tests": 15,
+              "log_sha256": "cd496e17ced1740d85107bb25e2314ad8852aa720c6e4a5243af6d831c2436c1",
               "focused_argv": [
                 "python",
                 "-m",
                 "unittest",
                 "tests.test_bounded_retry_routing.ApprovedRoutingDeltaTests",
                 "tests.test_gov_ai_routing_dot.ApprovedRoutingRegressionTests",
-                "tests.test_job45_governance_integration.Job45GovernanceInteractionTests"
+                "tests.test_job45_governance_integration"
               ],
-              "log_origin": "Observed successful native exec stdout, preserved verbatim; final routing compatibility repair",
+              "log_origin": "Actual subprocess stdout and stderr captured directly; exact-CI sparse historical BLOCKED archive repair",
               "atomic_fixture_units": 31,
               "compiled_fixture_units": 13,
               "material_reviews": 6,
@@ -2303,10 +2592,288 @@
                 "deterministic_fallback_selected": "INTEGRATION_FIRST",
                 "required_environment_setup": "Inject an existing TYPESAFE_API_KEY into the executor process environment; no purchase or credential acquisition is authorized."
               },
+              "ci_sparse_recovery": {
+                "status": "PASS",
+                "kind": "LOCAL_REAL_SPARSE_GIT_CLOSURE_NOT_REMOTE_CI",
+                "committed_head": "fe7c8838714ac0fc8342d9f5aa48709abd337b83",
+                "recovery_source_sha256": "6cf3837569dbb7ec55c341c16853103cb0ddeaa2b155d51289104aae1e00651e",
+                "dependency_paths": [
+                  ".gitattributes",
+                  ".github/workflows/governance.yml",
+                  "AGENTS.md",
+                  "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+                  "CENTRAL/AI_RUNTIME_LEVELS.json",
+                  "CENTRAL/CURRENT_STATUS.md",
+                  "CENTRAL/DISPATCH_CONTRACT.md",
+                  "CENTRAL/MAINLINE_AUTHORIZATION.json",
+                  "CENTRAL/OPEN_PROBLEMS.md",
+                  "CENTRAL/ROADMAP.md",
+                  "CENTRAL/SKILL_ROUTING_POLICY.json",
+                  "CENTRAL/SPEC.md",
+                  "CENTRAL/WORKSPACE_POLICY.md",
+                  "CODE/research/historical/.gitattributes",
+                  "DATA/derived/gov_ai_dot61_postcheck_20261001/.gitattributes",
+                  "HISTORY/backup/2026-10-02-repo-slimming/.gitattributes",
+                  "HISTORY/backup/2026-10-02-slimming-incident-model-equivalence/.gitattributes",
+                  "HISTORY/decisions/.gitattributes",
+                  "HISTORY/decisions/2026-10-01-govauto2-incumbent-contract.json",
+                  "README.md",
+                  "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+                  "SKILLS/backup/SKILL.md",
+                  "SKILLS/backup/check.py",
+                  "SKILLS/cleanup/SKILL.md",
+                  "SKILLS/data/SKILL.md",
+                  "SKILLS/execution-planner/SKILL.md",
+                  "SKILLS/optimize/SKILL.md",
+                  "SKILLS/performance/SKILL.md",
+                  "SKILLS/profit_sum/SKILL.md",
+                  "SKILLS/release/SKILL.md",
+                  "SKILLS/research/SKILL.md",
+                  "SKILLS/rule_audit/SKILL.md",
+                  "SKILLS/validation/SKILL.md",
+                  "SKILLS/workspace-hygiene/SKILL.md",
+                  "tests/__init__.py",
+                  "tests/test_bounded_retry_routing.py",
+                  "tests/test_build_job4_im_addreduce_lifecycle_package.py",
+                  "tests/test_dispatch_content_compliance.py",
+                  "tests/test_dispatch_payload_limits.py",
+                  "tests/test_dispatch_running_lock.py",
+                  "tests/test_dsm_cap_first.py",
+                  "tests/test_dsm_cash_reconciliation.py",
+                  "tests/test_execution_planner.py",
+                  "tests/test_execution_recovery_guards.py",
+                  "tests/test_forward_pit_capture.py",
+                  "tests/test_gov_ai_routing_dot.py",
+                  "tests/test_govauto2_continuation.py",
+                  "tests/test_governance_contract_audit.py",
+                  "tests/test_governance_reconcile.py",
+                  "tests/test_governance_simplification.py",
+                  "tests/test_gpt_dispatch_write_scope.py",
+                  "tests/test_historical_reconstruction_gate.py",
+                  "tests/test_host_execution_evidence.py",
+                  "tests/test_jev_adapter.py",
+                  "tests/test_jev_checkpoints.py",
+                  "tests/test_jev_delegation.py",
+                  "tests/test_job2_autonomy_contract.py",
+                  "tests/test_job2_block_b_causal_stacking.py",
+                  "tests/test_job2_block_c_crash_validation.py",
+                  "tests/test_job2_block_c_d5_materialize.py",
+                  "tests/test_job2_block_c_d7_rebuild.py",
+                  "tests/test_job2_block_e_allocation_candidates.py",
+                  "tests/test_job2_block_e_d79_generator_recovery.py",
+                  "tests/test_job2_block_e_d79_lineage.py",
+                  "tests/test_job2_block_f_sizing_candidates.py",
+                  "tests/test_job2_block_g_liquidity_candidates.py",
+                  "tests/test_job2_block_g_portfolio_nav.py",
+                  "tests/test_job2_formal_g_candidate_replay.py",
+                  "tests/test_job2_g_composition_evaluation.py",
+                  "tests/test_job2_g_full_composition.py",
+                  "tests/test_job2_g_light_switch.py",
+                  "tests/test_job2_p5p7_redesign_availability.py",
+                  "tests/test_job2_p5p7_risk_materialization.py",
+                  "tests/test_job2_p7_1_valuation_capture.py",
+                  "tests/test_job2_p7_4_tpex_market_value_capture.py",
+                  "tests/test_job2_p7_5_forward_capture.py",
+                  "tests/test_job2_p7_7_twse_price_capture.py",
+                  "tests/test_job2_trust_doctrine_reconciliation.py",
+                  "tests/test_job2a4_formal_g_readiness.py",
+                  "tests/test_job2a5_monthly_revenue_source.py",
+                  "tests/test_job2a5_mops_forward_capture.py",
+                  "tests/test_job2a_twg_formal_gate.py",
+                  "tests/test_job3_corrective_integrated_candidates.py",
+                  "tests/test_job3_exit_chunk_merge.py",
+                  "tests/test_job3_i_repeat_add_orders.py",
+                  "tests/test_job3_i_revenue_candidates.py",
+                  "tests/test_job3_i_revenue_inventory.py",
+                  "tests/test_job3_integrated_baseline_attribution.py",
+                  "tests/test_job3_repeat_addon_bounds.py",
+                  "tests/test_job3_rescue_candidate_registry.py",
+                  "tests/test_job3_rescue_conviction_v2.py",
+                  "tests/test_job3_rescue_leader_conversion.py",
+                  "tests/test_job3_rescue_replacement_engine.py",
+                  "tests/test_job3_rescue_ret20_add_orders.py",
+                  "tests/test_job3_rescue_ret20_priority.py",
+                  "tests/test_job3_rescue_ret20_revenue.py",
+                  "tests/test_job3_rescue_winner_lifecycle.py",
+                  "tests/test_job3_revision_0050_total_return.py",
+                  "tests/test_job3_run1_d72_weak_repeat_exit.py",
+                  "tests/test_job3_run1_failure_exit.py",
+                  "tests/test_job3_run1_integrated_r6.py",
+                  "tests/test_job3_run1_r1_targeted_coverage.py",
+                  "tests/test_job3_run1_state_recovery.py",
+                  "tests/test_job3_second_revision_root_cause.py",
+                  "tests/test_job3_t86_forward_capture.py",
+                  "tests/test_job3_t86_information_value.py",
+                  "tests/test_job3_t86_rebuild_runner.py",
+                  "tests/test_job3_t86_version_contract.py",
+                  "tests/test_job3_third_revision_t1_relax_input.py",
+                  "tests/test_job3_third_revision_t3_inputs.py",
+                  "tests/test_job3_third_revision_t4_g_inputs.py",
+                  "tests/test_job45_action10.py",
+                  "tests/test_job45_action10_research.py",
+                  "tests/test_job45_action10_summary.py",
+                  "tests/test_job45_execution_abstraction.py",
+                  "tests/test_job45_execution_compression.py",
+                  "tests/test_job45_g_dsm_contraction.py",
+                  "tests/test_job45_g_dsm_interaction.py",
+                  "tests/test_job45_governance_integration.py",
+                  "tests/test_job45_held_routine_batch.py",
+                  "tests/test_job45_integrated_audit.py",
+                  "tests/test_job45_integrated_reopen.py",
+                  "tests/test_job45_integrated_score.py",
+                  "tests/test_job45_portfolio_batch.py",
+                  "tests/test_job45_run1_transfer_fidelity.py",
+                  "tests/test_job45_source_unblock.py",
+                  "tests/test_job4_baseline_v2_yellow75.py",
+                  "tests/test_job4_baseline_v3_state_beta.py",
+                  "tests/test_job4_capital_auction.py",
+                  "tests/test_job4_capital_priority.py",
+                  "tests/test_job4_capital_rotation_score.py",
+                  "tests/test_job4_capital_routing.py",
+                  "tests/test_job4_capital_target_reconstruction.py",
+                  "tests/test_job4_concentration.py",
+                  "tests/test_job4_corrective_packaging.py",
+                  "tests/test_job4_corrective_research.py",
+                  "tests/test_job4_factorial_accounting.py",
+                  "tests/test_job4_final_integrated_search.py",
+                  "tests/test_job4_g_conditioned_allocation.py",
+                  "tests/test_job4_im_addreduce_lifecycle.py",
+                  "tests/test_job4_opportunity_book.py",
+                  "tests/test_job4_preexecution_integration.py",
+                  "tests/test_job4_rotation_actual_exclusion.py",
+                  "tests/test_job4_rotation_band_neighborhood_study.py",
+                  "tests/test_job4_rotation_benchmark.py",
+                  "tests/test_job4_rotation_cost_stress.py",
+                  "tests/test_job4_rotation_execution.py",
+                  "tests/test_job4_rotation_exit_clock.py",
+                  "tests/test_job4_rotation_extended_study.py",
+                  "tests/test_job4_rotation_feasible_band.py",
+                  "tests/test_job4_rotation_feasible_band_study.py",
+                  "tests/test_job4_rotation_h35_study.py",
+                  "tests/test_job4_rotation_metrics.py",
+                  "tests/test_job4_rotation_missing_survivor_costs.py",
+                  "tests/test_job4_rotation_replay.py",
+                  "tests/test_job4_rotation_routing_protocol.py",
+                  "tests/test_job4_rotation_seed_refill.py",
+                  "tests/test_job4_signal_time_repeat_metadata.py",
+                  "tests/test_job4_target_weight_portfolio.py",
+                  "tests/test_job4_v3_strong_market.py",
+                  "tests/test_job78r_tier_contract.py",
+                  "tests/test_job79r_profit_hold_exit.py",
+                  "tests/test_job79r_trade_ledger.py",
+                  "tests/test_job80r_final_contract.py",
+                  "tests/test_job81r_alpha_strength.py",
+                  "tests/test_job82r_rapid_stacking.py",
+                  "tests/test_job_scoped_controller.py",
+                  "tests/test_lean_validation.py",
+                  "tests/test_legacy_market_loader.py",
+                  "tests/test_legacy_ohlcv_proxy.py",
+                  "tests/test_model_reference_audit.py",
+                  "tests/test_model_reference_ownership_audit.py",
+                  "tests/test_model_version_audit.py",
+                  "tests/test_module_dependency_audit.py",
+                  "tests/test_monster50_ca_accounting.py",
+                  "tests/test_monster50_corporate_action_source.py",
+                  "tests/test_monster50_d31_d36_research_protocol.py",
+                  "tests/test_monster50_feature_snapshot.py",
+                  "tests/test_monster50_incumbent_reconstruction.py",
+                  "tests/test_monster50_industry_intervals.py",
+                  "tests/test_monster50_job73r_r1_materialization.py",
+                  "tests/test_monster50_job74r_synthesis.py",
+                  "tests/test_monster50_job76r_refinement.py",
+                  "tests/test_monster50_market_source.py",
+                  "tests/test_monster50_outcome_safe_incumbent.py",
+                  "tests/test_monster50_pit_sources.py",
+                  "tests/test_monster50_prerequisite_gate.py",
+                  "tests/test_monster50_research_challenger_generator.py",
+                  "tests/test_monster50_research_label.py",
+                  "tests/test_monster50_research_proxy_replay.py",
+                  "tests/test_monster50_select_entry_generator.py",
+                  "tests/test_monster50_source_provenance.py",
+                  "tests/test_monster50_tuning_replay.py",
+                  "tests/test_multiagent_conformance.py",
+                  "tests/test_pit_evidence.py",
+                  "tests/test_post_cutover_navigation.py",
+                  "tests/test_preflight_governance_reopen.py",
+                  "tests/test_preflight_governance_transition.py",
+                  "tests/test_preflight_owned_interruption.py",
+                  "tests/test_project_data_audit.py",
+                  "tests/test_project_data_audit_report.py",
+                  "tests/test_project_data_inventory.py",
+                  "tests/test_project_data_policy_alignment.py",
+                  "tests/test_project_data_trust_policy.py",
+                  "tests/test_rapid20_d46_proxy_replay.py",
+                  "tests/test_rapid20_d58_proxy_quick_exit.py",
+                  "tests/test_rapid20_d62_proxy_failure_exit.py",
+                  "tests/test_rapid20_job77r_select_entry.py",
+                  "tests/test_rapid20_outcome_safe_entry.py",
+                  "tests/test_rapid20_pit_sources.py",
+                  "tests/test_rapid20_prior_year_entries.py",
+                  "tests/test_rapid20_proxy_features.py",
+                  "tests/test_relocation_validation.py",
+                  "tests/test_remote_governance_verification.py",
+                  "tests/test_repository_ownership_audit.py",
+                  "tests/test_research_conclusion_regression.py",
+                  "tests/test_research_knowledge_ownership.py",
+                  "tests/test_skill_router_architecture_review.py",
+                  "tests/test_skill_routing_minimality.py",
+                  "tests/test_terminal_workflow_reliability.py",
+                  "tests/test_tw_g_composition_config.py",
+                  "tests/test_tw_g_engine.py",
+                  "tests/test_tw_g_integrity.py",
+                  "tests/test_tw_g_materialize.py",
+                  "tests/test_tw_g_pit.py",
+                  "tests/test_tw_g_pit_valid_to.py",
+                  "tests/test_tw_g_sources.py",
+                  "tests/test_work_unit_router.py",
+                  "tests/test_workflow_policy_projection.py",
+                  "tests/test_workflow_skill_integration_v2.py",
+                  "tools/README.md",
+                  "tools/ack_dispatch.ps1",
+                  "tools/do_job_preflight.ps1",
+                  "tools/exact_git_push.ps1",
+                  "tools/execution_planner.py",
+                  "tools/execution_readiness.py",
+                  "tools/finalize_dispatch.ps1",
+                  "tools/gov_ai_routing_audit.py",
+                  "tools/governance_contract_audit.py",
+                  "tools/gpt_dispatch_write_scope.ps1",
+                  "tools/host_execution_evidence.py",
+                  "tools/jev_adapter.py",
+                  "tools/jev_checkpoints.py",
+                  "tools/jev_live_validation.py",
+                  "tools/job_authority.py",
+                  "tools/job_controller.py",
+                  "tools/model_lifecycle_audit.py",
+                  "tools/model_reference_audit.py",
+                  "tools/model_reference_ownership_audit.py",
+                  "tools/model_version_audit.py",
+                  "tools/module_dependency_audit.py",
+                  "tools/reconcile_model_lifecycle.py",
+                  "tools/record_executor_boundary.ps1",
+                  "tools/relocation_validation.py",
+                  "tools/remote_governance_verification.py",
+                  "tools/repository_ownership_audit.py",
+                  "tools/research_conclusion_regression_audit.py",
+                  "tools/retry_guard.py",
+                  "tools/run_project_data_audit.ps1",
+                  "tools/runtime_levels.py",
+                  "tools/set_executor_status.ps1",
+                  "tools/skill_router.py",
+                  "tools/test_executor_lifecycle.ps1",
+                  "tools/validate_dispatch_content.ps1",
+                  "tools/validate_terminal_current_status.ps1",
+                  "tools/validate_terminal_evidence.ps1",
+                  "tools/verify_model_lifecycle_reconciliation.py",
+                  "tools/work_unit_router.py",
+                  "tools/workflow_policy_projection.py"
+                ],
+                "paused_outputs_materialized": false
+              },
               "full_selected_terminal_checks": "PENDING_TERMINAL_UNIT"
             }
           },
-          "output_fingerprint": "a4f75aed33a8f5ec01eba1e17324ea0ede99e601d1474b25e86904dbec623cd0",
+          "output_fingerprint": "2d0066ae1bb84ef840f2844a23b4fb93c6bc9e070caae84c541675c7fe958564",
           "consumed_inputs": {},
           "runtime_profile": "SOL_XHIGH",
           "mutations": [
@@ -2319,20 +2886,20 @@
             "tests/test_job45_governance_integration.py"
           ],
           "skill": null,
-          "plan_version": 6,
+          "plan_version": 8,
           "material_effects": {
-            "tools/execution_planner.py": "f12ead35f0d48a4e15fff57817ae8a30af50d78c231d6ba73bf842f7a7560d02",
+            "tools/execution_planner.py": "0b6118204d0f2504411763b8325f76aa9989a05e7c09fdf4c5e06419702a0aec",
             "tools/work_unit_router.py": "72bf9a0f32d0369eb1056433d240f8a18ed2a0ed4a89d1c5a1bbaa53b3d7cf74",
             "tools/jev_checkpoints.py": "cac2ab59089d815a3632436fd089325826b4623141c160a4cb7c97c019647e6c",
             "CENTRAL/WORKSPACE_POLICY.md": "543d71ab4ad7454e841ccce9cd0e1835bbf6317c711daabcbbb9f255fb2647b2",
             "CENTRAL/SKILL_ROUTING_POLICY.json": "ac0f63b858ec938c0a6359a112c28c704c9fc60e5c857a2db6a3c0c490b1e10d",
             "SKILLS/execution-planner/SKILL.md": "800db99452546d7c14891a70d33b40658fd7f412288c51c7e0d3484c2545173d",
-            "tests/test_job45_governance_integration.py": "cff906f1314b06faa5c7c910a5d04072f01d7192e36957ac01af78aad60ed15e"
+            "tests/test_job45_governance_integration.py": "3035e369603d9cb1613912990b65301a490be92b4bba19a253673a8eeb9e1328"
           },
           "material_text_identities": {
             "tools/execution_planner.py": {
               "hash_mode": "UTF8_LF",
-              "sha256": "7e34bd3bcc3f0ea29af4ab45bc8e2add9d62901de3ecf3dcd435452d653b647b"
+              "sha256": "6cf3837569dbb7ec55c341c16853103cb0ddeaa2b155d51289104aae1e00651e"
             },
             "tools/work_unit_router.py": {
               "hash_mode": "UTF8_LF",
@@ -2356,7 +2923,7 @@
             },
             "tests/test_job45_governance_integration.py": {
               "hash_mode": "UTF8_LF",
-              "sha256": "cff906f1314b06faa5c7c910a5d04072f01d7192e36957ac01af78aad60ed15e"
+              "sha256": "3035e369603d9cb1613912990b65301a490be92b4bba19a253673a8eeb9e1328"
             }
           },
           "native_runtime": {
@@ -2376,11 +2943,11 @@
               "status": "PASS",
               "task_id": "GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006",
               "unit_id": "GOV_REVIEW",
-              "review_scope": "Previously reviewed seven core paths plus the canonical task-owned human report",
+              "review_scope": "Same-seat v8 archive-boundary correction and eight final source bindings",
               "base_commit": "acf95f628105491049de9301425bba39d0de97c7",
-              "plan_version": 7,
-              "plan_sha256": "8ff39eadf0316c389cedfd21b2c2bea691fec2dcd66fc015affa3f4029d64130",
-              "published_dispatch_commit": "942cd84d6d975d62a4fda6de4b59a360eb593d8c",
+              "plan_version": 8,
+              "plan_sha256": "998ded7981be5d48a61c766a073d73f87bbcbf16e6e2de4e9272f21e441410c1",
+              "published_dispatch_commit": "3bb90696333c70d32d810a898af1055485425c5b",
               "unresolved_count": 0,
               "unresolved_findings": 0,
               "findings": [],
@@ -2399,7 +2966,7 @@
               "source_bindings": {
                 "tools/execution_planner.py": {
                   "hash_mode": "UTF8_LF",
-                  "sha256": "7e34bd3bcc3f0ea29af4ab45bc8e2add9d62901de3ecf3dcd435452d653b647b"
+                  "sha256": "6cf3837569dbb7ec55c341c16853103cb0ddeaa2b155d51289104aae1e00651e"
                 },
                 "tools/work_unit_router.py": {
                   "hash_mode": "UTF8_LF",
@@ -2423,15 +2990,14 @@
                 },
                 "tests/test_job45_governance_integration.py": {
                   "hash_mode": "UTF8_LF",
-                  "sha256": "cff906f1314b06faa5c7c910a5d04072f01d7192e36957ac01af78aad60ed15e"
+                  "sha256": "3035e369603d9cb1613912990b65301a490be92b4bba19a253673a8eeb9e1328"
                 },
                 "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.md": {
                   "hash_mode": "UTF8_LF",
-                  "sha256": "f13c7e66437f9756b950847589660e3b855c1d138745ade62f76108043773dde"
+                  "sha256": "03c3a36ee40be05bfd3a9e6ab3aac9494a75c720df4b3cd0622cff78bcd02694"
                 }
               },
-              "core7_unchanged": true,
-              "prior_review_binding_match": true,
+              "core_binding_match": true,
               "native_runtime_evidence": {
                 "source": "NATIVE_TURN_CONTEXT",
                 "thread_id": "01a113fc-6137-7842-8542-359d18ee9d3b",
@@ -2440,39 +3006,41 @@
                 "reasoning": "xhigh",
                 "journal": "C:/Users/User/.codex/sessions/2026/10/07/rollout-2026-10-07T09-31-09-01a113fc-6137-7842-8542-359d18ee9d3b.jsonl",
                 "session_meta_line": 1,
-                "fresh_turn_context_line": 319,
-                "fresh_turn_context_timestamp": "2026-10-07T02:29:28.813Z",
-                "turn_id": "01a11431-c613-7d93-b5f0-b4633e98d344",
+                "fresh_turn_context_line": 360,
+                "fresh_turn_context_timestamp": "2026-10-07T02:45:25.090Z",
+                "turn_id": "01a11440-5d93-7ed3-98a9-74612b7a919d",
                 "agent_path": "/root/gov_overdo_review",
                 "unit_id": "GOV_REVIEW"
               },
               "reviewed_behaviors": [
-                "The human report accurately reflects accepted core proof, prior independent review, baseline and preservation evidence.",
-                "Synthetic and historical unit/review/wave counts are distinguished; no scientific replay or measured token savings are claimed.",
-                "Reported 41 focused tests and 220 prior compatibility tests agree with actual logs and identify the affected final rerun.",
-                "Jev credential unavailability and deterministic fallback are disclosed; live invocation is not claimed.",
-                "Prior research remains BLOCKED at V62 with 38/42 DONE, four unfinished units and nine retained paused outputs; Job4.5 remains incomplete.",
-                "The report explicitly defers exact pushed-SHA CI and matching COMPLETE ACK to finalizer verification.",
-                "Already-authorized V62 coordinator dispatch remains conditional on those terminal gates; Job5/6, Freeze, production and 2026 remain reserved.",
-                "The report belongs to the existing compiled task scope. Published v7 is a LOCAL_RETRY amendment, without a new controller or scientific scope.",
-                "Previously verified batching, native floor, advisory compatibility, publication-pin and review-output guards remain accepted under unchanged core hashes."
+                "The new exception applies only to an exact foreign terminal root preserved in HEAD/index from the acquired task base, with physical drift checks.",
+                "BLOCKED or FAILED archives require matching historical terminal pointer, task/input/base/lock/thread identities, unfinished-unit set and terminal ledger role.",
+                "The frozen embedded plan must equal its exact published Git plan object and blob, with matching original input and RUNNING publication state.",
+                "Skipping archived declarations grants neither current PASS nor old-source availability nor unfinished future-output acceptance.",
+                "Explicit current missing dependencies remain independently required and fail closed.",
+                "Missing terminal certificates, changed publication pins and changed archive owners are rejected.",
+                "v8 preserves v7 binding, authority, reserved boundaries, all 13 scoped paths, unit contracts and actor routing.",
+                "Prior batching, runtime-floor, advisory compatibility, publication-pin and sole-output review findings remain resolved.",
+                "The final human report accurately distinguishes local recovery proof from remote CI and ACK verification."
               ],
               "verification": {
-                "actual_published_plan_resolution": "Plan v7 PASS against exact local Git publication",
-                "canonical_report_in_original_task_scope": true,
-                "preservation_matches_core_proof": true,
-                "observed_formal_logs": {
-                  "governance_full_regressions": "238 tests PASS, 2 skipped",
-                  "responsibility_regressions": "176 tests PASS",
-                  "nested_execution_planner_product": "173 PASS",
-                  "responsibility_audit": "PASS, total_unresolved=0",
-                  "workflow_projection": "PASS",
-                  "prior_core_compatibility": "220 tests PASS"
+                "independent_archive_regressions": "4 tests PASS in 12.519 seconds",
+                "observed_interaction_final_log": "45 tests PASS in 10.168 seconds",
+                "exact_published_plan_matches_runtime_payload": true,
+                "prior_v7_contract_authority_scope_and_actor_comparison": "PASS",
+                "local_sparse_proof": {
+                  "status": "PASS",
+                  "kind": "LOCAL_REAL_SPARSE_GIT_CLOSURE_NOT_REMOTE_CI",
+                  "committed_head": "fe7c8838714ac0fc8342d9f5aa48709abd337b83",
+                  "dependency_paths": 269,
+                  "recovery_source_matches_current_UTF8_LF": true,
+                  "paused_outputs_materialized": false
                 },
-                "suite_reruns_by_reviewer": 0,
-                "review_mutations": [],
+                "long_formal_suites_repeated_by_reviewer": false,
+                "canonical_mutations": [],
                 "additional_agents": 0,
-                "scientific_execution": false
+                "scientific_execution": false,
+                "remote_CI_success_claimed": false
               },
               "rule_audit_counts": {
                 "Semantic Conflicts": 0,
@@ -2495,35 +3063,35 @@
                 "Status": "PASS"
               },
               "declined_to_judge": [
-                "Intermediate inline terminal-plan packaging is not judged against v7; final re-sealing belongs to root.",
-                "Exact pushed-SHA remote CI and matching COMPLETE ACK are not yet certified by this review.",
+                "Fresh affected formal-suite completion and final terminal re-sealing remain root responsibilities.",
+                "No successful remote CI or matching COMPLETE ACK is certified by this review.",
                 "Live Jev invocation and independent external pause-hold byte verification are not claimed.",
                 "Job4.5 scientific validity, continuation execution and adoption remain outside this governance review."
               ]
             }
           },
-          "output_fingerprint": "5a74e093e84f7b4ea286c40539058d20c0444daa71ae1251e5fad930a5d2a244",
+          "output_fingerprint": "360d2c5c01dcbe7fbd9dcb4b559b3143a4b9c7c7fcde567910dcf1cacae8f3a1",
           "consumed_inputs": {
-            "core": "a4f75aed33a8f5ec01eba1e17324ea0ede99e601d1474b25e86904dbec623cd0",
-            "core:file:tools/execution_planner.py": "f12ead35f0d48a4e15fff57817ae8a30af50d78c231d6ba73bf842f7a7560d02",
+            "core": "2d0066ae1bb84ef840f2844a23b4fb93c6bc9e070caae84c541675c7fe958564",
+            "core:file:tools/execution_planner.py": "0b6118204d0f2504411763b8325f76aa9989a05e7c09fdf4c5e06419702a0aec",
             "core:file:tools/work_unit_router.py": "72bf9a0f32d0369eb1056433d240f8a18ed2a0ed4a89d1c5a1bbaa53b3d7cf74",
             "core:file:tools/jev_checkpoints.py": "cac2ab59089d815a3632436fd089325826b4623141c160a4cb7c97c019647e6c",
             "core:file:CENTRAL/WORKSPACE_POLICY.md": "543d71ab4ad7454e841ccce9cd0e1835bbf6317c711daabcbbb9f255fb2647b2",
             "core:file:CENTRAL/SKILL_ROUTING_POLICY.json": "ac0f63b858ec938c0a6359a112c28c704c9fc60e5c857a2db6a3c0c490b1e10d",
             "core:file:SKILLS/execution-planner/SKILL.md": "800db99452546d7c14891a70d33b40658fd7f412288c51c7e0d3484c2545173d",
-            "core:file:tests/test_job45_governance_integration.py": "cff906f1314b06faa5c7c910a5d04072f01d7192e36957ac01af78aad60ed15e"
+            "core:file:tests/test_job45_governance_integration.py": "3035e369603d9cb1613912990b65301a490be92b4bba19a253673a8eeb9e1328"
           },
           "runtime_profile": "SOL_XHIGH",
           "mutations": [],
           "skill": "SKILLS/rule_audit/SKILL.md",
-          "plan_version": 7,
+          "plan_version": 8,
           "material_effects": {},
           "material_text_identities": {},
           "native_runtime": {
             "model": "gpt-6.1-sol",
             "reasoning": "xhigh",
             "thread_id": "01a113fc-6137-7842-8542-359d18ee9d3b",
-            "turn_id": "01a11431-c613-7d93-b5f0-b4633e98d344",
+            "turn_id": "01a11440-5d93-7ed3-98a9-74612b7a919d",
             "source": "NATIVE_TURN_CONTEXT",
             "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\07\\rollout-2026-10-07T09-31-09-01a113fc-6137-7842-8542-359d18ee9d3b.jsonl",
             "writer_ownership_certified": false,
@@ -2547,15 +3115,15 @@
           },
           "output_fingerprint": "120835ba25f7033e491dbb1cb9e833d14817b44bcf64b4884f414107f3e6e03c",
           "consumed_inputs": {
-            "core": "a4f75aed33a8f5ec01eba1e17324ea0ede99e601d1474b25e86904dbec623cd0",
-            "core:file:tools/execution_planner.py": "f12ead35f0d48a4e15fff57817ae8a30af50d78c231d6ba73bf842f7a7560d02",
+            "core": "2d0066ae1bb84ef840f2844a23b4fb93c6bc9e070caae84c541675c7fe958564",
+            "core:file:tools/execution_planner.py": "0b6118204d0f2504411763b8325f76aa9989a05e7c09fdf4c5e06419702a0aec",
             "core:file:tools/work_unit_router.py": "72bf9a0f32d0369eb1056433d240f8a18ed2a0ed4a89d1c5a1bbaa53b3d7cf74",
             "core:file:tools/jev_checkpoints.py": "cac2ab59089d815a3632436fd089325826b4623141c160a4cb7c97c019647e6c",
             "core:file:CENTRAL/WORKSPACE_POLICY.md": "543d71ab4ad7454e841ccce9cd0e1835bbf6317c711daabcbbb9f255fb2647b2",
             "core:file:CENTRAL/SKILL_ROUTING_POLICY.json": "ac0f63b858ec938c0a6359a112c28c704c9fc60e5c857a2db6a3c0c490b1e10d",
             "core:file:SKILLS/execution-planner/SKILL.md": "800db99452546d7c14891a70d33b40658fd7f412288c51c7e0d3484c2545173d",
-            "core:file:tests/test_job45_governance_integration.py": "cff906f1314b06faa5c7c910a5d04072f01d7192e36957ac01af78aad60ed15e",
-            "review": "5a74e093e84f7b4ea286c40539058d20c0444daa71ae1251e5fad930a5d2a244"
+            "core:file:tests/test_job45_governance_integration.py": "3035e369603d9cb1613912990b65301a490be92b4bba19a253673a8eeb9e1328",
+            "review": "360d2c5c01dcbe7fbd9dcb4b559b3143a4b9c7c7fcde567910dcf1cacae8f3a1"
           },
           "runtime_profile": "SOL_XHIGH",
           "mutations": [
@@ -2567,24 +3135,24 @@
             "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.json"
           ],
           "skill": null,
-          "plan_version": 7,
+          "plan_version": 8,
           "material_effects": {
-            "CENTRAL/CURRENT_STATUS.md": "d169e5db08da7012a80b9db3efbe07e2742cf34301744263b9d728387e32d430",
-            "CENTRAL/ACTIVE_JOB_CONTRACT.json": "2049e0230ffe08aa68e08f79b0dddb1281418d7b0bd793736e550a25adeadcc4",
+            "CENTRAL/CURRENT_STATUS.md": "093bf173b0b68d58c20658fc4354b470ea2776e70f5ae11cc7a027aa310090c6",
+            "CENTRAL/ACTIVE_JOB_CONTRACT.json": "4fc4cb3392ca1aa8c2186b64bdb3803b1f707923aae4ca479f127f7ab4bcf157",
             "CENTRAL/MAINLINE_AUTHORIZATION.json": "290bf195a1dd25ae2c41cbc0999932b7b99fab34581364165cb2bd53544dff71",
             "CENTRAL/ARCHITECTURE_REVIEW_STATE.json": "4dec903dd1689d598925b4d3fcc2f6c19ba84b58987e3fcc505cd08d00c9d213",
-            "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.md": "db31552bb86d6b29e7ef330139be7be74c62cd1dcf39dce267937709bc09af06",
-            "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.json": "7684945a886427d18f49ab5a6fc85e022727d70a6cc885316e38704d54909fe3"
+            "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.md": "393ad353c8e4a3cd084e12013d82f5e0e3a9c869f7eaecc454c6cba67356e7c2",
+            "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.json": "adae9088f2bd3c3116c3a746d129f1365bfc8897f130a10e4f41d63050a23e36"
           },
           "material_text_identities": {
             "CENTRAL/CURRENT_STATUS.md": {
               "hash_mode": "UTF8_LF",
-              "sha256": "bce52555dab8c598a28236554b650de426412edffb6bab9862a42068061d7d4f"
+              "sha256": "9505c516d55952226c5850a701c4344f31d8a3bd7ac447754b28db96ed3be961"
             },
             "CENTRAL/ACTIVE_JOB_CONTRACT.json": {
               "hash_mode": "TASK_POINTER_V1",
               "task_id": "GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006",
-              "sha256": "7ba26ad1a9b3e158a6c18b8dc91341774ebeefabe6780153dc5391d001b7d454"
+              "sha256": "1a4b73e82f14d253f6e34a436f273ee8b4c84b1758f512a49272de3f8f16ffd7"
             },
             "CENTRAL/MAINLINE_AUTHORIZATION.json": {
               "hash_mode": "UTF8_LF",
@@ -2596,12 +3164,12 @@
             },
             "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.md": {
               "hash_mode": "UTF8_LF",
-              "sha256": "f13c7e66437f9756b950847589660e3b855c1d138745ade62f76108043773dde"
+              "sha256": "03c3a36ee40be05bfd3a9e6ab3aac9494a75c720df4b3cd0622cff78bcd02694"
             },
             "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.json": {
               "hash_mode": "TASK_MANIFEST_V1",
               "task_id": "GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006",
-              "sha256": "2aa2cd8e1e81f1a3c34fdcff6677da7bc0e2626231d1c81ab2c3d2149f3311a4"
+              "sha256": "7d6802b106ce1ea7b80b84e0d550568e8b48284c6ef24eeb05294c529366984a"
             }
           },
           "native_runtime": {
@@ -2721,6 +3289,43 @@
             "core:file:SKILLS/execution-planner/SKILL.md": "800db99452546d7c14891a70d33b40658fd7f412288c51c7e0d3484c2545173d",
             "core:file:tests/test_job45_governance_integration.py": "cff906f1314b06faa5c7c910a5d04072f01d7192e36957ac01af78aad60ed15e",
             "review": "5a74e093e84f7b4ea286c40539058d20c0444daa71ae1251e5fad930a5d2a244"
+          }
+        },
+        {
+          "unit_id": "GOV_CORE",
+          "plan_version": 8,
+          "output_fingerprint": "2d0066ae1bb84ef840f2844a23b4fb93c6bc9e070caae84c541675c7fe958564",
+          "consumed_inputs": {}
+        },
+        {
+          "unit_id": "GOV_REVIEW",
+          "plan_version": 8,
+          "output_fingerprint": "360d2c5c01dcbe7fbd9dcb4b559b3143a4b9c7c7fcde567910dcf1cacae8f3a1",
+          "consumed_inputs": {
+            "core": "2d0066ae1bb84ef840f2844a23b4fb93c6bc9e070caae84c541675c7fe958564",
+            "core:file:tools/execution_planner.py": "0b6118204d0f2504411763b8325f76aa9989a05e7c09fdf4c5e06419702a0aec",
+            "core:file:tools/work_unit_router.py": "72bf9a0f32d0369eb1056433d240f8a18ed2a0ed4a89d1c5a1bbaa53b3d7cf74",
+            "core:file:tools/jev_checkpoints.py": "cac2ab59089d815a3632436fd089325826b4623141c160a4cb7c97c019647e6c",
+            "core:file:CENTRAL/WORKSPACE_POLICY.md": "543d71ab4ad7454e841ccce9cd0e1835bbf6317c711daabcbbb9f255fb2647b2",
+            "core:file:CENTRAL/SKILL_ROUTING_POLICY.json": "ac0f63b858ec938c0a6359a112c28c704c9fc60e5c857a2db6a3c0c490b1e10d",
+            "core:file:SKILLS/execution-planner/SKILL.md": "800db99452546d7c14891a70d33b40658fd7f412288c51c7e0d3484c2545173d",
+            "core:file:tests/test_job45_governance_integration.py": "3035e369603d9cb1613912990b65301a490be92b4bba19a253673a8eeb9e1328"
+          }
+        },
+        {
+          "unit_id": "GOV_TERMINAL",
+          "plan_version": 8,
+          "output_fingerprint": "120835ba25f7033e491dbb1cb9e833d14817b44bcf64b4884f414107f3e6e03c",
+          "consumed_inputs": {
+            "core": "2d0066ae1bb84ef840f2844a23b4fb93c6bc9e070caae84c541675c7fe958564",
+            "core:file:tools/execution_planner.py": "0b6118204d0f2504411763b8325f76aa9989a05e7c09fdf4c5e06419702a0aec",
+            "core:file:tools/work_unit_router.py": "72bf9a0f32d0369eb1056433d240f8a18ed2a0ed4a89d1c5a1bbaa53b3d7cf74",
+            "core:file:tools/jev_checkpoints.py": "cac2ab59089d815a3632436fd089325826b4623141c160a4cb7c97c019647e6c",
+            "core:file:CENTRAL/WORKSPACE_POLICY.md": "543d71ab4ad7454e841ccce9cd0e1835bbf6317c711daabcbbb9f255fb2647b2",
+            "core:file:CENTRAL/SKILL_ROUTING_POLICY.json": "ac0f63b858ec938c0a6359a112c28c704c9fc60e5c857a2db6a3c0c490b1e10d",
+            "core:file:SKILLS/execution-planner/SKILL.md": "800db99452546d7c14891a70d33b40658fd7f412288c51c7e0d3484c2545173d",
+            "core:file:tests/test_job45_governance_integration.py": "3035e369603d9cb1613912990b65301a490be92b4bba19a253673a8eeb9e1328",
+            "review": "360d2c5c01dcbe7fbd9dcb4b559b3143a4b9c7c7fcde567910dcf1cacae8f3a1"
           }
         }
       ],
@@ -2924,6 +3529,56 @@
           ],
           "semantic_reads": 1,
           "recovery": "Same native session source inspection and implementation"
+        },
+        "47a324cbb41b4527d38caf2437d76f8694b5e1c6880193993e164c974f11d1b4": {
+          "path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\execution_planner.py",
+          "content_sha256": "0b6118204d0f2504411763b8325f76aa9989a05e7c09fdf4c5e06419702a0aec",
+          "slice": [
+            146,
+            287
+          ],
+          "semantic_reads": 1,
+          "recovery": "Same native session source inspection and implementation"
+        },
+        "58baec615e200f1ef30df60c5eefce6c7ebda65fb1bd034e3b6bbe881807c860": {
+          "path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\execution_planner.py",
+          "content_sha256": "0b6118204d0f2504411763b8325f76aa9989a05e7c09fdf4c5e06419702a0aec",
+          "slice": [
+            767,
+            816
+          ],
+          "semantic_reads": 1,
+          "recovery": "Same native session source inspection and implementation"
+        },
+        "2fa36a524570fda8ebc74f488c9be6a01f5559c5abb6755bf9282c94e7a30fc2": {
+          "path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tests\\test_job45_governance_integration.py",
+          "content_sha256": "3035e369603d9cb1613912990b65301a490be92b4bba19a253673a8eeb9e1328",
+          "slice": [
+            1,
+            210
+          ],
+          "semantic_reads": 1,
+          "recovery": "Same native session source inspection and implementation"
+        },
+        "c5bf6d5aa7ca24152c2057455b9c3ff0ec6be6d86fd3d6029e82a73bce1acc06": {
+          "path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\execution_planner.py",
+          "content_sha256": "0b6118204d0f2504411763b8325f76aa9989a05e7c09fdf4c5e06419702a0aec",
+          "slice": [
+            4049,
+            4117
+          ],
+          "semantic_reads": 1,
+          "recovery": "Same native session source inspection and implementation"
+        },
+        "d38ff6d2c903ccb0a3226d87f57d242094121510ff3ce7c76a9e2492edcd46ba": {
+          "path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tests\\test_job45_governance_integration.py",
+          "content_sha256": "3035e369603d9cb1613912990b65301a490be92b4bba19a253673a8eeb9e1328",
+          "slice": [
+            263,
+            373
+          ],
+          "semantic_reads": 1,
+          "recovery": "Same native session source inspection and implementation"
         }
       },
       "artifacts": {
@@ -2979,13 +3634,13 @@
         "GOV_TERMINAL"
       ]
     ],
-    "plan_sha256": "8ff39eadf0316c389cedfd21b2c2bea691fec2dcd66fc015affa3f4029d64130"
+    "plan_sha256": "998ded7981be5d48a61c766a073d73f87bbcbf16e6e2de4e9272f21e441410c1"
   },
   "execution_plan_role": {
     "role": "TERMINAL_CANONICAL_LEDGER",
     "active_authority": true,
-    "source_blob": "9e6a51a44c03a25378aab0754d3b5b3d30eacf21",
-    "source_publication": "769e91b889a32fb839e7ca03e951458d11929115"
+    "source_blob": "8c4e8a1de0373b7d25c02b1eae5c63e9c799d71a",
+    "source_publication": "0d05619c9bb09b6611a0563edae36b18ead4110b"
   },
   "skill_completion": {
     "task_id": "GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006",
@@ -3004,8 +3659,8 @@
             "id": "execution_plan_integrity",
             "status": "PASS",
             "evidence_path": "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.md",
-            "evidence_sha256": "f13c7e66437f9756b950847589660e3b855c1d138745ade62f76108043773dde",
-            "detail": "Exact native/plan/source bindings verified; selected formal checks passed at final stable relevant fingerprints. Scoped governance audit Total Unresolved0; prior science/V62/paused outputs preserved; no scientific replay. Actual verify-package verdict: {\"fresh_execution\": false, \"plan_sha256\": \"8ff39eadf0316c389cedfd21b2c2bea691fec2dcd66fc015affa3f4029d64130\", \"plan_version\": 7, \"status\": \"PASS\", \"work_units\": 3}. Checked manifest UTF8_LF SHA256: 056a1af042a41f1054fba8d06a08045c2466f02d8e9964dc5cb40a3de9cc3d06. Exact checked copy preserved in task runtime."
+            "evidence_sha256": "03c3a36ee40be05bfd3a9e6ab3aac9494a75c720df4b3cd0622cff78bcd02694",
+            "detail": "Exact native/plan/source bindings verified; selected formal checks passed at final stable relevant fingerprints. Scoped governance audit Total Unresolved0; prior science/V62/paused outputs preserved; no scientific replay. Actual verify-package verdict: {\"fresh_execution\": false, \"plan_sha256\": \"998ded7981be5d48a61c766a073d73f87bbcbf16e6e2de4e9272f21e441410c1\", \"plan_version\": 8, \"status\": \"PASS\", \"work_units\": 3}. Checked manifest UTF8_LF SHA256: 9c061381b2e4987f0c1031a7f07219bb4117bea2f84ed5df44fbd51908e72fce. Exact checked copy preserved in task runtime."
           }
         ]
       },
@@ -3022,7 +3677,7 @@
               "--check"
             ],
             "exit_code": 0,
-            "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "output_sha256": "f97ef4b167c398d5ade26a820d02604aaae298c37675c9f4eb4a7c83b663c7d6",
             "source_hashes": {},
             "input_fingerprint": {
               "sha256": "6a8fe05e68fef0078a93df88a14ff8c00243a162c342c6f0ffbd725465c450ad",
@@ -3061,7 +3716,7 @@
             "id": "workspace_disposition",
             "status": "PASS",
             "evidence_path": "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.md",
-            "evidence_sha256": "f13c7e66437f9756b950847589660e3b855c1d138745ade62f76108043773dde",
+            "evidence_sha256": "03c3a36ee40be05bfd3a9e6ab3aac9494a75c720df4b3cd0622cff78bcd02694",
             "detail": "Exact native/plan/source bindings verified; selected formal checks passed at final stable relevant fingerprints. Scoped governance audit Total Unresolved0; prior science/V62/paused outputs preserved; no scientific replay."
           }
         ]
@@ -3158,8 +3813,8 @@
               "tools/gov_ai_routing_audit.py": "794b9036a90ce3632d2b39c6769d1ff2a95817846843a313be16ffcec247d65e"
             },
             "input_fingerprint": {
-              "sha256": "044ef9aef5317f7858e4a52840858c60a53ea72452b3a736616d50fd04650fcf",
-              "checked_state_identity": "e5efcea94110b28dfb196868494401c42fd6a2da201bfd1109023dc89fb88193",
+              "sha256": "cdaeb5296cda9520f940add52731da2b6c98c924caf714111c6f2c99b135b606",
+              "checked_state_identity": "442553e8256e67179515dcf9f2193ee965e6061e3f17a58b234604466d4fbfe1",
               "payload": {
                 "task_id": "GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006",
                 "input_blob": "45d7f1334896cbb53eb2c1aa29de4ba3a530bc8e",
@@ -3194,7 +3849,7 @@
                     "link": null
                   },
                   "tools/execution_planner.py": {
-                    "sha256": "7e34bd3bcc3f0ea29af4ab45bc8e2add9d62901de3ecf3dcd435452d653b647b",
+                    "sha256": "6cf3837569dbb7ec55c341c16853103cb0ddeaa2b155d51289104aae1e00651e",
                     "hash_mode": "UTF8_LF",
                     "link": null
                   },
@@ -3794,7 +4449,7 @@
                     "link": null
                   },
                   "tests/test_job45_governance_integration.py": {
-                    "sha256": "cff906f1314b06faa5c7c910a5d04072f01d7192e36957ac01af78aad60ed15e",
+                    "sha256": "3035e369603d9cb1613912990b65301a490be92b4bba19a253673a8eeb9e1328",
                     "hash_mode": "UTF8_LF",
                     "link": null
                   },
@@ -4485,7 +5140,7 @@
               "tests.test_workflow_skill_integration_v2"
             ],
             "exit_code": 0,
-            "output_sha256": "57934ee4e73f2ed4d2950c92199c54f80c03448ec8e64df1e74470e3de157db8",
+            "output_sha256": "14cd21c8811ce1704280f226ca955ae21aa47b74f35810ef7642fe7ef8998f14",
             "source_hashes": {
               "tests/test_lean_validation.py": "0f509e79d43bb17956c5905a87e67379e2b39e0dea6f58da83d55d1afcf728b4",
               "tests/test_workflow_policy_projection.py": "29671d8fea4e5c6eb38f4996c07d623e1cb73149298e5031e420af03164efe55",
@@ -4494,8 +5149,8 @@
               "tests/test_workflow_skill_integration_v2.py": "7b41474b036c515df7aead0ccca48443f7f7d510bf07aac003c1460e8a08cef9"
             },
             "input_fingerprint": {
-              "sha256": "714ba2be6e4335fdd6923033803f00cabd1e2e838fbd55efa92351bf6c584f3e",
-              "checked_state_identity": "e5efcea94110b28dfb196868494401c42fd6a2da201bfd1109023dc89fb88193",
+              "sha256": "0272aad3a9f4f8de6d3271fc2e3fd377ad7dd12966ceea2f9144737326442fea",
+              "checked_state_identity": "442553e8256e67179515dcf9f2193ee965e6061e3f17a58b234604466d4fbfe1",
               "payload": {
                 "task_id": "GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006",
                 "input_blob": "45d7f1334896cbb53eb2c1aa29de4ba3a530bc8e",
@@ -4538,7 +5193,7 @@
                     "link": null
                   },
                   "tools/execution_planner.py": {
-                    "sha256": "7e34bd3bcc3f0ea29af4ab45bc8e2add9d62901de3ecf3dcd435452d653b647b",
+                    "sha256": "6cf3837569dbb7ec55c341c16853103cb0ddeaa2b155d51289104aae1e00651e",
                     "hash_mode": "UTF8_LF",
                     "link": null
                   },
@@ -5138,7 +5793,7 @@
                     "link": null
                   },
                   "tests/test_job45_governance_integration.py": {
-                    "sha256": "cff906f1314b06faa5c7c910a5d04072f01d7192e36957ac01af78aad60ed15e",
+                    "sha256": "3035e369603d9cb1613912990b65301a490be92b4bba19a253673a8eeb9e1328",
                     "hash_mode": "UTF8_LF",
                     "link": null
                   },
@@ -5842,7 +6497,7 @@
               "tests.test_governance_simplification"
             ],
             "exit_code": 0,
-            "output_sha256": "59eccd88d4f40eca4d59b78cb4869c3537cd05e58bb2b14b85b901c958a62d4f",
+            "output_sha256": "7b65704e97dbdc6e927a6d0d223e3a4741917614babcafbd44d39b16244fc30a",
             "source_hashes": {
               "tests/test_preflight_governance_transition.py": "b853e266a87fbd36c4819874bfd0c80b0a1feea35a5d1e008e4b617f3c688797",
               "tests/test_preflight_governance_reopen.py": "02f5ada40ea8f8f85ae4088b351ff958ec0f9b98925feaff6ff1d0ed58383583",
@@ -5864,8 +6519,8 @@
               "tests/test_governance_simplification.py": "483ed21c86ae296e5c98e2d52dfaba96e7e8508849eb3467784fd1d23c992ba6"
             },
             "input_fingerprint": {
-              "sha256": "d0b5f4ba063807ff7e13158e0696f0549494242a60dbcc40e129a44f392b7c05",
-              "checked_state_identity": "e5efcea94110b28dfb196868494401c42fd6a2da201bfd1109023dc89fb88193",
+              "sha256": "d9017bd74bdedd0ed63e0f188bdcfcc106176da184edc8ac7dd601fdaa8dbb47",
+              "checked_state_identity": "442553e8256e67179515dcf9f2193ee965e6061e3f17a58b234604466d4fbfe1",
               "payload": {
                 "task_id": "GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006",
                 "input_blob": "45d7f1334896cbb53eb2c1aa29de4ba3a530bc8e",
@@ -5934,7 +6589,7 @@
                     "link": null
                   },
                   "tools/execution_planner.py": {
-                    "sha256": "7e34bd3bcc3f0ea29af4ab45bc8e2add9d62901de3ecf3dcd435452d653b647b",
+                    "sha256": "6cf3837569dbb7ec55c341c16853103cb0ddeaa2b155d51289104aae1e00651e",
                     "hash_mode": "UTF8_LF",
                     "link": null
                   },
@@ -6534,7 +7189,7 @@
                     "link": null
                   },
                   "tests/test_job45_governance_integration.py": {
-                    "sha256": "cff906f1314b06faa5c7c910a5d04072f01d7192e36957ac01af78aad60ed15e",
+                    "sha256": "3035e369603d9cb1613912990b65301a490be92b4bba19a253673a8eeb9e1328",
                     "hash_mode": "UTF8_LF",
                     "link": null
                   },
@@ -7218,7 +7873,7 @@
             "id": "scoped_rule_audit",
             "status": "PASS",
             "evidence_path": "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.md",
-            "evidence_sha256": "f13c7e66437f9756b950847589660e3b855c1d138745ade62f76108043773dde",
+            "evidence_sha256": "03c3a36ee40be05bfd3a9e6ab3aac9494a75c720df4b3cd0622cff78bcd02694",
             "detail": "Exact native/plan/source bindings verified; selected formal checks passed at final stable relevant fingerprints. Scoped governance audit Total Unresolved0; prior science/V62/paused outputs preserved; no scientific replay."
           }
         ]
