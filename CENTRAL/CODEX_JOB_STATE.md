@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: BLOCKED_TERMINAL_CI_RECOVERY_SEAM: closure-only main checkpoint d066325c49d0fe26fb8b60c31deed09d00b592e3 pushed; exact governance CI37576939304 failed at Recover exact committed task receipts. Existing skill_router.prepare-ci -> execution_planner.committed_dependency_paths.certified_archive returned dependency recovery historical unfinished terminal certificate mismatch (tools/execution_planner.py:4087). The unchanged historical BLOCKED V62 root belongs to JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005, but the certificate guard requires that task/status in ACTIVE_JOB_CONTRACT at the new task acquired base3dfea8bee3209cff433e3c0c5efc41d33cd6ad71; that exact base instead has GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006 COMPLETE. No validator, original input/grant/base, sealed archive or scientific plan was changed to bypass this gate. Local structural package, blocker/state checks and independent review PASS; science0, V62 38DONE/4pending and nine unaccepted held outputs preserved. Matching BLOCKED ACK and retirement NOT achieved; keep original RUNNING lock, no successor. Latest user requires immediate exact seam report if existing flow cannot legally terminate. Future coordinator repair/authorization required; raw log and CI evidence retained in ignored task runtime.
+executor_status: ACTIVE
+executor_note: executor resumed and continues in the current control flow
 executor_checkpoint: d066325c49d0fe26fb8b60c31deed09d00b592e3
 task_id: JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007
 task_class: research
