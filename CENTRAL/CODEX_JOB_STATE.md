@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
@@ -9,7 +9,6 @@ mainline_job: JOB4_5
 reopen_job: JOB4_5
 authority_mode: GOVERNANCE_REOPEN
 job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
-execution_scope: ROADMAP_JOB
 uses_2026_outcomes: false
 terminal_status_sync_required: true
 terminal_status_sync_token: GOVJOB45OVERDO1
@@ -27,3 +26,11 @@ execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
 read_paths: CENTRAL/CURRENT_STATUS.md, CENTRAL/OPEN_PROBLEMS.md, CENTRAL/WORKSPACE_POLICY.md, CENTRAL/DISPATCH_CONTRACT.md, CENTRAL/SKILL_ROUTING_POLICY.json, CENTRAL/AI_RUNTIME_LEVELS.json, tools/execution_planner.py, tools/work_unit_router.py, tools/jev_checkpoints.py, RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 45d7f1334896cbb53eb2c1aa29de4ba3a530bc8e
+skill_route_class: governance_repair
+resolved_skill_chain: SKILLS/execution-planner/SKILL.md
+governance_stage_bundle: workspace-hygiene>rule_audit>rule_audit>workspace-hygiene
+execution_scope: ROADMAP_JOB
+executor_status: ACTIVE
+executor_note: RUNNING lock acquired; executor continues in the current control flow
+running_main_base: acf95f628105491049de9301425bba39d0de97c7
+running_input_blob: 45d7f1334896cbb53eb2c1aa29de4ba3a530bc8e
