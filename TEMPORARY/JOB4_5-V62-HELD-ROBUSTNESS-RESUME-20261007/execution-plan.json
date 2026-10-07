@@ -1030,10 +1030,112 @@
     "state": "SKIPPED"
   },
   "ledger": {
-    "units": {},
-    "executions": [],
+    "units": {
+      "BLOCKER_CLOSURE_PACKAGE": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "status": "BLOCKED_PACKAGE_READY",
+            "blocker_class": "PLANNER_AUTHORITY_ENVELOPE_BLOCKER_V62",
+            "scientific_execution_count": 0,
+            "scientific_acceptance_claimed": false,
+            "preservation": {
+              "preservation": "PASS",
+              "prior_task": "BLOCKED",
+              "frozen_plan": 62,
+              "done": 38,
+              "unfinished": 4,
+              "paused_outputs": 9,
+              "paused_bytes": 3450130,
+              "scientific_delta": []
+            },
+            "historical_plan_unchanged": true,
+            "exact_input": "61da27b76d50b311f5b51d595e78f5814493ce3c",
+            "exact_base": "3dfea8bee3209cff433e3c0c5efc41d33cd6ad71",
+            "original_lock": "7f6faa5c98c2dbfb28e08809dbd031af52168ef3",
+            "evidence": "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.md"
+          }
+        },
+        "output_fingerprint": "ec0cc05cbbd198ff09afd00b07b5088c746f3b79394c59c10f50f694d19649b2",
+        "consumed_inputs": {},
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+          "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.json",
+          "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.md"
+        ],
+        "skill": null,
+        "plan_version": 1,
+        "material_effects": {
+          "CENTRAL/CURRENT_STATUS.md": "680da162794a86b5c96592ba4f7d0bc60f3b3f7b7a9bc4bb4ef0ac4df4c7c3f1",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json": "a445e9c913ddf57181efb675971ce580bd7c7155badba95d0ee57f9fa7541840",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json": "153a09cb4bfdcf191a132e73e999ef6f7abfa13ca81f9e3e5ac946be8ba23330",
+          "CENTRAL/ARCHITECTURE_REVIEW_STATE.json": "0b75fe604a81215630ebd8eb9f1d16f765fb4c876f7ae3937a45eeed011a7821",
+          "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.json": "db7834495d355636b0354a008d96e0fcf2cadaaa907b90f8a7b65ad89614b338",
+          "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.md": "f2c3400cf13e434421e076712813d225fc10ee767426b25615aba76b1154609f"
+        },
+        "material_text_identities": {
+          "CENTRAL/CURRENT_STATUS.md": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "268f9641299922041e9dc00f98b52210b81262aa1246851fe58611d8d5fd8f10"
+          },
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json": {
+            "hash_mode": "TASK_POINTER_V1",
+            "task_id": "JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007",
+            "sha256": "9b1727edc4b737f8142eb4e16192d06840be69742d50e4c12d3816fb7c31a097"
+          },
+          "CENTRAL/MAINLINE_AUTHORIZATION.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "4c5c862a6dfa87410de66905bed7fb3c1a311db01b207029ee9ee57d7366603b"
+          },
+          "CENTRAL/ARCHITECTURE_REVIEW_STATE.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "49eecd367578e2cea7de6db4280634d7757db7b2989e554ea54c3463ff0f3911"
+          },
+          "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.json": {
+            "hash_mode": "TASK_MANIFEST_V1",
+            "task_id": "JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007",
+            "sha256": "ef7062f05ce48eb854cca516ab6e531cce13634acf92a0ccf5d11ea6ae78de37"
+          },
+          "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.md": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "b3e7f6d259877db692f826feb946c91422f1b31eb022e59680e73d5c6c773892"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "turn_id": "01a114ca-3ca7-78f2-8d57-a79837f3ab3e",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\04\\rollout-2026-10-04T19-37-46-01a106b4-ac34-7aa0-92ac-d4b9d4388910.jsonl",
+          "writer_ownership_certified": false
+        },
+        "escalation_reason": "CONTINUING_WRITER_CONFIGURED_PROFILE"
+      }
+    },
+    "executions": [
+      {
+        "unit_id": "BLOCKER_CLOSURE_PACKAGE",
+        "plan_version": 1,
+        "output_fingerprint": "ec0cc05cbbd198ff09afd00b07b5088c746f3b79394c59c10f50f694d19649b2",
+        "consumed_inputs": {}
+      }
+    ],
     "reads": {},
-    "artifacts": {},
+    "artifacts": {
+      "BLOCKER_MANIFEST:JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007": {
+        "path": "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.json",
+        "fingerprint": "7bb8f7f8340b72212296f099e9ebdfffb250309ddf2ba2f4b16cc1bacc9357ed"
+      },
+      "BLOCKER_REPORT:JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007": {
+        "path": "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.md",
+        "fingerprint": "570c3fa8c052fe67a880efcf340f65abd8f9718a230ba9299e2df817c18fe7b0"
+      }
+    },
     "derivations": {},
     "checks": {},
     "retry_binding": null

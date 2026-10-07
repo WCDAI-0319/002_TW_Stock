@@ -35,6 +35,6 @@ execution_scope: ROADMAP_JOB
 running_main_base: 3dfea8bee3209cff433e3c0c5efc41d33cd6ad71
 running_input_blob: 61da27b76d50b311f5b51d595e78f5814493ce3c
 execution_plan_path: TEMPORARY/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007/execution-plan.json
-execution_plan_blob: 3ffed0bc8e40d9363b38771763566457fe8d8376
+execution_plan_blob: 7bb54b2c49b2ee9ad509720d5ff3e5405e41223a
 execution_plan_version: 1
 execution_plan_sha256: be9b6dbdb5d4ba194aa01037e9292cd3458e3ac1be33ddcac9d6efa929491258
