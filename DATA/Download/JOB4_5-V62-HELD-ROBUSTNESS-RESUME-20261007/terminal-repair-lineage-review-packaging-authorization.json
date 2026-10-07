@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "kind": "USER_EXPLICIT_SAME_LOCK_BOUNDED_REPAIR",
+  "authorization_id": "V62_TERMINAL_REPAIR_PACKAGING_1",
+  "task_id": "JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007",
+  "current_input_blob": "61da27b76d50b311f5b51d595e78f5814493ce3c",
+  "running_main_base": "3dfea8bee3209cff433e3c0c5efc41d33cd6ad71",
+  "executor_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+  "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+  "target_repo": "WCDAI-0319/002_TW_Stock",
+  "preserve_job": "JOB4_5",
+  "original_lock_commit": "7f6faa5c98c2dbfb28e08809dbd031af52168ef3",
+  "preserve_status": "RUNNING",
+  "preserve_task_id": true,
+  "preserve_research_intent": true,
+  "observed_main_head": "e9a97c70a35c000b93299e1297ae4ec445bacc0a",
+  "expected_dispatch_head": "b859c5e481074bad47ad102f3266c80d09e0e169",
+  "current_plan": {
+    "path": "TEMPORARY/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007/execution-plan.json",
+    "blob": "b0479b7874b5d262a275a0c88d2a18c434e481f1",
+    "version": 1,
+    "sha256": "be9b6dbdb5d4ba194aa01037e9292cd3458e3ac1be33ddcac9d6efa929491258",
+    "publication_commit": "69070b9b3e3f660cbd155441acfe5ebff5411a5c"
+  },
+  "prior_consumed_repair": {
+    "grant_path": "DATA/Download/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007/terminal-ci-historical-certificate-repair-authorization.json",
+    "consumed_grant_blob": "d9447beeda9739c901d3cd8400557c2d9008bbd9",
+    "original_authorization_blob": "1d84f7dbf608adc6d10889687e0e21c7420b9112",
+    "count": 1,
+    "main_checkpoint": "e9a97c70a35c000b93299e1297ae4ec445bacc0a",
+    "preserve_original_authorization_and_consumption_unchanged": true
+  },
+  "user_authority": {
+    "source": "DIRECT_USER_MESSAGE",
+    "original_user_message": "Go",
+    "approved_context": "Repair only terminal receipt projection after the two already-consumed same-lock source repairs. Make exact consumed repair lineage visible to terminal verify_package without rewriting the frozen execution plan or DONE ledger, and record any post-repair independent review as an additive receipt rather than replacing BLOCKER_TERMINAL_PATH_REVIEW.",
+    "approved_paths": [
+      "tests/test_execution_planner.py",
+      "tools/execution_planner.py"
+    ]
+  },
+  "one_time_bounded_repair": {
+    "authorized": true,
+    "max_consumptions": 1,
+    "allowed_main_paths": [
+      "tests/test_execution_planner.py",
+      "tools/execution_planner.py"
+    ],
+    "required_repairs": [
+      "Add exact terminal_repair_proof receipt packaging to RESULTS/<task>.json and make _verify_package_structure merge only its verified bounded-repair proof into metadata before _bounded_repair_scope; reject conflicts, unknown keys, wrong task/input/base/lock, stale or non-durable grant/receipt commits, and any repair path not proven by existing one-use verifiers.",
+      "Treat terminal_repair_proof as receipt-only for TASK_MANIFEST_V1 identity so adding or refreshing exact transport proof does not rewrite the sealed BLOCKER_CLOSURE_PACKAGE material effect; all scientific/substantive manifest fields remain immutable.",
+      "Do not mutate ACTIVE_JOB_CONTRACT merely to transport repair proof; CI must be able to verify the receipt from the terminal manifest itself.",
+      "Add terminal_repair_review as a receipt-only additive post-repair review. It must bind task/input/base/original lock, the immutable sealed BLOCKER_TERMINAL_PATH_REVIEW output fingerprint, the exact repair checkpoints/consumption commits, and the reviewed main SHA. It may not replace or amend the plan ledger review.",
+      "A post-repair review can permit terminalization only with read-only native Sol/XHigh evidence, PASS and zero unresolved findings. Any finding, missing binding, changed sealed review, or unavailable proof must STOP.",
+      "Update BLOCKED package/additions validation to permit only these two receipt fields and add failing-then-passing/adversarial regressions for missing repair proof, forged receipts, extra repair paths, stale review, review-ledger overwrite, and successful prepare-ci recovery of the two authorized source paths.",
+      "After source repair consumption, republish only RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.json with terminal_repair_proof and terminal_repair_review receipts as needed; preserve original terminal_path_review, execution_plan, DONE ledger, report MD and lifecycle substantive identities."
+    ]
+  },
+  "expected_path_identities": {
+    "tools/execution_planner.py": {
+      "git_blob": "9c973d4823d0e61633625c1049b0655fc235c1b8",
+      "sha256_git_bytes": "e2c929ccaad9ab6e5d881aef81f6b9c1af845f4175e9114474e480c3044d82ad"
+    },
+    "tests/test_execution_planner.py": {
+      "git_blob": "63436011544e9d1a17e362c50cdc767ef01b023e",
+      "sha256_git_bytes": "9ad3d6604f0a726b6c820cfaa0aa4ee24d9e1b7c838afabf173f4ed46af0f5d6"
+    }
+  },
+  "terminal_packaging_after_repair": {
+    "allowed_existing_plan_scope_paths": [
+      "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.json"
+    ],
+    "allowed_receipt_fields": [
+      "terminal_repair_proof",
+      "terminal_repair_review"
+    ],
+    "original_terminal_path_review_must_remain_unchanged": true,
+    "execution_plan_and_done_ledger_must_remain_unchanged": true,
+    "active_job_contract_rewrite_for_transport_forbidden": true
+  },
+  "required_repair_lineage": {
+    "first_bootstrap": {
+      "grant_publication_commit": "b9a359c228f39c3a5686f1c96bd330fce6c1ea1a",
+      "consumption_commit": "463565e8539373ce32c4141f7a39cc6f7f33a23a",
+      "main_checkpoint": "67f3e22e08ae39b739781ddddfd9a3c9e4b0619c",
+      "consumed_grant_blob": "d166bbd4956cbeba61174ae89f84bbcaa2bf3d68"
+    },
+    "historical_certificate": {
+      "grant_publication_commit": "d8af1c338f5a2fefd9c1a8b3e46be77fac993f90",
+      "consumption_commit": "5f92ee59b536fce08334cc72e0b18155fc121166",
+      "main_checkpoint": "e9a97c70a35c000b93299e1297ae4ec445bacc0a",
+      "consumed_grant_blob": "d9447beeda9739c901d3cd8400557c2d9008bbd9"
+    }
+  },
+  "continuation": {
+    "same_task": true,
+    "same_lock": true,
+    "same_writer": true,
+    "no_second_preflight": true,
+    "no_retry_reset": true,
+    "preserve_original_intent_and_history": true,
+    "terminalization_only": true,
+    "science_execution_forbidden": true
+  },
+  "forbidden_changes": [
+    "CENTRAL/CODEX_INPUT.md",
+    "CENTRAL/ACTIVE_JOB_CONTRACT.json solely to carry repair transport proof",
+    "original execution_plan or DONE ledger",
+    "original terminal_path_review",
+    "scientific outputs, acceptance, Candidate, MODEL or baseline",
+    "R6/R7, Job5/6, Freeze, production, 2026"
+  ]
+}
