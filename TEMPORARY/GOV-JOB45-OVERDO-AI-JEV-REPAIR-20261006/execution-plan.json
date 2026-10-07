@@ -1901,6 +1901,165 @@
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\04\\rollout-2026-10-04T19-37-46-01a106b4-ac34-7aa0-92ac-d4b9d4388910.jsonl",
           "writer_ownership_certified": false
         }
+      },
+      "GOV_REVIEW": {
+        "state": "DONE",
+        "outputs": {
+          "review": {
+            "status": "PASS",
+            "task_id": "GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006",
+            "unit_id": "GOV_REVIEW",
+            "review_scope": "Seven core source paths, including final terminal interaction repairs",
+            "base_commit": "acf95f628105491049de9301425bba39d0de97c7",
+            "plan_version": 5,
+            "plan_sha256": "9096483b5bb14a60ecdce10c85a054e62b9bde043e6c4008a717da74166dcdf0",
+            "unresolved_count": 0,
+            "unresolved_findings": 0,
+            "findings": [],
+            "resolved_findings": [
+              {
+                "severity": "P2",
+                "title": "Lawful phased branch rejected after append to a batched plan",
+                "disposition": "RESOLVED",
+                "verification": "Distinct-phase append consumes existing compiled batch outputs, preserves historical DONE contracts and receipts, retains full-output invalidation, and rejects atomic dependency cycles."
+              },
+              {
+                "severity": "P2",
+                "title": "Focused review accepted a multi-output unit containing result",
+                "disposition": "RESOLVED",
+                "location": "tools/jev_checkpoints.py:394",
+                "verification": "Explicit declarations containing more than one output are now rejected, including ['result','other']. The sole declared review output and legacy result fallback pass."
+              }
+            ],
+            "source_bindings": {
+              "tools/execution_planner.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "7e34bd3bcc3f0ea29af4ab45bc8e2add9d62901de3ecf3dcd435452d653b647b"
+              },
+              "tools/work_unit_router.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "3e48ea57748c56086289f3aa16d7e61ddb82b6d72fbe7cb54b4d7865b2174671"
+              },
+              "tools/jev_checkpoints.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "9df6232273437e7f336d786c21137fbf4491b065833ae6e7de48deeadc294fff"
+              },
+              "CENTRAL/WORKSPACE_POLICY.md": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "543d71ab4ad7454e841ccce9cd0e1835bbf6317c711daabcbbb9f255fb2647b2"
+              },
+              "CENTRAL/SKILL_ROUTING_POLICY.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "93cb159154e0b1f840715eb846ecda2bd36dec674f0b395f012785afbe5faf64"
+              },
+              "SKILLS/execution-planner/SKILL.md": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "800db99452546d7c14891a70d33b40658fd7f412288c51c7e0d3484c2545173d"
+              },
+              "tests/test_job45_governance_integration.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "cff906f1314b06faa5c7c910a5d04072f01d7192e36957ac01af78aad60ed15e"
+              }
+            },
+            "core_proof_binding_match": true,
+            "native_runtime_evidence": {
+              "thread_id": "01a113fc-6137-7842-8542-359d18ee9d3b",
+              "parent_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+              "model": "gpt-6.1-sol",
+              "reasoning": "xhigh",
+              "journal": "C:/Users/User/.codex/sessions/2026/10/07/rollout-2026-10-07T09-31-09-01a113fc-6137-7842-8542-359d18ee9d3b.jsonl",
+              "session_meta_line": 1,
+              "fresh_turn_context_line": 186,
+              "fresh_turn_context_timestamp": "2026-10-07T01:42:03.430Z",
+              "turn_id": "01a11406-5b6d-7b71-b048-6b8d19f4096e",
+              "agent_path": "/root/gov_overdo_review"
+            },
+            "reviewed_behaviors": [
+              "Batching retains atomic contracts, owner Skills, dependency projections, retry owners, material review barriers and terminal predicates.",
+              "Phased dynamic append preserves historical DONE definitions and receipts.",
+              "Semantic runtime floors and native actor/model/effort certification remain enforced.",
+              "Jev retains typed lawful choices, deterministic fallback, nonauthoritative decisions and restricted public metadata.",
+              "Focused independent review reads its sole declared output and rejects explicit multi-output ambiguity.",
+              "TASK_POINTER_V1 applies only to terminal schema-3 CENTRAL/ACTIVE_JOB_CONTRACT.json with consistent task/status/base bindings and well-formed exact pins.",
+              "Only execution_plan_blob and execution_plan_dispatch_commit are excluded from pointer substance. Job, 2026, task, base, input, scope, SHA, version and authority changes remain material.",
+              "Active pointers and unrelated paths retain ordinary text identities.",
+              "resolve_task_plan and checkpoint verification independently bind both excluded pins to exact published Git objects.",
+              "Existing legacy and frozen-plan compatibility remains within the original seams; no additional controller or writer is introduced."
+            ],
+            "verification": {
+              "last_focused_recheck": "Two terminal interaction tests PASS",
+              "observed_final_interaction_log": "41 tests PASS in 1.570 seconds",
+              "pointer_boundary_probes": "PASS",
+              "actual_publication_probe": {
+                "commit": "a3551b105838eedd0da4b000bc12e18bf2172ec9",
+                "plan_version": 4,
+                "valid_published_plan_resolution": "PASS",
+                "changed_execution_plan_blob": "REJECTED",
+                "changed_execution_plan_dispatch_commit": "REJECTED"
+              },
+              "prior_branch_full_output_cycle_and_DONE_preservation_probes": "PASS",
+              "review_mutations": [],
+              "credentials_or_network_calls": false,
+              "heavy_suites_repeated": false
+            },
+            "rule_audit_counts": {
+              "Semantic Conflicts": 0,
+              "Logic Conflicts": 0,
+              "AGENTS Conflicts": 0,
+              "WORKSPACE_POLICY Conflicts": 0,
+              "README Responsibility Violations": 0,
+              "Rule/Authority Duplications": 0,
+              "Responsibility Overlaps": 0,
+              "Legacy Residues": 0,
+              "Wrong-location Artifacts": 0,
+              "Version/Generation Conflicts": 0,
+              "Dead/Stale References": 0,
+              "Missing Registrations/Documentation": 0,
+              "Orphan/Redundant Artifacts": 0,
+              "Unexpected Conflicts": 0,
+              "Repairs Applied": 2,
+              "User Decisions Required": 0,
+              "Total Unresolved": 0,
+              "Status": "PASS"
+            },
+            "declined_to_judge": [
+              "Task COMPLETE, canonical terminal synchronization, all selected terminal checks, exact pushed-SHA CI and matching ACK remain the terminal unit's responsibility.",
+              "Live Jev invocation is not certified: GOV_CORE reports credential unavailability and deterministic fallback.",
+              "External pause-hold byte verification is covered by GOV_CORE preservation evidence, outside this child's read surface.",
+              "Job4.5 scientific validity, research continuation and adoption are outside this governance review."
+            ]
+          }
+        },
+        "output_fingerprint": "cf4087dfcb0ebf383c4e79366d78ce67e76c15cad2831a297276bdddbad3f480",
+        "consumed_inputs": {
+          "core": "37d11a0d31454fac62b56aaefea56bb6de7a884d9c9f921bcb79735fa97c3854",
+          "core:file:tools/execution_planner.py": "f12ead35f0d48a4e15fff57817ae8a30af50d78c231d6ba73bf842f7a7560d02",
+          "core:file:tools/work_unit_router.py": "41ac09e35b71f5331fe01bb4d41008c67521e911e2232ddd319929dfa9403416",
+          "core:file:tools/jev_checkpoints.py": "9df6232273437e7f336d786c21137fbf4491b065833ae6e7de48deeadc294fff",
+          "core:file:CENTRAL/WORKSPACE_POLICY.md": "543d71ab4ad7454e841ccce9cd0e1835bbf6317c711daabcbbb9f255fb2647b2",
+          "core:file:CENTRAL/SKILL_ROUTING_POLICY.json": "ac0f63b858ec938c0a6359a112c28c704c9fc60e5c857a2db6a3c0c490b1e10d",
+          "core:file:SKILLS/execution-planner/SKILL.md": "800db99452546d7c14891a70d33b40658fd7f412288c51c7e0d3484c2545173d",
+          "core:file:tests/test_job45_governance_integration.py": "cff906f1314b06faa5c7c910a5d04072f01d7192e36957ac01af78aad60ed15e"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [],
+        "skill": "SKILLS/rule_audit/SKILL.md",
+        "plan_version": 5,
+        "material_effects": {},
+        "material_text_identities": {},
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a113fc-6137-7842-8542-359d18ee9d3b",
+          "turn_id": "01a11406-5b6d-7b71-b048-6b8d19f4096e",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\07\\rollout-2026-10-07T09-31-09-01a113fc-6137-7842-8542-359d18ee9d3b.jsonl",
+          "writer_ownership_certified": false,
+          "parent_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "agent_path": "/root/gov_overdo_review",
+          "unit_id": "GOV_REVIEW",
+          "unit_scope_sha256": "152d1fdba9682038d8605f34a678508c12c11389ace1ab4b43589b87a83965ed"
+        }
       }
     },
     "executions": [
@@ -1927,6 +2086,21 @@
         "plan_version": 5,
         "output_fingerprint": "37d11a0d31454fac62b56aaefea56bb6de7a884d9c9f921bcb79735fa97c3854",
         "consumed_inputs": {}
+      },
+      {
+        "unit_id": "GOV_REVIEW",
+        "plan_version": 5,
+        "output_fingerprint": "cf4087dfcb0ebf383c4e79366d78ce67e76c15cad2831a297276bdddbad3f480",
+        "consumed_inputs": {
+          "core": "37d11a0d31454fac62b56aaefea56bb6de7a884d9c9f921bcb79735fa97c3854",
+          "core:file:tools/execution_planner.py": "f12ead35f0d48a4e15fff57817ae8a30af50d78c231d6ba73bf842f7a7560d02",
+          "core:file:tools/work_unit_router.py": "41ac09e35b71f5331fe01bb4d41008c67521e911e2232ddd319929dfa9403416",
+          "core:file:tools/jev_checkpoints.py": "9df6232273437e7f336d786c21137fbf4491b065833ae6e7de48deeadc294fff",
+          "core:file:CENTRAL/WORKSPACE_POLICY.md": "543d71ab4ad7454e841ccce9cd0e1835bbf6317c711daabcbbb9f255fb2647b2",
+          "core:file:CENTRAL/SKILL_ROUTING_POLICY.json": "ac0f63b858ec938c0a6359a112c28c704c9fc60e5c857a2db6a3c0c490b1e10d",
+          "core:file:SKILLS/execution-planner/SKILL.md": "800db99452546d7c14891a70d33b40658fd7f412288c51c7e0d3484c2545173d",
+          "core:file:tests/test_job45_governance_integration.py": "cff906f1314b06faa5c7c910a5d04072f01d7192e36957ac01af78aad60ed15e"
+        }
       }
     ],
     "reads": {
