@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
@@ -9,7 +9,6 @@ mainline_job: JOB4_5
 reopen_job: JOB4_5
 authority_mode: GOVERNANCE_REOPEN
 job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
-execution_scope: ROADMAP_JOB
 uses_2026_outcomes: false
 terminal_status_sync_required: true
 terminal_status_sync_token: JOB45V62FIN1
@@ -27,3 +26,10 @@ execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
 read_paths: CENTRAL/CURRENT_STATUS.md, CENTRAL/ROADMAP.md, CENTRAL/DISPATCH_CONTRACT.md, CENTRAL/MAINLINE_AUTHORIZATION.json, CENTRAL/ACTIVE_JOB_CONTRACT.json, CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json, MODEL/LATEST_MODEL.md, RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json, RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.md, RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.json, RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.md
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: d3c229b021caa31f7a224ce2b999ed7ce785d110
+skill_route_class: research
+resolved_skill_chain: SKILLS/execution-planner/SKILL.md
+execution_scope: ROADMAP_JOB
+executor_status: ACTIVE
+executor_note: RUNNING lock acquired; executor continues in the current control flow
+running_main_base: 11d747697a2e78650f2ba59e278ecc99ae4d583c
+running_input_blob: d3c229b021caa31f7a224ce2b999ed7ce785d110
