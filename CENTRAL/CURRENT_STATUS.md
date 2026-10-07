@@ -1,15 +1,26 @@
 # Current Status
 
-Task: GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006
-Task Status: COMPLETE
+Task: JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007
+Task Status: BLOCKED
 Job: JOB4_5
 Job Complete: false
-terminal_status_sync_token: GOVJOB45OVERDO1
+terminal_status_sync_token: JOB45V62HELD1
 
-The bounded governance repair has local focused45 PASS and independent scoped review PASS with0 unresolved findings. Exact final-main governance CI and matching COMPLETE ACK are still mandatory transport gates; neither is claimed here.
+PLANNER_AUTHORITY_ENVELOPE_BLOCKER_V62: acquisition preflight returned EXECUTE,
+but frozen V62 science compilation returned STOP: scope exceeds user envelope.
+Sixteen fixed held-cost/removal DATA outputs are outside the original intent paths;
+the historical unit actions also do not fit actions=[]. The original input, grant,
+main base and validators are unchanged. The user selected zero-research terminalization.
 
-Prior JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005 remains BLOCKED at USER_PAUSE_PLAN_V62:38/42 DONE, four unfinished units, unchanged committed science/V5 and nine externally preserved unaccepted outputs. No additional Job4.5 research, R5/R6/R7 selection or model adoption occurred.
+No four-unit science execution or acceptance occurred. Prior JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005 remains BLOCKED
+at USER_PAUSE_PLAN_V62, with38 DONE and4 pending. Nine external paused outputs
+remain unaccepted; sealed historical results, MODEL, Candidate, baseline and source
+are preserved. No R6/R7, adoption, Job5/6, Freeze, production or2026 access.
 
 ## Next Gate
 
-GOVJOB45OVERDO1: Publish and verify this governance task through exact-main CI, COMPLETE ACK and consumed-transport retirement. Afterwards the coordinator may dispatch the already-authorized V62 resume without another user continuation command. This governance executor does not run that research; Job4.5-to-Job5, Freeze, production, Job6 and2026 remain reserved.
+JOB45V62HELD1: The current BLOCKED package still requires exact final-main CI,
+matching BLOCKED ACK and lawful transport retirement. Only after those durable
+gates may the coordinator publish a corrected successor READY for the same four
+units. This executor cannot amend the original research authority or dispatch/run
+the successor. Evidence: RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.json and RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.md.
