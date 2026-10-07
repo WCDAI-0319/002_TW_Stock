@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: executor resumed and continues in the current control flow
+executor_status: INTERRUPTED
+executor_note: BLOCKED_REPAIR_GRANT_CONSUMPTION_SEAM: same-lock CONTINUE verified at c08e252e2c1cc434fafe35a3397b8f65d8992849; exact coordinator publication d8af1c338f5a2fefd9c1a8b3e46be77fac993f90 grant V62_TERMINAL_CI_HISTCERT_1 blob1d84f7dbf608adc6d10889687e0e21c7420b9112 remains unconsumed. Read-only execution_planner._bounded_repair_scope probe passed exact grant identity/input/base/lock/publication/current-plan/source-pin checks, then STOP invalid exact repo path: None at execution_planner.py:2528 because this first same-task grant has no prior_consumed_repair.grant_path; existing seam unconditionally requires a prior consumed repair and its authorization/consumption chain. No lawful single-grant consumption branch exists in this seam. Do not invent prior receipts or consume another completed task repair grant; selected bounded repair is only historical certified_archive recovery, not repair-authority expansion. Source/test files and plan remain unchanged. Main d066325c49d0fe26fb8b60c31deed09d00b592e3 exact CI37576939304 still FAILED at Recover exact committed task receipts. No research or repair executed; V62 38DONE/4pending,9unaccepted held outputs and sealed evidence preservation PASS. No matching BLOCKED ACK or retirement; retain original RUNNING lock7f6faa5c98c2dbfb28e08809dbd031af52168ef3/input61da27b76d50b311f5b51d595e78f5814493ce3c/base3dfea8bee3209cff433e3c0c5efc41d33cd6ad71 and original writer; no successor.
 executor_checkpoint: d066325c49d0fe26fb8b60c31deed09d00b592e3
 task_id: JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007
 task_class: research
