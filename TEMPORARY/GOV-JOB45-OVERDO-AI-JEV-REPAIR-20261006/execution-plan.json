@@ -2385,7 +2385,7 @@
         }
       },
       "GOV_TERMINAL": {
-        "state": "INVALIDATED",
+        "state": "DONE",
         "outputs": {
           "terminal_proof": {
             "status": "LOCAL_TERMINAL_READY",
@@ -2398,15 +2398,15 @@
         },
         "output_fingerprint": "120835ba25f7033e491dbb1cb9e833d14817b44bcf64b4884f414107f3e6e03c",
         "consumed_inputs": {
-          "core": "a4f75aed33a8f5ec01eba1e17324ea0ede99e601d1474b25e86904dbec623cd0",
-          "core:file:tools/execution_planner.py": "f12ead35f0d48a4e15fff57817ae8a30af50d78c231d6ba73bf842f7a7560d02",
+          "core": "2d0066ae1bb84ef840f2844a23b4fb93c6bc9e070caae84c541675c7fe958564",
+          "core:file:tools/execution_planner.py": "0b6118204d0f2504411763b8325f76aa9989a05e7c09fdf4c5e06419702a0aec",
           "core:file:tools/work_unit_router.py": "72bf9a0f32d0369eb1056433d240f8a18ed2a0ed4a89d1c5a1bbaa53b3d7cf74",
           "core:file:tools/jev_checkpoints.py": "cac2ab59089d815a3632436fd089325826b4623141c160a4cb7c97c019647e6c",
           "core:file:CENTRAL/WORKSPACE_POLICY.md": "543d71ab4ad7454e841ccce9cd0e1835bbf6317c711daabcbbb9f255fb2647b2",
           "core:file:CENTRAL/SKILL_ROUTING_POLICY.json": "ac0f63b858ec938c0a6359a112c28c704c9fc60e5c857a2db6a3c0c490b1e10d",
           "core:file:SKILLS/execution-planner/SKILL.md": "800db99452546d7c14891a70d33b40658fd7f412288c51c7e0d3484c2545173d",
-          "core:file:tests/test_job45_governance_integration.py": "cff906f1314b06faa5c7c910a5d04072f01d7192e36957ac01af78aad60ed15e",
-          "review": "5a74e093e84f7b4ea286c40539058d20c0444daa71ae1251e5fad930a5d2a244"
+          "core:file:tests/test_job45_governance_integration.py": "3035e369603d9cb1613912990b65301a490be92b4bba19a253673a8eeb9e1328",
+          "review": "360d2c5c01dcbe7fbd9dcb4b559b3143a4b9c7c7fcde567910dcf1cacae8f3a1"
         },
         "runtime_profile": "SOL_XHIGH",
         "mutations": [
@@ -2418,24 +2418,24 @@
           "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.json"
         ],
         "skill": null,
-        "plan_version": 7,
+        "plan_version": 8,
         "material_effects": {
-          "CENTRAL/CURRENT_STATUS.md": "d169e5db08da7012a80b9db3efbe07e2742cf34301744263b9d728387e32d430",
-          "CENTRAL/ACTIVE_JOB_CONTRACT.json": "2049e0230ffe08aa68e08f79b0dddb1281418d7b0bd793736e550a25adeadcc4",
+          "CENTRAL/CURRENT_STATUS.md": "093bf173b0b68d58c20658fc4354b470ea2776e70f5ae11cc7a027aa310090c6",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json": "4fc4cb3392ca1aa8c2186b64bdb3803b1f707923aae4ca479f127f7ab4bcf157",
           "CENTRAL/MAINLINE_AUTHORIZATION.json": "290bf195a1dd25ae2c41cbc0999932b7b99fab34581364165cb2bd53544dff71",
           "CENTRAL/ARCHITECTURE_REVIEW_STATE.json": "4dec903dd1689d598925b4d3fcc2f6c19ba84b58987e3fcc505cd08d00c9d213",
-          "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.md": "db31552bb86d6b29e7ef330139be7be74c62cd1dcf39dce267937709bc09af06",
-          "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.json": "7684945a886427d18f49ab5a6fc85e022727d70a6cc885316e38704d54909fe3"
+          "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.md": "393ad353c8e4a3cd084e12013d82f5e0e3a9c869f7eaecc454c6cba67356e7c2",
+          "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.json": "adae9088f2bd3c3116c3a746d129f1365bfc8897f130a10e4f41d63050a23e36"
         },
         "material_text_identities": {
           "CENTRAL/CURRENT_STATUS.md": {
             "hash_mode": "UTF8_LF",
-            "sha256": "bce52555dab8c598a28236554b650de426412edffb6bab9862a42068061d7d4f"
+            "sha256": "9505c516d55952226c5850a701c4344f31d8a3bd7ac447754b28db96ed3be961"
           },
           "CENTRAL/ACTIVE_JOB_CONTRACT.json": {
             "hash_mode": "TASK_POINTER_V1",
             "task_id": "GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006",
-            "sha256": "7ba26ad1a9b3e158a6c18b8dc91341774ebeefabe6780153dc5391d001b7d454"
+            "sha256": "1a4b73e82f14d253f6e34a436f273ee8b4c84b1758f512a49272de3f8f16ffd7"
           },
           "CENTRAL/MAINLINE_AUTHORIZATION.json": {
             "hash_mode": "UTF8_LF",
@@ -2447,12 +2447,12 @@
           },
           "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.md": {
             "hash_mode": "UTF8_LF",
-            "sha256": "f13c7e66437f9756b950847589660e3b855c1d138745ade62f76108043773dde"
+            "sha256": "03c3a36ee40be05bfd3a9e6ab3aac9494a75c720df4b3cd0622cff78bcd02694"
           },
           "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.json": {
             "hash_mode": "TASK_MANIFEST_V1",
             "task_id": "GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006",
-            "sha256": "2aa2cd8e1e81f1a3c34fdcff6677da7bc0e2626231d1c81ab2c3d2149f3311a4"
+            "sha256": "7d6802b106ce1ea7b80b84e0d550568e8b48284c6ef24eeb05294c529366984a"
           }
         },
         "native_runtime": {
@@ -2593,6 +2593,22 @@
           "core:file:CENTRAL/SKILL_ROUTING_POLICY.json": "ac0f63b858ec938c0a6359a112c28c704c9fc60e5c857a2db6a3c0c490b1e10d",
           "core:file:SKILLS/execution-planner/SKILL.md": "800db99452546d7c14891a70d33b40658fd7f412288c51c7e0d3484c2545173d",
           "core:file:tests/test_job45_governance_integration.py": "3035e369603d9cb1613912990b65301a490be92b4bba19a253673a8eeb9e1328"
+        }
+      },
+      {
+        "unit_id": "GOV_TERMINAL",
+        "plan_version": 8,
+        "output_fingerprint": "120835ba25f7033e491dbb1cb9e833d14817b44bcf64b4884f414107f3e6e03c",
+        "consumed_inputs": {
+          "core": "2d0066ae1bb84ef840f2844a23b4fb93c6bc9e070caae84c541675c7fe958564",
+          "core:file:tools/execution_planner.py": "0b6118204d0f2504411763b8325f76aa9989a05e7c09fdf4c5e06419702a0aec",
+          "core:file:tools/work_unit_router.py": "72bf9a0f32d0369eb1056433d240f8a18ed2a0ed4a89d1c5a1bbaa53b3d7cf74",
+          "core:file:tools/jev_checkpoints.py": "cac2ab59089d815a3632436fd089325826b4623141c160a4cb7c97c019647e6c",
+          "core:file:CENTRAL/WORKSPACE_POLICY.md": "543d71ab4ad7454e841ccce9cd0e1835bbf6317c711daabcbbb9f255fb2647b2",
+          "core:file:CENTRAL/SKILL_ROUTING_POLICY.json": "ac0f63b858ec938c0a6359a112c28c704c9fc60e5c857a2db6a3c0c490b1e10d",
+          "core:file:SKILLS/execution-planner/SKILL.md": "800db99452546d7c14891a70d33b40658fd7f412288c51c7e0d3484c2545173d",
+          "core:file:tests/test_job45_governance_integration.py": "3035e369603d9cb1613912990b65301a490be92b4bba19a253673a8eeb9e1328",
+          "review": "360d2c5c01dcbe7fbd9dcb4b559b3143a4b9c7c7fcde567910dcf1cacae8f3a1"
         }
       }
     ],
