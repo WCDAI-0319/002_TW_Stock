@@ -38,3 +38,8 @@ execution_plan_path: TEMPORARY/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007/execut
 execution_plan_blob: b0479b7874b5d262a275a0c88d2a18c434e481f1
 execution_plan_version: 1
 execution_plan_sha256: be9b6dbdb5d4ba194aa01037e9292cd3458e3ac1be33ddcac9d6efa929491258
+bounded_repair_grant: DATA/Download/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007/terminal-ci-historical-certificate-repair-authorization.json
+bounded_repair_authorization_id: V62_TERMINAL_CI_HISTCERT_1
+bounded_repair_grant_blob: 1d84f7dbf608adc6d10889687e0e21c7420b9112
+bounded_repair_original_authorization_blob: 1d84f7dbf608adc6d10889687e0e21c7420b9112
+bounded_repair_grant_consumed: false
