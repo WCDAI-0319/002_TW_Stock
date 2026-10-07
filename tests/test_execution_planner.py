@@ -1250,6 +1250,287 @@ class FirstBoundedRepairBootstrapTests(unittest.TestCase):
         with self.assertRaises(planner.PlanError):self.verify()
 
 
+class TerminalRecoveryUmbrellaTests(unittest.TestCase):
+    """Exact first-bootstrap lineage survives a later consumed recovery window."""
+    git=FirstBoundedRepairBootstrapTests.git
+    save=FirstBoundedRepairBootstrapTests.save
+    save_json=FirstBoundedRepairBootstrapTests.save_json
+    commit=FirstBoundedRepairBootstrapTests.commit
+    pin=FirstBoundedRepairBootstrapTests.pin
+    save_state=FirstBoundedRepairBootstrapTests.save_state
+    control_commit=FirstBoundedRepairBootstrapTests.control_commit
+    source_checkpoint=FirstBoundedRepairBootstrapTests.source_checkpoint
+    record=FirstBoundedRepairBootstrapTests.record
+    consume_first=FirstBoundedRepairBootstrapTests.consume_first
+    paths=FirstBoundedRepairBootstrapTests.paths
+    prefix=FirstBoundedRepairBootstrapTests.prefix
+
+    def setUp(self):
+        FirstBoundedRepairBootstrapTests.setUp(self);self.consume_first()
+        self.previous_proof=copy.deepcopy(self.proof)
+        b=self.binding;self.window_path='DATA/Download/'+b['task_id']+'/terminal-recovery-umbrella-authorization.json'
+        self.window=BoundedRepairScopeTests.grant(self,sorted(self.paths),self.repair_checkpoint)
+        self.window.update(schema_version=1,authorization_id='RECOVERY_WINDOW',expected_dispatch_head=self.repair_consumption,
+            expected_path_identities={p:self.pin(self.repair_checkpoint,p) for p in self.paths},
+            prior_consumed_repair={'grant_path':self.repair_path,'consumed_grant_blob':self.proof['bounded_repair_grant_blob'],
+                'original_authorization_blob':self.repair_blob,'count':1,'main_checkpoint':self.repair_checkpoint,
+                'preserve_original_authorization_and_consumption_unchanged':True},
+            terminal_recovery_umbrella={'schema':'TERMINAL_RECOVERY_UMBRELLA_V1','active_after_initial_consumption':True,
+                'terminal_status_target':'BLOCKED','max_distinct_repairs':8,'max_attempts_per_root_cause':2,
+                'allowed_main_paths':sorted(self.paths)+['tools/skill_router.py'],
+                'allowed_packaging_paths':['RESULTS/'+b['task_id']+'.json','RESULTS/'+b['task_id']+'.md',
+                    'CENTRAL/CURRENT_STATUS.md','CENTRAL/ARCHITECTURE_REVIEW_STATE.json'],
+                'forbidden_classes':['SCIENCE','RESEARCH_AUTHORITY','JOB_TRANSITION','MODEL_OR_BASELINE','DATA_SEMANTICS',
+                    '2026','FREEZE','PRODUCTION','POLICY_OR_WORKFLOW_CHANGE'],
+                'continue_until':['EXACT_MAIN_CI_PASS','MATCHING_BLOCKED_ACK','TRANSPORT_RETIRED'],
+                'stop_if':['PATH_OUTSIDE_ENVELOPE','RESERVED_DECISION','ROOT_CAUSE_RETRY_EXHAUSTED','INTEGRITY_CONFLICT']},
+            continuation=dict.fromkeys(('same_task','same_lock','same_writer','no_second_preflight','no_retry_reset',
+                'preserve_original_intent_and_history','terminalization_only','science_execution_forbidden',
+                'no_additional_user_go_for_umbrella_repairs'),True))
+        self.window['user_authority'].update(approved_paths=sorted(self.paths),original_user_message='Continue bounded terminal repair')
+        self.save_json(self.window_path,self.window);self.window_blob=self.git('hash-object','-w',self.window_path)
+        self.state.update(bounded_repair_grant=self.window_path,bounded_repair_authorization_id='RECOVERY_WINDOW',
+            bounded_repair_grant_blob=self.window_blob,bounded_repair_original_authorization_blob=self.window_blob,
+            bounded_repair_grant_consumed='false',bounded_repair_prior_authorization_commit=self.repair_publication)
+        self.save_state();self.git('add','CENTRAL/CODEX_JOB_STATE.md',self.window_path)
+        self.git('commit','-m','recovery window authorization');self.window_publication=self.git('rev-parse','HEAD')
+        for p in self.paths:self.save(p,'initial recovery repaired source\n')
+        self.window_checkpoint=self.source_checkpoint(self.repair_checkpoint)
+        self.git('read-tree',self.window_publication)
+        record=self.record(self.window_blob,self.window_checkpoint,self.repair_checkpoint,self.window_publication)
+        record['root_cause']='TERMINAL_REPAIR_RECEIPT_PROJECTION';record['attempt']=1
+        record['terminal_recovery_repairs']=[]
+        self.window_receipt={**copy.deepcopy(self.window),'consumption':record}
+        self.save_json(self.window_path,self.window_receipt);self.receipt_blob=self.git('hash-object','-w',self.window_path)
+        self.state.update(bounded_repair_grant_blob=self.receipt_blob,bounded_repair_grant_consumed='true',
+            bounded_repair_grant_publication_commit=self.window_publication,
+            previous_bounded_repair_grant_blob=self.previous_proof['bounded_repair_grant_blob'],previous_bounded_repair_grant_consumed='true')
+        self.save_state();self.git('add','CENTRAL/CODEX_JOB_STATE.md',self.window_path)
+        self.git('commit','-m','consume recovery window');self.window_consumption=self.git('rev-parse','HEAD')
+        self.git('update-ref','refs/remotes/origin/gpt-dispatch',self.window_consumption)
+        self.proof={k:v for k,v in self.previous_proof.items() if k.startswith(self.prefix+'_') or k=='dispatch_lock_commit'}
+        self.proof.update({k:v for k,v in self.state.items() if k.startswith('bounded_repair_')},
+            bounded_repair_consumption_commit=self.window_consumption,bounded_repair_previous_proof=self.previous_proof)
+        self.git('read-tree',self.window_checkpoint)
+
+    def verify(self):
+        with patch.object(planner,'_policy',return_value=planner._policy(ROOT)):
+            return planner._bounded_repair_scope(self.root,self.plan,self.proof)
+
+    def test_new_umbrella_consumption_preserves_first_repair_chain(self):
+        self.assertEqual(self.paths,self.verify())
+
+    def test_window_rejects_foreign_proof_and_physical_or_index_source_drift(self):
+        before=copy.deepcopy(self.proof)
+        for key in ('dispatch_lock_commit','bounded_repair_consumption_commit','bounded_repair_prior_authorization_commit'):
+            with self.subTest(field=key):
+                self.proof[key]=self.base
+                with self.assertRaises(planner.PlanError):self.verify()
+                self.proof=copy.deepcopy(before)
+        p=sorted(self.paths)[0];raw=(self.root/p).read_bytes()
+        self.save(p,'unreceipted replacement\n')
+        with self.assertRaisesRegex(planner.PlanError,'source drift'):self.verify()
+        (self.root/p).write_bytes(raw);self.git('read-tree',self.repair_checkpoint)
+        with self.assertRaisesRegex(planner.PlanError,'physical/index'):self.verify()
+
+    def test_window_rejects_forged_and_mixed_outer_bootstrap_aliases(self):
+        original=copy.deepcopy(self.proof)
+        for key in ('grant','authorization_id','original_authorization_blob','observed_main_head','consumption_parent'):
+            self.proof=copy.deepcopy(original);self.proof[self.prefix+'_'+key]='forged'
+            with self.assertRaisesRegex(planner.PlanError,'projection differs'):self.verify()
+        self.proof=copy.deepcopy(original)
+        self.proof['bounded_repair_first_bootstrap']={k:v for k,v in self.proof.items() if k.startswith(self.prefix+'_')}
+        with self.assertRaisesRegex(planner.PlanError,'ambiguous bootstrap'):self.verify()
+
+    def append_repair(self, *, cause='TERMINAL_CALLER_RECEIPT_COVERAGE',attempt=1,extra=False):
+        parent=self.git('rev-parse','origin/gpt-dispatch')
+        prior=self.window_receipt['consumption']['terminal_recovery_repairs']
+        old_cp=prior[-1]['main_checkpoint'] if prior else self.window_checkpoint
+        self.git('read-tree',old_cp);p='tools/skill_router.py'
+        exists=subprocess.run(['git','cat-file','-e',old_cp+':'+p],cwd=self.root,capture_output=True).returncode==0
+        # A new source path is legal only if its historical before object exists.
+        if not exists:p='tools/execution_planner.py'
+        self.save(p,'later terminal repair '+cause+' '+str(attempt)+'\n');self.git('add',p)
+        if extra:self.save('tools/foreign.py','foreign\n');self.git('add','tools/foreign.py')
+        cp=self.git('commit-tree',self.git('write-tree'),'-p',old_cp,'-m','later source repair')
+        paths=self.git('diff','--name-only',old_cp,cp).splitlines()
+        row={'root_cause':cause,'attempt':attempt,'expected_dispatch_head':parent,'main_checkpoint':cp,
+             'changed_main_paths':paths,'source_before_git_blobs':{q:self.git('rev-parse',old_cp+':'+q) for q in paths if q==p},
+             'source_after_git_blobs':{q:self.git('rev-parse',cp+':'+q) for q in paths if q==p}}
+        prior.append(row);self.git('read-tree',parent);self.save_json(self.window_path,self.window_receipt)
+        blob=self.git('hash-object','-w',self.window_path);self.state['bounded_repair_grant_blob']=blob
+        self.save_state();self.git('add','CENTRAL/CODEX_JOB_STATE.md',self.window_path)
+        self.git('commit','-m','append durable repair ledger');c=self.git('rev-parse','HEAD')
+        self.git('update-ref','refs/remotes/origin/gpt-dispatch',c);self.git('read-tree',cp)
+        self.proof.update(bounded_repair_grant_blob=blob,bounded_repair_terminal_recovery_commit=c)
+
+    def test_additive_window_repair_keeps_initial_consumption_and_rejects_retry_reset(self):
+        self.append_repair();self.assertEqual(self.paths,self.verify())
+        self.append_repair(attempt=2);self.assertEqual(self.paths,self.verify())
+        self.append_repair(attempt=1)
+        with self.assertRaisesRegex(planner.PlanError,'retry exhausted/invalid'):self.verify()
+
+    def test_window_rejects_outside_path(self):
+        self.append_repair(extra=True)
+        with self.assertRaisesRegex(planner.PlanError,'outside envelope'):self.verify()
+
+    def test_window_rejects_third_attempt_even_with_distinct_source_checkpoint(self):
+        self.append_repair(cause='TERMINAL_REPAIR_RECEIPT_PROJECTION',attempt=2)
+        self.assertEqual(self.paths,self.verify())
+        self.append_repair(cause='TERMINAL_REPAIR_RECEIPT_PROJECTION',attempt=3)
+        with self.assertRaisesRegex(planner.PlanError,'retry exhausted/invalid'):self.verify()
+
+    def test_window_recomputes_distinct_root_cause_budget_from_durable_rows(self):
+        for i in range(7):self.append_repair(cause='TERMINAL_CAUSE_'+str(i))
+        self.assertEqual(self.paths,self.verify())
+        self.append_repair(cause='TERMINAL_CAUSE_7')
+        with self.assertRaisesRegex(planner.PlanError,'distinct repair budget exhausted'):self.verify()
+
+    def test_prepare_ci_missing_sources_require_exact_consumed_HEAD_and_index(self):
+        self.git('update-ref','HEAD',self.window_checkpoint)
+        entries={p:('100644',self.git('rev-parse','HEAD:'+p)) for p in self.paths}
+        for p in self.paths:(self.root/p).unlink()
+        with self.assertRaises(planner.PlanError):self.verify()
+        with patch.object(planner,'_policy',return_value=planner._policy(ROOT)):
+            self.assertEqual(self.paths,planner._bounded_repair_scope(self.root,self.plan,self.proof,_recovery_entries=entries))
+            entries[sorted(self.paths)[0]]=('100644','f'*40)
+            with self.assertRaisesRegex(planner.PlanError,'HEAD/index identical'):
+                planner._bounded_repair_scope(self.root,self.plan,self.proof,_recovery_entries=entries)
+
+    def test_two_additive_receipts_are_not_task_substance(self):
+        b=self.binding;p='RESULTS/'+b['task_id']+'.json'
+        original={'task_id':b['task_id'],'status':'BLOCKED','terminal_evidence':p[:-5]+'.md',
+            'authorized_input_blob':b['input_blob'],'base_commit':b['base_commit'],'original_lock_commit':self.lock,
+            'science':{'unchanged':True}}
+        after={**copy.deepcopy(original),'terminal_repair_proof':{'actual':'transport'},'terminal_repair_review':{'actual':'review'}}
+        self.assertEqual(planner.ExecutionLedger._task_manifest_identity(p,json.dumps(original)),
+                         planner.ExecutionLedger._task_manifest_identity(p,json.dumps(after)))
+        after['science']['unchanged']=False
+        self.assertNotEqual(planner.ExecutionLedger._task_manifest_identity(p,json.dumps(original)),
+                            planner.ExecutionLedger._task_manifest_identity(p,json.dumps(after)))
+
+
+class TerminalRepairReceiptTests(unittest.TestCase):
+    """Receipt projection cannot overwrite substantive or sealed native evidence."""
+    git=BoundedRepairScopeTests.git
+    save=BoundedRepairScopeTests.save
+    save_json=BoundedRepairScopeTests.save_json
+    commit=BoundedRepairScopeTests.commit
+
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup);self.root=Path(self.temp.name)
+        self.git('init','-b','main');self.git('config','user.email','fixture@example.invalid')
+        self.git('config','user.name','receipt fixture');self.git('config','core.autocrlf','false')
+        self.plan=compile_units();b=self.plan['binding'];self.task=b['task_id'];self.paths=FirstBoundedRepairBootstrapTests.paths
+        self.lock='a'*40;self.identity={'task_id':self.task,'input_blob':b['input_blob'],
+            'base_commit':b['base_commit'],'original_lock_commit':self.lock}
+        outputs={'result':{'status':'PASS','unresolved_findings':0}}
+        self.plan['ledger']['units']['BLOCKER_TERMINAL_PATH_REVIEW']={'state':'DONE','outputs':outputs,
+            'output_fingerprint':planner.digest(outputs)};planner._seal(self.plan)
+        self.root_path='RESULTS/'+self.task+'.json';self.old_path='DATA/Download/'+self.task+'/old.json'
+        self.grant_path='DATA/Download/'+self.task+'/window.json'
+        self.original={'schema_version':3,'task_id':self.task,'status':'BLOCKED','authorized_input_blob':b['input_blob'],
+            'base_commit':b['base_commit'],'original_lock_commit':self.lock,'execution_plan':self.plan,
+            'terminal_evidence':'RESULTS/'+self.task+'.md','terminal_path_review':{'preserved':'sealed'}}
+        self.save_json(self.root_path,self.original)
+        for p in self.paths:self.save(p,'reviewed source\n')
+        for p in ('CENTRAL/ACTIVE_JOB_CONTRACT.json','CENTRAL/MAINLINE_AUTHORIZATION.json','CENTRAL/CURRENT_STATUS.md',
+                  'CENTRAL/ARCHITECTURE_REVIEW_STATE.json',self.original['terminal_evidence']):self.save(p,'preserved closure\n')
+        self.save_json(self.old_path,{'consumption':{'main_checkpoint':'b'*40}});self.checkpoint=self.commit('original closure')
+        boot={k:'c'*40 for k in ('grant_publication_commit','consumption_commit','checkpoint','grant_blob')}
+        old={'dispatch_lock_commit':self.lock,'bounded_repair_grant':self.old_path,
+             'bounded_repair_consumption_commit':self.checkpoint,'bounded_repair_grant_publication_commit':'d'*40,
+             'bounded_repair_grant_blob':'e'*40}
+        self.proof={'dispatch_lock_commit':self.lock,**{'first_bounded_repair_bootstrap_'+k:v for k,v in boot.items()},
+            'bounded_repair_grant':self.grant_path,'bounded_repair_previous_proof':old}
+        packaging={'observed_main_head':self.checkpoint,'task_id':self.task,
+            'current_input_blob':b['input_blob'],'running_main_base':b['base_commit'],'original_lock_commit':self.lock,
+            'terminal_packaging_after_repair':{'allowed_existing_plan_scope_paths':[self.root_path],
+                'allowed_receipt_fields':['terminal_repair_proof','terminal_repair_review'],
+                'original_terminal_path_review_must_remain_unchanged':True,'execution_plan_and_done_ledger_must_remain_unchanged':True,
+                'active_job_contract_rewrite_for_transport_forbidden':True},
+            'required_repair_lineage':{'first_bootstrap':{'grant_publication_commit':boot['grant_publication_commit'],
+                'consumption_commit':boot['consumption_commit'],'main_checkpoint':boot['checkpoint'],'consumed_grant_blob':boot['grant_blob']},
+                'historical_certificate':{'grant_publication_commit':old['bounded_repair_grant_publication_commit'],
+                    'consumption_commit':self.checkpoint,'main_checkpoint':'b'*40,'consumed_grant_blob':old['bounded_repair_grant_blob']}}}
+        self.save_json('DATA/Download/'+self.task+'/terminal-repair-lineage-review-packaging-authorization.json',packaging)
+        packaging_commit=self.commit('exact packaging authorization')
+        grant={k:packaging[k] for k in ('task_id','current_input_blob','running_main_base','original_lock_commit','observed_main_head')}
+        grant.update(terminal_recovery_umbrella={},expected_dispatch_head=packaging_commit)
+        self.save_json(self.grant_path,grant);pub=self.commit('window authorization')
+        self.proof['bounded_repair_grant_publication_commit']=pub
+        self.manifest={**copy.deepcopy(self.original),'terminal_repair_proof':{'schema':'TERMINAL_REPAIR_PROOF_V1',
+            **self.identity,'original_manifest_checkpoint':self.checkpoint,'proof':self.proof},
+            'terminal_repair_review':{'schema':'TERMINAL_REPAIR_REVIEW_V1',**self.identity,
+                'sealed_review_unit_id':'BLOCKER_TERMINAL_PATH_REVIEW','sealed_review_output_fingerprint':planner.digest(outputs),
+                'plan_sha256':self.plan['plan_sha256'],'proof_sha256':planner.digest(self.proof),'reviewed_main_sha':pub,
+                'native_runtime':{'source':'NATIVE_TURN_CONTEXT','model':'gpt-6.1-sol','reasoning':'xhigh',
+                    'turn_id':'native-review-turn','thread_id':'independent-child','parent_thread_id':b['executor_thread_id'],'agent_path':'/root/reviewer'},
+                'read_only':True,'result':'PASS','unresolved_findings':0,
+                'source_bindings':{p:{'hash_mode':'UTF8_LF','sha256':hashlib.sha256((self.root/p).read_bytes().replace(b'\r\n',b'\n')).hexdigest()} for p in self.paths}}}
+
+    def verify(self,metadata=None):
+        # Immutable consumed source-chain verification is independently exercised
+        # above with actual Git checkpoints; isolate receipt packaging here.
+        with patch.object(planner,'_bounded_repair_scope',return_value=self.paths):
+            return planner._terminal_repair_metadata(self.root,self.manifest,metadata or {},self.plan)
+
+    def test_additive_exact_receipts_merge_only_verified_proof(self):
+        self.assertEqual(self.proof,self.verify())
+
+    def test_review_recovers_exact_intermediate_parent_in_depth_one_clone(self):
+        self.save_json(self.root_path,{**self.original,'terminal_repair_proof':{'intermediate':1}})
+        self.commit('first receipt-only package')
+        self.save_json(self.root_path,self.manifest);self.commit('second receipt-only package')
+        source=self.root;clone=source.parent/(source.name+'-shallow')
+        self.addCleanup(lambda:__import__('shutil').rmtree(clone,ignore_errors=True))
+        subprocess.run(['git','clone','--depth=1',source.as_uri(),str(clone)],check=True,capture_output=True)
+        self.root=clone
+        self.assertEqual('true',self.git('rev-parse','--is-shallow-repository'))
+        self.assertEqual(self.proof,self.verify())
+
+    def test_missing_unknown_foreign_conflicting_proof_rejected(self):
+        original=copy.deepcopy(self.manifest)
+        self.manifest.pop('terminal_repair_review')
+        with self.assertRaisesRegex(planner.PlanError,'both BLOCKED'):self.verify()
+        self.manifest=copy.deepcopy(original);self.manifest['terminal_repair_proof']['proof']['forged_scope']='MODEL/**'
+        with self.assertRaisesRegex(planner.PlanError,'unknown proof'):self.verify()
+        self.manifest=copy.deepcopy(original);self.manifest['terminal_repair_proof']['input_blob']='f'*40
+        with self.assertRaisesRegex(planner.PlanError,'identity/schema'):self.verify()
+        self.manifest=copy.deepcopy(original)
+        with self.assertRaisesRegex(planner.PlanError,'conflicting'):self.verify({'dispatch_lock_commit':'f'*40})
+
+    def test_stale_foreign_non_native_or_unresolved_review_rejected(self):
+        original=copy.deepcopy(self.manifest)
+        for key,value in [('proof_sha256','f'*64),('sealed_review_output_fingerprint','f'*64),
+                          ('read_only',False),('unresolved_findings',1),('source_bindings',{})]:
+            with self.subTest(field=key):
+                self.manifest=copy.deepcopy(original);self.manifest['terminal_repair_review'][key]=value
+                with self.assertRaises(planner.PlanError):self.verify()
+        self.manifest=copy.deepcopy(original);self.manifest['terminal_repair_review']['native_runtime']['model']='foreign-model'
+        with self.assertRaisesRegex(planner.PlanError,'native'):self.verify()
+        self.manifest=copy.deepcopy(original);self.save('tools/execution_planner.py','changed after review\n')
+        with self.assertRaisesRegex(planner.PlanError,'physical source drift'):self.verify()
+
+    def test_original_review_ledger_and_lifecycle_cannot_be_overwritten(self):
+        original=copy.deepcopy(self.manifest)
+        for key in ('terminal_path_review','execution_plan'):
+            self.manifest=copy.deepcopy(original);self.manifest[key]={'replaced':'forged'}
+            with self.assertRaisesRegex(planner.PlanError,'sealed manifest/ledger'):self.verify()
+        self.manifest=copy.deepcopy(original);self.save('CENTRAL/ACTIVE_JOB_CONTRACT.json','transport proof here\n')
+        with self.assertRaisesRegex(planner.PlanError,'lifecycle/report drift'):self.verify()
+
+    def test_packaging_path_cannot_rewrite_architecture_lifecycle_substance(self):
+        self.save('CENTRAL/ARCHITECTURE_REVIEW_STATE.json','foreign lifecycle substance\n')
+        with self.assertRaisesRegex(planner.PlanError,'lifecycle/report drift'):self.verify()
+
+    def test_transient_lifecycle_rewrite_and_restore_does_not_erase_history(self):
+        p='CENTRAL/ARCHITECTURE_REVIEW_STATE.json';raw=(self.root/p).read_bytes()
+        self.save(p,'transient foreign lifecycle\n');self.commit('foreign lifecycle packaging')
+        (self.root/p).write_bytes(raw);self.commit('restore lifecycle packaging')
+        with self.assertRaisesRegex(planner.PlanError,'historical lifecycle/manifest substance drift'):self.verify()
+
+
 class HistoricalBlockedCertificateRecoveryTests(unittest.TestCase):
     """A sealed old task is independent of the successor acquired-base pointer."""
     git = BoundedRepairScopeTests.git

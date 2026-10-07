@@ -911,7 +911,7 @@ class ExecutionLedger:
                        ('authorized_input_blob','base_commit','original_lock_commit'))):
             return None
         receipt_fields = {'execution_plan','execution_plan_role','current_execution_plan_reference',
-                          'skill_completion','plan_acceptance'}
+                          'skill_completion','plan_acceptance','terminal_repair_proof','terminal_repair_review'}
         substance = {k:v for k,v in package.items() if k not in receipt_fields}
         return {'hash_mode':'TASK_MANIFEST_V1','task_id':task_id,'sha256':digest(substance)}
 
@@ -2473,12 +2473,251 @@ def _first_bounded_repair_bootstrap(root, plan, proof):
         raise PlanError('first repair bootstrap proof unavailable/invalid: '+str(error)) from error
 
 
-def _bounded_repair_scope(root, plan, proof, *, text_bindings=None):
+class _VerifiedRepairSuccessor:
+    """Internal physical projection built only after exact consumed lineage checks."""
+    def __init__(self, before, after, recovery_entries=None):
+        self.before, self.after = before, after
+        self.recovery_entries=recovery_entries
+
+    def source(self, relative, historical):
+        if relative not in self.after: return historical
+        if self.before.get(relative) != historical:
+            raise PlanError('terminal recovery historical/source boundary mismatch')
+        return self.after[relative]
+
+    def missing(self, root, relative):
+        target=Path(root)/relative
+        if self.recovery_entries is None or target.exists() or target.is_symlink():return False
+        expected=self.after.get(relative);entry=self.recovery_entries.get(relative)
+        if (not expected or entry not in {('100644',expected),('100755',expected)}
+                or _git(root,'rev-parse','HEAD:'+relative)!=expected
+                or _git(root,'rev-parse',':'+relative)!=expected
+                or any(p.is_symlink() for p in target.parents if p==Path(root) or p.is_relative_to(Path(root)))):
+            raise PlanError('terminal recovery missing source is not HEAD/index identical')
+        return True
+
+
+def _terminal_recovery_umbrella_scope(root, plan, proof, *, recovery_entries=None):
+    """One consumed terminal-only window; no science, policy or new lock authority."""
+    from tools.job_controller import _decision_json
+    root=Path(root); b=plan['binding']; sp='CENTRAL/CODEX_JOB_STATE.md'; ip='CENTRAL/CODEX_INPUT.md'
+    def commit(c):
+        if not re.fullmatch('[a-f0-9]{40}',c or ''):raise PlanError('terminal recovery exact commit missing')
+        if subprocess.run(['git','cat-file','-e',c+'^{commit}'],cwd=root,capture_output=True).returncode:
+            subprocess.run(['git','fetch','--no-tags','--depth=2','origin',c],cwd=root,check=True,capture_output=True)
+        return c
+    def parents(c):return re.findall(r'^parent ([a-f0-9]{40})$',_git(root,'cat-file','-p',commit(c)).split('\n\n',1)[0],re.M)
+    def obj(c,p):return _decision_json(_git(root,'show',commit(c)+':'+p))
+    def blob(c,p):return _git(root,'rev-parse',commit(c)+':'+p)
+    def state(c):return skill_router._parse_metadata(_git(root,'show',commit(c)+':'+sp))
+    def delta(a,c):return set(_git(root,'diff','--name-only',commit(a),commit(c)).splitlines())
+    def chain(tip,anchor):
+        seen=set()
+        while tip!=anchor:
+            if tip in seen or tip==proof.get('dispatch_lock_commit'):raise PlanError('terminal recovery publication not durable/ancestral')
+            seen.add(tip);ps=parents(tip)
+            if len(ps)!=1:raise PlanError('terminal recovery non-single-parent lineage')
+            yield tip,ps[0];tip=ps[0]
+    def owned(c, *, active=False):
+        s=state(c)
+        expected={'task_id':b['task_id'],'running_input_blob':b['input_blob'],'running_main_base':b['base_commit'],
+            'executor_thread_id':b['executor_thread_id'],'execution_checkout':b['execution_checkout'],
+            'target_repo':b['target_repo'],'mainline_job':b['mainline_job'],'status':'RUNNING'}
+        if any(s.get(k)!=v for k,v in expected.items()) or blob(c,ip)!=b['input_blob']:
+            raise PlanError('terminal recovery control identity mismatch')
+        if active and s.get('executor_status')!='ACTIVE':raise PlanError('terminal recovery consumption not ACTIVE')
+        path='TEMPORARY/'+b['task_id']+'/execution-plan.json'
+        if (s.get('execution_plan_path')!=path or s.get('execution_plan_version')!=str(plan['version'])
+                or s.get('execution_plan_sha256')!=plan['plan_sha256'] or blob(c,path)!=s.get('execution_plan_blob')
+                or obj(c,path)!=plan):raise PlanError('terminal recovery frozen plan/ledger mismatch')
+        return s
+    publication=commit(proof.get('bounded_repair_grant_publication_commit'))
+    path=proof.get('bounded_repair_grant');path_guard(path)
+    if not path.startswith('DATA/Download/'+b['task_id']+'/') or not path.endswith('.json'):
+        raise PlanError('terminal recovery grant owner mismatch')
+    grant=obj(publication,path);auth=blob(publication,path);window=grant.get('terminal_recovery_umbrella',{})
+    initial_paths={'tools/execution_planner.py','tests/test_execution_planner.py'}
+    source_ceiling=initial_paths|{'tools/skill_router.py','tests/test_workflow_skill_integration_v2.py',
+        'tools/job_controller.py','tools/finalize_dispatch.ps1','tools/ack_dispatch.ps1','tools/execution_readiness.py',
+        'tools/retry_guard.py','tests/test_terminal_workflow_reliability.py','tests/test_remote_governance_verification.py',
+        'tests/test_dispatch_running_lock.py','tests/test_gpt_dispatch_write_scope.py','tests/test_dispatch_content_compliance.py'}
+    packaging={'RESULTS/'+b['task_id']+s for s in ('.json','.md')}|{'CENTRAL/CURRENT_STATUS.md','CENTRAL/ARCHITECTURE_REVIEW_STATE.json'}
+    continuation=grant.get('continuation',{})
+    if (grant.get('schema_version')!=1 or grant.get('kind')!='USER_EXPLICIT_SAME_LOCK_BOUNDED_REPAIR'
+            or grant.get('user_authority',{}).get('source')!='DIRECT_USER_MESSAGE'
+            or not grant['user_authority'].get('original_user_message')
+            or grant.get('preserve_status')!='RUNNING' or grant.get('preserve_task_id') is not True
+            or grant.get('preserve_research_intent') is not True
+            or grant.get('original_lock_commit')!=proof.get('dispatch_lock_commit')
+            or grant.get('authorization_id')!=proof.get('bounded_repair_authorization_id')
+            or auth!=proof.get('bounded_repair_original_authorization_blob')
+            or grant.get('one_time_bounded_repair',{}).get('authorized') is not True
+            or type(grant['one_time_bounded_repair'].get('max_consumptions')) is not int
+            or grant['one_time_bounded_repair']['max_consumptions']!=1
+            or grant['one_time_bounded_repair'].get('allowed_main_paths')!=sorted(initial_paths)
+            or set(grant['user_authority'].get('approved_paths',[]))!=initial_paths
+            or any(continuation.get(k) is not True for k in ('same_task','same_lock','same_writer','no_second_preflight',
+                'no_retry_reset','preserve_original_intent_and_history','terminalization_only','science_execution_forbidden',
+                'no_additional_user_go_for_umbrella_repairs'))):raise PlanError('terminal recovery original authorization mismatch')
+    for field,key in [('task_id','task_id'),('current_input_blob','input_blob'),('running_main_base','base_commit'),
+            ('executor_thread_id','executor_thread_id'),('execution_checkout','execution_checkout'),
+            ('target_repo','target_repo'),('preserve_job','mainline_job')]:
+        if grant.get(field)!=b[key]:raise PlanError('terminal recovery foreign '+field)
+    sources=window.get('allowed_main_paths',[]);package_paths=window.get('allowed_packaging_paths',[])
+    if (window.get('schema')!='TERMINAL_RECOVERY_UMBRELLA_V1' or window.get('active_after_initial_consumption') is not True
+            or window.get('terminal_status_target')!='BLOCKED' or type(window.get('max_distinct_repairs')) is not int
+            or not 1<=window['max_distinct_repairs']<=8 or type(window.get('max_attempts_per_root_cause')) is not int
+            or not 1<=window['max_attempts_per_root_cause']<=2 or len(sources)!=len(set(sources))
+            or not initial_paths<=set(sources)<=source_ceiling or len(package_paths)!=len(set(package_paths))
+            or set(package_paths)!=packaging
+            or set(window.get('forbidden_classes',[]))!={'SCIENCE','RESEARCH_AUTHORITY','JOB_TRANSITION','MODEL_OR_BASELINE',
+                'DATA_SEMANTICS','2026','FREEZE','PRODUCTION','POLICY_OR_WORKFLOW_CHANGE'}
+            or window.get('continue_until')!=['EXACT_MAIN_CI_PASS','MATCHING_BLOCKED_ACK','TRANSPORT_RETIRED']
+            or window.get('stop_if')!=['PATH_OUTSIDE_ENVELOPE','RESERVED_DECISION','ROOT_CAUSE_RETRY_EXHAUSTED','INTEGRITY_CONFLICT']):
+        raise PlanError('terminal recovery bounded window invalid')
+    pending=commit(grant.get('expected_dispatch_head'));published=owned(publication)
+    if (parents(publication)!=[pending] or delta(pending,publication)!={sp,path}
+            or published.get('bounded_repair_grant')!=path or published.get('bounded_repair_grant_blob')!=auth
+            or published.get('bounded_repair_original_authorization_blob')!=auth
+            or published.get('bounded_repair_grant_consumed')!='false'
+            or published.get('bounded_repair_authorization_id')!=grant['authorization_id']):
+        raise PlanError('terminal recovery coordinator publication mismatch')
+    owned(pending);observed=commit(grant.get('observed_main_head'))
+    expected=grant.get('expected_path_identities',{})
+    if set(expected)!=initial_paths:raise PlanError('terminal recovery original source pins missing')
+    for p,pin in expected.items():
+        raw=subprocess.check_output(['git','cat-file','blob',blob(observed,p)],cwd=root)
+        if pin!={'git_blob':blob(observed,p),'sha256_git_bytes':hashlib.sha256(raw).hexdigest()}:
+            raise PlanError('terminal recovery original source pins drift')
+    initial=commit(proof.get('bounded_repair_consumption_commit'));initial_receipt=obj(initial,path)
+    record=initial_receipt.get('consumption',{});parent=commit(record.get('expected_dispatch_head'))
+    if ({k:v for k,v in initial_receipt.items() if k!='consumption'}!=grant or type(record.get('count')) is not int
+            or record['count']!=1 or record.get('original_authorization_blob')!=auth
+            or parents(initial)!=[parent] or delta(parent,initial)!={sp,path}
+            or record.get('terminal_recovery_repairs')!=[]):raise PlanError('terminal recovery one-use consumption mismatch')
+    before=owned(parent,active=True);after=owned(initial,active=True)
+    activity={'executor_status','executor_note','executor_checkpoint'}
+    for c,p in chain(parent,publication):
+        if delta(p,c)!={sp} or {k:v for k,v in owned(c).items() if k not in activity}!={k:v for k,v in published.items() if k not in activity}:
+            raise PlanError('terminal recovery intervening control authority')
+        if blob(c,path)!=auth:raise PlanError('terminal recovery original grant rewritten')
+    prior=grant.get('prior_consumed_repair',{});old_proof=proof.get('bounded_repair_previous_proof')
+    if not isinstance(old_proof,dict) or 'bounded_repair_previous_proof' in old_proof:
+        raise PlanError('terminal recovery exact previous proof missing')
+    def bootstrap_projection(value):
+        flat={k:v for k,v in value.items() if k.startswith('first_bounded_repair_bootstrap_')}
+        nested=value.get('bounded_repair_first_bootstrap')
+        if nested is not None and (flat or not isinstance(nested,dict)):
+            raise PlanError('terminal recovery ambiguous bootstrap projection')
+        return nested if nested is not None else flat
+    if (bootstrap_projection(proof)!=bootstrap_projection(old_proof)
+            or proof.get('bounded_repair_grant_consumed')!='true'):
+        raise PlanError('terminal recovery bootstrap/consumed projection differs from verified prior proof')
+    previous_path=prior.get('grant_path');path_guard(previous_path)
+    if (prior.get('count')!=1 or prior.get('preserve_original_authorization_and_consumption_unchanged') is not True
+            or prior.get('main_checkpoint')!=observed or old_proof.get('bounded_repair_grant')!=previous_path
+            or old_proof.get('bounded_repair_grant_blob')!=prior.get('consumed_grant_blob')
+            or old_proof.get('bounded_repair_original_authorization_blob')!=prior.get('original_authorization_blob')
+            or old_proof.get('bounded_repair_grant_publication_commit')!=proof.get('bounded_repair_prior_authorization_commit')
+            or blob(publication,previous_path)!=prior.get('consumed_grant_blob')
+            or blob(initial,previous_path)!=prior.get('consumed_grant_blob')):
+        raise PlanError('terminal recovery immutable prior receipt mismatch')
+    updates={'bounded_repair_grant_blob','bounded_repair_grant_consumed','bounded_repair_grant_publication_commit',
+        'previous_bounded_repair_grant_blob','previous_bounded_repair_grant_consumed'}
+    if ({k:v for k,v in before.items() if k not in updates}!={k:v for k,v in after.items() if k not in updates}
+            or before.get('bounded_repair_grant_consumed')!='false' or blob(parent,path)!=auth
+            or after.get('bounded_repair_grant_consumed')!='true' or after.get('bounded_repair_grant_blob')!=blob(initial,path)
+            or after.get('bounded_repair_grant_publication_commit')!=publication
+            or after.get('previous_bounded_repair_grant_blob')!=prior['consumed_grant_blob']
+            or after.get('previous_bounded_repair_grant_consumed')!='true'):
+        raise PlanError('terminal recovery exact consumption state mismatch')
+    latest=commit(proof.get('bounded_repair_terminal_recovery_commit',initial));receipt=obj(latest,path)
+    if blob(latest,path)!=proof.get('bounded_repair_grant_blob') or {k:v for k,v in receipt.items() if k!='consumption'}!=grant:
+        raise PlanError('terminal recovery current receipt reference mismatch')
+    current=receipt.get('consumption',{});repairs=current.get('terminal_recovery_repairs')
+    # The original initial source checkpoint/count may never be reset.
+    if not isinstance(repairs,list) or {k:v for k,v in current.items() if k!='terminal_recovery_repairs'}!={k:v for k,v in record.items() if k!='terminal_recovery_repairs'}:
+        raise PlanError('terminal recovery initial consumption rewritten')
+    source_after={};source_before={p:blob(observed,p) for p in initial_paths};causes={}
+    def source_record(row, prior_checkpoint, *, first=False):
+        cause=row.get('root_cause');attempt=row.get('attempt')
+        if (not re.fullmatch('[A-Z][A-Z0-9_]{0,119}',cause or '') or type(attempt) is not int
+                or attempt!=causes.get(cause,0)+1 or attempt>window['max_attempts_per_root_cause']):
+            raise PlanError('terminal recovery root cause retry exhausted/invalid')
+        causes[cause]=attempt
+        if len(causes)>window['max_distinct_repairs']:raise PlanError('terminal recovery distinct repair budget exhausted')
+        cp=commit(row.get('main_checkpoint'));ps=parents(cp)
+        if len(ps)!=1:raise PlanError('terminal recovery source checkpoint has merged/root parent')
+        start=ps[0];changes=row.get('changed_main_paths',[])
+        if not isinstance(changes,list) or len(changes)!=len(set(changes)) or set(changes)!=delta(start,cp):
+            raise PlanError('terminal recovery source delta receipt mismatch')
+        protected=set(changes)-packaging
+        if (not protected or protected-set(sources) or set(changes)-set(sources)-packaging
+                or (first and (start!=observed or set(changes)!=initial_paths))):
+            raise PlanError('terminal recovery path outside envelope')
+        for c,p in chain(start,prior_checkpoint):
+            if delta(p,c)-packaging:raise PlanError('terminal recovery intervening unreceipted source')
+        old=row.get('source_before_git_blobs',{});new=row.get('source_after_git_blobs',{})
+        if set(old)!=protected or set(new)!=protected:raise PlanError('terminal recovery source proof incomplete')
+        for p in protected:
+            if old[p]!=blob(start,p) or new[p]!=blob(cp,p) or (p in source_after and old[p]!=source_after[p]):
+                raise PlanError('terminal recovery source chain discontinuity')
+            source_after[p]=new[p]
+        return cp
+    checkpoint=source_record(record,observed,first=True)
+    seen_records=[]
+    for c,p in reversed(list(chain(latest,initial))):
+        prev=obj(p,path);now=obj(c,path);cs=owned(c,active=True);ps=owned(p)
+        if delta(p,c)=={sp}:
+            if now!=prev or {k:v for k,v in cs.items() if k not in activity}!={k:v for k,v in ps.items() if k not in activity}:
+                raise PlanError('terminal recovery activity rewrote receipt/authority')
+            continue
+        prev_rows=prev.get('consumption',{}).get('terminal_recovery_repairs',[]);rows=now.get('consumption',{}).get('terminal_recovery_repairs',[])
+        if (delta(p,c)!={sp,path} or {k:v for k,v in now.items() if k!='consumption'}!=grant
+                or {k:v for k,v in now.get('consumption',{}).items() if k!='terminal_recovery_repairs'}!={k:v for k,v in record.items() if k!='terminal_recovery_repairs'}
+                or len(rows)!=len(prev_rows)+1 or rows[:-1]!=prev_rows or prev_rows!=seen_records
+                or {k:v for k,v in cs.items() if k!='bounded_repair_grant_blob'}!={k:v for k,v in ps.items() if k!='bounded_repair_grant_blob'}
+                or cs.get('bounded_repair_grant_blob')!=blob(c,path) or rows[-1].get('expected_dispatch_head')!=p
+                or blob(c,previous_path)!=prior['consumed_grant_blob']):raise PlanError('terminal recovery additive control ledger mismatch')
+        checkpoint=source_record(rows[-1],checkpoint);seen_records=rows
+    if repairs!=seen_records:raise PlanError('terminal recovery omitted durable repair records')
+    # Verify old first-repair rules with only the fully-proved source successor.
+    successor=_VerifiedRepairSuccessor(source_before,source_after,recovery_entries)
+    prior_paths=_bounded_repair_scope(root,plan,old_proof,_verified_successor=successor)
+    for p,expected_blob in source_after.items():
+        target=root/path_guard(p)
+        if successor.missing(root,p):continue
+        if (not target.is_file() or any(q.is_symlink() for q in (target,*target.parents) if q==root or q.is_relative_to(root))
+                or _git(root,'hash-object','--path='+p,p)!=expected_blob
+                or _git(root,'rev-parse',':'+p)!=expected_blob):raise PlanError('terminal recovery physical/index source drift')
+        raw=subprocess.check_output(['git','cat-file','blob',expected_blob],cwd=root)
+        if target.read_bytes().replace(b'\r\n',b'\n')!=raw.replace(b'\r\n',b'\n'):
+            raise PlanError('terminal recovery transformed physical source drift')
+    if subprocess.run(['git','rev-parse','--verify','origin/gpt-dispatch'],cwd=root,capture_output=True).returncode:
+        subprocess.run(['git','fetch','--no-tags','--depth=2','origin','gpt-dispatch'],cwd=root,check=True,capture_output=True)
+    list(chain(_git(root,'rev-parse','origin/gpt-dispatch'),latest))
+    return prior_paths|set(source_after)
+
+
+def _bounded_repair_scope(root, plan, proof, *, text_bindings=None, _verified_successor=None, _recovery_entries=None):
     """Consume existing exact authorization/consumption refs, never widen intent.
 
     These repair bytes belong to their pinned one-use checkpoints. Ordinary
     units, dynamic branches, terminal predicates and policy scopes stay intact.
     """
+    publication=proof.get('bounded_repair_grant_publication_commit')
+    if publication and re.fullmatch('[a-f0-9]{40}',publication):
+        path=proof.get('bounded_repair_grant')
+        if path:
+            path_guard(path)
+            try:
+                grant=json.loads(_git(root,'show',publication+':'+path))
+            except subprocess.CalledProcessError:
+                subprocess.run(['git','fetch','--no-tags','--depth=2','origin',publication],cwd=root,check=True,capture_output=True)
+                grant=json.loads(_git(root,'show',publication+':'+path))
+            if 'terminal_recovery_umbrella' in grant:
+                if _verified_successor is not None:raise PlanError('terminal recovery nested successor window')
+                return _terminal_recovery_umbrella_scope(root,plan,proof,recovery_entries=_recovery_entries)
     bootstrap = _first_bounded_repair_bootstrap(root, plan, proof)
     publication = proof.get('bounded_repair_grant_publication_commit')
     if not publication:
@@ -2593,9 +2832,13 @@ def _bounded_repair_scope(root, plan, proof, *, text_bindings=None):
         protected = changed - implicit
         for relative in protected:
             target = root / relative
-            if target.is_symlink() or not target.is_file():
+            missing=bool(_verified_successor and _verified_successor.missing(root,relative))
+            if target.is_symlink() or not target.is_file() and not missing:
                 raise PlanError('bounded repair protected path missing/redirected')
             expected_blob = _git(root, 'rev-parse', checkpoint + ':' + relative)
+            if _verified_successor is not None:
+                if not isinstance(_verified_successor,_VerifiedRepairSuccessor):raise PlanError('unverified repair source successor')
+                expected_blob=_verified_successor.source(relative,expected_blob)
             if relative in (replacements or {}):
                 if _git(root, 'rev-parse', replacement_base + ':' + relative) != expected_blob:
                     raise PlanError('bounded repair replacement before-source drift: ' + relative)
@@ -2608,7 +2851,7 @@ def _bounded_repair_scope(root, plan, proof, *, text_bindings=None):
                 if _git(root,'rev-parse',terminal_base+':'+relative) != expected_blob:
                     raise PlanError('terminal reference replacement before-source drift: ' + relative)
                 expected_blob = terminal_replacements[relative]
-            if _git(root, 'hash-object', '--path=' + relative, relative) != expected_blob:
+            if not missing and _git(root, 'hash-object', '--path=' + relative, relative) != expected_blob:
                 raise PlanError('bounded repair protected bytes drift: ' + relative)
         return protected
 
@@ -2735,10 +2978,13 @@ def _bounded_repair_scope(root, plan, proof, *, text_bindings=None):
                 raise PlanError('first bounded repair foreign/intervening control authority')
             head = parents[0]
         for relative in authorized:
+            expected_blob=record['source_after_git_blobs'][relative]
+            if _verified_successor is not None:expected_blob=_verified_successor.source(relative,expected_blob)
             if (record['source_before_git_blobs'][relative] != _git(root,'rev-parse',expected_parent+':'+relative)
                     or record['source_after_git_blobs'][relative] != _git(root,'rev-parse',record['main_checkpoint']+':'+relative)
-                    or (Path(root)/relative).is_symlink() or not (Path(root)/relative).is_file()
-                    or _git(root,'hash-object','--path='+relative,relative) != record['source_after_git_blobs'][relative]):
+                    or (Path(root)/relative).is_symlink()
+                    or not (_verified_successor and _verified_successor.missing(root,relative)) and
+                        (not (Path(root)/relative).is_file() or _git(root,'hash-object','--path='+relative,relative) != expected_blob)):
                 raise PlanError('first bounded repair before/after source drift')
         result = consumed(original,receipt,authorized,original_blob,checkpoint_parent=expected_parent) | bootstrap.get('paths',set())
         head = _git(root,'rev-parse','origin/gpt-dispatch'); seen = set()
@@ -3885,10 +4131,157 @@ def verify_user_pause_blocked(root, manifest, metadata=None, plan=None):
         raise PlanError('user pause proof unavailable/invalid: '+str(error)) from error
 
 
-def _verify_package_structure(root, manifest, metadata):
+def _terminal_repair_metadata(root, manifest, metadata, plan, *, recovery_entries=None):
+    """Merge two additive terminal receipts after their immutable Git proof passes."""
+    fields={'terminal_repair_proof','terminal_repair_review'}
+    if not fields.intersection(manifest):return metadata
+    if not fields<=set(manifest) or manifest.get('status')!='BLOCKED':
+        raise PlanError('terminal repair requires both BLOCKED receipts')
+    from tools.job_controller import _decision_json
+    root=Path(root);b=plan['binding'];receipt=manifest['terminal_repair_proof'];review=manifest['terminal_repair_review']
+    def exact(c):
+        if not re.fullmatch('[a-f0-9]{40}',c or ''):raise PlanError('terminal repair exact receipt commit missing')
+        if subprocess.run(['git','cat-file','-e',c+'^{commit}'],cwd=root,capture_output=True).returncode:
+            subprocess.run(['git','fetch','--no-tags','--depth=2','origin',c],cwd=root,check=True,capture_output=True)
+        return c
+    def at(c,p):
+        exact(c)
+        return _decision_json(_git(root,'show',c+':'+p))
+    identity={'task_id':b['task_id'],'input_blob':b['input_blob'],'base_commit':b['base_commit'],
+              'original_lock_commit':manifest.get('original_lock_commit')}
+    if (not isinstance(receipt,dict) or set(receipt)!={'schema',*identity,'original_manifest_checkpoint','proof'}
+            or receipt.get('schema')!='TERMINAL_REPAIR_PROOF_V1' or any(receipt.get(k)!=v for k,v in identity.items())
+            or not re.fullmatch('[a-f0-9]{40}',identity['original_lock_commit'] or '')):
+        raise PlanError('terminal repair receipt identity/schema mismatch')
+    bootstrap={'first_bounded_repair_bootstrap_'+k for k in ('grant','authorization_id','grant_blob',
+        'original_authorization_blob','grant_consumed','observed_main_head','pending_dispatch_head',
+        'grant_publication_commit','checkpoint','consumption_parent','consumption_commit')}
+    keys={'dispatch_lock_commit'}
+    keys|={'bounded_repair_'+k for k in ('grant','authorization_id','grant_blob','original_authorization_blob',
+        'grant_consumed','grant_publication_commit','consumption_commit','prior_authorization_commit',
+        'previous_proof','terminal_recovery_commit','first_bootstrap')}
+    def valid_proof(value, *, previous=False):
+        if not isinstance(value,dict) or set(value)-keys-bootstrap:
+            raise PlanError('terminal repair unknown proof key')
+        if value.get('dispatch_lock_commit')!=identity['original_lock_commit']:
+            raise PlanError('terminal repair foreign original lock')
+        nested=value.get('bounded_repair_first_bootstrap')
+        if nested is not None and (not isinstance(nested,dict) or set(nested)-bootstrap):
+            raise PlanError('terminal repair unknown bootstrap key')
+        old=value.get('bounded_repair_previous_proof')
+        if old is not None:
+            if previous:raise PlanError('terminal repair nested previous proof')
+            valid_proof(old,previous=True)
+    proof=receipt['proof'];valid_proof(proof)
+    if any(k in metadata and metadata[k]!=v for k,v in proof.items()):
+        raise PlanError('terminal repair conflicting metadata proof')
+    publication=proof.get('bounded_repair_grant_publication_commit');path=path_guard(proof.get('bounded_repair_grant'))
+    grant=at(publication,path);checkpoint=receipt['original_manifest_checkpoint']
+    if (checkpoint!=grant.get('observed_main_head') or 'terminal_recovery_umbrella' not in grant
+            or any(grant.get(k)!=v for k,v in {'task_id':b['task_id'],'current_input_blob':b['input_blob'],
+                'running_main_base':b['base_commit'],'original_lock_commit':identity['original_lock_commit']}.items())):
+        raise PlanError('terminal repair original checkpoint/grant mismatch')
+    packaging_path='DATA/Download/'+b['task_id']+'/terminal-repair-lineage-review-packaging-authorization.json'
+    packaging=at(grant['expected_dispatch_head'],packaging_path)
+    original_path='RESULTS/'+b['task_id']+'.json'
+    original=at(checkpoint,original_path)
+    if (packaging.get('observed_main_head')!=checkpoint
+            or any(packaging.get(k)!=grant.get(k) for k in ('task_id','current_input_blob','running_main_base',
+                'original_lock_commit','executor_thread_id','execution_checkout','target_repo','preserve_job'))
+            or packaging.get('terminal_packaging_after_repair')!={'allowed_existing_plan_scope_paths':[original_path],
+                'allowed_receipt_fields':['terminal_repair_proof','terminal_repair_review'],
+                'original_terminal_path_review_must_remain_unchanged':True,
+                'execution_plan_and_done_ledger_must_remain_unchanged':True,
+                'active_job_contract_rewrite_for_transport_forbidden':True}
+            or {k:v for k,v in manifest.items() if k not in fields}!=original
+            or original.get('execution_plan')!=plan):
+        raise PlanError('terminal repair changed sealed manifest/ledger or packaging authority')
+    # Lifecycle truth and the report are the original closure package, never proof transport.
+    originals={}
+    for p in ('CENTRAL/ACTIVE_JOB_CONTRACT.json','CENTRAL/MAINLINE_AUTHORIZATION.json',
+              'CENTRAL/CURRENT_STATUS.md','CENTRAL/ARCHITECTURE_REVIEW_STATE.json',original['terminal_evidence']):
+        raw=subprocess.check_output(['git','show',checkpoint+':'+p],cwd=root);originals[p]=raw.replace(b'\r\n',b'\n')
+        physical=root/path_guard(p)
+        if not physical.is_file() or physical.is_symlink() or physical.read_bytes().replace(b'\r\n',b'\n')!=raw.replace(b'\r\n',b'\n'):
+            raise PlanError('terminal repair original lifecycle/report drift: '+p)
+    tip=_git(root,'rev-parse','HEAD');seen=set()
+    while tip!=checkpoint:
+        if tip in seen:raise PlanError('terminal repair original main checkpoint not ancestor')
+        seen.add(tip);exact(tip)
+        value=at(tip,original_path)
+        if ({k:v for k,v in value.items() if k not in fields}!=original
+                or any(subprocess.check_output(['git','show',tip+':'+p],cwd=root).replace(b'\r\n',b'\n')!=raw for p,raw in originals.items())):
+            raise PlanError('terminal repair historical lifecycle/manifest substance drift')
+        parents=re.findall(r'^parent ([a-f0-9]{40})$',_git(root,'cat-file','-p',tip).split('\n\n',1)[0],re.M)
+        if len(parents)!=1:raise PlanError('terminal repair original main lineage merged/root')
+        tip=parents[0]
+    merged={**metadata,**proof};scope=_bounded_repair_scope(root,plan,merged,_recovery_entries=recovery_entries)
+    old=proof['bounded_repair_previous_proof'];old_receipt=at(old['bounded_repair_consumption_commit'],old['bounded_repair_grant'])
+    lineage=packaging.get('required_repair_lineage',{})
+    boot=proof.get('bounded_repair_first_bootstrap',proof)
+    if (lineage.get('first_bootstrap')!={'grant_publication_commit':boot['first_bounded_repair_bootstrap_grant_publication_commit'],
+            'consumption_commit':boot['first_bounded_repair_bootstrap_consumption_commit'],
+            'main_checkpoint':boot['first_bounded_repair_bootstrap_checkpoint'],
+            'consumed_grant_blob':boot['first_bounded_repair_bootstrap_grant_blob']}
+            or lineage.get('historical_certificate')!={'grant_publication_commit':old['bounded_repair_grant_publication_commit'],
+                'consumption_commit':old['bounded_repair_consumption_commit'],
+                'main_checkpoint':old_receipt['consumption']['main_checkpoint'],'consumed_grant_blob':old['bounded_repair_grant_blob']}):
+        raise PlanError('terminal repair historical lineage differs from packaging authority')
+    sealed=plan['ledger']['units'].get('BLOCKER_TERMINAL_PATH_REVIEW',{})
+    expected_review={'schema','task_id','input_blob','base_commit','original_lock_commit','sealed_review_unit_id',
+        'sealed_review_output_fingerprint','plan_sha256','proof_sha256','reviewed_main_sha','native_runtime',
+        'read_only','result','unresolved_findings','source_bindings'}
+    if (not isinstance(review,dict) or set(review)!=expected_review or review.get('schema')!='TERMINAL_REPAIR_REVIEW_V1'
+            or any(review.get(k)!=v for k,v in identity.items())
+            or review.get('sealed_review_unit_id')!='BLOCKER_TERMINAL_PATH_REVIEW' or sealed.get('state')!='DONE'
+            or sealed.get('output_fingerprint')!=digest(sealed.get('outputs'))
+            or review.get('sealed_review_output_fingerprint')!=sealed.get('output_fingerprint')
+            or review.get('plan_sha256')!=plan['plan_sha256'] or review.get('proof_sha256')!=digest(proof)
+            or review.get('read_only') is not True or review.get('result')!='PASS'
+            or type(review.get('unresolved_findings')) is not int or review['unresolved_findings']!=0):
+        raise PlanError('terminal repair additive review identity/result mismatch')
+    native=review['native_runtime']
+    if (not isinstance(native,dict) or native.get('source')!='NATIVE_TURN_CONTEXT'
+            or (native.get('model'),native.get('reasoning'))!=('gpt-6.1-sol','xhigh')
+            or not native.get('turn_id') or not native.get('thread_id') or native['thread_id']==b['executor_thread_id']
+            or native.get('parent_thread_id')!=b['executor_thread_id'] or not native.get('agent_path')):
+        raise PlanError('terminal repair independent native review missing')
+    reviewed=review['reviewed_main_sha']
+    if not re.fullmatch('[a-f0-9]{40}',reviewed or ''):raise PlanError('terminal repair reviewed SHA missing')
+    tip=_git(root,'rev-parse','HEAD');seen=set()
+    while tip!=reviewed:
+        if tip in seen:raise PlanError('terminal repair reviewed SHA not ancestor')
+        seen.add(tip);exact(tip)
+        parents=re.findall(r'^parent ([a-f0-9]{40})$',_git(root,'cat-file','-p',tip).split('\n\n',1)[0],re.M)
+        if len(parents)!=1 or set(_git(root,'diff','--name-only',exact(parents[0]),tip).splitlines())-{original_path,'CENTRAL/ARCHITECTURE_REVIEW_STATE.json'}:
+            raise PlanError('terminal repair stale review/source mutation')
+        tip=parents[0]
+    bindings=review['source_bindings']
+    if not isinstance(bindings,dict) or set(bindings)!=scope:raise PlanError('terminal repair review source coverage mismatch')
+    for p,pin in bindings.items():
+        raw=subprocess.check_output(['git','show',reviewed+':'+path_guard(p)],cwd=root)
+        if pin!={'hash_mode':'UTF8_LF','sha256':hashlib.sha256(raw.replace(b'\r\n',b'\n')).hexdigest()}:
+            raise PlanError('terminal repair stale/forged source review')
+        source=root/p
+        if not source.exists() and recovery_entries is not None:
+            expected=_git(root,'rev-parse',reviewed+':'+p)
+            if recovery_entries.get(p) not in {('100644',expected),('100755',expected)} or _git(root,'rev-parse','HEAD:'+p)!=expected:
+                raise PlanError('terminal repair recovery review is not HEAD/index identical')
+            continue
+        if source.read_bytes().replace(b'\r\n',b'\n')!=raw.replace(b'\r\n',b'\n'):
+            raise PlanError('terminal repair reviewed physical source drift')
+    return merged
+
+
+def _verify_package_structure(root, manifest, metadata, *, recovery_entries=None):
     """Shared authority/source/scope checks; no material or terminal PASS verdict."""
     metadata = {**metadata, 'input_blob': metadata.get('input_blob') or manifest['authorized_input_blob']}
     plan = resolve_task_plan(root, manifest, metadata)
+    receipt_package=manifest
+    if manifest.get('status')!='BLOCKED' and metadata.get('terminal_status',metadata.get('status'))=='BLOCKED':
+        pointer=load_task_manifest(Path(root)/'CENTRAL/ACTIVE_JOB_CONTRACT.json')
+        receipt_package=load_task_manifest(Path(root)/pointer['terminal_manifest'])
+    metadata=_terminal_repair_metadata(root,receipt_package,metadata,plan,recovery_entries=recovery_entries)
     compiled = compiled_metadata(metadata, plan, root=root)
     plan_blob = metadata.get('execution_plan_blob')
     if not re.fullmatch('[0-9a-f]{40}', plan_blob or ''):
@@ -3912,7 +4305,7 @@ def _verify_package_structure(root, manifest, metadata):
     # A verified one-use checker successor keeps the frozen plan's exact prior
     # source fingerprints; selected checks still execute with current sources.
     verify_derived_plan(root,plan,source_predecessors=pause.get('check_source_predecessors') if pause else None)
-    repair_paths = (_bounded_repair_scope(root, plan, metadata, text_bindings=legacy_text_bindings)
+    repair_paths = (_bounded_repair_scope(root, plan, metadata, text_bindings=legacy_text_bindings,_recovery_entries=recovery_entries)
                     | _planner_bootstrap_repair_scope(root, plan['binding'], metadata, pause_successor=pause)
                     | (set(pause['repair_paths']) if pause else set()))
     compiled['scope_paths'] = ', '.join(sorted(set(plan['scope_paths']) | repair_paths))
@@ -3953,8 +4346,14 @@ def _verify_package_structure(root, manifest, metadata):
 
 def committed_task_effect_paths(root, manifest, metadata, entries):
     """Prepare only receipted, HEAD-identical effects; full verification follows."""
-    _,plan,compiled,bindings,_,_,_ = _verify_package_structure(root,manifest,metadata)
-    if manifest.get('status')!='COMPLETE':return compiled,[]
+    _,plan,compiled,bindings,repair_paths,_,_ = _verify_package_structure(root,manifest,metadata,recovery_entries=entries)
+    if manifest.get('status')!='COMPLETE':
+        if not manifest.get('terminal_repair_proof'):return compiled,[]
+        for p in repair_paths:
+            expected=_git(root,'rev-parse','HEAD:'+p)
+            if entries.get(p) not in {('100644',expected),('100755',expected)}:
+                raise PlanError('terminal repair recovery index differs from HEAD')
+        return compiled,sorted(repair_paths)
     head={}
     for row in subprocess.check_output(['git','ls-tree','-r','-z','HEAD'],cwd=root).split(b'\0'):
         if not row:continue
