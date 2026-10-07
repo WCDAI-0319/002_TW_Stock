@@ -1,168 +1,107 @@
-status: BLOCKED
-task_id: JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005
-task_class: research
+status: READY
+task_id: GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006
+task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: f8699b8322d81e4cb5817c7b4786748761d5be0a
-dispatch_parent_commit: 2f9a65a481819eebef18829fb231f95aa5a20e09
+dispatch_base_commit: acf95f628105491049de9301425bba39d0de97c7
+dispatch_parent_commit: 99d66d6d82af5051c7634f2cd078ea055a221e80
 mainline_job: JOB4_5
 reopen_job: JOB4_5
-authority_mode: GOVERNANCE_TRANSITION
-transition_from_job: JOB4
-transition_to_job: JOB4_5
+authority_mode: GOVERNANCE_REOPEN
 job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
 execution_scope: ROADMAP_JOB
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: JOB4JOB45ONE1
-ingress: DATA/Download/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.md
+terminal_status_sync_token: GOVJOB45OVERDO1
+ingress: DATA/Download/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.md
 intent_schema: EXECUTION_INTENT_V1
 recommended_level: LEVEL_4
 recommended_runtime_display: GPT-6.1 Sol / XHigh
 recommended_profile: SOL_XHIGH
-recommended_profile_reason: cross-job closure/transition plus bounded execution-efficiency research; LEVEL_4 is the ceiling/default and lawful child work must down-route
+recommended_profile_reason: cross-cutting governance repair; LEVEL_4 parent ceiling while compiled child units must down-route by actual capability
 execution_profile: SOL_XHIGH
 runtime_model: gpt-6.1-sol
 runtime_reasoning_effort: xhigh
 executor_thread_id: 01a106b4-ac34-7aa0-92ac-d4b9d4388910
 execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
-read_paths: RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002.md, RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-independent-review-resolution.json, RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-model-composition.json, RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w14-final-model-lifecycle-checkpoint.json, MODEL/LATEST_MODEL.md, CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json
+read_paths: CENTRAL/CURRENT_STATUS.md, CENTRAL/OPEN_PROBLEMS.md, CENTRAL/WORKSPACE_POLICY.md, CENTRAL/DISPATCH_CONTRACT.md, CENTRAL/SKILL_ROUTING_POLICY.json, CENTRAL/AI_RUNTIME_LEVELS.json, tools/execution_planner.py, tools/work_unit_router.py, tools/jev_checkpoints.py, RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json
 
-# Job4 closure + Job4.5 execution-efficiency thin intent
-
-Detailed phase order and user authority are bound in the task ingress. The accepted Execution Planner owns exact unit decomposition, dependency waves, reuse, runtime routing, mutation scope and validation sequencing.
+# Job4.5 governance overdo / AI routing / Jev repair
 
 ```execution-intent
 {
-  "goal": "Close Job4 from its already-sealed W14 evidence, transition to Job4.5 under this same outer ROADMAP_JOB task, and complete the bounded Job4.5 Action/Turnover/Execution-Efficiency research plan without reopening Job4's completed search space.",
+  "goal": "Repair the existing Job4.5 execution governance in one bounded pass so Planner decomposition, per-unit runtime routing, Jev advisory use, and terminal/recovery behavior are materially simpler and interact correctly; complete governance validation without running Job4.5 research.",
   "priorities": [
-    "First perform Job4 closure only: adopt the exact canonical W14 normal-proxy leader as the current Job4 research baseline, preserve all W14 limits/frontier evidence, mark Job4 complete, and do not replay Job4 science.",
-    "After that closure, transition the mainline to Job4.5 inside the same acquired task and continue directly into R0-R7.",
-    "Use Job4 evidence by semantic fingerprint; closed or unchanged Job4 mechanisms are reused rather than replayed, and only changed-context transfer questions may receive targeted revalidation.",
-    "In Job4.5 preserve SAME_CHAIN_CAGR and FINAL_RETURN / TERMINAL_WEALTH first, then reduce actions, turnover, replacement churn, execution burden and cost sensitivity.",
-    "R0-R3 keep the alpha/selection signal layer fixed; only execution/compression mechanisms may change. R4 architecture work is allowed only when R3 leaves a material efficiency gap and must remain directly causal to execution burden.",
-    "Use restored reuse-first Multi-Agent orchestration and per-unit AI routing; independent work may run concurrently while canonical mutation remains single-writer.",
-    "Return at most three research centers: Best Return, Best Balanced, Best Efficiency; do not auto-open Job5."
+    "Reduce over-decomposition by batching same-phase source/replay/registration/coverage work and placing independent review at material milestone boundaries instead of after micro-steps.",
+    "Keep lightweight research Candidates lightweight until a serious-survivor or material-architecture threshold actually requires full model lifecycle work.",
+    "Use a bounded dynamic-branch/review budget: a new branch/review must have evidence that it can change the current decision; otherwise absorb it into the current milestone or backlog it.",
+    "Route by actual work-unit capability: mechanical LEVEL_1, fixed replay/deterministic metrics LEVEL_2, bounded semantic research/implementation LEVEL_3, and reserve LEVEL_4 for real PIT semantics, hard causal, architecture, cross-module or terminal integration risk.",
+    "Activate Jev safely when an existing credential is available to the execution process; never commit or log secrets. Preserve deterministic fallback when Jev is unavailable.",
+    "Validate Planner x runtime routing x Jev x terminal/recovery interactions together in one Job4.5-like end-to-end regression, not only as isolated unit fixes.",
+    "Use the existing Planner/router/Jev/checker seams; simplify them rather than creating a second framework or controller."
   ],
   "hard_boundaries": [
-    "No 2026 outcomes; the holdout remains sealed.",
-    "No Freeze, production promotion, Job5, Job6, primary KPI change, hard-guard relaxation, source certification by assertion, history/ref rewrite or unique-evidence deletion.",
-    "Do not reopen the broad Job4 W0-W14 search space or rerun unchanged Job4 evidence merely to populate Job4.5.",
-    "Preserve same-wallet 2017-2025 accounting, G/tradability/liquidity/lot/Cash guards, native Exit source-close timing, <=15 holdings and the existing fee/cost convention.",
-    "No calendar-year special cases and no fixed Action10 hard gate.",
-    "Do not add unrelated alpha modules under Job4.5; architecture changes must directly reduce action/turnover/churn/execution burden.",
-    "Research remains PIT_PROXY/PIT_UNVERIFIED wherever existing source authority says so."
+    "Do not execute new Job4.5 strategy research, replay the four unfinished held-robustness units, select R6/R7 centers, or mutate scientific/model result bytes in this governance task.",
+    "Do not change Job4/Job4.5 objectives, primary KPI, hard guards, PIT/source semantics, 2026 seal, or current accepted research conclusions.",
+    "Do not open Job5, Job6, Freeze, production, or 2026 outcomes.",
+    "Do not add a parallel Planner/controller/checker framework, second durable truth, or second writer.",
+    "Do not commit credentials, API keys, secret values, or credential-bearing logs. New paid access or credential acquisition remains user-reserved.",
+    "Do not rewrite history, delete refs, or delete unique evidence.",
+    "Do not weaken fail-closed authority, exact-base/hash checks, single-writer semantics, invalidation, terminal CI, or ACK requirements."
   ],
   "acceptance": [
-    "Job4 closure references the existing W14 terminal package and adopts the exact canonical normal-proxy leader HYBRIDM70I_B25GFEASIBLE as the current research baseline without changing its numerical definition; W14 alternatives/frontier and limitations remain preserved.",
-    "Job4 is marked complete only after verifying the already-published W14 terminal/ACK evidence, reviewer no-remaining-material-Job4-path conclusion and the >=30% Job4 research floor; no new Job4 replay is required.",
-    "The same task then performs the authorized Job4 -> Job4.5 transition and updates current Job/next-gate state consistently.",
-    "R0 produces a tested/untested interaction matrix plus a cross-Job semantic-fingerprint reuse map classifying prior evidence as effective, ineffective, tradeoff-only or untested-but-directly-action-relevant.",
-    "R1 establishes a common Pareto baseline containing the Job4 return leader, healthy-routing comparator, low-action comparator and strong-market tradeoff comparator with CAGR, terminal wealth, MDD, actions, turnover, replacement count and cost sensitivity.",
-    "R2 attributes actions to entry, refill/seed, rerank, replacement, Exit-driven, G/band transition, hysteresis, same-session/near-repeat and unchanged-target causes, then maps dominant causes to direct compression levers before parameter search.",
-    "R3 tests the lowest-cost compression levers first: minimum delta/notional, replacement hysteresis, refill batching/delay, rerank persistence, minimum rank improvement, near-repeat suppression, same-session conflict netting and unchanged-target suppression.",
-    "R4 is skipped when R3 already yields a material Pareto improvement with preserved return quality; otherwise only bounded execution-causal architecture compression may be tested.",
-    "Serious survivors receive 5/10/25bps, calendar-year, contributor-removal, strongest-year dependence, benchmark-deficit and action/turnover-elasticity robustness.",
-    "Pareto selection returns no more than Best Return, Best Balanced and Best Efficiency; a lower-action choice with material CAGR/final-wealth degradation is not silently promoted.",
-    "Job4.5 completes only after material direct action-reduction paths are addressed and independent review or lawful fallback finds no remaining high-value Job4.5-specific path.",
-    "Task terminal stops at the explicit Job4.5 -> Job5 user gate; Freeze, production, Job5/6 and 2026 remain unauthorized."
+    "A Job4.5-like Planner fixture shows materially fewer units, review units and execution waves than the observed 42 units / 18 reviews / 37 waves pattern for equivalent phased work, while preserving required terminal verification and dependency invalidation.",
+    "Same-phase build/replay/registration/coverage no longer expands mechanically into build-review-replay-coverage-review unless distinct material risk is demonstrated.",
+    "Representative routing regressions prove justified LEVEL_1, LEVEL_2, LEVEL_3 and LEVEL_4 use; fixed replay/deterministic coverage can route lower, ordinary bounded research/implementation routes LEVEL_3, and unjustified LEVEL_4 escalation fails audit.",
+    "Jev is actually invoked for a smoke test and at least one real MULTI_PATH_NEXT_ACTION or CANDIDATE_TRIAGE checkpoint when an existing credential can be injected safely into the execution process; the record has jev_invoked=true, typed ranked choices and deterministic guard verification.",
+    "If no safe existing Jev credential is available, no false success is claimed: deterministic fallback remains valid and the terminal report names one exact environment setup requirement. New credential purchase/access is not authorized.",
+    "The interaction regression proves batching does not weaken invalidation, lower runtime routing cannot bypass semantic-risk escalation, Jev advice cannot grant authority, and terminal/recovery handling remains strict for current/live sources while correctly handling sealed historical provenance and unfinished future effects.",
+    "Paused Job4.5 Plan V62, its 38/42 DONE science state, V5 baseline and retained unaccepted paused outputs are unchanged.",
+    "Governance task finishes with focused tests, rule/governance audit with no material unresolved governance defect in scope, exact pushed-SHA governance CI PASS, terminal COMPLETE evidence and matching COMPLETE ACK.",
+    "Terminal next gate explicitly permits coordinator dispatch of the already-authorized Job4.5 V62 resume without another user continuation command, while preserving the Job4.5 -> Job5 user gate."
   ],
   "reserved_decisions": [
-    "FREEZE",
-    "PRODUCTION",
     "JOB5",
     "JOB6",
+    "FREEZE",
+    "PRODUCTION",
     "2026_OUTCOMES",
     "PRIMARY_KPI_CHANGE",
     "HARD_GUARD_RELAXATION",
-    "SCIENTIFIC_SEMANTIC_CHANGE_OUTSIDE_JOB45_EXECUTION",
+    "SCIENTIFIC_SEMANTIC_CHANGE",
+    "NEW_PAID_ACCESS_OR_CREDENTIAL",
     "HISTORY_REWRITE",
     "REF_DELETE",
     "UNIQUE_EVIDENCE_DELETE",
-    "JOB4_5_MATERIAL_RETURN_DEGRADATION_PROMOTION"
+    "NONAUTOMATIC_RUNTIME_ACTIVATION"
   ],
   "authority_envelope": {
     "paths": [
-      "MODEL/**",
-      "CODE/research/**",
-      "DATA/derived/**",
-      "RESULTS/**",
+      "CENTRAL/WORKSPACE_POLICY.md",
+      "CENTRAL/DISPATCH_CONTRACT.md",
+      "CENTRAL/SKILL_ROUTING_POLICY.json",
+      "CENTRAL/AI_RUNTIME_LEVELS.json",
+      "CENTRAL/CURRENT_STATUS.md",
+      "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+      "CENTRAL/MAINLINE_AUTHORIZATION.json",
+      "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+      "SKILLS/execution-planner/**",
+      "tools/execution_planner.py",
+      "tools/work_unit_router.py",
+      "tools/runtime_levels.py",
+      "tools/jev_checkpoints.py",
+      "tools/skill_router.py",
+      "tools/workflow_policy_projection.py",
+      "tools/execution_readiness.py",
+      "tools/job_controller.py",
       "tests/**",
-      "CENTRAL/RESEARCH_KNOWLEDGE_*"
+      ".github/workflows/governance.yml",
+      "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006*"
     ],
     "actions": [
-      "MODEL_VALIDATE",
-      "MODEL_SEMANTIC_CHANGE",
-      "DATA_READINESS",
-      "DATA_SEMANTIC_CHANGE"
+      "GOVERNANCE_SEMANTICS"
     ]
   },
-  "dynamic_branches": {
-    "JOB4_CLOSURE": {
-      "paths": [
-        "MODEL/**",
-        "RESULTS/**",
-        "tests/**",
-        "CENTRAL/RESEARCH_KNOWLEDGE_*"
-      ],
-      "actions": [
-        "MODEL_VALIDATE",
-        "MODEL_SEMANTIC_CHANGE"
-      ],
-      "task_type": "validation"
-    },
-    "JOB45_INVENTORY_ATTRIBUTION": {
-      "paths": [
-        "DATA/derived/**",
-        "RESULTS/**",
-        "CENTRAL/RESEARCH_KNOWLEDGE_*"
-      ],
-      "actions": [
-        "MODEL_VALIDATE",
-        "DATA_READINESS"
-      ],
-      "task_type": "research"
-    },
-    "JOB45_COMPRESSION": {
-      "paths": [
-        "MODEL/**",
-        "CODE/research/**",
-        "DATA/derived/**",
-        "RESULTS/**",
-        "tests/**"
-      ],
-      "actions": [
-        "MODEL_VALIDATE",
-        "MODEL_SEMANTIC_CHANGE",
-        "DATA_SEMANTIC_CHANGE"
-      ],
-      "task_type": "optimize"
-    },
-    "JOB45_ROBUSTNESS": {
-      "paths": [
-        "DATA/derived/**",
-        "RESULTS/**",
-        "tests/**"
-      ],
-      "actions": [
-        "MODEL_VALIDATE",
-        "DATA_READINESS"
-      ],
-      "task_type": "performance"
-    },
-    "JOB45_COMPLETION": {
-      "paths": [
-        "MODEL/**",
-        "RESULTS/**",
-        "CENTRAL/RESEARCH_KNOWLEDGE_*",
-        "tests/**"
-      ],
-      "actions": [
-        "MODEL_VALIDATE",
-        "MODEL_SEMANTIC_CHANGE"
-      ],
-      "task_type": "validation"
-    }
-  }
+  "dynamic_branches": {}
 }
 ```
