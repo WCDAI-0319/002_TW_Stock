@@ -100,7 +100,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 3,
+  "version": 4,
   "amendments": [
     {
       "version": 2,
@@ -124,6 +124,16 @@
         "GOV_TERMINAL"
       ],
       "subject_unit_id": null
+    },
+    {
+      "version": 4,
+      "parent_plan_sha256": "7f9408b99e2fa0cd8f5bb4e9d248b2640aa3611bf82fe70e94f5c92e4104b9df",
+      "kind": "LOCAL_RETRY",
+      "reason": "Bounded terminal interaction repair: consume the sole declared review output and separate exactly two independently verified plan transport pins from thin pointer substance. Focused41 regressions passed; no scientific execution.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "GOV_CORE"
     }
   ],
   "units": [
@@ -1726,7 +1736,7 @@
             "source_bindings": {
               "tools/execution_planner.py": {
                 "hash_mode": "UTF8_LF",
-                "sha256": "fdf0760f3ce0f8655daa41adb5a6a32ef9f003dfa9dcae90ca3d98cb2a1e1e08"
+                "sha256": "7e34bd3bcc3f0ea29af4ab45bc8e2add9d62901de3ecf3dcd435452d653b647b"
               },
               "tools/work_unit_router.py": {
                 "hash_mode": "UTF8_LF",
@@ -1734,7 +1744,7 @@
               },
               "tools/jev_checkpoints.py": {
                 "hash_mode": "UTF8_LF",
-                "sha256": "2e600b537ccb07b4250e33bd2aff1643bc6d3bffe279dd5e4b579e00b674de43"
+                "sha256": "c0a544d60df80ec6a2b4ff2417026bdba3cbe8f3f07a451ac3e14e5e2db97c8d"
               },
               "CENTRAL/WORKSPACE_POLICY.md": {
                 "hash_mode": "UTF8_LF",
@@ -1746,16 +1756,16 @@
               },
               "SKILLS/execution-planner/SKILL.md": {
                 "hash_mode": "UTF8_LF",
-                "sha256": "7df64734fc0bbec8ee4bbf63ffb2111a4071339990285f1466e86cb6a43162e2"
+                "sha256": "800db99452546d7c14891a70d33b40658fd7f412288c51c7e0d3484c2545173d"
               },
               "tests/test_job45_governance_integration.py": {
                 "hash_mode": "UTF8_LF",
-                "sha256": "733e730687d3533f24f317b7c0d632a9097010e766644e6757cc82e71a975498"
+                "sha256": "f6064d83824a2f40b04ed79625f449e6f31168e6cb07c431ecbf7d54287d23d3"
               }
             },
-            "focused_tests": 39,
-            "interaction_tests": 9,
-            "log_sha256": "3e0ebc533ab01f37d82fd027672ba5398176dda349da2d537c00c7131f4ed992",
+            "focused_tests": 41,
+            "interaction_tests": 11,
+            "log_sha256": "b0118a1f71da545dd093d5ea9c22f2869e98f759bb4503ca0e33baaefada2ef3",
             "atomic_fixture_units": 31,
             "compiled_fixture_units": 13,
             "material_reviews": 6,
@@ -1819,7 +1829,7 @@
             "full_selected_terminal_checks": "PENDING_TERMINAL_UNIT"
           }
         },
-        "output_fingerprint": "d852d2594e75fd99428568d630299f3150305e8f8abcae46ce6c40050e2eda7d",
+        "output_fingerprint": "a8f43288fa06c65b992e7cd3ee81e3ccee45c98cbd98f934f5046c9fe4665328",
         "consumed_inputs": {},
         "runtime_profile": "SOL_XHIGH",
         "mutations": [
@@ -1832,20 +1842,20 @@
           "tests/test_job45_governance_integration.py"
         ],
         "skill": null,
-        "plan_version": 2,
+        "plan_version": 4,
         "material_effects": {
-          "tools/execution_planner.py": "25b926a934bec48ee58c03ce19ba9bce33c922c79d97a1d45c6caece018fe1ce",
+          "tools/execution_planner.py": "f12ead35f0d48a4e15fff57817ae8a30af50d78c231d6ba73bf842f7a7560d02",
           "tools/work_unit_router.py": "41ac09e35b71f5331fe01bb4d41008c67521e911e2232ddd319929dfa9403416",
-          "tools/jev_checkpoints.py": "2e600b537ccb07b4250e33bd2aff1643bc6d3bffe279dd5e4b579e00b674de43",
+          "tools/jev_checkpoints.py": "c0a544d60df80ec6a2b4ff2417026bdba3cbe8f3f07a451ac3e14e5e2db97c8d",
           "CENTRAL/WORKSPACE_POLICY.md": "543d71ab4ad7454e841ccce9cd0e1835bbf6317c711daabcbbb9f255fb2647b2",
           "CENTRAL/SKILL_ROUTING_POLICY.json": "ac0f63b858ec938c0a6359a112c28c704c9fc60e5c857a2db6a3c0c490b1e10d",
-          "SKILLS/execution-planner/SKILL.md": "7df64734fc0bbec8ee4bbf63ffb2111a4071339990285f1466e86cb6a43162e2",
-          "tests/test_job45_governance_integration.py": "733e730687d3533f24f317b7c0d632a9097010e766644e6757cc82e71a975498"
+          "SKILLS/execution-planner/SKILL.md": "800db99452546d7c14891a70d33b40658fd7f412288c51c7e0d3484c2545173d",
+          "tests/test_job45_governance_integration.py": "f6064d83824a2f40b04ed79625f449e6f31168e6cb07c431ecbf7d54287d23d3"
         },
         "material_text_identities": {
           "tools/execution_planner.py": {
             "hash_mode": "UTF8_LF",
-            "sha256": "fdf0760f3ce0f8655daa41adb5a6a32ef9f003dfa9dcae90ca3d98cb2a1e1e08"
+            "sha256": "7e34bd3bcc3f0ea29af4ab45bc8e2add9d62901de3ecf3dcd435452d653b647b"
           },
           "tools/work_unit_router.py": {
             "hash_mode": "UTF8_LF",
@@ -1853,7 +1863,7 @@
           },
           "tools/jev_checkpoints.py": {
             "hash_mode": "UTF8_LF",
-            "sha256": "2e600b537ccb07b4250e33bd2aff1643bc6d3bffe279dd5e4b579e00b674de43"
+            "sha256": "c0a544d60df80ec6a2b4ff2417026bdba3cbe8f3f07a451ac3e14e5e2db97c8d"
           },
           "CENTRAL/WORKSPACE_POLICY.md": {
             "hash_mode": "UTF8_LF",
@@ -1865,11 +1875,11 @@
           },
           "SKILLS/execution-planner/SKILL.md": {
             "hash_mode": "UTF8_LF",
-            "sha256": "7df64734fc0bbec8ee4bbf63ffb2111a4071339990285f1466e86cb6a43162e2"
+            "sha256": "800db99452546d7c14891a70d33b40658fd7f412288c51c7e0d3484c2545173d"
           },
           "tests/test_job45_governance_integration.py": {
             "hash_mode": "UTF8_LF",
-            "sha256": "733e730687d3533f24f317b7c0d632a9097010e766644e6757cc82e71a975498"
+            "sha256": "f6064d83824a2f40b04ed79625f449e6f31168e6cb07c431ecbf7d54287d23d3"
           }
         },
         "native_runtime": {
@@ -1894,6 +1904,12 @@
         "unit_id": "GOV_CORE",
         "plan_version": 2,
         "output_fingerprint": "d852d2594e75fd99428568d630299f3150305e8f8abcae46ce6c40050e2eda7d",
+        "consumed_inputs": {}
+      },
+      {
+        "unit_id": "GOV_CORE",
+        "plan_version": 4,
+        "output_fingerprint": "a8f43288fa06c65b992e7cd3ee81e3ccee45c98cbd98f934f5046c9fe4665328",
         "consumed_inputs": {}
       }
     ],
@@ -2007,6 +2023,56 @@
         ],
         "semantic_reads": 1,
         "recovery": "Same native session source inspection and implementation"
+      },
+      "fce618c5a0879a396e94c7a1e0506f9cb3ab70915191bae45d7d28c77869d56c": {
+        "path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\execution_planner.py",
+        "content_sha256": "f12ead35f0d48a4e15fff57817ae8a30af50d78c231d6ba73bf842f7a7560d02",
+        "slice": [
+          146,
+          287
+        ],
+        "semantic_reads": 1,
+        "recovery": "Same native session source inspection and implementation"
+      },
+      "227eea2d9c169b2bab31dc1c017bc1fd3db2a70fcb458aed4bd2c971e062a8b7": {
+        "path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\execution_planner.py",
+        "content_sha256": "f12ead35f0d48a4e15fff57817ae8a30af50d78c231d6ba73bf842f7a7560d02",
+        "slice": [
+          767,
+          816
+        ],
+        "semantic_reads": 1,
+        "recovery": "Same native session source inspection and implementation"
+      },
+      "4bc5f32d5b4118745b49425f99f220c6e3a56c095d229704caee55129f2ac877": {
+        "path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\jev_checkpoints.py",
+        "content_sha256": "c0a544d60df80ec6a2b4ff2417026bdba3cbe8f3f07a451ac3e14e5e2db97c8d",
+        "slice": [
+          144,
+          170
+        ],
+        "semantic_reads": 1,
+        "recovery": "Same native session source inspection and implementation"
+      },
+      "676442366efb84a7baf15f0e24e2d3151a0314efdd6109b624f88459fd525287": {
+        "path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\SKILLS\\execution-planner\\SKILL.md",
+        "content_sha256": "800db99452546d7c14891a70d33b40658fd7f412288c51c7e0d3484c2545173d",
+        "slice": [
+          96,
+          173
+        ],
+        "semantic_reads": 1,
+        "recovery": "Same native session source inspection and implementation"
+      },
+      "878468fb310237ba5d394a21d25390d828d0ffe67a2155a605b0bbf49becccd2": {
+        "path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tests\\test_job45_governance_integration.py",
+        "content_sha256": "f6064d83824a2f40b04ed79625f449e6f31168e6cb07c431ecbf7d54287d23d3",
+        "slice": [
+          1,
+          210
+        ],
+        "semantic_reads": 1,
+        "recovery": "Same native session source inspection and implementation"
       }
     },
     "artifacts": {},
@@ -2057,5 +2123,5 @@
       "GOV_TERMINAL"
     ]
   ],
-  "plan_sha256": "7f9408b99e2fa0cd8f5bb4e9d248b2640aa3611bf82fe70e94f5c92e4104b9df"
+  "plan_sha256": "0528ad16a7e40f2e3628b2ecbdfc5df7c762010106fc187d819872aa32542963"
 }

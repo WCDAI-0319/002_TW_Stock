@@ -35,6 +35,6 @@ executor_note: RUNNING lock acquired; executor continues in the current control 
 running_main_base: acf95f628105491049de9301425bba39d0de97c7
 running_input_blob: 45d7f1334896cbb53eb2c1aa29de4ba3a530bc8e
 execution_plan_path: TEMPORARY/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006/execution-plan.json
-execution_plan_blob: a3490286996eb839be35f2de2b7d062dba264c2e
-execution_plan_version: 3
-execution_plan_sha256: 7f9408b99e2fa0cd8f5bb4e9d248b2640aa3611bf82fe70e94f5c92e4104b9df
+execution_plan_blob: c82a010ba0bdcef75b211ea1787e164dd6d6b196
+execution_plan_version: 4
+execution_plan_sha256: 0528ad16a7e40f2e3628b2ecbdfc5df7c762010106fc187d819872aa32542963
