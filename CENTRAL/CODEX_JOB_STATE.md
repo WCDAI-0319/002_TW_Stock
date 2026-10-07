@@ -1,7 +1,7 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: executor resumed and continues in the current control flow
-executor_checkpoint: e9a97c70a35c000b93299e1297ae4ec445bacc0a
+executor_status: INTERRUPTED
+executor_note: USER_SOFT_PAUSE: preserve the existing RUNNING task/lock/input/base/plan exactly. Do not terminalize, do not run terminal recovery/CI/ACK/retirement, do not execute science, and do not open a successor until the user explicitly resumes this same lock.
+executor_checkpoint: 785e03c91b52aa234124dbb367cc07521bd6759e
 task_id: JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
