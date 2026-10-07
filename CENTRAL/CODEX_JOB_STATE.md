@@ -26,4 +26,4 @@ executor_thread_id: 01a106b4-ac34-7aa0-92ac-d4b9d4388910
 execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
 read_paths: CENTRAL/CURRENT_STATUS.md, CENTRAL/OPEN_PROBLEMS.md, CENTRAL/WORKSPACE_POLICY.md, CENTRAL/DISPATCH_CONTRACT.md, CENTRAL/SKILL_ROUTING_POLICY.json, CENTRAL/AI_RUNTIME_LEVELS.json, tools/execution_planner.py, tools/work_unit_router.py, tools/jev_checkpoints.py, RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 3807c9f117eb1609f588caad42ab7f3728211c98
+input_hash_or_blob: 45d7f1334896cbb53eb2c1aa29de4ba3a530bc8e

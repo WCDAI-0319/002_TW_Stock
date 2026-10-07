@@ -60,47 +60,10 @@ read_paths: CENTRAL/CURRENT_STATUS.md, CENTRAL/OPEN_PROBLEMS.md, CENTRAL/WORKSPA
     "Governance task finishes with focused tests, rule/governance audit with no material unresolved governance defect in scope, exact pushed-SHA governance CI PASS, terminal COMPLETE evidence and matching COMPLETE ACK.",
     "Terminal next gate explicitly permits coordinator dispatch of the already-authorized Job4.5 V62 resume without another user continuation command, while preserving the Job4.5 -> Job5 user gate."
   ],
-  "reserved_decisions": [
-    "JOB5",
-    "JOB6",
-    "FREEZE",
-    "PRODUCTION",
-    "2026_OUTCOMES",
-    "PRIMARY_KPI_CHANGE",
-    "HARD_GUARD_RELAXATION",
-    "SCIENTIFIC_SEMANTIC_CHANGE",
-    "NEW_PAID_ACCESS_OR_CREDENTIAL",
-    "HISTORY_REWRITE",
-    "REF_DELETE",
-    "UNIQUE_EVIDENCE_DELETE",
-    "NONAUTOMATIC_RUNTIME_ACTIVATION"
-  ],
+  "reserved_decisions": ["JOB5","JOB6","FREEZE","PRODUCTION","2026_OUTCOMES","PRIMARY_KPI_CHANGE","HARD_GUARD_RELAXATION","SCIENTIFIC_SEMANTIC_CHANGE","NEW_PAID_ACCESS_OR_CREDENTIAL","HISTORY_REWRITE","REF_DELETE","UNIQUE_EVIDENCE_DELETE","NONAUTOMATIC_RUNTIME_ACTIVATION"],
   "authority_envelope": {
-    "paths": [
-      "CENTRAL/WORKSPACE_POLICY.md",
-      "CENTRAL/DISPATCH_CONTRACT.md",
-      "CENTRAL/SKILL_ROUTING_POLICY.json",
-      "CENTRAL/AI_RUNTIME_LEVELS.json",
-      "CENTRAL/CURRENT_STATUS.md",
-      "CENTRAL/ACTIVE_JOB_CONTRACT.json",
-      "CENTRAL/MAINLINE_AUTHORIZATION.json",
-      "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
-      "SKILLS/execution-planner/**",
-      "tools/execution_planner.py",
-      "tools/work_unit_router.py",
-      "tools/runtime_levels.py",
-      "tools/jev_checkpoints.py",
-      "tools/skill_router.py",
-      "tools/workflow_policy_projection.py",
-      "tools/execution_readiness.py",
-      "tools/job_controller.py",
-      "tests/**",
-      ".github/workflows/governance.yml",
-      "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006*"
-    ],
-    "actions": [
-      "GOVERNANCE_SEMANTICS"
-    ]
+    "paths": ["CENTRAL/WORKSPACE_POLICY.md","CENTRAL/DISPATCH_CONTRACT.md","CENTRAL/SKILL_ROUTING_POLICY.json","CENTRAL/AI_RUNTIME_LEVELS.json","CENTRAL/CURRENT_STATUS.md","CENTRAL/ACTIVE_JOB_CONTRACT.json","CENTRAL/MAINLINE_AUTHORIZATION.json","CENTRAL/ARCHITECTURE_REVIEW_STATE.json","SKILLS/execution-planner/**","tools/execution_planner.py","tools/work_unit_router.py","tools/runtime_levels.py","tools/jev_checkpoints.py","tools/skill_router.py","tools/workflow_policy_projection.py","tools/execution_readiness.py","tools/job_controller.py","tests/**",".github/workflows/governance.yml","RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006*"],
+    "actions": ["GOVERNANCE_SEMANTICS"]
   },
   "dynamic_branches": {}
 }
