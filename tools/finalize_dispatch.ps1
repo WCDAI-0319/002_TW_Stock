@@ -15,6 +15,21 @@ function Get-DispatchValue([string[]]$Lines, [string]$Name) {
     return $matches[0].Matches[0].Groups[1].Value.Trim()
 }
 
+function Assert-RepairRetirementIdentity([string[]]$TerminalState, [string[]]$OwnedRunningState, [string]$AckParent, [string]$ExpectedAckParent, [string]$ExpectedTask, [string]$ExpectedInput) {
+    if ($AckParent -cne $ExpectedAckParent -or
+        (Get-DispatchValue $TerminalState 'task_id') -cne $ExpectedTask -or
+        (Get-DispatchValue $TerminalState 'status') -cne 'BLOCKED' -or
+        (Get-DispatchValue $TerminalState 'input_hash_or_blob') -cne $ExpectedInput) {
+        throw 'NOT_TERMINAL:repair_retirement_ack_identity_changed'
+    }
+    foreach ($key in @('executor_thread_id','execution_checkout','target_repo','dispatch_base_commit')) {
+        $owned = Get-DispatchValue $OwnedRunningState $key
+        if (-not $owned -or (Get-DispatchValue $TerminalState $key) -cne $owned) {
+            throw "NOT_TERMINAL:repair_retirement_ack_owner_changed:$key"
+        }
+    }
+}
+
 function Resolve-PythonExecutable {
     $candidates = @()
     $command = Get-Command python -ErrorAction SilentlyContinue
@@ -45,8 +60,25 @@ $dispatchInput = Invoke-PublicationGit show origin/gpt-dispatch:CENTRAL/CODEX_IN
 if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:control_read_failed' }
 $tokenMatch = @($dispatchInput | Select-String '^terminal_status_sync_token:\s*(.+)$')
 $token = if ($tokenMatch.Count -eq 1) { $tokenMatch[0].Matches[0].Groups[1].Value.Trim() } else { '' }
-& (Join-Path $PSScriptRoot 'validate_terminal_evidence.ps1') -RepoPath $root -TaskId $TaskId -Status $Status -Evidence $Evidence -TerminalStatusSyncToken $token
-if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:prepush_validation_failed' }
+$repairPointer = $null
+if (Test-Path -LiteralPath (Join-Path $root 'CENTRAL/ACTIVE_JOB_CONTRACT.json') -PathType Leaf) {
+    $repairPointer = Get-Content -LiteralPath (Join-Path $root 'CENTRAL/ACTIVE_JOB_CONTRACT.json') -Raw | ConvertFrom-Json
+}
+$repairPackage = $null
+if ($repairPointer.task_id -ceq $TaskId -and $repairPointer.terminal_manifest) {
+    $repairPackage = Get-Content -LiteralPath (Join-Path $root $repairPointer.terminal_manifest) -Raw | ConvertFrom-Json
+}
+if ($repairPackage.terminal_repair_proof) {
+    # This exact consumed terminal-only exception verifies the preserved audit
+    # plus additive native review. It never catches or ignores a failed audit.
+    if ($Status -cne 'BLOCKED') { throw 'NOT_TERMINAL:terminal_repair_status_mismatch' }
+    $repairPython = Resolve-PythonExecutable
+    & $repairPython -B (Join-Path $PSScriptRoot 'skill_router.py') verify-completion --repo $root --input (Join-Path $root 'tools/.runtime/codex/CODEX_INPUT.md') --manifest $repairPointer.terminal_manifest --input-blob $InputBlob --status $Status --evidence $Evidence
+    if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:terminal_repair_evidence_failed' }
+} else {
+    & (Join-Path $PSScriptRoot 'validate_terminal_evidence.ps1') -RepoPath $root -TaskId $TaskId -Status $Status -Evidence $Evidence -TerminalStatusSyncToken $token
+    if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:prepush_validation_failed' }
+}
 
 $executionScope = Get-DispatchValue $dispatchInput 'execution_scope'
 # Selected Skills own domain blocker/post-check procedures; exact terminal integrity follows.
@@ -162,8 +194,9 @@ if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:remote_fetch_failed' }
 if ((Invoke-PublicationGit rev-parse HEAD) -ne (Invoke-PublicationGit rev-parse origin/main)) { throw 'NOT_TERMINAL:main_remote_verify_failed' }
 Assert-HandoffReadiness
 
-& (Join-Path $PSScriptRoot 'ack_dispatch.ps1') -TaskId $TaskId -Status $Status -InputBlob $InputBlob -BlockerEvidence $(if ($Status -ne 'COMPLETE') { $Evidence } else { $null })
+$ackOutput = @(& (Join-Path $PSScriptRoot 'ack_dispatch.ps1') -TaskId $TaskId -Status $Status -InputBlob $InputBlob -BlockerEvidence $(if ($Status -ne 'COMPLETE') { $Evidence } else { $null }))
 if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:ack_failed' }
+$ackOutput | ForEach-Object { $_ }
 
 Invoke-PublicationGit fetch origin gpt-dispatch
 if ($LASTEXITCODE -ne 0) { throw 'NOT_TERMINAL:ack_fetch_failed' }
@@ -176,10 +209,41 @@ $transportState = @(Invoke-PublicationGit show origin/gpt-dispatch:CENTRAL/CODEX
 $transportHead = (Invoke-PublicationGit rev-parse origin/gpt-dispatch).Trim()
 $planTransport = Get-DispatchValue $transportState 'execution_plan_path'
 $grantTransport = Get-DispatchValue $transportState 'executor_handoff_grant'
-if ($planTransport -or $grantTransport) {
+$repairRetirePaths = @()
+if ($repairPackage.terminal_repair_proof) {
+    $ackReceipts = @($ackOutput | Select-String '^ACK_DURABLE:([a-f0-9]{40})$')
+    if ($ackReceipts.Count -ne 1 -or $transportHead -cne $ackReceipts[0].Matches[0].Groups[1].Value) {
+        throw 'NOT_TERMINAL:repair_retirement_exact_ack_changed'
+    }
+    $ackParents = @(Invoke-PublicationGit cat-file -p $transportHead | Select-String '^parent ([a-f0-9]{40})$')
+    if ($ackParents.Count -ne 1) { throw 'NOT_TERMINAL:repair_retirement_ack_parent_count_changed' }
+    $ackParent = $ackParents[0].Matches[0].Groups[1].Value
+    Assert-RepairRetirementIdentity $transportState $runningState $ackParent $validatedDispatchHead $TaskId $InputBlob
+    $rp = $repairPackage.terminal_repair_proof.proof
+    $currentRepairCommit = if ($rp.bounded_repair_terminal_recovery_commit) { $rp.bounded_repair_terminal_recovery_commit } else { $rp.bounded_repair_consumption_commit }
+    $currentGrant = (Invoke-PublicationGit show "$currentRepairCommit`:$($rp.bounded_repair_grant)" | Out-String) | ConvertFrom-Json
+    $bootstrapProof = if ($rp.bounded_repair_first_bootstrap) { $rp.bounded_repair_first_bootstrap } else { $rp }
+    $repairPins = @(
+        @{ path=$rp.bounded_repair_grant; blob=$rp.bounded_repair_grant_blob },
+        @{ path=$rp.bounded_repair_previous_proof.bounded_repair_grant; blob=$rp.bounded_repair_previous_proof.bounded_repair_grant_blob },
+        @{ path=$bootstrapProof.first_bounded_repair_bootstrap_grant; blob=$bootstrapProof.first_bounded_repair_bootstrap_grant_blob }
+    )
+    # The predecessor packaging authorization was superseded by this window;
+    # preserve its exact reachable Git object, without claiming a consumption.
+    $packagingPath = "DATA/Download/$TaskId/terminal-repair-lineage-review-packaging-authorization.json"
+    $packagingBlob = (Invoke-PublicationGit rev-parse "$($currentGrant.expected_dispatch_head)`:$packagingPath").Trim()
+    $repairPins += @{ path=$packagingPath; blob=$packagingBlob }
+    foreach ($pin in $repairPins) {
+        if (-not $pin.path.StartsWith("DATA/Download/$TaskId/",[StringComparison]::Ordinal) -or $pin.blob -cnotmatch '^[a-f0-9]{40}$' -or
+            (Invoke-PublicationGit rev-parse "origin/gpt-dispatch`:$($pin.path)").Trim() -cne $pin.blob) { throw 'NOT_TERMINAL:repair_transport_identity_changed' }
+        $repairRetirePaths += $pin.path
+    }
+    if (@($repairRetirePaths | Select-Object -Unique).Count -ne 4) { throw 'NOT_TERMINAL:repair_transport_alias_collision' }
+}
+if ($planTransport -or $grantTransport -or $repairRetirePaths.Count) {
     $terminalPointer = Get-Content -LiteralPath (Join-Path $root 'CENTRAL/ACTIVE_JOB_CONTRACT.json') -Raw | ConvertFrom-Json
     $terminalPackage = Get-Content -LiteralPath (Join-Path $root $terminalPointer.terminal_manifest) -Raw | ConvertFrom-Json
-    $retirePaths = @()
+    $retirePaths = @($repairRetirePaths)
     if ($planTransport) {
         if ($planTransport -cne "TEMPORARY/$TaskId/execution-plan.json" -or -not $terminalPackage.execution_plan) { throw 'NOT_TERMINAL:plan_transport_binding_missing' }
         $planTransportBlob = (Invoke-PublicationGit rev-parse "origin/gpt-dispatch`:$planTransport").Trim()
@@ -199,9 +263,11 @@ if ($planTransport -or $grantTransport) {
     Invoke-PublicationGit worktree add --detach $retireWork $transportHead | Out-Null
     try {
         Invoke-PublicationGit -C $retireWork --literal-pathspecs rm -- @retirePaths | Out-Null
-        $retiredState = @($transportState | Where-Object { $_ -notmatch '^execution_plan_path:' -and $_ -notmatch '^executor_handoff_grant:' })
+        $retiredState = @($transportState | Where-Object { $_ -notmatch '^execution_plan_path:' -and $_ -notmatch '^executor_handoff_grant:' -and
+            (-not $repairRetirePaths.Count -or $_ -notmatch '^(bounded_repair_grant|first_bounded_repair_bootstrap_grant):') })
         if ($planTransport) { $retiredState += "execution_plan_terminal_reference: $expectedMainOld`:$($terminalPointer.terminal_manifest)#execution_plan" }
         if ($grantTransport) { $retiredState += "executor_handoff_grant_blob: $grantTransportBlob" }
+        if ($repairRetirePaths.Count) { $retiredState += "terminal_repair_terminal_reference: $expectedMainOld`:$($terminalPointer.terminal_manifest)#terminal_repair_proof" }
         [IO.File]::WriteAllLines((Join-Path $retireWork 'CENTRAL/CODEX_JOB_STATE.md'), [string[]]$retiredState, (New-Object Text.UTF8Encoding($false)))
         Invoke-PublicationGit -C $retireWork add -- CENTRAL/CODEX_JOB_STATE.md
         Invoke-PublicationGit -C $retireWork commit -m "retire consumed task transport $TaskId after $Status ACK" | Out-Null

@@ -66,6 +66,14 @@ if (-not $TestMode) {
     if ($LASTEXITCODE -ne 0) { throw 'ACK actual caller checkout/origin mismatch' }
     $committedContract = (Invoke-PublicationGit show HEAD:CENTRAL/ACTIVE_JOB_CONTRACT.json | Out-String) | ConvertFrom-Json
     if ($committedContract.task_id -cne $TaskId -or $committedContract.status -cne $Status) { throw 'ACK committed terminal task/status mismatch' }
+    if ($committedContract.terminal_manifest) {
+        $terminalPackage = (Invoke-PublicationGit show "HEAD`:$($committedContract.terminal_manifest)" | Out-String) | ConvertFrom-Json
+        if ($terminalPackage.terminal_repair_proof) {
+            if ($Status -cne 'BLOCKED' -or (Invoke-PublicationGit rev-parse "HEAD`:$($committedContract.terminal_manifest)").Trim() -cne (Invoke-PublicationGit hash-object --path=$($committedContract.terminal_manifest) $committedContract.terminal_manifest).Trim()) { throw 'ACK uncommitted/mismatched terminal repair receipt' }
+            & $python -B (Join-Path $PSScriptRoot 'skill_router.py') verify-completion --repo $RepoPath --input (Join-Path $RepoPath 'tools/.runtime/codex/CODEX_INPUT.md') --manifest $committedContract.terminal_manifest --input-blob $InputBlob --status $Status --evidence $BlockerEvidence
+            if ($LASTEXITCODE -ne 0) { throw 'ACK exact terminal repair verification failed' }
+        }
+    }
     if ($committedContract.current_task.intent_schema -ceq 'EXECUTION_INTENT_V1') {
         $committedAuthority = (Invoke-PublicationGit show HEAD:CENTRAL/MAINLINE_AUTHORIZATION.json | Out-String) | ConvertFrom-Json
         if ($null -ne $committedAuthority.active_task_id -or $committedAuthority.mainline_job -cne $committedContract.mainline_job) { throw 'ACK committed current-state ownership mismatch' }
@@ -139,6 +147,7 @@ try {
         if (@($durableAck | Where-Object { $_ -ceq $row }).Count -ne 1) { throw "ACK durable identity not confirmed" }
     }
     Invoke-PublicationGit worktree remove $work | Out-Null
+    'ACK_DURABLE:' + $expectedAckHead
 } catch {
     throw "ACK failed; preserve owned recovery worktree $work : $($_.Exception.Message)"
 }

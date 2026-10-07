@@ -1,5 +1,7 @@
 import json
 import copy
+import hashlib
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -9,6 +11,102 @@ from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+class TerminalRepairCallerCoverageTests(unittest.TestCase):
+    """A proven additive review augments the unchanged original audit and pins."""
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup);self.root=Path(self.temp.name)
+        def git(*args):return subprocess.check_output(['git',*args],cwd=self.root,stderr=subprocess.PIPE).decode().strip()
+        self.git=git;git('init','-b','main');git('config','user.name','caller fixture');git('config','user.email','fixture@example.invalid')
+        git('config','core.autocrlf','false')
+        for p,raw in {'RESULTS/T.md':b'preserved report\n','tools/repair.py':b'original source\n',
+            'CENTRAL/SKILL_ROUTING_POLICY.json':(ROOT/'CENTRAL/SKILL_ROUTING_POLICY.json').read_bytes()}.items():
+            target=self.root/p;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(raw)
+        git('add','.');git('commit','-m','base');base=git('rev-parse','HEAD')
+        (self.root/'tools/repair.py').write_bytes(b'consumed repair source\n');git('add','.');git('commit','-m','source checkpoint')
+        self.metadata={'task_id':'T','input_blob':'a'*40,'dispatch_base_commit':base,'intent_schema':'EXECUTION_INTENT_V1'}
+        def pin(p):return {'hash_mode':'UTF8_LF','sha256':hashlib.sha256((self.root/p).read_bytes().replace(b'\r\n',b'\n')).hexdigest()}
+        self.manifest={'schema_version':3,'task_id':'T','status':'BLOCKED','authorized_input_blob':'a'*40,'base_commit':base,
+            'terminal_repair_proof':{'schema':'TERMINAL_REPAIR_PROOF_V1'},
+            'terminal_path_review':{'source_bindings':{'RESULTS/T.md':pin('RESULTS/T.md')}},
+            'terminal_repair_review':{'source_bindings':{'tools/repair.py':pin('tools/repair.py')}}}
+
+    def verify(self):
+        from tools import skill_router,jev_checkpoints
+        with patch.object(skill_router,'_compiled_task_metadata',return_value=self.metadata) as proof, \
+             patch.object(jev_checkpoints,'audit_manifest') as original:
+            result=skill_router.verify_terminal_repair_review(self.root,self.manifest,self.metadata)
+            proof.assert_called_once();original.assert_called_once_with(self.manifest,root=self.root)
+            return result
+
+    def test_original_and_additive_verified_source_union_covers_actual_delta(self):
+        self.assertEqual(self.metadata,self.verify())
+
+    def test_legacy_caller_cannot_enter_consumed_terminal_repair_exception(self):
+        from tools import skill_router,jev_checkpoints
+        self.metadata.pop('intent_schema')
+        with patch.object(skill_router,'_compiled_task_metadata') as proof,patch.object(jev_checkpoints,'audit_manifest') as original:
+            with self.assertRaisesRegex(ValueError,'exact BLOCKED caller identity'):
+                skill_router.verify_terminal_repair_review(self.root,self.manifest,self.metadata)
+            proof.assert_not_called();original.assert_not_called()
+
+    def test_missing_additive_source_coverage_stops(self):
+        self.manifest['terminal_repair_review']['source_bindings']={}
+        with self.assertRaisesRegex(ValueError,'omitted'):self.verify()
+
+    def test_original_and_additive_physical_drift_each_stop(self):
+        for p in ('RESULTS/T.md','tools/repair.py'):
+            raw=(self.root/p).read_bytes();(self.root/p).write_bytes(b'foreign drift\n')
+            with self.assertRaisesRegex(ValueError,'source changed'):self.verify()
+            (self.root/p).write_bytes(raw)
+
+    def test_forged_consumption_cannot_be_ignored_in_favor_of_old_audit(self):
+        from tools import skill_router,jev_checkpoints
+        with patch.object(skill_router,'_compiled_task_metadata',side_effect=ValueError('forged proof')), \
+             patch.object(jev_checkpoints,'audit_manifest') as original:
+            with self.assertRaisesRegex(ValueError,'forged proof'):
+                skill_router.verify_terminal_repair_review(self.root,self.manifest,self.metadata)
+            original.assert_not_called()
+
+    @unittest.skipUnless(shutil.which('powershell'), 'PowerShell retirement boundary')
+    def test_post_ack_control_replacement_cannot_retire_consumed_transport(self):
+        source=(ROOT/'tools/finalize_dispatch.ps1').read_text(encoding='utf-8')
+        helpers=source[source.index('function Get-DispatchValue'):source.index('function Resolve-PythonExecutable')]
+        script=self.root/'retirement-guard.ps1'
+        script.write_text(helpers+"\n$data=Get-Content -LiteralPath $args[0] -Raw | ConvertFrom-Json\n"
+            "Assert-RepairRetirementIdentity $data.terminal $data.running $data.parent $data.expected_parent 'T' ('a'*40)\n",encoding='utf-8')
+        running=['task_id: T','status: RUNNING','executor_thread_id: original-thread','execution_checkout: original-checkout',
+            'target_repo: original-repo','dispatch_base_commit: '+('b'*40),'input_hash_or_blob: '+('a'*40)]
+        terminal=[row.replace('status: RUNNING','status: BLOCKED') for row in running]
+        payload=self.root/'retirement-state.json'
+        cases=[('matching',terminal,'c'*40,True),('foreign-task',[r.replace('task_id: T','task_id: FOREIGN') for r in terminal],'c'*40,False),
+            ('duplicate-status',terminal+['status: BLOCKED'],'c'*40,False),
+            ('replaced-owner',[r.replace('original-thread','replacement-thread') for r in terminal],'c'*40,False),
+            ('replaced-input',[r.replace('a'*40,'d'*40) for r in terminal],'c'*40,False),('post-ack-commit',terminal,'e'*40,False),
+            ('merged-ack',terminal,('c'*40)+' '+('e'*40),False)]
+        for name,rows,parent,accepted in cases:
+            with self.subTest(name=name):
+                payload.write_text(json.dumps({'terminal':rows,'running':running,'parent':parent,'expected_parent':'c'*40}),encoding='utf-8')
+                result=subprocess.run(['powershell','-NoProfile','-ExecutionPolicy','Bypass','-File',str(script),str(payload)],capture_output=True,text=True)
+                self.assertEqual(result.returncode==0,accepted,result.stdout+result.stderr)
+                if not accepted:self.assertIn('repair_retirement_ack_',result.stderr)
+
+    @unittest.skipUnless(shutil.which('powershell'), 'PowerShell retirement boundary')
+    def test_retirement_requires_the_exact_ack_sha_returned_by_its_transaction(self):
+        source=(ROOT/'tools/finalize_dispatch.ps1').read_text(encoding='utf-8')
+        guard=source[source.index('    $ackReceipts ='):source.index('    $ackParents =')]
+        script=self.root/'exact-ack-guard.ps1'
+        script.write_text("$data=Get-Content -LiteralPath $args[0] -Raw | ConvertFrom-Json\n"
+            "$ackOutput=@($data.receipts);$transportHead=$data.head\n"+guard,encoding='utf-8')
+        payload=self.root/'exact-ack-state.json';receipt='ACK_DURABLE:'+('c'*40)
+        for name,receipts,head,accepted in [('matching',[receipt],'c'*40,True),('same-parent-fork',[receipt],'e'*40,False),
+            ('missing',[],'c'*40,False),('duplicate',[receipt,receipt],'c'*40,False),('malformed',['ACK_DURABLE:c'],'c'*40,False)]:
+            with self.subTest(name=name):
+                payload.write_text(json.dumps({'receipts':receipts,'head':head}),encoding='utf-8')
+                result=subprocess.run(['powershell','-NoProfile','-ExecutionPolicy','Bypass','-File',str(script),str(payload)],capture_output=True,text=True)
+                self.assertEqual(result.returncode==0,accepted,result.stdout+result.stderr)
+                if not accepted:self.assertIn('repair_retirement_exact_ack_changed',result.stderr)
 
 
 class WorkflowSkillIntegrationV2Tests(unittest.TestCase):

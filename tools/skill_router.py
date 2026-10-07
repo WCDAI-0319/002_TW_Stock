@@ -516,6 +516,42 @@ def _compiled_task_metadata(root, metadata, input_blob, terminal_manifest='', *,
     return compiled
 
 
+def verify_terminal_repair_review(root, manifest, metadata):
+    """Exact consumed BLOCKED exception retains the original audit and all pins."""
+    if (manifest.get('schema_version')!=3 or manifest.get('status')!='BLOCKED'
+            or metadata.get('intent_schema')!='EXECUTION_INTENT_V1'
+            or manifest.get('terminal_repair_proof',{}).get('schema')!='TERMINAL_REPAIR_PROOF_V1'
+            or metadata.get('task_id')!=manifest.get('task_id')
+            or metadata.get('input_blob')!=manifest.get('authorized_input_blob')
+            or metadata.get('dispatch_base_commit')!=manifest.get('base_commit')):
+        raise RoutingError('terminal repair exact BLOCKED caller identity mismatch')
+    # Authority/proof/native-review verification precedes the original audit.
+    compiled=_compiled_task_metadata(root,metadata,metadata['input_blob'],manifest=manifest,verify_checks=False)
+    try:from tools.jev_checkpoints import audit_manifest,load_jev_policy
+    except ModuleNotFoundError:from jev_checkpoints import audit_manifest,load_jev_policy
+    load_jev_policy(_repo_file(root,'CENTRAL/SKILL_ROUTING_POLICY.json'))
+    audit_manifest(manifest,root=root)
+    bindings={}
+    for review in (manifest['terminal_path_review'],manifest['terminal_repair_review']):
+        for p,pin in review['source_bindings'].items():
+            if p in bindings and bindings[p]!=pin:raise RoutingError('terminal repair conflicting source reviews')
+            source=_repo_file(root,p)
+            if not source.is_file() or source.is_symlink() or not isinstance(pin,dict):
+                raise RoutingError('terminal repair review source missing')
+            raw=source.read_bytes()
+            if pin.get('hash_mode')=='UTF8_LF':raw=raw.replace(b'\r\n',b'\n')
+            elif pin.get('hash_mode')!='RAW_BYTES':raise RoutingError('terminal repair review hash mode invalid')
+            if hashlib.sha256(raw).hexdigest()!=pin.get('sha256'):
+                raise RoutingError('terminal repair review source changed: '+p)
+            bindings[p]=pin
+    changed=set(subprocess.check_output(['git','diff','--name-only',manifest['base_commit'],'--'],cwd=root,text=True).splitlines())
+    changed.update(subprocess.check_output(['git','ls-files','--others','--exclude-standard'],cwd=root,text=True).splitlines())
+    transport={'CENTRAL/ACTIVE_JOB_CONTRACT.json','CENTRAL/MAINLINE_AUTHORIZATION.json','CENTRAL/CURRENT_STATUS.md',
+        'CENTRAL/ARCHITECTURE_REVIEW_STATE.json','RESULTS/'+manifest['task_id']+'.json'}
+    if changed-transport-set(bindings):raise RoutingError('terminal repair review omitted task source/authority effects')
+    return compiled
+
+
 def _verified_skill_metadata(root, metadata, input_blob, terminal_manifest='', *, manifest=None, verify_checks=True):
     """Bind immutable input first, then accept only verified plan derivations."""
     derived = ('scope_paths', 'task_actions', 'use_skills', 'required_skills')
@@ -1170,6 +1206,11 @@ def _completion_command(args):
         receipt=execute_skill_checks(root,metadata,policy,input_blob=input_blob,status=status,evidence=evidence,terminal_manifest=manifest_path,changed_paths=changed,prior_completion=manifest.get('skill_completion'))
         Path(args.output).write_text(json.dumps(receipt,indent=2)+'\n')
         return {'status':'PASS' if all(c['exit_code']==0 for r in receipt['receipts'] for c in r['checks']) else 'FAIL','output':args.output}
+    if manifest.get('terminal_repair_proof'):
+        rows=re.findall(r'^jev_checkpoint_manifest:\s*([^\r\n]+)\r?$',report,re.M)
+        if len(rows)!=1 or rows[0].strip()!=manifest_path:
+            raise RoutingError('terminal repair report manifest pointer mismatch')
+        metadata=verify_terminal_repair_review(root,manifest,metadata)
     verdict=verify_skill_completion(root,metadata,policy,manifest,input_blob=input_blob,status=status,changed_paths=changed,allow_invalidated=args.command=='ci')
     if args.command=='ci':
         result=subprocess.run([sys.executable,'-m','unittest',*policy['universal_ci_tests']],cwd=root)
