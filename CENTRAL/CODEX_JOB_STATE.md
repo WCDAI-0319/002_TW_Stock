@@ -30,7 +30,7 @@ skill_route_class: governance_repair
 resolved_skill_chain: SKILLS/execution-planner/SKILL.md
 governance_stage_bundle: workspace-hygiene>rule_audit>rule_audit>workspace-hygiene
 execution_scope: ROADMAP_JOB
-execution_plan_path: TEMPORARY/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006/execution-plan.json
 execution_plan_blob: 8c4e8a1de0373b7d25c02b1eae5c63e9c799d71a
 execution_plan_version: 8
 execution_plan_sha256: 998ded7981be5d48a61c766a073d73f87bbcbf16e6e2de4e9272f21e441410c1
+execution_plan_terminal_reference: 3dfea8bee3209cff433e3c0c5efc41d33cd6ad71:RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.json#execution_plan
