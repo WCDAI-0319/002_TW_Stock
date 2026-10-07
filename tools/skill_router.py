@@ -1210,7 +1210,9 @@ def _completion_command(args):
         rows=re.findall(r'^jev_checkpoint_manifest:\s*([^\r\n]+)\r?$',report,re.M)
         if len(rows)!=1 or rows[0].strip()!=manifest_path:
             raise RoutingError('terminal repair report manifest pointer mismatch')
-        metadata=verify_terminal_repair_review(root,manifest,metadata)
+        if metadata.get('input_blob',input_blob)!=input_blob:
+            raise RoutingError('terminal input identity mismatch')
+        metadata=verify_terminal_repair_review(root,manifest,{**metadata,'input_blob':input_blob})
     verdict=verify_skill_completion(root,metadata,policy,manifest,input_blob=input_blob,status=status,changed_paths=changed,allow_invalidated=args.command=='ci')
     if args.command=='ci':
         result=subprocess.run([sys.executable,'-m','unittest',*policy['universal_ci_tests']],cwd=root)

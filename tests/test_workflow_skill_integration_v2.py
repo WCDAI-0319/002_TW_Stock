@@ -51,6 +51,29 @@ class TerminalRepairCallerCoverageTests(unittest.TestCase):
                 skill_router.verify_terminal_repair_review(self.root,self.manifest,self.metadata)
             proof.assert_not_called();original.assert_not_called()
 
+    def test_raw_thin_completion_binds_its_verified_cli_input_without_overwriting_a_conflict(self):
+        from tools import skill_router,workflow_policy_projection
+        metadata={k:v for k,v in self.metadata.items() if k!='input_blob'}
+        metadata['terminal_status_sync_token']='TOKEN'
+        self.manifest.update(terminal_evidence='RESULTS/T.md',terminal_status_sync_token='TOKEN')
+        (self.root/'RESULTS/T.json').write_text(json.dumps(self.manifest),encoding='utf-8')
+        (self.root/'RESULTS/T.md').write_text('Task: T\nStatus: BLOCKED\nterminal_status_sync_token: TOKEN\njev_checkpoint_manifest: RESULTS/T.json\n',encoding='utf-8')
+        (self.root/'CENTRAL/CURRENT_STATUS.md').write_text('terminal_status_sync_token: TOKEN\n',encoding='utf-8')
+        args=SimpleNamespace(command='verify-completion',repo=str(self.root),input='unused',manifest='RESULTS/T.json',
+            input_blob='a'*40,status='BLOCKED',evidence='RESULTS/T.md')
+        def exact_caller(root,manifest,owned):
+            self.assertEqual(owned['input_blob'],args.input_blob)
+            return owned
+        with patch.object(skill_router,'load_policy',return_value={}),patch.object(skill_router,'read_metadata',return_value=metadata),\
+             patch.object(workflow_policy_projection,'verify'),patch.object(skill_router,'verify_terminal_repair_review',side_effect=exact_caller) as repair,\
+             patch.object(skill_router,'verify_skill_completion',return_value={'status':'PASS'}):
+            self.assertEqual(skill_router._completion_command(args),{'status':'PASS'})
+            repair.assert_called_once()
+            metadata['input_blob']='b'*40;repair.reset_mock()
+            with self.assertRaisesRegex(ValueError,'terminal input identity mismatch'):
+                skill_router._completion_command(args)
+            repair.assert_not_called()
+
     def test_missing_additive_source_coverage_stops(self):
         self.manifest['terminal_repair_review']['source_bindings']={}
         with self.assertRaisesRegex(ValueError,'omitted'):self.verify()
