@@ -1115,6 +1115,115 @@
           "writer_ownership_certified": false
         },
         "escalation_reason": "CONTINUING_WRITER_CONFIGURED_PROFILE"
+      },
+      "BLOCKER_TERMINAL_PATH_REVIEW": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "status": "PASS",
+            "unresolved_findings": 0,
+            "findings": [],
+            "review_scope": "Zero-research BLOCKED documentation, preserved authority and proposed existing finalizer route; terminal sealing remains with the root.",
+            "authority_bindings": {
+              "input_blob": "61da27b76d50b311f5b51d595e78f5814493ce3c",
+              "base_commit": "3dfea8bee3209cff433e3c0c5efc41d33cd6ad71",
+              "original_lock_commit": "7f6faa5c98c2dbfb28e08809dbd031af52168ef3",
+              "executor_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+              "review_publication_commit": "42eb32d87989c8c82a00e0513e89c6e99880c8ae",
+              "review_plan_blob": "7bb54b2c49b2ee9ad509720d5ff3e5405e41223a",
+              "direct_user_authority_journal_line": 26475,
+              "direct_user_authority_turn_id": "01a114ca-3ca7-78f2-8d57-a79837f3ab3e"
+            },
+            "reviewed_behaviors": [
+              "Original RUNNING lock, task, input, base and executor bindings match exact Git objects. Published input remains unchanged.",
+              "Published closure plan matches the runtime copy and its recomputed sealed SHA256. Original intent fields and scientific acceptance remain unchanged.",
+              "Actual acquisition output records EXECUTE; actual science compiler output records exit 2 and STOP: scope exceeds user envelope.",
+              "Sixteen frozen DATA output paths exceed the unchanged envelope. Historical actions exceed actions=[]; no scope redirection, action relabeling or validator repair supplies authority.",
+              "Actual changed and untracked paths are exactly the six declared closure paths. Mainline authorization flags and history remain unchanged; architecture accounting adds this task once.",
+              "The human blocker package covers the blocked prerequisite, attempted paths, unattempted paths, required unblock evidence and absence of another lawful productive scientific path.",
+              "Scientific execution and acceptance remain negative. Existing BLOCKED verification uses structural checks without requiring COMPLETE scientific acceptance.",
+              "Existing finalizer and ACK guards require exact task/input/owner/base, synchronized committed terminal truth, exact-main successful CI, matching BLOCKED ACK and subsequent transport retirement."
+            ],
+            "preservation_verification": {
+              "status": "PASS",
+              "prior_task_status": "BLOCKED",
+              "checkpoint": "USER_PAUSE_PLAN_V62",
+              "frozen_plan_version": 62,
+              "frozen_plan_sha256": "5b8905b9aefd60443cdc308f01c9875690f0f403842eda8d39f80259838c0acb",
+              "prior_manifest_raw_sha256": "83977c6b06e02547fa4688776974ed6c2de4f4a58d13c9d7f68ad337023e6fb0",
+              "done_units": 38,
+              "pending_units": [
+                "R5_HELD_COST",
+                "R5_HELD_REMOVAL",
+                "R5_HELD_ROBUSTNESS_COVERAGE",
+                "A_R5_HELD_ROBUSTNESS_OUTCOME_REVIEW"
+              ],
+              "held_inventory_raw_sha256": "6cf6d05023bc45fa0ed87680979a00a1beddbdb7b964756603dc7a8b55f70780",
+              "held_files_verified_by_size_and_sha256": 9,
+              "held_total_bytes": 3450130,
+              "held_files_absent_from_checkout": true,
+              "paused_outputs_accepted": false,
+              "prior_manifest_and_model_match_task_base": true,
+              "job45_complete": false
+            },
+            "source_bindings": {
+              "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.md": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "b3e7f6d259877db692f826feb946c91422f1b31eb022e59680e73d5c6c773892"
+              },
+              "CENTRAL/CURRENT_STATUS.md": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "268f9641299922041e9dc00f98b52210b81262aa1246851fe58611d8d5fd8f10"
+              },
+              "CENTRAL/MAINLINE_AUTHORIZATION.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "4c5c862a6dfa87410de66905bed7fb3c1a311db01b207029ee9ee57d7366603b"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "4c640fbada253c6ac74b9a6396e51fe738dfe16e5eb3b11d84caf507bd2b1818"
+              },
+              "MODEL/LATEST_MODEL.md": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "7c54574859a6f1c1fcaffd7b2e18154564c2ca3826a9fb9c74d360606ba1eaf7"
+              }
+            },
+            "declined_to_judge": [
+              "Scientific outcomes and acceptance: excluded by the direct user instruction and manual review scope.",
+              "Final root-manifest and pointer packaging: intentionally excluded from stable bindings; publication embedding and receipts await this review.",
+              "Remote exact-main CI, matching BLOCKED ACK and retirement success: remain pending root execution and durable verification."
+            ]
+          }
+        },
+        "output_fingerprint": "8348c0153031b5ceadc0ee0574cbaa56da0423b06c4dc3a77d777a79c417487f",
+        "consumed_inputs": {
+          "closure": "ec0cc05cbbd198ff09afd00b07b5088c746f3b79394c59c10f50f694d19649b2",
+          "closure:file:CENTRAL/CURRENT_STATUS.md": "680da162794a86b5c96592ba4f7d0bc60f3b3f7b7a9bc4bb4ef0ac4df4c7c3f1",
+          "closure:file:CENTRAL/ACTIVE_JOB_CONTRACT.json": "a445e9c913ddf57181efb675971ce580bd7c7155badba95d0ee57f9fa7541840",
+          "closure:file:CENTRAL/MAINLINE_AUTHORIZATION.json": "153a09cb4bfdcf191a132e73e999ef6f7abfa13ca81f9e3e5ac946be8ba23330",
+          "closure:file:CENTRAL/ARCHITECTURE_REVIEW_STATE.json": "0b75fe604a81215630ebd8eb9f1d16f765fb4c876f7ae3937a45eeed011a7821",
+          "closure:file:RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.json": "db7834495d355636b0354a008d96e0fcf2cadaaa907b90f8a7b65ad89614b338",
+          "closure:file:RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.md": "f2c3400cf13e434421e076712813d225fc10ee767426b25615aba76b1154609f"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [],
+        "skill": null,
+        "plan_version": 1,
+        "material_effects": {},
+        "material_text_identities": {},
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a113fc-6137-7842-8542-359d18ee9d3b",
+          "turn_id": "01a114d1-2e81-7652-95df-e9e41fef0115",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\07\\rollout-2026-10-07T09-31-09-01a113fc-6137-7842-8542-359d18ee9d3b.jsonl",
+          "writer_ownership_certified": false,
+          "parent_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "agent_path": "/root/gov_overdo_review",
+          "unit_id": "BLOCKER_TERMINAL_PATH_REVIEW",
+          "unit_scope_sha256": "be4d58febc3083c58a155234e20d30b3a43946cfbe005287ac77b588119976a0"
+        }
       }
     },
     "executions": [
@@ -1123,6 +1232,20 @@
         "plan_version": 1,
         "output_fingerprint": "ec0cc05cbbd198ff09afd00b07b5088c746f3b79394c59c10f50f694d19649b2",
         "consumed_inputs": {}
+      },
+      {
+        "unit_id": "BLOCKER_TERMINAL_PATH_REVIEW",
+        "plan_version": 1,
+        "output_fingerprint": "8348c0153031b5ceadc0ee0574cbaa56da0423b06c4dc3a77d777a79c417487f",
+        "consumed_inputs": {
+          "closure": "ec0cc05cbbd198ff09afd00b07b5088c746f3b79394c59c10f50f694d19649b2",
+          "closure:file:CENTRAL/CURRENT_STATUS.md": "680da162794a86b5c96592ba4f7d0bc60f3b3f7b7a9bc4bb4ef0ac4df4c7c3f1",
+          "closure:file:CENTRAL/ACTIVE_JOB_CONTRACT.json": "a445e9c913ddf57181efb675971ce580bd7c7155badba95d0ee57f9fa7541840",
+          "closure:file:CENTRAL/MAINLINE_AUTHORIZATION.json": "153a09cb4bfdcf191a132e73e999ef6f7abfa13ca81f9e3e5ac946be8ba23330",
+          "closure:file:CENTRAL/ARCHITECTURE_REVIEW_STATE.json": "0b75fe604a81215630ebd8eb9f1d16f765fb4c876f7ae3937a45eeed011a7821",
+          "closure:file:RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.json": "db7834495d355636b0354a008d96e0fcf2cadaaa907b90f8a7b65ad89614b338",
+          "closure:file:RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.md": "f2c3400cf13e434421e076712813d225fc10ee767426b25615aba76b1154609f"
+        }
       }
     ],
     "reads": {},
