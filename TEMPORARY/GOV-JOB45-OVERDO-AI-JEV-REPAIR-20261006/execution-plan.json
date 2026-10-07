@@ -100,7 +100,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 4,
+  "version": 5,
   "amendments": [
     {
       "version": 2,
@@ -128,6 +128,16 @@
     {
       "version": 4,
       "parent_plan_sha256": "7f9408b99e2fa0cd8f5bb4e9d248b2640aa3611bf82fe70e94f5c92e4104b9df",
+      "kind": "LOCAL_RETRY",
+      "reason": "Bounded terminal interaction repair: consume the sole declared review output and separate exactly two independently verified plan transport pins from thin pointer substance. Focused41 regressions passed; no scientific execution.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "GOV_CORE"
+    },
+    {
+      "version": 5,
+      "parent_plan_sha256": "0528ad16a7e40f2e3628b2ecbdfc5df7c762010106fc187d819872aa32542963",
       "kind": "LOCAL_RETRY",
       "reason": "Bounded terminal interaction repair: consume the sole declared review output and separate exactly two independently verified plan transport pins from thin pointer substance. Focused41 regressions passed; no scientific execution.",
       "invalidated": [],
@@ -1744,7 +1754,7 @@
               },
               "tools/jev_checkpoints.py": {
                 "hash_mode": "UTF8_LF",
-                "sha256": "c0a544d60df80ec6a2b4ff2417026bdba3cbe8f3f07a451ac3e14e5e2db97c8d"
+                "sha256": "9df6232273437e7f336d786c21137fbf4491b065833ae6e7de48deeadc294fff"
               },
               "CENTRAL/WORKSPACE_POLICY.md": {
                 "hash_mode": "UTF8_LF",
@@ -1760,12 +1770,12 @@
               },
               "tests/test_job45_governance_integration.py": {
                 "hash_mode": "UTF8_LF",
-                "sha256": "f6064d83824a2f40b04ed79625f449e6f31168e6cb07c431ecbf7d54287d23d3"
+                "sha256": "cff906f1314b06faa5c7c910a5d04072f01d7192e36957ac01af78aad60ed15e"
               }
             },
             "focused_tests": 41,
             "interaction_tests": 11,
-            "log_sha256": "b0118a1f71da545dd093d5ea9c22f2869e98f759bb4503ca0e33baaefada2ef3",
+            "log_sha256": "4830eb0acf90dedc8e8b5281838ba47a835d2db407e047a3535b9c99b97c1902",
             "atomic_fixture_units": 31,
             "compiled_fixture_units": 13,
             "material_reviews": 6,
@@ -1829,7 +1839,7 @@
             "full_selected_terminal_checks": "PENDING_TERMINAL_UNIT"
           }
         },
-        "output_fingerprint": "a8f43288fa06c65b992e7cd3ee81e3ccee45c98cbd98f934f5046c9fe4665328",
+        "output_fingerprint": "37d11a0d31454fac62b56aaefea56bb6de7a884d9c9f921bcb79735fa97c3854",
         "consumed_inputs": {},
         "runtime_profile": "SOL_XHIGH",
         "mutations": [
@@ -1842,15 +1852,15 @@
           "tests/test_job45_governance_integration.py"
         ],
         "skill": null,
-        "plan_version": 4,
+        "plan_version": 5,
         "material_effects": {
           "tools/execution_planner.py": "f12ead35f0d48a4e15fff57817ae8a30af50d78c231d6ba73bf842f7a7560d02",
           "tools/work_unit_router.py": "41ac09e35b71f5331fe01bb4d41008c67521e911e2232ddd319929dfa9403416",
-          "tools/jev_checkpoints.py": "c0a544d60df80ec6a2b4ff2417026bdba3cbe8f3f07a451ac3e14e5e2db97c8d",
+          "tools/jev_checkpoints.py": "9df6232273437e7f336d786c21137fbf4491b065833ae6e7de48deeadc294fff",
           "CENTRAL/WORKSPACE_POLICY.md": "543d71ab4ad7454e841ccce9cd0e1835bbf6317c711daabcbbb9f255fb2647b2",
           "CENTRAL/SKILL_ROUTING_POLICY.json": "ac0f63b858ec938c0a6359a112c28c704c9fc60e5c857a2db6a3c0c490b1e10d",
           "SKILLS/execution-planner/SKILL.md": "800db99452546d7c14891a70d33b40658fd7f412288c51c7e0d3484c2545173d",
-          "tests/test_job45_governance_integration.py": "f6064d83824a2f40b04ed79625f449e6f31168e6cb07c431ecbf7d54287d23d3"
+          "tests/test_job45_governance_integration.py": "cff906f1314b06faa5c7c910a5d04072f01d7192e36957ac01af78aad60ed15e"
         },
         "material_text_identities": {
           "tools/execution_planner.py": {
@@ -1863,7 +1873,7 @@
           },
           "tools/jev_checkpoints.py": {
             "hash_mode": "UTF8_LF",
-            "sha256": "c0a544d60df80ec6a2b4ff2417026bdba3cbe8f3f07a451ac3e14e5e2db97c8d"
+            "sha256": "9df6232273437e7f336d786c21137fbf4491b065833ae6e7de48deeadc294fff"
           },
           "CENTRAL/WORKSPACE_POLICY.md": {
             "hash_mode": "UTF8_LF",
@@ -1879,7 +1889,7 @@
           },
           "tests/test_job45_governance_integration.py": {
             "hash_mode": "UTF8_LF",
-            "sha256": "f6064d83824a2f40b04ed79625f449e6f31168e6cb07c431ecbf7d54287d23d3"
+            "sha256": "cff906f1314b06faa5c7c910a5d04072f01d7192e36957ac01af78aad60ed15e"
           }
         },
         "native_runtime": {
@@ -1910,6 +1920,12 @@
         "unit_id": "GOV_CORE",
         "plan_version": 4,
         "output_fingerprint": "a8f43288fa06c65b992e7cd3ee81e3ccee45c98cbd98f934f5046c9fe4665328",
+        "consumed_inputs": {}
+      },
+      {
+        "unit_id": "GOV_CORE",
+        "plan_version": 5,
+        "output_fingerprint": "37d11a0d31454fac62b56aaefea56bb6de7a884d9c9f921bcb79735fa97c3854",
         "consumed_inputs": {}
       }
     ],
@@ -2073,6 +2089,26 @@
         ],
         "semantic_reads": 1,
         "recovery": "Same native session source inspection and implementation"
+      },
+      "c9047ca29a1160d94d62c1ee975338ead8e5c0ed3dca0182938f21f665a057b7": {
+        "path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\jev_checkpoints.py",
+        "content_sha256": "9df6232273437e7f336d786c21137fbf4491b065833ae6e7de48deeadc294fff",
+        "slice": [
+          144,
+          170
+        ],
+        "semantic_reads": 1,
+        "recovery": "Same native session source inspection and implementation"
+      },
+      "03f9eff8ea5e920bdd26419031e2394d96bb5e24d8f0e5a18562f036cb254f9a": {
+        "path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tests\\test_job45_governance_integration.py",
+        "content_sha256": "cff906f1314b06faa5c7c910a5d04072f01d7192e36957ac01af78aad60ed15e",
+        "slice": [
+          1,
+          210
+        ],
+        "semantic_reads": 1,
+        "recovery": "Same native session source inspection and implementation"
       }
     },
     "artifacts": {},
@@ -2123,5 +2159,5 @@
       "GOV_TERMINAL"
     ]
   ],
-  "plan_sha256": "0528ad16a7e40f2e3628b2ecbdfc5df7c762010106fc187d819872aa32542963"
+  "plan_sha256": "9096483b5bb14a60ecdce10c85a054e62b9bde043e6c4008a717da74166dcdf0"
 }
