@@ -1320,6 +1320,50 @@ class TerminalRecoveryUmbrellaTests(unittest.TestCase):
     def test_new_umbrella_consumption_preserves_first_repair_chain(self):
         self.assertEqual(self.paths,self.verify())
 
+    def activity_commit(self,status,note,**changes):
+        parent=self.git('rev-parse','origin/gpt-dispatch')
+        self.git('read-tree',parent)
+        self.state.update(executor_status=status,executor_note=note,executor_checkpoint=self.window_checkpoint,**changes)
+        self.save_state();self.git('add','CENTRAL/CODEX_JOB_STATE.md')
+        commit=self.git('commit-tree',self.git('write-tree'),'-p',parent,'-m',note)
+        self.git('update-ref','HEAD',commit)
+        self.git('update-ref','refs/remotes/origin/gpt-dispatch',commit)
+        self.proof['bounded_repair_terminal_recovery_commit']=commit
+        self.git('read-tree',self.window_checkpoint)
+        return commit
+
+    def test_interrupted_pause_and_handoff_preserve_history_before_active_consumption(self):
+        # Reproduce the STATE-only USER_SOFT_PAUSE 526f05c2 and
+        # USER_RECOVER_PLAN 340bfdd4 transitions retained by the real task.
+        for note in ('USER_SOFT_PAUSE','USER_RECOVER_PLAN'):
+            self.activity_commit('INTERRUPTED',note)
+            self.assertEqual(self.paths,self.verify())
+        self.activity_commit('ACTIVE','same-lock Continue')
+        self.append_repair(cause='TERMINAL_ACTIVITY_LINEAGE')
+        self.assertEqual(self.paths,self.verify())
+
+    def test_interrupted_activity_cannot_rewrite_non_activity_authority(self):
+        self.activity_commit('INTERRUPTED','forged authority',bounded_repair_authorization_id='FOREIGN')
+        with self.assertRaisesRegex(planner.PlanError,'activity rewrote receipt/authority'):self.verify()
+
+    def test_interrupted_activity_cannot_rewrite_receipt(self):
+        parent=self.git('rev-parse','origin/gpt-dispatch');self.git('read-tree',parent)
+        self.window_receipt['consumption']['terminal_recovery_repairs'].append({'forged':'receipt'})
+        self.save_json(self.window_path,self.window_receipt);self.git('add',self.window_path)
+        tree=self.git('write-tree');rewritten=self.git('commit-tree',tree,'-p',parent,'-m','receipt-only rewrite')
+        self.git('update-ref','refs/remotes/origin/gpt-dispatch',rewritten)
+        self.activity_commit('INTERRUPTED','pause after unreceipted rewrite')
+        with self.assertRaises(planner.PlanError):self.verify()
+
+    def test_additive_repair_consumption_still_requires_active(self):
+        self.activity_commit('INTERRUPTED','paused executor')
+        self.append_repair(cause='TERMINAL_ACTIVITY_LINEAGE')
+        with self.assertRaisesRegex(planner.PlanError,'consumption not ACTIVE'):self.verify()
+
+    def test_activity_lineage_rejects_unknown_status(self):
+        self.activity_commit('PENDING','unsupported activity in this repair window')
+        with self.assertRaisesRegex(planner.PlanError,'activity status invalid'):self.verify()
+
     def test_window_rejects_foreign_proof_and_physical_or_index_source_drift(self):
         before=copy.deepcopy(self.proof)
         for key in ('dispatch_lock_commit','bounded_repair_consumption_commit','bounded_repair_prior_authorization_commit'):

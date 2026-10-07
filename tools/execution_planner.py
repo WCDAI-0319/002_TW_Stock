@@ -2667,11 +2667,14 @@ def _terminal_recovery_umbrella_scope(root, plan, proof, *, recovery_entries=Non
     checkpoint=source_record(record,observed,first=True)
     seen_records=[]
     for c,p in reversed(list(chain(latest,initial))):
-        prev=obj(p,path);now=obj(c,path);cs=owned(c,active=True);ps=owned(p)
+        prev=obj(p,path);now=obj(c,path);cs=owned(c);ps=owned(p)
         if delta(p,c)=={sp}:
+            if cs.get('executor_status') not in ('ACTIVE','INTERRUPTED'):
+                raise PlanError('terminal recovery activity status invalid')
             if now!=prev or {k:v for k,v in cs.items() if k not in activity}!={k:v for k,v in ps.items() if k not in activity}:
                 raise PlanError('terminal recovery activity rewrote receipt/authority')
             continue
+        if cs.get('executor_status')!='ACTIVE':raise PlanError('terminal recovery consumption not ACTIVE')
         prev_rows=prev.get('consumption',{}).get('terminal_recovery_repairs',[]);rows=now.get('consumption',{}).get('terminal_recovery_repairs',[])
         if (delta(p,c)!={sp,path} or {k:v for k,v in now.items() if k!='consumption'}!=grant
                 or {k:v for k,v in now.get('consumption',{}).items() if k!='terminal_recovery_repairs'}!={k:v for k,v in record.items() if k!='terminal_recovery_repairs'}
