@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "kind": "USER_EXPLICIT_SAME_LOCK_BOUNDED_REPAIR",
+  "authorization_id": "V62_TERMINAL_RECOVERY_UMBRELLA_1",
+  "task_id": "JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007",
+  "current_input_blob": "61da27b76d50b311f5b51d595e78f5814493ce3c",
+  "running_main_base": "3dfea8bee3209cff433e3c0c5efc41d33cd6ad71",
+  "executor_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+  "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+  "target_repo": "WCDAI-0319/002_TW_Stock",
+  "preserve_job": "JOB4_5",
+  "original_lock_commit": "7f6faa5c98c2dbfb28e08809dbd031af52168ef3",
+  "preserve_status": "RUNNING",
+  "preserve_task_id": true,
+  "preserve_research_intent": true,
+  "observed_main_head": "e9a97c70a35c000b93299e1297ae4ec445bacc0a",
+  "expected_dispatch_head": "1cd5462fb2a0aa6e7bdc0d61138f76db79037190",
+  "prior_consumed_repair": {
+    "grant_path": "DATA/Download/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007/terminal-ci-historical-certificate-repair-authorization.json",
+    "consumed_grant_blob": "d9447beeda9739c901d3cd8400557c2d9008bbd9",
+    "original_authorization_blob": "1d84f7dbf608adc6d10889687e0e21c7420b9112",
+    "count": 1,
+    "main_checkpoint": "e9a97c70a35c000b93299e1297ae4ec445bacc0a",
+    "preserve_original_authorization_and_consumption_unchanged": true
+  },
+  "user_authority": {
+    "source": "DIRECT_USER_MESSAGE",
+    "original_user_message": "可以不要走走停停嗎?一次走完可以嗎?",
+    "approved_paths": [
+      "tests/test_execution_planner.py",
+      "tools/execution_planner.py"
+    ],
+    "approved_context": "Finish same-lock terminal recovery without another Go for deterministic terminal implementation defects."
+  },
+  "one_time_bounded_repair": {
+    "authorized": true,
+    "max_consumptions": 1,
+    "allowed_main_paths": [
+      "tests/test_execution_planner.py",
+      "tools/execution_planner.py"
+    ],
+    "required_repairs": [
+      "Finish terminal repair-proof packaging and additive post-repair review.",
+      "Implement TERMINAL_RECOVERY_UMBRELLA_V1 for later same-lock terminal repairs."
+    ]
+  },
+  "expected_path_identities": {
+    "tools/execution_planner.py": {
+      "git_blob": "9c973d4823d0e61633625c1049b0655fc235c1b8",
+      "sha256_git_bytes": "e2c929ccaad9ab6e5d881aef81f6b9c1af845f4175e9114474e480c3044d82ad"
+    },
+    "tests/test_execution_planner.py": {
+      "git_blob": "63436011544e9d1a17e362c50cdc767ef01b023e",
+      "sha256_git_bytes": "9ad3d6604f0a726b6c820cfaa0aa4ee24d9e1b7c838afabf173f4ed46af0f5d6"
+    }
+  },
+  "terminal_recovery_umbrella": {
+    "schema": "TERMINAL_RECOVERY_UMBRELLA_V1",
+    "active_after_initial_consumption": true,
+    "terminal_status_target": "BLOCKED",
+    "max_distinct_repairs": 8,
+    "max_attempts_per_root_cause": 2,
+    "allowed_main_paths": [
+      "tools/execution_planner.py",
+      "tests/test_execution_planner.py",
+      "tools/skill_router.py",
+      "tests/test_workflow_skill_integration_v2.py",
+      "tools/job_controller.py",
+      "tools/finalize_dispatch.ps1",
+      "tools/ack_dispatch.ps1",
+      "tools/execution_readiness.py",
+      "tools/retry_guard.py",
+      "tests/test_terminal_workflow_reliability.py",
+      "tests/test_remote_governance_verification.py",
+      "tests/test_dispatch_running_lock.py",
+      "tests/test_gpt_dispatch_write_scope.py",
+      "tests/test_dispatch_content_compliance.py"
+    ],
+    "allowed_packaging_paths": [
+      "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.json",
+      "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.md",
+      "CENTRAL/CURRENT_STATUS.md",
+      "CENTRAL/ARCHITECTURE_REVIEW_STATE.json"
+    ],
+    "forbidden_classes": [
+      "SCIENCE",
+      "RESEARCH_AUTHORITY",
+      "JOB_TRANSITION",
+      "MODEL_OR_BASELINE",
+      "DATA_SEMANTICS",
+      "2026",
+      "FREEZE",
+      "PRODUCTION",
+      "POLICY_OR_WORKFLOW_CHANGE"
+    ],
+    "continue_until": [
+      "EXACT_MAIN_CI_PASS",
+      "MATCHING_BLOCKED_ACK",
+      "TRANSPORT_RETIRED"
+    ],
+    "stop_if": [
+      "PATH_OUTSIDE_ENVELOPE",
+      "RESERVED_DECISION",
+      "ROOT_CAUSE_RETRY_EXHAUSTED",
+      "INTEGRITY_CONFLICT"
+    ]
+  },
+  "continuation": {
+    "same_task": true,
+    "same_lock": true,
+    "same_writer": true,
+    "no_second_preflight": true,
+    "no_retry_reset": true,
+    "preserve_original_intent_and_history": true,
+    "terminalization_only": true,
+    "science_execution_forbidden": true,
+    "no_additional_user_go_for_umbrella_repairs": true
+  }
+}
