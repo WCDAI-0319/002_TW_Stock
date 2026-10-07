@@ -1687,9 +1687,252 @@
     "state": "SKIPPED"
   },
   "ledger": {
-    "units": {},
-    "executions": [],
-    "reads": {},
+    "units": {
+      "GOV_CORE": {
+        "state": "DONE",
+        "outputs": {
+          "implementation_proof": {
+            "status": "PASS",
+            "source_bindings": {
+              "tools/execution_planner.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "7456763bc488914af0319927c1ecf886aa16bf0cf26227e9c0acd0ac7dd67f41"
+              },
+              "tools/work_unit_router.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "3e48ea57748c56086289f3aa16d7e61ddb82b6d72fbe7cb54b4d7865b2174671"
+              },
+              "tools/jev_checkpoints.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "2e600b537ccb07b4250e33bd2aff1643bc6d3bffe279dd5e4b579e00b674de43"
+              },
+              "CENTRAL/WORKSPACE_POLICY.md": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "543d71ab4ad7454e841ccce9cd0e1835bbf6317c711daabcbbb9f255fb2647b2"
+              },
+              "CENTRAL/SKILL_ROUTING_POLICY.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "93cb159154e0b1f840715eb846ecda2bd36dec674f0b395f012785afbe5faf64"
+              },
+              "SKILLS/execution-planner/SKILL.md": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "e4d3099ff8282b68bd023d55a43e004b6f87ffb57cd16bbbca62c4371afc50bd"
+              },
+              "tests/test_job45_governance_integration.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "4304980290b37c55510acb7935aa514639d33565a47a303f90cb1c62a09b7436"
+              }
+            },
+            "focused_tests": 39,
+            "interaction_tests": 9,
+            "log_sha256": "ab262e3fdccff3c4e7f8873e9f04e8c948b361ba58433c6632d9ade57603f2ad",
+            "atomic_fixture_units": 31,
+            "compiled_fixture_units": 13,
+            "material_reviews": 6,
+            "compiled_fixture_waves": 13,
+            "old_v62_units": 42,
+            "old_v62_waves": 37,
+            "fixture_is_scientific_replay": false,
+            "scope": "Compiler, invalidation, material text identity, terminal integrity, routing and Jev interaction",
+            "preservation": {
+              "status": "PASS",
+              "prior_manifest_sha256": "83977c6b06e02547fa4688776974ed6c2de4f4a58d13c9d7f68ad337023e6fb0",
+              "frozen_plan_sha256": "5b8905b9aefd60443cdc308f01c9875690f0f403842eda8d39f80259838c0acb",
+              "frozen_plan_version": 62,
+              "done": 38,
+              "unfinished": [
+                "R5_HELD_COST",
+                "R5_HELD_REMOVAL",
+                "R5_HELD_ROBUSTNESS_COVERAGE",
+                "A_R5_HELD_ROBUSTNESS_OUTCOME_REVIEW"
+              ],
+              "job45_complete": false,
+              "paused_outputs_count": 9,
+              "paused_outputs_bytes": 3450130,
+              "hold_inventory_sha256": "6cf6d05023bc45fa0ed87680979a00a1beddbdb7b964756603dc7a8b55f70780",
+              "hold_absolute_path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock_PAUSE_HOLD\\JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005\\USER_PAUSE_PLAN_V62",
+              "model_raw_sha256": "0b985e47a0499b18e2a7522e8b5e6e5eb0c4dd5a962d6551faf90c66b18d38a8",
+              "model_exact_base_bytes_equal": true,
+              "science_delta_paths": []
+            },
+            "jev": {
+              "checkpoint": "MULTI_PATH_NEXT_ACTION",
+              "decision_class": "lawful_next_action_ranking",
+              "risk_level": "LOW",
+              "jev_invoked": false,
+              "input_scope": {
+                "question": "Which lawful verification order best catches a cross-cutting governance interaction defect?",
+                "choices": {
+                  "INTEGRATION_FIRST": "Finish interaction regression, then scoped governance audit.",
+                  "AUDIT_FIRST": "Finish scoped governance audit, then interaction regression."
+                }
+              },
+              "input_evidence_hashes_or_compact_fingerprint": {
+                "sha256": "8b23746f33d4ebae99bcd9d18310a995f7c8cdc0fd938a7fe8e2a6b71fcc3f5d"
+              },
+              "input_fingerprint": "8b23746f33d4ebae99bcd9d18310a995f7c8cdc0fd938a7fe8e2a6b71fcc3f5d",
+              "result": null,
+              "confidence_or_uncertainty": null,
+              "deterministic_facts": {
+                "both_orders_require_all_checks": true,
+                "new_research": false
+              },
+              "advisory_effect": "NONE",
+              "override_or_fallback": "DETERMINISTIC_FALLBACK",
+              "material_effect": false,
+              "skip_reason": "jev_unavailable",
+              "state": "SKIPPED",
+              "failure_class": "CREDENTIALS_UNAVAILABLE",
+              "deterministic_fallback_selected": "INTEGRATION_FIRST",
+              "required_environment_setup": "Inject an existing TYPESAFE_API_KEY into the executor process environment; no purchase or credential acquisition is authorized."
+            },
+            "full_selected_terminal_checks": "PENDING_TERMINAL_UNIT"
+          }
+        },
+        "output_fingerprint": "0c201aa987a43f279e178920e6e2c63e6bec1afb271c424cc3a0521f3b8efaf5",
+        "consumed_inputs": {},
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "tools/execution_planner.py",
+          "tools/work_unit_router.py",
+          "tools/jev_checkpoints.py",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "SKILLS/execution-planner/SKILL.md",
+          "tests/test_job45_governance_integration.py"
+        ],
+        "skill": null,
+        "plan_version": 1,
+        "material_effects": {
+          "tools/execution_planner.py": "7c81bf191bdc645a576b3e682f69729dc5fa7a6f2535379779468f48275c8243",
+          "tools/work_unit_router.py": "41ac09e35b71f5331fe01bb4d41008c67521e911e2232ddd319929dfa9403416",
+          "tools/jev_checkpoints.py": "2e600b537ccb07b4250e33bd2aff1643bc6d3bffe279dd5e4b579e00b674de43",
+          "CENTRAL/WORKSPACE_POLICY.md": "543d71ab4ad7454e841ccce9cd0e1835bbf6317c711daabcbbb9f255fb2647b2",
+          "CENTRAL/SKILL_ROUTING_POLICY.json": "ac0f63b858ec938c0a6359a112c28c704c9fc60e5c857a2db6a3c0c490b1e10d",
+          "SKILLS/execution-planner/SKILL.md": "e4d3099ff8282b68bd023d55a43e004b6f87ffb57cd16bbbca62c4371afc50bd",
+          "tests/test_job45_governance_integration.py": "4304980290b37c55510acb7935aa514639d33565a47a303f90cb1c62a09b7436"
+        },
+        "material_text_identities": {
+          "tools/execution_planner.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "7456763bc488914af0319927c1ecf886aa16bf0cf26227e9c0acd0ac7dd67f41"
+          },
+          "tools/work_unit_router.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "3e48ea57748c56086289f3aa16d7e61ddb82b6d72fbe7cb54b4d7865b2174671"
+          },
+          "tools/jev_checkpoints.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "2e600b537ccb07b4250e33bd2aff1643bc6d3bffe279dd5e4b579e00b674de43"
+          },
+          "CENTRAL/WORKSPACE_POLICY.md": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "543d71ab4ad7454e841ccce9cd0e1835bbf6317c711daabcbbb9f255fb2647b2"
+          },
+          "CENTRAL/SKILL_ROUTING_POLICY.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "93cb159154e0b1f840715eb846ecda2bd36dec674f0b395f012785afbe5faf64"
+          },
+          "SKILLS/execution-planner/SKILL.md": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "e4d3099ff8282b68bd023d55a43e004b6f87ffb57cd16bbbca62c4371afc50bd"
+          },
+          "tests/test_job45_governance_integration.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "4304980290b37c55510acb7935aa514639d33565a47a303f90cb1c62a09b7436"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "turn_id": "01a113d3-764c-7f33-a9f5-d2fb00e47d87",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\04\\rollout-2026-10-04T19-37-46-01a106b4-ac34-7aa0-92ac-d4b9d4388910.jsonl",
+          "writer_ownership_certified": false
+        }
+      }
+    },
+    "executions": [
+      {
+        "unit_id": "GOV_CORE",
+        "plan_version": 1,
+        "output_fingerprint": "0c201aa987a43f279e178920e6e2c63e6bec1afb271c424cc3a0521f3b8efaf5",
+        "consumed_inputs": {}
+      }
+    ],
+    "reads": {
+      "4508bec1504d184451532015529638ae918894bac13af35aee7e1705e9e0afe0": {
+        "path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\execution_planner.py",
+        "content_sha256": "7c81bf191bdc645a576b3e682f69729dc5fa7a6f2535379779468f48275c8243",
+        "slice": [
+          146,
+          287
+        ],
+        "semantic_reads": 1,
+        "recovery": "Same native session source inspection and implementation"
+      },
+      "22dd21e9f7cbf8f018ad126a0b9efa11a05b9710aeb664641134a1581d9608c5": {
+        "path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\execution_planner.py",
+        "content_sha256": "7c81bf191bdc645a576b3e682f69729dc5fa7a6f2535379779468f48275c8243",
+        "slice": [
+          767,
+          816
+        ],
+        "semantic_reads": 1,
+        "recovery": "Same native session source inspection and implementation"
+      },
+      "ca1fce7084a1eb0f28e207e5190245bf19465a3dfd36b69e7a596f255bf37d05": {
+        "path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\work_unit_router.py",
+        "content_sha256": "41ac09e35b71f5331fe01bb4d41008c67521e911e2232ddd319929dfa9403416",
+        "slice": [
+          200,
+          227
+        ],
+        "semantic_reads": 1,
+        "recovery": "Same native session source inspection and implementation"
+      },
+      "864d88cae7b67a61a139c658c993d5e2182ac7a7a54c8238f21c3cb11ad330cd": {
+        "path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\jev_checkpoints.py",
+        "content_sha256": "2e600b537ccb07b4250e33bd2aff1643bc6d3bffe279dd5e4b579e00b674de43",
+        "slice": [
+          144,
+          170
+        ],
+        "semantic_reads": 1,
+        "recovery": "Same native session source inspection and implementation"
+      },
+      "7a819be5cb54bcd9b0dd7d72d37d3e80f1f67ac2448d612f2a3f7991d0c144d0": {
+        "path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\CENTRAL\\WORKSPACE_POLICY.md",
+        "content_sha256": "543d71ab4ad7454e841ccce9cd0e1835bbf6317c711daabcbbb9f255fb2647b2",
+        "slice": [
+          16,
+          125
+        ],
+        "semantic_reads": 1,
+        "recovery": "Same native session source inspection and implementation"
+      },
+      "c63217bcc04d6f81381751afe692f8cd26c1e957a36553649b73db66a4a2ce2e": {
+        "path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\SKILLS\\execution-planner\\SKILL.md",
+        "content_sha256": "e4d3099ff8282b68bd023d55a43e004b6f87ffb57cd16bbbca62c4371afc50bd",
+        "slice": [
+          96,
+          173
+        ],
+        "semantic_reads": 1,
+        "recovery": "Same native session source inspection and implementation"
+      },
+      "cce14376a736e7882856ff94a6811460a9674785f6f4e02daa0396ecb1968090": {
+        "path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tests\\test_job45_governance_integration.py",
+        "content_sha256": "4304980290b37c55510acb7935aa514639d33565a47a303f90cb1c62a09b7436",
+        "slice": [
+          1,
+          210
+        ],
+        "semantic_reads": 1,
+        "recovery": "Same native session source inspection and implementation"
+      }
+    },
     "artifacts": {},
     "derivations": {},
     "checks": {},
