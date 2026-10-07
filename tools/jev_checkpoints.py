@@ -141,6 +141,34 @@ def fingerprint_input(
     return hashlib.sha256(_canonical(payload)).hexdigest()
 
 
+def _guard_typed_choices(result, input_scope, checkpoint):
+    """Validate supplied typed ranks; a choice cannot create another alternative."""
+    if not isinstance(input_scope, Mapping) or not isinstance(input_scope.get('choices'), Mapping): return
+    choices = set(input_scope['choices']) | {'NEED_MORE_EVIDENCE'}
+    if checkpoint == 'NEXT_RUNTIME_RECOMMENDATION' and isinstance(result, dict) and result.get('choice') not in choices:
+        # Preserve the old adviser API's profile spelling through the sole LEVEL owner.
+        from tools.runtime_levels import routing_settings
+        settings = routing_settings()
+        aliases = {v['profile']: k for k, v in settings['levels'].items()}
+        aliases.update({profile: 'RECOMMEND_' + profile for profile in settings['manual']})
+        alias = aliases.get(result.get('choice'))
+        if alias in choices: result['choice'] = alias
+    if not isinstance(result, Mapping) or result.get('choice') not in choices:
+        raise ValueError('illegal typed advisory choice')
+    probabilities = result.get('probabilities')
+    if probabilities is not None:
+        if (not isinstance(probabilities, Mapping) or set(probabilities) - choices
+                or not set(input_scope['choices']).issubset(probabilities)
+                or any(isinstance(p, bool) or not isinstance(p, (int, float)) or not math.isfinite(p)
+                       or not 0 <= p <= 1 for p in probabilities.values())
+                or not math.isclose(sum(probabilities.values()), 1.0, abs_tol=.02)
+                or probabilities.get(result['choice'], -1) < max(probabilities.values()) - 1e-8):
+            raise ValueError('invalid typed advisory probabilities')
+        ranked = result.get('ranked_choices')
+        if ranked is not None and ranked != sorted(probabilities, key=probabilities.get, reverse=True):
+            raise ValueError('invalid typed advisory ranking')
+
+
 def evaluate_checkpoint(
     *,
     checkpoint: str,
@@ -218,6 +246,7 @@ def evaluate_checkpoint(
         response = adviser(payload)
         if not isinstance(response, Mapping) or not response.get("result"):
             raise ValueError("advisory result is missing")
+        _guard_typed_choices(response['result'], input_scope, checkpoint)
         confidence = response.get("confidence", response.get("uncertainty"))
         if confidence is not None:
             if isinstance(confidence, bool) or not isinstance(confidence, (int, float)) or not math.isfinite(confidence):
@@ -260,7 +289,8 @@ def evaluate_checkpoint(
     if forbidden_fields:
         record["deterministic_facts"] = {**dict(deterministic_facts), "rejected_advisory_fields": forbidden_fields}
     if isinstance(response.get('service_metadata'), Mapping):
-        record['service_metadata'] = dict(response['service_metadata'])
+        public_fields = {'model', 'latency_ms', 'status', 'secrets_sent_in_payload', 'authentication'}
+        record['service_metadata'] = {k:v for k,v in response['service_metadata'].items() if k in public_fields}
     if cache is not None:
         cached_record = copy.deepcopy(record)
         cached_record.pop("state", None)
@@ -362,7 +392,11 @@ def audit_manifest(manifest: Mapping[str, Any], *, resolved_plan=None, root=None
                 raise CheckpointError('focused independent review needs canonical resolved plan')
             plan = resolved_plan if resolved_plan is not None else manifest.get('execution_plan',{})
             unit = plan.get('ledger',{}).get('units',{}).get(native.get('unit_id'),{})
-            result = unit.get('outputs',{}).get('result',{})
+            declared = plan.get('units_by_id',{}).get(native.get('unit_id'),{}).get('outputs',[])
+            if len(declared)>1:
+                raise CheckpointError('focused independent review requires one declared output')
+            output_field = declared[0] if len(declared)==1 else 'result'
+            result = unit.get('outputs',{}).get(output_field,{})
             if (unit.get('state') != 'DONE' or unit.get('native_runtime') != native or result.get('status') != 'PASS'
                     or result.get('unresolved_findings') != 0 or result.get('source_bindings') != review['source_bindings']):
                 raise CheckpointError('focused independent review differs from sealed native unit result')

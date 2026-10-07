@@ -41,6 +41,14 @@ RESERVED_ACTIONS = {'FREEZE', 'PRODUCTION', 'HISTORY_REWRITE', 'UNIQUE_EVIDENCE_
 REPLAN_KINDS = {'LOCAL_RETRY', 'OUTPUT_EQUIVALENT', 'SELECTIVE_INVALIDATION',
                 'CHECKER_OR_POLICY_INVALIDATION', 'PLAN_BREAK', 'UNKNOWN_SIDE_EFFECT',
                 'RESERVED_OR_AUTHORITY_CHANGE', 'EXTERNAL_BASE_DRIFT'}
+PHASE_WORK_KINDS = {'SOURCE_BUILD', 'FIXED_REPLAY', 'REGISTRATION',
+                    'DETERMINISTIC_COVERAGE', 'SEMANTIC_DECISION', 'INDEPENDENT_REVIEW',
+                    'TERMINAL', 'PHASE_BATCH'}
+CAPABILITY_KINDS = {'MECHANICAL_METADATA': 'mechanical', 'FIXED_REPLAY': 'fixed_replay',
+                    'DETERMINISTIC_METRICS': 'fixed_replay', 'BOUNDED_RESEARCH': 'ordinary_research',
+                    'BOUNDED_IMPLEMENTATION': 'implementation'}
+SEMANTIC_RISKS = {'PIT_SOURCE_SEMANTICS', 'CAUSAL_IDENTIFICATION', 'ARCHITECTURE',
+                  'CROSS_MODULE', 'TERMINAL_INTEGRATION', 'GOVERNANCE_MEANING'}
 
 
 class PlanError(ValueError):
@@ -128,6 +136,8 @@ def _owner(path, policy):
 
 
 def _unit_skills(row, policy):
+    if 'batch_members' in row:
+        return list(dict.fromkeys(s for m in row['batch_members'] for s in _unit_skills(m, policy)))
     metadata = {'task_class': row['task_type'], 'scope_paths': ', '.join(row['mutates']),
                 'task_actions': ', '.join(row['actions'])}
     return skill_router.required_project_skills(metadata, policy)
@@ -137,8 +147,42 @@ def _validate_unit(row, authority, policy):
     if not isinstance(row, dict) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*', row.get('unit_id', '')):
         raise PlanError('invalid unit identity')
     allowed = {'unit_id', 'goal', 'task_type', 'reads', 'validates', 'mutates', 'reserved',
-               'actions', 'inputs', 'outputs', 'side_effects', 'argv', 'output_path', 'runtime_kind'}
+               'actions', 'inputs', 'outputs', 'side_effects', 'argv', 'output_path', 'runtime_kind',
+               'semantic_risks', 'phase', 'work_kind', 'material_review', 'branch_effect', 'batch_members'}
     if set(row) - allowed: raise PlanError('undeclared unit fields')
+    if row.get('runtime_kind') and row['runtime_kind'] not in CAPABILITY_KINDS:
+        raise PlanError('unknown capability kind')
+    risks = row.get('semantic_risks', [])
+    if (not isinstance(risks, list) or any(not isinstance(r, str) for r in risks)
+            or len(risks) != len(set(risks)) or set(risks)-SEMANTIC_RISKS):
+        raise PlanError('unknown or duplicate semantic risk')
+    if 'phase' in row or 'work_kind' in row:
+        if (not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*', row.get('phase', ''))
+                or row.get('work_kind') not in PHASE_WORK_KINDS):
+            raise PlanError('invalid phase/work classification')
+    proof_fields = ['branch_effect'] if 'branch_effect' in row else []
+    if row.get('work_kind') == 'INDEPENDENT_REVIEW':
+        proof_fields.append('material_review')
+    elif 'material_review' in row:
+        raise PlanError('material review evidence belongs to a review unit')
+    for proof_field in proof_fields:
+        proof = row.get(proof_field)
+        if (not isinstance(proof, dict) or set(proof) != {'decision_effect', 'evidence_hashes'}
+                or not isinstance(proof['decision_effect'], str) or not proof['decision_effect'].strip()
+                or not isinstance(proof['evidence_hashes'], dict) or not proof['evidence_hashes']
+                or any(not isinstance(k, str) or not k or not isinstance(v, str)
+                       or not re.fullmatch('[0-9a-f]{64}', v)
+                       for k, v in proof['evidence_hashes'].items())):
+            label = 'material review' if proof_field == 'material_review' else 'branch'
+            raise PlanError(label + ' requires decision effect and exact evidence')
+    if 'batch_members' in row:
+        members = row['batch_members']
+        if (not isinstance(members, list) or not members
+                or any(not isinstance(m, dict) or 'batch_members' in m for m in members)):
+            raise PlanError('invalid/nested phase batch')
+        for member in members: _validate_unit(member, authority, policy)
+    elif row.get('work_kind') == 'PHASE_BATCH':
+        raise PlanError('phase batch lacks its exact discovered members')
     for field in ('reads', 'validates', 'mutates', 'reserved', 'actions', 'outputs', 'side_effects'):
         if not isinstance(row.get(field), list) or len(row[field]) != len(set(row[field])):
             raise PlanError('invalid unit classification: ' + field)
@@ -172,6 +216,98 @@ def _validate_unit(row, authority, policy):
             raise PlanError('reserved/external Git operation belongs to the existing lifecycle guard')
     if 'output_path' in row and row['output_path'] not in row['mutates']:
         raise PlanError('output path must be a declared mutation')
+
+
+def _batch_projection(root, binding, members, remap):
+    """Keep original phase contracts without adding an executor or scheduler."""
+    profiles = runtime_levels.routing_settings(root)['profiles']
+    worst = max(members, key=lambda r: profiles.index(
+        work_unit_router.minimum_floor(_runtime_unit(binding, r, root), root)[0]))
+    row = copy.deepcopy(worst)
+    row.pop('argv', None); row.pop('output_path', None)
+    if len(members) > 1:
+        row['unit_id'] = 'B_' + members[0]['phase'] + '_' + members[0]['unit_id']
+        row['goal'] = 'Complete the exact discovered members of phase ' + members[0]['phase']
+        if members[0]['work_kind'] != 'INDEPENDENT_REVIEW': row['work_kind'] = 'PHASE_BATCH'
+    row['batch_members'] = copy.deepcopy(members)
+    for field in ('reads', 'validates', 'mutates', 'reserved', 'actions', 'side_effects'):
+        row[field] = list(dict.fromkeys(p for m in members for p in m[field]))
+    row['semantic_risks'] = list(dict.fromkeys(p for m in members for p in m.get('semantic_risks', [])))
+    row['outputs'] = [remap[m['unit_id']]['outputs'][p] for m in members for p in m['outputs']]
+    if len(row['outputs']) != len(set(row['outputs'])): raise PlanError('phase batch output namespace collision')
+    ids = {m['unit_id'] for m in members}; row['inputs'] = {}
+    for member in members:
+        for key, item in member['inputs'].items():
+            if item['unit'] in ids: continue
+            upstream = remap[item['unit']]
+            projection = item['projection'] or list(upstream['outputs'])
+            row['inputs'][member['unit_id']+'__'+key] = {'unit': upstream['unit'],
+                'projection': [upstream['outputs'][p] for p in projection]}
+    if row.get('work_kind') == 'INDEPENDENT_REVIEW':
+        row['material_review'] = {
+            'decision_effect': '; '.join(m['material_review']['decision_effect'] for m in members),
+            'evidence_hashes': {m['unit_id']+'__'+k: v for m in members
+                               for k, v in m['material_review']['evidence_hashes'].items()}}
+    if len(members) == 1:
+        for field in ('argv', 'output_path'):
+            if field in members[0]: row[field] = copy.deepcopy(members[0][field])
+    return row
+
+
+def _phase_batches(root, binding, rows, facts):
+    if not any(r.get('phase') for r in rows): return rows, facts
+    order = _topological(rows); by_id = {r['unit_id']: r for r in rows}; groups = {}
+    for name in order:
+        row = by_id[name]
+        phase = row.get('phase'); role = row.get('work_kind')
+        # Exact command and terminal retry owners retain their original boundary.
+        key = (phase, 'REVIEW' if role == 'INDEPENDENT_REVIEW' else 'WORK',
+               digest(facts.get(name, {}))) if phase and role != 'TERMINAL' and not row.get('argv') and not row.get('output_path') else (name,)
+        groups.setdefault(key, []).append(row)
+    remap = {}; normalized_facts = {}
+    for members in groups.values():
+        name = ('B_'+members[0]['phase']+'_'+members[0]['unit_id']) if len(members)>1 else members[0]['unit_id']
+        for member in members:
+            remap[member['unit_id']] = {'unit': name, 'outputs': {
+                p: (member['unit_id']+'__'+p if len(members)>1 else p) for p in member['outputs']}}
+        if members[0]['unit_id'] in facts: normalized_facts[name] = copy.deepcopy(facts[members[0]['unit_id']])
+    result = [_batch_projection(root, binding, members, remap) for members in groups.values()]
+    _topological(result)
+    return result, normalized_facts
+
+
+def _verify_phase_batches(root, binding, rows, facts):
+    if not any('batch_members' in r for r in rows): return
+    remap = {}; seen = set(); groups = set()
+    for row in rows:
+        members = row.get('batch_members', [row])
+        for member in members:
+            if member['unit_id'] in seen: raise PlanError('duplicate atomic phase contract')
+            seen.add(member['unit_id'])
+            remap[member['unit_id']] = {'unit': row['unit_id'], 'outputs': {
+                p: member['unit_id']+'__'+p if len(members)>1 else p for p in member['outputs']}}
+        if 'batch_members' not in row: continue
+        if len(members)>1 and (any(m.get('argv') or m.get('output_path') or m.get('work_kind')=='TERMINAL'
+                                      for m in members)
+                or len({m.get('phase') for m in members})!=1
+                or len({m.get('work_kind')=='INDEPENDENT_REVIEW' for m in members})!=1):
+            raise PlanError('phase batch crosses an exact command/review boundary')
+        if row.get('phase') and not row.get('argv') and not row.get('output_path') and row.get('work_kind')!='TERMINAL':
+            key=(row['phase'], row.get('work_kind')=='INDEPENDENT_REVIEW', digest(facts.get(row['unit_id'],{})))
+            if key in groups: raise PlanError('phase work split outside a material boundary')
+            groups.add(key)
+        internal=[{**m, 'inputs': {k:v for k,v in m['inputs'].items()
+                   if v['unit'] in {n['unit_id'] for n in members}}} for m in members]
+        _topological(internal)
+    # New branches may consume an existing compiled batch directly. Its aliases
+    # are stable external contracts; never expand or regroup historical DONE work.
+    for row in rows:
+        remap.setdefault(row['unit_id'], {'unit':row['unit_id'], 'outputs':{p:p for p in row['outputs']}})
+    for row in rows:
+        if 'batch_members' not in row: continue
+        expected=_batch_projection(root,binding,row['batch_members'],remap)
+        actual={k:v for k,v in row.items() if k not in {'skills','runtime'}}
+        if actual!=expected: raise PlanError('phase batch changed discovered contracts/dependencies')
 
 
 def _topological(rows, *, reverse=False):
@@ -260,6 +396,7 @@ def compile_plan(root, metadata, intent, inventory, *, units=None, adviser=None,
                  for n, (owner, paths) in enumerate(sorted(groups.items()), 1)]
     rows = copy.deepcopy(units)
     for row in rows: _validate_unit(row, authority, policy)
+    rows, discovered_routing = _phase_batches(root, binding, rows, inventory.get('routing_facts', {}))
     forbidden = set(source['hard_boundaries']) | set(source['reserved_decisions'])
     if any(set(row['actions']) & forbidden for row in rows):
         raise PlanError('action conflicts with original hard boundary/reserved decision')
@@ -277,7 +414,7 @@ def compile_plan(root, metadata, intent, inventory, *, units=None, adviser=None,
                 'base_commit': binding['base_commit'], 'physical_copy_required': protected}
     trace.append(COMPILE_STAGES[8])
     cache = {} if cache is None else cache
-    routing = _routing_inventory(root, binding, rows, inventory.get('routing_facts', {}))
+    routing = _routing_inventory(root, binding, rows, discovered_routing)
     for row in rows:
         row['runtime'] = _route_unit(root, binding, row, cache=cache, routing_facts=routing.get(row['unit_id']))
     trace.append(COMPILE_STAGES[9])
@@ -325,10 +462,10 @@ def compile_plan(root, metadata, intent, inventory, *, units=None, adviser=None,
     return plan
 
 
-def _runtime_unit(binding, row):
+def _runtime_unit(binding, row, root=None):
     """Project classes select Skills; capability classes select runtime floors."""
-    if row.get('runtime_kind'):
-        if (row['runtime_kind'] != 'MECHANICAL_METADATA' or row['mutates'] or row['validates']
+    if row.get('runtime_kind') == 'MECHANICAL_METADATA':
+        if (row['mutates'] or row['validates'] or row.get('semantic_risks')
                 or row['actions'] or row.get('argv') or row['side_effects'] or row.get('output_path')):
             raise PlanError('mechanical metadata cannot hide semantic or material work')
         return work_unit_router.WorkUnit(row['unit_id'], binding['task_id'], row['goal'], 'mechanical',
@@ -347,10 +484,20 @@ def _runtime_unit(binding, row):
         'architecture_cleanup': 'governance_repair',
     }.get(row['task_type'])
     if capability is None: raise PlanError('unknown project-to-runtime classification')
+    if row.get('runtime_kind'):
+        capability = CAPABILITY_KINDS.get(row['runtime_kind'])
+        if capability is None: raise PlanError('unknown capability kind')
+        owner_policy = _policy(root or Path(__file__).resolve().parents[1])
+        protected_owners = {'MODEL_AUTHORITY', 'DATA_AUTHORITY', 'RESEARCH_AUTHORITY',
+                            'GOVERNANCE_POLICY_ENFORCEMENT', 'LIFECYCLE_STATE'}
+        if any(_owner(p, owner_policy) in protected_owners for p in row['mutates']):
+            capability = 'pit_semantics'
     if set(row['actions']) & {'MODEL_VALIDATE', 'MODEL_SEMANTIC_CHANGE', 'DATA_SEMANTIC_CHANGE', 'DATA_CERTIFY'}:
         capability = 'pit_semantics'
+    risks = set(row.get('semantic_risks', []))
+    if risks: capability = 'pit_semantics'
     return work_unit_router.WorkUnit(row['unit_id'], binding['task_id'], row['goal'], capability,
-                                     governance_risk=bool('GOVERNANCE_SEMANTICS' in row['actions']),
+                                     governance_risk=bool('GOVERNANCE_SEMANTICS' in row['actions'] or 'GOVERNANCE_MEANING' in risks),
                                      dependencies=tuple(i['unit'] for i in row['inputs'].values()),
                                      lineage=binding['task_id'], domain=row['task_type'],
                                      scope_paths=tuple(row['mutates']))
@@ -406,7 +553,7 @@ def _execution_waves(plan):
 
 
 def _route_unit(root, binding, row, *, cache, routing_facts=None):
-    unit = _runtime_unit(binding, row)
+    unit = _runtime_unit(binding, row, root)
     floor, _ = work_unit_router.minimum_floor(unit, root)
     profiles = runtime_levels.routing_settings(root)['profiles']
     configured = binding.get('configured_profile')
@@ -424,6 +571,9 @@ def _route_unit(root, binding, row, *, cache, routing_facts=None):
             kwargs=dict(handles=handles,new_agent_reason=f.get('new_agent_reason'),baton_pointer=f.get('baton_pointer'))
     else:
         unit=replace(unit,read_paths=tuple(row['reads']+row['validates']))
+    if (kwargs.get('continuing_owner_handle') and configured and row['mutates']
+            and (row.get('runtime_kind') or 'batch_members' in row)):
+        kwargs['continuing_owner_profile'] = configured
     decision=work_unit_router.route_work_unit(unit, root=root, **kwargs, cache=cache,
             evidence_hashes={'unit': digest(row)}, planner_deterministic_floor=True)
     if f:
@@ -448,12 +598,12 @@ def verify_routed_activation(decision, native, executor):
 
 def _compile_checks(root, metadata, rows, policy, *, source_predecessors=None):
     checks = {}
-    for row in rows:
+    for row in [m for r in rows for m in r.get('batch_members', [r])]:
         md = {'task_class': row['task_type'], 'task_id': metadata['task_id'],
               'dispatch_base_commit': metadata['dispatch_base_commit'],
               'scope_paths': ', '.join(sorted(row['mutates'])),
               'task_actions': ', '.join(row['actions']),
-              'use_skills': ', '.join(row['skills']), 'required_skills': ', '.join(row['skills'])}
+              'use_skills': ', '.join(_unit_skills(row, policy)), 'required_skills': ', '.join(_unit_skills(row, policy))}
         for c in skill_router.selected_check_commands(root, md, policy):
             check = {'key': c['skill'] + ':' + c['id'], 'skill': c['skill'], 'id': c['id'],
              'sources': c.get('sources', []), 'inputs': c.get('inputs', []), 'argv': c['argv'],
@@ -496,6 +646,7 @@ def verify_plan(plan):
 def verify_derived_plan(root, plan, *, source_predecessors=None):
     """Re-derive legality; a caller-computed content hash is not a signature."""
     verify_plan(plan); policy = _policy(root)
+    _verify_phase_batches(root, plan['binding'], plan['units'], plan.get('routing_facts', {}))
     routing=_routing_inventory(root,plan['binding'],plan['units'],plan.get('routing_facts',{}),
         completed_units=[n for n,r in plan['ledger']['units'].items() if r['state']=='DONE'])
     if routing!=plan.get('routing_facts',{}): raise PlanError('routing facts hide available same-domain handles')
@@ -505,7 +656,7 @@ def verify_derived_plan(root, plan, *, source_predecessors=None):
         discovered = {k: v for k, v in row.items() if k not in ('skills', 'runtime')}
         _validate_unit(discovered, plan['authority_envelope'], policy)
         if row['skills'] != _unit_skills(discovered, policy): raise PlanError('illegal derived Skill selection')
-        model_unit = _runtime_unit(plan['binding'], row)
+        model_unit = _runtime_unit(plan['binding'], row, root)
         if row['runtime'].get('task_type') != model_unit.task_type:
             raise PlanError('illegal derived runtime classification')
         floor, _ = work_unit_router.minimum_floor(model_unit, root)
@@ -538,11 +689,13 @@ def child_contract(plan, unit_id, skill):
     if unit_id not in plan['units_by_id']: raise PlanError('undeclared unit')
     row = plan['units_by_id'][unit_id]
     if skill not in row['skills']: raise PlanError('undeclared child Skill')
-    return {'mode': 'ORCHESTRATED', 'task_id': plan['binding']['task_id'], 'plan_sha256': plan['plan_sha256'],
+    contract = {'mode': 'ORCHESTRATED', 'task_id': plan['binding']['task_id'], 'plan_sha256': plan['plan_sha256'],
             'plan_version': plan['version'], 'unit_id': unit_id, 'skill': skill, 'goal': row['goal'],
             'allowed_reads': list(dict.fromkeys(row['reads']+[skill])), 'allowed_mutations': row['mutates'],
             'dependencies': row['inputs'], 'outputs': row['outputs'],
             'reusable_receipts': plan['ledger']['checks'], 'acceptance': plan['terminal_plan']['acceptance']}
+    if 'batch_members' in row: contract['execution_steps'] = copy.deepcopy(row['batch_members'])
+    return contract
 
 
 def validate_child_result(contract, result):
@@ -673,6 +826,8 @@ class ExecutionLedger:
                   'mutations': list(mutations), 'skill': skill, 'plan_version': self.plan['version'],
                   'material_effects': self._material_effects(row),
                   'material_text_identities': self._material_text_identities(row), 'native_runtime': native}
+        if row['runtime'].get('deterministic_override') == 'CONTINUING_WRITER_CONFIGURED_PROFILE':
+            record['escalation_reason'] = 'CONTINUING_WRITER_CONFIGURED_PROFILE'
         records[unit_id] = record
         self.plan['ledger']['executions'].append({'unit_id': unit_id, 'plan_version': self.plan['version'],
                     'output_fingerprint': record['output_fingerprint'], 'consumed_inputs': consumed})
@@ -726,6 +881,11 @@ class ExecutionLedger:
                 if identity is None: raise PlanError('canonical task manifest identity missing')
                 result[relative] = identity
                 continue
+            if relative == 'CENTRAL/ACTIVE_JOB_CONTRACT.json':
+                identity = self._task_pointer_identity(relative, path.read_bytes())
+                if identity is not None:
+                    result[relative] = identity
+                    continue
             text = self._canonical_text(path, path.read_bytes())
             if text is not None:
                 result[relative] = {'hash_mode': 'UTF8_LF', 'sha256': hashlib.sha256(text).hexdigest()}
@@ -755,6 +915,33 @@ class ExecutionLedger:
         substance = {k:v for k,v in package.items() if k not in receipt_fields}
         return {'hash_mode':'TASK_MANIFEST_V1','task_id':task_id,'sha256':digest(substance)}
 
+    @staticmethod
+    def _task_pointer_identity(relative, raw):
+        """Separate only exact plan transport pins from terminal pointer substance.
+
+        Package/checkpoint verification independently verifies both pins against
+        the published Git objects. Job, input, base, scope and every other field
+        remain material; active and unrelated JSON retain exact text identities.
+        """
+        if relative != 'CENTRAL/ACTIVE_JOB_CONTRACT.json': return None
+        from tools.job_controller import _decision_json
+        try: pointer = _decision_json(raw)
+        except (ValueError, UnicodeDecodeError): return None
+        if not isinstance(pointer, dict): return None
+        current = pointer.get('current_task', {})
+        if (pointer.get('schema_version') != 3 or pointer.get('owner') != relative
+                or pointer.get('status') not in {'COMPLETE','BLOCKED','FAILED'}
+                or not isinstance(current, dict) or not pointer.get('task_id')
+                or current.get('task_id') != pointer['task_id'] or current.get('status') != pointer['status']
+                or current.get('dispatch_base_commit') != pointer.get('base_commit')
+                or any(not isinstance(current.get(k), str) or not re.fullmatch('[a-f0-9]{40}',current[k])
+                       for k in ('input_blob','dispatch_base_commit','execution_plan_blob','execution_plan_dispatch_commit'))):
+            return None
+        substance = copy.deepcopy(pointer)
+        for key in ('execution_plan_blob','execution_plan_dispatch_commit'):
+            substance['current_task'].pop(key)
+        return {'hash_mode':'TASK_POINTER_V1','task_id':pointer['task_id'],'sha256':digest(substance)}
+
     def _material_effects_match(self, row, record, *, legacy_text_bindings=None):
         actual = self._material_effects(row)
         expected = record.get('material_effects', {})
@@ -774,6 +961,8 @@ class ExecutionLedger:
         """The same receipt identity rule for Git preparation and physical checks."""
         if isinstance(identity, dict) and identity.get('hash_mode') == 'TASK_MANIFEST_V1':
             return raw is not None and identity == ExecutionLedger._task_manifest_identity(relative, raw)
+        if isinstance(identity, dict) and identity.get('hash_mode') == 'TASK_POINTER_V1':
+            return raw is not None and identity == ExecutionLedger._task_pointer_identity(relative, raw)
         text = ExecutionLedger._canonical_text(Path(relative),raw) if raw is not None else None
         if identity is not None:
             return (text is not None and isinstance(identity,dict) and set(identity)=={'hash_mode','sha256'}
@@ -935,12 +1124,22 @@ class ExecutionLedger:
         policy = _policy(self.root or Path(__file__).resolve().parents[1])
         _validate_unit(unit, {'paths': branch['paths'], 'actions': branch['actions']}, policy)
         _validate_unit(unit, self.plan['authority_envelope'], policy)
+        if unit.get('phase') and not unit.get('branch_effect'):
+            raise PlanError('new phased branch requires decision effect and exact evidence')
         if set(unit['actions']) & (set(self.plan['hard_boundaries']) | set(self.plan['reserved_decisions'])):
             raise PlanError('dynamic unit violates original boundary')
         if unit['unit_id'] in self.plan['units_by_id']: raise PlanError('duplicate dynamic unit')
         if set(unit['mutates']) & set(self.plan['scope_paths']): raise PlanError('dynamic unit duplicates canonical writer')
-        row = copy.deepcopy(unit); row['skills'] = _unit_skills(row, policy)
         root = self.root or Path(__file__).resolve().parents[1]
+        row = copy.deepcopy(unit)
+        if unit.get('phase'):
+            if any(r.get('phase')==unit['phase'] for r in self.plan['units']):
+                raise PlanError('new phase branch cannot regroup existing contracts; absorb into the milestone')
+            remap={r['unit_id']:{'unit':r['unit_id'],'outputs':{p:p for p in r['outputs']}}
+                   for r in self.plan['units']+[unit]}
+            _topological(self.plan['units']+[unit])
+            row=_batch_projection(root,self.plan['binding'],[unit],remap)
+        row['skills'] = _unit_skills(row, policy)
         completed={n for n,r in self.plan['ledger']['units'].items() if r['state']=='DONE'}
         supplied=copy.deepcopy(self.plan.get('routing_facts',{}))
         if routing_facts is not None: supplied[row['unit_id']]=copy.deepcopy(routing_facts)

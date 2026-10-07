@@ -49,6 +49,12 @@ writer. Record recommendation, actual invocation, escalation cause and available
 duration/tokens separately; unavailable cost is null. Unjustified all-XHigh work
 fails routing audit; immutable historical parent overrides remain evidence.
 
+Actual protected semantic owners and PIT/causal/cross-module risks retain their
+capability floor even when a unit declares a cheaper work kind. A below-floor
+preference may be recorded as unverified advice; native activation must meet the
+floor. The continuing canonical writer records its configured actual profile
+separately from a lower recommended floor; a routing label cannot lower it.
+
 ### Bounded Automatic Retry
 
 One durable budget per canonical unit/normalized causal predicate/mechanism:
@@ -107,6 +113,17 @@ authority/scientific-rule change or an exhausted causal mechanism uses the exist
 gate. A plan successor changes representation and receipts, never user permission.
 Historical plans/grants stay exact Git evidence; the published current plan is the
 sole live representation until ACK retires transport to the task manifest.
+
+Prospective phase-classified work batches source building, fixed replay,
+registration and deterministic coverage within one material milestone when
+dependencies, actors and scope permit. Independent reviews belong at material
+decision boundaries and require the decision they can affect plus exact evidence;
+micro-step labels alone do not justify another review. A new phased dynamic branch
+has the same evidence requirement, in addition to its original authorized class.
+Without such evidence, absorb the work into the current milestone or backlog it.
+Batching preserves every discovered contract, consumed output and selected owner
+Skill; command/retry ownership and material review barriers remain exact.
+Legacy unphased and frozen plans retain their historical contract and receipts.
 
 Before sparse terminal validation, recover the transitive exact Git closure of
 declared task effects, read/check sources, selected Skill dependencies, consumed

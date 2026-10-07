@@ -120,6 +120,7 @@ def route_work_unit(
     root=None,
     retry_request=None, retry_accounting=None,
     planner_deterministic_floor=False,
+    continuing_owner_profile=None,
 ) -> dict[str, Any]:
     """Recommend one unit's level; activation and writer authority remain separate."""
     settings = routing_settings(root) if root else routing_settings()
@@ -135,6 +136,9 @@ def route_work_unit(
     floor, floor_reasons = minimum_floor(unit, root)
     if user_runtime_override is not None and user_runtime_override not in PROFILES + NON_AUTOMATIC:
         raise CheckpointError("unknown user runtime override profile")
+    # Planner capability facts enforce activation; legacy standalone callers
+    # retain their advisory host-fallback contract without certifying its floor.
+    enforce_floor = planner_deterministic_floor or continuing_owner_profile is not None
     manual_authorized = manual_runtime_authorized(
         user_runtime_override, unit.parent_task_id, unit.work_unit_id, user_runtime_authorization)
     if user_runtime_override in NON_AUTOMATIC and not manual_authorized:
@@ -199,6 +203,13 @@ def route_work_unit(
         "JEV_ADVISORY_WITH_FLOOR" if choice else "DETERMINISTIC_FLOOR_FALLBACK")
     if user_runtime_override:
         checkpoint["override_or_fallback"] = "USER_RUNTIME_OVERRIDE"
+    if continuing_owner_profile is not None:
+        if (not continuing_owner_handle or continuing_owner_profile not in PROFILES
+                or PROFILES.index(continuing_owner_profile) < PROFILES.index(floor)):
+            raise CheckpointError('continuing writer does not meet the capability floor')
+        if user_runtime_override is not None: raise CheckpointError('continuing writer profile conflicts with runtime override')
+        effective = continuing_owner_profile
+        override = 'CONTINUING_WRITER_CONFIGURED_PROFILE'
     if available_profiles is not None:
         if any(profile not in PROFILES + NON_AUTOMATIC for profile in available_profiles):
             raise CheckpointError("unknown available runtime profile")
@@ -219,15 +230,18 @@ def route_work_unit(
         # The negative probe proves unavailability, not activation of the fallback.
         verified_runtime = None
     if available_profiles is not None and effective in PROFILES and effective not in available_profiles:
-        candidates = [p for p in PROFILES if p in available_profiles]
+        lawful_profiles = PROFILES[PROFILES.index(floor):] if enforce_floor else PROFILES
+        candidates = [p for p in lawful_profiles if p in available_profiles]
         if not candidates:
-            raise CheckpointError("no available lawful automatic runtime")
+            raise CheckpointError("no available automatic runtime meets the capability floor")
         effective = max(candidates, key=PROFILES.index)
         override = "AUTOMATIC_CAPABILITY_FALLBACK_RECOMMENDATION_ONLY"
         checkpoint["override_or_fallback"] = override
     model, reasoning = PROFILE_DETAILS.get(effective, (None, None))
     actual = {"model": None, "reasoning": None, "verified": False}
     if verified_runtime:
+        if enforce_floor and effective in PROFILES and PROFILES.index(effective) < PROFILES.index(floor):
+            raise CheckpointError('native runtime cannot certify activation below the semantic capability floor')
         if verified_runtime.get("source") != "HOST_RUNTIME_PROBE" or verified_runtime.get("available") is not True:
             raise CheckpointError("effective runtime requires a successful host capability probe")
         if effective == "PRO":
@@ -245,6 +259,7 @@ def route_work_unit(
         "dependencies": list(unit.dependencies), "recommended_model_class": PROFILE_DETAILS[recommended][0],
         "recommended_reasoning": PROFILE_DETAILS[recommended][1], "minimum_model_floor": floor,
         "downgrade_allowed": effective != recommended,
+        "semantic_floor_satisfied": effective not in PROFILES or PROFILES.index(effective) >= PROFILES.index(floor),
         "escalation_triggers": list(unit.escalation_triggers) + floor_reasons,
         "jev_confidence_or_uncertainty": checkpoint["confidence_or_uncertainty"],
         "deterministic_override": override, "effective_model_and_reasoning": actual,

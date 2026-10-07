@@ -98,6 +98,23 @@ must prove direct parentage and exact unit scope; canonical writes stay with the
 original executor. Record available cost metadata without inventing token savings.
 Use the child's own Skill file as an implicit procedure read in its compact baton.
 
+For prospective phase-classified discovery, declare `phase` and `work_kind` on
+atomic source/replay/registration/coverage facts. The compiler derives a phase
+batch, retaining exact `batch_members`, union scope/Skills and namespaced outputs.
+Dependencies consume the remapped original fields, including full-output
+projections. Keep argv/output-path retry owners separate; a material review
+dependency cannot be collapsed into its work batch. An `INDEPENDENT_REVIEW`
+declares `material_review` with a nonempty `decision_effect` and exact
+`evidence_hashes`; combine same-boundary review evidence rather than creating
+reviews for micro-steps. Verification rederives batches from the atomic facts.
+
+Declare actual `runtime_kind` for mechanical metadata, fixed replay/metrics or
+bounded research/implementation and `semantic_risks` where applicable. Actual
+protected mutation owners and semantic actions prevent a lower declared floor.
+The router rejects verified activation below the floor. For a continuing
+canonical writer, retain its configured native profile and record that reason
+separately from the recommended capability. No model switch is inferred.
+
 Each dependency declares consumed output fields (empty projection means full
 output), output fingerprints and side effects. Compare consumed fingerprints,
 not ordinal step numbers. LOCAL_RETRY with no changed output and OUTPUT_EQUIVALENT
@@ -127,6 +144,13 @@ A dynamic branch class may instantiate previously unknown units after owner,
 action, exact mutation scope, dependencies, Skill/runtime and checks are compiled
 within the original class. Amend only the affected portion. Candidate discovery
 is not automatically a new task; no arbitrary Candidate-count ceiling is added.
+For a new phased branch, `instantiate` also requires `branch_effect` containing
+the current decision it can change and exact evidence hashes. This proof never
+widens the original dynamic class. Append only a distinct new phase and its batch
+projection; consume existing compiled outputs without regrouping old phases. Retain
+historical DONE definitions and receipts. An ordinary research Candidate stays
+in its existing `RESEARCH_RECORD_V1` until the policy's existing material
+composition/baseline/promotion/architecture event requires full lifecycle work.
 
 Unit checks are focused; Milestones integrate affected regressions; Terminal
 retains all selected full checks. `validation_layers` in a Skill check declares
@@ -157,6 +181,9 @@ checks, not a rebuild of historical research. The root task manifest has a
 `TASK_MANIFEST_V1` substance identity: plan/receipt packaging is verified separately
 against the exact published blob and required predicates. Every scientific result
 and other material field still participates in the substance hash.
+The terminal thin pointer similarly binds all substance through `TASK_POINTER_V1`;
+only its plan blob/publication pins are packaging, independently verified against
+the exact Git plan. Active pointers and unrelated files retain ordinary identities.
 
 Use one focused hash-bound terminal path review: authorized independent reviewer
 or actual optional Jev advice. Unique answers and unavailable advice do not create
