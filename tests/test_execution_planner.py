@@ -1320,6 +1320,39 @@ class TerminalRecoveryUmbrellaTests(unittest.TestCase):
     def test_new_umbrella_consumption_preserves_first_repair_chain(self):
         self.assertEqual(self.paths,self.verify())
 
+    def single_branch_client(self,control=None):
+        source=self.root
+        self.git('update-ref','refs/heads/main',self.window_checkpoint)
+        self.git('update-ref','refs/heads/gpt-dispatch',control or self.window_consumption)
+        client=source/'single-branch-client'
+        subprocess.run(['git','clone','--depth=2','--single-branch','--branch','main',source.as_uri(),str(client)],
+            check=True,capture_output=True)
+        self.root=client
+        self.git('config','core.autocrlf','false')
+        self.git('checkout-index','--force','--all')
+        # The ROOT receipt reader fetches this immutable publication before
+        # invoking the consumed-chain verifier in actual prepare-ci.
+        self.git('fetch','--no-tags','--depth=2','origin',self.window_publication)
+        # Keep immutable publication objects available, as in the observed CI
+        # failure, and isolate recovery of the missing named remote ref.
+        self.git('fetch','--no-tags','--depth=2','origin',self.previous_proof['bounded_repair_grant_publication_commit'])
+        for pin in ('_observed_main_head','_checkpoint'):
+            self.git('fetch','--no-tags','--depth=2','origin',self.previous_proof[self.prefix+pin])
+        self.assertNotIn('gpt-dispatch',self.git('config','--get-all','remote.origin.fetch'))
+        self.assertNotEqual(subprocess.run(['git','rev-parse','--verify','origin/gpt-dispatch'],cwd=client,
+            capture_output=True).returncode,0)
+
+    def test_single_branch_ci_recovers_dispatch_ref_before_prior_receipt_verification(self):
+        self.single_branch_client()
+        self.assertEqual(self.paths,self.verify())
+        self.assertEqual(self.window_consumption,self.git('rev-parse','origin/gpt-dispatch'))
+
+    def test_single_branch_ci_rejects_unpublished_consumption_after_ref_recovery(self):
+        tree=self.git('rev-parse',self.window_consumption+'^{tree}')
+        sibling=self.git('commit-tree',tree,'-p',self.window_publication,'-m','unpublished window sibling')
+        self.single_branch_client(sibling)
+        with self.assertRaisesRegex(planner.PlanError,'not durable/ancestral'):self.verify()
+
     def activity_commit(self,status,note,**changes):
         parent=self.git('rev-parse','origin/gpt-dispatch')
         self.git('read-tree',parent)

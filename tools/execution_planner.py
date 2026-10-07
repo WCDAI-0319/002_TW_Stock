@@ -2686,6 +2686,11 @@ def _terminal_recovery_umbrella_scope(root, plan, proof, *, recovery_entries=Non
     if repairs!=seen_records:raise PlanError('terminal recovery omitted durable repair records')
     # Verify old first-repair rules with only the fully-proved source successor.
     successor=_VerifiedRepairSuccessor(source_before,source_after,recovery_entries)
+    # The prior bootstrap checks live durability too. A single-branch CI clone
+    # has no dispatch ref, and fetching a bare branch name need not create it.
+    if subprocess.run(['git','rev-parse','--verify','origin/gpt-dispatch'],cwd=root,capture_output=True).returncode:
+        subprocess.run(['git','fetch','--no-tags','--depth=2','origin',
+            'refs/heads/gpt-dispatch:refs/remotes/origin/gpt-dispatch'],cwd=root,check=True,capture_output=True)
     prior_paths=_bounded_repair_scope(root,plan,old_proof,_verified_successor=successor)
     for p,expected_blob in source_after.items():
         target=root/path_guard(p)
@@ -2696,8 +2701,6 @@ def _terminal_recovery_umbrella_scope(root, plan, proof, *, recovery_entries=Non
         raw=subprocess.check_output(['git','cat-file','blob',expected_blob],cwd=root)
         if target.read_bytes().replace(b'\r\n',b'\n')!=raw.replace(b'\r\n',b'\n'):
             raise PlanError('terminal recovery transformed physical source drift')
-    if subprocess.run(['git','rev-parse','--verify','origin/gpt-dispatch'],cwd=root,capture_output=True).returncode:
-        subprocess.run(['git','fetch','--no-tags','--depth=2','origin','gpt-dispatch'],cwd=root,check=True,capture_output=True)
     list(chain(_git(root,'rev-parse','origin/gpt-dispatch'),latest))
     return prior_paths|set(source_after)
 
