@@ -100,7 +100,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 6,
+  "version": 7,
   "amendments": [
     {
       "version": 2,
@@ -154,6 +154,16 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "GOV_CORE"
+    },
+    {
+      "version": 7,
+      "parent_plan_sha256": "ef36244116951b00e47d9d6e941434ae90ef46079b35ed1174267cd5e0446b06",
+      "kind": "LOCAL_RETRY",
+      "reason": "The unchanged focused terminal source guard requires a binding for the newly generated canonical human result report. Reuse the existing independent review seat to verify that task-owned report and extend its sole review output; no source, check, unit contract, scope, science, model or authority change.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "GOV_REVIEW"
     }
   ],
   "units": [
@@ -2497,5 +2507,5 @@
       "GOV_TERMINAL"
     ]
   ],
-  "plan_sha256": "ef36244116951b00e47d9d6e941434ae90ef46079b35ed1174267cd5e0446b06"
+  "plan_sha256": "8ff39eadf0316c389cedfd21b2c2bea691fec2dcd66fc015affa3f4029d64130"
 }
