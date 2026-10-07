@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: executor resumed and continues in the current control flow
+executor_status: INTERRUPTED
+executor_note: RECOVERABLE_TERMINAL_ACTIVITY_LINEAGE_BLOCKER: read-only verification of the latest legal same-lock Continue fails terminal recovery consumption not ACTIVE at preserved INTERRUPTED activity commits 526f05c2ee2ca9785b8cb7d294f56748dda4a338 and 340bfdd467cad5a4a396d4abb02074f20d82b61e. Current USER_RECOVER_PLAN authorizes only CI_MISSING_GPT_DISPATCH_REF; no new repair cause, source checkpoint, receipt consumption, CI rerun, ACK or retirement attempted. Preserve the two reviewed uncommitted missing-ref source/test edits, all original lock/input/base/plan and sealed evidence.
 executor_checkpoint: 785e03c91b52aa234124dbb367cc07521bd6759e
 task_id: JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007
 task_class: research
