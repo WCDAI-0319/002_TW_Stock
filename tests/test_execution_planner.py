@@ -1250,6 +1250,121 @@ class FirstBoundedRepairBootstrapTests(unittest.TestCase):
         with self.assertRaises(planner.PlanError):self.verify()
 
 
+class HistoricalBlockedCertificateRecoveryTests(unittest.TestCase):
+    """A sealed old task is independent of the successor acquired-base pointer."""
+    git = BoundedRepairScopeTests.git
+    save = BoundedRepairScopeTests.save
+    save_json = BoundedRepairScopeTests.save_json
+    commit = BoundedRepairScopeTests.commit
+
+    def document_plan(self, task, base, reads):
+        m=metadata();m.update(task_id=task,dispatch_base_commit=base,
+            input_blob=self.git('rev-parse',base+':CENTRAL/CODEX_INPUT.md'),execution_checkout=str(self.root))
+        row={'unit_id':'ARCHIVE_READ','goal':'Read exact historical certificate','task_type':'documentation',
+            'reads':reads,'validates':[],'mutates':[],'reserved':[],'actions':[],'inputs':{},
+            'outputs':['value'],'side_effects':[]}
+        return planner.compile_plan(ROOT,m,intent(),{'reads':reads,'mutations':[],'validations':[],
+            'artifacts':[]},units=[row],adviser=lambda _: {'result':{'choice':'CANONICAL'},'confidence':.8})
+
+    def save_state(self):
+        self.save('CENTRAL/CODEX_JOB_STATE.md','\n'.join(k+': '+v for k,v in self.state.items())+'\n')
+
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup);self.root=Path(self.temp.name)
+        self.git('init','-b','main');self.git('config','user.email','fixture@example.invalid')
+        self.git('config','user.name','historical certificate fixture');self.git('config','core.autocrlf','false')
+        self.save('CENTRAL/CODEX_INPUT.md','historical exact input')
+        self.save(planner.PLANNER_SKILL,(ROOT/planner.PLANNER_SKILL).read_text(encoding='utf8'))
+        self.old_task='HISTORICAL-BLOCKED';self.state={'status':'READY','task_id':self.old_task}
+        self.save_state();self.old_base=self.commit('historical base')
+        self.old=self.document_plan(self.old_task,self.old_base,[]);b=self.old['binding']
+        self.state={'status':'RUNNING','task_id':self.old_task,'running_input_blob':b['input_blob'],
+            'running_main_base':self.old_base,'executor_thread_id':b['executor_thread_id']}
+        self.save_state();self.lock=self.commit('historical lock')
+        self.old_path='TEMPORARY/'+self.old_task+'/execution-plan.json';self.save_json(self.old_path,self.old)
+        self.blob=self.git('hash-object','-w',self.old_path)
+        self.state.update(execution_plan_path=self.old_path,execution_plan_blob=self.blob,
+            execution_plan_version=str(self.old['version']),execution_plan_sha256=self.old['plan_sha256'])
+        self.save_state();self.publication=self.commit('historical published plan')
+        self.owner='RESULTS/'+self.old_task+'.json'
+        self.archive={'task_id':self.old_task,'status':'BLOCKED','authorized_input_blob':b['input_blob'],
+            'base_commit':self.old_base,'executor_thread_id':b['executor_thread_id'],'original_lock_commit':self.lock,
+            'execution_plan':self.old,'unfinished_plan_units':['ARCHIVE_READ'],
+            'execution_plan_role':{'role':'TERMINAL_CANONICAL_LEDGER','active_authority':True,
+                'source_blob':self.blob,'publication_commit':self.publication},
+            'final_execution_plan_publication':{'execution_plan_path':self.old_path,'execution_plan_blob':self.blob,
+                'execution_plan_version':str(self.old['version']),'execution_plan_sha256':self.old['plan_sha256'],
+                'execution_plan_dispatch_commit':self.publication}}
+        self.save_json(self.owner,self.archive)
+        self.save_json('CENTRAL/ACTIVE_JOB_CONTRACT.json',{'task_id':'INTERVENING-COMPLETE','status':'COMPLETE',
+            'current_task':{'task_id':'INTERVENING-COMPLETE','status':'COMPLETE'}})
+        self.save('CENTRAL/CODEX_INPUT.md','successor exact input');self.base=self.commit('later acquired main base')
+        self.plan=self.document_plan('PLANNER-FIXTURE',self.base,[self.owner])
+
+    def recover(self):
+        entries={}
+        for row in subprocess.check_output(['git','ls-files','--stage','-z'],cwd=self.root).split(b'\0'):
+            if not row:continue
+            header,path=row.split(b'\t');mode,blob,stage=header.decode().split()
+            entries[path.decode()]=(mode,blob)
+        return planner.committed_dependency_paths(self.root,self.plan,{'task_id':self.plan['binding']['task_id']},
+            entries,self.plan['skills'])
+
+    def test_historical_blocked_owner_survives_later_completed_pointer(self):
+        try:paths=self.recover()
+        except planner.PlanError as error:self.fail('sealed historical certificate rejected: '+str(error))
+        self.assertIn(self.owner,paths)
+
+    def test_historical_failed_modern_certificate_is_sealed_not_live(self):
+        self.archive['status']='FAILED'
+        self.archive['execution_plan_role'].pop('publication_commit')
+        self.archive['execution_plan_role']['source_publication']=self.publication
+        self.archive['final_execution_plan_publication']={'commit':self.publication,'blob':self.blob,
+            'version':self.old['version'],'sha256':self.old['plan_sha256']}
+        self.altered_archive();self.assertIn(self.owner,self.recover())
+
+    def altered_archive(self):
+        self.save_json(self.owner,self.archive);self.base=self.commit('substituted archive at acquired base')
+        self.plan=self.document_plan('PLANNER-FIXTURE',self.base,[self.owner])
+
+    def test_altered_task_input_base_lock_thread_ledger_role_or_publication_rejected(self):
+        mutations=[lambda a:a.update(task_id='FOREIGN'),lambda a:a.update(authorized_input_blob='f'*40),
+            lambda a:a.update(base_commit=self.base),lambda a:a.update(original_lock_commit=self.publication),
+            lambda a:a.update(executor_thread_id='foreign'),lambda a:a.update(unfinished_plan_units=[]),
+            lambda a:a['execution_plan_role'].update(role='LIVE_PLAN'),
+            lambda a:a['execution_plan_role'].update(source_blob='f'*40),
+            lambda a:a['execution_plan'].update(version=99),
+            lambda a:a['execution_plan'].update(plan_sha256='f'*64),
+            lambda a:a['final_execution_plan_publication'].update(execution_plan_version='99'),
+            lambda a:a['final_execution_plan_publication'].update(execution_plan_dispatch_commit=self.lock)]
+        original=copy.deepcopy(self.archive)
+        for mutate in mutations:
+            with self.subTest(mutation=mutations.index(mutate)):
+                self.archive=copy.deepcopy(original);mutate(self.archive);self.altered_archive()
+                with self.assertRaises((planner.PlanError,subprocess.CalledProcessError)):self.recover()
+
+    def test_missing_published_plan_evidence_rejected(self):
+        self.archive['execution_plan_role']['publication_commit']=self.lock
+        self.archive['final_execution_plan_publication']['execution_plan_dispatch_commit']=self.lock
+        self.altered_archive()
+        with self.assertRaises((planner.PlanError,subprocess.CalledProcessError)):self.recover()
+
+    def test_foreign_published_control_evidence_rejected(self):
+        self.state['task_id']='FOREIGN';self.save_state()
+        self.save('CENTRAL/CODEX_INPUT.md','historical exact input')
+        foreign=self.commit('foreign published control')
+        self.archive['execution_plan_role']['publication_commit']=foreign
+        self.archive['final_execution_plan_publication']['execution_plan_dispatch_commit']=foreign
+        self.altered_archive()
+        with self.assertRaises(planner.PlanError):self.recover()
+
+    def test_identical_unpublished_lock_outside_publication_ancestry_rejected(self):
+        tree=self.git('rev-parse',self.lock+'^{tree}')
+        fork=self.git('commit-tree',tree,'-p',self.old_base,'-m','unpublished lock with identical identity')
+        self.archive['original_lock_commit']=fork;self.altered_archive()
+        with self.assertRaisesRegex(planner.PlanError,'lock.*ancestry'):self.recover()
+
+
 class RetryAppendAuthorityTests(unittest.TestCase):
     """Disposable Git objects prove exact grant, journal and four-file scope."""
     def setUp(self):
