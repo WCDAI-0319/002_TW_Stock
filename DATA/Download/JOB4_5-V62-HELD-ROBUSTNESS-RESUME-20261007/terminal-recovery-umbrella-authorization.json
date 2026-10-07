@@ -25,7 +25,7 @@
   },
   "user_authority": {
     "source": "DIRECT_USER_MESSAGE",
-    "original_user_message": "可以不要走走停停嗎?一次走完可以嗎?",
+    "original_user_message": "\u53ef\u4ee5\u4e0d\u8981\u8d70\u8d70\u505c\u505c\u55ce?\u4e00\u6b21\u8d70\u5b8c\u53ef\u4ee5\u55ce?",
     "approved_paths": [
       "tests/test_execution_planner.py",
       "tools/execution_planner.py"
@@ -115,5 +115,26 @@
     "terminalization_only": true,
     "science_execution_forbidden": true,
     "no_additional_user_go_for_umbrella_repairs": true
+  },
+  "consumption": {
+    "root_cause": "TERMINAL_REPAIR_RECEIPT_PROJECTION",
+    "expected_dispatch_head": "f13667dbe9c3bca1abf093734984704137a8e269",
+    "main_checkpoint": "e501fc0b945e9f5f02fdfd4517b7d5e85c4cfd5d",
+    "changed_main_paths": [
+      "tests/test_execution_planner.py",
+      "tools/execution_planner.py"
+    ],
+    "source_before_git_blobs": {
+      "tests/test_execution_planner.py": "63436011544e9d1a17e362c50cdc767ef01b023e",
+      "tools/execution_planner.py": "9c973d4823d0e61633625c1049b0655fc235c1b8"
+    },
+    "source_after_git_blobs": {
+      "tests/test_execution_planner.py": "a083430c3248347a2821b95d029757bed94fced7",
+      "tools/execution_planner.py": "d8ce497df1368eb8636b8c6844eb8cf1b6ddb5a5"
+    },
+    "count": 1,
+    "attempt": 1,
+    "original_authorization_blob": "46dcb70b7898116f8b3537ffa8119c9ac243cdfe",
+    "terminal_recovery_repairs": []
   }
 }
