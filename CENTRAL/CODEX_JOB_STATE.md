@@ -1,4 +1,7 @@
 status: RUNNING
+executor_status: INTERRUPTED
+executor_note: PLANNER_AUTHORITY_ENVELOPE_BLOCKER_V62: preflight EXECUTE at 7f6faa5c98c2dbfb28e08809dbd031af52168ef3; normal compile STOP scope exceeds user envelope. Frozen R5_HELD_COST and R5_HELD_REMOVAL require 16 DATA/derived/job45_execution_efficiency_20261005/r5_held_cost and r5_held_removal output paths absent from intent paths. Frozen unit actions also exceed intent actions=[]; coverage historical semantic-change labels conflict with the fixed-only no-semantic-change grant and require truthful coordinator resolution, not automatic authorization. Waiting for gpt-dispatch-owned consistent authority; executor did not edit ingress, expand scope, redirect artifacts, or run science. Preserve old V62 38 DONE, four pending units, nine unaccepted paused outputs, V5 and MODEL/LATEST. No R6/R7, adoption, Job5/6, Freeze, production, 2026 or COMPLETE. Exact diagnosis is in ignored tools/.runtime/codex/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007/authority-diagnosis.json and compile-probe.log. Resume only the same original executor/lock after lawful control-plane resolution; do not re-preflight this RUNNING lock.
+executor_checkpoint: 3dfea8bee3209cff433e3c0c5efc41d33cd6ad71
 task_id: JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
@@ -29,7 +32,5 @@ input_hash_or_blob: 61da27b76d50b311f5b51d595e78f5814493ce3c
 skill_route_class: research
 resolved_skill_chain: SKILLS/execution-planner/SKILL.md
 execution_scope: ROADMAP_JOB
-executor_status: ACTIVE
-executor_note: RUNNING lock acquired; executor continues in the current control flow
 running_main_base: 3dfea8bee3209cff433e3c0c5efc41d33cd6ad71
 running_input_blob: 61da27b76d50b311f5b51d595e78f5814493ce3c
