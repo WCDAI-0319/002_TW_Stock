@@ -1,0 +1,1078 @@
+{
+  "schema_version": 1,
+  "binding": {
+    "task_id": "JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007",
+    "task_class": "research",
+    "authority_mode": "GOVERNANCE_REOPEN",
+    "base_commit": "3dfea8bee3209cff433e3c0c5efc41d33cd6ad71",
+    "input_blob": "61da27b76d50b311f5b51d595e78f5814493ce3c",
+    "intent_sha256": "fc80f7614875706721c7f98e9984dcd5e779a12d7ce9787c9bf20bc2553744f6",
+    "compiler_sha256": "0b6118204d0f2504411763b8325f76aa9989a05e7c09fdf4c5e06419702a0aec",
+    "policy_sha256": "f41b031fa3f8aa4eea48015f7132135a9a030964925f31d0c6e06a63c3d9f1ae",
+    "mainline_job": "JOB4_5",
+    "executor_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+    "target_repo": "WCDAI-0319/002_TW_Stock",
+    "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+    "configured_profile": "SOL_XHIGH"
+  },
+  "goal": "Resume the exact frozen Job4.5 Plan V62 from its preserved 38/42 DONE state and complete only R5_HELD_COST, R5_HELD_REMOVAL, R5_HELD_ROBUSTNESS_COVERAGE and A_R5_HELD_ROBUSTNESS_OUTCOME_REVIEW, producing bounded evidence and a next-action recommendation without model adoption or R6/R7 execution.",
+  "priorities": [
+    "Recover the exact frozen Plan V62 and its accepted 38 DONE units from canonical terminal evidence; do not rebuild, reinterpret or rerun completed units.",
+    "Execute the four unfinished units in their preserved dependency order and semantics. Fixed replay and deterministic coverage work should route LEVEL_2; bounded scientific outcome review should route LEVEL_3.",
+    "Treat the nine externally preserved paused outputs as unaccepted bytes only. Their existence cannot substitute for governed replay, exact checks or acceptance.",
+    "Compare held robustness only against the already-accepted V5 and serious R5 survivors using the frozen cost, funding-removal, guard, accounting and 2026-seal semantics.",
+    "At A_R5_HELD_ROBUSTNESS_OUTCOME_REVIEW, state the evidence-dominant disposition and exact next same-Job research recommendation; do not execute that next stage inside this task.",
+    "Use Jev at the material outcome checkpoint only when an existing credential is safely available; otherwise record deterministic fallback without blocking the four-unit completion."
+  ],
+  "hard_boundaries": [
+    "Do not execute R6 or R7, open a new hypothesis/search branch, widen parameters, or add research units beyond the four named unfinished Plan V62 units.",
+    "Do not adopt or promote a baseline/model, change MODEL/LATEST_MODEL.md, alter accepted V5 or the 38 completed Plan V62 scientific records, or relabel paused outputs as accepted.",
+    "Do not change strategy/source/PIT/cost/accounting semantics or governance/tooling/code to make a scientific result pass; a genuine semantic or implementation defect is a blocker for coordinator repair.",
+    "Do not open Job5, Job6, Freeze, production or 2026 outcomes.",
+    "Do not weaken fail-closed authority, dependency invalidation, exact-source checks, terminal CI or ACK requirements."
+  ],
+  "authority_envelope": {
+    "paths": [
+      "CENTRAL/CURRENT_STATUS.md",
+      "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+      "CENTRAL/MAINLINE_AUTHORIZATION.json",
+      "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+      "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+      "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/**",
+      "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007*"
+    ],
+    "actions": []
+  },
+  "reserved_decisions": [
+    "R6_R7_CONTINUATION",
+    "BASELINE_ADOPTION",
+    "SCIENTIFIC_SEMANTIC_CHANGE",
+    "JOB5",
+    "JOB6",
+    "FREEZE",
+    "PRODUCTION",
+    "2026_OUTCOMES",
+    "NEW_PAID_ACCESS_OR_CREDENTIAL",
+    "NONAUTOMATIC_RUNTIME_ACTIVATION"
+  ],
+  "dynamic_branches": {},
+  "compiler_trace": [
+    "LOAD_INTENT_AND_PIN_BASE",
+    "VERIFY_AUTHORITY_AND_RESERVED_BOUNDARIES",
+    "INVENTORY_MINIMUM_CONTEXT",
+    "CLASSIFY_READ_VALIDATE_MUTATE_RESERVED",
+    "RESOLVE_OWNER_CLASSES",
+    "DIVIDE_WORK_UNITS_AND_DEPENDENCIES",
+    "RESOLVE_REQUIRED_SKILLS",
+    "RESOLVE_ROLLBACK_BACKUP_REQUIREMENT",
+    "RESOLVE_RUNTIME_AND_AGENT_REUSE",
+    "BUILD_ARTIFACT_AND_DATA_UNIQUENESS_MAP",
+    "BUILD_CHECK_VALIDATION_INVALIDATION_GRAPH",
+    "BUILD_TERMINAL_PLAN",
+    "JEV_OPTIMIZE",
+    "DETERMINISTIC_VERIFY_OPTIMIZED_PLAN",
+    "FREEZE_PIN_PLAN_VERSION"
+  ],
+  "execution_pipeline": [
+    "EXECUTE_UNITS",
+    "DELTA_REPLAN",
+    "TERMINAL_VERIFY",
+    "CI_ACK"
+  ],
+  "version": 1,
+  "amendments": [],
+  "units": [
+    {
+      "unit_id": "BLOCKER_CLOSURE_PACKAGE",
+      "task_type": "documentation",
+      "goal": "Document the already-observed PLANNER_AUTHORITY_ENVELOPE_BLOCKER_V62, verify byte preservation, and synchronize only task BLOCKED metadata and evidence. Latest direct user instruction selects closure only. No scientific execution or scientific acceptance; original intent/acceptance remain unchanged and unsatisfied.",
+      "reads": [
+        "README.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+        "MODEL/LATEST_MODEL.md",
+        "tools/execution_planner.py",
+        "tools/finalize_dispatch.ps1",
+        "tools/ack_dispatch.ps1",
+        "tools/job_controller.py",
+        "tools/skill_router.py",
+        "tools/jev_checkpoints.py",
+        "SKILLS/execution-planner/SKILL.md"
+      ],
+      "validates": [
+        "README.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+        "MODEL/LATEST_MODEL.md",
+        "tools/execution_planner.py",
+        "tools/finalize_dispatch.ps1",
+        "tools/ack_dispatch.ps1",
+        "tools/job_controller.py",
+        "tools/skill_router.py",
+        "tools/jev_checkpoints.py",
+        "SKILLS/execution-planner/SKILL.md"
+      ],
+      "mutates": [
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+        "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.json",
+        "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.md"
+      ],
+      "side_effects": [
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+        "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.json",
+        "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.md"
+      ],
+      "reserved": [],
+      "actions": [],
+      "inputs": {},
+      "outputs": [
+        "result"
+      ],
+      "runtime_kind": "BOUNDED_IMPLEMENTATION",
+      "skills": [],
+      "runtime": {
+        "work_unit_id": "BLOCKER_CLOSURE_PACKAGE",
+        "parent_task_id": "JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007",
+        "goal": "Document the already-observed PLANNER_AUTHORITY_ENVELOPE_BLOCKER_V62, verify byte preservation, and synchronize only task BLOCKED metadata and evidence. Latest direct user instruction selects closure only. No scientific execution or scientific acceptance; original intent/acceptance remain unchanged and unsatisfied.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "CONTINUING_WRITER_CONFIGURED_PROFILE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; CONTINUING_WRITER_CONFIGURED_PROFILE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+          "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.json",
+          "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.md"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "BLOCKER_CLOSURE_PACKAGE",
+            "goal": "Document the already-observed PLANNER_AUTHORITY_ENVELOPE_BLOCKER_V62, verify byte preservation, and synchronize only task BLOCKED metadata and evidence. Latest direct user instruction selects closure only. No scientific execution or scientific acceptance; original intent/acceptance remain unchanged and unsatisfied.",
+            "task_type": "pit_semantics",
+            "dependencies": [],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "fe199c370e8b2121bc13d6f6606ca4fc4bc3aedd44c4346cb5847fc3349f8d4f"
+          },
+          "input_fingerprint": "fe199c370e8b2121bc13d6f6606ca4fc4bc3aedd44c4346cb5847fc3349f8d4f",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "README.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+          "MODEL/LATEST_MODEL.md",
+          "tools/execution_planner.py",
+          "tools/finalize_dispatch.ps1",
+          "tools/ack_dispatch.ps1",
+          "tools/job_controller.py",
+          "tools/skill_router.py",
+          "tools/jev_checkpoints.py",
+          "SKILLS/execution-planner/SKILL.md",
+          "README.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+          "MODEL/LATEST_MODEL.md",
+          "tools/execution_planner.py",
+          "tools/finalize_dispatch.ps1",
+          "tools/ack_dispatch.ps1",
+          "tools/job_controller.py",
+          "tools/skill_router.py",
+          "tools/jev_checkpoints.py",
+          "SKILLS/execution-planner/SKILL.md"
+        ],
+        "shared_state": [
+          "main-writer",
+          "git-index"
+        ],
+        "lineage": "JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007",
+        "domain": "terminal-closure",
+        "routing_mode": "COORDINATOR"
+      }
+    },
+    {
+      "unit_id": "BLOCKER_TERMINAL_PATH_REVIEW",
+      "task_type": "documentation",
+      "goal": "Independently review only the closure package exact task/input/base/lock, blocker exhaustion, immutable history, negative scientific acceptance and finalizer path. Return a hash-bound PASS or exact findings; do not assess scientific outcomes or modify any file.",
+      "reads": [
+        "README.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+        "MODEL/LATEST_MODEL.md",
+        "tools/execution_planner.py",
+        "tools/finalize_dispatch.ps1",
+        "tools/ack_dispatch.ps1",
+        "tools/job_controller.py",
+        "tools/skill_router.py",
+        "tools/jev_checkpoints.py",
+        "SKILLS/execution-planner/SKILL.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+        "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.json",
+        "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.md"
+      ],
+      "validates": [
+        "README.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+        "MODEL/LATEST_MODEL.md",
+        "tools/execution_planner.py",
+        "tools/finalize_dispatch.ps1",
+        "tools/ack_dispatch.ps1",
+        "tools/job_controller.py",
+        "tools/skill_router.py",
+        "tools/jev_checkpoints.py",
+        "SKILLS/execution-planner/SKILL.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+        "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.json",
+        "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.md"
+      ],
+      "mutates": [],
+      "side_effects": [],
+      "reserved": [],
+      "actions": [],
+      "inputs": {
+        "closure": {
+          "unit": "BLOCKER_CLOSURE_PACKAGE",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "runtime_kind": "BOUNDED_IMPLEMENTATION",
+      "semantic_risks": [
+        "GOVERNANCE_MEANING"
+      ],
+      "skills": [],
+      "runtime": {
+        "work_unit_id": "BLOCKER_TERMINAL_PATH_REVIEW",
+        "parent_task_id": "JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007",
+        "goal": "Independently review only the closure package exact task/input/base/lock, blocker exhaustion, immutable history, negative scientific acceptance and finalizer path. Return a hash-bound PASS or exact findings; do not assess scientific outcomes or modify any file.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [
+          "BLOCKER_CLOSURE_PACKAGE"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:pit_semantics",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a113fc-6137-7842-8542-359d18ee9d3b",
+          "reused": true
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; governance_risk; DETERMINISTIC_FLOOR_FALLBACK",
+        "reused_agent_or_thread": true,
+        "reuse_handle_or_baton_pointer": "01a113fc-6137-7842-8542-359d18ee9d3b",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": false,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "BLOCKER_TERMINAL_PATH_REVIEW",
+            "goal": "Independently review only the closure package exact task/input/base/lock, blocker exhaustion, immutable history, negative scientific acceptance and finalizer path. Return a hash-bound PASS or exact findings; do not assess scientific outcomes or modify any file.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "BLOCKER_CLOSURE_PACKAGE"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "ba5d14cd7d4f9747fdf67d59f5ecbc9f65480029fbe1e8d883f9fecd840507e1"
+          },
+          "input_fingerprint": "ba5d14cd7d4f9747fdf67d59f5ecbc9f65480029fbe1e8d883f9fecd840507e1",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics",
+              "governance_risk"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "README.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+          "MODEL/LATEST_MODEL.md",
+          "tools/execution_planner.py",
+          "tools/finalize_dispatch.ps1",
+          "tools/ack_dispatch.ps1",
+          "tools/job_controller.py",
+          "tools/skill_router.py",
+          "tools/jev_checkpoints.py",
+          "SKILLS/execution-planner/SKILL.md",
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+          "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.json",
+          "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.md",
+          "README.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+          "MODEL/LATEST_MODEL.md",
+          "tools/execution_planner.py",
+          "tools/finalize_dispatch.ps1",
+          "tools/ack_dispatch.ps1",
+          "tools/job_controller.py",
+          "tools/skill_router.py",
+          "tools/jev_checkpoints.py",
+          "SKILLS/execution-planner/SKILL.md",
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+          "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.json",
+          "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.md"
+        ],
+        "shared_state": [],
+        "lineage": "JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007",
+        "domain": "terminal-authority-review",
+        "routing_mode": "CHILD"
+      }
+    }
+  ],
+  "units_by_id": {
+    "BLOCKER_CLOSURE_PACKAGE": {
+      "unit_id": "BLOCKER_CLOSURE_PACKAGE",
+      "task_type": "documentation",
+      "goal": "Document the already-observed PLANNER_AUTHORITY_ENVELOPE_BLOCKER_V62, verify byte preservation, and synchronize only task BLOCKED metadata and evidence. Latest direct user instruction selects closure only. No scientific execution or scientific acceptance; original intent/acceptance remain unchanged and unsatisfied.",
+      "reads": [
+        "README.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+        "MODEL/LATEST_MODEL.md",
+        "tools/execution_planner.py",
+        "tools/finalize_dispatch.ps1",
+        "tools/ack_dispatch.ps1",
+        "tools/job_controller.py",
+        "tools/skill_router.py",
+        "tools/jev_checkpoints.py",
+        "SKILLS/execution-planner/SKILL.md"
+      ],
+      "validates": [
+        "README.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+        "MODEL/LATEST_MODEL.md",
+        "tools/execution_planner.py",
+        "tools/finalize_dispatch.ps1",
+        "tools/ack_dispatch.ps1",
+        "tools/job_controller.py",
+        "tools/skill_router.py",
+        "tools/jev_checkpoints.py",
+        "SKILLS/execution-planner/SKILL.md"
+      ],
+      "mutates": [
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+        "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.json",
+        "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.md"
+      ],
+      "side_effects": [
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+        "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.json",
+        "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.md"
+      ],
+      "reserved": [],
+      "actions": [],
+      "inputs": {},
+      "outputs": [
+        "result"
+      ],
+      "runtime_kind": "BOUNDED_IMPLEMENTATION",
+      "skills": [],
+      "runtime": {
+        "work_unit_id": "BLOCKER_CLOSURE_PACKAGE",
+        "parent_task_id": "JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007",
+        "goal": "Document the already-observed PLANNER_AUTHORITY_ENVELOPE_BLOCKER_V62, verify byte preservation, and synchronize only task BLOCKED metadata and evidence. Latest direct user instruction selects closure only. No scientific execution or scientific acceptance; original intent/acceptance remain unchanged and unsatisfied.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "CONTINUING_WRITER_CONFIGURED_PROFILE",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; CONTINUING_WRITER_CONFIGURED_PROFILE; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+          "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.json",
+          "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.md"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "BLOCKER_CLOSURE_PACKAGE",
+            "goal": "Document the already-observed PLANNER_AUTHORITY_ENVELOPE_BLOCKER_V62, verify byte preservation, and synchronize only task BLOCKED metadata and evidence. Latest direct user instruction selects closure only. No scientific execution or scientific acceptance; original intent/acceptance remain unchanged and unsatisfied.",
+            "task_type": "pit_semantics",
+            "dependencies": [],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "fe199c370e8b2121bc13d6f6606ca4fc4bc3aedd44c4346cb5847fc3349f8d4f"
+          },
+          "input_fingerprint": "fe199c370e8b2121bc13d6f6606ca4fc4bc3aedd44c4346cb5847fc3349f8d4f",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "README.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+          "MODEL/LATEST_MODEL.md",
+          "tools/execution_planner.py",
+          "tools/finalize_dispatch.ps1",
+          "tools/ack_dispatch.ps1",
+          "tools/job_controller.py",
+          "tools/skill_router.py",
+          "tools/jev_checkpoints.py",
+          "SKILLS/execution-planner/SKILL.md",
+          "README.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+          "MODEL/LATEST_MODEL.md",
+          "tools/execution_planner.py",
+          "tools/finalize_dispatch.ps1",
+          "tools/ack_dispatch.ps1",
+          "tools/job_controller.py",
+          "tools/skill_router.py",
+          "tools/jev_checkpoints.py",
+          "SKILLS/execution-planner/SKILL.md"
+        ],
+        "shared_state": [
+          "main-writer",
+          "git-index"
+        ],
+        "lineage": "JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007",
+        "domain": "terminal-closure",
+        "routing_mode": "COORDINATOR"
+      }
+    },
+    "BLOCKER_TERMINAL_PATH_REVIEW": {
+      "unit_id": "BLOCKER_TERMINAL_PATH_REVIEW",
+      "task_type": "documentation",
+      "goal": "Independently review only the closure package exact task/input/base/lock, blocker exhaustion, immutable history, negative scientific acceptance and finalizer path. Return a hash-bound PASS or exact findings; do not assess scientific outcomes or modify any file.",
+      "reads": [
+        "README.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+        "MODEL/LATEST_MODEL.md",
+        "tools/execution_planner.py",
+        "tools/finalize_dispatch.ps1",
+        "tools/ack_dispatch.ps1",
+        "tools/job_controller.py",
+        "tools/skill_router.py",
+        "tools/jev_checkpoints.py",
+        "SKILLS/execution-planner/SKILL.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+        "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.json",
+        "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.md"
+      ],
+      "validates": [
+        "README.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+        "MODEL/LATEST_MODEL.md",
+        "tools/execution_planner.py",
+        "tools/finalize_dispatch.ps1",
+        "tools/ack_dispatch.ps1",
+        "tools/job_controller.py",
+        "tools/skill_router.py",
+        "tools/jev_checkpoints.py",
+        "SKILLS/execution-planner/SKILL.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+        "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.json",
+        "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.md"
+      ],
+      "mutates": [],
+      "side_effects": [],
+      "reserved": [],
+      "actions": [],
+      "inputs": {
+        "closure": {
+          "unit": "BLOCKER_CLOSURE_PACKAGE",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "runtime_kind": "BOUNDED_IMPLEMENTATION",
+      "semantic_risks": [
+        "GOVERNANCE_MEANING"
+      ],
+      "skills": [],
+      "runtime": {
+        "work_unit_id": "BLOCKER_TERMINAL_PATH_REVIEW",
+        "parent_task_id": "JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007",
+        "goal": "Independently review only the closure package exact task/input/base/lock, blocker exhaustion, immutable history, negative scientific acceptance and finalizer path. Return a hash-bound PASS or exact findings; do not assess scientific outcomes or modify any file.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [
+          "BLOCKER_CLOSURE_PACKAGE"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:pit_semantics",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a113fc-6137-7842-8542-359d18ee9d3b",
+          "reused": true
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; governance_risk; DETERMINISTIC_FLOOR_FALLBACK",
+        "reused_agent_or_thread": true,
+        "reuse_handle_or_baton_pointer": "01a113fc-6137-7842-8542-359d18ee9d3b",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": false,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "BLOCKER_TERMINAL_PATH_REVIEW",
+            "goal": "Independently review only the closure package exact task/input/base/lock, blocker exhaustion, immutable history, negative scientific acceptance and finalizer path. Return a hash-bound PASS or exact findings; do not assess scientific outcomes or modify any file.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "BLOCKER_CLOSURE_PACKAGE"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "ba5d14cd7d4f9747fdf67d59f5ecbc9f65480029fbe1e8d883f9fecd840507e1"
+          },
+          "input_fingerprint": "ba5d14cd7d4f9747fdf67d59f5ecbc9f65480029fbe1e8d883f9fecd840507e1",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics",
+              "governance_risk"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "README.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+          "MODEL/LATEST_MODEL.md",
+          "tools/execution_planner.py",
+          "tools/finalize_dispatch.ps1",
+          "tools/ack_dispatch.ps1",
+          "tools/job_controller.py",
+          "tools/skill_router.py",
+          "tools/jev_checkpoints.py",
+          "SKILLS/execution-planner/SKILL.md",
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+          "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.json",
+          "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.md",
+          "README.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+          "MODEL/LATEST_MODEL.md",
+          "tools/execution_planner.py",
+          "tools/finalize_dispatch.ps1",
+          "tools/ack_dispatch.ps1",
+          "tools/job_controller.py",
+          "tools/skill_router.py",
+          "tools/jev_checkpoints.py",
+          "SKILLS/execution-planner/SKILL.md",
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+          "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.json",
+          "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.md"
+        ],
+        "shared_state": [],
+        "lineage": "JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007",
+        "domain": "terminal-authority-review",
+        "routing_mode": "CHILD"
+      }
+    }
+  },
+  "order": [
+    "BLOCKER_CLOSURE_PACKAGE",
+    "BLOCKER_TERMINAL_PATH_REVIEW"
+  ],
+  "scope_paths": [
+    "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+    "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+    "CENTRAL/CURRENT_STATUS.md",
+    "CENTRAL/MAINLINE_AUTHORIZATION.json",
+    "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.json",
+    "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.md"
+  ],
+  "owner_classes": {
+    "CENTRAL/ACTIVE_JOB_CONTRACT.json": "LIFECYCLE_STATE",
+    "CENTRAL/ARCHITECTURE_REVIEW_STATE.json": "LIFECYCLE_STATE",
+    "CENTRAL/CURRENT_STATUS.md": "LIFECYCLE_STATE",
+    "CENTRAL/MAINLINE_AUTHORIZATION.json": "LIFECYCLE_STATE",
+    "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.json": "EVIDENCE",
+    "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.md": "EVIDENCE"
+  },
+  "skills": [
+    "SKILLS/execution-planner/SKILL.md"
+  ],
+  "rollback": {
+    "mode": "PINNED_GIT",
+    "base_commit": "3dfea8bee3209cff433e3c0c5efc41d33cd6ad71",
+    "physical_copy_required": false
+  },
+  "artifact_map": {
+    "BLOCKER_MANIFEST:JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007": {
+      "identity": "BLOCKER_MANIFEST:JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007",
+      "path": "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.json",
+      "fingerprint": "7bb8f7f8340b72212296f099e9ebdfffb250309ddf2ba2f4b16cc1bacc9357ed"
+    },
+    "BLOCKER_REPORT:JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007": {
+      "identity": "BLOCKER_REPORT:JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007",
+      "path": "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.md",
+      "fingerprint": "570c3fa8c052fe67a880efcf340f65abd8f9718a230ba9299e2df817c18fe7b0"
+    }
+  },
+  "checks": [],
+  "terminal_plan": {
+    "mode": "VERIFY_ONLY",
+    "acceptance": [
+      "R5_HELD_COST, R5_HELD_REMOVAL, R5_HELD_ROBUSTNESS_COVERAGE and A_R5_HELD_ROBUSTNESS_OUTCOME_REVIEW each reach a deterministic terminal disposition with exact evidence; no other scientific work is executed.",
+      "The preserved 38 DONE units, Job4 V5 baseline, existing R3/R4/R5 accepted results and all frozen source/model semantics remain unchanged.",
+      "Held-cost and held-removal results use the frozen matched controls and accounting; coverage explicitly reconciles serious survivors and held-normal evidence without inferring acceptance from paused bytes.",
+      "The outcome review records the evidence-dominant ranking/trade-offs, unresolved material risks and the exact recommended next same-Job action, while making no adoption or Job4.5-complete claim unless separately authorized.",
+      "Planner/runtime routing evidence shows fixed replay work down-routed to LEVEL_2 and bounded review to LEVEL_3 unless an explicit protected-risk reason requires LEVEL_4.",
+      "Terminal task evidence passes focused validation, exact pushed-SHA governance CI and matching terminal ACK before transport retirement."
+    ],
+    "required_predicates": [],
+    "fresh_or_reuse": "Only exact PASS fingerprint; changed or unknown input requires fresh",
+    "ci_ack": "existing exact-SHA governance.yml / matching control-plane ACK"
+  },
+  "jev": {
+    "checkpoint": "MULTI_PATH_NEXT_ACTION",
+    "decision_class": "lawful_next_action_ranking",
+    "risk_level": "LOW",
+    "jev_invoked": false,
+    "input_scope": {
+      "question": "Which already legal task ordering minimizes repeated context and checks?",
+      "choices": {
+        "CANONICAL": "Legal order BLOCKER_CLOSURE_PACKAGE,BLOCKER_TERMINAL_PATH_REVIEW"
+      }
+    },
+    "input_evidence_hashes_or_compact_fingerprint": {
+      "sha256": "1b9957234632bbe0eceadb9d33fa14f8cecb57418a56639772c797ae483536d6"
+    },
+    "input_fingerprint": "1b9957234632bbe0eceadb9d33fa14f8cecb57418a56639772c797ae483536d6",
+    "result": null,
+    "confidence_or_uncertainty": null,
+    "deterministic_facts": {
+      "legal_alternative_hashes": {
+        "CANONICAL": "4f333bab604de5f7cfb78b115a4fb8af9aa45649ecaf44eb95d3c0733d2f8a3a"
+      },
+      "authority_change_permitted": false
+    },
+    "advisory_effect": "NONE",
+    "override_or_fallback": "DETERMINISTIC_FALLBACK",
+    "material_effect": false,
+    "skip_reason": "deterministic_unique_answer",
+    "state": "SKIPPED"
+  },
+  "ledger": {
+    "units": {},
+    "executions": [],
+    "reads": {},
+    "artifacts": {},
+    "derivations": {},
+    "checks": {},
+    "retry_binding": null
+  },
+  "routing_facts": {
+    "BLOCKER_CLOSURE_PACKAGE": {
+      "mode": "COORDINATOR",
+      "lineage": "JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007",
+      "domain": "terminal-closure",
+      "handles": [],
+      "shared_state": [
+        "main-writer",
+        "git-index"
+      ]
+    },
+    "BLOCKER_TERMINAL_PATH_REVIEW": {
+      "mode": "CHILD",
+      "lineage": "JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007",
+      "domain": "terminal-authority-review",
+      "handles": [
+        {
+          "handle": "01a113fc-6137-7842-8542-359d18ee9d3b",
+          "lineage": "JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007",
+          "domain": "terminal-authority-review",
+          "available": true,
+          "trustworthy": true,
+          "profile": "SOL_XHIGH"
+        }
+      ],
+      "shared_state": []
+    }
+  },
+  "execution_waves": [
+    [
+      "BLOCKER_CLOSURE_PACKAGE"
+    ],
+    [
+      "BLOCKER_TERMINAL_PATH_REVIEW"
+    ]
+  ],
+  "plan_sha256": "be9b6dbdb5d4ba194aa01037e9292cd3458e3ac1be33ddcac9d6efa929491258"
+}
