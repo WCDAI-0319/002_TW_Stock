@@ -1,0 +1,1741 @@
+{
+  "schema_version": 1,
+  "binding": {
+    "task_id": "GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006",
+    "task_class": "governance_repair",
+    "authority_mode": "GOVERNANCE_REOPEN",
+    "base_commit": "acf95f628105491049de9301425bba39d0de97c7",
+    "input_blob": "45d7f1334896cbb53eb2c1aa29de4ba3a530bc8e",
+    "intent_sha256": "dad24da57a43d6e3839b2b0681f8aeb393674f89aa55c013b1ac1e8841aa6f83",
+    "compiler_sha256": "5af2fcb36afaee323b284d260a9fe48d2f10eff1eb6e078f02b004052bd4794a",
+    "policy_sha256": "f41b031fa3f8aa4eea48015f7132135a9a030964925f31d0c6e06a63c3d9f1ae",
+    "mainline_job": "JOB4_5",
+    "executor_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+    "target_repo": "WCDAI-0319/002_TW_Stock",
+    "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+    "configured_profile": "SOL_XHIGH"
+  },
+  "goal": "Repair the existing Job4.5 execution governance in one bounded pass so Planner decomposition, per-unit runtime routing, Jev advisory use, and terminal/recovery behavior are materially simpler and interact correctly; complete governance validation without running Job4.5 research.",
+  "priorities": [
+    "Reduce over-decomposition by batching same-phase source/replay/registration/coverage work and placing independent review at material milestone boundaries instead of after micro-steps.",
+    "Keep lightweight research Candidates lightweight until a serious-survivor or material-architecture threshold actually requires full model lifecycle work.",
+    "Use a bounded dynamic-branch/review budget: a new branch/review must have evidence that it can change the current decision; otherwise absorb it into the current milestone or backlog it.",
+    "Route by actual work-unit capability: mechanical LEVEL_1, fixed replay/deterministic metrics LEVEL_2, bounded semantic research/implementation LEVEL_3, and reserve LEVEL_4 for real PIT semantics, hard causal, architecture, cross-module or terminal integration risk.",
+    "Activate Jev safely when an existing credential is available to the execution process; never commit or log secrets. Preserve deterministic fallback when Jev is unavailable.",
+    "Validate Planner x runtime routing x Jev x terminal/recovery interactions together in one Job4.5-like end-to-end regression, not only as isolated unit fixes.",
+    "Use the existing Planner/router/Jev/checker seams; simplify them rather than creating a second framework or controller."
+  ],
+  "hard_boundaries": [
+    "Do not execute new Job4.5 strategy research, replay the four unfinished held-robustness units, select R6/R7 centers, or mutate scientific/model result bytes in this governance task.",
+    "Do not change Job4/Job4.5 objectives, primary KPI, hard guards, PIT/source semantics, 2026 seal, or current accepted research conclusions.",
+    "Do not open Job5, Job6, Freeze, production, or 2026 outcomes.",
+    "Do not add a parallel Planner/controller/checker framework, second durable truth, or second writer.",
+    "Do not commit credentials, API keys, secret values, or credential-bearing logs. New paid access or credential acquisition remains user-reserved.",
+    "Do not rewrite history, delete refs, or delete unique evidence.",
+    "Do not weaken fail-closed authority, exact-base/hash checks, single-writer semantics, invalidation, terminal CI, or ACK requirements."
+  ],
+  "authority_envelope": {
+    "paths": [
+      "CENTRAL/WORKSPACE_POLICY.md",
+      "CENTRAL/DISPATCH_CONTRACT.md",
+      "CENTRAL/SKILL_ROUTING_POLICY.json",
+      "CENTRAL/AI_RUNTIME_LEVELS.json",
+      "CENTRAL/CURRENT_STATUS.md",
+      "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+      "CENTRAL/MAINLINE_AUTHORIZATION.json",
+      "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+      "SKILLS/execution-planner/**",
+      "tools/execution_planner.py",
+      "tools/work_unit_router.py",
+      "tools/runtime_levels.py",
+      "tools/jev_checkpoints.py",
+      "tools/skill_router.py",
+      "tools/workflow_policy_projection.py",
+      "tools/execution_readiness.py",
+      "tools/job_controller.py",
+      "tests/**",
+      ".github/workflows/governance.yml",
+      "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006*"
+    ],
+    "actions": [
+      "GOVERNANCE_SEMANTICS"
+    ]
+  },
+  "reserved_decisions": [
+    "JOB5",
+    "JOB6",
+    "FREEZE",
+    "PRODUCTION",
+    "2026_OUTCOMES",
+    "PRIMARY_KPI_CHANGE",
+    "HARD_GUARD_RELAXATION",
+    "SCIENTIFIC_SEMANTIC_CHANGE",
+    "NEW_PAID_ACCESS_OR_CREDENTIAL",
+    "HISTORY_REWRITE",
+    "REF_DELETE",
+    "UNIQUE_EVIDENCE_DELETE",
+    "NONAUTOMATIC_RUNTIME_ACTIVATION"
+  ],
+  "dynamic_branches": {},
+  "compiler_trace": [
+    "LOAD_INTENT_AND_PIN_BASE",
+    "VERIFY_AUTHORITY_AND_RESERVED_BOUNDARIES",
+    "INVENTORY_MINIMUM_CONTEXT",
+    "CLASSIFY_READ_VALIDATE_MUTATE_RESERVED",
+    "RESOLVE_OWNER_CLASSES",
+    "DIVIDE_WORK_UNITS_AND_DEPENDENCIES",
+    "RESOLVE_REQUIRED_SKILLS",
+    "RESOLVE_ROLLBACK_BACKUP_REQUIREMENT",
+    "RESOLVE_RUNTIME_AND_AGENT_REUSE",
+    "BUILD_ARTIFACT_AND_DATA_UNIQUENESS_MAP",
+    "BUILD_CHECK_VALIDATION_INVALIDATION_GRAPH",
+    "BUILD_TERMINAL_PLAN",
+    "JEV_OPTIMIZE",
+    "DETERMINISTIC_VERIFY_OPTIMIZED_PLAN",
+    "FREEZE_PIN_PLAN_VERSION"
+  ],
+  "execution_pipeline": [
+    "EXECUTE_UNITS",
+    "DELTA_REPLAN",
+    "TERMINAL_VERIFY",
+    "CI_ACK"
+  ],
+  "version": 1,
+  "amendments": [],
+  "units": [
+    {
+      "unit_id": "GOV_CORE",
+      "goal": "Batch same-phase work and material review; capability-sensitive routing; guarded Jev and one interaction fixture.",
+      "task_type": "governance_repair",
+      "reads": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/OPEN_PROBLEMS.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "tools/execution_planner.py",
+        "tools/work_unit_router.py",
+        "tools/runtime_levels.py",
+        "tools/jev_checkpoints.py",
+        "tools/jev_adapter.py",
+        "tools/skill_router.py",
+        "tools/workflow_policy_projection.py",
+        "tools/job_controller.py",
+        "tools/execution_readiness.py",
+        "tests/test_execution_planner.py",
+        "tests/test_work_unit_router.py",
+        "tests/test_jev_checkpoints.py",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        ".github/workflows/governance.yml",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+        "tests/test_job45_governance_integration.py"
+      ],
+      "validates": [],
+      "mutates": [
+        "tools/execution_planner.py",
+        "tools/work_unit_router.py",
+        "tools/jev_checkpoints.py",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "SKILLS/execution-planner/SKILL.md",
+        "tests/test_job45_governance_integration.py"
+      ],
+      "reserved": [],
+      "actions": [
+        "GOVERNANCE_SEMANTICS"
+      ],
+      "inputs": {},
+      "outputs": [
+        "implementation_proof"
+      ],
+      "side_effects": [
+        "tools/execution_planner.py",
+        "tools/work_unit_router.py",
+        "tools/jev_checkpoints.py",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "SKILLS/execution-planner/SKILL.md",
+        "tests/test_job45_governance_integration.py"
+      ],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "GOV_CORE",
+        "parent_task_id": "GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006",
+        "goal": "Batch same-phase work and material review; capability-sensitive routing; guarded Jev and one interaction fixture.",
+        "task_type": "governance_repair",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:governance_repair",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:governance_repair; governance_risk; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "tools/execution_planner.py",
+          "tools/work_unit_router.py",
+          "tools/jev_checkpoints.py",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "SKILLS/execution-planner/SKILL.md",
+          "tests/test_job45_governance_integration.py"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "GOV_CORE",
+            "goal": "Batch same-phase work and material review; capability-sensitive routing; guarded Jev and one interaction fixture.",
+            "task_type": "governance_repair",
+            "dependencies": [],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "857e8e8d8e340baa2e77879f67b8d7699d6c7b0e89e9dc88bc3d5f601e74aff5"
+          },
+          "input_fingerprint": "857e8e8d8e340baa2e77879f67b8d7699d6c7b0e89e9dc88bc3d5f601e74aff5",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:governance_repair",
+              "governance_risk"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "README.md",
+          "AGENTS.md",
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/OPEN_PROBLEMS.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/AI_RUNTIME_LEVELS.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "tools/execution_planner.py",
+          "tools/work_unit_router.py",
+          "tools/runtime_levels.py",
+          "tools/jev_checkpoints.py",
+          "tools/jev_adapter.py",
+          "tools/skill_router.py",
+          "tools/workflow_policy_projection.py",
+          "tools/job_controller.py",
+          "tools/execution_readiness.py",
+          "tests/test_execution_planner.py",
+          "tests/test_work_unit_router.py",
+          "tests/test_jev_checkpoints.py",
+          "SKILLS/execution-planner/SKILL.md",
+          "SKILLS/rule_audit/SKILL.md",
+          "SKILLS/validation/SKILL.md",
+          ".github/workflows/governance.yml",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+          "tests/test_job45_governance_integration.py"
+        ],
+        "shared_state": [
+          "main-writer",
+          "git-index"
+        ],
+        "lineage": "GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006",
+        "domain": "governance-repair",
+        "routing_mode": "COORDINATOR"
+      }
+    },
+    {
+      "unit_id": "GOV_REVIEW",
+      "goal": "One independent scoped semantic/authority review of the final stable repair and interaction proof.",
+      "task_type": "governance_audit",
+      "reads": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/OPEN_PROBLEMS.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "tools/execution_planner.py",
+        "tools/work_unit_router.py",
+        "tools/runtime_levels.py",
+        "tools/jev_checkpoints.py",
+        "tools/jev_adapter.py",
+        "tools/skill_router.py",
+        "tools/workflow_policy_projection.py",
+        "tools/job_controller.py",
+        "tools/execution_readiness.py",
+        "tests/test_execution_planner.py",
+        "tests/test_work_unit_router.py",
+        "tests/test_jev_checkpoints.py",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        ".github/workflows/governance.yml",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+        "tests/test_job45_governance_integration.py"
+      ],
+      "validates": [],
+      "mutates": [],
+      "reserved": [],
+      "actions": [
+        "GOVERNANCE_SEMANTICS"
+      ],
+      "inputs": {
+        "core": {
+          "unit": "GOV_CORE",
+          "projection": [
+            "implementation_proof"
+          ]
+        }
+      },
+      "outputs": [
+        "review"
+      ],
+      "side_effects": [],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "GOV_REVIEW",
+        "parent_task_id": "GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006",
+        "goal": "One independent scoped semantic/authority review of the final stable repair and interaction proof.",
+        "task_type": "governance_repair",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [
+          "GOV_CORE"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:governance_repair",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "TEMPORARY/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006/execution-plan.json#units_by_id.GOV_REVIEW",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:governance_repair; governance_risk; DETERMINISTIC_FLOOR_FALLBACK",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "TEMPORARY/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006/execution-plan.json#units_by_id.GOV_REVIEW",
+        "new_agent_reason_if_any": "independent_review",
+        "continuing_owner": false,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "GOV_REVIEW",
+            "goal": "One independent scoped semantic/authority review of the final stable repair and interaction proof.",
+            "task_type": "governance_repair",
+            "dependencies": [
+              "GOV_CORE"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "cdb8632ca15e213eb8777ee0fe321c6279849cc756720f25d463898809497563"
+          },
+          "input_fingerprint": "cdb8632ca15e213eb8777ee0fe321c6279849cc756720f25d463898809497563",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:governance_repair",
+              "governance_risk"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "README.md",
+          "AGENTS.md",
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/OPEN_PROBLEMS.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/AI_RUNTIME_LEVELS.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "tools/execution_planner.py",
+          "tools/work_unit_router.py",
+          "tools/runtime_levels.py",
+          "tools/jev_checkpoints.py",
+          "tools/jev_adapter.py",
+          "tools/skill_router.py",
+          "tools/workflow_policy_projection.py",
+          "tools/job_controller.py",
+          "tools/execution_readiness.py",
+          "tests/test_execution_planner.py",
+          "tests/test_work_unit_router.py",
+          "tests/test_jev_checkpoints.py",
+          "SKILLS/execution-planner/SKILL.md",
+          "SKILLS/rule_audit/SKILL.md",
+          "SKILLS/validation/SKILL.md",
+          ".github/workflows/governance.yml",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+          "tests/test_job45_governance_integration.py"
+        ],
+        "shared_state": [],
+        "lineage": "GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006",
+        "domain": "independent-governance-review",
+        "routing_mode": "CHILD"
+      }
+    },
+    {
+      "unit_id": "GOV_TERMINAL",
+      "goal": "Preserve Plan62/science, synchronize governance terminal truth, focused sealed receipts and exact CI/ACK.",
+      "task_type": "governance_repair",
+      "reads": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/OPEN_PROBLEMS.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "tools/execution_planner.py",
+        "tools/work_unit_router.py",
+        "tools/runtime_levels.py",
+        "tools/jev_checkpoints.py",
+        "tools/jev_adapter.py",
+        "tools/skill_router.py",
+        "tools/workflow_policy_projection.py",
+        "tools/job_controller.py",
+        "tools/execution_readiness.py",
+        "tests/test_execution_planner.py",
+        "tests/test_work_unit_router.py",
+        "tests/test_jev_checkpoints.py",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        ".github/workflows/governance.yml",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+        "tests/test_job45_governance_integration.py"
+      ],
+      "validates": [],
+      "mutates": [
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+        "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.md",
+        "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "GOVERNANCE_SEMANTICS"
+      ],
+      "inputs": {
+        "core": {
+          "unit": "GOV_CORE",
+          "projection": [
+            "implementation_proof"
+          ]
+        },
+        "review": {
+          "unit": "GOV_REVIEW",
+          "projection": [
+            "review"
+          ]
+        }
+      },
+      "outputs": [
+        "terminal_proof"
+      ],
+      "side_effects": [
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+        "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.md",
+        "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.json"
+      ],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "GOV_TERMINAL",
+        "parent_task_id": "GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006",
+        "goal": "Preserve Plan62/science, synchronize governance terminal truth, focused sealed receipts and exact CI/ACK.",
+        "task_type": "governance_repair",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [
+          "GOV_CORE",
+          "GOV_REVIEW"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:governance_repair",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:governance_repair; governance_risk; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+          "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.md",
+          "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "GOV_TERMINAL",
+            "goal": "Preserve Plan62/science, synchronize governance terminal truth, focused sealed receipts and exact CI/ACK.",
+            "task_type": "governance_repair",
+            "dependencies": [
+              "GOV_CORE",
+              "GOV_REVIEW"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "6dc5585ca0464bbf3e41480ca84354a27da2ddb9db9a70c271aec05e98a95768"
+          },
+          "input_fingerprint": "6dc5585ca0464bbf3e41480ca84354a27da2ddb9db9a70c271aec05e98a95768",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:governance_repair",
+              "governance_risk"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "README.md",
+          "AGENTS.md",
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/OPEN_PROBLEMS.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/AI_RUNTIME_LEVELS.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "tools/execution_planner.py",
+          "tools/work_unit_router.py",
+          "tools/runtime_levels.py",
+          "tools/jev_checkpoints.py",
+          "tools/jev_adapter.py",
+          "tools/skill_router.py",
+          "tools/workflow_policy_projection.py",
+          "tools/job_controller.py",
+          "tools/execution_readiness.py",
+          "tests/test_execution_planner.py",
+          "tests/test_work_unit_router.py",
+          "tests/test_jev_checkpoints.py",
+          "SKILLS/execution-planner/SKILL.md",
+          "SKILLS/rule_audit/SKILL.md",
+          "SKILLS/validation/SKILL.md",
+          ".github/workflows/governance.yml",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+          "tests/test_job45_governance_integration.py"
+        ],
+        "shared_state": [
+          "main-writer",
+          "git-index"
+        ],
+        "lineage": "GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006",
+        "domain": "governance-repair",
+        "routing_mode": "COORDINATOR"
+      }
+    }
+  ],
+  "units_by_id": {
+    "GOV_CORE": {
+      "unit_id": "GOV_CORE",
+      "goal": "Batch same-phase work and material review; capability-sensitive routing; guarded Jev and one interaction fixture.",
+      "task_type": "governance_repair",
+      "reads": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/OPEN_PROBLEMS.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "tools/execution_planner.py",
+        "tools/work_unit_router.py",
+        "tools/runtime_levels.py",
+        "tools/jev_checkpoints.py",
+        "tools/jev_adapter.py",
+        "tools/skill_router.py",
+        "tools/workflow_policy_projection.py",
+        "tools/job_controller.py",
+        "tools/execution_readiness.py",
+        "tests/test_execution_planner.py",
+        "tests/test_work_unit_router.py",
+        "tests/test_jev_checkpoints.py",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        ".github/workflows/governance.yml",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+        "tests/test_job45_governance_integration.py"
+      ],
+      "validates": [],
+      "mutates": [
+        "tools/execution_planner.py",
+        "tools/work_unit_router.py",
+        "tools/jev_checkpoints.py",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "SKILLS/execution-planner/SKILL.md",
+        "tests/test_job45_governance_integration.py"
+      ],
+      "reserved": [],
+      "actions": [
+        "GOVERNANCE_SEMANTICS"
+      ],
+      "inputs": {},
+      "outputs": [
+        "implementation_proof"
+      ],
+      "side_effects": [
+        "tools/execution_planner.py",
+        "tools/work_unit_router.py",
+        "tools/jev_checkpoints.py",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "SKILLS/execution-planner/SKILL.md",
+        "tests/test_job45_governance_integration.py"
+      ],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "GOV_CORE",
+        "parent_task_id": "GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006",
+        "goal": "Batch same-phase work and material review; capability-sensitive routing; guarded Jev and one interaction fixture.",
+        "task_type": "governance_repair",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:governance_repair",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:governance_repair; governance_risk; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "tools/execution_planner.py",
+          "tools/work_unit_router.py",
+          "tools/jev_checkpoints.py",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "SKILLS/execution-planner/SKILL.md",
+          "tests/test_job45_governance_integration.py"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "GOV_CORE",
+            "goal": "Batch same-phase work and material review; capability-sensitive routing; guarded Jev and one interaction fixture.",
+            "task_type": "governance_repair",
+            "dependencies": [],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "857e8e8d8e340baa2e77879f67b8d7699d6c7b0e89e9dc88bc3d5f601e74aff5"
+          },
+          "input_fingerprint": "857e8e8d8e340baa2e77879f67b8d7699d6c7b0e89e9dc88bc3d5f601e74aff5",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:governance_repair",
+              "governance_risk"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "README.md",
+          "AGENTS.md",
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/OPEN_PROBLEMS.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/AI_RUNTIME_LEVELS.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "tools/execution_planner.py",
+          "tools/work_unit_router.py",
+          "tools/runtime_levels.py",
+          "tools/jev_checkpoints.py",
+          "tools/jev_adapter.py",
+          "tools/skill_router.py",
+          "tools/workflow_policy_projection.py",
+          "tools/job_controller.py",
+          "tools/execution_readiness.py",
+          "tests/test_execution_planner.py",
+          "tests/test_work_unit_router.py",
+          "tests/test_jev_checkpoints.py",
+          "SKILLS/execution-planner/SKILL.md",
+          "SKILLS/rule_audit/SKILL.md",
+          "SKILLS/validation/SKILL.md",
+          ".github/workflows/governance.yml",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+          "tests/test_job45_governance_integration.py"
+        ],
+        "shared_state": [
+          "main-writer",
+          "git-index"
+        ],
+        "lineage": "GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006",
+        "domain": "governance-repair",
+        "routing_mode": "COORDINATOR"
+      }
+    },
+    "GOV_REVIEW": {
+      "unit_id": "GOV_REVIEW",
+      "goal": "One independent scoped semantic/authority review of the final stable repair and interaction proof.",
+      "task_type": "governance_audit",
+      "reads": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/OPEN_PROBLEMS.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "tools/execution_planner.py",
+        "tools/work_unit_router.py",
+        "tools/runtime_levels.py",
+        "tools/jev_checkpoints.py",
+        "tools/jev_adapter.py",
+        "tools/skill_router.py",
+        "tools/workflow_policy_projection.py",
+        "tools/job_controller.py",
+        "tools/execution_readiness.py",
+        "tests/test_execution_planner.py",
+        "tests/test_work_unit_router.py",
+        "tests/test_jev_checkpoints.py",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        ".github/workflows/governance.yml",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+        "tests/test_job45_governance_integration.py"
+      ],
+      "validates": [],
+      "mutates": [],
+      "reserved": [],
+      "actions": [
+        "GOVERNANCE_SEMANTICS"
+      ],
+      "inputs": {
+        "core": {
+          "unit": "GOV_CORE",
+          "projection": [
+            "implementation_proof"
+          ]
+        }
+      },
+      "outputs": [
+        "review"
+      ],
+      "side_effects": [],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "GOV_REVIEW",
+        "parent_task_id": "GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006",
+        "goal": "One independent scoped semantic/authority review of the final stable repair and interaction proof.",
+        "task_type": "governance_repair",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [
+          "GOV_CORE"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:governance_repair",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "TEMPORARY/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006/execution-plan.json#units_by_id.GOV_REVIEW",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:governance_repair; governance_risk; DETERMINISTIC_FLOOR_FALLBACK",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "TEMPORARY/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006/execution-plan.json#units_by_id.GOV_REVIEW",
+        "new_agent_reason_if_any": "independent_review",
+        "continuing_owner": false,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "GOV_REVIEW",
+            "goal": "One independent scoped semantic/authority review of the final stable repair and interaction proof.",
+            "task_type": "governance_repair",
+            "dependencies": [
+              "GOV_CORE"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "cdb8632ca15e213eb8777ee0fe321c6279849cc756720f25d463898809497563"
+          },
+          "input_fingerprint": "cdb8632ca15e213eb8777ee0fe321c6279849cc756720f25d463898809497563",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:governance_repair",
+              "governance_risk"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "README.md",
+          "AGENTS.md",
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/OPEN_PROBLEMS.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/AI_RUNTIME_LEVELS.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "tools/execution_planner.py",
+          "tools/work_unit_router.py",
+          "tools/runtime_levels.py",
+          "tools/jev_checkpoints.py",
+          "tools/jev_adapter.py",
+          "tools/skill_router.py",
+          "tools/workflow_policy_projection.py",
+          "tools/job_controller.py",
+          "tools/execution_readiness.py",
+          "tests/test_execution_planner.py",
+          "tests/test_work_unit_router.py",
+          "tests/test_jev_checkpoints.py",
+          "SKILLS/execution-planner/SKILL.md",
+          "SKILLS/rule_audit/SKILL.md",
+          "SKILLS/validation/SKILL.md",
+          ".github/workflows/governance.yml",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+          "tests/test_job45_governance_integration.py"
+        ],
+        "shared_state": [],
+        "lineage": "GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006",
+        "domain": "independent-governance-review",
+        "routing_mode": "CHILD"
+      }
+    },
+    "GOV_TERMINAL": {
+      "unit_id": "GOV_TERMINAL",
+      "goal": "Preserve Plan62/science, synchronize governance terminal truth, focused sealed receipts and exact CI/ACK.",
+      "task_type": "governance_repair",
+      "reads": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/OPEN_PROBLEMS.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "tools/execution_planner.py",
+        "tools/work_unit_router.py",
+        "tools/runtime_levels.py",
+        "tools/jev_checkpoints.py",
+        "tools/jev_adapter.py",
+        "tools/skill_router.py",
+        "tools/workflow_policy_projection.py",
+        "tools/job_controller.py",
+        "tools/execution_readiness.py",
+        "tests/test_execution_planner.py",
+        "tests/test_work_unit_router.py",
+        "tests/test_jev_checkpoints.py",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "SKILLS/validation/SKILL.md",
+        ".github/workflows/governance.yml",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+        "tests/test_job45_governance_integration.py"
+      ],
+      "validates": [],
+      "mutates": [
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+        "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.md",
+        "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "GOVERNANCE_SEMANTICS"
+      ],
+      "inputs": {
+        "core": {
+          "unit": "GOV_CORE",
+          "projection": [
+            "implementation_proof"
+          ]
+        },
+        "review": {
+          "unit": "GOV_REVIEW",
+          "projection": [
+            "review"
+          ]
+        }
+      },
+      "outputs": [
+        "terminal_proof"
+      ],
+      "side_effects": [
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+        "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.md",
+        "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.json"
+      ],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "GOV_TERMINAL",
+        "parent_task_id": "GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006",
+        "goal": "Preserve Plan62/science, synchronize governance terminal truth, focused sealed receipts and exact CI/ACK.",
+        "task_type": "governance_repair",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [
+          "GOV_CORE",
+          "GOV_REVIEW"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "escalation_triggers": [
+          "task_type:governance_repair",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:governance_repair; governance_risk; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+          "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.md",
+          "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "GOV_TERMINAL",
+            "goal": "Preserve Plan62/science, synchronize governance terminal truth, focused sealed receipts and exact CI/ACK.",
+            "task_type": "governance_repair",
+            "dependencies": [
+              "GOV_CORE",
+              "GOV_REVIEW"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "6dc5585ca0464bbf3e41480ca84354a27da2ddb9db9a70c271aec05e98a95768"
+          },
+          "input_fingerprint": "6dc5585ca0464bbf3e41480ca84354a27da2ddb9db9a70c271aec05e98a95768",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:governance_repair",
+              "governance_risk"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "README.md",
+          "AGENTS.md",
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/OPEN_PROBLEMS.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/AI_RUNTIME_LEVELS.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "tools/execution_planner.py",
+          "tools/work_unit_router.py",
+          "tools/runtime_levels.py",
+          "tools/jev_checkpoints.py",
+          "tools/jev_adapter.py",
+          "tools/skill_router.py",
+          "tools/workflow_policy_projection.py",
+          "tools/job_controller.py",
+          "tools/execution_readiness.py",
+          "tests/test_execution_planner.py",
+          "tests/test_work_unit_router.py",
+          "tests/test_jev_checkpoints.py",
+          "SKILLS/execution-planner/SKILL.md",
+          "SKILLS/rule_audit/SKILL.md",
+          "SKILLS/validation/SKILL.md",
+          ".github/workflows/governance.yml",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005.json",
+          "tests/test_job45_governance_integration.py"
+        ],
+        "shared_state": [
+          "main-writer",
+          "git-index"
+        ],
+        "lineage": "GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006",
+        "domain": "governance-repair",
+        "routing_mode": "COORDINATOR"
+      }
+    }
+  },
+  "order": [
+    "GOV_CORE",
+    "GOV_REVIEW",
+    "GOV_TERMINAL"
+  ],
+  "scope_paths": [
+    "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+    "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+    "CENTRAL/CURRENT_STATUS.md",
+    "CENTRAL/MAINLINE_AUTHORIZATION.json",
+    "CENTRAL/SKILL_ROUTING_POLICY.json",
+    "CENTRAL/WORKSPACE_POLICY.md",
+    "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.json",
+    "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.md",
+    "SKILLS/execution-planner/SKILL.md",
+    "tests/test_job45_governance_integration.py",
+    "tools/execution_planner.py",
+    "tools/jev_checkpoints.py",
+    "tools/work_unit_router.py"
+  ],
+  "owner_classes": {
+    "CENTRAL/ACTIVE_JOB_CONTRACT.json": "LIFECYCLE_STATE",
+    "CENTRAL/ARCHITECTURE_REVIEW_STATE.json": "LIFECYCLE_STATE",
+    "CENTRAL/CURRENT_STATUS.md": "LIFECYCLE_STATE",
+    "CENTRAL/MAINLINE_AUTHORIZATION.json": "LIFECYCLE_STATE",
+    "CENTRAL/SKILL_ROUTING_POLICY.json": "GOVERNANCE_POLICY_ENFORCEMENT",
+    "CENTRAL/WORKSPACE_POLICY.md": "GOVERNANCE_POLICY_ENFORCEMENT",
+    "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.json": "EVIDENCE",
+    "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.md": "EVIDENCE",
+    "SKILLS/execution-planner/SKILL.md": "GOVERNANCE_POLICY_ENFORCEMENT",
+    "tests/test_job45_governance_integration.py": "IMPLEMENTATION",
+    "tools/execution_planner.py": "GOVERNANCE_POLICY_ENFORCEMENT",
+    "tools/jev_checkpoints.py": "IMPLEMENTATION",
+    "tools/work_unit_router.py": "IMPLEMENTATION"
+  },
+  "skills": [
+    "SKILLS/execution-planner/SKILL.md",
+    "SKILLS/workspace-hygiene/SKILL.md",
+    "SKILLS/rule_audit/SKILL.md"
+  ],
+  "rollback": {
+    "mode": "PINNED_GIT",
+    "base_commit": "acf95f628105491049de9301425bba39d0de97c7",
+    "physical_copy_required": false
+  },
+  "artifact_map": {
+    "GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006::RESULT": {
+      "identity": "GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006::RESULT",
+      "path": "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.json",
+      "fingerprint": "da6b46bd9cc69bf18ab007fa352da4c02c864ad953ab013e9507eca037015d9e"
+    }
+  },
+  "checks": [
+    {
+      "key": "SKILLS/workspace-hygiene/SKILL.md:workspace_diff",
+      "skill": "SKILLS/workspace-hygiene/SKILL.md",
+      "id": "workspace_diff",
+      "sources": [],
+      "inputs": [],
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "fingerprint": "984c144c17733f44c0862f50d4483bf7213f34885fa25bed92eee7f6fbebad8c",
+      "unknown_inputs_fresh_required": true
+    },
+    {
+      "key": "SKILLS/rule_audit/SKILL.md:workflow_projection",
+      "skill": "SKILLS/rule_audit/SKILL.md",
+      "id": "workflow_projection",
+      "sources": [
+        "tools/workflow_policy_projection.py"
+      ],
+      "inputs": [
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "tools/workflow_policy_projection.py",
+        "tools/runtime_levels.py"
+      ],
+      "argv": [
+        "python",
+        "tools/workflow_policy_projection.py",
+        "--repo",
+        "{repo}"
+      ],
+      "fingerprint": "972665dd0aba2e63f2c3fc0f194221a66c287fd6020bec01ecf7eff7f5aefdc8",
+      "unknown_inputs_fresh_required": false
+    },
+    {
+      "key": "SKILLS/rule_audit/SKILL.md:responsibility_audit",
+      "skill": "SKILLS/rule_audit/SKILL.md",
+      "id": "responsibility_audit",
+      "sources": [
+        "tools/gov_ai_routing_audit.py"
+      ],
+      "inputs": [
+        "tools/**",
+        "tests/**",
+        "SKILLS/**",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        ".github/workflows/**",
+        "README.md",
+        "AGENTS.md"
+      ],
+      "argv": [
+        "python",
+        "tools/gov_ai_routing_audit.py",
+        "--repo",
+        "{repo}"
+      ],
+      "fingerprint": "6b1a21a9f3603cc43857b0f0c38d626956e50f9b25fc03c68f69d48e8159cf27",
+      "unknown_inputs_fresh_required": false
+    },
+    {
+      "key": "SKILLS/rule_audit/SKILL.md:responsibility_regressions",
+      "skill": "SKILLS/rule_audit/SKILL.md",
+      "id": "responsibility_regressions",
+      "sources": [
+        "tests/test_lean_validation.py",
+        "tests/test_workflow_policy_projection.py",
+        "tests/test_skill_router_architecture_review.py",
+        "tests/test_skill_routing_minimality.py",
+        "tests/test_workflow_skill_integration_v2.py"
+      ],
+      "inputs": [
+        "tools/**",
+        "tests/**",
+        "SKILLS/**",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        ".github/workflows/**",
+        "README.md",
+        "AGENTS.md"
+      ],
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "tests.test_lean_validation",
+        "tests.test_workflow_policy_projection",
+        "tests.test_skill_router_architecture_review",
+        "tests.test_skill_routing_minimality",
+        "tests.test_workflow_skill_integration_v2"
+      ],
+      "fingerprint": "400599fdf9803de5fd927d77667e3a974d65f0802384afeccfefba49b5372e8c",
+      "unknown_inputs_fresh_required": false
+    },
+    {
+      "key": "SKILLS/rule_audit/SKILL.md:governance_full_regressions",
+      "skill": "SKILLS/rule_audit/SKILL.md",
+      "id": "governance_full_regressions",
+      "sources": [
+        "tests/test_preflight_governance_transition.py",
+        "tests/test_preflight_governance_reopen.py",
+        "tests/test_execution_recovery_guards.py",
+        "tests/test_host_execution_evidence.py",
+        "tests/test_relocation_validation.py",
+        "tests/test_preflight_owned_interruption.py",
+        "tests/test_governance_reconcile.py",
+        "tests/test_jev_checkpoints.py",
+        "tests/test_jev_adapter.py",
+        "tests/test_jev_delegation.py",
+        "tests/test_gov_ai_routing_dot.py",
+        "tests/test_bounded_retry_routing.py",
+        "tests/test_work_unit_router.py",
+        "tests/test_governance_contract_audit.py",
+        "tests/test_govauto2_continuation.py",
+        "tests/test_job_scoped_controller.py",
+        "tests/test_job2_autonomy_contract.py",
+        "tests/test_governance_simplification.py"
+      ],
+      "inputs": [
+        "tools/**",
+        "tests/**",
+        "SKILLS/**",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        ".github/workflows/**",
+        "README.md",
+        "AGENTS.md"
+      ],
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "tests.test_preflight_governance_transition",
+        "tests.test_preflight_governance_reopen",
+        "tests.test_execution_recovery_guards",
+        "tests.test_host_execution_evidence",
+        "tests.test_relocation_validation",
+        "tests.test_preflight_owned_interruption",
+        "tests.test_governance_reconcile",
+        "tests.test_jev_checkpoints",
+        "tests.test_jev_adapter",
+        "tests.test_jev_delegation",
+        "tests.test_gov_ai_routing_dot",
+        "tests.test_bounded_retry_routing",
+        "tests.test_work_unit_router",
+        "tests.test_governance_contract_audit",
+        "tests.test_govauto2_continuation",
+        "tests.test_job_scoped_controller",
+        "tests.test_job2_autonomy_contract",
+        "tests.test_governance_simplification"
+      ],
+      "fingerprint": "4cb4167fd9cf75a49145fb3c30ceb0e56cfbc7e7781b64ce2436f03a2a055d6a",
+      "unknown_inputs_fresh_required": false
+    }
+  ],
+  "terminal_plan": {
+    "mode": "VERIFY_ONLY",
+    "acceptance": [
+      "A Job4.5-like Planner fixture shows materially fewer units, review units and execution waves than the observed 42 units / 18 reviews / 37 waves pattern for equivalent phased work, while preserving required terminal verification and dependency invalidation.",
+      "Same-phase build/replay/registration/coverage no longer expands mechanically into build-review-replay-coverage-review unless distinct material risk is demonstrated.",
+      "Representative routing regressions prove justified LEVEL_1, LEVEL_2, LEVEL_3 and LEVEL_4 use; fixed replay/deterministic coverage can route lower, ordinary bounded research/implementation routes LEVEL_3, and unjustified LEVEL_4 escalation fails audit.",
+      "Jev is actually invoked for a smoke test and at least one real MULTI_PATH_NEXT_ACTION or CANDIDATE_TRIAGE checkpoint when an existing credential can be injected safely into the execution process; the record has jev_invoked=true, typed ranked choices and deterministic guard verification.",
+      "If no safe existing Jev credential is available, no false success is claimed: deterministic fallback remains valid and the terminal report names one exact environment setup requirement. New credential purchase/access is not authorized.",
+      "The interaction regression proves batching does not weaken invalidation, lower runtime routing cannot bypass semantic-risk escalation, Jev advice cannot grant authority, and terminal/recovery handling remains strict for current/live sources while correctly handling sealed historical provenance and unfinished future effects.",
+      "Paused Job4.5 Plan V62, its 38/42 DONE science state, V5 baseline and retained unaccepted paused outputs are unchanged.",
+      "Governance task finishes with focused tests, rule/governance audit with no material unresolved governance defect in scope, exact pushed-SHA governance CI PASS, terminal COMPLETE evidence and matching COMPLETE ACK.",
+      "Terminal next gate explicitly permits coordinator dispatch of the already-authorized Job4.5 V62 resume without another user continuation command, while preserving the Job4.5 -> Job5 user gate."
+    ],
+    "required_predicates": [
+      "SKILLS/workspace-hygiene/SKILL.md:workspace_diff",
+      "SKILLS/rule_audit/SKILL.md:workflow_projection",
+      "SKILLS/rule_audit/SKILL.md:responsibility_audit",
+      "SKILLS/rule_audit/SKILL.md:responsibility_regressions",
+      "SKILLS/rule_audit/SKILL.md:governance_full_regressions"
+    ],
+    "fresh_or_reuse": "Only exact PASS fingerprint; changed or unknown input requires fresh",
+    "ci_ack": "existing exact-SHA governance.yml / matching control-plane ACK"
+  },
+  "jev": {
+    "checkpoint": "MULTI_PATH_NEXT_ACTION",
+    "decision_class": "lawful_next_action_ranking",
+    "risk_level": "LOW",
+    "jev_invoked": false,
+    "input_scope": {
+      "question": "Which already legal task ordering minimizes repeated context and checks?",
+      "choices": {
+        "CANONICAL": "Legal order GOV_CORE,GOV_REVIEW,GOV_TERMINAL"
+      }
+    },
+    "input_evidence_hashes_or_compact_fingerprint": {
+      "sha256": "d5269520ac50179f1222af07f94cc6a61dd9194a06996e6874b84fab04090174"
+    },
+    "input_fingerprint": "d5269520ac50179f1222af07f94cc6a61dd9194a06996e6874b84fab04090174",
+    "result": null,
+    "confidence_or_uncertainty": null,
+    "deterministic_facts": {
+      "legal_alternative_hashes": {
+        "CANONICAL": "c2969c7591e07ee7d6e5438f3afec981e01f31b5df33bfb2a45ef8efa2487b46"
+      },
+      "authority_change_permitted": false
+    },
+    "advisory_effect": "NONE",
+    "override_or_fallback": "DETERMINISTIC_FALLBACK",
+    "material_effect": false,
+    "skip_reason": "deterministic_unique_answer",
+    "state": "SKIPPED"
+  },
+  "ledger": {
+    "units": {},
+    "executions": [],
+    "reads": {},
+    "artifacts": {},
+    "derivations": {},
+    "checks": {},
+    "retry_binding": null
+  },
+  "routing_facts": {
+    "GOV_CORE": {
+      "mode": "COORDINATOR",
+      "lineage": "GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006",
+      "domain": "governance-repair",
+      "handles": [],
+      "shared_state": [
+        "main-writer",
+        "git-index"
+      ]
+    },
+    "GOV_TERMINAL": {
+      "mode": "COORDINATOR",
+      "lineage": "GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006",
+      "domain": "governance-repair",
+      "handles": [],
+      "shared_state": [
+        "main-writer",
+        "git-index"
+      ]
+    },
+    "GOV_REVIEW": {
+      "mode": "CHILD",
+      "lineage": "GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006",
+      "domain": "independent-governance-review",
+      "handles": [],
+      "new_agent_reason": "independent_review",
+      "baton_pointer": "TEMPORARY/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006/execution-plan.json#units_by_id.GOV_REVIEW",
+      "shared_state": []
+    }
+  },
+  "execution_waves": [
+    [
+      "GOV_CORE"
+    ],
+    [
+      "GOV_REVIEW"
+    ],
+    [
+      "GOV_TERMINAL"
+    ]
+  ],
+  "plan_sha256": "91d7728fdd348a091d0571dbe3b8650237cc4946daa3e70385f96433d2946734"
+}
