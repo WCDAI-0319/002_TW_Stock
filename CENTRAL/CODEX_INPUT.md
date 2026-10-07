@@ -1,4 +1,4 @@
-status: READY
+status: BLOCKED
 task_id: JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock

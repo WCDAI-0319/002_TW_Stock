@@ -1,7 +1,4 @@
-status: RUNNING
-executor_status: ACTIVE
-executor_note: executor resumed and continues in the current control flow
-executor_checkpoint: 785e03c91b52aa234124dbb367cc07521bd6759e
+status: BLOCKED
 task_id: JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
@@ -32,8 +29,6 @@ input_hash_or_blob: 61da27b76d50b311f5b51d595e78f5814493ce3c
 skill_route_class: research
 resolved_skill_chain: SKILLS/execution-planner/SKILL.md
 execution_scope: ROADMAP_JOB
-running_main_base: 3dfea8bee3209cff433e3c0c5efc41d33cd6ad71
-running_input_blob: 61da27b76d50b311f5b51d595e78f5814493ce3c
 execution_plan_path: TEMPORARY/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007/execution-plan.json
 execution_plan_blob: b0479b7874b5d262a275a0c88d2a18c434e481f1
 execution_plan_version: 1
