@@ -1,6 +1,6 @@
 status: RUNNING
 executor_status: INTERRUPTED
-executor_note: USER_SOFT_PAUSE: preserve the existing RUNNING task/lock/input/base/plan exactly. Do not terminalize, do not run terminal recovery/CI/ACK/retirement, do not execute science, and do not open a successor until the user explicitly resumes this same lock.
+executor_note: USER_RECOVER_PLAN: preserve this same RUNNING task/lock/input/base/plan. On the next explicit Continue, first verify local WIP versus main=785e03c91b52aa234124dbb367cc07521bd6759e and gpt-dispatch=526f05c2ee2ca9785b8cb7d294f56748dda4a338 without reset or commit. Then resume terminal recovery only for the current exact-main CI root cause CI_MISSING_GPT_DISPATCH_REF (native Git failed: rev-parse origin/gpt-dispatch). Do not reopen TERMINAL_CALLER_RECEIPT_COVERAGE, whose two attempts are exhausted. Allow at most two attempts for CI_MISSING_GPT_DISPATCH_REF. After a focused regression and bounded in-envelope patch, rerun exact-main CI. If CI passes, complete matching BLOCKED ACK and lawful transport retirement. If CI exposes any different new terminal root cause, set executor_status=INTERRUPTED and STOP; do not consume further umbrella repair quota. Do not execute science, do not change V62/plan/DONE ledger/baseline/MODEL/data semantics/2026/Freeze/production, and do not open a successor. Successor dispatch remains coordinator-owned after retirement.
 executor_checkpoint: 785e03c91b52aa234124dbb367cc07521bd6759e
 task_id: JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007
 task_class: research
