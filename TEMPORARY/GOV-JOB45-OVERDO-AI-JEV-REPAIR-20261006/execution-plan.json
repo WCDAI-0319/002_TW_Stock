@@ -2220,17 +2220,17 @@
         }
       },
       "GOV_REVIEW": {
-        "state": "INVALIDATED",
+        "state": "DONE",
         "outputs": {
           "review": {
             "status": "PASS",
             "task_id": "GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006",
             "unit_id": "GOV_REVIEW",
-            "review_scope": "Previously reviewed seven core paths plus the canonical task-owned human report",
+            "review_scope": "Same-seat v8 archive-boundary correction and eight final source bindings",
             "base_commit": "acf95f628105491049de9301425bba39d0de97c7",
-            "plan_version": 7,
-            "plan_sha256": "8ff39eadf0316c389cedfd21b2c2bea691fec2dcd66fc015affa3f4029d64130",
-            "published_dispatch_commit": "942cd84d6d975d62a4fda6de4b59a360eb593d8c",
+            "plan_version": 8,
+            "plan_sha256": "998ded7981be5d48a61c766a073d73f87bbcbf16e6e2de4e9272f21e441410c1",
+            "published_dispatch_commit": "3bb90696333c70d32d810a898af1055485425c5b",
             "unresolved_count": 0,
             "unresolved_findings": 0,
             "findings": [],
@@ -2249,7 +2249,7 @@
             "source_bindings": {
               "tools/execution_planner.py": {
                 "hash_mode": "UTF8_LF",
-                "sha256": "7e34bd3bcc3f0ea29af4ab45bc8e2add9d62901de3ecf3dcd435452d653b647b"
+                "sha256": "6cf3837569dbb7ec55c341c16853103cb0ddeaa2b155d51289104aae1e00651e"
               },
               "tools/work_unit_router.py": {
                 "hash_mode": "UTF8_LF",
@@ -2273,15 +2273,14 @@
               },
               "tests/test_job45_governance_integration.py": {
                 "hash_mode": "UTF8_LF",
-                "sha256": "cff906f1314b06faa5c7c910a5d04072f01d7192e36957ac01af78aad60ed15e"
+                "sha256": "3035e369603d9cb1613912990b65301a490be92b4bba19a253673a8eeb9e1328"
               },
               "RESULTS/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006.md": {
                 "hash_mode": "UTF8_LF",
-                "sha256": "f13c7e66437f9756b950847589660e3b855c1d138745ade62f76108043773dde"
+                "sha256": "03c3a36ee40be05bfd3a9e6ab3aac9494a75c720df4b3cd0622cff78bcd02694"
               }
             },
-            "core7_unchanged": true,
-            "prior_review_binding_match": true,
+            "core_binding_match": true,
             "native_runtime_evidence": {
               "source": "NATIVE_TURN_CONTEXT",
               "thread_id": "01a113fc-6137-7842-8542-359d18ee9d3b",
@@ -2290,39 +2289,41 @@
               "reasoning": "xhigh",
               "journal": "C:/Users/User/.codex/sessions/2026/10/07/rollout-2026-10-07T09-31-09-01a113fc-6137-7842-8542-359d18ee9d3b.jsonl",
               "session_meta_line": 1,
-              "fresh_turn_context_line": 319,
-              "fresh_turn_context_timestamp": "2026-10-07T02:29:28.813Z",
-              "turn_id": "01a11431-c613-7d93-b5f0-b4633e98d344",
+              "fresh_turn_context_line": 360,
+              "fresh_turn_context_timestamp": "2026-10-07T02:45:25.090Z",
+              "turn_id": "01a11440-5d93-7ed3-98a9-74612b7a919d",
               "agent_path": "/root/gov_overdo_review",
               "unit_id": "GOV_REVIEW"
             },
             "reviewed_behaviors": [
-              "The human report accurately reflects accepted core proof, prior independent review, baseline and preservation evidence.",
-              "Synthetic and historical unit/review/wave counts are distinguished; no scientific replay or measured token savings are claimed.",
-              "Reported 41 focused tests and 220 prior compatibility tests agree with actual logs and identify the affected final rerun.",
-              "Jev credential unavailability and deterministic fallback are disclosed; live invocation is not claimed.",
-              "Prior research remains BLOCKED at V62 with 38/42 DONE, four unfinished units and nine retained paused outputs; Job4.5 remains incomplete.",
-              "The report explicitly defers exact pushed-SHA CI and matching COMPLETE ACK to finalizer verification.",
-              "Already-authorized V62 coordinator dispatch remains conditional on those terminal gates; Job5/6, Freeze, production and 2026 remain reserved.",
-              "The report belongs to the existing compiled task scope. Published v7 is a LOCAL_RETRY amendment, without a new controller or scientific scope.",
-              "Previously verified batching, native floor, advisory compatibility, publication-pin and review-output guards remain accepted under unchanged core hashes."
+              "The new exception applies only to an exact foreign terminal root preserved in HEAD/index from the acquired task base, with physical drift checks.",
+              "BLOCKED or FAILED archives require matching historical terminal pointer, task/input/base/lock/thread identities, unfinished-unit set and terminal ledger role.",
+              "The frozen embedded plan must equal its exact published Git plan object and blob, with matching original input and RUNNING publication state.",
+              "Skipping archived declarations grants neither current PASS nor old-source availability nor unfinished future-output acceptance.",
+              "Explicit current missing dependencies remain independently required and fail closed.",
+              "Missing terminal certificates, changed publication pins and changed archive owners are rejected.",
+              "v8 preserves v7 binding, authority, reserved boundaries, all 13 scoped paths, unit contracts and actor routing.",
+              "Prior batching, runtime-floor, advisory compatibility, publication-pin and sole-output review findings remain resolved.",
+              "The final human report accurately distinguishes local recovery proof from remote CI and ACK verification."
             ],
             "verification": {
-              "actual_published_plan_resolution": "Plan v7 PASS against exact local Git publication",
-              "canonical_report_in_original_task_scope": true,
-              "preservation_matches_core_proof": true,
-              "observed_formal_logs": {
-                "governance_full_regressions": "238 tests PASS, 2 skipped",
-                "responsibility_regressions": "176 tests PASS",
-                "nested_execution_planner_product": "173 PASS",
-                "responsibility_audit": "PASS, total_unresolved=0",
-                "workflow_projection": "PASS",
-                "prior_core_compatibility": "220 tests PASS"
+              "independent_archive_regressions": "4 tests PASS in 12.519 seconds",
+              "observed_interaction_final_log": "45 tests PASS in 10.168 seconds",
+              "exact_published_plan_matches_runtime_payload": true,
+              "prior_v7_contract_authority_scope_and_actor_comparison": "PASS",
+              "local_sparse_proof": {
+                "status": "PASS",
+                "kind": "LOCAL_REAL_SPARSE_GIT_CLOSURE_NOT_REMOTE_CI",
+                "committed_head": "fe7c8838714ac0fc8342d9f5aa48709abd337b83",
+                "dependency_paths": 269,
+                "recovery_source_matches_current_UTF8_LF": true,
+                "paused_outputs_materialized": false
               },
-              "suite_reruns_by_reviewer": 0,
-              "review_mutations": [],
+              "long_formal_suites_repeated_by_reviewer": false,
+              "canonical_mutations": [],
               "additional_agents": 0,
-              "scientific_execution": false
+              "scientific_execution": false,
+              "remote_CI_success_claimed": false
             },
             "rule_audit_counts": {
               "Semantic Conflicts": 0,
@@ -2345,35 +2346,35 @@
               "Status": "PASS"
             },
             "declined_to_judge": [
-              "Intermediate inline terminal-plan packaging is not judged against v7; final re-sealing belongs to root.",
-              "Exact pushed-SHA remote CI and matching COMPLETE ACK are not yet certified by this review.",
+              "Fresh affected formal-suite completion and final terminal re-sealing remain root responsibilities.",
+              "No successful remote CI or matching COMPLETE ACK is certified by this review.",
               "Live Jev invocation and independent external pause-hold byte verification are not claimed.",
               "Job4.5 scientific validity, continuation execution and adoption remain outside this governance review."
             ]
           }
         },
-        "output_fingerprint": "5a74e093e84f7b4ea286c40539058d20c0444daa71ae1251e5fad930a5d2a244",
+        "output_fingerprint": "360d2c5c01dcbe7fbd9dcb4b559b3143a4b9c7c7fcde567910dcf1cacae8f3a1",
         "consumed_inputs": {
-          "core": "a4f75aed33a8f5ec01eba1e17324ea0ede99e601d1474b25e86904dbec623cd0",
-          "core:file:tools/execution_planner.py": "f12ead35f0d48a4e15fff57817ae8a30af50d78c231d6ba73bf842f7a7560d02",
+          "core": "2d0066ae1bb84ef840f2844a23b4fb93c6bc9e070caae84c541675c7fe958564",
+          "core:file:tools/execution_planner.py": "0b6118204d0f2504411763b8325f76aa9989a05e7c09fdf4c5e06419702a0aec",
           "core:file:tools/work_unit_router.py": "72bf9a0f32d0369eb1056433d240f8a18ed2a0ed4a89d1c5a1bbaa53b3d7cf74",
           "core:file:tools/jev_checkpoints.py": "cac2ab59089d815a3632436fd089325826b4623141c160a4cb7c97c019647e6c",
           "core:file:CENTRAL/WORKSPACE_POLICY.md": "543d71ab4ad7454e841ccce9cd0e1835bbf6317c711daabcbbb9f255fb2647b2",
           "core:file:CENTRAL/SKILL_ROUTING_POLICY.json": "ac0f63b858ec938c0a6359a112c28c704c9fc60e5c857a2db6a3c0c490b1e10d",
           "core:file:SKILLS/execution-planner/SKILL.md": "800db99452546d7c14891a70d33b40658fd7f412288c51c7e0d3484c2545173d",
-          "core:file:tests/test_job45_governance_integration.py": "cff906f1314b06faa5c7c910a5d04072f01d7192e36957ac01af78aad60ed15e"
+          "core:file:tests/test_job45_governance_integration.py": "3035e369603d9cb1613912990b65301a490be92b4bba19a253673a8eeb9e1328"
         },
         "runtime_profile": "SOL_XHIGH",
         "mutations": [],
         "skill": "SKILLS/rule_audit/SKILL.md",
-        "plan_version": 7,
+        "plan_version": 8,
         "material_effects": {},
         "material_text_identities": {},
         "native_runtime": {
           "model": "gpt-6.1-sol",
           "reasoning": "xhigh",
           "thread_id": "01a113fc-6137-7842-8542-359d18ee9d3b",
-          "turn_id": "01a11431-c613-7d93-b5f0-b4633e98d344",
+          "turn_id": "01a11440-5d93-7ed3-98a9-74612b7a919d",
           "source": "NATIVE_TURN_CONTEXT",
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\07\\rollout-2026-10-07T09-31-09-01a113fc-6137-7842-8542-359d18ee9d3b.jsonl",
           "writer_ownership_certified": false,
@@ -2384,7 +2385,7 @@
         }
       },
       "GOV_TERMINAL": {
-        "state": "WAIT_INPUT",
+        "state": "INVALIDATED",
         "outputs": {
           "terminal_proof": {
             "status": "LOCAL_TERMINAL_READY",
@@ -2578,6 +2579,21 @@
         "plan_version": 8,
         "output_fingerprint": "2d0066ae1bb84ef840f2844a23b4fb93c6bc9e070caae84c541675c7fe958564",
         "consumed_inputs": {}
+      },
+      {
+        "unit_id": "GOV_REVIEW",
+        "plan_version": 8,
+        "output_fingerprint": "360d2c5c01dcbe7fbd9dcb4b559b3143a4b9c7c7fcde567910dcf1cacae8f3a1",
+        "consumed_inputs": {
+          "core": "2d0066ae1bb84ef840f2844a23b4fb93c6bc9e070caae84c541675c7fe958564",
+          "core:file:tools/execution_planner.py": "0b6118204d0f2504411763b8325f76aa9989a05e7c09fdf4c5e06419702a0aec",
+          "core:file:tools/work_unit_router.py": "72bf9a0f32d0369eb1056433d240f8a18ed2a0ed4a89d1c5a1bbaa53b3d7cf74",
+          "core:file:tools/jev_checkpoints.py": "cac2ab59089d815a3632436fd089325826b4623141c160a4cb7c97c019647e6c",
+          "core:file:CENTRAL/WORKSPACE_POLICY.md": "543d71ab4ad7454e841ccce9cd0e1835bbf6317c711daabcbbb9f255fb2647b2",
+          "core:file:CENTRAL/SKILL_ROUTING_POLICY.json": "ac0f63b858ec938c0a6359a112c28c704c9fc60e5c857a2db6a3c0c490b1e10d",
+          "core:file:SKILLS/execution-planner/SKILL.md": "800db99452546d7c14891a70d33b40658fd7f412288c51c7e0d3484c2545173d",
+          "core:file:tests/test_job45_governance_integration.py": "3035e369603d9cb1613912990b65301a490be92b4bba19a253673a8eeb9e1328"
+        }
       }
     ],
     "reads": {
