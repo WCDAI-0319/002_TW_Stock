@@ -1060,6 +1060,196 @@ class BoundedRepairScopeTests(unittest.TestCase):
                 self.save(path, original)
 
 
+class FirstBoundedRepairBootstrapTests(unittest.TestCase):
+    """First repair and its post-plan bootstrap use real immutable Git receipts."""
+    git = BoundedRepairScopeTests.git
+    save = BoundedRepairScopeTests.save
+    save_json = BoundedRepairScopeTests.save_json
+    commit = BoundedRepairScopeTests.commit
+    pin = BoundedRepairScopeTests.pin
+    paths = {'tools/execution_planner.py', 'tests/test_execution_planner.py'}
+    prefix = 'first_bounded_repair_bootstrap'
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(); self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.git('init', '-b', 'main'); self.git('config', 'user.email', 'fixture@example.invalid')
+        self.git('config', 'user.name', 'first repair fixture'); self.git('config', 'core.autocrlf', 'false')
+        self.save('CENTRAL/CODEX_INPUT.md', 'fixture exact input')
+        for p in self.paths: self.save(p, 'original source\n')
+        self.base = self.commit('source base')
+        self.plan = compile_units(); self.binding = self.plan['binding']
+        self.binding.update(base_commit=self.base, input_blob=self.git('rev-parse', self.base+':CENTRAL/CODEX_INPUT.md'),
+                            execution_checkout=str(self.root))
+        planner._seal(self.plan)
+        b = self.binding; self.plan_path = 'TEMPORARY/'+b['task_id']+'/execution-plan.json'
+        self.state = {'status':'RUNNING', 'executor_status':'ACTIVE', 'task_id':b['task_id'],
+            'running_input_blob':b['input_blob'], 'running_main_base':b['base_commit'],
+            'executor_thread_id':b['executor_thread_id'], 'execution_checkout':b['execution_checkout'],
+            'target_repo':b['target_repo'], 'mainline_job':b['mainline_job']}
+        self.save_state(); self.lock = self.commit('original lock')
+        self.save_json(self.plan_path, self.plan)
+        self.plan_blob = self.git('hash-object', '-w', self.plan_path)
+        self.state.update(execution_plan_path=self.plan_path, execution_plan_blob=self.plan_blob,
+            execution_plan_version=str(self.plan['version']), execution_plan_sha256=self.plan['plan_sha256'])
+        self.save_state(); self.plan_publication = self.commit('plan publication')
+        self.repair_path = 'DATA/Download/'+b['task_id']+'/terminal-ci-historical-certificate-repair-authorization.json'
+        self.repair = BoundedRepairScopeTests.grant(self, sorted(self.paths), self.base)
+        self.repair.update(authorization_id='FIRST_REPAIR', expected_path_identities={p:self.pin(self.base,p) for p in self.paths})
+        self.repair['user_authority']['approved_paths'] = sorted(self.paths)
+        self.save_json(self.repair_path, self.repair)
+        self.repair_blob = self.git('hash-object', '-w', self.repair_path)
+        self.state.update(bounded_repair_grant=self.repair_path, bounded_repair_authorization_id='FIRST_REPAIR',
+            bounded_repair_grant_blob=self.repair_blob, bounded_repair_original_authorization_blob=self.repair_blob,
+            bounded_repair_grant_consumed='false')
+        self.save_state(); self.repair_publication = self.commit('first unconsumed repair authorization')
+        self.boot_path = 'DATA/Download/'+b['task_id']+'/first-bounded-repair-bootstrap-authorization.json'
+        self.boot = {'schema_version':1, 'kind':'USER_EXPLICIT_SAME_LOCK_FIRST_BOUNDED_REPAIR_BOOTSTRAP',
+            'authorization_id':'FIRST_BOOTSTRAP', **{k:b[k] for k in ('task_id','input_blob','base_commit',
+                'executor_thread_id','execution_checkout','target_repo','mainline_job')},
+            'original_lock_commit':self.lock, 'observed_main_head':self.base, 'expected_dispatch_head':self.repair_publication,
+            'current_plan':{'path':self.plan_path,'blob':self.plan_blob,'version':self.plan['version'],
+                'sha256':self.plan['plan_sha256'],'publication_commit':self.plan_publication},
+            'prerequisite_unconsumed_repair':{'path':self.repair_path,'authorization_id':'FIRST_REPAIR',
+                'original_authorization_blob':self.repair_blob,'must_remain_unconsumed_until_bootstrap_complete':True},
+            'user_authority':{'source':'DIRECT_USER_MESSAGE','original_user_message':'Go',
+                'approved_context':'Exact first repair bootstrap only','approved_paths':sorted(self.paths)},
+            'one_time_post_plan_bootstrap_repair':{'authorized':True,'max_consumptions':1,
+                'allowed_main_paths':sorted(self.paths),'allowed_control_plane_paths':['CENTRAL/CODEX_JOB_STATE.md',self.boot_path],
+                'required_repairs':['first repair exact verifier']},
+            'expected_path_identities':{p:self.pin(self.base,p) for p in self.paths},
+            'continuation':dict.fromkeys(('same_task','same_lock','same_writer','no_second_preflight','no_retry_reset',
+                'preserve_original_intent_and_history','terminalization_only','science_execution_forbidden'),True),
+            'consumption_protocol':{'source_checkpoint_parent':self.base,'source_checkpoint_changed_paths_exact':sorted(self.paths),
+                'control_state_prefix':self.prefix+'_'}}
+        self.boot['continuation']['preserve_terminal_status_target']='BLOCKED'
+        self.save_json(self.boot_path,self.boot); self.boot_blob=self.git('hash-object','-w',self.boot_path)
+        self.state.update({self.prefix+'_grant':self.boot_path,self.prefix+'_authorization_id':'FIRST_BOOTSTRAP',
+            self.prefix+'_grant_blob':self.boot_blob,self.prefix+'_original_authorization_blob':self.boot_blob,
+            self.prefix+'_grant_consumed':'false',self.prefix+'_observed_main_head':self.base,
+            self.prefix+'_pending_dispatch_head':self.repair_publication})
+        self.save_state(); self.boot_publication=self.commit('bootstrap authorization')
+        self.state['executor_note']='same-lock continuation'; self.save_state(); self.activation=self.commit('activity only')
+        for p in self.paths:self.save(p,'bootstrap repaired source\n')
+        self.boot_checkpoint=self.source_checkpoint(self.base)
+        self.boot_receipt={**copy.deepcopy(self.boot),'consumption':self.record(self.boot_blob,self.boot_checkpoint,self.base,self.activation)}
+        self.git('read-tree',self.activation);self.save_json(self.boot_path,self.boot_receipt)
+        self.boot_receipt_blob=self.git('hash-object','-w',self.boot_path)
+        self.state.update({self.prefix+'_grant_blob':self.boot_receipt_blob,self.prefix+'_grant_consumed':'true',
+            self.prefix+'_grant_publication_commit':self.boot_publication,self.prefix+'_checkpoint':self.boot_checkpoint,
+            self.prefix+'_consumption_parent':self.activation})
+        self.save_state();self.boot_consumption=self.control_commit('durable bootstrap consumption')
+        self.git('update-ref','refs/remotes/origin/gpt-dispatch',self.boot_consumption)
+        self.proof={'dispatch_lock_commit':self.lock, **{k:v for k,v in self.state.items() if k.startswith(self.prefix+'_')},
+            self.prefix+'_consumption_commit':self.boot_consumption}
+
+    def save_state(self):
+        self.save('CENTRAL/CODEX_JOB_STATE.md','\n'.join(k+': '+v for k,v in self.state.items())+'\n')
+
+    def control_commit(self,message):
+        self.git('add','CENTRAL/CODEX_JOB_STATE.md',self.boot_path,self.repair_path)
+        self.git('commit','-m',message);return self.git('rev-parse','HEAD')
+
+    def source_checkpoint(self,parent,extra=False):
+        self.git('read-tree',parent)
+        self.git('add',*sorted(self.paths))
+        if extra:self.save('tools/foreign.py','foreign\n');self.git('add','tools/foreign.py')
+        return self.git('commit-tree',self.git('write-tree'),'-p',parent,'-m','exact source checkpoint')
+
+    def record(self,auth,checkpoint,before,parent):
+        return {'count':1,'original_authorization_blob':auth,'expected_dispatch_head':parent,'main_checkpoint':checkpoint,
+            'changed_main_paths':sorted(self.paths),'source_before_git_blobs':{p:self.pin(before,p)['git_blob'] for p in self.paths},
+            'source_after_git_blobs':{p:self.pin(checkpoint,p)['git_blob'] for p in self.paths}}
+
+    def verify(self):
+        with patch.object(planner,'_policy',return_value=planner._policy(ROOT)):
+            return planner._bounded_repair_scope(self.root,self.plan,self.proof)
+
+    def consume_first(self):
+        for p in self.paths:self.save(p,'historical certificate repaired source\n')
+        self.repair_checkpoint=self.source_checkpoint(self.boot_checkpoint)
+        self.git('read-tree',self.boot_consumption)
+        self.repair_receipt={**copy.deepcopy(self.repair),'consumption':self.record(
+            self.repair_blob,self.repair_checkpoint,self.boot_checkpoint,self.boot_consumption)}
+        self.save_json(self.repair_path,self.repair_receipt)
+        receipt_blob=self.git('hash-object','-w',self.repair_path)
+        self.state.update(bounded_repair_grant_blob=receipt_blob,bounded_repair_grant_consumed='true',
+            bounded_repair_grant_publication_commit=self.repair_publication)
+        self.save_state();self.repair_consumption=self.control_commit('durable first repair consumption')
+        self.git('update-ref','refs/remotes/origin/gpt-dispatch',self.repair_consumption)
+        self.proof.update({k:v for k,v in self.state.items() if k.startswith('bounded_repair_')},
+            bounded_repair_consumption_commit=self.repair_consumption)
+
+    def test_bootstrap_only_exact_two_file_scope(self):
+        self.assertEqual(self.paths,self.verify())
+
+    def test_bootstrap_proof_survives_existing_bounded_metadata_projection(self):
+        self.consume_first()
+        nested={k:self.proof.pop(k) for k in list(self.proof) if k.startswith(self.prefix+'_')}
+        self.proof['bounded_repair_first_bootstrap']=nested
+        self.assertEqual(self.paths,self.verify())
+        self.proof[self.prefix+'_grant_blob']='foreign'
+        with self.assertRaises(planner.PlanError):self.verify()
+
+    def test_first_repair_without_prior_chain(self):
+        self.consume_first()
+        try: scope=self.verify()
+        except planner.PlanError as error:self.fail('legitimate first repair rejected: '+str(error))
+        self.assertEqual(self.paths,scope)
+
+    def test_first_repair_rejects_fabricated_prior_authorization(self):
+        self.consume_first();self.proof['bounded_repair_prior_authorization_commit']=self.lock
+        with self.assertRaises(planner.PlanError):self.verify()
+
+    def test_first_repair_rejects_unpublished_foreign_receipt(self):
+        self.consume_first()
+        tree=self.git('rev-parse',self.repair_consumption+'^{tree}')
+        foreign=self.git('commit-tree',tree,'-p',self.boot_consumption,'-m','unpublished receipt fork')
+        self.proof['bounded_repair_consumption_commit']=foreign
+        with self.assertRaisesRegex(planner.PlanError,'NOT_DURABLE'):self.verify()
+
+    def test_first_repair_rejects_previous_state_and_foreign_receipt(self):
+        self.consume_first();self.state['previous_bounded_repair_grant_blob']=self.boot_receipt_blob
+        self.save_state();commit=self.control_commit('forged prior state')
+        self.git('update-ref','refs/remotes/origin/gpt-dispatch',commit)
+        self.proof['bounded_repair_consumption_commit']=commit
+        with self.assertRaises(planner.PlanError):self.verify()
+
+    def test_bootstrap_rejects_source_drift_and_ledger_change(self):
+        for p in self.paths:
+            before=(self.root/p).read_text();self.save(p,'foreign source\n')
+            with self.assertRaises(planner.PlanError):self.verify()
+            self.save(p,before)
+        self.plan['ledger']['executions'].append({'forged':'execution'});planner._seal(self.plan)
+        with self.assertRaises(planner.PlanError):self.verify()
+
+    def test_bootstrap_rejects_foreign_task_input_base_lock_thread_and_plan(self):
+        for key in ('task_id','input_blob','base_commit','original_lock_commit','executor_thread_id','current_plan'):
+            with self.subTest(field=key):
+                saved=copy.deepcopy(self.boot_receipt[key]);self.boot_receipt[key]='foreign'
+                self.republish_bootstrap()
+                with self.assertRaises(planner.PlanError):self.verify()
+                self.boot_receipt[key]=saved
+
+    def republish_bootstrap(self):
+        self.save_json(self.boot_path,self.boot_receipt)
+        blob=self.git('hash-object','-w',self.boot_path);self.state[self.prefix+'_grant_blob']=blob
+        self.save_state();commit=self.control_commit('negative bootstrap receipt')
+        self.proof.update({self.prefix+'_grant_blob':blob,self.prefix+'_consumption_commit':commit})
+        self.git('update-ref','refs/remotes/origin/gpt-dispatch',commit)
+
+    def test_bootstrap_rejects_unconsumed_reused_or_rewritten_receipt(self):
+        for count in (0,2):
+            self.boot_receipt['consumption']['count']=count;self.republish_bootstrap()
+            with self.assertRaises(planner.PlanError):self.verify()
+
+    def test_bootstrap_rejects_extra_checkpoint_path(self):
+        self.save('tools/execution_planner.py','new bootstrap source\n')
+        checkpoint=self.source_checkpoint(self.base,extra=True)
+        self.boot_receipt['consumption']['main_checkpoint']=checkpoint;self.republish_bootstrap()
+        with self.assertRaises(planner.PlanError):self.verify()
+
+
 class RetryAppendAuthorityTests(unittest.TestCase):
     """Disposable Git objects prove exact grant, journal and four-file scope."""
     def setUp(self):

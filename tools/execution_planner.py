@@ -2318,17 +2318,177 @@ def _terminal_reference_repair(root, plan, proof):
         raise PlanError('terminal reference receipt unavailable/invalid: ' + str(error)) from error
 
 
+def _first_bounded_repair_bootstrap(root, plan, proof):
+    """Verify the exact post-plan, two-source bootstrap and its one-use receipt."""
+    prefix = 'first_bounded_repair_bootstrap'
+    nested = proof.get('bounded_repair_first_bootstrap')
+    if nested is not None:
+        if (not isinstance(nested,dict) or not nested or any(not k.startswith(prefix+'_') for k in nested)
+                or any(k.startswith(prefix+'_') for k in proof)):
+            raise PlanError('first repair bootstrap ambiguous/foreign proof projection')
+        proof = {**proof,**nested}
+    publication = proof.get(prefix + '_grant_publication_commit')
+    if not publication:
+        if any(k.startswith(prefix + '_') for k in proof):
+            raise PlanError('first repair bootstrap original publication missing')
+        return {}
+    from tools.job_controller import _decision_json
+    root = Path(root); binding = plan['binding']
+    paths = {'tools/execution_planner.py', 'tests/test_execution_planner.py'}
+    state_path = 'CENTRAL/CODEX_JOB_STATE.md'
+    path = 'DATA/Download/' + binding['task_id'] + '/first-bounded-repair-bootstrap-authorization.json'
+    def at(commit, relative): return _decision_json(_exact_object(root, commit, relative))
+    def blob(commit, relative):
+        _exact_object(root, commit, relative)
+        return _git(root, 'rev-parse', commit + ':' + relative)
+    def state(commit): return skill_router._parse_metadata(_exact_object(root, commit, state_path))
+    def parents(commit):
+        if not re.fullmatch('[0-9a-f]{40}', commit or ''):
+            raise PlanError('first repair bootstrap exact commit missing')
+        if subprocess.run(['git','cat-file','-e',commit+'^{commit}'],cwd=root,capture_output=True).returncode:
+            subprocess.run(['git','fetch','--no-tags','--depth=1','origin',commit],cwd=root,check=True,capture_output=True)
+        return re.findall(r'^parent ([0-9a-f]{40})$', _git(root, 'cat-file', '-p', commit), re.M)
+    def chain(head, stop):
+        seen = set()
+        while head != stop:
+            if head in seen: raise PlanError('first repair bootstrap cyclic control ancestry')
+            seen.add(head); previous = parents(head)
+            if len(previous) != 1: raise PlanError('first repair bootstrap disconnected control ancestry')
+            yield head; head = previous[0]
+        parents(stop)
+    def equal(left, right, omitted=()):
+        return {k:v for k,v in left.items() if k not in omitted} == {k:v for k,v in right.items() if k not in omitted}
+    try:
+        grant = at(publication, path); auth = blob(publication, path)
+        permit = grant.get('one_time_post_plan_bootstrap_repair', {})
+        continuation = grant.get('continuation', {}); protocol = grant.get('consumption_protocol', {})
+        if (type(grant.get('schema_version')) is not int or grant['schema_version'] != 1
+                or grant.get('kind') != 'USER_EXPLICIT_SAME_LOCK_FIRST_BOUNDED_REPAIR_BOOTSTRAP'
+                or grant.get('user_authority', {}).get('source') != 'DIRECT_USER_MESSAGE'
+                or not grant['user_authority'].get('original_user_message') or not grant['user_authority'].get('approved_context')
+                or set(grant['user_authority'].get('approved_paths', [])) != paths
+                or permit.get('authorized') is not True or type(permit.get('max_consumptions')) is not int
+                or permit['max_consumptions'] != 1 or len(permit.get('allowed_main_paths', [])) != 2
+                or set(permit['allowed_main_paths']) != paths
+                or set(permit.get('allowed_control_plane_paths', [])) != {state_path, path}
+                or not permit.get('required_repairs')
+                or any(continuation.get(k) is not True for k in ('same_task','same_lock','same_writer',
+                    'no_second_preflight','no_retry_reset','preserve_original_intent_and_history',
+                    'terminalization_only','science_execution_forbidden'))
+                or continuation.get('preserve_terminal_status_target') != 'BLOCKED'
+                or proof.get(prefix + '_grant') != path or proof.get(prefix + '_original_authorization_blob') != auth
+                or proof.get(prefix + '_authorization_id') != grant.get('authorization_id')
+                or not grant.get('authorization_id') or proof.get(prefix + '_grant_consumed') != 'true'):
+            raise PlanError('first repair bootstrap exact authority mismatch')
+        if (any(grant.get(k) != binding[k] for k in ('task_id','input_blob','base_commit','executor_thread_id',
+                'execution_checkout','target_repo','mainline_job'))
+                or grant.get('original_lock_commit') != proof.get('dispatch_lock_commit')):
+            raise PlanError('first repair bootstrap foreign identity')
+        lock = grant['original_lock_commit']; pending = grant.get('expected_dispatch_head')
+        original = state(publication); before_publication = state(pending)
+        expected = {'status':'RUNNING','task_id':binding['task_id'],'running_input_blob':binding['input_blob'],
+            'running_main_base':binding['base_commit'],'executor_thread_id':binding['executor_thread_id'],
+            'execution_checkout':binding['execution_checkout'],'target_repo':binding['target_repo'],'mainline_job':binding['mainline_job']}
+        plan_pin = grant.get('current_plan', {})
+        plan_path = 'TEMPORARY/' + binding['task_id'] + '/execution-plan.json'
+        plan_fields = {'execution_plan_path':plan_path,'execution_plan_blob':plan_pin.get('blob'),
+            'execution_plan_version':str(plan['version']),'execution_plan_sha256':plan['plan_sha256']}
+        initial = {prefix+'_grant':path,prefix+'_authorization_id':grant['authorization_id'],
+            prefix+'_grant_blob':auth,prefix+'_original_authorization_blob':auth,prefix+'_grant_consumed':'false',
+            prefix+'_observed_main_head':grant.get('observed_main_head'),prefix+'_pending_dispatch_head':pending}
+        if (plan_pin.get('path') != plan_path or plan_pin.get('version') != plan['version']
+                or plan_pin.get('sha256') != plan['plan_sha256']
+                or at(plan_pin.get('publication_commit'), plan_path) != plan
+                or blob(plan_pin['publication_commit'], plan_path) != plan_pin.get('blob')
+                or any(state(plan_pin['publication_commit']).get(k) != v for k,v in {**expected,**plan_fields}.items())
+                or parents(publication) != [pending]
+                or set(_git(root,'diff','--name-only',pending,publication).splitlines()) != {state_path,path}
+                or not equal(original,before_publication,{k for k in original if k.startswith(prefix+'_')})
+                or any(state(c).get(k) != v for c in (lock,pending,publication) for k,v in expected.items())
+                or any(original.get(k) != v for k,v in {**plan_fields,**initial}.items())):
+            raise PlanError('first repair bootstrap original plan/publication/lock mismatch')
+        list(chain(pending,lock))
+        prerequisite = grant.get('prerequisite_unconsumed_repair', {})
+        repair_path = prerequisite.get('path'); path_guard(repair_path)
+        if not repair_path.startswith('DATA/Download/'+binding['task_id']+'/'):
+            raise PlanError('first repair bootstrap foreign prerequisite')
+        if (prerequisite.get('must_remain_unconsumed_until_bootstrap_complete') is not True
+                or original.get('bounded_repair_grant') != repair_path
+                or original.get('bounded_repair_authorization_id') != prerequisite.get('authorization_id')
+                or original.get('bounded_repair_grant_consumed') != 'false'
+                or original.get('bounded_repair_grant_blob') != prerequisite.get('original_authorization_blob')
+                or blob(publication,repair_path) != prerequisite.get('original_authorization_blob')
+                or 'prior_consumed_repair' in at(publication,repair_path)):
+            raise PlanError('first repair bootstrap prerequisite is not a first unconsumed repair')
+        commit = proof.get(prefix+'_consumption_commit'); receipt = at(commit,path); record = receipt.get('consumption', {})
+        parent = record.get('expected_dispatch_head'); before = state(parent); after = state(commit)
+        activity = {'executor_status','executor_note','executor_checkpoint'}
+        for c in chain(parent,publication):
+            ps = parents(c)
+            if (set(_git(root,'diff','--name-only',ps[0],c).splitlines()) != {state_path}
+                    or not equal(state(c),original,activity)
+                    or blob(c,repair_path) != prerequisite['original_authorization_blob']):
+                raise PlanError('first repair bootstrap intervening authority/plan changed')
+        updates = {prefix+s for s in ('_grant_blob','_grant_consumed','_grant_publication_commit','_checkpoint','_consumption_parent')}
+        if (parents(commit) != [parent] or not equal(receipt,grant,{'consumption'})
+                or type(record.get('count')) is not int or record['count'] != 1
+                or record.get('original_authorization_blob') != auth
+                or set(_git(root,'diff','--name-only',parent,commit).splitlines()) != {state_path,path}
+                or before.get('executor_status') != 'ACTIVE' or after.get('executor_status') != 'ACTIVE'
+                or before.get(prefix+'_grant_consumed') != 'false' or before.get(prefix+'_grant_blob') != auth
+                or not equal(before,after,updates) or after.get(prefix+'_grant_consumed') != 'true'
+                or after.get(prefix+'_grant_publication_commit') != publication
+                or after.get(prefix+'_consumption_parent') != parent
+                or after.get(prefix+'_grant_blob') != blob(commit,path)
+                or proof.get(prefix+'_grant_blob') != blob(commit,path)
+                or any(after.get(k) != v for k,v in {**expected,**plan_fields}.items())
+                or blob(commit,repair_path) != prerequisite['original_authorization_blob']
+                or after.get('bounded_repair_grant_consumed') != 'false'):
+            raise PlanError('first repair bootstrap one-use consumption/control mismatch')
+        for c in (lock,pending,publication,parent,commit):
+            if blob(c,'CENTRAL/CODEX_INPUT.md') != binding['input_blob']:
+                raise PlanError('first repair bootstrap original input changed')
+        checkpoint = record.get('main_checkpoint'); observed = grant.get('observed_main_head')
+        if (protocol.get('source_checkpoint_parent') != observed or protocol.get('control_state_prefix') != prefix+'_'
+                or set(protocol.get('source_checkpoint_changed_paths_exact',[])) != paths
+                or parents(checkpoint) != [observed]
+                or set(_git(root,'diff','--name-only',observed,checkpoint).splitlines()) != paths
+                or record.get('changed_main_paths') != sorted(paths)
+                or proof.get(prefix+'_checkpoint') != checkpoint or after.get(prefix+'_checkpoint') != checkpoint
+                or set(grant.get('expected_path_identities',{})) != paths
+                or set(record.get('source_before_git_blobs',{})) != paths
+                or set(record.get('source_after_git_blobs',{})) != paths):
+            raise PlanError('first repair bootstrap exact two-file checkpoint mismatch')
+        for relative,pin in grant['expected_path_identities'].items():
+            source = blob(observed,relative); raw = subprocess.check_output(['git','cat-file','blob',source],cwd=root)
+            if (source != pin.get('git_blob') or hashlib.sha256(raw).hexdigest() != pin.get('sha256_git_bytes')
+                    or record['source_before_git_blobs'][relative] != source
+                    or record['source_after_git_blobs'][relative] != blob(checkpoint,relative)):
+                raise PlanError('first repair bootstrap source pin/receipt drift')
+        if commit != _git(root,'rev-parse','origin/gpt-dispatch') and commit not in set(chain(_git(root,'rev-parse','origin/gpt-dispatch'),lock)):
+            raise PlanError('FIRST_REPAIR_BOOTSTRAP_CONSUMPTION_NOT_DURABLE')
+        return {'paths':paths,'checkpoint':checkpoint,'observed':observed,'receipt_commit':commit,
+                'grant_path':path,'grant_blob':blob(commit,path),'sources':record['source_after_git_blobs']}
+    except (subprocess.CalledProcessError, KeyError, TypeError, OSError) as error:
+        raise PlanError('first repair bootstrap proof unavailable/invalid: '+str(error)) from error
+
+
 def _bounded_repair_scope(root, plan, proof, *, text_bindings=None):
     """Consume existing exact authorization/consumption refs, never widen intent.
 
     These repair bytes belong to their pinned one-use checkpoints. Ordinary
     units, dynamic branches, terminal predicates and policy scopes stay intact.
     """
+    bootstrap = _first_bounded_repair_bootstrap(root, plan, proof)
     publication = proof.get('bounded_repair_grant_publication_commit')
     if not publication:
         if any(k.startswith('w14_f3_terminal_unit_projection_') for k in proof):
             raise PlanError('terminal unit projection prior bounded repair proof missing')
-        return set()
+        for relative,blob in bootstrap.get('sources', {}).items():
+            target = Path(root)/relative
+            if target.is_symlink() or not target.is_file() or _git(root,'hash-object','--path='+relative,relative) != blob:
+                raise PlanError('first repair bootstrap protected source bytes drift')
+        return bootstrap.get('paths',set())
     from tools.job_controller import _decision_json
     root = Path(root)
     binding = plan['binding']
@@ -2413,7 +2573,7 @@ def _bounded_repair_scope(root, plan, proof, *, text_bindings=None):
     rule = _policy(root)['action_owner_routing']
     implicit = set(rule['implicit_lifecycle_paths']) | {'RESULTS/' + binding['task_id'] + s for s in rule['generated_task_suffixes']}
 
-    def consumed(grant, receipt, allowed, authorization_blob, *, replacements=None, replacement_base=None):
+    def consumed(grant, receipt, allowed, authorization_blob, *, replacements=None, replacement_base=None, checkpoint_parent=None):
         if {k: v for k, v in receipt.items() if k != 'consumption'} != grant:
             raise PlanError('bounded repair immutable authorization changed')
         record = receipt.get('consumption', {})
@@ -2424,7 +2584,7 @@ def _bounded_repair_scope(root, plan, proof, *, text_bindings=None):
         # Read immutable parent headers: shallow boundaries can hide ancestry
         # from revision syntax even when both exact tree objects are fetched.
         parents = re.findall(r'^parent ([0-9a-f]{40})$', _git(root, 'cat-file', '-p', checkpoint), re.MULTILINE)
-        if parents != [grant.get('observed_main_head')]:
+        if parents != [checkpoint_parent or grant.get('observed_main_head')]:
             raise PlanError('bounded repair main checkpoint parent mismatch')
         parent = exact_commit(parents[0])
         changed = set(_git(root, 'diff', '--name-only', parent, checkpoint).splitlines())
@@ -2524,7 +2684,75 @@ def _bounded_repair_scope(root, plan, proof, *, text_bindings=None):
             verified_bindings.setdefault(unit_id, {})[relative] = bridge
         if text_bindings is not None: text_bindings.update(verified_bindings)
 
-    previous = original.get('prior_consumed_repair', {})
+    if 'prior_consumed_repair' not in original:
+        if (any(k.startswith('previous_bounded_repair_') for k in proof)
+                or 'bounded_repair_prior_authorization_commit' in proof
+                or any(k.startswith('previous_bounded_repair_') for k in state)
+                or state.get('bounded_repair_grant_consumed') != 'false'
+                or text_publication or retry_paths or terminal_paths):
+            raise PlanError('first bounded repair fabricated prior authority')
+        receipt_commit = exact_commit(proof.get('bounded_repair_consumption_commit'))
+        receipt = at(receipt_commit,path); receipt_state = skill_router._parse_metadata(_git(root,'show',receipt_commit+':CENTRAL/CODEX_JOB_STATE.md'))
+        record = receipt.get('consumption',{}); parent = record.get('expected_dispatch_head')
+        before = skill_router._parse_metadata(_git(root,'show',exact_commit(parent)+':CENTRAL/CODEX_JOB_STATE.md'))
+        expected_parent = bootstrap.get('checkpoint',observed)
+        updates = {'bounded_repair_grant_blob','bounded_repair_grant_consumed','bounded_repair_grant_publication_commit'}
+        if (any(k.startswith('previous_bounded_repair_') for k in receipt_state)
+                or any(k.startswith('previous_bounded_repair_') for k in before)
+                or receipt_state.get('status') != 'RUNNING' or before.get('status') != 'RUNNING'
+                or receipt_state.get('executor_status') != 'ACTIVE' or before.get('executor_status') != 'ACTIVE'
+                or {k:v for k,v in before.items() if k not in updates} != {k:v for k,v in receipt_state.items() if k not in updates}
+                or _git(root,'rev-parse',receipt_commit+':'+path) != proof.get('bounded_repair_grant_blob')
+                or receipt_state.get('bounded_repair_grant_blob') != proof['bounded_repair_grant_blob']
+                or receipt_state.get('bounded_repair_grant_consumed') != 'true'
+                or receipt_state.get('bounded_repair_original_authorization_blob') != original_blob
+                or receipt_state.get('bounded_repair_authorization_id') != original['authorization_id']
+                or any(receipt_state.get(k) != binding[v] for k,v in [('task_id','task_id'),('running_input_blob','input_blob'),
+                    ('running_main_base','base_commit'),('executor_thread_id','executor_thread_id')])
+                or _git(root,'rev-parse',receipt_commit+':CENTRAL/CODEX_INPUT.md') != binding['input_blob']
+                or re.findall(r'^parent ([0-9a-f]{40})$',_git(root,'cat-file','-p',receipt_commit),re.M) != [parent]
+                or set(_git(root,'diff','--name-only',parent,receipt_commit).splitlines()) != {'CENTRAL/CODEX_JOB_STATE.md',path}
+                or before.get('bounded_repair_grant_consumed') != 'false'
+                or _git(root,'rev-parse',parent+':'+path) != original_blob
+                or (any(k.startswith('first_bounded_repair_bootstrap_') for k in before) and not bootstrap)
+                or (bootstrap and (bootstrap['observed'] != observed
+                    or _git(root,'rev-parse',receipt_commit+':'+bootstrap['grant_path']) != bootstrap['grant_blob']))
+                or set(record.get('source_before_git_blobs',{})) != authorized
+                or set(record.get('source_after_git_blobs',{})) != authorized):
+            raise PlanError('first bounded repair exact consumption/control mismatch')
+        anchor = bootstrap.get('receipt_commit',publication)
+        anchor_state = skill_router._parse_metadata(_git(root,'show',anchor+':CENTRAL/CODEX_JOB_STATE.md'))
+        activity = {'executor_status','executor_note','executor_checkpoint'}
+        head = parent; seen = set()
+        while head != anchor:
+            if head in seen: raise PlanError('first bounded repair cyclic control ancestry')
+            seen.add(head); exact_commit(head)
+            parents = re.findall(r'^parent ([0-9a-f]{40})$',_git(root,'cat-file','-p',head),re.M)
+            current = skill_router._parse_metadata(_git(root,'show',head+':CENTRAL/CODEX_JOB_STATE.md'))
+            if (len(parents) != 1 or set(_git(root,'diff','--name-only',exact_commit(parents[0]),head).splitlines()) != {'CENTRAL/CODEX_JOB_STATE.md'}
+                    or {k:v for k,v in current.items() if k not in activity} != {k:v for k,v in anchor_state.items() if k not in activity}
+                    or _git(root,'rev-parse',head+':'+path) != original_blob):
+                raise PlanError('first bounded repair foreign/intervening control authority')
+            head = parents[0]
+        for relative in authorized:
+            if (record['source_before_git_blobs'][relative] != _git(root,'rev-parse',expected_parent+':'+relative)
+                    or record['source_after_git_blobs'][relative] != _git(root,'rev-parse',record['main_checkpoint']+':'+relative)
+                    or (Path(root)/relative).is_symlink() or not (Path(root)/relative).is_file()
+                    or _git(root,'hash-object','--path='+relative,relative) != record['source_after_git_blobs'][relative]):
+                raise PlanError('first bounded repair before/after source drift')
+        result = consumed(original,receipt,authorized,original_blob,checkpoint_parent=expected_parent) | bootstrap.get('paths',set())
+        head = _git(root,'rev-parse','origin/gpt-dispatch'); seen = set()
+        while head != receipt_commit:
+            if head == proof['dispatch_lock_commit'] or head in seen:
+                raise PlanError('FIRST_BOUNDED_REPAIR_CONSUMPTION_NOT_DURABLE')
+            seen.add(head);exact_commit(head)
+            parents = re.findall(r'^parent ([0-9a-f]{40})$',_git(root,'cat-file','-p',head),re.M)
+            if len(parents) != 1: raise PlanError('FIRST_BOUNDED_REPAIR_CONSUMPTION_NOT_DURABLE')
+            head = parents[0]
+        return result
+    previous = original['prior_consumed_repair']
+    if not isinstance(previous,dict):
+        raise PlanError('bounded repair malformed prior consumption')
     previous_path = ingress(previous.get('grant_path'))
     previous_receipt = at(publication, previous_path)
     if (_git(root, 'rev-parse', publication + ':' + previous_path) != previous.get('consumed_grant_blob')
