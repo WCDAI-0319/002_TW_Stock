@@ -135,6 +135,31 @@
     "count": 1,
     "attempt": 1,
     "original_authorization_blob": "46dcb70b7898116f8b3537ffa8119c9ac243cdfe",
-    "terminal_recovery_repairs": []
+    "terminal_recovery_repairs": [
+      {
+        "root_cause": "TERMINAL_CALLER_RECEIPT_COVERAGE",
+        "expected_dispatch_head": "cd860425d334208872830cdc5b19d7d1bb8dedab",
+        "main_checkpoint": "d6d0443d01149916d3f10ba45a2d9e7cab90f420",
+        "changed_main_paths": [
+          "tests/test_workflow_skill_integration_v2.py",
+          "tools/ack_dispatch.ps1",
+          "tools/finalize_dispatch.ps1",
+          "tools/skill_router.py"
+        ],
+        "source_before_git_blobs": {
+          "tests/test_workflow_skill_integration_v2.py": "17ae9512efcfab93f6b15ecaf850f27595cc1e11",
+          "tools/ack_dispatch.ps1": "2d8fbecded814e51ce006cf5707da500b4c8aa66",
+          "tools/finalize_dispatch.ps1": "0cd623ef02db751b7f6a6a9f238a44c4a60d7fdb",
+          "tools/skill_router.py": "b39a01e3c1b2aa51a91fe1f6ee053f2e9a6f0016"
+        },
+        "source_after_git_blobs": {
+          "tests/test_workflow_skill_integration_v2.py": "fc554a88eb60c4171d1ea31341b76d4fefe2f89b",
+          "tools/ack_dispatch.ps1": "eb3a45579625f6adec9e78c6ac407d0cbe422e6e",
+          "tools/finalize_dispatch.ps1": "c4db8568c0151b427ecbac0ac80c1e18cdb8459f",
+          "tools/skill_router.py": "e8d841015e37e8a3760ad98eceb6ee7fe787837f"
+        },
+        "attempt": 1
+      }
+    ]
   }
 }
