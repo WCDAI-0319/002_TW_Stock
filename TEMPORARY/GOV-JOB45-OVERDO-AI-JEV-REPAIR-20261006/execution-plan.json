@@ -100,7 +100,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 2,
+  "version": 3,
   "amendments": [
     {
       "version": 2,
@@ -111,6 +111,19 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "GOV_CORE"
+    },
+    {
+      "version": 3,
+      "parent_plan_sha256": "4ec974eac6fd3261fba5a56107fc9721823989303ddbfd9945e8b51c42a307d2",
+      "kind": "ROUTING_FACTS",
+      "reason": "Host-returned native ID for one independent review seat; completed core receipts unchanged.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "GOV_REVIEW",
+        "GOV_TERMINAL"
+      ],
+      "subject_unit_id": null
     }
   ],
   "units": [
@@ -407,6 +420,7 @@
         "recommended_reasoning": "xhigh",
         "minimum_model_floor": "SOL_XHIGH",
         "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
         "escalation_triggers": [
           "task_type:governance_repair",
           "governance_risk"
@@ -477,9 +491,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "cdb8632ca15e213eb8777ee0fe321c6279849cc756720f25d463898809497563"
+            "sha256": "c3cbb47388e716e4cd8830fb53f8a3b19d352ade726d4cc44ea7472cc36e06ac"
           },
-          "input_fingerprint": "cdb8632ca15e213eb8777ee0fe321c6279849cc756720f25d463898809497563",
+          "input_fingerprint": "c3cbb47388e716e4cd8830fb53f8a3b19d352ade726d4cc44ea7472cc36e06ac",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -531,7 +545,8 @@
         "shared_state": [],
         "lineage": "GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006",
         "domain": "independent-governance-review",
-        "routing_mode": "CHILD"
+        "routing_mode": "CHILD",
+        "activated_thread_id": "01a113fc-6137-7842-8542-359d18ee9d3b"
       }
     },
     {
@@ -630,6 +645,7 @@
         "recommended_reasoning": "xhigh",
         "minimum_model_floor": "SOL_XHIGH",
         "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
         "escalation_triggers": [
           "task_type:governance_repair",
           "governance_risk"
@@ -708,9 +724,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "6dc5585ca0464bbf3e41480ca84354a27da2ddb9db9a70c271aec05e98a95768"
+            "sha256": "5dbe3dd0eedcb35bfb0c59852228846ad8f07a60c8fb37a6a7def18e1f962b80"
           },
-          "input_fingerprint": "6dc5585ca0464bbf3e41480ca84354a27da2ddb9db9a70c271aec05e98a95768",
+          "input_fingerprint": "5dbe3dd0eedcb35bfb0c59852228846ad8f07a60c8fb37a6a7def18e1f962b80",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -1063,6 +1079,7 @@
         "recommended_reasoning": "xhigh",
         "minimum_model_floor": "SOL_XHIGH",
         "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
         "escalation_triggers": [
           "task_type:governance_repair",
           "governance_risk"
@@ -1133,9 +1150,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "cdb8632ca15e213eb8777ee0fe321c6279849cc756720f25d463898809497563"
+            "sha256": "c3cbb47388e716e4cd8830fb53f8a3b19d352ade726d4cc44ea7472cc36e06ac"
           },
-          "input_fingerprint": "cdb8632ca15e213eb8777ee0fe321c6279849cc756720f25d463898809497563",
+          "input_fingerprint": "c3cbb47388e716e4cd8830fb53f8a3b19d352ade726d4cc44ea7472cc36e06ac",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -1187,7 +1204,8 @@
         "shared_state": [],
         "lineage": "GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006",
         "domain": "independent-governance-review",
-        "routing_mode": "CHILD"
+        "routing_mode": "CHILD",
+        "activated_thread_id": "01a113fc-6137-7842-8542-359d18ee9d3b"
       }
     },
     "GOV_TERMINAL": {
@@ -1286,6 +1304,7 @@
         "recommended_reasoning": "xhigh",
         "minimum_model_floor": "SOL_XHIGH",
         "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
         "escalation_triggers": [
           "task_type:governance_repair",
           "governance_risk"
@@ -1364,9 +1383,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "6dc5585ca0464bbf3e41480ca84354a27da2ddb9db9a70c271aec05e98a95768"
+            "sha256": "5dbe3dd0eedcb35bfb0c59852228846ad8f07a60c8fb37a6a7def18e1f962b80"
           },
-          "input_fingerprint": "6dc5585ca0464bbf3e41480ca84354a27da2ddb9db9a70c271aec05e98a95768",
+          "input_fingerprint": "5dbe3dd0eedcb35bfb0c59852228846ad8f07a60c8fb37a6a7def18e1f962b80",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -2023,7 +2042,8 @@
       "handles": [],
       "new_agent_reason": "independent_review",
       "baton_pointer": "TEMPORARY/GOV-JOB45-OVERDO-AI-JEV-REPAIR-20261006/execution-plan.json#units_by_id.GOV_REVIEW",
-      "shared_state": []
+      "shared_state": [],
+      "activated_thread_id": "01a113fc-6137-7842-8542-359d18ee9d3b"
     }
   },
   "execution_waves": [
@@ -2037,5 +2057,5 @@
       "GOV_TERMINAL"
     ]
   ],
-  "plan_sha256": "4ec974eac6fd3261fba5a56107fc9721823989303ddbfd9945e8b51c42a307d2"
+  "plan_sha256": "7f9408b99e2fa0cd8f5bb4e9d248b2640aa3611bf82fe70e94f5c92e4104b9df"
 }
