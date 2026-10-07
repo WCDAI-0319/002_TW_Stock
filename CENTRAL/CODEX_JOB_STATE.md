@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: USER_APPROVED_COMMAND_BINDING_BATCH_RECOVERY; SAME_LOCK_CONTINUE; EXACT_TWO_R5_BINDINGS; FOUR_FILE_REPAIR_ONLY; EXACT_MAIN_CI_BEFORE_SCIENCE; THEN_CONTINUE_V62_TO_TERMINAL_WITHOUT_ANOTHER_USER_GO
+executor_status: PENDING
+executor_note: CI_CANONICAL_TASK_POINTER_BLOCKER_V62: normal governance prepare-ci selects prior RESUME/BLOCKED sealed package and rejects four-file draft with first bounded repair before/after source drift. Exact-four-file checkpoint must have parent11d; current grant forbids pointer/policy/validator authority repair. Need lawful coordinator checkpoint and canonical-pointer CI compatibility authority. Draft preserved; grant unconsumed; no durable retry journal/reservation; no science; original lock/input/base/plan/38DONE/4pending/9unaccepted preserved.
 task_id: JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
