@@ -1,7 +1,7 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: executor resumed and continues in the current control flow
-executor_checkpoint: d066325c49d0fe26fb8b60c31deed09d00b592e3
+executor_status: INTERRUPTED
+executor_note: TERMINAL_REVIEW_SEALED_LEDGER_BINDING_BLOCKER: focused independent review differs from sealed native unit result; original plan and DONE ledger immutable; existing Jev adviser unavailable; preserve consumed source checkpoints and preseal WIP; no final CI ACK retirement.
+executor_checkpoint: e9a97c70a35c000b93299e1297ae4ec445bacc0a
 task_id: JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
