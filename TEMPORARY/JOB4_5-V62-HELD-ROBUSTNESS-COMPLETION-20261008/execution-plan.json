@@ -6502,6 +6502,84 @@
           "writer_ownership_certified": false
         },
         "escalation_reason": "CONTINUING_WRITER_CONFIGURED_PROFILE"
+      },
+      "R5_HELD_ROBUSTNESS_COVERAGE": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "status": "FULL_FIXED_EVIDENCE_COMPONENT_PASS_INDEPENDENT_REVIEW_PENDING",
+            "performance": {
+              "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-full-performance.json",
+              "hash_mode": "UTF8_LF",
+              "sha256": "10093e4bd508361b2598f2b6bd879ad487a1173ef50bda8ebde96e9753b58b5e"
+            },
+            "coverage": {
+              "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-robustness-replay.formation.json",
+              "hash_mode": "UTF8_LF",
+              "sha256": "c4c3c8909d4e908e109cf371cb27526026517781e3d4c61d6f99ff0676803637"
+            },
+            "coverage_rows": 4,
+            "serious_measured_candidates": 1,
+            "new_cases": 3,
+            "actual_removal": "2344 funding-only",
+            "adoption": false,
+            "historical_manifest_unchanged": true
+          }
+        },
+        "output_fingerprint": "fc5d6493899e97c0e30a8f47ed6de6a44290e1a28ea58c838f217ac357892cd0",
+        "consumed_inputs": {
+          "R5_HELD_COST": "549a7bf98ca0d55f80609d1f61f9238e0d6446eb97a6ea90781050b127decab8",
+          "R5_HELD_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_held_cost/daily.csv.gz": "d2bd38c7dc42d90ee9ca518a26f7f14f6303221702a7e68ba354b3cc0358a271",
+          "R5_HELD_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_held_cost/actions.csv.gz": "496f14dc17d680c8029c4c4765158e9492ed804c9a8389580d50ca28786d5f10",
+          "R5_HELD_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_held_cost/attribution.csv.gz": "41ff36490e535e7701ce17a724832912954f6f340c7743af594d11321539dc52",
+          "R5_HELD_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_held_cost/accepted.csv.gz": "b21850951919de0f8820140e448c39f2018a114e3e5a31c2c95e414eff533016",
+          "R5_HELD_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_held_cost/summary.csv": "5204feea5aafdf92ecc49c2af2bf81f68f927d69aad8abdfc7a2855c1cd648ab",
+          "R5_HELD_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_held_cost/annual.csv": "d832da9fe2304e431d69d1343277046f91ca1eb1a63f51db096735d9af6a3d5e",
+          "R5_HELD_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_held_cost/promotions.csv.gz": "8999f654bee00d87c9777f11363b9e65de808c86a067058e6e0ea15b88c2aaec",
+          "R5_HELD_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_held_cost/pre_seam_diagnostics.csv.gz": "a51866dd9038c67fde311e2bfac2266e349c99d94e8c0eb11f050f3108d1fc51",
+          "R5_HELD_COST:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-comparison.json": "cb67190a6e2ec8283d51ea29782e9e72d3a07fa51372536a5b600ebd8bdc371b",
+          "R5_HELD_REMOVAL": "e7bdcfacecacdb4915cad8526cda7b27881df3c071bb2738f7ef0705f17f73ee",
+          "R5_HELD_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_held_removal/daily.csv.gz": "a1806993dc193cfd62cda58c3a85b3b2e37fc7921977815b98b94885fe39fd0f",
+          "R5_HELD_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_held_removal/actions.csv.gz": "cd0e7a65e83ee5b1dfccae00ad925a25d4d59aa78a749e452683985c3223ebc1",
+          "R5_HELD_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_held_removal/attribution.csv.gz": "c58eb6394817cc314bd2d3343fa8df301e927fc3ad2780f47f4542fb541d4421",
+          "R5_HELD_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_held_removal/accepted.csv.gz": "bed779bec88571e668753a5e8b0d19a328592f84fd80bc6d1de6ddc5d2001f5a",
+          "R5_HELD_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_held_removal/summary.csv": "00ac2013e4db891aaed5672963c4dc4a141bd1240e533f0ebd2b374b1ab8dbfa",
+          "R5_HELD_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_held_removal/annual.csv": "e897daa784723eb056eac82ff9b0bd8bb8641502bd5c074f077b94fb6ba4499d",
+          "R5_HELD_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_held_removal/promotions.csv.gz": "f125de1c34031edff75c8094c560be359f73874b769405e7271697e5b40470bc",
+          "R5_HELD_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_held_removal/pre_seam_diagnostics.csv.gz": "668732cc719dc90b3c379228da28ddc363da74317a5e1ee33252810a388e91b5",
+          "R5_HELD_REMOVAL:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-removal-comparison.json": "a212b6ed1f6439786667b8890b611cec76efff7f32369e14c540d971ae3fbae1"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-robustness-replay.formation.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-full-performance.json"
+        ],
+        "skill": "SKILLS/optimize/SKILL.md",
+        "plan_version": 1,
+        "material_effects": {
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-full-performance.json": "7213bd078f18c3125957711fdc33ed01745458b64145f192f9d3a848631bdc46",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-robustness-replay.formation.json": "9227406de943aa1fc8840a9508f5f2b0b4dbe7b293fc5cb13cd427fc1087fab8"
+        },
+        "material_text_identities": {
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-full-performance.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "10093e4bd508361b2598f2b6bd879ad487a1173ef50bda8ebde96e9753b58b5e"
+          },
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-robustness-replay.formation.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "c4c3c8909d4e908e109cf371cb27526026517781e3d4c61d6f99ff0676803637"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "turn_id": "01a1192f-e3a2-7991-92ce-383324819b36",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\04\\rollout-2026-10-04T19-37-46-01a106b4-ac34-7aa0-92ac-d4b9d4388910.jsonl",
+          "writer_ownership_certified": false
+        },
+        "escalation_reason": "CONTINUING_WRITER_CONFIGURED_PROFILE"
       }
     },
     "executions": [
@@ -6516,6 +6594,33 @@
         "plan_version": 1,
         "output_fingerprint": "e7bdcfacecacdb4915cad8526cda7b27881df3c071bb2738f7ef0705f17f73ee",
         "consumed_inputs": {}
+      },
+      {
+        "unit_id": "R5_HELD_ROBUSTNESS_COVERAGE",
+        "plan_version": 1,
+        "output_fingerprint": "fc5d6493899e97c0e30a8f47ed6de6a44290e1a28ea58c838f217ac357892cd0",
+        "consumed_inputs": {
+          "R5_HELD_COST": "549a7bf98ca0d55f80609d1f61f9238e0d6446eb97a6ea90781050b127decab8",
+          "R5_HELD_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_held_cost/daily.csv.gz": "d2bd38c7dc42d90ee9ca518a26f7f14f6303221702a7e68ba354b3cc0358a271",
+          "R5_HELD_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_held_cost/actions.csv.gz": "496f14dc17d680c8029c4c4765158e9492ed804c9a8389580d50ca28786d5f10",
+          "R5_HELD_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_held_cost/attribution.csv.gz": "41ff36490e535e7701ce17a724832912954f6f340c7743af594d11321539dc52",
+          "R5_HELD_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_held_cost/accepted.csv.gz": "b21850951919de0f8820140e448c39f2018a114e3e5a31c2c95e414eff533016",
+          "R5_HELD_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_held_cost/summary.csv": "5204feea5aafdf92ecc49c2af2bf81f68f927d69aad8abdfc7a2855c1cd648ab",
+          "R5_HELD_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_held_cost/annual.csv": "d832da9fe2304e431d69d1343277046f91ca1eb1a63f51db096735d9af6a3d5e",
+          "R5_HELD_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_held_cost/promotions.csv.gz": "8999f654bee00d87c9777f11363b9e65de808c86a067058e6e0ea15b88c2aaec",
+          "R5_HELD_COST:file:DATA/derived/job45_execution_efficiency_20261005/r5_held_cost/pre_seam_diagnostics.csv.gz": "a51866dd9038c67fde311e2bfac2266e349c99d94e8c0eb11f050f3108d1fc51",
+          "R5_HELD_COST:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-comparison.json": "cb67190a6e2ec8283d51ea29782e9e72d3a07fa51372536a5b600ebd8bdc371b",
+          "R5_HELD_REMOVAL": "e7bdcfacecacdb4915cad8526cda7b27881df3c071bb2738f7ef0705f17f73ee",
+          "R5_HELD_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_held_removal/daily.csv.gz": "a1806993dc193cfd62cda58c3a85b3b2e37fc7921977815b98b94885fe39fd0f",
+          "R5_HELD_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_held_removal/actions.csv.gz": "cd0e7a65e83ee5b1dfccae00ad925a25d4d59aa78a749e452683985c3223ebc1",
+          "R5_HELD_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_held_removal/attribution.csv.gz": "c58eb6394817cc314bd2d3343fa8df301e927fc3ad2780f47f4542fb541d4421",
+          "R5_HELD_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_held_removal/accepted.csv.gz": "bed779bec88571e668753a5e8b0d19a328592f84fd80bc6d1de6ddc5d2001f5a",
+          "R5_HELD_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_held_removal/summary.csv": "00ac2013e4db891aaed5672963c4dc4a141bd1240e533f0ebd2b374b1ab8dbfa",
+          "R5_HELD_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_held_removal/annual.csv": "e897daa784723eb056eac82ff9b0bd8bb8641502bd5c074f077b94fb6ba4499d",
+          "R5_HELD_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_held_removal/promotions.csv.gz": "f125de1c34031edff75c8094c560be359f73874b769405e7271697e5b40470bc",
+          "R5_HELD_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_held_removal/pre_seam_diagnostics.csv.gz": "668732cc719dc90b3c379228da28ddc363da74317a5e1ee33252810a388e91b5",
+          "R5_HELD_REMOVAL:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-removal-comparison.json": "a212b6ed1f6439786667b8890b611cec76efff7f32369e14c540d971ae3fbae1"
+        }
       }
     ],
     "reads": {},
