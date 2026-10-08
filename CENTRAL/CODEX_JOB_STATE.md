@@ -1,7 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: executor resumed and continues in the current control flow
-executor_checkpoint: 71d504f8734b21300e933461e7e75d98e502ea15
+executor_status: PENDING
+executor_note: TERMINAL_REVIEW_OVERLAY_SCOPE_INTEGRATION_BLOCKER_V62: exact overlay grant c20ad01bcac28cbad6b47739ec89a000b80be415 verified; actual Jev CREDENTIALS_UNAVAILABLE. Existing Planner recognizes neither overlay consumption nor its two fallback paths; exact scope projection STOP undeclared actual mutation. Need lawful same-lock Planner scope/consumption integration authority; no source/plan/science changes, grant count0, four accepted units and seven PASS receipts preserved. No terminal push, final CI, ACK or retirement.
 task_id: JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
