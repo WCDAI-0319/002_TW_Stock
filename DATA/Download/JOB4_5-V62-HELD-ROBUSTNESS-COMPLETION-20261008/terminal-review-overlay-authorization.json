@@ -97,6 +97,28 @@
   "no_second_preflight": true,
   "no_retry_budget_reset": true,
   "consumption": {
-    "count": 0
+    "count": 1,
+    "original_authorization_blob": "c20ad01bcac28cbad6b47739ec89a000b80be415",
+    "expected_dispatch_head": "ee874a926eb6abdb1b4fc6f9202bff44e548fb13",
+    "main_checkpoint": "d2e1777977385db5750bc02c5fbe50f34ba7a6a0",
+    "changed_main_paths": [
+      "tests/test_jev_checkpoints.py",
+      "tools/jev_checkpoints.py"
+    ],
+    "execution_plan_blob": "ded4069d19334949f873cfd6d1dd9028aacf9f9c",
+    "source_before_git_blobs": {
+      "tests/test_jev_checkpoints.py": "542aea38590637739df6fb1160f05c34e524906c",
+      "tools/jev_checkpoints.py": "4d7c5f89c8367e11150559c99488c6da6c671ab5"
+    },
+    "source_after_git_blobs": {
+      "tests/test_jev_checkpoints.py": "3f4f84dd3b6227d7216004d058e0dcab8269f413",
+      "tools/jev_checkpoints.py": "486e307a1ccb406c4255d0468a2e92f5bb21de3a"
+    },
+    "exact_main_ci": {
+      "status": "PASS",
+      "sha": "d2e1777977385db5750bc02c5fbe50f34ba7a6a0",
+      "run_id": 37729108258
+    },
+    "jev_failure_class": "CREDENTIALS_UNAVAILABLE"
   }
 }
