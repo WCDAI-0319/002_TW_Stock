@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "kind": "USER_EXPLICIT_SAME_LOCK_BOUNDED_REPAIR",
+  "authorization_id": "JOB45_V62_TERMINAL_REVIEW_OVERLAY_PLANNER_INTEGRATION_20261008",
+  "task_id": "JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008",
+  "current_input_blob": "d3c229b021caa31f7a224ce2b999ed7ce785d110",
+  "running_main_base": "11d747697a2e78650f2ba59e278ecc99ae4d583c",
+  "observed_main_head": "71d504f8734b21300e933461e7e75d98e502ea15",
+  "expected_dispatch_head": "a1096bf0efc3b9973ed281399e43a375a5eda58b",
+  "original_lock_commit": "d1cdd02c3bf97f7a4624a0a461c9232104aca7f7",
+  "executor_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+  "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+  "target_repo": "WCDAI-0319/002_TW_Stock",
+  "preserve_status": "RUNNING",
+  "preserve_job": "JOB4_5",
+  "preserve_research_intent": true,
+  "preserve_task_id": true,
+  "prerequisite_overlay": {
+    "path": "DATA/Download/JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008/terminal-review-overlay-authorization.json",
+    "blob": "c20ad01bcac28cbad6b47739ec89a000b80be415",
+    "publication_commit": "32e84c90e18d3b29275f0d9e85c529ff97087744",
+    "authorization_id": "JOB45_V62_TERMINAL_REVIEW_OVERLAY_20261008",
+    "must_remain_unconsumed_before_integration": true
+  },
+  "user_authority": {
+    "source": "DIRECT_USER_MESSAGE",
+    "original_user_message": "Go next",
+    "approved_context": "Integrate the already-authorized terminal-review overlay into the existing Planner repair-scope/consumption verifier only; preserve 42/42 accepted science and continue terminal closure."
+  },
+  "one_time_bounded_repair": {
+    "authorized": true,
+    "max_consumptions": 1,
+    "allowed_main_paths": [
+      "tools/execution_planner.py",
+      "tests/test_execution_planner.py"
+    ],
+    "required_semantics": [
+      "Recognize exactly the terminal_review_overlay_* control proof for this same task/lock/input/plan.",
+      "Verify the overlay authorization identity, publication, unconsumed state, observed main and exact terminal-review scope before admitting it.",
+      "If Jev is unavailable only for an allowed credential/service failure, project exactly the overlay grant's two fallback source paths into repair scope: tools/jev_checkpoints.py and tests/test_jev_checkpoints.py.",
+      "Do not broaden any other repair scope, grant type, unit scope, execution-plan mutation, retry budget, science or model authority.",
+      "Overlay consumption must be one-use, durable, and preserve all prior command-binding, lineage, retry and 42/42 DONE receipts.",
+      "Negative tests must reject foreign/stale overlay grants, changed task/input/base/lock/plan, consumed/reused overlay, non-allowed Jev failure reasons, extra fallback paths, and any plan/science mutation."
+    ],
+    "acceptance": [
+      "Current undeclared actual mutation blocker is reproduced before repair.",
+      "The exact overlay proof becomes part of the Planner's verified repair scope without changing the frozen plan.",
+      "Jev-unavailable fallback may modify only tools/jev_checkpoints.py and tests/test_jev_checkpoints.py under the existing overlay grant.",
+      "Existing bounded-repair/retry/terminal proof regressions remain passing.",
+      "After focused validation and exact-main CI for any source checkpoint, continue terminal review/package/CI/ACK/retirement without another user gate."
+    ]
+  },
+  "forbidden": [
+    "new task or lock",
+    "second preflight",
+    "execution-plan or DONE ledger mutation",
+    "new science/replay",
+    "strategy/model/source/PIT/accounting semantic change",
+    "R6/R7/Job5/Job6/Freeze/production/2026"
+  ],
+  "no_new_top_level_task": true,
+  "no_second_preflight": true,
+  "no_retry_budget_reset": true,
+  "consumption": {
+    "count": 0
+  }
+}
