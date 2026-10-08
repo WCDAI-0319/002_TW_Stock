@@ -1,7 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: executor resumed and continues in the current control flow
-executor_checkpoint: 11d747697a2e78650f2ba59e278ecc99ae4d583c
+executor_status: PENDING
+executor_note: CI_CANONICAL_AUTHORIZATION_POINTER_BLOCKER_V62: coordinator lineage grant 91835ed1fc755e239ccfa25044c5b40f1f7fda15 permits only CENTRAL/ACTIVE_JOB_CONTRACT.json for the pointer checkpoint. Actual governance.yml -> skill_router ci -> job_authority.load_effective_authority rejects the validated RUNNING pointer with thin pointer/authorization active task mismatch because unchanged MAINLINE_AUTHORIZATION active_task_id is null. Disposable exact-owner fixture passes with only active_task_id=current task and active_task_status=RUNNING; these two fields are the required additional pointer owner. Coordinator must permit this exact MAINLINE_AUTHORIZATION synchronization in the same pointer checkpoint and matching lineage verification. Original task/input/base/lock/thread/plan, predecessor and lineage grants, four source drafts and 38 DONE / 4 pending / 9 unaccepted paused outputs preserved. No main mutation, grant consumption, retry reservation, science, ACK or retirement.
 task_id: JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
