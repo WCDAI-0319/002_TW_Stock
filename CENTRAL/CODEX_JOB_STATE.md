@@ -1,6 +1,7 @@
 status: RUNNING
-executor_status: PENDING
-executor_note: COMMAND_BINDING_CHECKPOINT_LINEAGE_BLOCKER_V62: existing consumption verifier requires repair checkpoint direct parent 11d747697a2e78650f2ba59e278ecc99ae4d583c and exact four-file delta. The user-required pointer-only main checkpoint first forces a different repair parent. Real RUNNING pointer proposal verified PASS; disposable Git sequence rejected with retry append main checkpoint parent mismatch and batch requires exact four-file main checkpoint. Requires coordinator-owned same-task grant lineage correction for only the validated pointer-only checkpoint, retaining original input/base/lock/plan/two commands/one-use/ceilings. No main mutation, science, reservation or grant consumption; all drafts and paused evidence preserved.
+executor_status: ACTIVE
+executor_note: executor resumed and continues in the current control flow
+executor_checkpoint: 11d747697a2e78650f2ba59e278ecc99ae4d583c
 task_id: JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
