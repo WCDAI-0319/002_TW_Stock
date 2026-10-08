@@ -94,5 +94,84 @@
   ],
   "no_new_top_level_task": true,
   "no_second_preflight": true,
-  "no_retry_budget_reset": true
+  "no_retry_budget_reset": true,
+  "consumption": {
+    "count": 1,
+    "original_authorization_blob": "e7b7da98f86ceaf5caab04cb6499d916085b55d1",
+    "main_checkpoint": "71d504f8734b21300e933461e7e75d98e502ea15",
+    "changed_main_paths": [
+      "tests/test_bounded_retry_routing.py",
+      "tests/test_execution_planner.py",
+      "tools/execution_planner.py",
+      "tools/retry_guard.py"
+    ],
+    "expected_dispatch_head": "e9d987bf4fe64c1636a719aeffeb52f40e7e3c5e",
+    "retry_journal_before_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "retry_journal_registered_sha256": "934749b270d2f4ad9408fd840fb0a80dce7ffc15a13b5ef6b69f69125385158b",
+    "registered_units": [
+      "R5_HELD_COST",
+      "R5_HELD_REMOVAL"
+    ],
+    "command_bindings": [
+      {
+        "unit_id": "R5_HELD_COST",
+        "argv": [
+          "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+          "-X",
+          "utf8",
+          "-m",
+          "CODE.research.job45_held_routine_batch",
+          "--repo",
+          "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+          "--protocol",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-definition.json",
+          "--report",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-comparison.json",
+          "--output",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_cost",
+          "--unit-id",
+          "R5_HELD_COST"
+        ]
+      },
+      {
+        "unit_id": "R5_HELD_REMOVAL",
+        "argv": [
+          "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+          "-X",
+          "utf8",
+          "-m",
+          "CODE.research.job45_held_routine_batch",
+          "--repo",
+          "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+          "--protocol",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-removal-definition.json",
+          "--report",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-removal-comparison.json",
+          "--output",
+          "DATA/derived/job45_execution_efficiency_20261005/r5_held_removal",
+          "--unit-id",
+          "R5_HELD_REMOVAL"
+        ]
+      }
+    ],
+    "execution_plan_blob": "b71d19e474bb7a35c4836d63069bad89e60e0f99",
+    "execution_plan_sha256": "f4bc9731c7060a3fbaba1c8b22561fa63ae13aa8437034148278e20604a21135",
+    "exact_main_ci": {
+      "status": "PASS",
+      "sha": "71d504f8734b21300e933461e7e75d98e502ea15",
+      "run_id": 37717144396
+    },
+    "checkpoint_lineage": {
+      "publication_commit": "623b4844bec6fa6f743bf8f828da6a7834a5f2b9",
+      "grant_path": "DATA/Download/JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008/command-binding-checkpoint-lineage-v2-authorization.json",
+      "original_authorization_blob": "aef2acc6635e9bf9c1761016f3481f51e933a720",
+      "pointer_checkpoint": "db8f1f18b7cb7e5068755d4898cdd9f34ffa8713",
+      "authorization_id": "JOB45_V62_COMMAND_BINDING_CHECKPOINT_LINEAGE_V2_20261008",
+      "exact_pointer_ci": {
+        "status": "PASS",
+        "sha": "db8f1f18b7cb7e5068755d4898cdd9f34ffa8713",
+        "run_id": 37714647455
+      }
+    }
+  }
 }
