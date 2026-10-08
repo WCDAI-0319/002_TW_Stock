@@ -6580,6 +6580,476 @@
           "writer_ownership_certified": false
         },
         "escalation_reason": "CONTINUING_WRITER_CONFIGURED_PROFILE"
+      },
+      "A_R5_HELD_ROBUSTNESS_OUTCOME_REVIEW": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "status": "PASS",
+            "unresolved_findings": 0,
+            "findings": [],
+            "reviewer_thread_id": "01a10928-5992-72f1-b8e8-71f8a3468701",
+            "selected_profile": "SOL_XHIGH",
+            "canonical_mutations": [],
+            "scientific_replays": 0,
+            "test_reruns": 0,
+            "binding": {
+              "executor_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+              "original_lock_commit": "d1cdd02c3bf97f7a4624a0a461c9232104aca7f7",
+              "input_blob": "d3c229b021caa31f7a224ce2b999ed7ce785d110",
+              "base_commit": "11d747697a2e78650f2ba59e278ecc99ae4d583c",
+              "plan_version": 1,
+              "plan_sha256": "f4bc9731c7060a3fbaba1c8b22561fa63ae13aa8437034148278e20604a21135",
+              "published_dispatch_commit": "6ad9d0feedddc2f9374f3dc2f3023af640aa408e"
+            },
+            "manual_checks": {
+              "fixed_candidate_full_performance": "PASS",
+              "candidate_freeze_reverse_completeness_scoped_existing_candidate": "PASS",
+              "scope": "Three new fixed outcomes and their four JSON owners; prior source, normal10 and historical scientific acceptances reused."
+            },
+            "observations": {
+              "artifact_and_accounting": {
+                "new_artifacts": 16,
+                "declared_RAW_BYTES_hashes_and_row_counts": "ALL_MATCH",
+                "new_cases": 3,
+                "sessions_per_case": 2194,
+                "years": [
+                  2017,
+                  2018,
+                  2019,
+                  2020,
+                  2021,
+                  2022,
+                  2023,
+                  2024,
+                  2025
+                ],
+                "calendar": "2017-01-03 through 2025-12-31; unique, ordered, matched calendars.",
+                "successful_policy_steps_per_case": 2193,
+                "checks": [
+                  "Recomputed terminal wealth, nine-year CAGR, peak-relative MDD and annual returns match reports.",
+                  "All action-row fees and notional reconcile to daily and reported totals; assumed proportional costs match 5/25/10 bps.",
+                  "Formal date/code/direction/phase counts retain all native EXIT lot-row fees and reconcile to daily action totals.",
+                  "Cumulative action cash flows and quantities reconcile to daily cash and final wallets.",
+                  "CODE_DATE P&L reconciles to terminal NAV less initial capital; largest-contributor and Top1/Top3 shares match.",
+                  "All daily cash injections are zero, cash remains nonnegative within numerical tolerance, holdings and execution holdings remain <=15, and execution-open G limits hold.",
+                  "Eight recorded exact-state year carries per case align with consecutive calendar boundaries; the actual policy clock continues across years.",
+                  "Promotion rows retain existing accepted identities and bind native lifecycle links without treating them as additional funded lots."
+                ],
+                "maximum_cash_reconstruction_absolute_error": 5.364418029785156e-07,
+                "maximum_attribution_absolute_residual": 5.21540641784668e-07
+              },
+              "actual_held_clock": {
+                "reconstructed_steps": 6579,
+                "result": "PASS",
+                "checks": [
+                  "Recomputed current absolute held and aggregate deltas agree with diagnostics.",
+                  "Previous-execution epoch and age are reconstructed from actual eligible held ADD/RANK_DEMOTION_REDUCE orders.",
+                  "Entry/replacement-only orders and no-order evaluations do not reset the held clock.",
+                  "Release follows first epoch, held gross >=250 NAV bps, age >=5, or native/feasibility bypass.",
+                  "Deferred eligible rows use current quantity weights; protected and entry/replacement target weights remain original.",
+                  "No stored stale target queue or accumulated preview delta appears in the retained actual diagnostics."
+                ],
+                "cases": {
+                  "cost5": {
+                    "held_order_epochs": 1320,
+                    "entry_or_replacement_only_order_epochs": 307,
+                    "held_deferral_epochs": 419,
+                    "native_bypass_epochs": 361,
+                    "entry_driven_aggregate_release_epochs_with_held_deferred": 168
+                  },
+                  "cost25": {
+                    "held_order_epochs": 1319,
+                    "entry_or_replacement_only_order_epochs": 308,
+                    "held_deferral_epochs": 423,
+                    "native_bypass_epochs": 358,
+                    "entry_driven_aggregate_release_epochs_with_held_deferred": 169
+                  },
+                  "removal10": {
+                    "held_order_epochs": 1325,
+                    "entry_or_replacement_only_order_epochs": 310,
+                    "held_deferral_epochs": 417,
+                    "native_bypass_epochs": 365,
+                    "entry_driven_aggregate_release_epochs_with_held_deferred": 169
+                  }
+                }
+              },
+              "actual_removal": {
+                "verdict": "VERIFIED_FUNDING_ONLY_2344_REMOVAL",
+                "funded_2344_action_rows": 0,
+                "sealed_normal10_funded_2344_action_rows": 76,
+                "raw_actual_removal_replay_flag": false,
+                "raw_exclusion_scope": null,
+                "metadata_discrepancy_retained": true,
+                "rationale": "The pinned factory passes excluded_codes=['2344'] through the unchanged chain. Funding legality excludes that code while preserving source records and Main witnesses. The common raw label tests study=='exclusion'; the unchanged adapter uses job45_direct_compression. The full-performance proof explicitly preserves and explains the false raw flag, rather than rewriting it or using it as affirmative intervention evidence.",
+                "matched_V5_removal_metrics_equal_canonical_owner": true,
+                "diagnostic_only": true,
+                "no_decision_time_alpha_claim": true
+              },
+              "existing_candidate_coverage": {
+                "verdict": "SEMANTICALLY_CONSISTENT_REUSED_UNCHANGED",
+                "candidate_id": "JOB45_FIXED_V5::HELD_ROUTINE_GROSS_DELTA_250::V1",
+                "definition_owner": "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json",
+                "original_event_id": "JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005::R5_HELD_ROUTINE_ARCHITECTURE::JOB45_FIXED_V5::HELD_ROUTINE_GROSS_DELTA_250::V1",
+                "covered_source_identity_pairs": 4,
+                "new_candidate_formations": 0,
+                "new_baseline_changes": 0,
+                "rationale": "All three measured result rows preserve historical requires_model_version=true and existing full-snapshot ownership. Current coverage explicitly retains that historical fact and binds the exact prior event and byte-matched V42 snapshot. Fixed policy parameters, parent definition, source implementation and baseline remain unchanged. REUSED_UNCHANGED therefore describes new measurements of an already formed material Candidate; it does not downgrade or conceal a new architecture event. The combined performance interpretation is DIAGNOSTIC_ONLY.",
+                "original_P0_preservation": {
+                  "status": "BLOCKED",
+                  "frozen_plan_version": 62,
+                  "total_units": 42,
+                  "preserved_DONE_units": 38,
+                  "manifest_RAW_BYTES_sha256": "83977c6b06e02547fa4688776974ed6c2de4f4a58d13c9d7f68ad337023e6fb0"
+                }
+              },
+              "measurements": {
+                "cost5": {
+                  "cagr": 0.6537025190944084,
+                  "terminal_wealth": 92494624.08481944,
+                  "mdd": -0.30393986590850397,
+                  "formal_actions": 21596,
+                  "fees": 4434969.02379936,
+                  "normalized_annual_turnover": 50.97566470391265,
+                  "benchmark_deficit_years": [
+                    2019
+                  ]
+                },
+                "normal10_reused": {
+                  "cagr": 0.614282429696045,
+                  "terminal_wealth": 74441596.44694209,
+                  "mdd": -0.3142669212699255,
+                  "formal_actions": 21596,
+                  "fees": 7497257.854782741,
+                  "normalized_annual_turnover": 50.80693567412464,
+                  "benchmark_deficit_years": [
+                    2019
+                  ]
+                },
+                "cost25": {
+                  "cagr": 0.5016481253972509,
+                  "terminal_wealth": 38825191.317015044,
+                  "mdd": -0.34434063756552924,
+                  "formal_actions": 21564,
+                  "fees": 11442190.566940915,
+                  "normalized_annual_turnover": 50.287895622637684,
+                  "benchmark_deficit_years": [
+                    2019,
+                    2024
+                  ]
+                },
+                "actual_2344_removal10": {
+                  "cagr": 0.5742275527888738,
+                  "terminal_wealth": 59375541.581015766,
+                  "mdd": -0.31426692126992606,
+                  "formal_actions": 21734,
+                  "fees": 7720868.706259223,
+                  "normalized_annual_turnover": 51.809956845966084,
+                  "benchmark_deficit_years": [
+                    2019,
+                    2025
+                  ],
+                  "cagr_delta_pp_vs_matched_V5": 0.23274339573666758,
+                  "wealth_change_pct_vs_matched_V5": 1.340504722411029,
+                  "normal_to_removal_cagr_loss_pp": 4.005487690717113
+                }
+              },
+              "economic_interpretation": {
+                "nominal_return": "Held250 has the highest measured CAGR/wealth among the reviewed held/G250/G350/MIN150/cooldown centers at each fixed cost and in matched 2344 removal.",
+                "V5_comparison": "At 5/10/25 bps it improves CAGR by 0.263661/0.274661/0.323403 percentage points, saves 642/633/627 formal actions, and modestly improves MDD and normalized turnover. V5 normal MDD remains exactly -0.31517852350681375.",
+                "absolute_cost_caveat": "Held absolute fees exceed V5 by 0.631343%/0.700762%/0.975897% at 5/10/25 bps. Higher nominal wealth and lower normalized turnover do not imply lower absolute modeled fees.",
+                "gross_center_caveat": "Held also has higher absolute fees and 1314 replacement rows versus G250's 1278 and G350's 1247. No blanket all-axis dominance is claimed.",
+                "cost_response": "The 5-to25 bps CAGR decline is 15.205439 percentage points; actions also change by -32. This is a fixed-cost portfolio-path response, not a pure fee-drag elasticity or an observed zero-cost gross return.",
+                "concentration": "Normal10 Top1/Top3 net-P&L shares remain 21.350156%/35.147461%, with 2344 largest. At25 bps Top3 rises to 39.332084%. Actual removal and strongest-year omission are hindsight diagnostics.",
+                "strongest_year": "2020 remains strongest. Omission CAGR is 48.796288%/45.322804%/35.389000% at 5/10/25 bps; omission is not a replayed strategy."
+              },
+              "center_ranking": {
+                "status": "UNADOPTED_RESEARCH_COMPARISON_RECOMMENDATION",
+                "recommended_panel_at_most_three": [
+                  {
+                    "role": "NOMINAL_RETURN",
+                    "candidate_id": "JOB45_FIXED_V5::HELD_ROUTINE_GROSS_DELTA_250::V1",
+                    "reason": "Fixed cost and matched-removal results strengthen its return-center challenge with modest action/normalized-turnover reduction; absolute fees remain higher."
+                  },
+                  {
+                    "role": "BALANCED_DOWNSIDE",
+                    "candidate_id": "JOB45_FIXED_V5::ROUTINE_COOLDOWN_2::V1",
+                    "reason": "Normal10 CAGR 59.932710%, MDD -28.260000%, 19594 actions and lower fees/normalized turnover offer a distinct downside/burden tradeoff against held's higher return."
+                  },
+                  {
+                    "role": "EFFICIENCY_EDGE",
+                    "candidate_id": "JOB45_FIXED_V5::MINIMUM_DELTA_150::V1",
+                    "reason": "Normal10 17411 actions, lower fees and normalized turnover offer the stronger action-efficiency edge, with CAGR 59.447646% and weaker actual-removal return."
+                  }
+                ],
+                "retained_comparators": "V5, B50, G250 and G350 remain unchanged evidence. B50 is a useful intermediate retention/efficiency alternative; G350 retains lower raw fees and replacement churn. The panel is not a unique mathematical optimum or permission to accept material return loss."
+              },
+              "path_disposition": {
+                "held_routine_question": "ADDRESSED_BY_FIXED_NORMAL_COST_AND_ACTUAL_REMOVAL_EVIDENCE",
+                "mechanism": "Actual entry/replacement-only epochs do not reset the held clock, and entry-driven aggregate-trigger exposures remain deferred as preregistered. The combined held-scope/held-clock architecture has measured benefit under all three assumed costs.",
+                "additional_direct_research": "No additional high-value direct execution experiment is established by this bounded outcome delta. No new threshold sweep or replay is requested under the frozen completion scope.",
+                "remaining_questions": [
+                  "The separate contributions of trigger-population and held-only-clock changes are unmeasured; the accepted combined architecture cannot be described as a one-knob causal estimate.",
+                  "Nearby held budgets/clocks and broader interactions are unmeasured. Their absence is not a universal-optimality or exhaustion proof.",
+                  "Actual exchange-valid lots, liquidity/impact/capacity and source PIT certification remain outside this assumed-cost quantity study."
+                ]
+              },
+              "limits": [
+                "PIT_UNVERIFIED/PIT_PROXY_RESEARCH_ONLY qualifications and unavailable native-tier metadata remain preserved.",
+                "Fractional quantities and proportional assumed fees are research proxies; realizable fills, exchange lots and capacity are not certified.",
+                "Gross reinvested 0050 uses the same 2194-session clock and evidenced suspension marks; no fund-NAV or tradable-fill claim.",
+                "Annual deficits, concentration and contributor/year dependence remain Candidate limitations.",
+                "No acceptable-loss threshold, adoption, Freeze, production, new Model selection, Job5/6 or 2026 authority is inferred.",
+                "No historical science/source tests were rerun; out-of-scope underlying input owners rely on preserved prior acceptance.",
+                "No current Jev result, universal exhaustion, terminal Job completion, exact CI or ACK is certified by this review.",
+                "Native completion provenance is to be bound by the parent from this actual reviewer turn; no receipt or runtime-cost evidence is synthesized."
+              ]
+            },
+            "source_bindings": {
+              "CODE/research/job45_execution_compression.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "41621b4b60a6888bbaaa700417f76909d3d33e9e3c5f8757fc2f24cb1c1f7054"
+              },
+              "CODE/research/job45_execution_compression_study.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "e1fe2c7d7a2d7923f5f93163f5933861fc99c5ed256a6288e80e99a6359769a7"
+              },
+              "CODE/research/job45_held_routine_batch.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "b6170dd9e48cfa5748403287e75c8a42fb7945efcd7992b1361b0427d6d3b01a"
+              },
+              "CODE/research/job45_portfolio_batch.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "cd20d8e20f2b739025e76f6afac0ffadc4db136aa2823b037ee3bc74b84228d6"
+              },
+              "CODE/research/job4_rotation_execution.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "54e73a586fbbecd4d91d1088d67718cf928c2680cb5e3aaca2cd993c6313f11a"
+              },
+              "CODE/research/job4_rotation_exit_clock.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e"
+              },
+              "CODE/research/job4_rotation_extended_study.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "967ccf333debf43352217ee5f074ec720e64457fc9c23703b5392a59004efcb7"
+              },
+              "CODE/research/job4_rotation_feasible_band.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "907af870605f2bec9da9ecedb4a5a7beb3094263bae1672f14f66e7d3b7e23cf"
+              },
+              "CODE/research/job4_rotation_replay.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "77f75e990538b71e1addd76d6bdba6de6038ee728ec93d3f71c5b57b8f98e78e"
+              },
+              "DATA/derived/job45_execution_efficiency_20261005/r5_held_cost/accepted.csv.gz": {
+                "hash_mode": "RAW_BYTES",
+                "sha256": "b21850951919de0f8820140e448c39f2018a114e3e5a31c2c95e414eff533016"
+              },
+              "DATA/derived/job45_execution_efficiency_20261005/r5_held_cost/actions.csv.gz": {
+                "hash_mode": "RAW_BYTES",
+                "sha256": "496f14dc17d680c8029c4c4765158e9492ed804c9a8389580d50ca28786d5f10"
+              },
+              "DATA/derived/job45_execution_efficiency_20261005/r5_held_cost/annual.csv": {
+                "hash_mode": "RAW_BYTES",
+                "sha256": "d832da9fe2304e431d69d1343277046f91ca1eb1a63f51db096735d9af6a3d5e"
+              },
+              "DATA/derived/job45_execution_efficiency_20261005/r5_held_cost/attribution.csv.gz": {
+                "hash_mode": "RAW_BYTES",
+                "sha256": "41ff36490e535e7701ce17a724832912954f6f340c7743af594d11321539dc52"
+              },
+              "DATA/derived/job45_execution_efficiency_20261005/r5_held_cost/daily.csv.gz": {
+                "hash_mode": "RAW_BYTES",
+                "sha256": "d2bd38c7dc42d90ee9ca518a26f7f14f6303221702a7e68ba354b3cc0358a271"
+              },
+              "DATA/derived/job45_execution_efficiency_20261005/r5_held_cost/pre_seam_diagnostics.csv.gz": {
+                "hash_mode": "RAW_BYTES",
+                "sha256": "a51866dd9038c67fde311e2bfac2266e349c99d94e8c0eb11f050f3108d1fc51"
+              },
+              "DATA/derived/job45_execution_efficiency_20261005/r5_held_cost/promotions.csv.gz": {
+                "hash_mode": "RAW_BYTES",
+                "sha256": "8999f654bee00d87c9777f11363b9e65de808c86a067058e6e0ea15b88c2aaec"
+              },
+              "DATA/derived/job45_execution_efficiency_20261005/r5_held_cost/summary.csv": {
+                "hash_mode": "RAW_BYTES",
+                "sha256": "5204feea5aafdf92ecc49c2af2bf81f68f927d69aad8abdfc7a2855c1cd648ab"
+              },
+              "DATA/derived/job45_execution_efficiency_20261005/r5_held_removal/accepted.csv.gz": {
+                "hash_mode": "RAW_BYTES",
+                "sha256": "bed779bec88571e668753a5e8b0d19a328592f84fd80bc6d1de6ddc5d2001f5a"
+              },
+              "DATA/derived/job45_execution_efficiency_20261005/r5_held_removal/actions.csv.gz": {
+                "hash_mode": "RAW_BYTES",
+                "sha256": "cd0e7a65e83ee5b1dfccae00ad925a25d4d59aa78a749e452683985c3223ebc1"
+              },
+              "DATA/derived/job45_execution_efficiency_20261005/r5_held_removal/annual.csv": {
+                "hash_mode": "RAW_BYTES",
+                "sha256": "e897daa784723eb056eac82ff9b0bd8bb8641502bd5c074f077b94fb6ba4499d"
+              },
+              "DATA/derived/job45_execution_efficiency_20261005/r5_held_removal/attribution.csv.gz": {
+                "hash_mode": "RAW_BYTES",
+                "sha256": "c58eb6394817cc314bd2d3343fa8df301e927fc3ad2780f47f4542fb541d4421"
+              },
+              "DATA/derived/job45_execution_efficiency_20261005/r5_held_removal/daily.csv.gz": {
+                "hash_mode": "RAW_BYTES",
+                "sha256": "a1806993dc193cfd62cda58c3a85b3b2e37fc7921977815b98b94885fe39fd0f"
+              },
+              "DATA/derived/job45_execution_efficiency_20261005/r5_held_removal/pre_seam_diagnostics.csv.gz": {
+                "hash_mode": "RAW_BYTES",
+                "sha256": "668732cc719dc90b3c379228da28ddc363da74317a5e1ee33252810a388e91b5"
+              },
+              "DATA/derived/job45_execution_efficiency_20261005/r5_held_removal/promotions.csv.gz": {
+                "hash_mode": "RAW_BYTES",
+                "sha256": "f125de1c34031edff75c8094c560be359f73874b769405e7271697e5b40470bc"
+              },
+              "DATA/derived/job45_execution_efficiency_20261005/r5_held_removal/summary.csv": {
+                "hash_mode": "RAW_BYTES",
+                "sha256": "00ac2013e4db891aaed5672963c4dc4a141bd1240e533f0ebd2b374b1ab8dbfa"
+              },
+              "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/actions.csv.gz": {
+                "hash_mode": "RAW_BYTES",
+                "sha256": "41a369ac9e1fc9da46df03884ba22eeacb4eba22348404b3ce550022df0610cc"
+              },
+              "MODEL/modules/Portfolio_Execution/V41/MODULE_VERSION.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "6257e5abc822788f6df5fa77c586c02a5db617d4af114510881ea63ac4fec11f"
+              },
+              "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "b380652dc966da86ae2c4865063335a19b23532de626e326cd629938058b81c3"
+              },
+              "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-largest-contributor-exclusion.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "5c533fb8fdf811711dac6dfa9e61d70e1f3a3cfe2e56a91ab46a589c82e0b8e4"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r1-pareto-baseline.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "8946cdba71b2a444453ed79d2bf9d0b3f2994deed5dc55808e1ca1114df67445"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r2-action-attribution.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "f9c5131a3bd72f4aa65db8f62b988f215a71daafa42770fac12db4cc2b710e3d"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-comparison.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "4400834555c056cad6969b62717d7b9f1c7b088911cba0910b7ea89dba1b8823"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r4-portfolio-batch-definition.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "748b0d2ffce7d84f12e265b0b2a423b4aa796a60b243a033c068c5108e5c4e76"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-full-performance.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "edd50ff0097054d2f3a79e13ca810314f73bc26e22214c44309c139190c2ca52"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-comparison.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "2860c2bbca411856cf9322fdcd000831328e0f0680e59af26a8c413b0ba0bd7c"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-definition.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "4476971f3dcc7caff16480881946c63a35d21d5824ee8e56ca3321540dcf6e02"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-full-performance.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "10093e4bd508361b2598f2b6bd879ad487a1173ef50bda8ebde96e9753b58b5e"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-removal-comparison.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "0bba462482bc403ee86d0eebd1b84733fb1b1899c7ffee02571202fe6d7a9fdb"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-removal-definition.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "c1c850c03ba6e024af571ed868dcccc3f7a073544eb56137381b66b6f62a192a"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-robustness-definition.formation.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "27166678402b5cc9cd0cbd6c2026dc421683f7dabf0366225b8af3afb03e1591"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-robustness-replay.formation.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "c4c3c8909d4e908e109cf371cb27526026517781e3d4c61d6f99ff0676803637"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-analysis.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "982f7edeeed1567712c0539e0059fb1d89d67e69c49fb81dda364b2ebefd6263"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-comparison.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "4ad62a635701b395c490185c8300e7aa32c7df7a9fb23de325c5b2a551677024"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-definition.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "ca9bb4a1bea943c50034548415177cbfa080b555784b910f738a4376455d37cd"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-model.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "0edc51931656b3925255e322931fde935cd206e1098fe9ed8183c3c865ab2ec1"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine-replay.formation.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "26abea923f510e0e69ab4d2c0c5c0d508b84e9c3b3d8057f433b9280f87594f7"
+              },
+              "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-routine.formation.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "0f2ffb3b8583331f189d8fc57e34f4a6d4fe9d1048c8c20a612402a9808d057c"
+              },
+              "SKILLS/performance/SKILL.md": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "557f14977a23ba308a74450dbe8704a9bd58b3c11482319b2b6c70b3839803e3"
+              },
+              "SKILLS/validation/SKILL.md": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "b9e68d03f4c05ff40ec1626a2e49d2f688e3d32548c7f516cf99f29c50a64fb0"
+              },
+              "tests/test_job45_execution_compression.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "6161f71db43fd682ea73c30db256e5072a3e84f6ea83f15b0be824fb0cbf8fce"
+              },
+              "tests/test_job45_held_routine_batch.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "d869a4977ec25b32ca8b61d1aa9a763334252b8c16b023e45878975103e9a6f2"
+              },
+              "tests/test_job45_portfolio_batch.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "5212cc3917ad0e84ac8fb4d556cb0132fed5ddfb02baeb04c810b044bf511f3c"
+              },
+              "tests/test_job4_rotation_execution.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "8ba7f345149667ae6114e9ce65a50d43a878678665d18e0bfa2ffb30db4f127e"
+              },
+              "tests/test_job4_rotation_feasible_band.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "6509ec09f10e5eaec359a31cffe3e3af5dca3012e70bd99923a0ece46f555490"
+              }
+            }
+          }
+        },
+        "output_fingerprint": "fadfe2f1a592969f8f54ddd730f58e29c783c56e0484b7794ba7eb432adfe539",
+        "consumed_inputs": {
+          "R5_HELD_ROBUSTNESS_COVERAGE": "fc5d6493899e97c0e30a8f47ed6de6a44290e1a28ea58c838f217ac357892cd0",
+          "R5_HELD_ROBUSTNESS_COVERAGE:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-full-performance.json": "7213bd078f18c3125957711fdc33ed01745458b64145f192f9d3a848631bdc46",
+          "R5_HELD_ROBUSTNESS_COVERAGE:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-robustness-replay.formation.json": "9227406de943aa1fc8840a9508f5f2b0b4dbe7b293fc5cb13cd427fc1087fab8"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [],
+        "skill": "SKILLS/validation/SKILL.md",
+        "plan_version": 1,
+        "material_effects": {},
+        "material_text_identities": {},
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a10928-5992-72f1-b8e8-71f8a3468701",
+          "turn_id": "01a11962-ab90-7730-990e-e37dea0ee21b",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\05\\rollout-2026-10-05T07-03-21-01a10928-5992-72f1-b8e8-71f8a3468701.jsonl",
+          "writer_ownership_certified": false,
+          "parent_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "agent_path": "/root/governance_review",
+          "unit_id": "A_R5_HELD_ROBUSTNESS_OUTCOME_REVIEW",
+          "unit_scope_sha256": "b553e502ca09b96a6ed0b9c30fb38d63567006a17315ec714e083f15a46d0f50"
+        }
       }
     },
     "executions": [
@@ -6620,6 +7090,16 @@
           "R5_HELD_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_held_removal/promotions.csv.gz": "f125de1c34031edff75c8094c560be359f73874b769405e7271697e5b40470bc",
           "R5_HELD_REMOVAL:file:DATA/derived/job45_execution_efficiency_20261005/r5_held_removal/pre_seam_diagnostics.csv.gz": "668732cc719dc90b3c379228da28ddc363da74317a5e1ee33252810a388e91b5",
           "R5_HELD_REMOVAL:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-removal-comparison.json": "a212b6ed1f6439786667b8890b611cec76efff7f32369e14c540d971ae3fbae1"
+        }
+      },
+      {
+        "unit_id": "A_R5_HELD_ROBUSTNESS_OUTCOME_REVIEW",
+        "plan_version": 1,
+        "output_fingerprint": "fadfe2f1a592969f8f54ddd730f58e29c783c56e0484b7794ba7eb432adfe539",
+        "consumed_inputs": {
+          "R5_HELD_ROBUSTNESS_COVERAGE": "fc5d6493899e97c0e30a8f47ed6de6a44290e1a28ea58c838f217ac357892cd0",
+          "R5_HELD_ROBUSTNESS_COVERAGE:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-full-performance.json": "7213bd078f18c3125957711fdc33ed01745458b64145f192f9d3a848631bdc46",
+          "R5_HELD_ROBUSTNESS_COVERAGE:file:RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-robustness-replay.formation.json": "9227406de943aa1fc8840a9508f5f2b0b4dbe7b293fc5cb13cd427fc1087fab8"
         }
       }
     ],
