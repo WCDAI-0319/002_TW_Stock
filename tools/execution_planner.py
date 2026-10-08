@@ -978,14 +978,20 @@ class ExecutionLedger:
     def guarded_execute(self, unit_id, store, cause, path, *, outputs_reader, retry_plan=None, runner=None):
         from tools.job_controller import execute_guarded_attempt
         row = self.plan['units_by_id'].get(unit_id)
-        if not row or not row.get('argv'): raise PlanError('unit command not compiled')
+        if not row: raise PlanError('unit command not compiled')
+        if not row.get('argv') and store is None: raise PlanError('unit command not compiled')
         if any(store.binding.get(k) != v for k, v in [('task_id', self.plan['binding']['task_id']),
                 ('input_blob', self.plan['binding']['input_blob']), ('base', self.plan['binding']['base_commit'])]):
             raise PlanError('retry store belongs to another task/input/base')
-        existing = store.read(); closed = existing['plan'] if existing else retry_plan
+        from tools.retry_guard import effective_plan
+        existing = store.read(); closed = effective_plan(existing) if existing else retry_plan
         try: approved = closed[unit_id]['paths'][path]['argv']
         except (TypeError, KeyError): raise PlanError('command absent from immutable retry authority') from None
-        if approved != row['argv']: raise PlanError('retry command differs from compiled command')
+        if row.get('argv'):
+            if approved != row['argv']: raise PlanError('retry command differs from compiled command')
+        else:
+            if not existing or not self.root: raise PlanError('unit command not compiled')
+            verify_retry_bound_command(self.root, self.plan, unit_id, existing, approved)
         if set(closed[unit_id]['scope_paths']) != set(row['mutates']):
             raise PlanError('retry command scope differs from compiled scope')
         self._consumed(row)
@@ -1359,7 +1365,7 @@ def _retry_append_authority(root, binding, publication):
     return grant, blob, state, original
 
 
-def _compiled_retry_definition(root, plan, unit_id, argv):
+def _compiled_retry_definition(root, plan, unit_id, argv, *, grant=None):
     import sys
     root = Path(root)
     row = plan['units_by_id'].get(unit_id)
@@ -1371,6 +1377,34 @@ def _compiled_retry_definition(root, plan, unit_id, argv):
         raise PlanError('retry registration violates original boundaries')
     if row.get('argv'):
         if argv != row['argv']: raise PlanError('retry registration compiled command mismatch')
+    elif grant and 'command_bindings' in grant:
+        bindings=grant['command_bindings']
+        if (not isinstance(bindings,list) or len(bindings)!=2
+                or {c.get('unit_id') for c in bindings}!={'R5_HELD_COST','R5_HELD_REMOVAL'}
+                or any(set(c)!={'unit_id','module','protocol','report','output'} for c in bindings)):
+            raise PlanError('fixed replay requires exact two-unit batch authority')
+        command=next((c for c in bindings if c['unit_id']==unit_id),None)
+        if not command: raise PlanError('unit absent from fixed replay batch authority')
+        # Registration checks the owner's native Python separately; CI verifies its durable argv.
+        if not re.fullmatch(r'(?:[A-Za-z]:[\\/]|/).*[\\/]python(?:[0-9]+(?:\.[0-9]+)*)?(?:\.exe)?',argv[0],re.I):
+            raise PlanError('fixed replay requires an absolute Python interpreter')
+        expected=[argv[0],'-X','utf8','-m',command['module'],'--repo',plan['binding']['execution_checkout'],
+            '--protocol',command['protocol'],'--report',command['report'],'--output',command['output'],'--unit-id',unit_id]
+        if argv!=expected: raise PlanError('fixed replay ordered command differs from authority')
+        source=command['module'].replace('.','/')+'.py'
+        if (not re.fullmatch(r'CODE\.research\.[A-Za-z_][A-Za-z_0-9]*',command['module'])
+                or source not in row['reads'] or command['protocol'] not in row['reads']
+                or command['report']!=row.get('output_path') or command['report'] not in row['mutates']):
+            raise PlanError('fixed replay source/protocol/report outside compiled unit')
+        data=[p for p in row['mutates'] if p.startswith('DATA/')]
+        if not data or {str(Path(p).parent).replace('\\','/') for p in data}!={command['output']}:
+            raise PlanError('fixed replay DATA output is not its unique compiled parent')
+        for p in (source,command['protocol']):
+            target=root/path_guard(p)
+            if (not target.is_file() or any(q.is_symlink() for q in (target,*target.parents)
+                    if q==root or q.is_relative_to(root))):
+                raise PlanError('fixed replay declared input absent or redirected')
+        path_guard(command['report']);path_guard(command['output'])
     else:
         if (len(argv) != 7 or argv[0].replace('\\','/').rsplit('/',1)[-1].lower() not in ('python','python3','python.exe')
                 or argv[1:4] != ['-X','utf8','-m'] or argv[5] != '--repo'
@@ -1410,8 +1444,10 @@ def checked_retry_registration(root, ledger, unit_id, publication, grant_publica
         raise PlanError('retry registration requires fresh owned journal/current plan')
     if _git(root,'rev-parse',publication + ':' + state['execution_plan_path']) != state['execution_plan_blob']:
         raise PlanError('retry registration plan publication mismatch')
-    if (ledger['binding'] != {'task_id':plan['binding']['task_id'], 'input_blob':plan['binding']['input_blob'],
-            'base':plan['binding']['base_commit'], 'ingress_blob':_git(root,'rev-parse',publication + ':' + state['ingress'])}):
+    journal_binding={'task_id':plan['binding']['task_id'], 'input_blob':plan['binding']['input_blob'],
+            'base':plan['binding']['base_commit'], 'ingress_blob':_git(root,'rev-parse',publication + ':' + state['ingress'])}
+    if ((ledger is None and 'command_bindings' not in grant)
+            or (ledger is not None and ledger['binding']!=journal_binding)):
         raise PlanError('retry registration immutable journal binding mismatch')
     text = _git(root,'cat-file','blob',plan['binding']['input_blob'])
     md = {**skill_router._parse_metadata(text), 'input_blob':plan['binding']['input_blob']}
@@ -1422,7 +1458,7 @@ def checked_retry_registration(root, ledger, unit_id, publication, grant_publica
                                                  'reserved_decisions','dynamic_branches'))
             or plan['terminal_plan']['acceptance'] != intent['acceptance']):
         raise PlanError('retry registration changes original intent')
-    definition = _compiled_retry_definition(root,plan,unit_id,argv)
+    definition = _compiled_retry_definition(root,plan,unit_id,argv,grant=grant)
     row = plan['units_by_id'][unit_id]
     if not row.get('argv') and Path(argv[0]).resolve() != Path(sys.executable).resolve():
         raise PlanError('retry registration requires the current native Python command')
@@ -1445,9 +1481,169 @@ def checked_retry_registration(root, ledger, unit_id, publication, grant_publica
             successor_replacements=terminal_replacements, successor_base=terminal_base)
     else:
         raise PlanError('retry registration capability consumption state missing')
-    return {'definition':definition, 'plan_blob':state['execution_plan_blob'],
+    result={'definition':definition, 'plan_blob':state['execution_plan_blob'],
             'plan_sha256':plan['plan_sha256'], 'unit_sha256':digest(row),
             'original_lock_commit':grant['original_lock_commit'], 'authorization_blob':blob}
+    if 'command_bindings' in grant:
+        if (state['execution_plan_blob']!=grant['preserve_execution_plan']['blob']
+                or live.get('retry_journal_append_grant_consumed')!='false'
+                or decode(grant_state.get('retry_accounting_b64'))!=ledger):
+            raise PlanError('fixed replay binding requires original unconsumed plan/grant')
+        result['binding']=journal_binding
+    return result
+
+
+def verify_retry_bound_command(root, plan, unit_id, journal, argv):
+    """Missing argv uses only the exact batch proved by consumed Git authority."""
+    from tools.retry_guard import effective_plan,decode
+    import sys
+    if plan['ledger']['units'].get(unit_id,{}).get('state')=='DONE':
+        raise PlanError('checked command requires a pending compiled unit')
+    if Path(argv[0]).resolve()!=Path(sys.executable).resolve():
+        raise PlanError('checked execution requires the bound native Python command')
+    matches=[e for e in journal['events'] if e.get('kind')=='REGISTER_WORK_UNITS'
+             and unit_id in {b.get('unit') for b in e.get('bindings',[])}]
+    if len(matches)!=1: raise PlanError('missing or ambiguous durable checked command binding')
+    event=matches[0];grant,blob,state,original=_retry_append_authority(root,plan['binding'],event['grant_publication_commit'])
+    live=skill_router._parse_metadata(_git(root,'show','origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md'))
+    if (live.get('status')!='RUNNING' or live.get('executor_status')!='ACTIVE'
+            or live.get('retry_journal_append_grant_consumed')!='true'
+            or decode(live.get('retry_accounting_b64'))!=journal
+            or any(live.get(k)!=plan['binding'][v] for k,v in [('task_id','task_id'),
+                ('running_input_blob','input_blob'),('running_main_base','base_commit'),('executor_thread_id','executor_thread_id')])):
+        raise PlanError('checked command requires exact owned consumed ACTIVE lock')
+    pointer=json.loads((Path(root)/'CENTRAL/ACTIVE_JOB_CONTRACT.json').read_text(encoding='utf8'))
+    proof=pointer.get('current_task',{})
+    if any(proof.get(k)!=plan['binding'][v] for k,v in [('task_id','task_id'),('input_blob','input_blob'),
+            ('dispatch_base_commit','base_commit'),('executor_thread_id','executor_thread_id')]):
+        raise PlanError('checked command current task pointer mismatch')
+    if (live.get('retry_journal_append_grant')!=state['retry_journal_append_grant']
+            or live.get('retry_journal_append_grant_publication_commit')!=event['grant_publication_commit']
+            or live.get('retry_journal_append_authorization_id')!=grant['authorization_id']
+            or live.get('retry_journal_append_grant_blob')!=proof.get('retry_journal_append_grant_blob')
+            or _git(root,'rev-parse','origin/gpt-dispatch:'+state['retry_journal_append_grant'])
+                !=proof.get('retry_journal_append_grant_blob')):
+        raise PlanError('checked command live consumed receipt mismatch')
+    _retry_append_repair(root,plan,proof)
+    if proof.get('retry_journal_append_grant_publication_commit')!=event['grant_publication_commit']:
+        raise PlanError('checked command lacks matching consumed capability proof')
+    entry=next(b for b in event['bindings'] if b['unit']==unit_id)
+    expected_binding={'task_id':plan['binding']['task_id'],'input_blob':plan['binding']['input_blob'],
+        'base':plan['binding']['base_commit'],'ingress_blob':_git(root,'rev-parse',event['publication_commit']+':'+state['ingress'])}
+    if (journal['binding']!=expected_binding or entry['unit_sha256']!=digest(plan['units_by_id'][unit_id])
+            or entry['plan_sha256']!=grant['preserve_execution_plan']['sha256']
+            or entry['plan_blob']!=grant['preserve_execution_plan']['blob']
+            or entry['authorization_blob']!=blob or entry['argv']!=argv
+            or entry['definition']!=_compiled_retry_definition(root,original,unit_id,argv,grant=grant)
+            or effective_plan(journal)[unit_id]!=entry['definition']):
+        raise PlanError('durable checked command task/plan/unit/grant/scope mismatch')
+    return True
+
+
+def _retry_lineage_ancestor(root, tip, publication, lock):
+    """Raw immutable parents retain exact reachability through shallow boundaries."""
+    visited=set()
+    while tip!=publication:
+        if tip in visited or tip==lock:raise PlanError('retry batch lineage publication is not an ancestor')
+        visited.add(tip);_exact_object(root,tip,'CENTRAL/CODEX_JOB_STATE.md')
+        parents=re.findall(r'^parent ([0-9a-f]{40})$',_git(root,'cat-file','-p',tip),re.M)
+        if len(parents)!=1:raise PlanError('retry batch lineage publication is not an ancestor')
+        tip=parents[0]
+
+
+def _retry_batch_lineage(root, plan, grant, grant_blob, publication, pointer, checkpoint):
+    """Only the published V2 two-owner checkpoint may precede this batch repair."""
+    from tools.job_controller import _decision_json
+    from tools.job_authority import load_effective_authority
+    import tempfile
+    root=Path(root);b=plan['binding'];base=b['base_commit']
+    path='DATA/Download/'+b['task_id']+'/command-binding-checkpoint-lineage-v2-authorization.json'
+    def at(c,p):return _decision_json(_exact_object(root,c,p))
+    def parents(c,object_path='CENTRAL/ACTIVE_JOB_CONTRACT.json'):
+        _exact_object(root,c,object_path)
+        return re.findall(r'^parent ([0-9a-f]{40})$',_git(root,'cat-file','-p',c),re.M)
+    def paths(a,c,object_path='CENTRAL/ACTIVE_JOB_CONTRACT.json'):
+        for commit in (a,c):_exact_object(root,commit,object_path)
+        return set(_git(root,'diff','--name-only',a,c).splitlines())
+    g=at(publication,path);blob=_git(root,'rev-parse',publication+':'+path)
+    permit=g.get('one_time_bounded_repair',{});pin=g.get('current_plan',{})
+    if (g.get('schema_version')!=1 or g.get('kind')!='USER_EXPLICIT_SAME_LOCK_SUCCESSOR_REPAIR_AUTHORIZATION'
+            or not g.get('authorization_id') or g.get('user_authority',{}).get('source')!='DIRECT_USER_MESSAGE'
+            or not g['user_authority'].get('original_user_message') or permit.get('authorized') is not True
+            or type(permit.get('max_consumptions')) is not int or permit['max_consumptions']!=1
+            or g.get('consumption')!={'count':0}
+            or any(g.get(k) is not True for k in ('no_new_top_level_task','no_second_preflight','no_retry_budget_reset'))):
+        raise PlanError('retry lineage exact unconsumed V2 authority missing')
+    for k,key in [('task_id','task_id'),('input_blob','input_blob'),('base_commit','base_commit'),
+                  ('executor_thread_id','executor_thread_id'),('execution_checkout','execution_checkout'),('target_repo','target_repo')]:
+        if g.get(k)!=b[key]:raise PlanError('retry lineage foreign identity: '+k)
+    if g.get('original_lock_commit')!=grant['original_lock_commit'] or g.get('observed_main_head')!=base:
+        raise PlanError('retry lineage original base/lock mismatch')
+    if (set(pin)!={'path','publication_commit','version','blob','sha256'} or pin.get('version')!=1
+            or {k:pin[k] for k in ('path','version','blob','sha256')}!=grant['preserve_execution_plan']
+            or at(pin['publication_commit'],pin['path'])!=plan
+            or _git(root,'rev-parse',pin['publication_commit']+':'+pin['path'])!=pin['blob']):
+        raise PlanError('retry lineage frozen plan mismatch')
+    command=g.get('predecessor_command_grant',{});old=g.get('predecessor_lineage_grant',{})
+    for predecessor in (command,old):at(predecessor.get('publication_commit'),predecessor.get('path'))
+    state=skill_router._parse_metadata(_exact_object(root,publication,'CENTRAL/CODEX_JOB_STATE.md'))
+    pending=g.get('pending_dispatch_head');prior=skill_router._parse_metadata(_exact_object(root,pending,'CENTRAL/CODEX_JOB_STATE.md'))
+    if (parents(publication,'CENTRAL/CODEX_JOB_STATE.md')!=[pending]
+            or paths(pending,publication,'CENTRAL/CODEX_JOB_STATE.md')!={path}
+            or state!=prior or state.get('status')!='RUNNING' or state.get('executor_status')!='PENDING'
+            or _git(root,'rev-parse',publication+':CENTRAL/CODEX_INPUT.md')!=b['input_blob']
+            or state.get('execution_plan_blob')!=pin['blob'] or state.get('running_main_base')!=base
+            or state.get('task_id')!=b['task_id'] or state.get('executor_thread_id')!=b['executor_thread_id']
+            or command.get('must_remain_unconsumed') is not True or old.get('must_remain_unconsumed') is not True
+            or command.get('authorization_id')!=grant['authorization_id'] or command.get('blob')!=grant_blob
+            or state.get('retry_journal_append_grant')!=command.get('path')
+            or state.get('retry_journal_append_grant_consumed')!='false'
+            or _git(root,'rev-parse',command.get('publication_commit','')+':'+command.get('path',''))!=grant_blob
+            or _git(root,'rev-parse',publication+':'+command['path'])!=grant_blob
+            or state.get('command_binding_lineage_grant')!=old.get('path')
+            or state.get('command_binding_lineage_grant_consumed')!='false'
+            or _git(root,'rev-parse',old.get('publication_commit','')+':'+old.get('path',''))!=old.get('blob')
+            or _git(root,'rev-parse',publication+':'+old['path'])!=old['blob']):
+        raise PlanError('retry lineage publication or predecessor mismatch')
+    pc=permit.get('pointer_checkpoint',{});rc=permit.get('repair_checkpoint',{})
+    owners={'CENTRAL/ACTIVE_JOB_CONTRACT.json','CENTRAL/MAINLINE_AUTHORIZATION.json'}
+    if (pc.get('required_parent')!=base or len(pc.get('allowed_main_paths',[]))!=2 or set(pc['allowed_main_paths'])!=owners
+            or pc.get('require_running_checkpoint_verifier_pass') is not True
+            or pc.get('require_effective_authority_verifier_pass') is not True or pc.get('require_lifecycle_tests_pass')!=15
+            or rc.get('required_parent')!='VERIFIED_TWO_FILE_POINTER_CHECKPOINT'
+            or len(rc.get('allowed_main_paths',[]))!=4 or set(rc['allowed_main_paths'])!=RETRY_APPEND_PATHS
+            or rc.get('preserve_before_source_from')!=base
+            or parents(pointer)!=[base] or paths(base,pointer)!=owners
+            or parents(checkpoint)!=[pointer] or paths(pointer,checkpoint)!=RETRY_APPEND_PATHS):
+        raise PlanError('retry lineage exact two-file/four-file checkpoint mismatch')
+    before=at(base,'CENTRAL/MAINLINE_AUTHORIZATION.json');after=at(pointer,'CENTRAL/MAINLINE_AUTHORIZATION.json')
+    expected_delta={'active_task_id':{'before':None,'after':b['task_id']},
+                    'active_task_status':{'before':'BLOCKED','after':'RUNNING'},'all_other_fields':'BYTE_SEMANTICALLY_UNCHANGED'}
+    if (pc.get('mainline_authorization_exact_delta')!=expected_delta
+            or any(before.get(k)!=v['before'] or after.get(k)!=v['after'] for k,v in expected_delta.items() if k!='all_other_fields')
+            or {k:v for k,v in before.items() if k not in ('active_task_id','active_task_status')}
+                !={k:v for k,v in after.items() if k not in ('active_task_id','active_task_status')}):
+        raise PlanError('retry lineage authorization changed outside exact two fields')
+    old_pointer=at(base,'CENTRAL/ACTIVE_JOB_CONTRACT.json');p=at(pointer,'CENTRAL/ACTIVE_JOB_CONTRACT.json');m=p.get('current_task',{})
+    if ({k:v for k,v in old_pointer.items() if k not in ('status','task_id','current_task','base_commit')}
+            !={k:v for k,v in p.items() if k not in ('status','task_id','current_task','base_commit')}
+            or p.get('status')!='ACTIVE' or p.get('task_id')!=b['task_id'] or p.get('base_commit')!=base
+            or m.get('status')!='RUNNING' or m.get('task_id')!=b['task_id'] or m.get('input_blob')!=b['input_blob']
+            or m.get('dispatch_lock_commit')!=grant['original_lock_commit'] or m.get('executor_thread_id')!=b['executor_thread_id']
+            or m.get('execution_plan_blob')!=pin['blob'] or m.get('execution_plan_sha256')!=pin['sha256']):
+        raise PlanError('retry lineage canonical task pointer mismatch')
+    if skill_router.verify_running_checkpoint(root,p).get('status')!='PASS':raise PlanError('retry lineage running verifier failed')
+    with tempfile.TemporaryDirectory(prefix='tw-stock-exact-authority-') as temporary:
+        owner_root=Path(temporary);(owner_root/'CENTRAL').mkdir()
+        for relative in ('CENTRAL/SPEC.md','CENTRAL/ROADMAP.md',*sorted(owners)):
+            (owner_root/relative).write_text(_exact_object(root,pointer,relative),encoding='utf8')
+        try:load_effective_authority(owner_root)
+        except ValueError as error:raise PlanError('retry lineage effective authority: '+str(error)) from error
+    for relative in RETRY_APPEND_PATHS:
+        if _git(root,'rev-parse',base+':'+relative)!=_git(root,'rev-parse',pointer+':'+relative):
+            raise PlanError('retry lineage pointer altered repair source')
+    return {'publication_commit':publication,'grant_path':path,'original_authorization_blob':blob,
+            'pointer_checkpoint':pointer,'authorization_id':g['authorization_id']}
 
 
 def _retry_append_repair(root, plan, proof, *, successor_replacements=None, successor_base=None):
@@ -1480,7 +1676,103 @@ def _retry_append_repair(root, plan, proof, *, successor_replacements=None, succ
             if _git(root,'rev-parse',publication + ':' + value) != _git(root,'rev-parse',commit + ':' + value):
                 raise PlanError('retry append prior consumed grant rewritten')
     before = decode(state.get('retry_accounting_b64'));after = decode(consumed_state.get('retry_accounting_b64'))
-    if (not before or not after or after['binding'] != before['binding'] or after['plan'] != before['plan']
+    batch = 'command_bindings' in grant
+    if batch:
+        verify_plan(plan)
+        if plan['plan_sha256']!=original_plan['plan_sha256']:
+            raise PlanError('retry batch actual frozen plan changed')
+        head=_git(root,'rev-parse','origin/gpt-dispatch');seen=set()
+        while head!=commit:
+            if head==grant['original_lock_commit'] or head in seen:
+                raise PlanError('retry batch consumption is not durable')
+            seen.add(head);_exact_object(root,head,'CENTRAL/CODEX_JOB_STATE.md')
+            parents=re.findall(r'^parent ([0-9a-f]{40})$',_git(root,'cat-file','-p',head),re.M)
+            if len(parents)!=1:raise PlanError('retry batch consumption is not durable')
+            head=parents[0]
+        if not after or not after['events']: raise PlanError('retry batch consumption journal missing')
+        event=after['events'][-1]
+        entries=event.get('bindings',[])
+        if (event.get('kind')!='REGISTER_WORK_UNITS' or len(entries)!=2
+                or {e.get('unit') for e in entries}!={'R5_HELD_COST','R5_HELD_REMOVAL'}
+                or event.get('mode')!=('APPEND' if before else 'INITIALIZE')
+                or event.get('grant_publication_commit')!=publication
+                or (before and (after['binding']!=before['binding'] or after['plan']!=before['plan']
+                    or after['automatic_retries']!=before['automatic_retries'] or after['events'][:-1]!=before['events']))
+                or (not before and len(after['events'])!=1)
+                or record.get('retry_journal_before_sha256')!=retry_digest(before)
+                or record.get('retry_journal_registered_sha256')!=retry_digest(after)
+                or record.get('registered_units')!=[e['unit'] for e in entries]
+                or record.get('command_bindings')!=[{'unit_id':e['unit'],'argv':e['argv']} for e in entries]
+                or record.get('execution_plan_blob')!=grant['preserve_execution_plan']['blob']
+                or record.get('execution_plan_sha256')!=original_plan['plan_sha256']):
+            raise PlanError('retry batch original journal/counters or plan changed')
+        parent=record.get('expected_dispatch_head')
+        parent_state=skill_router._parse_metadata(_exact_object(root,parent,'CENTRAL/CODEX_JOB_STATE.md'))
+        allowed={'retry_accounting_b64','retry_journal_append_grant_blob','retry_journal_append_grant_consumed',
+                 'retry_journal_append_grant_publication_commit'}
+        control_paths={'CENTRAL/CODEX_JOB_STATE.md',path}
+        lineage=record.get('checkpoint_lineage')
+        if lineage:
+            expected=_retry_batch_lineage(root,original_plan,grant,blob,lineage.get('publication_commit'),
+                lineage.get('pointer_checkpoint'),record.get('main_checkpoint'))
+            pointer_ci=lineage.get('exact_pointer_ci',{})
+            if (lineage!={**expected,'exact_pointer_ci':pointer_ci} or pointer_ci.get('status')!='PASS'
+                    or pointer_ci.get('sha')!=expected['pointer_checkpoint'] or type(pointer_ci.get('run_id')) is not int):
+                raise PlanError('retry batch pointer exact-main CI receipt missing')
+            lineage_path=expected['grant_path'];lineage_receipt=json.loads(_exact_object(root,commit,lineage_path))
+            lineage_original=json.loads(_exact_object(root,expected['publication_commit'],lineage_path))
+            predecessor=lineage_original['predecessor_lineage_grant']
+            lineage_blob=_git(root,'rev-parse',commit+':'+lineage_path)
+            updates={'command_binding_lineage_v2_grant':lineage_path,'command_binding_lineage_v2_grant_blob':lineage_blob,
+                'command_binding_lineage_v2_grant_consumed':'true',
+                'command_binding_lineage_v2_grant_publication_commit':expected['publication_commit'],
+                'command_binding_lineage_v2_authorization_id':expected['authorization_id']}
+            if ({k:v for k,v in lineage_receipt.items() if k!='consumption'}
+                    !={k:v for k,v in lineage_original.items() if k!='consumption'}
+                    or lineage_receipt.get('consumption')!={'count':1,**lineage,'main_checkpoint':record['main_checkpoint'],
+                        'expected_dispatch_head':parent,'exact_main_ci':record.get('exact_main_ci')}
+                    or any(consumed_state.get(k)!=v for k,v in updates.items())
+                    or parent_state.get('command_binding_lineage_grant')!=predecessor['path']
+                    or parent_state.get('command_binding_lineage_grant_consumed')!='false'
+                    or parent_state.get('command_binding_lineage_grant_blob')!=predecessor['blob']
+                    or _git(root,'rev-parse',parent+':'+predecessor['path'])!=predecessor['blob']
+                    or _git(root,'rev-parse',parent+':'+lineage_path)!=expected['original_authorization_blob']):
+                raise PlanError('retry batch atomic lineage consumption mismatch')
+            allowed.update(updates);control_paths.add(lineage_path)
+            _retry_lineage_ancestor(root,parent,expected['publication_commit'],grant['original_lock_commit'])
+        if (re.findall(r'^parent ([0-9a-f]{40})$',_git(root,'cat-file','-p',commit),re.M)!=[parent]
+                or decode(parent_state.get('retry_accounting_b64'))!=before
+                or parent_state.get('retry_journal_append_grant_consumed')!='false'
+                or {k:v for k,v in parent_state.items() if k not in allowed}!={k:v for k,v in consumed_state.items() if k not in allowed}
+                or set(_git(root,'diff','--name-only',parent,commit).splitlines())!=control_paths
+                or _git(root,'rev-parse',parent+':'+path)!=blob):
+            raise PlanError('retry batch consumption parent/control scope changed')
+        for entry in entries:
+            if (entry.get('publication_commit') is not None): raise PlanError('unexpected nested batch publication')
+        registered_state=skill_router._parse_metadata(_exact_object(root,event['publication_commit'],'CENTRAL/CODEX_JOB_STATE.md'))
+        registered_plan=json.loads(_exact_object(root,event['publication_commit'],registered_state['execution_plan_path']))
+        if (registered_plan!=original_plan or registered_state['execution_plan_blob']!=grant['preserve_execution_plan']['blob']):
+            raise PlanError('retry batch frozen registration plan changed')
+        binding={'task_id':plan['binding']['task_id'],'input_blob':plan['binding']['input_blob'],
+                 'base':plan['binding']['base_commit'],'ingress_blob':_git(root,'rev-parse',event['publication_commit']+':'+state['ingress'])}
+        if after['binding']!=binding or after['automatic_retries']!=runtime_levels.routing_settings(root)['contract']['retry_accounting']['automatic_retries']:
+            raise PlanError('retry batch immutable binding or ceiling changed')
+        definitions={}
+        for entry in entries:
+            uid=entry['unit'];definition=_compiled_retry_definition(root,registered_plan,uid,entry['argv'],grant=grant)
+            expected={'unit':uid,'argv':entry['argv'],'definition':definition,'binding':binding,
+                'plan_blob':registered_state['execution_plan_blob'],'plan_sha256':registered_plan['plan_sha256'],
+                'unit_sha256':digest(registered_plan['units_by_id'][uid]),'authorization_blob':blob,
+                'original_lock_commit':grant['original_lock_commit']}
+            if entry!=expected: raise PlanError('retry batch exact checked definition mismatch')
+            definitions[uid]=definition
+        if not before and after['plan']!=definitions: raise PlanError('retry batch initial plan has foreign units')
+        if before:
+            from tools.retry_guard import effective_plan,initialize
+            previous=effective_plan(before)
+            if set(previous)&set(definitions): raise PlanError('retry batch duplicate unit budget')
+            initialize(binding,{**previous,**definitions},after['automatic_retries'])
+    elif (not before or not after or after['binding'] != before['binding'] or after['plan'] != before['plan']
             or after['automatic_retries'] != before['automatic_retries']
             or after['events'][:-1] != before['events'] or len(after['events']) != len(before['events']) + 1
             or after['events'][-1].get('kind') != 'REGISTER_WORK_UNIT'
@@ -1488,11 +1780,12 @@ def _retry_append_repair(root, plan, proof, *, successor_replacements=None, succ
             or record.get('retry_journal_registered_sha256') != retry_digest(after)
             or record.get('registered_unit') != after['events'][-1]['unit']):
         raise PlanError('retry append original journal/counters changed')
-    event = after['events'][-1]
-    registered_state = skill_router._parse_metadata(_exact_object(root,event.get('publication_commit'),'CENTRAL/CODEX_JOB_STATE.md'))
-    registered_plan = json.loads(_exact_object(root,event['publication_commit'],registered_state['execution_plan_path']))
-    verify_plan(registered_plan)
-    if (registered_plan['binding'] != plan['binding']
+    if not batch:
+        event = after['events'][-1]
+        registered_state = skill_router._parse_metadata(_exact_object(root,event.get('publication_commit'),'CENTRAL/CODEX_JOB_STATE.md'))
+        registered_plan = json.loads(_exact_object(root,event['publication_commit'],registered_state['execution_plan_path']))
+        verify_plan(registered_plan)
+    if not batch and (registered_plan['binding'] != plan['binding']
             or any(registered_plan[k] != original_plan[k] for k in ('goal','priorities','authority_envelope',
                 'hard_boundaries','reserved_decisions','dynamic_branches','terminal_plan'))
             or event.get('grant_publication_commit') != publication
@@ -1506,6 +1799,7 @@ def _retry_append_repair(root, plan, proof, *, successor_replacements=None, succ
             or any(plan['ledger']['units'].get(k) != v for k,v in original_plan['ledger']['units'].items() if v.get('state') == 'DONE')):
         raise PlanError('retry append original execution receipts changed')
     checkpoint = record.get('main_checkpoint');observed = grant['observed_main_head']
+    if batch and record.get('checkpoint_lineage'):observed=record['checkpoint_lineage']['pointer_checkpoint']
     _exact_object(root,checkpoint,'tools/retry_guard.py')
     parents = re.findall(r'^parent ([0-9a-f]{40})$',_git(root,'cat-file','-p',checkpoint),re.M)
     if parents != [observed]: raise PlanError('retry append main checkpoint parent mismatch')
@@ -1522,7 +1816,11 @@ def _retry_append_repair(root, plan, proof, *, successor_replacements=None, succ
             expected = successor_replacements[relative]
         if _git(root,'hash-object','--path=' + relative,relative) != expected:
             raise PlanError('retry append protected bytes drift: ' + relative)
-    return replacements, observed, RETRY_APPEND_PATHS
+    if batch:
+        ci=record.get('exact_main_ci',{})
+        if (ci.get('status')!='PASS' or ci.get('sha')!=checkpoint or type(ci.get('run_id')) is not int):
+            raise PlanError('retry batch exact-main CI receipt missing')
+    return replacements, grant['observed_main_head'] if batch else observed, RETRY_APPEND_PATHS
 
 
 TERMINAL_REFERENCE_PATHS = {'tools/execution_planner.py', 'tools/skill_router.py',
@@ -2727,6 +3025,9 @@ def _bounded_repair_scope(root, plan, proof, *, text_bindings=None, _verified_su
     bootstrap = _first_bounded_repair_bootstrap(root, plan, proof)
     publication = proof.get('bounded_repair_grant_publication_commit')
     if not publication:
+        if proof.get('retry_journal_append_grant_publication_commit'):
+            _,_,retry_paths=_retry_append_repair(root,plan,proof)
+            return bootstrap.get('paths',set()) | retry_paths
         if any(k.startswith('w14_f3_terminal_unit_projection_') for k in proof):
             raise PlanError('terminal unit projection prior bounded repair proof missing')
         for relative,blob in bootstrap.get('sources', {}).items():

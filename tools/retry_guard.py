@@ -92,7 +92,43 @@ def effective_plan(ledger):
             name=event['unit']
             if name in result:raise RetryError('duplicate registered unit')
             result[name]=copy.deepcopy(event['definition'])
+        elif event['kind']=='REGISTER_WORK_UNITS':
+            for item in event['bindings']:
+                name=item['unit']
+                if event['mode']=='INITIALIZE':
+                    if result.get(name)!=item['definition']:raise RetryError('initial batch definition drift')
+                else:
+                    if name in result:raise RetryError('duplicate batch registered unit')
+                    result[name]=copy.deepcopy(item['definition'])
     return result
+
+
+def register_work_units(ledger,publication,grant_publication,commands,repo):
+    """One checked append binds both frozen replay commands, or binds neither."""
+    from tools.execution_planner import checked_retry_registration
+    if set(commands)!={'R5_HELD_COST','R5_HELD_REMOVAL'}:
+        raise RetryError('exact two frozen replay commands required')
+    existing=effective_plan(ledger) if ledger else {};items=[]
+    for unit,argv in commands.items():
+        if unit in existing:raise RetryError('duplicate batch registered unit')
+        proof=checked_retry_registration(repo,ledger,unit,publication,grant_publication,argv)
+        definition=proof['definition']
+        for row in {**existing,**{i['unit']:i['definition'] for i in items}}.values():
+            if (normalize(row['goal'])==normalize(definition['goal'])
+                    or _scope_identity(row['scope_paths'])==_scope_identity(definition['scope_paths'])
+                    or any(p.get('argv')==q.get('argv') for p in row['paths'].values()
+                           for q in definition['paths'].values() if p.get('argv'))):
+                raise RetryError('batch cannot launder an existing work budget')
+        items.append({'unit':unit,'argv':list(argv),**copy.deepcopy(proof)})
+    if any(i['binding']!=items[0]['binding'] for i in items) or (ledger and ledger['binding']!=items[0]['binding']):
+        raise RetryError('batch journal binding mismatch')
+    definitions={i['unit']:i['definition'] for i in items}
+    if ledger:
+        initialize(ledger['binding'],{**existing,**definitions},ledger['automatic_retries'])
+        result=copy.deepcopy(ledger)
+    else: result=initialize(items[0]['binding'],definitions,routing_settings(repo)['contract']['retry_accounting']['automatic_retries'])
+    return _append(result,{'kind':'REGISTER_WORK_UNITS','mode':'APPEND' if ledger else 'INITIALIZE',
+        'publication_commit':publication,'grant_publication_commit':grant_publication,'bindings':items})
 
 
 def register_work_unit(ledger,unit,publication,grant_publication,argv,repo):
@@ -126,7 +162,7 @@ def identity(ledger,unit,root,path):
 def inspect(ledger,unit,root,path):
     unit,root,path=identity(ledger,unit,root,path);generation='initial';attempts=[];pending=None
     for event in ledger['events']:
-        if event['kind']=='REGISTER_WORK_UNIT':continue
+        if event['kind'] in {'REGISTER_WORK_UNIT','REGISTER_WORK_UNITS'}:continue
         if (event['unit'],event['root'])!=(unit,root):continue
         if event['kind']=='CAUSAL_INPUT_CHANGED':
             generation=digest(event);attempts=[];pending=None
@@ -259,7 +295,12 @@ def validate_transition(before,after,repo,ingress_text=''):
     if after['automatic_retries']!=routing_settings(repo)['contract']['retry_accounting']['automatic_retries']:
         raise RetryError('retry ceiling differs from checked policy')
     if before is None:
-        expected=initialize(after['binding'],after['plan'],after['automatic_retries'])
+        if after['events']:
+            event=after['events'][0]
+            if len(after['events'])!=1 or event['kind']!='REGISTER_WORK_UNITS':raise RetryError('invalid initial checked batch')
+            expected=register_work_units(None,event['publication_commit'],event['grant_publication_commit'],
+                {i['unit']:i['argv'] for i in event['bindings']},repo)
+        else:expected=initialize(after['binding'],after['plan'],after['automatic_retries'])
         for unit in after['plan'].values():
             for root in unit['roots'].values():
                 for path,fact in root.get('causal_inputs',{}).items():
@@ -270,8 +311,11 @@ def validate_transition(before,after,repo,ingress_text=''):
         if after['events'][:-1]!=before['events'] or len(after['events'])!=len(before['events'])+1:
             raise RetryError('one immutable journal append required')
         event=after['events'][-1]
-        args=[event['unit'],event.get('root'),event.get('path')]
-        if event['kind']=='REGISTER_WORK_UNIT':
+        args=[event.get('unit'),event.get('root'),event.get('path')]
+        if event['kind']=='REGISTER_WORK_UNITS':
+            expected=register_work_units(before,event['publication_commit'],event['grant_publication_commit'],
+                {i['unit']:i['argv'] for i in event['bindings']},repo)
+        elif event['kind']=='REGISTER_WORK_UNIT':
             expected=register_work_unit(before,event['unit'],event['publication_commit'],
                 event['grant_publication_commit'],event['argv'],repo)
         elif event['kind']=='RESERVE':
@@ -331,6 +375,105 @@ class RemoteRetryStore:
         subprocess.run(cmd,cwd=self.repo,check=True,capture_output=True,text=True,encoding='utf8',errors='replace')
         if self.read()!=after:raise RetryError('retry publication unconfirmed; no execution')
         return after
+
+    def register_batch(self,publication,grant_publication,commands,checkpoint,*,lineage_publication=None):
+        """Consume the existing two-command capability and journal in one Git CAS."""
+        from tools import execution_planner as ep, skill_router, remote_governance_verification as ci
+        import tempfile
+        before=self.read();parent=self.head
+        state=skill_router._parse_metadata(self.git('show',parent+':CENTRAL/CODEX_JOB_STATE.md'))
+        plan=json.loads(self.git('cat-file','blob',state['execution_plan_blob']))
+        grant,blob,grant_state,original=ep._retry_append_authority(self.repo,plan['binding'],grant_publication)
+        if before!=decode(grant_state.get('retry_accounting_b64')):
+            raise RetryError('batch original journal changed; no retry budget reset')
+        if (state.get('retry_journal_append_grant_consumed')!='false'
+                or state['execution_plan_blob']!=grant['preserve_execution_plan']['blob']
+                or state.get('retry_journal_append_grant')!=grant_state['retry_journal_append_grant']):
+            raise RetryError('batch requires the original unconsumed capability and plan')
+        self.git('fetch','origin','main')
+        parents=re.findall(r'^parent ([0-9a-f]{40})$',self.git('cat-file','-p',checkpoint),re.M)
+        lineage=None;source_parent=grant['observed_main_head']
+        if lineage_publication:
+            if len(parents)!=1:raise RetryError('batch repair checkpoint is not a direct child')
+            source_parent=parents[0]
+            lineage=ep._retry_batch_lineage(self.repo,original,grant,blob,lineage_publication,source_parent,checkpoint)
+            ep._retry_lineage_ancestor(self.repo,parent,lineage_publication,grant['original_lock_commit'])
+            if self.git('rev-parse',parent+':'+lineage['grant_path'])!=lineage['original_authorization_blob']:
+                raise RetryError('batch lineage already consumed or changed')
+            predecessor=json.loads(self.git('show',lineage_publication+':'+lineage['grant_path']))['predecessor_lineage_grant']
+            if (state.get('command_binding_lineage_grant')!=predecessor['path']
+                    or state.get('command_binding_lineage_grant_blob')!=predecessor['blob']
+                    or state.get('command_binding_lineage_grant_consumed')!='false'
+                    or self.git('rev-parse',parent+':'+predecessor['path'])!=predecessor['blob']):
+                raise RetryError('batch superseded V1 lineage changed or consumed')
+            pointer_ci=ci.classify_runs(ci.fetch_runs(ci.remote_repo(''),'governance.yml',source_parent),source_parent,'main')
+            if pointer_ci['status']!='PASS':raise RetryError('batch pointer exact-main CI is not successful: '+pointer_ci['reason'])
+            lineage['exact_pointer_ci']={'status':'PASS','sha':source_parent,'run_id':pointer_ci['run_id']}
+        if (self.git('rev-parse','origin/main')!=checkpoint or parents!=[source_parent]
+                or set(self.git('diff','--name-only',source_parent,checkpoint).splitlines())!=ep.RETRY_APPEND_PATHS):
+            raise RetryError('batch requires exact four-file main checkpoint')
+        for path in ep.RETRY_APPEND_PATHS:
+            if self.git('hash-object','--path='+path,path)!=self.git('rev-parse',checkpoint+':'+path):
+                raise RetryError('batch repair source differs from checkpoint')
+        verdict=ci.classify_runs(ci.fetch_runs(ci.remote_repo(''),'governance.yml',checkpoint),checkpoint,'main')
+        if verdict['status']!='PASS':raise RetryError('batch exact-main CI is not successful: '+verdict['reason'])
+        after=register_work_units(before,publication,grant_publication,commands,self.repo)
+        validate_transition(before,after,self.repo,self.ingress_text)
+        record={'count':1,'original_authorization_blob':blob,'main_checkpoint':checkpoint,
+            'changed_main_paths':sorted(ep.RETRY_APPEND_PATHS),'expected_dispatch_head':parent,
+            'retry_journal_before_sha256':digest(before),'retry_journal_registered_sha256':digest(after),
+            'registered_units':list(commands),'command_bindings':[{'unit_id':u,'argv':a} for u,a in commands.items()],
+            'execution_plan_blob':state['execution_plan_blob'],'execution_plan_sha256':plan['plan_sha256'],
+            'exact_main_ci':{'status':'PASS','sha':checkpoint,'run_id':verdict['run_id']}}
+        if lineage:record['checkpoint_lineage']=lineage
+        work=Path(tempfile.mkdtemp(prefix='tw-stock-retry-batch-'))
+        self.git('worktree','add','--detach',str(work),parent)
+        def work_git(*args):
+            return subprocess.check_output(['git','-C',str(work),*args],text=True,encoding='utf8',stderr=subprocess.PIPE).strip()
+        try:
+            path=state['retry_journal_append_grant'];receipt={**copy.deepcopy(grant),'consumption':record}
+            (work/path).write_text(json.dumps(receipt,indent=2,ensure_ascii=False)+'\n',encoding='utf8')
+            work_git('add','--',path);receipt_blob=work_git('rev-parse',':'+path)
+            updates={'retry_accounting_b64':encode(after),'retry_journal_append_grant_blob':receipt_blob,
+                     'retry_journal_append_grant_consumed':'true','retry_journal_append_grant_publication_commit':grant_publication}
+            changed_paths={path,'CENTRAL/CODEX_JOB_STATE.md'}
+            if lineage:
+                lineage_path=lineage['grant_path'];lineage_grant=json.loads((work/lineage_path).read_text(encoding='utf8'))
+                lineage_grant['consumption']={'count':1,**lineage,'main_checkpoint':checkpoint,
+                    'expected_dispatch_head':parent,'exact_main_ci':record['exact_main_ci']}
+                (work/lineage_path).write_text(json.dumps(lineage_grant,indent=2,ensure_ascii=False)+'\n',encoding='utf8')
+                work_git('add','--',lineage_path);lineage_blob=work_git('rev-parse',':'+lineage_path)
+                updates.update(command_binding_lineage_v2_grant=lineage_path,command_binding_lineage_v2_grant_blob=lineage_blob,
+                    command_binding_lineage_v2_grant_consumed='true',command_binding_lineage_v2_grant_publication_commit=lineage_publication,
+                    command_binding_lineage_v2_authorization_id=lineage['authorization_id'])
+                changed_paths.add(lineage_path)
+            lines=(work/'CENTRAL/CODEX_JOB_STATE.md').read_text(encoding='utf8').splitlines()
+            lines=[line for line in lines if line.split(':',1)[0] not in updates]
+            (work/'CENTRAL/CODEX_JOB_STATE.md').write_text('\n'.join(lines+[k+': '+v for k,v in updates.items()])+'\n',encoding='utf8')
+            work_git('add','--','CENTRAL/CODEX_JOB_STATE.md');work_git('commit','-m','consume exact two-command retry capability')
+            head=work_git('rev-parse','HEAD')
+            if (work_git('rev-parse',head+'^')!=parent
+                    or set(work_git('diff','--name-only',parent,head).splitlines())!=changed_paths):
+                raise RetryError('batch publication scope or parent changed')
+            if self.read()!=before or self.head!=parent or self.git('rev-parse','origin/main')!=checkpoint:
+                raise RetryError('batch remote ownership/journal moved before publication')
+            publisher=self.repo/'tools/.runtime/codex/retry_batch_push.ps1'
+            publisher.write_text('param([string]$RepoRoot,[string]$Work,[string]$NewHead,[string]$OldHead)\n'
+                '. (Join-Path $RepoRoot "tools/exact_git_push.ps1")\n'
+                'Invoke-ExactGitPush $Work $NewHead $OldHead "refs/heads/gpt-dispatch"\n',encoding='utf8')
+            subprocess.run(['powershell','-NoProfile','-ExecutionPolicy','Bypass','-File',str(publisher),'-RepoRoot',str(self.repo),
+                '-Work',str(work),'-NewHead',head,'-OldHead',parent],cwd=self.repo,check=True,
+                capture_output=True,text=True,encoding='utf8',errors='replace')
+            if self.read()!=after or self.head!=head:raise RetryError('batch durable publication unconfirmed')
+            proof={'dispatch_lock_commit':grant['original_lock_commit'],
+                'retry_journal_append_grant_publication_commit':grant_publication,
+                'retry_journal_append_original_authorization_blob':blob,
+                'retry_journal_append_authorization_id':grant['authorization_id'],
+                'retry_journal_append_grant_blob':receipt_blob,'retry_journal_append_consumption_commit':head}
+            ep._retry_append_repair(self.repo,plan,proof)
+            return {'journal':after,'proof':proof,'worktree':str(work),'exact_main_ci':record['exact_main_ci']}
+        except Exception as exc:
+            raise RetryError('batch publication failed; preserve owned recovery worktree '+str(work)+': '+str(exc)) from exc
 
 
 if __name__=='__main__':

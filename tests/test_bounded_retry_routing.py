@@ -14,6 +14,125 @@ ROOT=Path(__file__).resolve().parents[1]
 BINDING={'task_id':'FIXTURE','input_blob':'a'*40,'base':'b'*40,'ingress_blob':'c'*40}
 
 
+class AtomicFixedReplayRegistrationTests(unittest.TestCase):
+    def setUp(self):
+        from tools import retry_guard
+        self.retry=retry_guard
+        self.commands={'R5_HELD_COST':['python','cost'], 'R5_HELD_REMOVAL':['python','removal']}
+        self.proofs={u:{'definition':{'goal':'Execute '+u,'scope_paths':[u+'.json'],
+            'roots':{'SOURCE_BOUND_RESEARCH_PROTOCOL':{'cause':'Fixed '+u}},
+            'paths':{'CANONICAL_SOURCE_BOUND_ENGINE':{'mechanism':'Fixed '+u,'assumption':'Frozen '+u,
+                'disposition':'AUTHORIZED_ACTIONABLE','unblock':'Lawful causal repair','argv':argv}}},
+            'binding':BINDING,'plan_blob':'d'*40,'plan_sha256':'e'*64,'unit_sha256':u,
+            'authorization_blob':'f'*40,'original_lock_commit':'1'*40}
+            for u,argv in self.commands.items()}
+
+    def register(self,before=None):
+        fn=getattr(self.retry,'register_work_units',None)
+        if fn is None:self.fail('atomic checked replay registration is unavailable')
+        def proof(repo,ledger,unit,*args):return copy.deepcopy(self.proofs[unit])
+        with patch('tools.execution_planner.checked_retry_registration',side_effect=proof):
+            return fn(before,'2'*40,'3'*40,self.commands,ROOT)
+
+    def test_absent_journal_binds_both_once_then_enforces_retry_ceiling(self):
+        after=self.register()
+        self.assertEqual({'R5_HELD_COST','R5_HELD_REMOVAL'},set(self.retry.effective_plan(after)))
+        self.assertEqual(1,len(after['events']))
+        with self.assertRaises(RetryError):self.register(after)
+        u='R5_HELD_COST';ledger=after
+        for _ in range(3):ledger=failed(ledger,u,'SOURCE_BOUND_RESEARCH_PROTOCOL','CANONICAL_SOURCE_BOUND_ENGINE')
+        self.assertEqual('EXHAUSTED',inspect(ledger,u,'SOURCE_BOUND_RESEARCH_PROTOCOL','CANONICAL_SOURCE_BOUND_ENGINE')['state'])
+        self.assertEqual('AVAILABLE',inspect(ledger,'R5_HELD_REMOVAL','SOURCE_BOUND_RESEARCH_PROTOCOL','CANONICAL_SOURCE_BOUND_ENGINE')['state'])
+
+    def test_existing_failed_journal_is_preserved_as_exact_prefix(self):
+        before=failed(initialize(BINDING,plan()));after=self.register(before)
+        self.assertEqual(before['plan'],after['plan']);self.assertEqual(before['events'],after['events'][:-1])
+        self.assertEqual(before['automatic_retries'],after['automatic_retries'])
+        self.assertEqual(1,len(inspect(after,'U','R','A')['attempts']))
+
+    def test_second_binding_failure_returns_no_partial_journal(self):
+        before=failed(initialize(BINDING,plan()));saved=copy.deepcopy(before)
+        fn=getattr(self.retry,'register_work_units',None)
+        if fn is None:self.fail('atomic checked replay registration is unavailable')
+        def proof(repo,ledger,unit,*args):
+            if unit=='R5_HELD_REMOVAL':raise ValueError('foreign second binding')
+            return copy.deepcopy(self.proofs[unit])
+        with patch('tools.execution_planner.checked_retry_registration',side_effect=proof),self.assertRaises(ValueError):
+            fn(before,'2'*40,'3'*40,self.commands,ROOT)
+        self.assertEqual(saved,before)
+
+
+class LineageBatchPublicationTests(unittest.TestCase):
+    """V2 consumption uses the existing native exact push against a disposable remote."""
+    def setUp(self):
+        from tests.test_execution_planner import CheckpointLineageV2Tests
+        from tools import retry_guard as rg,execution_planner as ep
+        self.rg=rg;self.ep=ep;self.lineage=CheckpointLineageV2Tests();self.lineage.setUp();f=self.lineage.f;self.f=f
+        f.git('read-tree',self.lineage.publication);f.state['executor_status']='ACTIVE';f.save_state()
+        f.git('add','--','CENTRAL/CODEX_JOB_STATE.md')
+        self.active=f.git('commit-tree',f.git('write-tree'),'-p',self.lineage.publication,'-m','fixture Continue')
+        self.remote_temp=tempfile.TemporaryDirectory();remote=Path(self.remote_temp.name)/'remote.git'
+        subprocess.run(['git','init','--bare',str(remote)],check=True,capture_output=True)
+        f.git('remote','add','origin',str(remote));f.git('push','origin',self.active+':refs/heads/gpt-dispatch',self.lineage.repair+':refs/heads/main')
+        f.save('tools/exact_git_push.ps1',(ROOT/'tools/exact_git_push.ps1').read_text(encoding='utf8'))
+        (f.root/'tools/.runtime/codex').mkdir(parents=True,exist_ok=True)
+        self.store=rg.RemoteRetryStore(f.root,f.plan['binding']['task_id'],f.plan['binding']['input_blob'],f.plan['binding']['executor_thread_id'],f.base)
+        def read():
+            self.store.git('fetch','origin','gpt-dispatch');self.store.head=self.store.git('rev-parse','origin/gpt-dispatch')
+            state=ep.skill_router._parse_metadata(self.store.git('show',self.store.head+':CENTRAL/CODEX_JOB_STATE.md'))
+            self.store.binding=f.journal['binding'];self.store.ingress_text='fixture ingress'
+            return rg.decode(state.get('retry_accounting_b64'))
+        self.store.read=read
+    def tearDown(self):self.lineage.tearDown();self.remote_temp.cleanup()
+    def publish(self,status='PASS'):
+        f=self.f
+        def proof(repo,ledger,unit,*args):
+            entry=next(x for x in f.journal['events'][0]['bindings'] if x['unit']==unit)
+            return {k:v for k,v in entry.items() if k not in ('unit','argv')}
+        def verdict(runs,sha,branch):return {'status':status,'sha':sha,'run_id':123,'reason':'fixture exact CI'}
+        with patch.object(self.ep.skill_router,'verify_running_checkpoint',return_value={'status':'PASS'}),\
+             patch.object(self.ep,'checked_retry_registration',side_effect=proof),\
+             patch('tools.remote_governance_verification.remote_repo',return_value='fixture/repo'),\
+             patch('tools.remote_governance_verification.fetch_runs',return_value=[]),\
+             patch('tools.remote_governance_verification.classify_runs',side_effect=verdict):
+            return self.store.register_batch(self.active,f.publication,f.commands,self.lineage.repair,lineage_publication=self.lineage.publication)
+    def test_both_capabilities_and_commands_publish_in_one_exact_transaction(self):
+        result=self.publish();f=self.f
+        head=f.git('rev-parse','origin/gpt-dispatch');state=self.ep.skill_router._parse_metadata(f.git('show',head+':CENTRAL/CODEX_JOB_STATE.md'))
+        self.assertEqual(self.active,f.git('rev-parse',head+'^'))
+        self.assertEqual({f.path,self.lineage.path,'CENTRAL/CODEX_JOB_STATE.md'},set(f.git('diff','--name-only',self.active,head).splitlines()))
+        self.assertEqual('true',state['command_binding_lineage_v2_grant_consumed']);self.assertEqual('false',state['command_binding_lineage_grant_consumed'])
+        self.assertEqual({'R5_HELD_COST','R5_HELD_REMOVAL'},set(self.rg.effective_plan(result['journal'])))
+    def test_missing_pointer_ci_leaves_both_unconsumed_and_no_journal(self):
+        with self.assertRaisesRegex(RetryError,'pointer exact-main CI'):self.publish('WAIT')
+        self.assertEqual(self.active,self.f.git('rev-parse','origin/gpt-dispatch'));self.assertIsNone(self.store.read())
+    def test_rejected_native_push_preserves_remote_and_retry_budget(self):
+        remote=Path(self.f.git('remote','get-url','origin'))
+        (remote/'hooks/pre-receive').write_text('#!/bin/sh\ncat >/dev/null\nexit 1\n',encoding='utf8',newline='\n')
+        with self.assertRaisesRegex(RetryError,'preserve owned recovery worktree'):self.publish()
+        self.assertEqual(self.active,self.f.git('rev-parse','origin/gpt-dispatch'));self.assertIsNone(self.store.read())
+    def test_current_v1_consumption_or_rewritten_blob_cannot_survive_batch(self):
+        f=self.f;v1=f.state['command_binding_lineage_grant']
+        for changed_blob in (False,True):
+            f.git('read-tree',self.active)
+            state=self.ep.skill_router._parse_metadata(f.git('show',self.active+':CENTRAL/CODEX_JOB_STATE.md'))
+            if changed_blob:
+                f.save_json(v1,{'task_id':'BATCH-FIXTURE','consumption':{'count':0},'foreign':'rewrite'})
+                f.git('add','--',v1);state['command_binding_lineage_grant_blob']=f.git('hash-object','-w',v1)
+            else:state['command_binding_lineage_grant_consumed']='true'
+            f.state=state;f.save_state();f.git('add','--','CENTRAL/CODEX_JOB_STATE.md')
+            parent=f.git('commit-tree',f.git('write-tree'),'-p',self.active,'-m','conflicting V1 fixture')
+            f.git('push','origin',parent+':refs/heads/gpt-dispatch');self.active=parent
+            with self.assertRaisesRegex(RetryError,'superseded V1'):self.publish()
+            self.assertEqual(parent,f.git('rev-parse','origin/gpt-dispatch'));self.assertIsNone(self.store.read())
+    def test_unpublished_sibling_v2_leaves_one_use_capabilities_unconsumed(self):
+        f=self.f
+        self.lineage.publication=f.git('commit-tree',f.git('rev-parse',self.lineage.publication+'^{tree}'),
+            '-p',self.lineage.pending,'-m','unpublished sibling V2 fixture')
+        with self.assertRaisesRegex(self.ep.PlanError,'not an ancestor'):self.publish()
+        self.assertEqual(self.active,f.git('rev-parse','origin/gpt-dispatch'));self.assertIsNone(self.store.read())
+
+
 def plan(alternate=True):
     paths={'A':{'aliases':['same-path wrapper'],'mechanism':'native causal check','assumption':'same source',
         'disposition':'AUTHORIZED_ACTIONABLE','argv':[sys.executable,'-c','print("fixture")'],'unblock':'new causal input'}}
