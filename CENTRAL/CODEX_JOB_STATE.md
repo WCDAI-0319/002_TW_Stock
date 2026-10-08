@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: PENDING
-executor_note: TERMINAL_REVIEW_OVERLAY_SCOPE_INTEGRATION_BLOCKER_V62: exact overlay grant c20ad01bcac28cbad6b47739ec89a000b80be415 verified; actual Jev CREDENTIALS_UNAVAILABLE. Existing Planner recognizes neither overlay consumption nor its two fallback paths; exact scope projection STOP undeclared actual mutation. Need lawful same-lock Planner scope/consumption integration authority; no source/plan/science changes, grant count0, four accepted units and seven PASS receipts preserved. No terminal push, final CI, ACK or retirement.
+executor_status: ACTIVE
+executor_note: USER_APPROVED_TERMINAL_REVIEW_OVERLAY_PLANNER_INTEGRATION; SAME_LOCK_CONTINUE; PRESERVE_42_OF_42; TERMINAL_ONLY; NO_NEW_SCIENCE
 task_id: JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
@@ -61,3 +61,8 @@ terminal_review_overlay_grant_blob: c20ad01bcac28cbad6b47739ec89a000b80be415
 terminal_review_overlay_grant_consumed: false
 terminal_review_overlay_grant_publication_commit: 32e84c90e18d3b29275f0d9e85c529ff97087744
 terminal_review_overlay_authorization_id: JOB45_V62_TERMINAL_REVIEW_OVERLAY_20261008
+terminal_review_overlay_planner_grant: DATA/Download/JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008/terminal-review-overlay-planner-integration-authorization.json
+terminal_review_overlay_planner_grant_blob: fa0cf352c787d9f52112f134db698b542c4d850e
+terminal_review_overlay_planner_grant_consumed: false
+terminal_review_overlay_planner_grant_publication_commit: 2cab4966d7f828c142f97c6e5f2bf3e037bec20b
+terminal_review_overlay_planner_authorization_id: JOB45_V62_TERMINAL_REVIEW_OVERLAY_PLANNER_INTEGRATION_20261008
