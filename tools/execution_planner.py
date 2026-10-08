@@ -3003,6 +3003,220 @@ def _terminal_recovery_umbrella_scope(root, plan, proof, *, recovery_entries=Non
     return prior_paths|set(source_after)
 
 
+TERMINAL_OVERLAY_PLANNER_PATHS = {'tools/execution_planner.py', 'tests/test_execution_planner.py'}
+TERMINAL_OVERLAY_FALLBACK_PATHS = {'tools/jev_checkpoints.py', 'tests/test_jev_checkpoints.py'}
+TERMINAL_OVERLAY_FAILURES = {'CREDENTIALS_UNAVAILABLE', 'SERVICE_UNAVAILABLE',
+    'HTTP_401', 'HTTP_403', 'HTTP_429', 'HTTP_500', 'HTTP_502', 'HTTP_503', 'HTTP_504'}
+TERMINAL_OVERLAY_PROOF = 'bounded_repair_terminal_review_overlay'
+
+
+def verify_terminal_review_overlay_authority(root, plan, proof, *, require_consumed=True):
+    """Verify this published terminal-only pair, including immutable consumption.
+
+    The bounded_repair prefix transports canonical proof through the existing
+    router. Its values are checked against the terminal_review_overlay control
+    fields; neither a caller prefix nor an advisory grants authority.
+    """
+    root = Path(root); b = plan['binding']; prefix = TERMINAL_OVERLAY_PROOF
+    state_path = 'CENTRAL/CODEX_JOB_STATE.md'
+    allowed_proof={prefix+suffix+field for suffix in ('','_planner') for field in
+        ('_grant','_grant_publication_commit','_original_authorization_blob','_authorization_id',
+         '_consumption_commit','_grant_blob')} | {prefix+'_jev_failure_class'}
+    if {k for k in proof if k.startswith(prefix+'_')} - allowed_proof:
+        raise PlanError('terminal overlay unsupported caller scope/effect')
+    def at(c,p): return json.loads(_exact_object(root,c,p))
+    def blob(c,p):
+        _exact_object(root,c,p); return _git(root,'rev-parse',c+':'+p)
+    def state(c): return skill_router._parse_metadata(_exact_object(root,c,state_path))
+    def parents(c):
+        if not re.fullmatch('[0-9a-f]{40}',c or ''): raise PlanError('terminal overlay exact commit missing')
+        if subprocess.run(['git','cat-file','-e',c+'^{commit}'],cwd=root,capture_output=True).returncode:
+            subprocess.run(['git','fetch','--no-tags','--depth=1','origin',c],cwd=root,check=True,capture_output=True)
+        return re.findall(r'^parent ([0-9a-f]{40})$',_git(root,'cat-file','-p',c),re.M)
+    def identity(g):
+        if (type(g.get('schema_version')) is not int or g['schema_version'] != 1
+                or g.get('kind') != 'USER_EXPLICIT_SAME_LOCK_BOUNDED_REPAIR'
+                or g.get('preserve_status') != 'RUNNING' or g.get('preserve_research_intent') is not True
+                or g.get('user_authority',{}).get('source') != 'DIRECT_USER_MESSAGE'
+                or not g['user_authority'].get('original_user_message')
+                or not g['user_authority'].get('approved_context')
+                or g.get('consumption') != {'count':0} or type(g['consumption']['count']) is not int
+                or any(g.get(k) is not True for k in ('no_new_top_level_task','no_second_preflight','no_retry_budget_reset'))):
+            raise PlanError('terminal overlay original one-use authority missing')
+        for field,key in [('task_id','task_id'),('current_input_blob','input_blob'),
+                ('running_main_base','base_commit'),('executor_thread_id','executor_thread_id'),
+                ('execution_checkout','execution_checkout'),('target_repo','target_repo'),('preserve_job','mainline_job')]:
+            if g.get(field) != b[key]: raise PlanError('terminal overlay foreign identity: '+field)
+        if g.get('original_lock_commit') != proof.get('dispatch_lock_commit'):
+            raise PlanError('terminal overlay original lock mismatch')
+    def same_state(s):
+        if (s.get('status') != 'RUNNING' or any(s.get(k) != b[v] for k,v in
+                [('task_id','task_id'),('running_input_blob','input_blob'),('running_main_base','base_commit'),
+                 ('executor_thread_id','executor_thread_id')])):
+            raise PlanError('terminal overlay control identity mismatch')
+    def published(suffix,name,authorization):
+        p='DATA/Download/'+b['task_id']+'/'+name
+        pub=proof.get(prefix+suffix+'_grant_publication_commit'); g=at(pub,p); auth=blob(pub,p)
+        identity(g)
+        same_state(state(g.get('expected_dispatch_head')))
+        if (proof.get(prefix+suffix+'_grant') != p
+                or proof.get(prefix+suffix+'_original_authorization_blob') != auth
+                or proof.get(prefix+suffix+'_authorization_id') != authorization
+                or g.get('authorization_id') != authorization
+                or parents(pub) != [g.get('expected_dispatch_head')]
+                or set(_git(root,'diff','--name-only',g['expected_dispatch_head'],pub).splitlines()) != {p}):
+            raise PlanError('terminal overlay exact publication mismatch')
+        same_state(state(pub))
+        if blob(pub,'CENTRAL/CODEX_INPUT.md') != b['input_blob']:
+            raise PlanError('terminal overlay original input changed')
+        return g,auth,p,pub
+    try:
+        overlay,auth,path,pub=published('','terminal-review-overlay-authorization.json',
+            'JOB45_V62_TERMINAL_REVIEW_OVERLAY_20261008')
+        same_state(state(overlay['original_lock_commit']))
+        if blob(overlay['original_lock_commit'],'CENTRAL/CODEX_INPUT.md') != b['input_blob']:
+            raise PlanError('terminal overlay original lock input mismatch')
+        integration,iauth,ipath,ipub=published('_planner','terminal-review-overlay-planner-integration-authorization.json',
+            'JOB45_V62_TERMINAL_REVIEW_OVERLAY_PLANNER_INTEGRATION_20261008')
+        pin=overlay.get('preserve_execution_plan',{}); frozen=at(pub,pin.get('path'))
+        if (set(pin) != {'path','blob','version','sha256'} or pin.get('version') != plan.get('version')
+                or pin.get('sha256') != plan.get('plan_sha256') or blob(pub,pin['path']) != pin.get('blob')
+                or frozen != plan or at(ipub,pin['path']) != plan or blob(ipub,pin['path']) != pin['blob']
+                or len(plan.get('ledger',{}).get('units',{})) != 4
+                or any(r.get('state') != 'DONE' for r in plan['ledger']['units'].values())
+                or len(plan['ledger'].get('checks',{})) != 7
+                or any(r.get('state') != 'PASS' for r in plan['ledger']['checks'].values())):
+            raise PlanError('terminal overlay frozen plan or accepted ledger changed')
+        expected_prerequisite=dict(path=path,blob=auth,publication_commit=pub,
+            authorization_id=overlay['authorization_id'],must_remain_unconsumed_before_integration=True)
+        permit=integration.get('one_time_bounded_repair',{})
+        if (integration.get('preserve_task_id') is not True
+                or integration.get('prerequisite_overlay') != expected_prerequisite
+                or blob(ipub,path) != auth or state(ipub).get('terminal_review_overlay_grant_consumed') != 'false'
+                or integration.get('observed_main_head') != overlay.get('observed_main_head')
+                or permit.get('authorized') is not True or type(permit.get('max_consumptions')) is not int
+                or permit['max_consumptions'] != 1
+                or len(permit.get('allowed_main_paths',[])) != 2
+                or set(permit['allowed_main_paths']) != TERMINAL_OVERLAY_PLANNER_PATHS):
+            raise PlanError('terminal overlay Planner prerequisite/scope mismatch')
+        scope=overlay.get('terminal_review_scope',{}); fallback=overlay.get('fallback_only_if_jev_unavailable',{})
+        if (scope.get('preserve_all_existing_review_bindings') is not True
+                or len(scope.get('add_exact_missing_bindings',[])) != 5
+                or set(scope['add_exact_missing_bindings']) != RETRY_APPEND_PATHS | {'RESULTS/'+b['task_id']+'.md'}
+                or scope.get('terminal_manifest') != 'RESULTS/'+b['task_id']+'.json'
+                or any(scope.get(k) is not True for k in ('plan_all_units_done_required','review_only'))
+                or scope.get('aggregate_done_required') != '42/42'
+                or fallback.get('authorized') is not True
+                or len(fallback.get('trigger',[])) != len(TERMINAL_OVERLAY_FAILURES)
+                or set(fallback['trigger']) != TERMINAL_OVERLAY_FAILURES
+                or len(fallback.get('allowed_main_paths',[])) != 2
+                or set(fallback['allowed_main_paths']) != TERMINAL_OVERLAY_FALLBACK_PATHS
+                or proof.get(prefix+'_jev_failure_class') not in TERMINAL_OVERLAY_FAILURES):
+            raise PlanError('terminal overlay exact review/fallback scope or Jev failure mismatch')
+        observed=overlay.get('observed_main_head'); _exact_object(root,observed,'tools/execution_planner.py')
+        result=dict(overlay=overlay,integration=integration,original_overlay_blob=auth,
+            original_integration_blob=iauth,fallback_paths=TERMINAL_OVERLAY_FALLBACK_PATHS,
+            observed_main=observed,replacements={},repair_paths=set())
+        if not require_consumed:
+            head=_git(root,'rev-parse','origin/gpt-dispatch'); live=state(head); same_state(live)
+            for control,p,a,publication in [('terminal_review_overlay',path,auth,pub),
+                    ('terminal_review_overlay_planner',ipath,iauth,ipub)]:
+                if (blob(head,p) != a or live.get(control+'_grant_consumed') != 'false'
+                        or live.get(control+'_grant_publication_commit') != publication
+                        or live.get(control+'_grant_blob') != a or live.get(control+'_grant') != p):
+                    raise PlanError('terminal overlay stale or already consumed authority')
+            if (blob(head,pin['path']) != pin['blob'] or live.get('execution_plan_blob') != pin['blob']
+                    or _git(root,'rev-parse','origin/main') != observed):
+                raise PlanError('terminal overlay current plan/main moved')
+            return result
+        def consumed(suffix,g,a,p,publication,allowed,checkpoint_parent):
+            commit=proof.get(prefix+suffix+'_consumption_commit'); receipt=at(commit,p)
+            r=receipt.get('consumption',{}); parent=r.get('expected_dispatch_head'); before=state(parent); after=state(commit)
+            control='terminal_review_overlay'+('_planner' if suffix else '')
+            updates={control+'_grant_blob',control+'_grant_consumed',control+'_grant_publication_commit'}
+            checkpoint=r.get('main_checkpoint'); ci=r.get('exact_main_ci',{})
+            if ({k:v for k,v in receipt.items() if k != 'consumption'} != {k:v for k,v in g.items() if k != 'consumption'}
+                    or type(r.get('count')) is not int or r['count'] != 1
+                    or r.get('original_authorization_blob') != a
+                    or parents(commit) != [parent] or blob(parent,p) != a
+                    or set(_git(root,'diff','--name-only',parent,commit).splitlines()) != {state_path,p}
+                    or before.get('executor_status') != 'ACTIVE' or after.get('executor_status') != 'ACTIVE'
+                    or before.get(control+'_grant_consumed') != 'false' or after.get(control+'_grant_consumed') != 'true'
+                    or before.get(control+'_grant') != p or before.get(control+'_grant_blob') != a
+                    or before.get(control+'_grant_publication_commit') != publication
+                    or before.get(control+'_authorization_id') != g['authorization_id']
+                    or after.get(control+'_grant_publication_commit') != publication
+                    or after.get(control+'_grant_blob') != blob(commit,p)
+                    or proof.get(prefix+suffix+'_grant_blob') != blob(commit,p)
+                    or {k:v for k,v in before.items() if k not in updates} != {k:v for k,v in after.items() if k not in updates}
+                    or blob(parent,pin['path']) != pin['blob'] or blob(commit,pin['path']) != pin['blob']
+                    or blob(commit,'CENTRAL/CODEX_INPUT.md') != b['input_blob']
+                    or r.get('execution_plan_blob') != pin['blob']
+                    or ci.get('status') != 'PASS' or ci.get('sha') != checkpoint or type(ci.get('run_id')) is not int
+                    or parents(checkpoint) != [checkpoint_parent]
+                    or set(_git(root,'diff','--name-only',checkpoint_parent,checkpoint).splitlines()) != allowed
+                    or set(r.get('changed_main_paths',[])) != allowed):
+                raise PlanError('terminal overlay exact durable consumption/checkpoint mismatch')
+            same_state(before); same_state(after)
+            _retry_lineage_ancestor(root,commit,publication,g['original_lock_commit'])
+            for relative in allowed:
+                old=blob(checkpoint_parent,relative); new=blob(checkpoint,relative)
+                if (r.get('source_before_git_blobs',{}).get(relative) != old
+                        or r.get('source_after_git_blobs',{}).get(relative) != new
+                        or _git(root,'hash-object','--path='+relative,relative) != new):
+                    raise PlanError('terminal overlay source checkpoint bytes drift: '+relative)
+                result['replacements'][relative]=new
+            if set(r.get('source_before_git_blobs',{})) != allowed or set(r.get('source_after_git_blobs',{})) != allowed:
+                raise PlanError('terminal overlay extra source pins')
+            result['repair_paths'] |= allowed
+            return checkpoint
+        first=consumed('_planner',integration,iauth,ipath,ipub,TERMINAL_OVERLAY_PLANNER_PATHS,observed)
+        integration_receipt=at(proof[prefix+'_planner_consumption_commit'],ipath)
+        if blob(proof[prefix+'_planner_consumption_commit'],path) != auth:
+            raise PlanError('terminal overlay consumed before Planner integration')
+        second=consumed('',overlay,auth,path,pub,TERMINAL_OVERLAY_FALLBACK_PATHS,first)
+        _retry_lineage_ancestor(root,proof[prefix+'_consumption_commit'],proof[prefix+'_planner_consumption_commit'],overlay['original_lock_commit'])
+        advertised=_git(root,'ls-remote','origin','refs/heads/gpt-dispatch').splitlines()
+        if len(advertised) != 1 or not re.fullmatch('[0-9a-f]{40}\\trefs/heads/gpt-dispatch',advertised[0]):
+            raise PlanError('terminal overlay durable control head missing')
+        head=advertised[0].split()[0]
+        _retry_lineage_ancestor(root,head,proof[prefix+'_consumption_commit'],overlay['original_lock_commit'])
+        live_paths=[]
+        for suffix,p in [('_planner',ipath),('',path)]:
+            # Retirement deletes live ingress, not the durable control lineage.
+            present=subprocess.run(['git','cat-file','-e',head+':'+p],cwd=root,capture_output=True).returncode == 0
+            live_paths.append(present)
+            if present and blob(head,p) != proof[prefix+suffix+'_grant_blob']:
+                raise PlanError('terminal overlay durable grant receipt changed/reused')
+        live=state(head)
+        if live.get('status') == 'RUNNING':
+            same_state(live)
+            if not all(live_paths) or blob(head,pin['path']) != pin['blob']:
+                raise PlanError('terminal overlay durable frozen plan changed')
+            for suffix,control in [('_planner','terminal_review_overlay_planner'),('','terminal_review_overlay')]:
+                if (live.get(control+'_grant_consumed') != 'true'
+                        or live.get(control+'_grant_blob') != proof[prefix+suffix+'_grant_blob']):
+                    raise PlanError('terminal overlay durable consumption state changed')
+        elif live.get('status') != 'COMPLETE' or any(live.get(k) != b[v] for k,v in
+                [('task_id','task_id'),('executor_thread_id','executor_thread_id'),('dispatch_base_commit','base_commit')]):
+            raise PlanError('terminal overlay retirement terminal identity mismatch')
+        if any(live_paths) != all(live_paths):
+            raise PlanError('terminal overlay partial grant retirement')
+        if not any(live_paths):
+            reference=live.get('execution_plan_terminal_reference','')
+            match=re.fullmatch('([0-9a-f]{40}):'+re.escape(scope['terminal_manifest'])+'#execution_plan',reference)
+            if not match: raise PlanError('terminal overlay retired canonical plan reference missing')
+            terminal=at(match[1],scope['terminal_manifest'])
+            if (terminal.get('status') != 'COMPLETE' or terminal.get('task_id') != b['task_id']
+                    or terminal.get('authorized_input_blob') != b['input_blob'] or terminal.get('base_commit') != b['base_commit']
+                    or terminal.get('execution_plan') != plan or terminal.get('frozen_v62',{}).get('accepted_done') != 42):
+                raise PlanError('terminal overlay retired canonical terminal mismatch')
+        result.update(planner_checkpoint=first,fallback_checkpoint=second,integration_receipt=integration_receipt)
+        return result
+    except (KeyError,TypeError,json.JSONDecodeError,subprocess.CalledProcessError) as error:
+        raise PlanError('terminal overlay exact proof missing or malformed') from error
+
+
 def _bounded_repair_scope(root, plan, proof, *, text_bindings=None, _verified_successor=None, _recovery_entries=None):
     """Consume existing exact authorization/consumption refs, never widen intent.
 
@@ -3025,6 +3239,11 @@ def _bounded_repair_scope(root, plan, proof, *, text_bindings=None, _verified_su
     bootstrap = _first_bounded_repair_bootstrap(root, plan, proof)
     publication = proof.get('bounded_repair_grant_publication_commit')
     if not publication:
+        if any(k.startswith(TERMINAL_OVERLAY_PROOF+'_') for k in proof):
+            overlay=verify_terminal_review_overlay_authority(root,plan,proof)
+            _,_,retry_paths=_retry_append_repair(root,plan,proof,
+                successor_replacements=overlay['replacements'],successor_base=overlay['observed_main'])
+            return bootstrap.get('paths',set()) | retry_paths | overlay['repair_paths']
         if proof.get('retry_journal_append_grant_publication_commit'):
             _,_,retry_paths=_retry_append_repair(root,plan,proof)
             return bootstrap.get('paths',set()) | retry_paths

@@ -16,6 +16,194 @@ from tools import execution_planner as planner
 ROOT = Path(__file__).resolve().parents[1]
 
 
+class TerminalOverlayAuthorityTests(unittest.TestCase):
+    """Real immutable Git objects exercise the terminal-only authority boundary."""
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(); self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.git('init', '-b', 'main'); self.git('config', 'user.email', 'fixture@example.invalid')
+        self.git('config', 'user.name', 'terminal overlay fixture')
+        self.git('config', 'core.autocrlf', 'false')
+        self.git('remote','add','origin',str(self.root))
+        self.binding = dict(task_id='OVERLAY-FIXTURE', input_blob='', base_commit='',
+            executor_thread_id='original-thread', execution_checkout=self.root.as_posix(),
+            target_repo='owner/repo', mainline_job='JOB4_5')
+        self.paths = {'tools/execution_planner.py', 'tests/test_execution_planner.py'}
+        self.fallback = {'tools/jev_checkpoints.py', 'tests/test_jev_checkpoints.py'}
+        for path in self.paths | self.fallback: self.save(path, 'original source\n')
+        self.save('CENTRAL/CODEX_INPUT.md', 'original input\n')
+        self.base = self.commit('main baseline')
+        self.git('update-ref','refs/remotes/origin/main',self.base)
+        self.binding.update(input_blob=self.git('rev-parse', self.base+':CENTRAL/CODEX_INPUT.md'), base_commit=self.base)
+        self.state = dict(status='RUNNING', executor_status='ACTIVE', task_id=self.binding['task_id'],
+            running_input_blob=self.binding['input_blob'], running_main_base=self.base,
+            executor_thread_id=self.binding['executor_thread_id'], dispatch_base_commit=self.base,retry_accounting_b64='preserved')
+        self.save_state(); self.lock = self.commit('original lock')
+        self.plan = dict(binding=self.binding, version=1, plan_sha256='a'*64,
+            units=[dict(unit_id=u, reads=['original'], mutates=[]) for u in
+                ('R5_HELD_COST','R5_HELD_REMOVAL','R5_HELD_ROBUSTNESS_COVERAGE','A_R5_HELD_ROBUSTNESS_OUTCOME_REVIEW')],
+            ledger=dict(units={u:dict(state='DONE') for u in
+                ('R5_HELD_COST','R5_HELD_REMOVAL','R5_HELD_ROBUSTNESS_COVERAGE','A_R5_HELD_ROBUSTNESS_OUTCOME_REVIEW')},
+                checks={str(i):dict(state='PASS') for i in range(7)}, executions=['sealed']))
+        self.plan_path='TEMPORARY/OVERLAY-FIXTURE/execution-plan.json'
+        self.save_json(self.plan_path,self.plan); self.plan_blob=self.git('hash-object','-w',self.plan_path)
+        self.state.update(execution_plan_path=self.plan_path,execution_plan_blob=self.plan_blob,
+            execution_plan_version='1',execution_plan_sha256=self.plan['plan_sha256'])
+        self.save_state(); parent=self.commit('frozen done plan')
+        self.prefix='bounded_repair_terminal_review_overlay'
+        self.overlay_path='DATA/Download/OVERLAY-FIXTURE/terminal-review-overlay-authorization.json'
+        common=dict(schema_version=1,kind='USER_EXPLICIT_SAME_LOCK_BOUNDED_REPAIR',
+            task_id=self.binding['task_id'],current_input_blob=self.binding['input_blob'],running_main_base=self.base,
+            observed_main_head=self.base,original_lock_commit=self.lock,
+            executor_thread_id=self.binding['executor_thread_id'],execution_checkout=self.binding['execution_checkout'],
+            target_repo=self.binding['target_repo'],preserve_status='RUNNING',preserve_job='JOB4_5',
+            preserve_research_intent=True,user_authority=dict(source='DIRECT_USER_MESSAGE',original_user_message='Go next',approved_context='terminal only'),
+            no_new_top_level_task=True,no_second_preflight=True,no_retry_budget_reset=True,consumption=dict(count=0))
+        self.overlay=dict(**common,authorization_id='JOB45_V62_TERMINAL_REVIEW_OVERLAY_20261008',expected_dispatch_head=parent,
+            preserve_execution_plan=dict(path=self.plan_path,blob=self.plan_blob,version=1,sha256=self.plan['plan_sha256']),
+            terminal_review_scope=dict(preserve_all_existing_review_bindings=True,
+                add_exact_missing_bindings=sorted(planner.RETRY_APPEND_PATHS|{'RESULTS/OVERLAY-FIXTURE.md'}),
+                terminal_manifest='RESULTS/OVERLAY-FIXTURE.json',plan_all_units_done_required=True,aggregate_done_required='42/42',review_only=True),
+            fallback_only_if_jev_unavailable=dict(authorized=True,trigger=['CREDENTIALS_UNAVAILABLE','SERVICE_UNAVAILABLE','HTTP_401','HTTP_403','HTTP_429','HTTP_500','HTTP_502','HTTP_503','HTTP_504'],allowed_main_paths=sorted(self.fallback)))
+        self.save_json(self.overlay_path,self.overlay); self.overlay_blob=self.git('hash-object','-w',self.overlay_path)
+        self.overlay_pub=self.commit('overlay authority')
+        self.state.update(terminal_review_overlay_grant=self.overlay_path,terminal_review_overlay_grant_blob=self.overlay_blob,
+            terminal_review_overlay_grant_publication_commit=self.overlay_pub,terminal_review_overlay_grant_consumed='false',
+            terminal_review_overlay_authorization_id=self.overlay['authorization_id'])
+        self.save_state(); parent=self.commit('bind overlay')
+        self.integration_path='DATA/Download/OVERLAY-FIXTURE/terminal-review-overlay-planner-integration-authorization.json'
+        self.integration=dict(**common,authorization_id='JOB45_V62_TERMINAL_REVIEW_OVERLAY_PLANNER_INTEGRATION_20261008',
+            expected_dispatch_head=parent,preserve_task_id=True,
+            prerequisite_overlay=dict(path=self.overlay_path,blob=self.overlay_blob,publication_commit=self.overlay_pub,
+                authorization_id=self.overlay['authorization_id'],must_remain_unconsumed_before_integration=True),
+            one_time_bounded_repair=dict(authorized=True,max_consumptions=1,allowed_main_paths=sorted(self.paths)))
+        self.save_json(self.integration_path,self.integration); self.integration_blob=self.git('hash-object','-w',self.integration_path)
+        self.integration_pub=self.commit('planner integration authority')
+        self.state.update(terminal_review_overlay_planner_grant=self.integration_path,
+            terminal_review_overlay_planner_grant_blob=self.integration_blob,
+            terminal_review_overlay_planner_grant_publication_commit=self.integration_pub,
+            terminal_review_overlay_planner_grant_consumed='false',
+            terminal_review_overlay_planner_authorization_id=self.integration['authorization_id'])
+        self.save_state(); self.head=self.commit('bind integration')
+        self.git('update-ref','refs/remotes/origin/gpt-dispatch',self.head)
+        self.git('update-ref','refs/heads/gpt-dispatch',self.head)
+        self.proof=dict(dispatch_lock_commit=self.lock)
+        for suffix,value in (('_grant',self.overlay_path),('_grant_publication_commit',self.overlay_pub),
+                ('_original_authorization_blob',self.overlay_blob),('_authorization_id',self.overlay['authorization_id']),
+                ('_planner_grant',self.integration_path),('_planner_grant_publication_commit',self.integration_pub),
+                ('_planner_original_authorization_blob',self.integration_blob),('_planner_authorization_id',self.integration['authorization_id']),
+                ('_jev_failure_class','CREDENTIALS_UNAVAILABLE')): self.proof[self.prefix+suffix]=value
+
+    def git(self,*args): return subprocess.check_output(['git',*args],cwd=self.root,stderr=subprocess.PIPE).decode().strip()
+    def save(self,path,text):
+        p=self.root/path; p.parent.mkdir(parents=True,exist_ok=True); p.write_text(text,encoding='utf8',newline='\n')
+    def save_json(self,path,value): self.save(path,json.dumps(value,indent=2)+'\n')
+    def save_state(self): self.save('CENTRAL/CODEX_JOB_STATE.md','\n'.join(k+': '+v for k,v in self.state.items())+'\n')
+    def commit(self,message): self.git('add','.'); self.git('commit','-m',message); return self.git('rev-parse','HEAD')
+    def verify(self,**kw): return planner.verify_terminal_review_overlay_authority(self.root,self.plan,self.proof,**kw)
+
+    def test_exact_unconsumed_authority_admits_only_two_fallback_paths(self):
+        original=copy.deepcopy(self.plan)
+        result=self.verify(require_consumed=False)
+        self.assertEqual(self.fallback,result['fallback_paths']); self.assertEqual(original,self.plan)
+
+    def test_foreign_identity_frozen_plan_and_failure_reason_reject(self):
+        for key,value in [('task_id','foreign'),('input_blob','f'*40),('base_commit','f'*40),('executor_thread_id','foreign')]:
+            with self.subTest(key=key):
+                bad=copy.deepcopy(self.plan); bad['binding'][key]=value
+                with self.assertRaises(planner.PlanError): planner.verify_terminal_review_overlay_authority(self.root,bad,self.proof,require_consumed=False)
+        for change in ('reads','ledger','version'):
+            bad=copy.deepcopy(self.plan)
+            if change=='reads': bad['units'][0]['reads'].append('new science')
+            elif change=='ledger': bad['ledger']['units']['R5_HELD_COST']['state']='READY'
+            else: bad['version']=2
+            with self.subTest(change=change),self.assertRaises(planner.PlanError):
+                planner.verify_terminal_review_overlay_authority(self.root,bad,self.proof,require_consumed=False)
+        bad={**self.proof,self.prefix+'_jev_failure_class':'INVALID_OUTPUT'}
+        with self.assertRaises(planner.PlanError): planner.verify_terminal_review_overlay_authority(self.root,self.plan,bad,require_consumed=False)
+        bad={**self.proof,'dispatch_lock_commit':'f'*40}
+        with self.assertRaises(planner.PlanError): planner.verify_terminal_review_overlay_authority(self.root,self.plan,bad,require_consumed=False)
+
+    def test_consumed_stale_and_foreign_scope_cannot_be_reused(self):
+        self.state['terminal_review_overlay_grant_consumed']='true'; self.save_state()
+        moved=self.commit('conflicting consumed state'); self.git('update-ref','refs/remotes/origin/gpt-dispatch',moved)
+        with self.assertRaises(planner.PlanError): self.verify(require_consumed=False)
+        self.git('update-ref','refs/remotes/origin/gpt-dispatch',self.head)
+        self.git('update-ref','refs/heads/gpt-dispatch',self.head)
+        bad={**self.proof,self.prefix+'_original_authorization_blob':'f'*40}
+        with self.assertRaises(planner.PlanError): planner.verify_terminal_review_overlay_authority(self.root,self.plan,bad,require_consumed=False)
+        with self.assertRaises(planner.PlanError): self.verify()
+
+    def consume_pair(self):
+        parent_checkpoint=self.base
+        for suffix,g,path,auth,pub,paths in [('_planner',self.integration,self.integration_path,self.integration_blob,self.integration_pub,self.paths),
+                ('',self.overlay,self.overlay_path,self.overlay_blob,self.overlay_pub,self.fallback)]:
+            self.git('read-tree',parent_checkpoint)
+            for p in paths: self.save(p,'authorized terminal repair\n'); self.git('add','--',p)
+            checkpoint=self.git('commit-tree',self.git('write-tree'),'-p',parent_checkpoint,'-m','exact two-file source checkpoint')
+            before={p:self.git('rev-parse',parent_checkpoint+':'+p) for p in paths}
+            after={p:self.git('rev-parse',checkpoint+':'+p) for p in paths}
+            self.git('read-tree',self.head)
+            receipt={**g,'consumption':dict(count=1,original_authorization_blob=auth,
+                expected_dispatch_head=self.head,main_checkpoint=checkpoint,changed_main_paths=sorted(paths),
+                execution_plan_blob=self.plan_blob,source_before_git_blobs=before,source_after_git_blobs=after,
+                exact_main_ci=dict(status='PASS',sha=checkpoint,run_id=123))}
+            self.save_json(path,receipt); consumed_blob=self.git('hash-object','-w',path)
+            control='terminal_review_overlay'+('_planner' if suffix else '')
+            self.state.update({control+'_grant_consumed':'true',control+'_grant_blob':consumed_blob})
+            self.save_state(); self.git('add','--',path,'CENTRAL/CODEX_JOB_STATE.md')
+            self.head=self.git('commit-tree',self.git('write-tree'),'-p',self.head,'-m','exact one-use consumption')
+            self.proof.update({self.prefix+suffix+'_consumption_commit':self.head,self.prefix+suffix+'_grant_blob':consumed_blob})
+            parent_checkpoint=checkpoint
+        self.git('update-ref','refs/remotes/origin/gpt-dispatch',self.head)
+        self.git('update-ref','refs/heads/gpt-dispatch',self.head)
+        return checkpoint
+
+    def test_durable_pair_preserves_plan_and_projects_exact_successors(self):
+        checkpoint=self.consume_pair(); original=copy.deepcopy(self.plan)
+        result=self.verify(); self.assertEqual(self.paths|self.fallback,result['repair_paths'])
+        self.assertEqual(self.base,result['observed_main']); self.assertEqual(original,self.plan)
+        self.assertEqual(self.paths|self.fallback,set(result['replacements']))
+        # Retirement preserves the published ancestry and immutable receipts.
+        self.git('read-tree',checkpoint)
+        terminal_path='RESULTS/OVERLAY-FIXTURE.json'
+        self.save_json(terminal_path,dict(status='COMPLETE',task_id=self.binding['task_id'],
+            authorized_input_blob=self.binding['input_blob'],base_commit=self.base,execution_plan=self.plan,
+            frozen_v62=dict(accepted_done=42)))
+        self.git('add',terminal_path)
+        terminal=self.git('commit-tree',self.git('write-tree'),'-p',checkpoint,'-m','durable terminal manifest')
+        self.git('read-tree',self.head)
+        self.git('rm','--cached','--',self.overlay_path,self.integration_path,self.plan_path)
+        self.state.update(status='COMPLETE',execution_plan_terminal_reference=terminal+':'+terminal_path+'#execution_plan')
+        self.save_state(); self.git('add','CENTRAL/CODEX_JOB_STATE.md')
+        retired=self.git('commit-tree',self.git('write-tree'),'-p',self.head,'-m','terminal consumed transport retirement')
+        self.git('update-ref','refs/heads/gpt-dispatch',retired)
+        self.assertEqual(result['replacements'],self.verify()['replacements'])
+
+    def test_unpublished_consumption_fork_is_not_durable_authority(self):
+        published=self.head; self.consume_pair()
+        self.git('update-ref','refs/heads/gpt-dispatch',published)
+        with self.assertRaises(planner.PlanError): self.verify()
+
+    def test_real_depth_one_clone_recovers_exact_publication_parents(self):
+        checkpoint=self.consume_pair(); self.git('update-ref','refs/heads/main',checkpoint)
+        clone_temp=tempfile.TemporaryDirectory(); self.addCleanup(clone_temp.cleanup); clone=Path(clone_temp.name)/'clone'
+        subprocess.run(['git','clone','--depth=1','--single-branch','--branch','main',self.root.as_uri(),str(clone)],check=True,capture_output=True)
+        self.assertFalse(subprocess.run(['git','cat-file','-e',self.overlay_pub+'^{commit}'],cwd=clone,capture_output=True).returncode == 0)
+        result=planner.verify_terminal_review_overlay_authority(clone,self.plan,self.proof)
+        self.assertEqual(self.paths|self.fallback,result['repair_paths'])
+
+    def test_source_drift_or_forged_consumption_and_extra_fallback_reject(self):
+        self.consume_pair(); self.save('tools/jev_checkpoints.py','foreign science change\n')
+        with self.assertRaises(planner.PlanError): self.verify()
+        self.save('tools/jev_checkpoints.py','authorized terminal repair\n')
+        bad={**self.proof,self.prefix+'_consumption_commit':self.integration_pub}
+        with self.assertRaises(planner.PlanError): planner.verify_terminal_review_overlay_authority(self.root,self.plan,bad)
+        # A signed-looking caller cannot widen the immutable grant's paths.
+        bad={**self.proof,self.prefix+'_fallback_paths':['tools/new_runner.py']}
+        with self.assertRaises(planner.PlanError): planner.verify_terminal_review_overlay_authority(self.root,self.plan,bad)
+
+
 class FixedReplayCommandBindingTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
