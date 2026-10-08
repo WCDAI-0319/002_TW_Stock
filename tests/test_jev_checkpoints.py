@@ -362,5 +362,66 @@ class JevCheckpointTests(unittest.TestCase):
         self.assertEqual(64, len(first))
 
 
+class IndependentTerminalOverlayTests(unittest.TestCase):
+    def fixture(self):
+        import tempfile
+        from unittest.mock import patch
+        temp=tempfile.TemporaryDirectory(); self.addCleanup(temp.cleanup); root=Path(temp.name)
+        (root/'CENTRAL').mkdir()
+        proof={'dispatch_lock_commit':'lock','bounded_repair_terminal_review_overlay_grant':'exact'}
+        (root/'CENTRAL/ACTIVE_JOB_CONTRACT.json').write_text(json.dumps({'current_task':proof}),encoding='utf8')
+        sealed={'science.json':{'hash_mode':'RAW_BYTES','sha256':'a'*64}}
+        extra={'tools/retry_guard.py','tests/test_bounded_retry_routing.py','tools/execution_planner.py',
+            'tests/test_execution_planner.py','RESULTS/TASK.md'}
+        fallback={'tools/jev_checkpoints.py','tests/test_jev_checkpoints.py'}
+        plan={'binding':{'task_id':'TASK','input_blob':'input','base_commit':'base','executor_thread_id':'executor'},
+            'units_by_id':{'A_R5_HELD_ROBUSTNESS_OUTCOME_REVIEW':{'outputs':['result']}},
+            'ledger':{'units':{'A_R5_HELD_ROBUSTNESS_OUTCOME_REVIEW':{'state':'DONE',
+                'outputs':{'result':{'status':'PASS','unresolved_findings':0,'source_bindings':sealed}}}}}}
+        manifest={'schema_version':3,'task_id':'TASK','status':'COMPLETE','authorized_input_blob':'input',
+            'base_commit':'base','executor_thread_id':'executor','execution_plan':plan,
+            'frozen_v62':{'accepted_done':42},'scientific_execution_count':4,
+            'terminal_review_overlay_proof':proof,
+            'terminal_path_review':{'kind':'INDEPENDENT_TERMINAL_OVERLAY','task_id':'TASK','input_blob':'input',
+                'base_commit':'base','result':'PASS','unresolved_findings':0,'material_effect':False,'read_only':True,
+                'native_runtime':{'source':'NATIVE_TURN_CONTEXT','turn_id':'native-turn','thread_id':'independent-child',
+                    'parent_thread_id':'executor','agent_path':'/root/reviewer'},
+                'source_bindings':{**sealed,**{p:{'hash_mode':'UTF8_LF','sha256':'b'*64} for p in extra|fallback}}}}
+        authority={'overlay':{'terminal_review_scope':{'add_exact_missing_bindings':list(extra)}},
+            'fallback_paths':fallback}
+        mock=self.enterContext(patch('tools.execution_planner.verify_terminal_review_overlay_authority',return_value=authority))
+        return root,manifest,plan,mock
+
+    def test_exact_read_only_overlay_preserves_sealed_unit(self):
+        import copy
+        root,m,p,mock=self.fixture(); before=copy.deepcopy(p)
+        audit_manifest(m,resolved_plan=p,root=root); self.assertEqual(before,p)
+        mock.assert_called_once_with(root,p,m['terminal_review_overlay_proof'])
+
+    def test_noncomplete_foreign_runtime_scope_and_material_effect_reject(self):
+        import copy
+        root,m,p,_=self.fixture()
+        changes=[('status','BLOCKED'),('status','RUNNING'),('authorized_input_blob','foreign'),
+            ('base_commit','foreign'),('executor_thread_id','foreign'),('scientific_execution_count',5)]
+        for key,value in changes:
+            bad=copy.deepcopy(m); bad[key]=value
+            with self.subTest(key=key,value=value),self.assertRaises(CheckpointError): audit_manifest(bad,resolved_plan=p,root=root)
+        for key,value in [('material_effect',True),('read_only',False),('unresolved_findings',1)]:
+            bad=copy.deepcopy(m); bad['terminal_path_review'][key]=value
+            with self.subTest(key=key),self.assertRaises(CheckpointError): audit_manifest(bad,resolved_plan=p,root=root)
+        for key,value in [('thread_id','executor'),('parent_thread_id','foreign'),('turn_id',''),('source','ROUTE_LABEL')]:
+            bad=copy.deepcopy(m); bad['terminal_path_review']['native_runtime'][key]=value
+            with self.subTest(native=key),self.assertRaises(CheckpointError): audit_manifest(bad,resolved_plan=p,root=root)
+        for mode in ('missing','extra','changed'):
+            bad=copy.deepcopy(m); bindings=bad['terminal_path_review']['source_bindings']
+            if mode=='missing': bindings.pop('tools/retry_guard.py')
+            elif mode=='extra': bindings['new-science.json']={'sha256':'c'*64,'hash_mode':'RAW_BYTES'}
+            else: bindings['science.json']['sha256']='c'*64
+            with self.subTest(scope=mode),self.assertRaises(CheckpointError): audit_manifest(bad,resolved_plan=p,root=root)
+        bad=copy.deepcopy(p); bad['ledger']['units']['A_R5_HELD_ROBUSTNESS_OUTCOME_REVIEW']['state']='READY'
+        with self.assertRaises(CheckpointError): audit_manifest(m,resolved_plan=bad,root=root)
+        with self.assertRaises(CheckpointError): audit_manifest(m)
+
+
 if __name__ == "__main__":
     unittest.main()

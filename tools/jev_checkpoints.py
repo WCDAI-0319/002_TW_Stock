@@ -381,7 +381,44 @@ def audit_manifest(manifest: Mapping[str, Any], *, resolved_plan=None, root=None
                 or review.get('result') != 'PASS' or review.get('unresolved_findings') != 0
                 or not isinstance(review.get('source_bindings'), dict) or not review['source_bindings']):
             raise CheckpointError('focused terminal review binding/result missing')
-        if review.get('kind') == 'INDEPENDENT_REVIEW':
+        if review.get('kind') == 'INDEPENDENT_TERMINAL_OVERLAY':
+            if root is None or resolved_plan is None:
+                raise CheckpointError('terminal overlay needs canonical resolved plan and authority')
+            try:
+                from tools.execution_planner import verify_terminal_review_overlay_authority, PlanError
+            except ModuleNotFoundError:
+                from execution_planner import verify_terminal_review_overlay_authority, PlanError
+            proof=manifest.get('terminal_review_overlay_proof',{})
+            pointer=json.loads((Path(root)/'CENTRAL/ACTIVE_JOB_CONTRACT.json').read_text(encoding='utf8'))
+            owner=pointer.get('current_task',{})
+            if not proof or any(owner.get(k) != v for k,v in proof.items()):
+                raise CheckpointError('terminal overlay differs from canonical control proof')
+            try: authority=verify_terminal_review_overlay_authority(root,resolved_plan,proof)
+            except (PlanError,OSError) as error: raise CheckpointError(str(error)) from error
+            b=resolved_plan.get('binding',{}); native=review.get('native_runtime',{})
+            executor=manifest.get('executor_thread_id')
+            if (manifest.get('status') != 'COMPLETE' or manifest.get('frozen_v62',{}).get('accepted_done') != 42
+                    or type(manifest.get('scientific_execution_count')) is not int or manifest['scientific_execution_count'] != 4
+                    or b.get('task_id') != manifest['task_id'] or b.get('input_blob') != manifest['authorized_input_blob']
+                    or b.get('base_commit') != manifest['base_commit'] or b.get('executor_thread_id') != executor
+                    or review.get('material_effect') is not False or review.get('read_only') is not True
+                    or not executor or native.get('source') != 'NATIVE_TURN_CONTEXT' or not native.get('turn_id')
+                    or not native.get('thread_id') or native['thread_id'] == executor
+                    or native.get('parent_thread_id') != executor or not native.get('agent_path')
+                    or any(r.get('state') != 'DONE' for r in resolved_plan.get('ledger',{}).get('units',{}).values())):
+                raise CheckpointError('terminal overlay COMPLETE/read-only/native identity mismatch')
+            unit_id='A_R5_HELD_ROBUSTNESS_OUTCOME_REVIEW'
+            unit=resolved_plan.get('ledger',{}).get('units',{}).get(unit_id,{})
+            outputs=resolved_plan.get('units_by_id',{}).get(unit_id,{}).get('outputs',[])
+            if len(outputs) != 1: raise CheckpointError('terminal overlay sealed science review output missing')
+            sealed=unit.get('outputs',{}).get(outputs[0],{})
+            prior=sealed.get('source_bindings',{})
+            additional=set(authority['overlay']['terminal_review_scope']['add_exact_missing_bindings']) | authority['fallback_paths']
+            if (sealed.get('status') != 'PASS' or sealed.get('unresolved_findings') != 0 or not prior
+                    or set(review['source_bindings']) != set(prior) | additional
+                    or any(review['source_bindings'].get(p) != binding for p,binding in prior.items())):
+                raise CheckpointError('terminal overlay missing/extra/rewritten sealed source bindings')
+        elif review.get('kind') == 'INDEPENDENT_REVIEW':
             native = review.get('native_runtime', {})
             executor = manifest.get('executor_thread_id')
             if (not executor or native.get('source') != 'NATIVE_TURN_CONTEXT' or not native.get('turn_id')
