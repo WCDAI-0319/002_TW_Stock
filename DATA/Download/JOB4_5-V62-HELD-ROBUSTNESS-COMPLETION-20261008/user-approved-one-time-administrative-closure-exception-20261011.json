@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "kind": "USER_EXPLICIT_ONE_TIME_ADMINISTRATIVE_CLOSURE_EXCEPTION",
+  "status": "USER_APPROVED_NOT_YET_EXECUTED",
+  "authorization_source": {
+    "source": "DIRECT_USER_MESSAGE_IN_THIS_CONVERSATION",
+    "user_request": "这么复杂的吗？我不能够 override掉，直接把它写成 close 吗？",
+    "assistant_proposal": "Accept the three specified historical source proofs as UNVERIFIED; preserve failed CI accurately; one-time administrative closure of Job4.5 with explicit exceptions, not a verification PASS; preserve 42/42 science and release original task/lock only through a truthful lawful administrative path.",
+    "user_approval_verbatim": "Do it",
+    "decision_scope": "ONE_TIME_JOB45_V62_ADMINISTRATIVE_EXCEPTION_ONLY"
+  },
+  "exact_task_binding": {
+    "task_id": "JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008",
+    "job": "JOB4_5",
+    "repository": "WCDAI-0319/002_TW_Stock",
+    "branch": "main",
+    "observed_main_sha": "1d5371f666706cbf2d6c293909c18abc77d65abe",
+    "original_dispatch_base_sha": "11d747697a2e78650f2ba59e278ecc99ae4d583c",
+    "input_blob_sha": "d3c229b021caa31f7a224ce2b999ed7ce785d110",
+    "original_lock_commit": "d1cdd02c3bf97f7a4624a0a461c9232104aca7f7",
+    "original_executor_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+    "terminal_sync_token": "JOB45V62FIN1"
+  },
+  "approved_disposition": {
+    "type": "ADMINISTRATIVELY_CLOSE_WITH_DISCLOSED_HISTORICAL_PROVENANCE_EXCEPTIONS",
+    "scientific_work_units": "42/42 ACCEPTED DONE; science scope complete, not rerun",
+    "unverified_historical_bindings": [
+      {
+        "path": "CODE/research/run_job4_target_weight_portfolio.py",
+        "declared_sha256": "42edb062d0700fac108d55528ebd71b9db46648c06576e90d13bcc6ec341e5f2",
+        "proof": "UNVERIFIED"
+      },
+      {
+        "path": "DATA/derived/job4_v3_capital_priority_coverage_20260928/replays/TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT/candidate_input_fingerprint.json",
+        "declared_sha256": "fb22496f8adb468b88e526c4cc1b2fb079c2325e62d2ce86d19bb87a0051411d",
+        "proof": "UNVERIFIED"
+      },
+      {
+        "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json",
+        "declared_sha256": "7ac7c92b2c37a9bea6995945f7f700825b105f805ce245bf01a474467f57fbb1",
+        "proof": "UNVERIFIED"
+      }
+    ],
+    "latest_ci": {
+      "run_id": 38062957850,
+      "conclusion": "FAILURE",
+      "sha": "1d5371f666706cbf2d6c293909c18abc77d65abe",
+      "passing_claim": false
+    },
+    "ack": "NOT_OBTAINED",
+    "transport_retirement": "NOT_DONE",
+    "requested_terminal_label": "ADMINISTRATIVE_CLOSED_WITH_UNVERIFIED_HISTORICAL_PROVENANCE",
+    "effect_limit": "A user-approved administrative exception; never claim authentic proof, CI PASS, matching COMPLETE ACK, or ordinary certified terminal."
+  },
+  "permitted_next_actions": [
+    "By the existing coordinator/original executor, verify this user decision and bind it to the exact Task/Input/Base/Lock; do not fabricate a different user proposal or native writer identity.",
+    "Use one bounded, explicit administrative-exception pathway. Preserve failed CI and provenance deficiency permanently. If no truthful terminal label is supported, distinguish administrative disposition from normal COMPLETE and report the technical block rather than forcing PASS.",
+    "Retire original control transport and release original lock only after a real, documented native transition respecting identity and preventing a second writer.",
+    "When lawful, move to previously approved Governance V3 Core Workflow Simplification; no automatic Job5 research or 2026 access."
+  ],
+  "prohibited": [
+    "rewrite historical data or declarations",
+    "fake source SHA or proof; turn UNVERIFIED into VERIFIED",
+    "mark failed CI as PASS or synthesize COMPLETE ACK",
+    "run a second writer, reset original retry budget or rerun 42 accepted science",
+    "change source/PIT/accounting/model semantics or unseal 2026",
+    "promote a candidate, Freeze, Production or start Job5 science"
+  ],
+  "control_plane_effect": "USER_DECISION_EVIDENCE_ONLY; NOT_A_RUNNING_LOCK_TRANSITION, NOT_A_CI_OR_ACK_RECEIPT, NOT_AN_EXECUTABLE_GRANT_UNTIL_EXISTING_AUTHORITY_VALIDATES_IT",
+  "observed_dispatch_head_before_publication": "01c97e7e1cdbfe49d9af79a175d8f25095de4906"
+}
