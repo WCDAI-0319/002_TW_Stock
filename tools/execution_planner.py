@@ -3011,11 +3011,379 @@ TERMINAL_OVERLAY_PROOF = 'bounded_repair_terminal_review_overlay'
 TERMINAL_CLOSURE_PROOF = 'bounded_repair_terminal_closure_compatibility'
 TERMINAL_CLOSURE_PATHS = TERMINAL_OVERLAY_PLANNER_PATHS | TERMINAL_OVERLAY_FALLBACK_PATHS | {
     'tools/validate_terminal_current_status.ps1','tests/test_terminal_workflow_reliability.py'}
+HISTORICAL_CONTROL_PROOF = 'bounded_repair_ci_historical_control_binding'
+ADMINISTRATIVE_CLOSURE_PROOF = 'bounded_repair_administrative_closure'
+ADMINISTRATIVE_CLOSURE_PUBLICATION = '2cd5933abf5aa5c9e0494728161f10cbf9d21d49'
+
+
+def verify_administrative_closure_authority(root, plan, proof, *, require_consumed=True):
+    """Verify the actual direct-user, single-lock limited disposition successor.
+
+    COMPLETE describes this procedure. It never certifies the three missing
+    historical publication proofs, or converts the old failed CI to success.
+    """
+    root=Path(root); b=plan['binding']; prefix=ADMINISTRATIVE_CLOSURE_PROOF
+    fields={'_grant','_grant_publication_commit','_original_authorization_blob','_authorization_id','_consumption_commit','_grant_blob'}
+    if {k for k in proof if k.startswith(prefix+'_')}-{prefix+k for k in fields}:
+        raise PlanError('administrative bridge extra caller authority')
+    def at(c,p): return json.loads(_exact_object(root,c,p))
+    def blob(c,p): _exact_object(root,c,p); return _git(root,'rev-parse',c+':'+p)
+    def parents(c):
+        if not isinstance(c,str) or not re.fullmatch('[a-f0-9]{40}',c):raise PlanError('administrative bridge exact commit missing')
+        if subprocess.run(['git','cat-file','-e',c+'^{commit}'],cwd=root,capture_output=True).returncode:
+            subprocess.run(['git','fetch','--no-tags','--depth=1','origin',c],cwd=root,check=True,capture_output=True)
+        return re.findall(r'^parent ([a-f0-9]{40})$',_git(root,'cat-file','-p',c),re.M)
+    sp='CENTRAL/CODEX_JOB_STATE.md'
+    def state(c):return skill_router._parse_metadata(_exact_object(root,c,sp))
+    def identity(s,terminal=False):
+        expected={'status':'COMPLETE' if terminal else 'RUNNING','task_id':b['task_id'],
+            'dispatch_base_commit':b['base_commit'],'executor_thread_id':b['executor_thread_id'],
+            'execution_checkout':b['execution_checkout'],'target_repo':b['target_repo']}
+        if not terminal:expected.update(running_input_blob=b['input_blob'],running_main_base=b['base_commit'])
+        if any(s.get(k)!=v for k,v in expected.items()):raise PlanError('administrative bridge original owner changed')
+    try:
+        t='JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008'; ns='DATA/Download/'+t+'/'
+        path=ns+'administrative-closure-bridge-authorization-20261011.json'
+        pub=proof.get(prefix+'_grant_publication_commit')
+        if pub!=ADMINISTRATIVE_CLOSURE_PUBLICATION:raise PlanError('administrative bridge foreign publication')
+        g=at(pub,path); original=blob(pub,path); prev=g['expected_dispatch_head']; parents(prev)
+        scope=g['scope']; pin=g['execution_plan']; evidence=at(pub,g['user_evidence_path'])
+        prior=g['predecessor']; prior_g=at(prior['publication'],prior['path']); decision=g['prior_user_decision']
+        expected_projection={'RESULTS/'+t+'.json','RESULTS/'+t+'.md','CENTRAL/CURRENT_STATUS.md',
+            'CENTRAL/ACTIVE_JOB_CONTRACT.json','CENTRAL/MAINLINE_AUTHORIZATION.json'}
+        if (g.get('schema_version')!=1 or type(g['schema_version']) is not int
+                or g.get('kind')!='DIRECT_USER_SAME_LOCK_ADMINISTRATIVE_CLOSURE_BRIDGE'
+                or g.get('authorization_id')!='JOB45_V62_ADMINISTRATIVE_CLOSURE_BRIDGE_20261011'
+                or g.get('publication_authority')!='DIRECT_USER_CURRENT_THREAD_PUBLICATION'
+                or g.get('consumption')!={'count':0} or type(g['consumption']['count']) is not int
+                or g.get('max_consumptions')!=1 or type(g['max_consumptions']) is not int
+                or g.get('binding')!=b or b['task_id']!=t or g['original_lock_commit']!=proof.get('dispatch_lock_commit')
+                or g['original_lock_commit']!='d1cdd02c3bf97f7a4624a0a461c9232104aca7f7'
+                or g['observed_main_head']!='1d5371f666706cbf2d6c293909c18abc77d65abe'
+                or parents(pub)!=[prev] or set(_git(root,'diff','--name-only',prev,pub).splitlines())!={path,g['user_evidence_path']}
+                or set(scope['source_paths'])!=TERMINAL_OVERLAY_PLANNER_PATHS or len(scope['source_paths'])!=2
+                or scope['conditional_regression_paths']!=['tests/test_terminal_workflow_reliability.py']
+                or set(scope['projection_paths'])!=expected_projection or len(scope['projection_paths'])!=5
+                or set(scope['source_before_git_blobs'])!=TERMINAL_OVERLAY_PLANNER_PATHS
+                or g['historical_bindings']!=prior_g['verified_historical_dependency_scope']['bindings']
+                or prior['blob']!='c80c7f2d8088218fd997a135e06c47b957093f24'
+                or blob(prior['publication'],prior['path'])!=prior['blob'] or blob(pub,prior['path'])!=prior['blob']
+                or blob(decision['publication'],decision['path'])!=decision['blob'] or decision['blob']!='38e9c7b6deaf3abe0dc9cfa902a8f5878f58bede'
+                or evidence!=g['user_evidence'] or evidence['thread_id']!=b['executor_thread_id']
+                or evidence['turn_id']!='01a12780-e17d-7283-a28b-fdd7d24b7090'
+                or evidence['message_id']!='01a12780-e1be-78b0-9e1f-496f5a345f9e'
+                or evidence['message_utf8_sha256']!='1ba692fe9c573072b44c3bea76248fdb87881a93915e5147e427228c9cea2200'
+                or hashlib.sha256(evidence['message_text'].encode('utf8')).hexdigest()!=evidence['message_utf8_sha256']
+                or evidence['kind']!='DIRECT_USER_CURRENT_THREAD_PUBLICATION'
+                or any(v is not True for v in g['preservation'].values())
+                or g['limited_unverified_binding_count']!=3 or g['limited_unverified_occurrence_count']!=4
+                or g['disposition']['historical_provenance_status']!='UNVERIFIED'
+                or g['disposition']['historical_reproducibility_certified'] is not False
+                or g['disposition']['science_accepted_count']!=42
+                or g['disposition']['prior_failed_ci']!={'sha':g['observed_main_head'],'run_id':38062957850,'conclusion':'failure'}
+                or any(proof.get(prefix+k)!=v for k,v in [('_grant',path),('_original_authorization_blob',original),('_authorization_id',g['authorization_id'])])):
+            raise PlanError('administrative bridge exact user/publication/scope mismatch')
+        identity(state(prev));identity(state(pub));identity(state(g['original_lock_commit']))
+        if (blob(pub,'CENTRAL/CODEX_INPUT.md')!=b['input_blob'] or pin['path']!='TEMPORARY/'+t+'/execution-plan.json'
+                or pin['blob']!='ded4069d19334949f873cfd6d1dd9028aacf9f9c' or blob(pub,pin['path'])!=pin['blob']
+                or at(pub,pin['path'])!=plan or pin['sha256']!=plan['plan_sha256'] or pin['version']!=plan['version']
+                or len(plan['ledger']['units'])!=4 or any(u['state']!='DONE' for u in plan['ledger']['units'].values())):
+            raise PlanError('administrative bridge frozen science/plan identity changed')
+        import base64
+        def retry(s):return hashlib.sha256(base64.b64decode(s['retry_accounting_b64'],validate=True)).hexdigest()
+        if retry(state(pub))!=g['retry_accounting_sha256']:raise PlanError('administrative bridge retry identity changed')
+        for p,v in scope['source_before_git_blobs'].items():
+            if blob(g['observed_main_head'],p)!=v:raise PlanError('administrative bridge source parent changed')
+        head=_git(root,'rev-parse','origin/gpt-dispatch'); parents(head); live=state(head)
+        _retry_lineage_ancestor(root,head,pub,g['original_lock_commit'])
+        aliases={prefix+'_grant':path,prefix+'_grant_publication_commit':pub,prefix+'_authorization_id':g['authorization_id'],
+            prefix+'_grant_blob':original,prefix+'_grant_consumed':'false'}
+        def unconsumed_lineage(tip):
+            seen=set()
+            while True:
+                if tip in seen:raise PlanError('administrative bridge cyclic consumption lineage')
+                seen.add(tip);s=state(tip)
+                if blob(tip,path)!=original or any(s.get(k)!=v for k,v in aliases.items() if k in s):
+                    raise PlanError('administrative bridge previously consumed/restored authority')
+                if tip==pub:break
+                ps=parents(tip)
+                if len(ps)!=1 or tip==g['original_lock_commit']:raise PlanError('administrative bridge unconsumed lineage detached')
+                tip=ps[0]
+        result=dict(grant=g,replacements={},source_before=scope['source_before_git_blobs'],repair_paths=set(scope['source_paths']),observed_main=g['observed_main_head'])
+        if not require_consumed:
+            identity(live)
+            unconsumed_lineage(head)
+            if (live.get('executor_status')!='ACTIVE' or blob(head,path)!=original or retry(live)!=g['retry_accounting_sha256']
+                    or blob(head,pin['path'])!=pin['blob'] or at(head,pin['path'])!=plan
+                    or _git(root,'rev-parse','origin/main')!=g['observed_main_head']):
+                raise PlanError('administrative bridge inactive or consumed authority')
+            return result
+        commit=proof.get(prefix+'_consumption_commit'); receipt=at(commit,path); row=receipt['consumption']
+        parent=row['expected_dispatch_head']; parents(parent); old=state(parent); new=state(commit); checkpoint=row['main_checkpoint']
+        unconsumed_lineage(parent)
+        parents(g['observed_main_head']); parents(checkpoint)
+        changed=set(_git(root,'diff','--name-only',g['observed_main_head'],checkpoint).splitlines())
+        if ({k:v for k,v in receipt.items() if k!='consumption'}!={k:v for k,v in g.items() if k!='consumption'}
+                or type(row['count']) is not int or row['count']!=1 or row['original_authorization_blob']!=original
+                or parents(commit)!=[parent] or blob(parent,path)!=original
+                or parents(checkpoint)!=[g['observed_main_head']] or changed!=TERMINAL_OVERLAY_PLANNER_PATHS
+                or set(_git(root,'diff','--name-only',parent,commit).splitlines())!={path,sp}
+                or row['source_before_git_blobs']!=scope['source_before_git_blobs'] or set(row['source_after_git_blobs'])!=changed
+                or row['execution_plan_blob']!=pin['blob'] or row['focused_validation']['status']!='PASS'
+                or row['focused_validation']['exit_code']!=0 or blob(commit,pin['path'])!=pin['blob']
+                or proof.get(prefix+'_grant_blob')!=blob(commit,path)):
+            raise PlanError('administrative bridge exact consumption/checkpoint mismatch')
+        identity(old);identity(new)
+        for s in (old,new):
+            if s.get('executor_status')!='ACTIVE' or retry(s)!=g['retry_accounting_sha256']:raise PlanError('administrative bridge consumption retry/owner changed')
+        control={prefix+'_grant',prefix+'_grant_publication_commit',prefix+'_authorization_id',prefix+'_grant_blob',prefix+'_grant_consumed'}
+        if ({k:v for k,v in old.items() if k not in control}!={k:v for k,v in new.items() if k not in control}
+                or new.get(prefix+'_grant_consumed')!='true' or new.get(prefix+'_grant_blob')!=blob(commit,path)
+                or any(new.get(prefix+k)!=proof.get(prefix+k) for k in ('_grant','_grant_publication_commit','_authorization_id'))):
+            raise PlanError('administrative bridge changed predecessor control state')
+        for p in _git(root,'ls-tree','-r','--name-only',pub,ns).splitlines():
+            if p!=path and blob(commit,p)!=blob(pub,p):raise PlanError('administrative bridge rewrote predecessor or user evidence')
+        _retry_lineage_ancestor(root,head,commit,g['original_lock_commit'])
+        tip=head; visited=set()
+        consumed_aliases={**aliases,prefix+'_grant_blob':proof[prefix+'_grant_blob'],prefix+'_grant_consumed':'true'}
+        while True:
+            if tip in visited:raise PlanError('administrative bridge cyclic terminal lineage')
+            visited.add(tip);s=state(tip)
+            present_at_tip=subprocess.run(['git','cat-file','-e',tip+':'+path],cwd=root,capture_output=True).returncode==0
+            identity(s,terminal=s.get('status')=='COMPLETE')
+            if retry(s)!=g['retry_accounting_sha256']:raise PlanError('administrative bridge retry reset in terminal lineage')
+            if present_at_tip:
+                if blob(tip,path)!=proof[prefix+'_grant_blob'] or any(s.get(k)!=v for k,v in consumed_aliases.items()):
+                    raise PlanError('administrative bridge consumed authority restored/changed in lineage')
+            elif s.get('status')!='COMPLETE' or not s.get('execution_plan_terminal_reference'):
+                raise PlanError('administrative bridge premature retirement in lineage')
+            if s.get('status')=='RUNNING' and blob(tip,pin['path'])!=pin['blob']:
+                raise PlanError('administrative bridge plan changed in terminal lineage')
+            if tip==commit:break
+            ps=parents(tip)
+            if len(ps)!=1:raise PlanError('administrative bridge detached terminal lineage')
+            tip=ps[0]
+        for p,v in row['source_after_git_blobs'].items():
+            if blob(checkpoint,p)!=v or _git(root,'hash-object','--path='+p,p)!=v:raise PlanError('administrative bridge physical source drift: '+p)
+            result['replacements'][p]=v
+        present=subprocess.run(['git','cat-file','-e',head+':'+path],cwd=root,capture_output=True).returncode==0
+        if present and (blob(head,path)!=proof[prefix+'_grant_blob']
+                or any(live.get(k)!=v for k,v in {**aliases,prefix+'_grant_blob':proof[prefix+'_grant_blob'],prefix+'_grant_consumed':'true'}.items())):
+            raise PlanError('administrative bridge consumed receipt/control changed')
+        if live.get('status')=='RUNNING':
+            identity(live)
+            if not present or retry(live)!=g['retry_accounting_sha256'] or blob(head,pin['path'])!=pin['blob']:
+                raise PlanError('administrative bridge live lock/plan/retry changed')
+        else:
+            identity(live,terminal=True)
+            ref=live.get('execution_plan_terminal_reference',''); match=re.fullmatch('([a-f0-9]{40}):RESULTS/'+re.escape(t)+r'\.json#execution_plan',ref)
+            if not present:
+                if not match:raise PlanError('administrative bridge retired canonical reference missing')
+                final=at(match[1],'RESULTS/'+t+'.json')
+                if (final.get('execution_plan')!=plan or final.get('status')!='COMPLETE'
+                        or final.get('administrative_closure',{}).get('historical_provenance_status')!='UNVERIFIED'
+                        or final.get('terminal_review_overlay_proof',{}).get(prefix+'_consumption_commit')!=commit):
+                    raise PlanError('administrative bridge retired procedure proof changed')
+        result.update(checkpoint=checkpoint)
+        return result
+    except PlanError:
+        raise
+    except (KeyError,TypeError,ValueError,subprocess.CalledProcessError) as error:
+        raise PlanError('administrative bridge missing or malformed exact proof') from error
+
+
+class _AdministrativeHistoricalBindings:
+    """Exact declaration-level disposition; never a whole-path hash waiver."""
+    def __init__(self,root,rows,entries):
+        self.root=Path(root);self.rows={};self.owners={};self.unverified=set();self.verified=set()
+        if len(rows)!=7:raise PlanError('administrative historical scope count changed')
+        for index,row in enumerate(rows):
+            owner=row['declared_by'][0]
+            if len(row['declared_by'])!=1 or entries.get(owner,(None,None))[1]!=row['declaring_owner_blob']:
+                raise PlanError('administrative historical declaring owner blob changed')
+            raw=subprocess.check_output(['git','cat-file','blob',row['declaring_owner_blob']],cwd=root)
+            self.owners[owner]=json.loads(raw)
+            for pointer in row['exact_sha256_json_pointers']:
+                parts=tuple(p.replace('~1','/').replace('~0','~') for p in pointer.split('/')[1:])
+                key=(owner,parts[:-1])
+                if parts[-1]!='sha256' or key in self.rows:raise PlanError('administrative historical duplicate/unsafe pointer')
+                declaration=self.declaration(owner,parts[:-1])
+                if declaration.get('sha256')!=row['expected_sha256']:raise PlanError('administrative historical original declaration changed')
+                self.rows[key]=(index,row,declaration)
+            if index<3:
+                if row['historical_proof']['status']!='UNPROVEN_STOP' or row['content_owner']!=row['path'] or entries.get(row['path'],(None,None))[1]!=row['git_blob']:
+                    raise PlanError('administrative historical unverified target changed')
+                raw=subprocess.check_output(['git','cat-file','blob',row['git_blob']],cwd=root)
+                content=raw.replace(b'\r\n',b'\n') if row['hash_mode']=='UTF8_LF' else raw
+                if hashlib.sha256(content).hexdigest()!=row['actual_git_sha256']:
+                    raise PlanError('administrative historical current target hash changed')
+        if len(self.rows)!=8:raise PlanError('administrative historical occurrence count changed')
+    def declaration(self,owner,pointer):
+        value=self.owners[owner]
+        for p in pointer:value=value[int(p)] if isinstance(value,list) else value[p]
+        return copy.deepcopy(value)
+    def match(self,owner,pointer,value):
+        key=(owner,tuple(str(p) for p in pointer)); item=self.rows.get(key)
+        if item is None:return None
+        index,row,original=item
+        if value!=original or key in self.unverified or key in self.verified:
+            raise PlanError('administrative historical altered or duplicate exact occurrence')
+        if index<3:
+            self.unverified.add(key)
+            return dict(status='UNVERIFIED',path=row['path'],expected_sha256=row['expected_sha256'],hash_mode=row['hash_mode'])
+        proof=row['historical_proof']; commit=proof['git_commit']; blob=proof['git_blob']
+        _exact_object(self.root,commit,row['path'])
+        if _git(self.root,'cat-file','-t',commit)!='commit' or _git(self.root,'rev-parse',commit+':'+row['path'])!=blob:
+            raise PlanError('administrative historical authentic Git publication mismatch')
+        raw=subprocess.check_output(['git','cat-file','blob',blob],cwd=self.root)
+        content=raw.replace(b'\r\n',b'\n') if row['hash_mode']=='UTF8_LF' else raw
+        if proof['sha256']!=row['expected_sha256'] or proof['hash_mode']!=row['hash_mode'] or hashlib.sha256(content).hexdigest()!=row['expected_sha256']:
+            raise PlanError('administrative historical authentic source hash mismatch')
+        self.verified.add(key)
+        return dict(status='VERIFIED_GIT_OBJECT',path=row['path'],sha256=row['expected_sha256'],hash_mode=row['hash_mode'],git_commit=commit,git_blob=blob)
+    def finish(self,*,require_verified_historical=True):
+        if len(self.unverified)!=4 or require_verified_historical and len(self.verified)!=4:
+            raise PlanError('administrative historical exact dependency closure incomplete')
+
+
+def verify_ci_historical_control_binding_authority(root, plan, proof, *, require_consumed=True):
+    """Prove the exact one-use historical-reader source successor, not a replan."""
+    root=Path(root); b=plan['binding']; prefix=HISTORICAL_CONTROL_PROOF
+    fields={'_grant','_grant_publication_commit','_original_authorization_blob','_authorization_id','_consumption_commit','_grant_blob'}
+    if {k for k in proof if k.startswith(prefix+'_')}-{prefix+k for k in fields}:
+        raise PlanError('historical control successor extra caller authority')
+    sp='CENTRAL/CODEX_JOB_STATE.md'; control='ci_historical_control_binding'
+    def obj(c,p): return json.loads(_exact_object(root,c,p))
+    def blob(c,p): _exact_object(root,c,p); return _git(root,'rev-parse',c+':'+p)
+    def parents(c):
+        if not isinstance(c,str) or not re.fullmatch('[a-f0-9]{40}',c):raise PlanError('historical control exact commit missing')
+        if subprocess.run(['git','cat-file','-e',c+'^{commit}'],cwd=root,capture_output=True).returncode:
+            subprocess.run(['git','fetch','--no-tags','--depth=1','origin',c],cwd=root,check=True,capture_output=True)
+        return re.findall(r'^parent ([a-f0-9]{40})$',_git(root,'cat-file','-p',c),re.M)
+    def state(c):return skill_router._parse_metadata(_exact_object(root,c,sp))
+    def identity(s):
+        expected={'status':'RUNNING','task_id':b['task_id'],'running_input_blob':b['input_blob'],
+            'running_main_base':b['base_commit'],'dispatch_base_commit':b['base_commit'],
+            'executor_thread_id':b['executor_thread_id'],'execution_checkout':b['execution_checkout'],'target_repo':b['target_repo']}
+        if any(s.get(k)!=v for k,v in expected.items()):raise PlanError('historical control same-lock identity mismatch')
+    try:
+        path='DATA/Download/'+b['task_id']+'/ci-historical-control-binding-compatibility-authorization.json'
+        pub=proof.get(prefix+'_grant_publication_commit'); g=obj(pub,path); original=blob(pub,path)
+        permit=g.get('one_time_bounded_repair',{}); pin=g.get('preserve_execution_plan',{}); previous=g.get('expected_dispatch_head')
+        state(previous)  # Recover both exact publication diff endpoints in shallow CI.
+        expected_scope=dict(owner='RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json',
+            owner_blob='53bb46e1445d4dbad07afe9273c239fd9f8a7ab6',
+            json_pointer='records[1].independent_reviews.A_CLOSURE_CONTROL_PAIR.git_source_bindings',
+            exact_legacy_binding_count=4,legacy_key='commit',current_expected_key='git_commit',
+            required_fields_preserved=['path','git_blob','sha256','hash_mode'],
+            all_original_git_commit_values=['78057f3e8ae7a71cd3ce53d6df741503dcac9b69']*2+['8a5743d8bf2873f7b9d18b64aa5084300be26a29']*2,
+            no_historical_byte_mutation=True)
+        if (g.get('kind')!='USER_EXPLICIT_SAME_LOCK_TERMINAL_CI_HISTORICAL_BINDING_SUCCESSOR'
+                or type(g.get('schema_version')) is not int or g['schema_version']!=1
+                or g.get('authorization_id')!='JOB45_V62_HISTORICAL_CONTROL_BINDING_CI_20261010'
+                or g.get('consumption')!={'count':0} or type(g['consumption']['count']) is not int
+                or g.get('user_authority',{}).get('source')!='DIRECT_USER_MESSAGE'
+                or not g['user_authority'].get('original_user_message') or not g['user_authority'].get('approved_context')
+                or g.get('original_task_status')!='RUNNING' or g.get('original_executor_status')!='PENDING'
+                or g.get('preserve_research_intent') is not True
+                or any(g.get(k) is not True for k in ('no_new_top_level_task','no_second_preflight','no_retry_budget_reset'))
+                or permit.get('authorized') is not True or type(permit.get('max_consumptions')) is not int or permit['max_consumptions']!=1
+                or len(permit.get('source_change_paths',[]))!=2 or set(permit['source_change_paths'])!=TERMINAL_OVERLAY_PLANNER_PATHS
+                or permit.get('conditional_related_regression_test_paths')!=['tests/test_terminal_workflow_reliability.py']
+                or permit.get('conditional_final_package_only_paths')!=['RESULTS/'+b['task_id']+'.json','RESULTS/'+b['task_id']+'.md']
+                or permit.get('allowed_terminal_pointer_projection_only')!=['CENTRAL/CURRENT_STATUS.md','CENTRAL/ACTIVE_JOB_CONTRACT.json','CENTRAL/MAINLINE_AUTHORIZATION.json']
+                or g.get('verified_historical_scope')!=expected_scope
+                or any(proof.get(prefix+k)!=v for k,v in [('_grant',path),('_original_authorization_blob',original),('_authorization_id',g['authorization_id'])])
+                or parents(pub)!=[previous] or set(_git(root,'diff','--name-only',previous,pub).splitlines())!={path}):
+            raise PlanError('historical control exact one-use publication/scope mismatch')
+        for k,v in [('task_id','task_id'),('current_input_blob','input_blob'),('running_main_base','base_commit'),
+                ('executor_thread_id','executor_thread_id'),('execution_checkout','execution_checkout'),('target_repo','target_repo'),('preserve_job','mainline_job')]:
+            if g.get(k)!=b[v]:raise PlanError('historical control foreign identity: '+k)
+        if g.get('original_lock_commit')!=proof.get('dispatch_lock_commit'):raise PlanError('historical control original lock mismatch')
+        identity(state(previous)); identity(state(pub)); identity(state(g['original_lock_commit']))
+        predecessor=g.get('predecessor',{}); prior_path='DATA/Download/'+b['task_id']+'/terminal-closure-compatibility-authorization.json'
+        prior=obj(pub,prior_path)
+        if (state(previous).get('executor_status')!='PENDING' or blob(pub,'CENTRAL/CODEX_INPUT.md')!=b['input_blob']
+                or blob(g['original_lock_commit'],'CENTRAL/CODEX_INPUT.md')!=b['input_blob']
+                or set(pin)!={'path','blob','version','sha256'} or pin['path']!='TEMPORARY/'+b['task_id']+'/execution-plan.json'
+                or pin['version']!=plan.get('version') or pin['sha256']!=plan.get('plan_sha256')
+                or blob(pub,pin['path'])!=pin['blob'] or obj(pub,pin['path'])!=plan
+                or len(plan.get('ledger',{}).get('units',{}))!=4 or any(u.get('state')!='DONE' for u in plan['ledger']['units'].values())
+                or len(plan['ledger'].get('checks',{}))!=7 or any(c.get('state')!='PASS' for c in plan['ledger']['checks'].values())
+                or predecessor.get('grant_path')!=prior_path or predecessor.get('authorization_id')!=prior.get('authorization_id')
+                or predecessor.get('consumed_once') is not True or predecessor.get('do_not_reopen') is not True
+                or predecessor.get('final_main_commit')!=g.get('observed_main_head')
+                or prior.get('consumption',{}).get('count')!=1
+                or predecessor.get('original_authorization_blob')!=prior['consumption'].get('original_authorization_blob')):
+            raise PlanError('historical control frozen plan/predecessor changed')
+        advertised=_git(root,'ls-remote','origin','refs/heads/gpt-dispatch').splitlines()
+        if len(advertised)!=1 or not re.fullmatch('[a-f0-9]{40}\\trefs/heads/gpt-dispatch',advertised[0]):
+            raise PlanError('historical control durable head unavailable')
+        head=advertised[0].split()[0]; live=state(head)
+        _retry_lineage_ancestor(root,head,pub,g['original_lock_commit'])
+        aliases={control+'_grant':path,control+'_grant_publication_commit':pub,control+'_authorization_id':g['authorization_id']}
+        result=dict(grant=g,allowed_paths=TERMINAL_OVERLAY_PLANNER_PATHS,replacements={},source_before={})
+        if not require_consumed:
+            identity(live)
+            if (live.get('executor_status')!='ACTIVE' or blob(head,path)!=original or live.get(control+'_grant_consumed')!='false'
+                    or live.get(control+'_grant_blob')!=original or any(live.get(k)!=v for k,v in aliases.items())
+                    or blob(head,pin['path'])!=pin['blob'] or _git(root,'rev-parse','origin/main')!=g['observed_main_head']):
+                raise PlanError('historical control unconsumed authority stale')
+            return result
+        commit=proof.get(prefix+'_consumption_commit'); receipt=obj(commit,path); row=receipt.get('consumption',{})
+        parent=row.get('expected_dispatch_head'); old=state(parent); new=state(commit); checkpoint=row.get('main_checkpoint')
+        observed=g['observed_main_head']; parents(observed); parents(checkpoint)
+        changed=set(_git(root,'diff','--name-only',observed,checkpoint).splitlines())
+        if ({k:v for k,v in receipt.items() if k!='consumption'}!={k:v for k,v in g.items() if k!='consumption'}
+                or type(row.get('count')) is not int or row['count']!=1 or row.get('original_authorization_blob')!=original
+                or parents(commit)!=[parent] or blob(parent,path)!=original or parents(checkpoint)!=[observed]
+                or changed!=TERMINAL_OVERLAY_PLANNER_PATHS or set(row.get('changed_main_paths',[]))!=changed
+                or set(_git(root,'diff','--name-only',parent,commit).splitlines())!={path,sp}
+                or any(s.get('executor_status')!='ACTIVE' for s in (old,new))
+                or old.get(control+'_grant_consumed')!='false' or new.get(control+'_grant_consumed')!='true'
+                or old.get(control+'_grant_blob')!=original or new.get(control+'_grant_blob')!=blob(commit,path)
+                or any(s.get(k)!=v for s in (old,new) for k,v in aliases.items())
+                or proof.get(prefix+'_grant_blob')!=blob(commit,path)
+                or {k:v for k,v in old.items() if k not in {control+'_grant_blob',control+'_grant_consumed'}}!={k:v for k,v in new.items() if k not in {control+'_grant_blob',control+'_grant_consumed'}}
+                or blob(parent,pin['path'])!=pin['blob'] or blob(commit,pin['path'])!=pin['blob']
+                or blob(parent,prior_path)!=blob(commit,prior_path) or blob(pub,prior_path)!=blob(commit,prior_path)
+                or row.get('execution_plan_blob')!=pin['blob'] or row.get('focused_validation',{}).get('status')!='PASS'
+                or row.get('focused_validation',{}).get('exit_code')!=0):
+            raise PlanError('historical control durable consumption/checkpoint mismatch')
+        identity(old); identity(new); _retry_lineage_ancestor(root,head,commit,g['original_lock_commit'])
+        if set(row.get('source_before_git_blobs',{}))!=changed or set(row.get('source_after_git_blobs',{}))!=changed:
+            raise PlanError('historical control extra source pins')
+        for p in changed:
+            before=blob(observed,p); after=blob(checkpoint,p)
+            if row['source_before_git_blobs'][p]!=before or row['source_after_git_blobs'][p]!=after or _git(root,'hash-object','--path='+p,p)!=after:
+                raise PlanError('historical control exact successor source drift: '+p)
+            result['source_before'][p]=before;result['replacements'][p]=after
+        present=subprocess.run(['git','cat-file','-e',head+':'+path],cwd=root,capture_output=True).returncode==0
+        if present and (blob(head,path)!=proof[prefix+'_grant_blob'] or any(live.get(k)!=v for k,v in aliases.items())
+                or live.get(control+'_grant_blob')!=proof[prefix+'_grant_blob'] or live.get(control+'_grant_consumed')!='true'):
+            raise PlanError('historical control durable receipt/control alias changed')
+        if live.get('status')=='RUNNING':
+            identity(live)
+            if not present or blob(head,pin['path'])!=pin['blob']:raise PlanError('historical control live owner changed')
+        elif live.get('status')!='COMPLETE' or any(live.get(k)!=b[v] for k,v in [('task_id','task_id'),('executor_thread_id','executor_thread_id'),('dispatch_base_commit','base_commit')]):
+            raise PlanError('historical control terminal owner changed')
+        if not present:
+            ref=live.get('execution_plan_terminal_reference','');match=re.fullmatch('([a-f0-9]{40}):RESULTS/'+re.escape(b['task_id'])+r'\.json#execution_plan',ref)
+            if not match:raise PlanError('historical control retired canonical reference missing')
+            terminal=obj(match[1],'RESULTS/'+b['task_id']+'.json')
+            if terminal.get('execution_plan')!=plan or terminal.get('status')!='COMPLETE' or terminal.get('original_lock_commit')!=g['original_lock_commit']:
+                raise PlanError('historical control retired terminal changed')
+        result.update(checkpoint=checkpoint)
+        return result
+    except (KeyError,TypeError,json.JSONDecodeError,subprocess.CalledProcessError) as error:
+        raise PlanError('historical control exact proof missing or malformed') from error
 
 
 def verify_terminal_closure_compatibility_authority(root, plan, proof, *, require_consumed=True):
     """Exact one-use successor for the two authorized V62 terminal seams only."""
     root=Path(root); b=plan['binding']; prefix=TERMINAL_CLOSURE_PROOF
+    successor=(verify_administrative_closure_authority(root,plan,proof) if any(k.startswith(ADMINISTRATIVE_CLOSURE_PROOF+'_') for k in proof)
+        else verify_ci_historical_control_binding_authority(root,plan,proof) if any(k.startswith(HISTORICAL_CONTROL_PROOF+'_') for k in proof) else None)
     fields={'_grant','_grant_publication_commit','_original_authorization_blob','_authorization_id','_consumption_commit','_grant_blob'}
     if {k for k in proof if k.startswith(prefix+'_')} - {prefix+k for k in fields}:
         raise PlanError('terminal compatibility extra caller authority')
@@ -3104,10 +3472,12 @@ def verify_terminal_closure_compatibility_authority(root, plan, proof, *, requir
         identity(old); identity(new); _retry_lineage_ancestor(root,head,commit,g['original_lock_commit'])
         for p in changed:
             before=blob(g['observed_main_head'],p); after=blob(checkpoint,p)
+            expected=successor['replacements'].get(p,after) if successor else after
             if (row.get('source_before_git_blobs',{}).get(p)!=before or row.get('source_after_git_blobs',{}).get(p)!=after
-                    or _git(root,'hash-object','--path='+p,p)!=after):
+                    or successor and p in successor['replacements'] and successor['source_before'][p]!=after
+                    or _git(root,'hash-object','--path='+p,p)!=expected):
                 raise PlanError('terminal compatibility exact successor source drift: '+p)
-            result['replacements'][p]=after
+            result['replacements'][p]=expected
         if set(row.get('source_before_git_blobs',{}))!=changed or set(row.get('source_after_git_blobs',{}))!=changed:
             raise PlanError('terminal compatibility extra source pins')
         present=subprocess.run(['git','cat-file','-e',head+':'+path],cwd=root,capture_output=True).returncode==0
@@ -5177,6 +5547,38 @@ def _blocked_sparse_declarations(root, plan, metadata, manifest):
     return future,historical,control_bindings,live,review_regions,superseded
 
 
+def _historical_v62_control_rows(root, plan, owner, pointer, value, entries):
+    """Read the four sealed control observations, without rewriting their owner."""
+    expected_owner='RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json'
+    expected_pointer=('records',1,'independent_reviews','A_CLOSURE_CONTROL_PAIR','git_source_bindings')
+    if owner!=expected_owner or pointer!=expected_pointer:
+        return None
+    binding=plan.get('binding',{})
+    base='11d747697a2e78650f2ba59e278ecc99ae4d583c'
+    pinned='53bb46e1445d4dbad07afe9273c239fd9f8a7ab6'
+    if (binding.get('task_id')!='JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008'
+            or binding.get('input_blob')!='d3c229b021caa31f7a224ce2b999ed7ce785d110'
+            or binding.get('base_commit')!=base or entries.get(owner)!=('100644',pinned)):
+        raise PlanError('V62 historical control owner/task binding mismatch')
+    raw=_exact_object(root,base,owner)
+    if (_git(root,'rev-parse',base+':'+owner)!=pinned
+            or _git(root,'rev-parse','HEAD:'+owner)!=pinned):
+        raise PlanError('V62 historical control immutable owner changed')
+    original=json.loads(raw)['records'][1]['independent_reviews']['A_CLOSURE_CONTROL_PAIR']['git_source_bindings']
+    commits=['78057f3e8ae7a71cd3ce53d6df741503dcac9b69']*2+['8a5743d8bf2873f7b9d18b64aa5084300be26a29']*2
+    paths=['CENTRAL/CODEX_INPUT.md','CENTRAL/CODEX_JOB_STATE.md']*2
+    if (not isinstance(value,list) or len(value)!=4 or value!=original
+            or any(not isinstance(row,dict) or set(row)!={'commit','path','git_blob','sha256','hash_mode'}
+                or row['commit']!=commit or row['path']!=path or row['hash_mode']!='UTF8_LF'
+                or not re.fullmatch('[a-f0-9]{40}',row['git_blob'])
+                or not re.fullmatch('[a-f0-9]{64}',row['sha256'])
+                for row,commit,path in zip(value,commits,paths))):
+        raise PlanError('V62 historical control exact four declarations changed')
+    # The ordinary historical verifier below still proves every commit, path,
+    # blob, hash and mode. Only this exact immutable container has a legacy key.
+    return [{**{k:v for k,v in row.items() if k!='commit'},'git_commit':row['commit']} for row in value]
+
+
 def committed_dependency_paths(root, plan, metadata, entries, selected, *, terminal_manifest=None):
     """Compute read-only terminal closure from exact Git owners before validation.
 
@@ -5188,6 +5590,23 @@ def committed_dependency_paths(root, plan, metadata, entries, selected, *, termi
     if metadata.get('task_id') != plan['binding']['task_id'] or set(selected) != set(plan['skills']):
         raise PlanError('dependency recovery task/Skill identity mismatch')
     root = Path(root).resolve(); pending = set(selected); seen = set(); bindings = {}; binding_owners={}
+    administrative=None
+    if any(k.startswith(ADMINISTRATIVE_CLOSURE_PROOF+'_') for k in metadata):
+        authority=verify_administrative_closure_authority(root,plan,metadata)
+        package_path='RESULTS/'+plan['binding']['task_id']+'.json'
+        current_head=_git(root,'rev-parse','HEAD')
+        if entries.get(package_path,(None,None))[1]!=_git(root,'rev-parse',current_head+':'+package_path):
+            raise PlanError('administrative dependency canonical owner index changed')
+        package=json.loads(_exact_object(root,current_head,package_path))
+        disposition=package.get('administrative_closure',{})
+        previous=json.loads(_exact_object(root,authority['grant']['observed_main_head'],package_path))
+        if (package.get('status')!='COMPLETE' or package.get('task_id')!=plan['binding']['task_id']
+                or package.get('execution_plan')!=plan or package.get('frozen_v62')!=previous['frozen_v62']
+                or disposition.get('historical_limits')!=authority['grant']['historical_bindings'][:3]
+                or any(disposition.get(k)!=v for k,v in authority['grant']['disposition'].items())
+                or any(package.get('terminal_review_overlay_proof',{}).get(k)!=v for k,v in metadata.items() if k.startswith(ADMINISTRATIVE_CLOSURE_PROOF+'_'))):
+            raise PlanError('administrative dependency closure canonical limited disposition changed')
+        administrative=_AdministrativeHistoricalBindings(root,authority['grant']['historical_bindings'],entries)
     future={};sealed_reads={};control_bindings=[];live=[];origins={};review_regions=set();superseded={}
     if terminal_manifest is not None:
         future,sealed_reads,control_bindings,live,review_regions,superseded=_blocked_sparse_declarations(root,plan,metadata,terminal_manifest)
@@ -5541,6 +5960,20 @@ def committed_dependency_paths(root, plan, metadata, entries, selected, *, termi
         binding_owners.setdefault((relative,expected,mode),set()).add(owner)
     def references(value, *, owner, model=False, slot=None, record_task=None, slot_item=False,
                    candidate_commit=None, historical_source=False, provenance_owner=False, pointer=(), declarations=False, checker_review=False,legacy_sources=False):
+        limited=administrative.match(owner,pointer,value) if administrative else None
+        if limited:
+            pending.add(limited['path']);origins.setdefault(limited['path'],set()).add(('OWNER',owner))
+            if limited['status']=='UNVERIFIED':
+                # Local reader projection only. Keep walking the declaration and
+                # materializing owners/targets; do not add a verified hash proof.
+                value={k:v for k,v in value.items() if k!='sha256'}
+            else:
+                value={k:v for k,v in limited.items() if k!='status'}
+                historical_source=True
+        legacy_controls=_historical_v62_control_rows(root,plan,owner,pointer,value,entries)
+        if legacy_controls is not None:
+            value=legacy_controls
+            historical_source=True
         if owner==terminal_owner and pointer in superseded:
             before,current,raw_effect=superseded[pointer]
             if value!=before:raise PlanError('blocked sparse recovery superseded observation changed')
@@ -5777,6 +6210,7 @@ def committed_dependency_paths(root, plan, metadata, entries, selected, *, termi
                     raise PlanError('dependency recovery committed evidence hash mismatch: '+relative+
                         '; declared by '+', '.join(sorted(binding_owners[(relative,expected,mode)])))
             verified_content_bindings.add(identity)
+    if administrative:administrative.finish()
     return sorted(seen)
 
 

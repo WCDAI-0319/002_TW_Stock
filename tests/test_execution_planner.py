@@ -16,6 +16,42 @@ from tools import execution_planner as planner
 ROOT = Path(__file__).resolve().parents[1]
 
 
+class V62HistoricalControlBindingTests(unittest.TestCase):
+    """Exact preserved Git owner, without changing any canonical evidence."""
+    def setUp(self):
+        self.owner='RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json'
+        self.pointer=('records',1,'independent_reviews','A_CLOSURE_CONTROL_PAIR','git_source_bindings')
+        self.plan=json.loads((ROOT/'RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008.json').read_text(encoding='utf8'))['execution_plan']
+        self.value=json.loads((ROOT/self.owner).read_text(encoding='utf8'))['records'][1]['independent_reviews']['A_CLOSURE_CONTROL_PAIR']['git_source_bindings']
+        self.entries={self.owner:('100644',subprocess.check_output(['git','rev-parse','HEAD:'+self.owner],cwd=ROOT).decode().strip())}
+    def verify(self,**changes):
+        args=dict(root=ROOT,plan=self.plan,owner=self.owner,pointer=self.pointer,value=self.value,entries=self.entries)
+        args.update(changes)
+        return planner._historical_v62_control_rows(**args)
+    def test_exact_four_aliases_are_historical_and_do_not_mutate_evidence(self):
+        before=copy.deepcopy(self.value); plan=copy.deepcopy(self.plan)
+        result=self.verify(); self.assertEqual(4,len(result))
+        self.assertEqual([r['commit'] for r in before],[r['git_commit'] for r in result])
+        self.assertTrue(all('commit' not in r for r in result))
+        self.assertEqual(before,self.value); self.assertEqual(plan,self.plan)
+    def test_missing_extra_conflicting_or_forged_rows_reject(self):
+        cases=[self.value[:-1],self.value+[self.value[0]]]
+        for key,value in [('commit','f'*40),('git_blob','f'*40),('sha256','f'*64),
+                          ('path','CENTRAL/MAINLINE_AUTHORIZATION.json'),('hash_mode','RAW_BYTES'),('git_commit','f'*40)]:
+            bad=copy.deepcopy(self.value);bad[0][key]=value;cases.append(bad)
+        bad=copy.deepcopy(self.value);del bad[0]['commit'];cases.append(bad)
+        for bad in cases:
+            with self.subTest(value=bad[0]),self.assertRaises(planner.PlanError):self.verify(value=bad)
+    def test_alias_never_applies_to_other_owners_or_records(self):
+        self.assertIsNone(self.verify(owner='RESULTS/foreign/job4-closure.json'))
+        self.assertIsNone(self.verify(pointer=('records',0,*self.pointer[2:])))
+    def test_foreign_task_input_base_or_owner_index_reject(self):
+        for key in ('task_id','input_blob','base_commit'):
+            p=copy.deepcopy(self.plan);p['binding'][key]='foreign'
+            with self.subTest(key=key),self.assertRaises(planner.PlanError):self.verify(plan=p)
+        with self.assertRaises(planner.PlanError):self.verify(entries={self.owner:('100644','f'*40)})
+
+
 class TerminalOverlayAuthorityTests(unittest.TestCase):
     """Real immutable Git objects exercise the terminal-only authority boundary."""
     def setUp(self):
@@ -189,6 +225,72 @@ class TerminalOverlayAuthorityTests(unittest.TestCase):
         original=copy.deepcopy(self.plan)
         result=self.verify(require_consumed=False)
         self.assertEqual(self.fallback,result['fallback_paths']); self.assertEqual(original,self.plan)
+
+    def test_historical_reader_successor_preserves_predecessor_and_shallow_recovery(self):
+        self.test_closure_compatibility_durable_successors_and_source_drift()
+        self.save('tools/jev_checkpoints.py','terminal compatibility successor\n')
+        old_consumption=self.proof[planner.TERMINAL_CLOSURE_PROOF+'_consumption_commit']
+        prior_path=self.proof[planner.TERMINAL_CLOSURE_PROOF+'_grant']
+        prior=json.loads(self.git('show',old_consumption+':'+prior_path))
+        observed=prior['consumption']['main_checkpoint']
+        self.git('update-ref','refs/remotes/origin/main',observed)
+        self.git('read-tree',old_consumption);self.state['executor_status']='PENDING';self.save_state();self.git('add','CENTRAL/CODEX_JOB_STATE.md')
+        pending=self.git('commit-tree',self.git('write-tree'),'-p',old_consumption,'-m','pending historical reader')
+        path='DATA/Download/'+self.binding['task_id']+'/ci-historical-control-binding-compatibility-authorization.json'
+        grant=dict(schema_version=1,kind='USER_EXPLICIT_SAME_LOCK_TERMINAL_CI_HISTORICAL_BINDING_SUCCESSOR',
+            authorization_id='JOB45_V62_HISTORICAL_CONTROL_BINDING_CI_20261010',task_id=self.binding['task_id'],
+            original_task_status='RUNNING',original_executor_status='PENDING',current_input_blob=self.binding['input_blob'],
+            running_main_base=self.base,observed_main_head=observed,expected_dispatch_head=pending,original_lock_commit=self.lock,
+            executor_thread_id=self.binding['executor_thread_id'],execution_checkout=self.binding['execution_checkout'],target_repo=self.binding['target_repo'],
+            preserve_job='JOB4_5',preserve_research_intent=True,
+            preserve_execution_plan=dict(path=self.plan_path,blob=self.plan_blob,version=1,sha256=self.plan['plan_sha256']),
+            predecessor=dict(grant_path=prior_path,authorization_id=prior['authorization_id'],original_authorization_blob=prior['consumption']['original_authorization_blob'],
+                consumed_once=True,do_not_reopen=True,final_main_commit=observed),
+            verified_historical_scope=dict(owner='RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json',
+                owner_blob='53bb46e1445d4dbad07afe9273c239fd9f8a7ab6',json_pointer='records[1].independent_reviews.A_CLOSURE_CONTROL_PAIR.git_source_bindings',
+                exact_legacy_binding_count=4,legacy_key='commit',current_expected_key='git_commit',required_fields_preserved=['path','git_blob','sha256','hash_mode'],
+                all_original_git_commit_values=['78057f3e8ae7a71cd3ce53d6df741503dcac9b69']*2+['8a5743d8bf2873f7b9d18b64aa5084300be26a29']*2,no_historical_byte_mutation=True),
+            user_authority=dict(source='DIRECT_USER_MESSAGE',original_user_message='continue',approved_context='exact four historical bindings'),
+            one_time_bounded_repair=dict(authorized=True,max_consumptions=1,source_change_paths=sorted(self.paths),
+                conditional_related_regression_test_paths=['tests/test_terminal_workflow_reliability.py'],
+                conditional_final_package_only_paths=['RESULTS/'+self.binding['task_id']+'.json','RESULTS/'+self.binding['task_id']+'.md'],
+                allowed_terminal_pointer_projection_only=['CENTRAL/CURRENT_STATUS.md','CENTRAL/ACTIVE_JOB_CONTRACT.json','CENTRAL/MAINLINE_AUTHORIZATION.json']),
+            no_new_top_level_task=True,no_second_preflight=True,no_retry_budget_reset=True,consumption={'count':0})
+        self.git('read-tree',pending);self.save_json(path,grant);original=self.git('hash-object','-w',path);self.git('add',path)
+        pub=self.git('commit-tree',self.git('write-tree'),'-p',pending,'-m','exact historical reader publication')
+        control='ci_historical_control_binding';prefix=planner.HISTORICAL_CONTROL_PROOF
+        self.state.update({control+'_grant':path,control+'_grant_blob':original,control+'_grant_consumed':'false',
+            control+'_grant_publication_commit':pub,control+'_authorization_id':grant['authorization_id'],'executor_status':'ACTIVE'})
+        self.git('read-tree',pub);self.save_state();self.git('add','CENTRAL/CODEX_JOB_STATE.md')
+        active=self.git('commit-tree',self.git('write-tree'),'-p',pub,'-m','same-lock continue')
+        self.git('update-ref','refs/heads/gpt-dispatch',active)
+        self.proof.update({prefix+'_grant':path,prefix+'_original_authorization_blob':original,prefix+'_grant_publication_commit':pub,prefix+'_authorization_id':grant['authorization_id']})
+        self.assertEqual(self.paths,planner.verify_ci_historical_control_binding_authority(self.root,self.plan,self.proof,require_consumed=False)['allowed_paths'])
+        self.git('read-tree',observed)
+        for p in self.paths:self.save(p,'exact historical reader successor\n');self.git('add',p)
+        checkpoint=self.git('commit-tree',self.git('write-tree'),'-p',observed,'-m','two reader source files')
+        self.git('read-tree',active)
+        receipt={**grant,'consumption':dict(count=1,original_authorization_blob=original,expected_dispatch_head=active,
+            main_checkpoint=checkpoint,changed_main_paths=sorted(self.paths),execution_plan_blob=self.plan_blob,
+            source_before_git_blobs={p:self.git('rev-parse',observed+':'+p) for p in self.paths},
+            source_after_git_blobs={p:self.git('rev-parse',checkpoint+':'+p) for p in self.paths},focused_validation=dict(status='PASS',exit_code=0))}
+        self.save_json(path,receipt);consumed_blob=self.git('hash-object','-w',path)
+        self.state.update({control+'_grant_blob':consumed_blob,control+'_grant_consumed':'true'});self.save_state();self.git('add',path,'CENTRAL/CODEX_JOB_STATE.md')
+        consumed=self.git('commit-tree',self.git('write-tree'),'-p',active,'-m','one historical reader consumption')
+        self.git('update-ref','refs/heads/gpt-dispatch',consumed)
+        self.proof.update({prefix+'_consumption_commit':consumed,prefix+'_grant_blob':consumed_blob})
+        result=self.verify();self.assertEqual(receipt['consumption']['source_after_git_blobs'],{p:result['replacements'][p] for p in self.paths})
+        self.assertEqual(prior,json.loads(self.git('show',consumed+':'+prior_path)))
+        self.git('update-ref','refs/heads/main',checkpoint)
+        temp=tempfile.TemporaryDirectory();self.addCleanup(temp.cleanup);clone=Path(temp.name)/'clone'
+        self.git('clone','--depth=1','--single-branch','--branch','main',self.root.as_uri(),str(clone))
+        self.assertEqual(result['replacements'],planner.verify_terminal_review_overlay_authority(clone,self.plan,self.proof)['replacements'])
+        for key in (prefix+'_original_authorization_blob','dispatch_lock_commit',prefix+'_consumption_commit'):
+            with self.subTest(key=key),self.assertRaises(planner.PlanError):
+                planner.verify_terminal_review_overlay_authority(self.root,self.plan,{**self.proof,key:'f'*40})
+        with self.assertRaises(planner.PlanError):planner.verify_ci_historical_control_binding_authority(self.root,self.plan,self.proof,require_consumed=False)
+        self.save('tools/execution_planner.py','ungranted source\n')
+        with self.assertRaises(planner.PlanError):self.verify()
 
     def test_foreign_identity_frozen_plan_and_failure_reason_reject(self):
         for key,value in [('task_id','foreign'),('input_blob','f'*40),('base_commit','f'*40),('executor_thread_id','foreign')]:
@@ -4241,5 +4343,179 @@ class UserPauseBlockedTerminalTests(unittest.TestCase):
             '--require-current-schema'],capture_output=True,text=True)
         self.assertEqual(0, result.returncode, result.stdout+result.stderr)
 
+
+class AdministrativeClosureBridgeTests(unittest.TestCase):
+    def setUp(self):
+        self.task='JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008'
+        self.pub='2cd5933abf5aa5c9e0494728161f10cbf9d21d49'
+        self.path='DATA/Download/'+self.task+'/administrative-closure-bridge-authorization-20261011.json'
+        self.grant=json.loads(planner._exact_object(ROOT,self.pub,self.path))
+        self.plan=json.loads(planner._exact_object(ROOT,self.pub,self.grant['execution_plan']['path']))
+        self.proof={'dispatch_lock_commit':self.grant['original_lock_commit'],
+            'bounded_repair_administrative_closure_grant':self.path,
+            'bounded_repair_administrative_closure_grant_publication_commit':self.pub,
+            'bounded_repair_administrative_closure_original_authorization_blob':subprocess.check_output(['git','rev-parse',self.pub+':'+self.path],cwd=ROOT).decode().strip(),
+            'bounded_repair_administrative_closure_authorization_id':self.grant['authorization_id']}
+    def verify(self,plan=None,proof=None,require_consumed=False):
+        original=planner._git
+        def snapshot(root,*args):
+            if args==('rev-parse','origin/gpt-dispatch'):return '45e3aa19c88503e59b391cf5d22d76537a58012d'
+            if args==('rev-parse','origin/main'):return self.grant['observed_main_head']
+            return original(root,*args)
+        planner._exact_object(ROOT,'45e3aa19c88503e59b391cf5d22d76537a58012d','CENTRAL/CODEX_JOB_STATE.md')
+        with patch.object(planner,'_git',side_effect=snapshot):
+            return planner.verify_administrative_closure_authority(ROOT,plan or self.plan,proof or self.proof,require_consumed=require_consumed)
+    def test_real_direct_user_publication_same_frozen_plan_is_valid_unconsumed(self):
+        result=self.verify()
+        self.assertEqual(3,result['grant']['limited_unverified_binding_count'])
+        self.assertFalse(result['grant']['disposition']['historical_reproducibility_certified'])
+    def test_foreign_lock_input_plan_and_extra_proof_are_rejected(self):
+        for field,value in [('dispatch_lock_commit','a'*40),('bounded_repair_administrative_closure_grant',self.path+'x'),('bounded_repair_administrative_closure_override',True)]:
+            p={**self.proof,field:value}
+            with self.subTest(field=field),self.assertRaises(planner.PlanError):
+                self.verify(proof=p)
+        changed=copy.deepcopy(self.plan);changed['binding']['input_blob']='a'*40
+        with self.assertRaises(planner.PlanError):self.verify(plan=changed)
+    def test_consumption_is_required_not_implied_by_user_approval(self):
+        with self.assertRaises(planner.PlanError):self.verify(require_consumed=True)
+    def test_consumed_alias_cannot_be_restored_to_an_unconsumed_grant(self):
+        exact=planner._exact_object;head='45e3aa19c88503e59b391cf5d22d76537a58012d'
+        def altered(root,commit,path):
+            raw=exact(root,commit,path)
+            if commit==head and path=='CENTRAL/CODEX_JOB_STATE.md':
+                raw='bounded_repair_administrative_closure_grant_consumed: true\n'+raw
+            return raw
+        with patch.object(planner,'_exact_object',side_effect=altered),self.assertRaisesRegex(planner.PlanError,'consumed/restored'):
+            self.verify()
+    def scope(self):
+        entries={p:(m,b) for m,b,s,p in (line.split(None,3) for line in subprocess.check_output(['git','ls-files','--stage'],cwd=ROOT).decode().splitlines())}
+        return planner._AdministrativeHistoricalBindings(ROOT,self.grant['historical_bindings'],entries)
+    def test_exact_four_unverified_occurrences_are_separate_from_verified_sources(self):
+        scope=self.scope()
+        for row in self.grant['historical_bindings'][:3]:
+            owner=row['declared_by'][0]
+            for pointer in row['exact_sha256_json_pointers']:
+                parent=tuple(p.replace('~1','/').replace('~0','~') for p in pointer.split('/')[1:-1])
+                value=scope.declaration(owner,parent)
+                disposition=scope.match(owner,parent,value)
+                self.assertEqual('UNVERIFIED',disposition['status'])
+                self.assertNotIn('git_commit',disposition)
+        scope.finish(require_verified_historical=False)
+        self.assertEqual(4,len(scope.unverified))
+    def test_pointer_hash_duplicate_and_missing_occurrence_fail_closed(self):
+        scope=self.scope();row=self.grant['historical_bindings'][0];owner=row['declared_by'][0];pointer=('source_files','engine')
+        value=scope.declaration(owner,pointer)
+        self.assertIsNone(scope.match(owner,('wrong','engine'),value))
+        with self.assertRaises(planner.PlanError):scope.match(owner,pointer,{**value,'sha256':'0'*64})
+        scope.match(owner,pointer,value)
+        with self.assertRaises(planner.PlanError):scope.match(owner,pointer,value)
+        with self.assertRaises(planner.PlanError):scope.finish()
+    def test_four_w14_sources_require_authentic_git_hash_proof(self):
+        scope=self.scope()
+        for row in self.grant['historical_bindings'][3:]:
+            owner=row['declared_by'][0]; pointer=tuple(p for p in row['exact_sha256_json_pointers'][0].split('/')[1:-1])
+            pin=scope.match(owner,pointer,scope.declaration(owner,pointer))
+            self.assertEqual('VERIFIED_GIT_OBJECT',pin['status'])
+            self.assertEqual(row['expected_sha256'],pin['sha256'])
+            self.assertEqual('1b32567351b0615650f4b0dfb0640b8568311287',pin['git_commit'])
+        with self.assertRaises(planner.PlanError):scope.finish()
+
+    def consumed_fixture(self):
+        tmp=tempfile.TemporaryDirectory();self.addCleanup(tmp.cleanup);r=Path(tmp.name)
+        def git(*args,env=None,data=None):
+            result=subprocess.run(['git',*args],cwd=r,env=env,input=data,capture_output=True)
+            if result.returncode:raise AssertionError('fixture Git failed: '+result.stderr.decode('utf8'))
+            return result.stdout.decode().strip()
+        git('init','-q');git('config','user.name','administrative bridge fixture');git('config','user.email','fixture@example.invalid')
+        objects=subprocess.check_output(['git','rev-parse','--path-format=absolute','--git-path','objects'],cwd=ROOT).decode().strip()
+        (r/'.git/objects/info/alternates').write_text(objects.replace('\\','/')+'\n',encoding='utf8',newline='\n')
+        base=self.grant['observed_main_head'];git('read-tree',base)
+        for p in self.grant['scope']['source_paths']:
+            q=r/p;q.parent.mkdir(parents=True,exist_ok=True);q.write_text('fixture exact administrative source\n')
+            git('add','--',p)
+        tree=git('write-tree');checkpoint=git('commit-tree',tree,'-p',base,data=b'source checkpoint fixture\n')
+        git('update-ref','HEAD',checkpoint)
+        receipt=copy.deepcopy(self.grant); parent='45e3aa19c88503e59b391cf5d22d76537a58012d'
+        receipt['consumption']=dict(count=1,original_authorization_blob=self.proof['bounded_repair_administrative_closure_original_authorization_blob'],
+            expected_dispatch_head=parent,main_checkpoint=checkpoint,source_before_git_blobs=self.grant['scope']['source_before_git_blobs'],
+            source_after_git_blobs={p:git('rev-parse',checkpoint+':'+p) for p in self.grant['scope']['source_paths']},
+            execution_plan_blob=self.grant['execution_plan']['blob'],focused_validation=dict(status='PASS',exit_code=0))
+        state=planner.skill_router._parse_metadata(planner._exact_object(ROOT,parent,'CENTRAL/CODEX_JOB_STATE.md'))
+        proof=copy.deepcopy(self.proof);env={**os.environ,'GIT_INDEX_FILE':str(r/'.git/transport-test-index')}
+        def transaction(parent,files):
+            git('read-tree',parent,env=env)
+            for p,value in files.items():
+                if value is None:git('update-index','--force-remove','--',p,env=env);continue
+                blob=git('hash-object','-w','--stdin',data=value.encode())
+                git('update-index','--add','--cacheinfo','100644,'+blob+','+p,env=env)
+            tree=git('write-tree',env=env);return git('commit-tree',tree,'-p',parent,data=b'transport fixture\n')
+        grant_blob=git('hash-object','-w','--stdin',data=json.dumps(receipt).encode())
+        prefix=planner.ADMINISTRATIVE_CLOSURE_PROOF
+        state.update({prefix+k:proof[prefix+k] for k in ('_grant','_grant_publication_commit','_authorization_id')})
+        state.update({prefix+'_grant_blob':grant_blob,prefix+'_grant_consumed':'true'})
+        serialize=lambda s:'\n'.join(k+': '+str(v) for k,v in s.items())+'\n'
+        consumption=transaction(parent,{self.path:json.dumps(receipt),'CENTRAL/CODEX_JOB_STATE.md':serialize(state)})
+        proof.update({prefix+'_consumption_commit':consumption,prefix+'_grant_blob':grant_blob})
+        git('update-ref','refs/remotes/origin/gpt-dispatch',consumption);git('update-ref','refs/remotes/origin/main',checkpoint)
+        return r,git,transaction,serialize,state,receipt,proof,consumption,checkpoint
+    def test_real_git_consumption_and_physical_source_pin_are_enforced(self):
+        r,git,tx,serialize,state,receipt,proof,head,checkpoint=self.consumed_fixture()
+        self.assertEqual(checkpoint,planner.verify_administrative_closure_authority(r,self.plan,proof)['checkpoint'])
+        (r/'tools/execution_planner.py').write_text('unconsumed drift\n')
+        with self.assertRaisesRegex(planner.PlanError,'physical source drift'):
+            planner.verify_administrative_closure_authority(r,self.plan,proof)
+    def test_count_one_then_restored_count_zero_is_not_reusable(self):
+        r,git,tx,serialize,state,receipt,proof,head,checkpoint=self.consumed_fixture()
+        restored={k:v for k,v in state.items() if not k.startswith(planner.ADMINISTRATIVE_CLOSURE_PROOF+'_')}
+        tip=tx(head,{self.path:json.dumps(self.grant),'CENTRAL/CODEX_JOB_STATE.md':serialize(restored)})
+        git('update-ref','refs/remotes/origin/gpt-dispatch',tip)
+        with self.assertRaisesRegex(planner.PlanError,'consumed/restored'):
+            planner.verify_administrative_closure_authority(r,self.plan,self.proof,require_consumed=False)
+    def test_retry_reset_and_second_consumption_are_rejected(self):
+        for change in ('retry','count'):
+            r,git,tx,serialize,state,receipt,proof,head,checkpoint=self.consumed_fixture()
+            if change=='retry':state['retry_accounting_b64']='e30='
+            else:receipt['consumption']['count']=2
+            tip=tx(receipt['consumption']['expected_dispatch_head'],{self.path:json.dumps(receipt),'CENTRAL/CODEX_JOB_STATE.md':serialize(state)})
+            proof[planner.ADMINISTRATIVE_CLOSURE_PROOF+'_consumption_commit']=tip
+            proof[planner.ADMINISTRATIVE_CLOSURE_PROOF+'_grant_blob']=git('rev-parse',tip+':'+self.path)
+            git('update-ref','refs/remotes/origin/gpt-dispatch',tip)
+            with self.subTest(change=change),self.assertRaises(planner.PlanError):planner.verify_administrative_closure_authority(r,self.plan,proof)
+    def test_retirement_requires_exact_canonical_procedure_and_plan_reference(self):
+        r,git,tx,serialize,state,receipt,proof,head,checkpoint=self.consumed_fixture()
+        package=json.loads(planner._exact_object(ROOT,self.grant['observed_main_head'],'RESULTS/'+self.task+'.json'))
+        package['administrative_closure']={'historical_provenance_status':'UNVERIFIED'};package['terminal_review_overlay_proof'].update(proof)
+        final=tx(checkpoint,{'RESULTS/'+self.task+'.json':json.dumps(package)})
+        state['status']='COMPLETE';state.pop('running_input_blob');state.pop('running_main_base')
+        state['execution_plan_terminal_reference']=final+':RESULTS/'+self.task+'.json#execution_plan'
+        retired=tx(head,{self.path:None,self.grant['execution_plan']['path']:None,'CENTRAL/CODEX_JOB_STATE.md':serialize(state)})
+        git('update-ref','refs/remotes/origin/gpt-dispatch',retired)
+        self.assertEqual(checkpoint,planner.verify_administrative_closure_authority(r,self.plan,proof)['checkpoint'])
+        state.pop('execution_plan_terminal_reference')
+        bad=tx(retired,{'CENTRAL/CODEX_JOB_STATE.md':serialize(state)})
+        git('update-ref','refs/remotes/origin/gpt-dispatch',bad)
+        with self.assertRaisesRegex(planner.PlanError,'canonical reference missing|premature retirement in lineage'):planner.verify_administrative_closure_authority(r,self.plan,proof)
+    def test_dependency_branch_resolves_literal_head_and_checks_exact_disposition(self):
+        r,git,tx,serialize,state,receipt,proof,head,checkpoint=self.consumed_fixture()
+        package_path='RESULTS/'+self.task+'.json'
+        package=json.loads(planner._exact_object(ROOT,self.grant['observed_main_head'],package_path))
+        package['administrative_closure']={**self.grant['disposition'],'historical_limits':self.grant['historical_bindings'][:3]}
+        package['terminal_review_overlay_proof'].update(proof)
+        final=tx(checkpoint,{package_path:json.dumps(package)})
+        git('update-ref','HEAD',final);git('read-tree',final)
+        entries={p:(mode,blob) for mode,blob,stage,p in (l.split(None,3) for l in git('ls-files','--stage').splitlines())}
+        metadata=json.loads(planner._exact_object(ROOT,self.grant['observed_main_head'],'CENTRAL/ACTIVE_JOB_CONTRACT.json'))['current_task']
+        metadata.update(proof)
+        # Stop at the proven declaration reader boundary; the real full closure
+        # is also exercised by prepare-CI on every terminal checkpoint.
+        with patch.object(planner,'_AdministrativeHistoricalBindings',side_effect=RuntimeError('exact reader reached')) as reader:
+            with self.assertRaisesRegex(RuntimeError,'exact reader reached'):
+                planner.committed_dependency_paths(r,self.plan,metadata,entries,self.plan['skills'])
+            reader.assert_called_once_with(r,self.grant['historical_bindings'],entries)
+        package['administrative_closure']['historical_limits']=[]
+        bad=tx(final,{package_path:json.dumps(package)});git('update-ref','HEAD',bad);git('read-tree',bad)
+        entries[package_path]=('100644',git('rev-parse',bad+':'+package_path))
+        with self.assertRaisesRegex(planner.PlanError,'canonical limited disposition changed'):
+            planner.committed_dependency_paths(r,self.plan,metadata,entries,self.plan['skills'])
 
 if __name__ == '__main__': unittest.main()
