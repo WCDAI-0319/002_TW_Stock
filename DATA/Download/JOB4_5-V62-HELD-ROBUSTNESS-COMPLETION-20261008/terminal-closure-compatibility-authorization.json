@@ -79,6 +79,39 @@
     "on_new_unauthorized_material_boundary": "PRESERVE_AND_REPORT_EXACT_BLOCKER"
   },
   "consumption": {
-    "count": 0
+    "count": 1,
+    "original_authorization_blob": "6a1418daba86cde71c24b9bbed7dca1d1610bb11",
+    "expected_dispatch_head": "4cdbc45eafeebdd48579e7c0cb9c4c0c1ce461b1",
+    "main_checkpoint": "baa254181ecb11d01da0cc91d6444adcf2da4a25",
+    "changed_main_paths": [
+      "tests/test_execution_planner.py",
+      "tests/test_jev_checkpoints.py",
+      "tests/test_terminal_workflow_reliability.py",
+      "tools/execution_planner.py",
+      "tools/jev_checkpoints.py",
+      "tools/validate_terminal_current_status.ps1"
+    ],
+    "execution_plan_blob": "ded4069d19334949f873cfd6d1dd9028aacf9f9c",
+    "source_before_git_blobs": {
+      "tools/validate_terminal_current_status.ps1": "bb531fc14bd267c5715c18cc6b62bc0e5ff6ae28",
+      "tools/execution_planner.py": "ee03b1214c35f5217a6b939b2a16f7e180741360",
+      "tests/test_execution_planner.py": "2ce0b6f69a4188ff8e992a292d4d57d9d4f229c2",
+      "tools/jev_checkpoints.py": "486e307a1ccb406c4255d0468a2e92f5bb21de3a",
+      "tests/test_terminal_workflow_reliability.py": "635d473b0b8759e7715ce0f42c96d26450485ca2",
+      "tests/test_jev_checkpoints.py": "3f4f84dd3b6227d7216004d058e0dcab8269f413"
+    },
+    "source_after_git_blobs": {
+      "tools/validate_terminal_current_status.ps1": "867a3267a4c0f1102221307aa0e7773f5ef7ef75",
+      "tools/execution_planner.py": "5a7af05d02563a6fbf96c435cda772987f074dad",
+      "tests/test_execution_planner.py": "e08ad314898b4b40189e66e0eb41aa5f079045e0",
+      "tools/jev_checkpoints.py": "c0e3d7e6e115186ecf95131a054664273ba61c18",
+      "tests/test_terminal_workflow_reliability.py": "498973045921bf2daa950f9a5488947fdefd8fd2",
+      "tests/test_jev_checkpoints.py": "f53b93dcd984536e50963fee0d9a7ba40139239f"
+    },
+    "exact_main_ci": {
+      "status": "PASS",
+      "sha": "baa254181ecb11d01da0cc91d6444adcf2da4a25",
+      "run_id": 38062246179
+    }
   }
 }
