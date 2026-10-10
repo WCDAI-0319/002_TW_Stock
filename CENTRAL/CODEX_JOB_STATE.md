@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: USER_APPROVED_TERMINAL_REVIEW_OVERLAY_PLANNER_INTEGRATION; SAME_LOCK_CONTINUE; PRESERVE_42_OF_42; TERMINAL_ONLY; NO_NEW_SCIENCE
+executor_status: PENDING
+executor_note: TERMINAL_CLOSURE_COMPATIBILITY_BLOCKER_V62; Job Complete false-only validator conflicts with authorized completed research truth; terminal Jev CLI does not resolve preserved embedded plan; consumed one-use grants admit no further source changes; same-lock terminal-only authority required, no science or new task
 task_id: JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
