@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: executor resumed and continues in the current control flow
+executor_status: INTERRUPTED
+executor_note: RUNTIME_PROFILE_MISMATCH_V62: original thread native turn 01a126e5-d7e9-70f1-bcbd-30975588ac3f is gpt-6.1-sol/high, dispatch requires xhigh; activity restoration corrected after failed native profile check. Original Task/Input/Base/Lock/Plan remain unchanged. Historical proof blocker persists, four W14 proven and three unresolved; no grant consumption, source repair, science, CI publication, ACK or retirement. Latest explicit user authorizes only read-only external snapshot/source forensics and Governance V3 preparatory inventory while INTERRUPTED. No authority or runtime certification inferred.
 executor_checkpoint: 1d5371f666706cbf2d6c293909c18abc77d65abe
 task_id: JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008
 task_class: research
