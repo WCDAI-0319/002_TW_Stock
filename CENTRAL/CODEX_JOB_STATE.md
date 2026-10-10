@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: executor resumed and continues in the current control flow
+executor_status: INTERRUPTED
+executor_note: UNPROVEN_STOP_V62 historical original-byte/provenance preservation gap: original native Sol/xhigh and same Task/Input/Base/Lock/Plan/Retry verified; scoped additional forensic avenues exhausted without repeating prior searches. Engine 42edb062 is corroborated by 43 existing replay fingerprints but authentic original bytes remain unavailable; fingerprint fb22496f authentic snapshot matches Git text except CRLF/LF, strict RAW_BYTES Git proof remains unresolved; closure 7ac7c92b original independent measurement and pre-integration sequence are corroborated, complete original bytes remain unavailable. No established typo or demonstrated numeric corruption; complete historical reproducibility cannot be recertified. Five positive/negative regressions PASS; 42 accepted science and nine unaccepted paused outputs preserved. Grant counts zero, original source drafts unchanged, main 1d5371 exact CI 38062957850 remains failure; no ACK or retirement. Governance V3 readonly inventory complete, canonical gate unmet. Jev capability CREDENTIALS_UNAVAILABLE, zero HTTP calls. Preserve INTERRUPTED; no science, proof waiver, repeated grants, new task/lock or V3 canonical writes. Full diagnosis tools/.runtime/codex/JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008/historical-provenance-diagnosis-20261011.json.
 executor_checkpoint: 1d5371f666706cbf2d6c293909c18abc77d65abe
 task_id: JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008
 task_class: research
