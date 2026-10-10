@@ -1,6 +1,7 @@
 status: RUNNING
-executor_status: PENDING
-executor_note: CI_HISTORICAL_CONTROL_BINDING_COMPATIBILITY_BLOCKER_V62: final main 1d5371f666706cbf2d6c293909c18abc77d65abe governance CI 38062957850 fails dependency recovery malformed historical Git binding at immutable job4-closure.json records[1].independent_reviews.A_CLOSURE_CONTROL_PAIR.git_source_bindings[0]; legacy commit field is rejected as absent git_commit. Current compatibility grant consumed once with exact source pins; same-lock successor terminal-only authority required. 42 accepted science and frozen plan preserved; no ACK or retirement.
+executor_status: ACTIVE
+executor_note: executor resumed and continues in the current control flow
+executor_checkpoint: 1d5371f666706cbf2d6c293909c18abc77d65abe
 task_id: JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
