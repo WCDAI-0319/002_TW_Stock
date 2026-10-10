@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "kind": "COORDINATOR_SAME_LOCK_HANDOFF_NONEXECUTABLE",
+  "status": "REQUEST_ONLY_NOT_AN_APPROVAL_OR_EXECUTION_GRANT",
+  "task_binding": {
+    "task_id": "JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008",
+    "mainline_job": "JOB4_5",
+    "input_blob": "d3c229b021caa31f7a224ce2b999ed7ce785d110",
+    "running_main_base": "11d747697a2e78650f2ba59e278ecc99ae4d583c",
+    "original_lock_commit": "d1cdd02c3bf97f7a4624a0a461c9232104aca7f7",
+    "executor_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+    "latest_observed_main_commit": "1d5371f666706cbf2d6c293909c18abc77d65abe",
+    "expected_dispatch_parent": "22b1dbf844f7e90220a658403fb34b13dffa008a"
+  },
+  "user_instructions_verbatim": [
+    "同意",
+    "請派工一次收完",
+    "派工流程不是這樣... 是透過 github 派工"
+  ],
+  "previous_executor_blocker": "COORDINATOR_BRIDGE_PUBLICATION_TRANSPORT_BLOCKER_V62; prior coordinator send error AbsolutePathBuf deserialized without a base path",
+  "purpose": "Coordinate a lawful, exact three-binding LIMITED/UNVERIFIED historical-provenance disposition without treating missing original evidence as PASS; then finish original Job4.5 terminal only if legal native validation/CI/ACK are satisfied.",
+  "exact_unproven_bindings": [
+    {
+      "path": "CODE/research/run_job4_target_weight_portfolio.py",
+      "historical_owner": "DATA/derived/job45_action10_reopen_20260929/research_execution_manifest.json",
+      "git_blob": "f5d42f20c0c419209f690b26a2603044f7ef037c",
+      "expected_sha256": "42edb062d0700fac108d55528ebd71b9db46648c06576e90d13bcc6ec341e5f2",
+      "hash_mode": "RAW_BYTES",
+      "json_pointers": [
+        "/source_files/engine/sha256"
+      ]
+    },
+    {
+      "path": "DATA/derived/job4_v3_capital_priority_coverage_20260928/replays/TIER_I_X_TIER__REPEAT_DIMINISHING_050_025_SIGNAL_PIT/candidate_input_fingerprint.json",
+      "historical_owner": "DATA/derived/job45_action10_reopen_20260929/research_execution_manifest.json",
+      "git_blob": "f482a12af032f3a48a3e3acc20b47cc54c39c17c",
+      "expected_sha256": "fb22496f8adb468b88e526c4cc1b2fb079c2325e62d2ce86d19bb87a0051411d",
+      "hash_mode": "RAW_BYTES",
+      "json_pointers": [
+        "/source_files/source_candidate_pin/sha256"
+      ]
+    },
+    {
+      "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json",
+      "historical_owner": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json",
+      "git_blob": "53bb46e1445d4dbad07afe9273c239fd9f8a7ab6",
+      "expected_sha256": "7ac7c92b2c37a9bea6995945f7f700825b105f805ce245bf01a474467f57fbb1",
+      "hash_mode": "UTF8_LF",
+      "json_pointers": [
+        "/post_change_acceptance/reviewed_before_integration/sha256",
+        "/post_change_acceptance/review_result/source_bindings/RESULTS~1JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005~1job4-closure.json/sha256"
+      ]
+    }
+  ],
+  "required_next_actions": [
+    "Coordinator verifies actual user decision evidence and exact binding, then identifies a supported lawful proposal-and-consumption flow; do not invent an APPROVE receipt, pending proposal, recognized reserved action, or executable grant.",
+    "Only an independently validated exact-tuple historical provenance LIMITED/UNVERIFIED disposition may be considered; match JSON pointer before hash aggregation and keep all other historical/current proofs fail-closed.",
+    "Original executor may resume using original Task/Input/Base/Lock/Writer and native SOL_XHIGH only after legitimate binding and ownership checks; never reacquire or create a second READY.",
+    "Preserve SCIENCE_ACCEPTED=42/42 separately from HISTORICAL_PROVENANCE_UNVERIFIED for three exact bindings. Preserve all original history, accepted science, nine unaccepted outputs, retries, source/PIT/accounting, and 2026 seal.",
+    "Run relevant positive/negative tests and authentic exact-main CI. Only if successful finish matching COMPLETE ACK and transport retirement.",
+    "After lawful Job4.5 terminal, the separately governed Governance V3 workflow is Core Simplification -> Planner/AI Routing/Jev -> Document/Validator/Legacy Cleanup -> One-time Independent Certification -> Roadmap migration; do not make this note a Governance V3 authority or auto-start Job5."
+  ],
+  "denied": [
+    "second task, READY, RUNNING lock or writer",
+    "fabricated original bytes, source SHA, immutable source publication or independent reviewer receipt",
+    "forced CI pass, unscoped waiver, current source/PIT relaxation",
+    "Job5 research, 2026 OOS, model adoption, Freeze, production"
+  ],
+  "execution_effect": "NONE; informational inbound coordination only; does not alter CODEX_INPUT, CODEX_JOB_STATE, canonical main or the existing authorization ledger"
+}
