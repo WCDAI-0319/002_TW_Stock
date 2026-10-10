@@ -19,3 +19,5 @@ Prior JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005 remains immutable BLOCKED
 terminal_status_sync_token: JOB45V62FIN1
 
 Verify the limited administrative procedure through new exact-main governance CI, matching procedural COMPLETE ACK and native/exact consumed-transport retirement. Original run38062957850 remains FAILED; its result and the three original UNVERIFIED proofs are immutable. Governance V3 follows legal closure; Job5 remains a separate user decision.
+
+Current limited-procedure source recovery: exact final preparation ae8b2e8dad94387c609bb8b875f6026e0558054a / governance CI38086521547 FAILED on missing local origin/gpt-dispatch in a fresh shallow checkout. Same-Bridge two-source technical successor baa8db4a183dabbc0885f323c50a9e908f30d677 preserves the original consumption/count1 and all historical UNVERIFIED limits; new exact-main CI/ACK/retirement remain pending.
