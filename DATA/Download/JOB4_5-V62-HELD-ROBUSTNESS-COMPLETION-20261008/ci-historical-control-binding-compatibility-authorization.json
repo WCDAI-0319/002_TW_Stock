@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "kind": "USER_EXPLICIT_SAME_LOCK_TERMINAL_CI_HISTORICAL_BINDING_SUCCESSOR",
+  "authorization_id": "JOB45_V62_HISTORICAL_CONTROL_BINDING_CI_20261010",
+  "task_id": "JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008",
+  "original_task_status": "RUNNING",
+  "original_executor_status": "PENDING",
+  "current_input_blob": "d3c229b021caa31f7a224ce2b999ed7ce785d110",
+  "running_main_base": "11d747697a2e78650f2ba59e278ecc99ae4d583c",
+  "observed_main_head": "1d5371f666706cbf2d6c293909c18abc77d65abe",
+  "expected_dispatch_head": "12fc7df2533ee0077601aada23a299f3b149cd5a",
+  "original_lock_commit": "d1cdd02c3bf97f7a4624a0a461c9232104aca7f7",
+  "executor_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+  "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+  "target_repo": "WCDAI-0319/002_TW_Stock",
+  "preserve_job": "JOB4_5",
+  "preserve_research_intent": true,
+  "preserve_execution_plan": {
+    "path": "TEMPORARY/JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008/execution-plan.json",
+    "blob": "ded4069d19334949f873cfd6d1dd9028aacf9f9c",
+    "version": 1,
+    "sha256": "f4bc9731c7060a3fbaba1c8b22561fa63ae13aa8437034148278e20604a21135"
+  },
+  "predecessor": {
+    "grant_path": "DATA/Download/JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008/terminal-closure-compatibility-authorization.json",
+    "authorization_id": "JOB45_V62_TERMINAL_CLOSURE_COMPATIBILITY_20261010",
+    "original_authorization_blob": "6a1418daba86cde71c24b9bbed7dca1d1610bb11",
+    "consumed_once": true,
+    "do_not_reopen": true,
+    "final_main_commit": "1d5371f666706cbf2d6c293909c18abc77d65abe",
+    "failed_final_ci": {
+      "run_id": 38062957850,
+      "conclusion": "FAIL",
+      "failed_step": "Recover exact committed task receipts",
+      "reason": "dependency recovery malformed historical Git binding"
+    }
+  },
+  "verified_historical_scope": {
+    "owner": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/job4-closure.json",
+    "owner_blob": "53bb46e1445d4dbad07afe9273c239fd9f8a7ab6",
+    "json_pointer": "records[1].independent_reviews.A_CLOSURE_CONTROL_PAIR.git_source_bindings",
+    "exact_legacy_binding_count": 4,
+    "legacy_key": "commit",
+    "current_expected_key": "git_commit",
+    "required_fields_preserved": [
+      "path",
+      "git_blob",
+      "sha256",
+      "hash_mode"
+    ],
+    "all_original_git_commit_values": [
+      "78057f3e8ae7a71cd3ce53d6df741503dcac9b69",
+      "78057f3e8ae7a71cd3ce53d6df741503dcac9b69",
+      "8a5743d8bf2873f7b9d18b64aa5084300be26a29",
+      "8a5743d8bf2873f7b9d18b64aa5084300be26a29"
+    ],
+    "no_historical_byte_mutation": true
+  },
+  "user_authority": {
+    "source": "DIRECT_USER_MESSAGE",
+    "original_user_message": "尚未正式結案；原 Task／Lock 已安全保存為 RUNNING / PENDING。兩項 Compatibility Repair 已完成，42/42 Science、Plan、Retry 與九份未接受 outputs 均保留。唯一下一步：協調者發布針對此 historical binding 相容性的同鎖後繼授權，再續 Terminal CI／ACK／Retirement。",
+    "approved_context": "Only the exact sealed V62 historical control-binding read-compatibility fix for terminal CI, using original task/lock and existing finalized science; no new scientific work or governance V3."
+  },
+  "one_time_bounded_repair": {
+    "authorized": true,
+    "max_consumptions": 1,
+    "source_change_paths": [
+      "tools/execution_planner.py",
+      "tests/test_execution_planner.py"
+    ],
+    "conditional_related_regression_test_paths": [
+      "tests/test_terminal_workflow_reliability.py"
+    ],
+    "conditional_final_package_only_paths": [
+      "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008.json",
+      "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008.md"
+    ],
+    "allowed_terminal_pointer_projection_only": [
+      "CENTRAL/CURRENT_STATUS.md",
+      "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+      "CENTRAL/MAINLINE_AUTHORIZATION.json"
+    ],
+    "required_semantics": [
+      "Restrict compatibility to the exact pinned historical owner and four A_CLOSURE_CONTROL_PAIR bindings; permit legacy commit only as read-only alias for git_commit at this exact scoped location, or recognize the identical earlier verified sealed control binding. No general weakening for other owners or records.",
+      "Verify full Git commit identity, blob, SHA256, hash mode and pathname against actual immutable Git objects. Reject missing, ambiguous, conflicting or forged commit/git_commit and any extra/changed bindings.",
+      "Do not edit historical job4-closure.json or accepted Plan V62 units, model, data, 61 previously accepted source bindings, retry budget or nine paused unaccepted outputs.",
+      "Prove no effect on unrelated legacy/current bindings, source/PIT safety, second-writer guards, authorized task/input/base/lock, or 2026 holdout.",
+      "Scope any terminal manifest/report changes to re-pinning changed verifier/test source identities only, with unchanged science/result semantics, and preserve exact terminal package evidence.",
+      "After focused/negative tests, publish bounded successor source checkpoint, rerun exact-main CI. If PASS, complete original same-lock ACK and retirement; report exact SHA and status. Do not claim COMPLETE before CI and ACK."
+    ],
+    "forbidden": [
+      "new READY, new Task, new Writer, new lock or acquisition preflight",
+      "reset/reopen prior grants or retry counts",
+      "replay or mutate 42/42 accepted science, frozen plan, model, baseline or source/PIT/accounting semantics",
+      "edit legacy historical evidence bytes or relax unscoped historical verification",
+      "Governance V3, Roadmap update, Job5/6, Freeze, production, 2026 opening"
+    ]
+  },
+  "no_new_top_level_task": true,
+  "no_second_preflight": true,
+  "no_retry_budget_reset": true,
+  "continuation": {
+    "same_executor_only": true,
+    "retain_pending_until_original_executor_resume": true,
+    "when_compatible_proof_passes": "CONTINUE_SAME_LOCK_THEN_EXACT_MAIN_CI_ACK_RETIREMENT",
+    "new_material_blocker": "PRESERVE_AND_REPORT_WITH_EVIDENCE"
+  },
+  "consumption": {
+    "count": 0
+  }
+}
