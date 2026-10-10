@@ -1,7 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: executor resumed and continues in the current control flow
-executor_checkpoint: 1d5371f666706cbf2d6c293909c18abc77d65abe
+executor_status: PENDING
+executor_note: CI_HISTORICAL_DEPENDENCY_SCOPE_BLOCKER_V62: complete same-terminal dependency inventory found 7 historical binding mismatches across 3 immutable owners beyond the exact four-control-row grant; main checkpoint 1d5371f666706cbf2d6c293909c18abc77d65abe, CI 38062957850 failed, no ACK/retirement; 42 accepted units, frozen plan, retry and nine unaccepted outputs preserved; source repair retained locally, new grant unconsumed; one consolidated authority decision required; evidence tools/.runtime/codex/JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008/historical-terminal-complete-boundary.json
 task_id: JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
