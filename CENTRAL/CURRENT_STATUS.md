@@ -1,26 +1,18 @@
 # Current Status
 
-Task: JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007
-Task Status: BLOCKED
+Task: JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008
+Task Status: COMPLETE
 Job: JOB4_5
-Job Complete: false
-terminal_status_sync_token: JOB45V62HELD1
+Job Complete: true
 
-PLANNER_AUTHORITY_ENVELOPE_BLOCKER_V62: acquisition preflight returned EXECUTE,
-but frozen V62 science compilation returned STOP: scope exceeds user envelope.
-Sixteen fixed held-cost/removal DATA outputs are outside the original intent paths;
-the historical unit actions also do not fit actions=[]. The original input, grant,
-main base and validators are unchanged. The user selected zero-research terminalization.
+Frozen V62 research scope42/42 accepted DONE:38 immutable historical units plus the4 authorized completion units. Exact evidence: RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008.json and RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008.md. Scientific acceptance and scope closure are local terminal truth; exact-main CI, matching COMPLETE ACK and transport retirement remain the existing finalizer's required remote gates.
 
-No four-unit science execution or acceptance occurred. Prior JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005 remains BLOCKED
-at USER_PAUSE_PLAN_V62, with38 DONE and4 pending. Nine external paused outputs
-remain unaccepted; sealed historical results, MODEL, Candidate, baseline and source
-are preserved. No R6/R7, adoption, Job5/6, Freeze, production or2026 access.
+No baseline/model adoption, new Candidate, R6/R7, Job5/6, Freeze, production or2026 access. V5 and original source/PIT/accounting semantics remain unchanged. Job5 is a separate user gate.
+
+Prior JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005 remains immutable BLOCKED at USER_PAUSE_PLAN_V62 with its original38 DONE/4 pending package. The later completion task reconciles the aggregate; it does not rewrite that historical terminal. Nine external paused outputs are preserved/unaccepted; current outputs came from fresh governed execution.
 
 ## Next Gate
 
-JOB45V62HELD1: The current BLOCKED package still requires exact final-main CI,
-matching BLOCKED ACK and lawful transport retirement. Only after those durable
-gates may the coordinator publish a corrected successor READY for the same four
-units. This executor cannot amend the original research authority or dispatch/run
-the successor. Evidence: RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.json and RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-RESUME-20261007.md.
+terminal_status_sync_token: JOB45V62FIN1
+
+Publish the verified terminal package through the existing exact-main CI, matching COMPLETE ACK and consumed-transport retirement gates. Job5 remains a separate user decision.
