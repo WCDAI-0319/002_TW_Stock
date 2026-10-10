@@ -269,6 +269,24 @@
   },
   "max_consumptions": 1,
   "consumption": {
-    "count": 0
+    "count": 1,
+    "original_authorization_blob": "92daed2bfd949fb57b7cc15f80131a2aae70dd8f",
+    "expected_dispatch_head": "45e3aa19c88503e59b391cf5d22d76537a58012d",
+    "main_checkpoint": "987a7e81e3e40a7db583bd8fd30e50eb608716ab",
+    "source_before_git_blobs": {
+      "tools/execution_planner.py": "5a7af05d02563a6fbf96c435cda772987f074dad",
+      "tests/test_execution_planner.py": "e08ad314898b4b40189e66e0eb41aa5f079045e0"
+    },
+    "source_after_git_blobs": {
+      "tools/execution_planner.py": "2c79dcca68d2ec613fb2d4b03f382f66bfdd0e8a",
+      "tests/test_execution_planner.py": "b549b5ff067a4a25558518747bb8c6ce4ada07b1"
+    },
+    "execution_plan_blob": "ded4069d19334949f873cfd6d1dd9028aacf9f9c",
+    "focused_validation": {
+      "status": "PASS",
+      "exit_code": 0,
+      "command": "python -B -X utf8 -m unittest tests.test_execution_planner.AdministrativeClosureBridgeTests -q",
+      "tests": 12
+    }
   }
 }
