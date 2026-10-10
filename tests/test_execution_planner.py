@@ -4472,6 +4472,31 @@ class AdministrativeClosureBridgeTests(unittest.TestCase):
         r,git,tx,serialize,state,receipt,proof,head,checkpoint=self.consumed_fixture()
         git('update-ref','-d','refs/remotes/origin/gpt-dispatch')
         self.assertEqual(checkpoint,planner.verify_administrative_closure_authority(r,self.plan,proof)['checkpoint'])
+    def test_full_terminal_readers_receive_only_the_verified_missing_dispatch_cache(self):
+        r,git,tx,serialize,state,receipt,proof,head,checkpoint=self.consumed_fixture()
+        git('update-ref','-d','refs/remotes/origin/gpt-dispatch')
+        before=git('rev-parse','HEAD');index=git('write-tree')
+        planner.verify_administrative_closure_authority(r,self.plan,proof)
+        self.assertEqual(head,git('rev-parse','origin/gpt-dispatch'))
+        self.assertEqual(before,git('rev-parse','HEAD'))
+        self.assertEqual(index,git('write-tree'))
+        self.assertEqual(head,git('rev-parse','refs/heads/gpt-dispatch'))
+    def test_administrative_cache_materialization_rejects_conflict_and_remote_movement(self):
+        r,git,tx,serialize,state,receipt,proof,head,checkpoint=self.consumed_fixture()
+        subprocess.run(['git','update-ref','refs/remotes/origin/gpt-dispatch',self.pub],cwd=r,check=True,capture_output=True)
+        with self.assertRaisesRegex(planner.PlanError,'cached control head conflicts'):
+            planner.verify_administrative_closure_authority(r,self.plan,proof)
+        self.assertEqual(self.pub,git('rev-parse','origin/gpt-dispatch'))
+        git('update-ref','-d','refs/remotes/origin/gpt-dispatch')
+        original=planner._git;calls=[]
+        def moved(root,*args):
+            if args==('ls-remote','origin','refs/heads/gpt-dispatch'):
+                calls.append(args)
+                if len(calls)>1:return self.pub+'\trefs/heads/gpt-dispatch'
+            return original(root,*args)
+        with patch.object(planner,'_git',side_effect=moved),self.assertRaisesRegex(planner.PlanError,'control head moved'):
+            planner.verify_administrative_closure_authority(r,self.plan,proof)
+        self.assertNotEqual(0,subprocess.run(['git','rev-parse','--verify','origin/gpt-dispatch'],cwd=r,capture_output=True).returncode)
     def test_malformed_remote_advertisement_is_not_a_cached_ref_fallback(self):
         r,git,tx,serialize,state,receipt,proof,head,checkpoint=self.consumed_fixture()
         original=planner._git
@@ -4480,6 +4505,39 @@ class AdministrativeClosureBridgeTests(unittest.TestCase):
             return original(root,*args)
         with patch.object(planner,'_git',side_effect=malformed),self.assertRaisesRegex(planner.PlanError,'advertised control head'):
             planner.verify_administrative_closure_authority(r,self.plan,proof)
+    def test_missing_cache_is_not_created_for_invalid_authority_or_source(self):
+        for failure in ('authority','source'):
+            r,git,tx,serialize,state,receipt,proof,head,checkpoint=self.consumed_fixture()
+            git('update-ref','-d','refs/remotes/origin/gpt-dispatch')
+            if failure=='authority':proof['dispatch_lock_commit']='0'*40
+            else:(r/'tools/execution_planner.py').write_text('unapproved source drift\n')
+            with self.subTest(failure=failure),self.assertRaises(planner.PlanError):
+                planner.verify_administrative_closure_authority(r,self.plan,proof)
+            self.assertNotEqual(0,subprocess.run(['git','show-ref','--verify','refs/remotes/origin/gpt-dispatch'],cwd=r,capture_output=True).returncode)
+    def test_exact_cache_fetch_failure_and_creation_race_fail_closed(self):
+        native_run=subprocess.run
+        for failure in ('fetch','race'):
+            r,git,tx,serialize,state,receipt,proof,head,checkpoint=self.consumed_fixture()
+            git('update-ref','-d','refs/remotes/origin/gpt-dispatch')
+            def failing(argv,**kwargs):
+                if argv[:5]==['git','fetch','--no-tags','--depth=1','origin'] and failure=='fetch':
+                    return subprocess.CompletedProcess(argv,1,b'',b'fixture unavailable exact fetch')
+                if argv[:4]==['git','update-ref','--no-deref','refs/remotes/origin/gpt-dispatch'] and len(argv)==6:
+                    native_run(['git','update-ref','refs/remotes/origin/gpt-dispatch',self.pub],cwd=r,check=True,capture_output=True)
+                return native_run(argv,**kwargs)
+            with self.subTest(failure=failure),patch.object(planner.subprocess,'run',side_effect=failing),self.assertRaisesRegex(planner.PlanError,'fetch failed|creation raced'):
+                planner.verify_administrative_closure_authority(r,self.plan,proof)
+            if failure=='race':self.assertEqual(self.pub,git('rev-parse','origin/gpt-dispatch'))
+            else:self.assertNotEqual(0,native_run(['git','show-ref','--verify','refs/remotes/origin/gpt-dispatch'],cwd=r,capture_output=True).returncode)
+    def test_dangling_symbolic_cache_cannot_write_a_foreign_ref(self):
+        r,git,tx,serialize,state,receipt,proof,head,checkpoint=self.consumed_fixture()
+        git('update-ref','-d','refs/remotes/origin/gpt-dispatch')
+        target='refs/heads/foreign-missing'
+        git('symbolic-ref','refs/remotes/origin/gpt-dispatch',target)
+        with self.assertRaisesRegex(planner.PlanError,'symbolic or unreadable'):
+            planner.verify_administrative_closure_authority(r,self.plan,proof)
+        self.assertEqual(target,git('symbolic-ref','refs/remotes/origin/gpt-dispatch'))
+        self.assertNotEqual(0,subprocess.run(['git','show-ref','--verify','--quiet',target],cwd=r,capture_output=True).returncode)
     def test_stale_cached_ref_cannot_replace_the_real_foreign_remote_owner(self):
         r,git,tx,serialize,state,receipt,proof,head,checkpoint=self.consumed_fixture()
         foreign={**state,'executor_thread_id':'foreign-writer'}
@@ -4516,6 +4574,38 @@ class AdministrativeClosureBridgeTests(unittest.TestCase):
         receipt=json.loads(planner._exact_object(r,'4a29bdee46426f94895f5d3f63fa1d15b518d0e0',self.path))
         self.assertEqual(1,receipt['consumption']['count'])
         self.assertEqual(result['checkpoint'],receipt['consumption']['main_checkpoint'])
+    def second_technical_fixture(self,*,parent=None,extra=False):
+        r,git,tx,serialize,state,receipt,proof,head,checkpoint=self.consumed_fixture()
+        failed='07b5fbceb4b3ba31be89a31bdb81df72977454f3'
+        package=json.loads(planner._exact_object(ROOT,failed,'RESULTS/'+self.task+'.json'))
+        proof=copy.deepcopy(package['terminal_review_overlay_proof']);git('read-tree',failed)
+        for path in self.grant['scope']['source_paths']:
+            (r/path).write_bytes(subprocess.check_output(['git','show',failed+':'+path],cwd=ROOT)+b'\n# bounded second same-cause source fixture\n')
+            git('add','--',path)
+        if extra:
+            (r/'foreign.txt').write_text('outside source scope\n');git('add','--','foreign.txt')
+        repair=git('commit-tree',git('write-tree'),'-p',parent or failed,data=b'second exact technical fixture\n')
+        git('update-ref','HEAD',repair);git('update-ref','refs/remotes/origin/gpt-dispatch','4a29bdee46426f94895f5d3f63fa1d15b518d0e0')
+        proof[planner.ADMINISTRATIVE_CLOSURE_PROOF+'_technical_retry_checkpoint']=repair
+        return r,git,proof,repair
+    def test_second_same_cause_technical_successor_keeps_both_prior_checkpoints_and_count_one(self):
+        r,git,proof,repair=self.second_technical_fixture()
+        result=planner.verify_administrative_closure_authority(r,self.plan,proof)
+        self.assertEqual('987a7e81e3e40a7db583bd8fd30e50eb608716ab',result['checkpoint'])
+        self.assertEqual('baa8db4a183dabbc0885f323c50a9e908f30d677',result['technical_checkpoint'])
+        self.assertEqual(repair,result['technical_retry_checkpoint'])
+        for path in self.grant['scope']['source_paths']:
+            self.assertEqual(git('rev-parse',repair+':'+path),result['replacements'][path])
+        self.assertEqual(1,json.loads(planner._exact_object(r,'4a29bdee46426f94895f5d3f63fa1d15b518d0e0',self.path))['consumption']['count'])
+    def test_second_technical_successor_rejects_foreign_parent_scope_and_third_retry(self):
+        for parent,extra in [('baa8db4a183dabbc0885f323c50a9e908f30d677',False),(None,True)]:
+            r,git,proof,repair=self.second_technical_fixture(parent=parent,extra=extra)
+            with self.subTest(parent=parent,extra=extra),self.assertRaisesRegex(planner.PlanError,'technical retry'):
+                planner.verify_administrative_closure_authority(r,self.plan,proof)
+        r,git,proof,repair=self.second_technical_fixture()
+        proof[planner.ADMINISTRATIVE_CLOSURE_PROOF+'_technical_third_checkpoint']=repair
+        with self.assertRaisesRegex(planner.PlanError,'extra caller authority'):
+            planner.verify_administrative_closure_authority(r,self.plan,proof)
     def test_technical_successor_rejects_foreign_parent_extra_path_and_physical_drift(self):
         for parent,extra in [('987a7e81e3e40a7db583bd8fd30e50eb608716ab',False),(None,True)]:
             r,git,proof,repair=self.technical_fixture(parent=parent,extra=extra)

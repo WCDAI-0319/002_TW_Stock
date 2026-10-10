@@ -3023,7 +3023,7 @@ def verify_administrative_closure_authority(root, plan, proof, *, require_consum
     historical publication proofs, or converts the old failed CI to success.
     """
     root=Path(root); b=plan['binding']; prefix=ADMINISTRATIVE_CLOSURE_PROOF
-    fields={'_grant','_grant_publication_commit','_original_authorization_blob','_authorization_id','_consumption_commit','_grant_blob','_technical_repair_checkpoint'}
+    fields={'_grant','_grant_publication_commit','_original_authorization_blob','_authorization_id','_consumption_commit','_grant_blob','_technical_repair_checkpoint','_technical_retry_checkpoint'}
     if {k for k in proof if k.startswith(prefix+'_')}-{prefix+k for k in fields}:
         raise PlanError('administrative bridge extra caller authority')
     def at(c,p): return json.loads(_exact_object(root,c,p))
@@ -3180,20 +3180,33 @@ def verify_administrative_closure_authority(root, plan, proof, *, require_consum
                     or set(_git(root,'diff','--name-only',failed,technical).splitlines())!=TERMINAL_OVERLAY_PLANNER_PATHS
                     or any(blob(failed,p)!=v or blob(checkpoint,p)!=v for p,v in current_pins.items())):
                 raise PlanError('administrative bridge technical successor parent/scope/before pins changed')
+            current_pins={p:blob(technical,p) for p in current_pins}
+            result['technical_checkpoint']=technical
+        technical_retry=proof.get(prefix+'_technical_retry_checkpoint')
+        if prefix+'_technical_retry_checkpoint' in proof:
+            if not technical or not isinstance(technical_retry,str) or not re.fullmatch('[a-f0-9]{40}',technical_retry):
+                raise PlanError('administrative bridge technical retry exact predecessor/checkpoint missing')
+            failed_retry='07b5fbceb4b3ba31be89a31bdb81df72977454f3'
+            if (parents(failed_retry)!=[technical] or parents(technical_retry)!=[failed_retry]
+                    or set(_git(root,'diff','--name-only',failed_retry,technical_retry).splitlines())!=TERMINAL_OVERLAY_PLANNER_PATHS
+                    or any(blob(failed_retry,p)!=v for p,v in current_pins.items())):
+                raise PlanError('administrative bridge technical retry parent/scope/before pins changed')
+            current_pins={p:blob(technical_retry,p) for p in current_pins}
+            result['technical_retry_checkpoint']=technical_retry
+        if technical:
+            current_checkpoint=technical_retry or technical
             literal=_git(root,'rev-parse','HEAD')
             cursor=literal;seen=set()
-            while cursor!=technical:
+            while cursor!=current_checkpoint:
                 if cursor in seen or cursor==failed:
                     raise PlanError('administrative bridge technical successor is outside current main lineage')
                 seen.add(cursor);ps=parents(cursor)
                 if len(ps)!=1:raise PlanError('administrative bridge technical successor main lineage detached or merged')
                 cursor=ps[0]
-            current_pins={p:blob(technical,p) for p in current_pins}
             for p,v in current_pins.items():
                 indexed=_git(root,'ls-files','--stage','--',p).split()
                 if blob(literal,p)!=v or len(indexed)!=4 or indexed[1:3]!=[v,'0']:
                     raise PlanError('administrative bridge technical successor HEAD/index pins changed')
-            result['technical_checkpoint']=technical
         for p,v in row['source_after_git_blobs'].items():
             if blob(checkpoint,p)!=v:raise PlanError('administrative bridge original consumed source proof changed: '+p)
         for p,v in current_pins.items():
@@ -3217,6 +3230,28 @@ def verify_administrative_closure_authority(root, plan, proof, *, require_consum
                         or final.get('administrative_closure',{}).get('historical_provenance_status')!='UNVERIFIED'
                         or final.get('terminal_review_overlay_proof',{}).get(prefix+'_consumption_commit')!=commit):
                     raise PlanError('administrative bridge retired procedure proof changed')
+        # Later unchanged package readers require the genuine remote-tracking
+        # cache. Create only a missing ref, after every authority/source guard;
+        # never replace a conflicting cache or use it as remote authority.
+        cache='refs/remotes/origin/gpt-dispatch'
+        symbolic=subprocess.run(['git','symbolic-ref','--quiet',cache],cwd=root,capture_output=True)
+        if symbolic.returncode!=1:raise PlanError('administrative bridge symbolic or unreadable control cache')
+        cached=subprocess.run(['git','show-ref','--verify','--quiet',cache],cwd=root,capture_output=True)
+        if cached.returncode not in (0,1):raise PlanError('administrative bridge cached control read failed')
+        if cached.returncode==0 and _git(root,'rev-parse','--verify',cache)!=head:
+            raise PlanError('administrative bridge cached control head conflicts')
+        def unchanged_remote():
+            if _git(root,'ls-remote','origin','refs/heads/gpt-dispatch').splitlines()!=[head+'\trefs/heads/gpt-dispatch']:
+                raise PlanError('administrative bridge control head moved or malformed')
+        unchanged_remote()
+        if cached.returncode==1:
+            fetched=subprocess.run(['git','fetch','--no-tags','--depth=1','origin',head],cwd=root,capture_output=True)
+            if fetched.returncode:raise PlanError('administrative bridge exact control cache fetch failed')
+            unchanged_remote()
+            created=subprocess.run(['git','update-ref','--no-deref',cache,head,'0'*40],cwd=root,capture_output=True)
+            if created.returncode:raise PlanError('administrative bridge missing control cache creation raced or failed')
+            if _git(root,'rev-parse','--verify',cache)!=head:raise PlanError('administrative bridge created control cache changed')
+            unchanged_remote()
         result.update(checkpoint=checkpoint)
         return result
     except PlanError:
