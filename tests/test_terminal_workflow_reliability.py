@@ -16,6 +16,42 @@ ACK_DISPATCH = ROOT / "tools" / "ack_dispatch.ps1"
 TASK_ID = "GOV74R-TERMINAL-WORKFLOW-RELIABILITY-FIX-20260919"
 
 
+class TerminalResearchCompletionTruthTests(unittest.TestCase):
+    def check(self, *, completed=True, status='COMPLETE', authorized=True, job='JOB4_5', historical_complete=False):
+        with tempfile.TemporaryDirectory() as temporary:
+            r=Path(temporary); (r/'CENTRAL').mkdir(); (r/'RESULTS').mkdir(); (r/'tools').mkdir()
+            shutil.copy2(ROOT/'tools/validate_terminal_current_status.ps1',r/'tools/validate_terminal_current_status.ps1')
+            t='JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008'
+            current=dict(intent_schema='EXECUTION_INTENT_V1',task_id=t,status=status,mainline_job=job,
+                dispatch_base_commit='b'*40,input_blob='a'*40)
+            pointer=dict(task_id=t,status=status,mainline_job=job,base_commit='b'*40,
+                job_status='COMPLETE' if completed else 'ACTIVE',current_task=current,terminal_manifest='RESULTS/task.json')
+            authority=dict(mainline_job=job,active_task_id=None,job4_5_complete=completed or historical_complete,job5_authorized=False,uses_2026_outcomes=False)
+            for name,x in [('ACTIVE_JOB_CONTRACT',pointer),('MAINLINE_AUTHORIZATION',authority)]:
+                (r/'CENTRAL'/f'{name}.json').write_text(json.dumps(x),encoding='utf8')
+            (r/'CENTRAL/CURRENT_STATUS.md').write_text(f'Task: {t}\nTask Status: {status}\nJob: {job}\nJob Complete: {str(completed).lower()}\n## Next Gate\nTOKEN\n',encoding='utf8')
+            (r/'tools/execution_planner.py').write_text('raise SystemExit('+('0' if authorized else '2')+')\n',encoding='utf8')
+            (r/'RESULTS/task.json').write_text(json.dumps(dict(task_id=t,status=status,authorized_input_blob='a'*40,base_commit='b'*40,
+                frozen_v62={'accepted_done':42},scientific_execution_count=4)),encoding='utf8')
+            return subprocess.run(['pwsh','-NoProfile','-File',str(r/'tools/validate_terminal_current_status.ps1'),
+                '-RepoPath',str(r),'-Token','TOKEN'],capture_output=True,encoding='utf8',errors='replace')
+
+    def test_authorized_research_complete_preserves_separate_job5_gate(self):
+        result=self.check(); self.assertEqual(0,result.returncode,result.stdout+result.stderr)
+
+    def test_task_only_complete_and_blocked_keep_job_incomplete(self):
+        self.assertEqual(0,self.check(completed=False).returncode)
+        self.assertEqual(0,self.check(completed=False,status='BLOCKED').returncode)
+
+    def test_ungranted_or_blocked_job_completion_fails_closed(self):
+        self.assertNotEqual(0,self.check(authorized=False).returncode)
+        self.assertNotEqual(0,self.check(status='BLOCKED').returncode)
+
+    def test_prior_job45_completion_does_not_change_other_job_or_reopened_task_truth(self):
+        self.assertEqual(0,self.check(completed=False,job='JOB5',historical_complete=True).returncode)
+        self.assertEqual(0,self.check(completed=False,historical_complete=True).returncode)
+
+
 class TerminalWorkflowReliabilityTests(unittest.TestCase):
     def _validate(self, repo: Path, evidence: Path) -> subprocess.CompletedProcess[str]:
         return subprocess.run(

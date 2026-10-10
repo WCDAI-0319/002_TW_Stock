@@ -30,14 +30,16 @@ class TerminalOverlayAuthorityTests(unittest.TestCase):
             target_repo='owner/repo', mainline_job='JOB4_5')
         self.paths = {'tools/execution_planner.py', 'tests/test_execution_planner.py'}
         self.fallback = {'tools/jev_checkpoints.py', 'tests/test_jev_checkpoints.py'}
-        for path in self.paths | self.fallback: self.save(path, 'original source\n')
+        for path in self.paths | self.fallback | {'tools/validate_terminal_current_status.ps1','tests/test_terminal_workflow_reliability.py'}:
+            self.save(path, 'original source\n')
         self.save('CENTRAL/CODEX_INPUT.md', 'original input\n')
         self.base = self.commit('main baseline')
         self.git('update-ref','refs/remotes/origin/main',self.base)
         self.binding.update(input_blob=self.git('rev-parse', self.base+':CENTRAL/CODEX_INPUT.md'), base_commit=self.base)
         self.state = dict(status='RUNNING', executor_status='ACTIVE', task_id=self.binding['task_id'],
             running_input_blob=self.binding['input_blob'], running_main_base=self.base,
-            executor_thread_id=self.binding['executor_thread_id'], dispatch_base_commit=self.base,retry_accounting_b64='preserved')
+            executor_thread_id=self.binding['executor_thread_id'], dispatch_base_commit=self.base,retry_accounting_b64='preserved',
+            execution_checkout=self.binding['execution_checkout'],target_repo=self.binding['target_repo'])
         self.save_state(); self.lock = self.commit('original lock')
         self.plan = dict(binding=self.binding, version=1, plan_sha256='a'*64,
             units=[dict(unit_id=u, reads=['original'], mutates=[]) for u in
@@ -101,6 +103,87 @@ class TerminalOverlayAuthorityTests(unittest.TestCase):
     def save_state(self): self.save('CENTRAL/CODEX_JOB_STATE.md','\n'.join(k+': '+v for k,v in self.state.items())+'\n')
     def commit(self,message): self.git('add','.'); self.git('commit','-m',message); return self.git('rev-parse','HEAD')
     def verify(self,**kw): return planner.verify_terminal_review_overlay_authority(self.root,self.plan,self.proof,**kw)
+
+    def closure_grant(self):
+        observed=self.consume_pair(); self.git('update-ref','refs/remotes/origin/main',observed)
+        self.git('read-tree',self.head); self.state['executor_status']='PENDING'; self.save_state()
+        self.git('add','--','CENTRAL/CODEX_JOB_STATE.md')
+        pending=self.git('commit-tree',self.git('write-tree'),'-p',self.head,'-m','pending terminal compatibility')
+        path='DATA/Download/'+self.binding['task_id']+'/terminal-closure-compatibility-authorization.json'
+        grant=dict(schema_version=1,kind='USER_EXPLICIT_SAME_LOCK_TERMINAL_ONLY_COMPATIBILITY_REPAIR',
+            authorization_id='JOB45_V62_TERMINAL_CLOSURE_COMPATIBILITY_20261010',task_id=self.binding['task_id'],
+            current_input_blob=self.binding['input_blob'],running_main_base=self.base,original_lock_commit=self.lock,
+            executor_thread_id=self.binding['executor_thread_id'],execution_checkout=self.binding['execution_checkout'],
+            target_repo=self.binding['target_repo'],preserve_job='JOB4_5',preserve_status='RUNNING',preserve_research_intent=True,
+            observed_main_head=observed,expected_dispatch_head=pending,
+            preserve_execution_plan=dict(path=self.plan_path,blob=self.plan_blob,version=1,sha256=self.plan['plan_sha256']),
+            user_authority=dict(source='DIRECT_USER_MESSAGE',original_user_message='continue',approved_context='two terminal compatibility fixes'),
+            no_new_top_level_task=True,no_second_preflight=True,no_retry_budget_reset=True,
+            one_time_bounded_repair=dict(authorized=True,max_consumptions=1,allowed_main_paths=sorted(self.paths|self.fallback|{'tools/validate_terminal_current_status.ps1','tests/test_terminal_workflow_reliability.py'}),
+                primary_change_paths=['tools/validate_terminal_current_status.ps1','tools/jev_checkpoints.py'],
+                conditional_paths_only_if_required_for_existing_grant_provenance=sorted(self.paths)),consumption={'count':0})
+        self.git('read-tree',pending); self.save_json(path,grant); original=self.git('hash-object','-w',path); self.git('add','--',path)
+        pub=self.git('commit-tree',self.git('write-tree'),'-p',pending,'-m','one closure grant')
+        control='terminal_closure_compatibility'; self.state.update({control+'_grant':path,control+'_grant_blob':original,
+            control+'_grant_publication_commit':pub,control+'_authorization_id':grant['authorization_id'],control+'_grant_consumed':'false',
+            'executor_status':'ACTIVE'})
+        self.git('read-tree',pub); self.save_state(); self.git('add','--','CENTRAL/CODEX_JOB_STATE.md')
+        self.head=self.git('commit-tree',self.git('write-tree'),'-p',pub,'-m','resume original executor')
+        self.git('update-ref','refs/remotes/origin/gpt-dispatch',self.head); self.git('update-ref','refs/heads/gpt-dispatch',self.head)
+        prefix='bounded_repair_terminal_closure_compatibility'
+        self.proof.update({prefix+'_grant':path,prefix+'_original_authorization_blob':original,
+            prefix+'_grant_publication_commit':pub,prefix+'_authorization_id':grant['authorization_id']})
+        return grant,path,original,pub,observed
+
+    def test_closure_compatibility_exact_unconsumed_scope_and_foreign_rejection(self):
+        self.closure_grant(); original=copy.deepcopy(self.plan)
+        result=planner.verify_terminal_closure_compatibility_authority(self.root,self.plan,self.proof,require_consumed=False)
+        self.assertEqual(6,len(result['allowed_paths'])); self.assertEqual(original,self.plan)
+        for key,value in [('task_id','foreign'),('input_blob','f'*40),('base_commit','f'*40)]:
+            bad=copy.deepcopy(self.plan); bad['binding'][key]=value
+            with self.subTest(key=key),self.assertRaises(planner.PlanError):
+                planner.verify_terminal_closure_compatibility_authority(self.root,bad,self.proof,require_consumed=False)
+        bad=copy.deepcopy(self.plan); bad['ledger']['units']['R5_HELD_COST']['state']='READY'
+        with self.assertRaises(planner.PlanError):
+            planner.verify_terminal_closure_compatibility_authority(self.root,bad,self.proof,require_consumed=False)
+
+    def test_closure_compatibility_durable_successors_and_source_drift(self):
+        grant,path,original,pub,observed=self.closure_grant(); source_paths=planner.TERMINAL_CLOSURE_PATHS
+        self.git('read-tree',observed)
+        for p in source_paths: self.save(p,'terminal compatibility successor\n'); self.git('add','--',p)
+        checkpoint=self.git('commit-tree',self.git('write-tree'),'-p',observed,'-m','bounded six-file source repair')
+        self.git('read-tree',self.head)
+        receipt={**grant,'consumption':dict(count=1,original_authorization_blob=original,expected_dispatch_head=self.head,
+            main_checkpoint=checkpoint,changed_main_paths=sorted(source_paths),execution_plan_blob=self.plan_blob,
+            source_before_git_blobs={p:self.git('rev-parse',observed+':'+p) for p in source_paths},
+            source_after_git_blobs={p:self.git('rev-parse',checkpoint+':'+p) for p in source_paths},
+            exact_main_ci=dict(status='PASS',sha=checkpoint,run_id=123))}
+        self.save_json(path,receipt); blob=self.git('hash-object','-w',path)
+        self.state.update(terminal_closure_compatibility_grant_consumed='true',terminal_closure_compatibility_grant_blob=blob)
+        self.save_state(); self.git('add','--',path,'CENTRAL/CODEX_JOB_STATE.md')
+        consumed=self.git('commit-tree',self.git('write-tree'),'-p',self.head,'-m','consume closure authority')
+        prefix=planner.TERMINAL_CLOSURE_PROOF; self.proof.update({prefix+'_consumption_commit':consumed,prefix+'_grant_blob':blob})
+        self.git('update-ref','refs/remotes/origin/gpt-dispatch',consumed); self.git('update-ref','refs/heads/gpt-dispatch',consumed)
+        result=self.verify(); self.assertEqual(source_paths,result['repair_paths'])
+        self.assertEqual({'tools/validate_terminal_current_status.ps1','tests/test_terminal_workflow_reliability.py'},result['compatibility_review_paths'])
+        self.git('update-ref','refs/heads/main',checkpoint)
+        shallow_temp=tempfile.TemporaryDirectory(); self.addCleanup(shallow_temp.cleanup)
+        clone=Path(shallow_temp.name)/'repo'
+        self.git('clone','--depth=1','--single-branch','--branch','main',self.root.as_uri(),str(clone))
+        self.assertEqual('true',subprocess.check_output(['git','rev-parse','--is-shallow-repository'],cwd=clone).decode().strip())
+        shallow=planner.verify_terminal_review_overlay_authority(clone,self.plan,self.proof)
+        self.assertEqual(result['replacements'],shallow['replacements'])
+        for key in ('terminal_closure_compatibility_grant','terminal_closure_compatibility_grant_publication_commit','terminal_closure_compatibility_authorization_id'):
+            saved=self.state[key]; self.state[key]='foreign'; self.save_state(); self.git('read-tree',consumed)
+            self.git('add','--','CENTRAL/CODEX_JOB_STATE.md')
+            foreign=self.git('commit-tree',self.git('write-tree'),'-p',consumed,'-m','foreign control alias')
+            self.git('update-ref','refs/heads/gpt-dispatch',foreign)
+            with self.subTest(key=key),self.assertRaises(planner.PlanError): self.verify()
+            self.state[key]=saved; self.git('update-ref','refs/heads/gpt-dispatch',consumed)
+        with self.assertRaises(planner.PlanError):
+            planner.verify_terminal_closure_compatibility_authority(self.root,self.plan,self.proof,require_consumed=False)
+        self.save('tools/jev_checkpoints.py','foreign source\n')
+        with self.assertRaises(planner.PlanError): self.verify()
 
     def test_exact_unconsumed_authority_admits_only_two_fallback_paths(self):
         original=copy.deepcopy(self.plan)

@@ -413,7 +413,7 @@ def audit_manifest(manifest: Mapping[str, Any], *, resolved_plan=None, root=None
             if len(outputs) != 1: raise CheckpointError('terminal overlay sealed science review output missing')
             sealed=unit.get('outputs',{}).get(outputs[0],{})
             prior=sealed.get('source_bindings',{})
-            additional=set(authority['overlay']['terminal_review_scope']['add_exact_missing_bindings']) | authority['fallback_paths']
+            additional=set(authority['overlay']['terminal_review_scope']['add_exact_missing_bindings']) | authority['fallback_paths'] | authority.get('compatibility_review_paths',set())
             if (sealed.get('status') != 'PASS' or sealed.get('unresolved_findings') != 0 or not prior
                     or set(review['source_bindings']) != set(prior) | additional
                     or any(review['source_bindings'].get(p) != binding for p,binding in prior.items())):
@@ -534,6 +534,17 @@ def audit_manifest(manifest: Mapping[str, Any], *, resolved_plan=None, root=None
             raise CheckpointError("next_runtime_recommendation must remain advisory")
 
 
+def resolve_terminal_audit_plan(root, manifest):
+    """Resolve the existing exact owner; never compile or rewrite an inline plan."""
+    if manifest.get('schema_version')==3 and (manifest.get('current_execution_plan_reference') or
+            manifest.get('terminal_path_review',{}).get('kind')=='INDEPENDENT_TERMINAL_OVERLAY'):
+        try: from tools.execution_planner import resolve_task_plan
+        except ModuleNotFoundError: from execution_planner import resolve_task_plan
+        pointer=json.loads((Path(root)/'CENTRAL/ACTIVE_JOB_CONTRACT.json').read_text(encoding='utf8'))
+        return resolve_task_plan(root,manifest,pointer['current_task'])
+    return None
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--audit-manifest", type=Path)
@@ -548,12 +559,7 @@ def main() -> int:
             manifest=json.loads(args.audit_manifest.read_text(encoding='utf-8'))
             if args.require_current_schema and manifest.get('schema_version') not in {2,3}:
                 raise CheckpointError('current thin-envelope terminal requires Jev manifest schema 2')
-            resolved_plan = None
-            if manifest.get('schema_version') == 3 and manifest.get('current_execution_plan_reference'):
-                try: from tools.execution_planner import resolve_task_plan
-                except ModuleNotFoundError: from execution_planner import resolve_task_plan
-                pointer = json.loads((args.repo/'CENTRAL/ACTIVE_JOB_CONTRACT.json').read_text(encoding='utf8'))
-                resolved_plan = resolve_task_plan(args.repo,manifest,pointer['current_task'])
+            resolved_plan = resolve_terminal_audit_plan(args.repo,manifest)
             audit_manifest(manifest,resolved_plan=resolved_plan,root=args.repo)
             if manifest.get('schema_version') == 3:
                 import subprocess

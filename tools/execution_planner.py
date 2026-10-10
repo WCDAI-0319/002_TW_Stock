@@ -3008,6 +3008,128 @@ TERMINAL_OVERLAY_FALLBACK_PATHS = {'tools/jev_checkpoints.py', 'tests/test_jev_c
 TERMINAL_OVERLAY_FAILURES = {'CREDENTIALS_UNAVAILABLE', 'SERVICE_UNAVAILABLE',
     'HTTP_401', 'HTTP_403', 'HTTP_429', 'HTTP_500', 'HTTP_502', 'HTTP_503', 'HTTP_504'}
 TERMINAL_OVERLAY_PROOF = 'bounded_repair_terminal_review_overlay'
+TERMINAL_CLOSURE_PROOF = 'bounded_repair_terminal_closure_compatibility'
+TERMINAL_CLOSURE_PATHS = TERMINAL_OVERLAY_PLANNER_PATHS | TERMINAL_OVERLAY_FALLBACK_PATHS | {
+    'tools/validate_terminal_current_status.ps1','tests/test_terminal_workflow_reliability.py'}
+
+
+def verify_terminal_closure_compatibility_authority(root, plan, proof, *, require_consumed=True):
+    """Exact one-use successor for the two authorized V62 terminal seams only."""
+    root=Path(root); b=plan['binding']; prefix=TERMINAL_CLOSURE_PROOF
+    fields={'_grant','_grant_publication_commit','_original_authorization_blob','_authorization_id','_consumption_commit','_grant_blob'}
+    if {k for k in proof if k.startswith(prefix+'_')} - {prefix+k for k in fields}:
+        raise PlanError('terminal compatibility extra caller authority')
+    def obj(c,p): return json.loads(_exact_object(root,c,p))
+    def blob(c,p): _exact_object(root,c,p); return _git(root,'rev-parse',c+':'+p)
+    def parents(c):
+        if not re.fullmatch('[a-f0-9]{40}',c or ''): raise PlanError('terminal compatibility exact commit missing')
+        if subprocess.run(['git','cat-file','-e',c+'^{commit}'],cwd=root,capture_output=True).returncode:
+            subprocess.run(['git','fetch','--no-tags','--depth=1','origin',c],cwd=root,check=True,capture_output=True)
+        return re.findall(r'^parent ([a-f0-9]{40})$',_git(root,'cat-file','-p',c),re.M)
+    def state(c): return skill_router._parse_metadata(_exact_object(root,c,'CENTRAL/CODEX_JOB_STATE.md'))
+    def identity(s):
+        expected={'status':'RUNNING','task_id':b['task_id'],'running_input_blob':b['input_blob'],
+            'running_main_base':b['base_commit'],'dispatch_base_commit':b['base_commit'],
+            'executor_thread_id':b['executor_thread_id'],'execution_checkout':b['execution_checkout'],'target_repo':b['target_repo']}
+        if any(s.get(k)!=v for k,v in expected.items()): raise PlanError('terminal compatibility control identity mismatch')
+    try:
+        path='DATA/Download/'+b['task_id']+'/terminal-closure-compatibility-authorization.json'
+        pub=proof.get(prefix+'_grant_publication_commit'); original=blob(pub,path); g=obj(pub,path)
+        permit=g.get('one_time_bounded_repair',{}); pin=g.get('preserve_execution_plan',{}); parent=g.get('expected_dispatch_head')
+        state(parent)  # Exact diff endpoints may be absent in a single-branch CI clone.
+        if (g.get('kind')!='USER_EXPLICIT_SAME_LOCK_TERMINAL_ONLY_COMPATIBILITY_REPAIR'
+                or type(g.get('schema_version')) is not int or g['schema_version']!=1
+                or g.get('authorization_id')!='JOB45_V62_TERMINAL_CLOSURE_COMPATIBILITY_20261010'
+                or g.get('consumption')!={'count':0} or type(g['consumption']['count']) is not int
+                or g.get('user_authority',{}).get('source')!='DIRECT_USER_MESSAGE'
+                or not g['user_authority'].get('original_user_message') or not g['user_authority'].get('approved_context')
+                or g.get('preserve_status')!='RUNNING' or g.get('preserve_research_intent') is not True
+                or any(g.get(k) is not True for k in ('no_new_top_level_task','no_second_preflight','no_retry_budget_reset'))
+                or permit.get('authorized') is not True or type(permit.get('max_consumptions')) is not int or permit['max_consumptions']!=1
+                or len(permit.get('allowed_main_paths',[]))!=6 or set(permit['allowed_main_paths'])!=TERMINAL_CLOSURE_PATHS
+                or set(permit.get('primary_change_paths',[]))!={'tools/validate_terminal_current_status.ps1','tools/jev_checkpoints.py'}
+                or set(permit.get('conditional_paths_only_if_required_for_existing_grant_provenance',[]))!=TERMINAL_OVERLAY_PLANNER_PATHS
+                or any(proof.get(prefix+k)!=v for k,v in [('_grant',path),('_original_authorization_blob',original),('_authorization_id',g['authorization_id'])])
+                or parents(pub)!=[parent] or set(_git(root,'diff','--name-only',parent,pub).splitlines())!={path}):
+            raise PlanError('terminal compatibility exact one-use publication/scope mismatch')
+        for k,v in [('task_id','task_id'),('current_input_blob','input_blob'),('running_main_base','base_commit'),
+                ('executor_thread_id','executor_thread_id'),('execution_checkout','execution_checkout'),('target_repo','target_repo'),('preserve_job','mainline_job')]:
+            if g.get(k)!=b[v]: raise PlanError('terminal compatibility foreign identity: '+k)
+        if g.get('original_lock_commit')!=proof.get('dispatch_lock_commit'):
+            raise PlanError('terminal compatibility original lock mismatch')
+        identity(state(parent)); identity(state(pub)); identity(state(g['original_lock_commit']))
+        if (state(parent).get('executor_status')!='PENDING' or blob(pub,'CENTRAL/CODEX_INPUT.md')!=b['input_blob']
+                or blob(g['original_lock_commit'],'CENTRAL/CODEX_INPUT.md')!=b['input_blob']
+                or set(pin)!={'path','blob','version','sha256'} or pin['path']!='TEMPORARY/'+b['task_id']+'/execution-plan.json'
+                or pin['version']!=plan.get('version') or pin['sha256']!=plan.get('plan_sha256')
+                or blob(pub,pin['path'])!=pin['blob'] or obj(pub,pin['path'])!=plan
+                or len(plan.get('ledger',{}).get('units',{}))!=4 or any(u.get('state')!='DONE' for u in plan['ledger']['units'].values())
+                or len(plan['ledger'].get('checks',{}))!=7 or any(c.get('state')!='PASS' for c in plan['ledger']['checks'].values())):
+            raise PlanError('terminal compatibility frozen accepted plan/lock changed')
+        _retry_lineage_ancestor(root,pub,parent,g['original_lock_commit'])
+        advertised=_git(root,'ls-remote','origin','refs/heads/gpt-dispatch').splitlines()
+        if len(advertised)!=1 or not re.fullmatch('[a-f0-9]{40}\\trefs/heads/gpt-dispatch',advertised[0]):
+            raise PlanError('terminal compatibility durable head unavailable')
+        head=advertised[0].split()[0]; live=state(head); control='terminal_closure_compatibility'
+        _retry_lineage_ancestor(root,head,pub,g['original_lock_commit'])
+        result=dict(grant=g,allowed_paths=TERMINAL_CLOSURE_PATHS,repair_paths=set(),replacements={},observed_main=g['observed_main_head'])
+        if not require_consumed:
+            identity(live)
+            if (live.get('executor_status')!='ACTIVE' or blob(head,path)!=original or live.get(control+'_grant_consumed')!='false'
+                    or live.get(control+'_grant_blob')!=original or live.get(control+'_grant_publication_commit')!=pub
+                    or live.get(control+'_authorization_id')!=g['authorization_id'] or live.get(control+'_grant')!=path
+                    or blob(head,pin['path'])!=pin['blob'] or _git(root,'rev-parse','origin/main')!=g['observed_main_head']):
+                raise PlanError('terminal compatibility unconsumed authority stale')
+            return result
+        commit=proof.get(prefix+'_consumption_commit'); receipt=obj(commit,path); row=receipt.get('consumption',{})
+        previous=row.get('expected_dispatch_head'); old=state(previous); new=state(commit); checkpoint=row.get('main_checkpoint')
+        parents(g['observed_main_head']); parents(checkpoint)
+        changed=set(_git(root,'diff','--name-only',g['observed_main_head'],checkpoint).splitlines()); ci=row.get('exact_main_ci',{})
+        required=TERMINAL_CLOSURE_PATHS-TERMINAL_OVERLAY_PLANNER_PATHS
+        aliases={control+'_grant':path,control+'_grant_publication_commit':pub,control+'_authorization_id':g['authorization_id']}
+        if ({k:v for k,v in receipt.items() if k!='consumption'}!={k:v for k,v in g.items() if k!='consumption'}
+                or type(row.get('count')) is not int or row['count']!=1 or row.get('original_authorization_blob')!=original
+                or parents(commit)!=[previous] or blob(previous,path)!=original or parents(checkpoint)!=[g['observed_main_head']]
+                or not required<=changed<=TERMINAL_CLOSURE_PATHS or set(row.get('changed_main_paths',[]))!=changed
+                or set(_git(root,'diff','--name-only',previous,commit).splitlines())!={path,'CENTRAL/CODEX_JOB_STATE.md'}
+                or old.get('executor_status')!='ACTIVE' or new.get('executor_status')!='ACTIVE'
+                or old.get(control+'_grant_consumed')!='false' or new.get(control+'_grant_consumed')!='true'
+                or old.get(control+'_grant_blob')!=original or new.get(control+'_grant_blob')!=blob(commit,path)
+                or any(s.get(k)!=v for s in (old,new) for k,v in aliases.items())
+                or proof.get(prefix+'_grant_blob')!=blob(commit,path)
+                or {k:v for k,v in old.items() if k not in {control+'_grant_blob',control+'_grant_consumed'}}!={k:v for k,v in new.items() if k not in {control+'_grant_blob',control+'_grant_consumed'}}
+                or blob(previous,pin['path'])!=pin['blob'] or blob(commit,pin['path'])!=pin['blob']
+                or row.get('execution_plan_blob')!=pin['blob'] or ci.get('status')!='PASS' or ci.get('sha')!=checkpoint or type(ci.get('run_id')) is not int):
+            raise PlanError('terminal compatibility durable consumption/checkpoint mismatch')
+        identity(old); identity(new); _retry_lineage_ancestor(root,head,commit,g['original_lock_commit'])
+        for p in changed:
+            before=blob(g['observed_main_head'],p); after=blob(checkpoint,p)
+            if (row.get('source_before_git_blobs',{}).get(p)!=before or row.get('source_after_git_blobs',{}).get(p)!=after
+                    or _git(root,'hash-object','--path='+p,p)!=after):
+                raise PlanError('terminal compatibility exact successor source drift: '+p)
+            result['replacements'][p]=after
+        if set(row.get('source_before_git_blobs',{}))!=changed or set(row.get('source_after_git_blobs',{}))!=changed:
+            raise PlanError('terminal compatibility extra source pins')
+        present=subprocess.run(['git','cat-file','-e',head+':'+path],cwd=root,capture_output=True).returncode==0
+        if present and (blob(head,path)!=proof[prefix+'_grant_blob'] or any(live.get(k)!=v for k,v in aliases.items())
+                or live.get(control+'_grant_blob')!=proof[prefix+'_grant_blob'] or live.get(control+'_grant_consumed')!='true'):
+            raise PlanError('terminal compatibility durable receipt/control alias changed')
+        if live.get('status')=='RUNNING':
+            identity(live)
+            if not present or blob(head,pin['path'])!=pin['blob'] or live.get(control+'_grant_consumed')!='true':
+                raise PlanError('terminal compatibility live owner changed')
+        elif live.get('status')!='COMPLETE' or any(live.get(k)!=b[v] for k,v in [('task_id','task_id'),('executor_thread_id','executor_thread_id'),('dispatch_base_commit','base_commit')]):
+            raise PlanError('terminal compatibility terminal owner changed')
+        if not present:
+            ref=live.get('execution_plan_terminal_reference',''); match=re.fullmatch('([a-f0-9]{40}):RESULTS/'+re.escape(b['task_id'])+r'\.json#execution_plan',ref)
+            if not match: raise PlanError('terminal compatibility retirement canonical reference missing')
+            terminal=obj(match[1],'RESULTS/'+b['task_id']+'.json')
+            if terminal.get('execution_plan')!=plan or terminal.get('status')!='COMPLETE' or terminal.get('original_lock_commit')!=g['original_lock_commit']:
+                raise PlanError('terminal compatibility retired terminal changed')
+        result.update(repair_paths=changed,checkpoint=checkpoint)
+        return result
+    except (KeyError,TypeError,json.JSONDecodeError,subprocess.CalledProcessError) as error:
+        raise PlanError('terminal compatibility exact proof missing or malformed') from error
 
 
 def verify_terminal_review_overlay_authority(root, plan, proof, *, require_consumed=True):
@@ -3018,6 +3140,7 @@ def verify_terminal_review_overlay_authority(root, plan, proof, *, require_consu
     fields; neither a caller prefix nor an advisory grants authority.
     """
     root = Path(root); b = plan['binding']; prefix = TERMINAL_OVERLAY_PROOF
+    compatibility = verify_terminal_closure_compatibility_authority(root,plan,proof) if any(k.startswith(TERMINAL_CLOSURE_PROOF+'_') for k in proof) else None
     state_path = 'CENTRAL/CODEX_JOB_STATE.md'
     allowed_proof={prefix+suffix+field for suffix in ('','_planner') for field in
         ('_grant','_grant_publication_commit','_original_authorization_blob','_authorization_id',
@@ -3163,7 +3286,7 @@ def verify_terminal_review_overlay_authority(root, plan, proof, *, require_consu
                 old=blob(checkpoint_parent,relative); new=blob(checkpoint,relative)
                 if (r.get('source_before_git_blobs',{}).get(relative) != old
                         or r.get('source_after_git_blobs',{}).get(relative) != new
-                        or _git(root,'hash-object','--path='+relative,relative) != new):
+                        or _git(root,'hash-object','--path='+relative,relative) != (compatibility['replacements'].get(relative,new) if compatibility else new)):
                     raise PlanError('terminal overlay source checkpoint bytes drift: '+relative)
                 result['replacements'][relative]=new
             if set(r.get('source_before_git_blobs',{})) != allowed or set(r.get('source_after_git_blobs',{})) != allowed:
@@ -3211,6 +3334,10 @@ def verify_terminal_review_overlay_authority(root, plan, proof, *, require_consu
                     or terminal.get('authorized_input_blob') != b['input_blob'] or terminal.get('base_commit') != b['base_commit']
                     or terminal.get('execution_plan') != plan or terminal.get('frozen_v62',{}).get('accepted_done') != 42):
                 raise PlanError('terminal overlay retired canonical terminal mismatch')
+        if compatibility:
+            if compatibility['observed_main']!=second: raise PlanError('terminal compatibility successor parent differs from sealed overlay checkpoint')
+            result['replacements'].update(compatibility['replacements']); result['repair_paths'] |= compatibility['repair_paths']
+            result['compatibility_review_paths']=compatibility['repair_paths']-TERMINAL_OVERLAY_PLANNER_PATHS-TERMINAL_OVERLAY_FALLBACK_PATHS
         result.update(planner_checkpoint=first,fallback_checkpoint=second,integration_receipt=integration_receipt)
         return result
     except (KeyError,TypeError,json.JSONDecodeError,subprocess.CalledProcessError) as error:
@@ -5764,7 +5891,7 @@ def verify_package(root, manifest, *, metadata=None, verify_checks=True, return_
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['bootstrap', 'compile', 'verify-plan', 'verify-terminal', 'verify-package', 'validate-publication'])
+    parser.add_argument('command', choices=['bootstrap', 'compile', 'verify-plan', 'verify-terminal', 'verify-package', 'validate-publication','verify-closure-compatibility'])
     parser.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument('--input', type=Path); parser.add_argument('--state', type=Path)
     parser.add_argument('--base'); parser.add_argument('--plan', type=Path)
@@ -5808,6 +5935,21 @@ def main():
             result = {'status': 'PASS', 'plan_sha256': plan['plan_sha256'], 'publish_required': True,
                       'canonical_mutations_allowed': False, 'expected_dispatch_head': head,
                       'publish_via': 'set_executor_status.ps1 -Action PLAN_ACCOUNTING -PlanPayloadPath <payload>'}
+        elif args.command == 'verify-closure-compatibility':
+            m=load_task_manifest(args.manifest); cp=json.loads((args.repo/'CENTRAL/ACTIVE_JOB_CONTRACT.json').read_text(encoding='utf8'))
+            p=resolve_task_plan(args.repo,m,cp['current_task']); proof=m.get('terminal_review_overlay_proof',{})
+            if (m.get('status')!='COMPLETE' or m.get('task_id')!=p['binding']['task_id']
+                    or not proof.get(TERMINAL_CLOSURE_PROOF+'_consumption_commit')
+                    or m.get('authorized_input_blob')!=p['binding']['input_blob'] or m.get('base_commit')!=p['binding']['base_commit']
+                    or m.get('original_lock_commit')!=proof.get('dispatch_lock_commit')
+                    or m.get('frozen_v62',{}).get('accepted_done')!=42 or m.get('scientific_execution_count')!=4
+                    or m.get('executor_thread_id')!=p['binding']['executor_thread_id']
+                    or any(cp['current_task'].get(k)!=p['binding'][v] for k,v in [('task_id','task_id'),('input_blob','input_blob'),
+                        ('dispatch_base_commit','base_commit'),('executor_thread_id','executor_thread_id'),('execution_checkout','execution_checkout'),('target_repo','target_repo')])
+                    or any(cp['current_task'].get(k)!=v for k,v in proof.items())):
+                raise PlanError('terminal compatibility canonical terminal identity mismatch')
+            verify_terminal_review_overlay_authority(args.repo,p,proof)
+            result={'status':'PASS','scope':'exact authorized V62 terminal compatibility','plan_unchanged':True}
         elif args.command == 'verify-package':
             result = verify_package(args.repo, load_task_manifest(args.manifest))
         else:

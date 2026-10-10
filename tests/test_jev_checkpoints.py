@@ -363,6 +363,14 @@ class JevCheckpointTests(unittest.TestCase):
 
 
 class IndependentTerminalOverlayTests(unittest.TestCase):
+    def test_cli_resolves_embedded_overlay_plan_without_rebuilding_it(self):
+        from unittest.mock import patch
+        from tools import jev_checkpoints as jc
+        root,m,p,_=self.fixture()
+        with patch('tools.execution_planner.resolve_task_plan',return_value=p) as resolve:
+            self.assertIs(p,jc.resolve_terminal_audit_plan(root,m))
+        resolve.assert_called_once()
+
     def fixture(self):
         import tempfile
         from unittest.mock import patch
