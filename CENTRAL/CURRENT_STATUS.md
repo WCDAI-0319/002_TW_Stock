@@ -4,6 +4,9 @@ Task: JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008
 Task Status: COMPLETE
 Job: JOB4_5
 Job Complete: true
+Administrative Disposition: ADMINISTRATIVE_CLOSED_WITH_UNVERIFIED_HISTORICAL_PROVENANCE
+Scientific Acceptance: SCIENCE_ACCEPTED 42/42
+Historical Provenance: UNVERIFIED (exact three pinned historical bindings; full reproducibility not certified)
 
 Frozen V62 research scope42/42 accepted DONE:38 immutable historical units plus the4 authorized completion units. Exact evidence: RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008.json and RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008.md. Scientific acceptance and scope closure are local terminal truth; exact-main CI, matching COMPLETE ACK and transport retirement remain the existing finalizer's required remote gates.
 
@@ -15,4 +18,4 @@ Prior JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005 remains immutable BLOCKED
 
 terminal_status_sync_token: JOB45V62FIN1
 
-Publish the verified terminal package through the existing exact-main CI, matching COMPLETE ACK and consumed-transport retirement gates. Job5 remains a separate user decision.
+Verify the limited administrative procedure through new exact-main governance CI, matching procedural COMPLETE ACK and native/exact consumed-transport retirement. Original run38062957850 remains FAILED; its result and the three original UNVERIFIED proofs are immutable. Governance V3 follows legal closure; Job5 remains a separate user decision.
