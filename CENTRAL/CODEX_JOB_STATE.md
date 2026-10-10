@@ -1,6 +1,6 @@
 status: RUNNING
 executor_status: PENDING
-executor_note: CI_HISTORICAL_DEPENDENCY_SCOPE_BLOCKER_V62: complete same-terminal dependency inventory found 7 historical binding mismatches across 3 immutable owners beyond the exact four-control-row grant; main checkpoint 1d5371f666706cbf2d6c293909c18abc77d65abe, CI 38062957850 failed, no ACK/retirement; 42 accepted units, frozen plan, retry and nine unaccepted outputs preserved; source repair retained locally, new grant unconsumed; one consolidated authority decision required; evidence tools/.runtime/codex/JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008/historical-terminal-complete-boundary.json
+executor_note: USER_APPROVED_EXACT_SEVEN_HISTORICAL_BINDINGS_SAME_LOCK_V62; successor published for original TW11 only; four W14 historical hashes verified, three hashes remain STOP unless exact authentic proof recovered; retain PENDING until original executor resumes; no new science or lock
 task_id: JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
@@ -76,3 +76,9 @@ ci_historical_control_binding_grant_blob: 69daaee51a182234490ff138f6d0f422b47c38
 ci_historical_control_binding_grant_publication_commit: 9956bb6776ceea749b798c1908b01b7fadee4201
 ci_historical_control_binding_authorization_id: JOB45_V62_HISTORICAL_CONTROL_BINDING_CI_20261010
 ci_historical_control_binding_grant_consumed: false
+ci_historical_dependency_binding_grant: DATA/Download/JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008/ci-historical-dependency-binding-compatibility-authorization.json
+ci_historical_dependency_binding_grant_blob: c80c7f2d8088218fd997a135e06c47b957093f24
+ci_historical_dependency_binding_authorization_id: JOB45_V62_HISTORICAL_DEPENDENCY_BINDING_CI_20261010
+ci_historical_dependency_binding_grant_consumed: false
+ci_historical_dependency_binding_expected_dispatch_head: 43c6aca9fd3cc42f09024e99be41164ab78e7b56
+ci_historical_dependency_binding_observed_main_head: 1d5371f666706cbf2d6c293909c18abc77d65abe
