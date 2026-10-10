@@ -3023,7 +3023,7 @@ def verify_administrative_closure_authority(root, plan, proof, *, require_consum
     historical publication proofs, or converts the old failed CI to success.
     """
     root=Path(root); b=plan['binding']; prefix=ADMINISTRATIVE_CLOSURE_PROOF
-    fields={'_grant','_grant_publication_commit','_original_authorization_blob','_authorization_id','_consumption_commit','_grant_blob'}
+    fields={'_grant','_grant_publication_commit','_original_authorization_blob','_authorization_id','_consumption_commit','_grant_blob','_technical_repair_checkpoint'}
     if {k for k in proof if k.startswith(prefix+'_')}-{prefix+k for k in fields}:
         raise PlanError('administrative bridge extra caller authority')
     def at(c,p): return json.loads(_exact_object(root,c,p))
@@ -3094,7 +3094,10 @@ def verify_administrative_closure_authority(root, plan, proof, *, require_consum
         if retry(state(pub))!=g['retry_accounting_sha256']:raise PlanError('administrative bridge retry identity changed')
         for p,v in scope['source_before_git_blobs'].items():
             if blob(g['observed_main_head'],p)!=v:raise PlanError('administrative bridge source parent changed')
-        head=_git(root,'rev-parse','origin/gpt-dispatch'); parents(head); live=state(head)
+        advertised=_git(root,'ls-remote','origin','refs/heads/gpt-dispatch').splitlines()
+        if len(advertised)!=1 or not re.fullmatch('[a-f0-9]{40}\trefs/heads/gpt-dispatch',advertised[0]):
+            raise PlanError('administrative bridge advertised control head missing or malformed')
+        head=advertised[0].split()[0]; parents(head); live=state(head)
         _retry_lineage_ancestor(root,head,pub,g['original_lock_commit'])
         aliases={prefix+'_grant':path,prefix+'_grant_publication_commit':pub,prefix+'_authorization_id':g['authorization_id'],
             prefix+'_grant_blob':original,prefix+'_grant_consumed':'false'}
@@ -3163,8 +3166,38 @@ def verify_administrative_closure_authority(root, plan, proof, *, require_consum
             ps=parents(tip)
             if len(ps)!=1:raise PlanError('administrative bridge detached terminal lineage')
             tip=ps[0]
+        current_pins=dict(row['source_after_git_blobs'])
+        technical=proof.get(prefix+'_technical_repair_checkpoint')
+        if prefix+'_technical_repair_checkpoint' in proof and (not isinstance(technical,str) or not re.fullmatch('[a-f0-9]{40}',technical)):
+            raise PlanError('administrative bridge technical successor exact checkpoint missing')
+        if technical:
+            # One ordinary same-lock source repair after the actual shallow-CI
+            # failure. Original authority/consumption/checkpoint are immutable;
+            # only a separately proved exact successor can own current bytes.
+            failed='ae8b2e8dad94387c609bb8b875f6026e0558054a'
+            parents(failed)
+            if (parents(failed)!=[checkpoint] or parents(technical)!=[failed]
+                    or set(_git(root,'diff','--name-only',failed,technical).splitlines())!=TERMINAL_OVERLAY_PLANNER_PATHS
+                    or any(blob(failed,p)!=v or blob(checkpoint,p)!=v for p,v in current_pins.items())):
+                raise PlanError('administrative bridge technical successor parent/scope/before pins changed')
+            literal=_git(root,'rev-parse','HEAD')
+            cursor=literal;seen=set()
+            while cursor!=technical:
+                if cursor in seen or cursor==failed:
+                    raise PlanError('administrative bridge technical successor is outside current main lineage')
+                seen.add(cursor);ps=parents(cursor)
+                if len(ps)!=1:raise PlanError('administrative bridge technical successor main lineage detached or merged')
+                cursor=ps[0]
+            current_pins={p:blob(technical,p) for p in current_pins}
+            for p,v in current_pins.items():
+                indexed=_git(root,'ls-files','--stage','--',p).split()
+                if blob(literal,p)!=v or len(indexed)!=4 or indexed[1:3]!=[v,'0']:
+                    raise PlanError('administrative bridge technical successor HEAD/index pins changed')
+            result['technical_checkpoint']=technical
         for p,v in row['source_after_git_blobs'].items():
-            if blob(checkpoint,p)!=v or _git(root,'hash-object','--path='+p,p)!=v:raise PlanError('administrative bridge physical source drift: '+p)
+            if blob(checkpoint,p)!=v:raise PlanError('administrative bridge original consumed source proof changed: '+p)
+        for p,v in current_pins.items():
+            if _git(root,'hash-object','--path='+p,p)!=v:raise PlanError('administrative bridge physical source drift: '+p)
             result['replacements'][p]=v
         present=subprocess.run(['git','cat-file','-e',head+':'+path],cwd=root,capture_output=True).returncode==0
         if present and (blob(head,path)!=proof[prefix+'_grant_blob']

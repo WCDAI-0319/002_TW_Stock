@@ -4360,6 +4360,7 @@ class AdministrativeClosureBridgeTests(unittest.TestCase):
         original=planner._git
         def snapshot(root,*args):
             if args==('rev-parse','origin/gpt-dispatch'):return '45e3aa19c88503e59b391cf5d22d76537a58012d'
+            if args==('ls-remote','origin','refs/heads/gpt-dispatch'):return '45e3aa19c88503e59b391cf5d22d76537a58012d\trefs/heads/gpt-dispatch'
             if args==('rev-parse','origin/main'):return self.grant['observed_main_head']
             return original(root,*args)
         planner._exact_object(ROOT,'45e3aa19c88503e59b391cf5d22d76537a58012d','CENTRAL/CODEX_JOB_STATE.md')
@@ -4425,8 +4426,11 @@ class AdministrativeClosureBridgeTests(unittest.TestCase):
         def git(*args,env=None,data=None):
             result=subprocess.run(['git',*args],cwd=r,env=env,input=data,capture_output=True)
             if result.returncode:raise AssertionError('fixture Git failed: '+result.stderr.decode('utf8'))
+            if len(args)==3 and args[:2]==('update-ref','refs/remotes/origin/gpt-dispatch'):
+                subprocess.run(['git','update-ref','refs/heads/gpt-dispatch',args[2]],cwd=r,check=True,capture_output=True)
             return result.stdout.decode().strip()
         git('init','-q');git('config','user.name','administrative bridge fixture');git('config','user.email','fixture@example.invalid')
+        git('remote','add','origin',str(r))
         objects=subprocess.check_output(['git','rev-parse','--path-format=absolute','--git-path','objects'],cwd=ROOT).decode().strip()
         (r/'.git/objects/info/alternates').write_text(objects.replace('\\','/')+'\n',encoding='utf8',newline='\n')
         base=self.grant['observed_main_head'];git('read-tree',base)
@@ -4464,6 +4468,82 @@ class AdministrativeClosureBridgeTests(unittest.TestCase):
         (r/'tools/execution_planner.py').write_text('unconsumed drift\n')
         with self.assertRaisesRegex(planner.PlanError,'physical source drift'):
             planner.verify_administrative_closure_authority(r,self.plan,proof)
+    def test_fresh_ci_without_cached_dispatch_ref_uses_real_advertised_head(self):
+        r,git,tx,serialize,state,receipt,proof,head,checkpoint=self.consumed_fixture()
+        git('update-ref','-d','refs/remotes/origin/gpt-dispatch')
+        self.assertEqual(checkpoint,planner.verify_administrative_closure_authority(r,self.plan,proof)['checkpoint'])
+    def test_malformed_remote_advertisement_is_not_a_cached_ref_fallback(self):
+        r,git,tx,serialize,state,receipt,proof,head,checkpoint=self.consumed_fixture()
+        original=planner._git
+        def malformed(root,*args):
+            if args==('ls-remote','origin','refs/heads/gpt-dispatch'):return head+'\trefs/heads/main'
+            return original(root,*args)
+        with patch.object(planner,'_git',side_effect=malformed),self.assertRaisesRegex(planner.PlanError,'advertised control head'):
+            planner.verify_administrative_closure_authority(r,self.plan,proof)
+    def test_stale_cached_ref_cannot_replace_the_real_foreign_remote_owner(self):
+        r,git,tx,serialize,state,receipt,proof,head,checkpoint=self.consumed_fixture()
+        foreign={**state,'executor_thread_id':'foreign-writer'}
+        tip=tx(head,{'CENTRAL/CODEX_JOB_STATE.md':serialize(foreign)})
+        git('update-ref','refs/heads/gpt-dispatch',tip)
+        self.assertEqual(head,git('rev-parse','origin/gpt-dispatch'))
+        with self.assertRaisesRegex(planner.PlanError,'original owner changed'):
+            planner.verify_administrative_closure_authority(r,self.plan,proof)
+    def technical_fixture(self,*,parent=None,extra=False):
+        r,git,tx,serialize,state,receipt,proof,head,checkpoint=self.consumed_fixture()
+        failed='ae8b2e8dad94387c609bb8b875f6026e0558054a'
+        package=json.loads(planner._exact_object(ROOT,failed,'RESULTS/'+self.task+'.json'))
+        proof=copy.deepcopy(package['terminal_review_overlay_proof'])
+        git('read-tree',failed)
+        for path in self.grant['scope']['source_paths']:
+            raw=subprocess.check_output(['git','show',failed+':'+path],cwd=ROOT)
+            (r/path).write_bytes(raw+b'\n# exact in-envelope shallow-CI compatibility fixture\n')
+            git('add','--',path)
+        if extra:
+            (r/'foreign.txt').write_text('outside Bridge source scope\n');git('add','--','foreign.txt')
+        tree=git('write-tree');repair=git('commit-tree',tree,'-p',parent or failed,data=b'exact technical repair fixture\n')
+        git('update-ref','HEAD',repair)
+        git('update-ref','refs/remotes/origin/gpt-dispatch','4a29bdee46426f94895f5d3f63fa1d15b518d0e0')
+        proof[planner.ADMINISTRATIVE_CLOSURE_PROOF+'_technical_repair_checkpoint']=repair
+        return r,git,proof,repair
+    def test_one_exact_technical_successor_preserves_original_consumption(self):
+        r,git,proof,repair=self.technical_fixture()
+        result=planner.verify_administrative_closure_authority(r,self.plan,proof)
+        self.assertEqual('987a7e81e3e40a7db583bd8fd30e50eb608716ab',result['checkpoint'])
+        self.assertEqual(repair,result['technical_checkpoint'])
+        self.assertEqual(self.grant['scope']['source_before_git_blobs'],result['source_before'])
+        for path in self.grant['scope']['source_paths']:
+            self.assertEqual(git('rev-parse',repair+':'+path),result['replacements'][path])
+        receipt=json.loads(planner._exact_object(r,'4a29bdee46426f94895f5d3f63fa1d15b518d0e0',self.path))
+        self.assertEqual(1,receipt['consumption']['count'])
+        self.assertEqual(result['checkpoint'],receipt['consumption']['main_checkpoint'])
+    def test_technical_successor_rejects_foreign_parent_extra_path_and_physical_drift(self):
+        for parent,extra in [('987a7e81e3e40a7db583bd8fd30e50eb608716ab',False),(None,True)]:
+            r,git,proof,repair=self.technical_fixture(parent=parent,extra=extra)
+            with self.subTest(parent=parent,extra=extra),self.assertRaisesRegex(planner.PlanError,'technical successor'):
+                planner.verify_administrative_closure_authority(r,self.plan,proof)
+        r,git,proof,repair=self.technical_fixture()
+        (r/'tools/execution_planner.py').write_text('unproved replacement\n')
+        with self.assertRaisesRegex(planner.PlanError,'physical source drift'):
+            planner.verify_administrative_closure_authority(r,self.plan,proof)
+    def test_technical_successor_requires_current_head_index_and_literal_sha(self):
+        for change in ('head','index','sha'):
+            r,git,proof,repair=self.technical_fixture()
+            if change=='head':git('update-ref','HEAD','ae8b2e8dad94387c609bb8b875f6026e0558054a')
+            elif change=='index':git('read-tree','ae8b2e8dad94387c609bb8b875f6026e0558054a')
+            else:proof[planner.ADMINISTRATIVE_CLOSURE_PROOF+'_technical_repair_checkpoint']=''
+            with self.subTest(change=change),self.assertRaisesRegex(planner.PlanError,'technical successor'):
+                planner.verify_administrative_closure_authority(r,self.plan,proof)
+    def test_shallow_metadata_descendants_retain_exact_raw_source_lineage(self):
+        r,git,proof,repair=self.technical_fixture()
+        parent=repair;children=[]
+        for text in ('first exact terminal metadata','second exact terminal metadata'):
+            blob=git('hash-object','-w','--stdin',data=(text+'\n').encode())
+            git('update-index','--cacheinfo','100644,'+blob+',CENTRAL/CURRENT_STATUS.md')
+            tree=git('write-tree');parent=git('commit-tree',tree,'-p',parent,data=b'terminal metadata fixture\n')
+            children.append(parent)
+        git('update-ref','HEAD',parent)
+        (r/'.git/shallow').write_text(children[0]+'\n')
+        self.assertEqual(repair,planner.verify_administrative_closure_authority(r,self.plan,proof)['technical_checkpoint'])
     def test_count_one_then_restored_count_zero_is_not_reusable(self):
         r,git,tx,serialize,state,receipt,proof,head,checkpoint=self.consumed_fixture()
         restored={k:v for k,v in state.items() if not k.startswith(planner.ADMINISTRATIVE_CLOSURE_PROOF+'_')}
