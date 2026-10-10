@@ -1,6 +1,7 @@
 status: RUNNING
-executor_status: PENDING
-executor_note: USER_APPROVED_EXACT_SEVEN_HISTORICAL_BINDINGS_SAME_LOCK_V62; successor published for original TW11 only; four W14 historical hashes verified, three hashes remain STOP unless exact authentic proof recovered; retain PENDING until original executor resumes; no new science or lock
+executor_status: ACTIVE
+executor_note: executor resumed and continues in the current control flow
+executor_checkpoint: 1d5371f666706cbf2d6c293909c18abc77d65abe
 task_id: JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
