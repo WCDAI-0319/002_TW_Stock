@@ -1,7 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: executor resumed and continues in the current control flow
-executor_checkpoint: b21b8c5e847c05daa34a9cee89b012403cdf8526
+executor_status: PENDING
+executor_note: COORDINATOR_MACHINE_GRANT_PENDING: original user GO retained; independently reviewed ten-file proposal patch SHA256 95fe03d0b8b6deaf350fd7dde9d7318f5238b48a7a2275b48cfbbaf89cd5354b; packet SHA256 0e7e8f8a029b61f7aa1c7d5520a48291372516829ed6cd9f624de2c981546646; exact two-file seed and successor machine binding required before main changes, consumption or retirement; no new user technical GO requested
 task_id: GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
