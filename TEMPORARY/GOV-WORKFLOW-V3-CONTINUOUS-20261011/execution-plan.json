@@ -125,7 +125,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 9,
+  "version": 11,
   "amendments": [
     {
       "version": 2,
@@ -214,6 +214,28 @@
       "invalidated_checks": [],
       "added": [
         "CI_CONTROL_CACHE_PREPARATION"
+      ],
+      "subject_unit_id": null
+    },
+    {
+      "version": 10,
+      "parent_plan_sha256": "1e5fb20ff3a49c4a091978f552c869d4c3ede828243ed92d098d1c02a7fc0a6d",
+      "kind": "CHECKER_OR_POLICY_INVALIDATION",
+      "reason": "Exact current CI preparation helper source changed in original authority. Preserve original selected PASS receipts; invalidate only predicates whose current definitions/input fingerprints actually changed.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": null
+    },
+    {
+      "version": 11,
+      "parent_plan_sha256": "aa12e7dbc7d8b6fcd3e17bafc6836b2c23bed04ff58f23c5f05fd7e6151cc006",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Actual exact-main CI preparation repair affects only newly declared in-envelope skill_router/test_skill_router. Preserve all earlier sealed reviews, append the required complete20 independent review using the same available reviewer; no authority/source-verifier tolerance.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "FINAL_CI_CONTROL_EFFECT_REVIEW"
       ],
       "subject_unit_id": null
     }
@@ -2447,6 +2469,356 @@
         "domain": "governance_repair",
         "routing_mode": "COORDINATOR"
       }
+    },
+    {
+      "unit_id": "FINAL_CI_CONTROL_EFFECT_REVIEW",
+      "goal": "Accept or reject complete unchanged original terminal effects plus the original-authority CI control-cache preparation repair. Verify genuine Git stability/CAS and unchanged receipt/hash/owner/source/science guards, before exact-main CI and ACK.",
+      "task_type": "governance_repair",
+      "reads": [
+        "AGENTS.md",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "README.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "tests/test_governance_simplification.py",
+        "tests/test_runtime_levels.py",
+        "tools/execution_planner.py",
+        "tools/jev_checkpoints.py",
+        "tools/runtime_levels.py",
+        "tools/work_unit_router.py",
+        "CENTRAL/ROADMAP.md",
+        "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md",
+        "tools/validate_terminal_current_status.ps1",
+        "tests/test_job2_autonomy_contract.py",
+        "tools/skill_router.py",
+        "tests/test_skill_router.py"
+      ],
+      "validates": [],
+      "mutates": [],
+      "reserved": [],
+      "actions": [],
+      "inputs": {
+        "FINAL_CI_CONTROL_EFFECT_REVIEW__prior_review": {
+          "unit": "FINAL_TERMINAL_EFFECT_REVIEW",
+          "projection": [
+            "result"
+          ]
+        },
+        "FINAL_CI_CONTROL_EFFECT_REVIEW__source_repair": {
+          "unit": "CI_CONTROL_CACHE_PREPARATION",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [],
+      "phase": "FINAL_CI_CONTROL_EFFECT_REVIEW",
+      "work_kind": "INDEPENDENT_REVIEW",
+      "semantic_risks": [
+        "GOVERNANCE_MEANING"
+      ],
+      "material_review": {
+        "decision_effect": "Accept or reject complete unchanged original terminal effects plus the original-authority CI control-cache preparation repair. Verify genuine Git stability/CAS and unchanged receipt/hash/owner/source/science guards, before exact-main CI and ACK.",
+        "evidence_hashes": {
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__AGENTS.md": "47abf8d775a961c86e11d5127be94b425579683039f0f975f6eabe52c0d967ac",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__CENTRAL/AI_RUNTIME_LEVELS.json": "d7fb064fee4025dc61ea7f9c0025b61e9342bcb81834924daa872f6dd2ba5b52",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__CENTRAL/DISPATCH_CONTRACT.md": "43348d6ee1775798299c3597545e65b6ff8e71b26c998778ece6e508bc3d6a94",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__CENTRAL/SKILL_ROUTING_POLICY.json": "93cb159154e0b1f840715eb846ecda2bd36dec674f0b395f012785afbe5faf64",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__CENTRAL/SPEC.md": "2bfda23ca6b9535acf16a3b89ccacb5cb1401d65485dbe6dd35b9a97ebf44bcb",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__CENTRAL/WORKSPACE_POLICY.md": "dfec4f29e0e3e6bce274f24e721fe80e64de7109ef2095279896ad24d89dcbc1",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__README.md": "e26e40f549cb9eceaea1203852527103ecc1e5e575314ad1bb10f8923c75b75f",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__SKILLS/rule_audit/SKILL.md": "d5e422119b9407c1ed5496c7dd29ff24ae591ae6798d450037a1e46b7249a36a",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__tests/test_governance_simplification.py": "02f7e5166ee96f108d97ab7de5f77f68141041d5bd3be327abea1476c3890830",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__tests/test_runtime_levels.py": "2ded43cab4afc825d1f6fd94b6191f0b559945a7bcdbb06718477f06f2bac3f7",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__tools/execution_planner.py": "395c3a64f821b7864ae41e3a921be0f7ac1b55dc1097da5ed65b32561b384fed",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__tools/jev_checkpoints.py": "80354d49fa68b329ec7376c1032da02d87a55936b0db7296526adb4b60ff2f8d",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__tools/runtime_levels.py": "f381fbc0a45337ad639aaa970228229f705da5dbf01d19fd73b52c9e51ee8025",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__tools/work_unit_router.py": "cffc6f30b49500343d04e528510d85162301ddacb2eb7fae5b332696395c2fce",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__CENTRAL/ROADMAP.md": "535ff306b38e8302b1922ee2c32e5939f0b564a4a6f90d3fb84b51b605c8dde9",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md": "0fc18ac6dbaccd2254885cef63d5b9a8f815da8ef719496fec92851eae78717f",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__tools/validate_terminal_current_status.ps1": "6688e42e3bd2eaebf6ae325ec5072d1103c384126643ef1de1e9fa5950a26e40",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__tests/test_job2_autonomy_contract.py": "ad72968e3766ad140e681b33882ea31a729a883452bbb2c202486f23cb172bba",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__tools/skill_router.py": "888b3a12e1abdb4b292388c6e6a4f3c18550fa4c9c6210b0c529ad0d38032268",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__tests/test_skill_router.py": "c696b7b639d96fde80c25848345a5de9e280c7d92f5c012f7d20d982644bfa76"
+        }
+      },
+      "branch_effect": {
+        "decision_effect": "Accept or reject complete unchanged original terminal effects plus the original-authority CI control-cache preparation repair. Verify genuine Git stability/CAS and unchanged receipt/hash/owner/source/science guards, before exact-main CI and ACK.",
+        "evidence_hashes": {
+          "AGENTS.md": "47abf8d775a961c86e11d5127be94b425579683039f0f975f6eabe52c0d967ac",
+          "CENTRAL/AI_RUNTIME_LEVELS.json": "d7fb064fee4025dc61ea7f9c0025b61e9342bcb81834924daa872f6dd2ba5b52",
+          "CENTRAL/DISPATCH_CONTRACT.md": "43348d6ee1775798299c3597545e65b6ff8e71b26c998778ece6e508bc3d6a94",
+          "CENTRAL/SKILL_ROUTING_POLICY.json": "93cb159154e0b1f840715eb846ecda2bd36dec674f0b395f012785afbe5faf64",
+          "CENTRAL/SPEC.md": "2bfda23ca6b9535acf16a3b89ccacb5cb1401d65485dbe6dd35b9a97ebf44bcb",
+          "CENTRAL/WORKSPACE_POLICY.md": "dfec4f29e0e3e6bce274f24e721fe80e64de7109ef2095279896ad24d89dcbc1",
+          "README.md": "e26e40f549cb9eceaea1203852527103ecc1e5e575314ad1bb10f8923c75b75f",
+          "SKILLS/rule_audit/SKILL.md": "d5e422119b9407c1ed5496c7dd29ff24ae591ae6798d450037a1e46b7249a36a",
+          "tests/test_governance_simplification.py": "02f7e5166ee96f108d97ab7de5f77f68141041d5bd3be327abea1476c3890830",
+          "tests/test_runtime_levels.py": "2ded43cab4afc825d1f6fd94b6191f0b559945a7bcdbb06718477f06f2bac3f7",
+          "tools/execution_planner.py": "395c3a64f821b7864ae41e3a921be0f7ac1b55dc1097da5ed65b32561b384fed",
+          "tools/jev_checkpoints.py": "80354d49fa68b329ec7376c1032da02d87a55936b0db7296526adb4b60ff2f8d",
+          "tools/runtime_levels.py": "f381fbc0a45337ad639aaa970228229f705da5dbf01d19fd73b52c9e51ee8025",
+          "tools/work_unit_router.py": "cffc6f30b49500343d04e528510d85162301ddacb2eb7fae5b332696395c2fce",
+          "CENTRAL/ROADMAP.md": "535ff306b38e8302b1922ee2c32e5939f0b564a4a6f90d3fb84b51b605c8dde9",
+          "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md": "0fc18ac6dbaccd2254885cef63d5b9a8f815da8ef719496fec92851eae78717f",
+          "tools/validate_terminal_current_status.ps1": "6688e42e3bd2eaebf6ae325ec5072d1103c384126643ef1de1e9fa5950a26e40",
+          "tests/test_job2_autonomy_contract.py": "ad72968e3766ad140e681b33882ea31a729a883452bbb2c202486f23cb172bba",
+          "tools/skill_router.py": "888b3a12e1abdb4b292388c6e6a4f3c18550fa4c9c6210b0c529ad0d38032268",
+          "tests/test_skill_router.py": "c696b7b639d96fde80c25848345a5de9e280c7d92f5c012f7d20d982644bfa76"
+        }
+      },
+      "batch_members": [
+        {
+          "unit_id": "FINAL_CI_CONTROL_EFFECT_REVIEW",
+          "goal": "Accept or reject complete unchanged original terminal effects plus the original-authority CI control-cache preparation repair. Verify genuine Git stability/CAS and unchanged receipt/hash/owner/source/science guards, before exact-main CI and ACK.",
+          "task_type": "governance_repair",
+          "reads": [
+            "AGENTS.md",
+            "CENTRAL/AI_RUNTIME_LEVELS.json",
+            "CENTRAL/DISPATCH_CONTRACT.md",
+            "CENTRAL/SKILL_ROUTING_POLICY.json",
+            "CENTRAL/SPEC.md",
+            "CENTRAL/WORKSPACE_POLICY.md",
+            "README.md",
+            "SKILLS/rule_audit/SKILL.md",
+            "tests/test_governance_simplification.py",
+            "tests/test_runtime_levels.py",
+            "tools/execution_planner.py",
+            "tools/jev_checkpoints.py",
+            "tools/runtime_levels.py",
+            "tools/work_unit_router.py",
+            "CENTRAL/ROADMAP.md",
+            "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md",
+            "tools/validate_terminal_current_status.ps1",
+            "tests/test_job2_autonomy_contract.py",
+            "tools/skill_router.py",
+            "tests/test_skill_router.py"
+          ],
+          "validates": [],
+          "mutates": [],
+          "reserved": [],
+          "actions": [],
+          "inputs": {
+            "prior_review": {
+              "unit": "FINAL_TERMINAL_EFFECT_REVIEW",
+              "projection": [
+                "result"
+              ]
+            },
+            "source_repair": {
+              "unit": "CI_CONTROL_CACHE_PREPARATION",
+              "projection": [
+                "result"
+              ]
+            }
+          },
+          "outputs": [
+            "result"
+          ],
+          "side_effects": [],
+          "phase": "FINAL_CI_CONTROL_EFFECT_REVIEW",
+          "work_kind": "INDEPENDENT_REVIEW",
+          "semantic_risks": [
+            "GOVERNANCE_MEANING"
+          ],
+          "material_review": {
+            "decision_effect": "Accept or reject complete unchanged original terminal effects plus the original-authority CI control-cache preparation repair. Verify genuine Git stability/CAS and unchanged receipt/hash/owner/source/science guards, before exact-main CI and ACK.",
+            "evidence_hashes": {
+              "AGENTS.md": "47abf8d775a961c86e11d5127be94b425579683039f0f975f6eabe52c0d967ac",
+              "CENTRAL/AI_RUNTIME_LEVELS.json": "d7fb064fee4025dc61ea7f9c0025b61e9342bcb81834924daa872f6dd2ba5b52",
+              "CENTRAL/DISPATCH_CONTRACT.md": "43348d6ee1775798299c3597545e65b6ff8e71b26c998778ece6e508bc3d6a94",
+              "CENTRAL/SKILL_ROUTING_POLICY.json": "93cb159154e0b1f840715eb846ecda2bd36dec674f0b395f012785afbe5faf64",
+              "CENTRAL/SPEC.md": "2bfda23ca6b9535acf16a3b89ccacb5cb1401d65485dbe6dd35b9a97ebf44bcb",
+              "CENTRAL/WORKSPACE_POLICY.md": "dfec4f29e0e3e6bce274f24e721fe80e64de7109ef2095279896ad24d89dcbc1",
+              "README.md": "e26e40f549cb9eceaea1203852527103ecc1e5e575314ad1bb10f8923c75b75f",
+              "SKILLS/rule_audit/SKILL.md": "d5e422119b9407c1ed5496c7dd29ff24ae591ae6798d450037a1e46b7249a36a",
+              "tests/test_governance_simplification.py": "02f7e5166ee96f108d97ab7de5f77f68141041d5bd3be327abea1476c3890830",
+              "tests/test_runtime_levels.py": "2ded43cab4afc825d1f6fd94b6191f0b559945a7bcdbb06718477f06f2bac3f7",
+              "tools/execution_planner.py": "395c3a64f821b7864ae41e3a921be0f7ac1b55dc1097da5ed65b32561b384fed",
+              "tools/jev_checkpoints.py": "80354d49fa68b329ec7376c1032da02d87a55936b0db7296526adb4b60ff2f8d",
+              "tools/runtime_levels.py": "f381fbc0a45337ad639aaa970228229f705da5dbf01d19fd73b52c9e51ee8025",
+              "tools/work_unit_router.py": "cffc6f30b49500343d04e528510d85162301ddacb2eb7fae5b332696395c2fce",
+              "CENTRAL/ROADMAP.md": "535ff306b38e8302b1922ee2c32e5939f0b564a4a6f90d3fb84b51b605c8dde9",
+              "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md": "0fc18ac6dbaccd2254885cef63d5b9a8f815da8ef719496fec92851eae78717f",
+              "tools/validate_terminal_current_status.ps1": "6688e42e3bd2eaebf6ae325ec5072d1103c384126643ef1de1e9fa5950a26e40",
+              "tests/test_job2_autonomy_contract.py": "ad72968e3766ad140e681b33882ea31a729a883452bbb2c202486f23cb172bba",
+              "tools/skill_router.py": "888b3a12e1abdb4b292388c6e6a4f3c18550fa4c9c6210b0c529ad0d38032268",
+              "tests/test_skill_router.py": "c696b7b639d96fde80c25848345a5de9e280c7d92f5c012f7d20d982644bfa76"
+            }
+          },
+          "branch_effect": {
+            "decision_effect": "Accept or reject complete unchanged original terminal effects plus the original-authority CI control-cache preparation repair. Verify genuine Git stability/CAS and unchanged receipt/hash/owner/source/science guards, before exact-main CI and ACK.",
+            "evidence_hashes": {
+              "AGENTS.md": "47abf8d775a961c86e11d5127be94b425579683039f0f975f6eabe52c0d967ac",
+              "CENTRAL/AI_RUNTIME_LEVELS.json": "d7fb064fee4025dc61ea7f9c0025b61e9342bcb81834924daa872f6dd2ba5b52",
+              "CENTRAL/DISPATCH_CONTRACT.md": "43348d6ee1775798299c3597545e65b6ff8e71b26c998778ece6e508bc3d6a94",
+              "CENTRAL/SKILL_ROUTING_POLICY.json": "93cb159154e0b1f840715eb846ecda2bd36dec674f0b395f012785afbe5faf64",
+              "CENTRAL/SPEC.md": "2bfda23ca6b9535acf16a3b89ccacb5cb1401d65485dbe6dd35b9a97ebf44bcb",
+              "CENTRAL/WORKSPACE_POLICY.md": "dfec4f29e0e3e6bce274f24e721fe80e64de7109ef2095279896ad24d89dcbc1",
+              "README.md": "e26e40f549cb9eceaea1203852527103ecc1e5e575314ad1bb10f8923c75b75f",
+              "SKILLS/rule_audit/SKILL.md": "d5e422119b9407c1ed5496c7dd29ff24ae591ae6798d450037a1e46b7249a36a",
+              "tests/test_governance_simplification.py": "02f7e5166ee96f108d97ab7de5f77f68141041d5bd3be327abea1476c3890830",
+              "tests/test_runtime_levels.py": "2ded43cab4afc825d1f6fd94b6191f0b559945a7bcdbb06718477f06f2bac3f7",
+              "tools/execution_planner.py": "395c3a64f821b7864ae41e3a921be0f7ac1b55dc1097da5ed65b32561b384fed",
+              "tools/jev_checkpoints.py": "80354d49fa68b329ec7376c1032da02d87a55936b0db7296526adb4b60ff2f8d",
+              "tools/runtime_levels.py": "f381fbc0a45337ad639aaa970228229f705da5dbf01d19fd73b52c9e51ee8025",
+              "tools/work_unit_router.py": "cffc6f30b49500343d04e528510d85162301ddacb2eb7fae5b332696395c2fce",
+              "CENTRAL/ROADMAP.md": "535ff306b38e8302b1922ee2c32e5939f0b564a4a6f90d3fb84b51b605c8dde9",
+              "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md": "0fc18ac6dbaccd2254885cef63d5b9a8f815da8ef719496fec92851eae78717f",
+              "tools/validate_terminal_current_status.ps1": "6688e42e3bd2eaebf6ae325ec5072d1103c384126643ef1de1e9fa5950a26e40",
+              "tests/test_job2_autonomy_contract.py": "ad72968e3766ad140e681b33882ea31a729a883452bbb2c202486f23cb172bba",
+              "tools/skill_router.py": "888b3a12e1abdb4b292388c6e6a4f3c18550fa4c9c6210b0c529ad0d38032268",
+              "tests/test_skill_router.py": "c696b7b639d96fde80c25848345a5de9e280c7d92f5c012f7d20d982644bfa76"
+            }
+          }
+        }
+      ],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "FINAL_CI_CONTROL_EFFECT_REVIEW",
+        "parent_task_id": "GOV-WORKFLOW-V3-CONTINUOUS-20261011",
+        "goal": "Accept or reject complete unchanged original terminal effects plus the original-authority CI control-cache preparation repair. Verify genuine Git stability/CAS and unchanged receipt/hash/owner/source/science guards, before exact-main CI and ACK.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [
+          "FINAL_TERMINAL_EFFECT_REVIEW",
+          "CI_CONTROL_CACHE_PREPARATION"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:pit_semantics",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a12947-3587-79d1-8752-ecd848831d62",
+          "reused": true
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; governance_risk; DETERMINISTIC_FLOOR_FALLBACK",
+        "reused_agent_or_thread": true,
+        "reuse_handle_or_baton_pointer": "01a12947-3587-79d1-8752-ecd848831d62",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": false,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "FINAL_CI_CONTROL_EFFECT_REVIEW",
+            "goal": "Accept or reject complete unchanged original terminal effects plus the original-authority CI control-cache preparation repair. Verify genuine Git stability/CAS and unchanged receipt/hash/owner/source/science guards, before exact-main CI and ACK.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "FINAL_TERMINAL_EFFECT_REVIEW",
+              "CI_CONTROL_CACHE_PREPARATION"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "f5c9985e7ede448df0548acb0f73e17dca072792e39789bdf0d29fa9559d7d30"
+          },
+          "input_fingerprint": "f5c9985e7ede448df0548acb0f73e17dca072792e39789bdf0d29fa9559d7d30",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics",
+              "governance_risk"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "AGENTS.md",
+          "CENTRAL/AI_RUNTIME_LEVELS.json",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "README.md",
+          "SKILLS/rule_audit/SKILL.md",
+          "tests/test_governance_simplification.py",
+          "tests/test_runtime_levels.py",
+          "tools/execution_planner.py",
+          "tools/jev_checkpoints.py",
+          "tools/runtime_levels.py",
+          "tools/work_unit_router.py",
+          "CENTRAL/ROADMAP.md",
+          "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md",
+          "tools/validate_terminal_current_status.ps1",
+          "tests/test_job2_autonomy_contract.py",
+          "tools/skill_router.py",
+          "tests/test_skill_router.py"
+        ],
+        "shared_state": [],
+        "lineage": "GOV-WORKFLOW-V3-CONTINUOUS-20261011",
+        "domain": "governance_repair",
+        "routing_mode": "CHILD"
+      }
     }
   ],
   "units_by_id": {
@@ -4678,6 +5050,356 @@
         "domain": "governance_repair",
         "routing_mode": "COORDINATOR"
       }
+    },
+    "FINAL_CI_CONTROL_EFFECT_REVIEW": {
+      "unit_id": "FINAL_CI_CONTROL_EFFECT_REVIEW",
+      "goal": "Accept or reject complete unchanged original terminal effects plus the original-authority CI control-cache preparation repair. Verify genuine Git stability/CAS and unchanged receipt/hash/owner/source/science guards, before exact-main CI and ACK.",
+      "task_type": "governance_repair",
+      "reads": [
+        "AGENTS.md",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "README.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "tests/test_governance_simplification.py",
+        "tests/test_runtime_levels.py",
+        "tools/execution_planner.py",
+        "tools/jev_checkpoints.py",
+        "tools/runtime_levels.py",
+        "tools/work_unit_router.py",
+        "CENTRAL/ROADMAP.md",
+        "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md",
+        "tools/validate_terminal_current_status.ps1",
+        "tests/test_job2_autonomy_contract.py",
+        "tools/skill_router.py",
+        "tests/test_skill_router.py"
+      ],
+      "validates": [],
+      "mutates": [],
+      "reserved": [],
+      "actions": [],
+      "inputs": {
+        "FINAL_CI_CONTROL_EFFECT_REVIEW__prior_review": {
+          "unit": "FINAL_TERMINAL_EFFECT_REVIEW",
+          "projection": [
+            "result"
+          ]
+        },
+        "FINAL_CI_CONTROL_EFFECT_REVIEW__source_repair": {
+          "unit": "CI_CONTROL_CACHE_PREPARATION",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [],
+      "phase": "FINAL_CI_CONTROL_EFFECT_REVIEW",
+      "work_kind": "INDEPENDENT_REVIEW",
+      "semantic_risks": [
+        "GOVERNANCE_MEANING"
+      ],
+      "material_review": {
+        "decision_effect": "Accept or reject complete unchanged original terminal effects plus the original-authority CI control-cache preparation repair. Verify genuine Git stability/CAS and unchanged receipt/hash/owner/source/science guards, before exact-main CI and ACK.",
+        "evidence_hashes": {
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__AGENTS.md": "47abf8d775a961c86e11d5127be94b425579683039f0f975f6eabe52c0d967ac",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__CENTRAL/AI_RUNTIME_LEVELS.json": "d7fb064fee4025dc61ea7f9c0025b61e9342bcb81834924daa872f6dd2ba5b52",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__CENTRAL/DISPATCH_CONTRACT.md": "43348d6ee1775798299c3597545e65b6ff8e71b26c998778ece6e508bc3d6a94",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__CENTRAL/SKILL_ROUTING_POLICY.json": "93cb159154e0b1f840715eb846ecda2bd36dec674f0b395f012785afbe5faf64",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__CENTRAL/SPEC.md": "2bfda23ca6b9535acf16a3b89ccacb5cb1401d65485dbe6dd35b9a97ebf44bcb",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__CENTRAL/WORKSPACE_POLICY.md": "dfec4f29e0e3e6bce274f24e721fe80e64de7109ef2095279896ad24d89dcbc1",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__README.md": "e26e40f549cb9eceaea1203852527103ecc1e5e575314ad1bb10f8923c75b75f",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__SKILLS/rule_audit/SKILL.md": "d5e422119b9407c1ed5496c7dd29ff24ae591ae6798d450037a1e46b7249a36a",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__tests/test_governance_simplification.py": "02f7e5166ee96f108d97ab7de5f77f68141041d5bd3be327abea1476c3890830",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__tests/test_runtime_levels.py": "2ded43cab4afc825d1f6fd94b6191f0b559945a7bcdbb06718477f06f2bac3f7",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__tools/execution_planner.py": "395c3a64f821b7864ae41e3a921be0f7ac1b55dc1097da5ed65b32561b384fed",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__tools/jev_checkpoints.py": "80354d49fa68b329ec7376c1032da02d87a55936b0db7296526adb4b60ff2f8d",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__tools/runtime_levels.py": "f381fbc0a45337ad639aaa970228229f705da5dbf01d19fd73b52c9e51ee8025",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__tools/work_unit_router.py": "cffc6f30b49500343d04e528510d85162301ddacb2eb7fae5b332696395c2fce",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__CENTRAL/ROADMAP.md": "535ff306b38e8302b1922ee2c32e5939f0b564a4a6f90d3fb84b51b605c8dde9",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md": "0fc18ac6dbaccd2254885cef63d5b9a8f815da8ef719496fec92851eae78717f",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__tools/validate_terminal_current_status.ps1": "6688e42e3bd2eaebf6ae325ec5072d1103c384126643ef1de1e9fa5950a26e40",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__tests/test_job2_autonomy_contract.py": "ad72968e3766ad140e681b33882ea31a729a883452bbb2c202486f23cb172bba",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__tools/skill_router.py": "888b3a12e1abdb4b292388c6e6a4f3c18550fa4c9c6210b0c529ad0d38032268",
+          "FINAL_CI_CONTROL_EFFECT_REVIEW__tests/test_skill_router.py": "c696b7b639d96fde80c25848345a5de9e280c7d92f5c012f7d20d982644bfa76"
+        }
+      },
+      "branch_effect": {
+        "decision_effect": "Accept or reject complete unchanged original terminal effects plus the original-authority CI control-cache preparation repair. Verify genuine Git stability/CAS and unchanged receipt/hash/owner/source/science guards, before exact-main CI and ACK.",
+        "evidence_hashes": {
+          "AGENTS.md": "47abf8d775a961c86e11d5127be94b425579683039f0f975f6eabe52c0d967ac",
+          "CENTRAL/AI_RUNTIME_LEVELS.json": "d7fb064fee4025dc61ea7f9c0025b61e9342bcb81834924daa872f6dd2ba5b52",
+          "CENTRAL/DISPATCH_CONTRACT.md": "43348d6ee1775798299c3597545e65b6ff8e71b26c998778ece6e508bc3d6a94",
+          "CENTRAL/SKILL_ROUTING_POLICY.json": "93cb159154e0b1f840715eb846ecda2bd36dec674f0b395f012785afbe5faf64",
+          "CENTRAL/SPEC.md": "2bfda23ca6b9535acf16a3b89ccacb5cb1401d65485dbe6dd35b9a97ebf44bcb",
+          "CENTRAL/WORKSPACE_POLICY.md": "dfec4f29e0e3e6bce274f24e721fe80e64de7109ef2095279896ad24d89dcbc1",
+          "README.md": "e26e40f549cb9eceaea1203852527103ecc1e5e575314ad1bb10f8923c75b75f",
+          "SKILLS/rule_audit/SKILL.md": "d5e422119b9407c1ed5496c7dd29ff24ae591ae6798d450037a1e46b7249a36a",
+          "tests/test_governance_simplification.py": "02f7e5166ee96f108d97ab7de5f77f68141041d5bd3be327abea1476c3890830",
+          "tests/test_runtime_levels.py": "2ded43cab4afc825d1f6fd94b6191f0b559945a7bcdbb06718477f06f2bac3f7",
+          "tools/execution_planner.py": "395c3a64f821b7864ae41e3a921be0f7ac1b55dc1097da5ed65b32561b384fed",
+          "tools/jev_checkpoints.py": "80354d49fa68b329ec7376c1032da02d87a55936b0db7296526adb4b60ff2f8d",
+          "tools/runtime_levels.py": "f381fbc0a45337ad639aaa970228229f705da5dbf01d19fd73b52c9e51ee8025",
+          "tools/work_unit_router.py": "cffc6f30b49500343d04e528510d85162301ddacb2eb7fae5b332696395c2fce",
+          "CENTRAL/ROADMAP.md": "535ff306b38e8302b1922ee2c32e5939f0b564a4a6f90d3fb84b51b605c8dde9",
+          "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md": "0fc18ac6dbaccd2254885cef63d5b9a8f815da8ef719496fec92851eae78717f",
+          "tools/validate_terminal_current_status.ps1": "6688e42e3bd2eaebf6ae325ec5072d1103c384126643ef1de1e9fa5950a26e40",
+          "tests/test_job2_autonomy_contract.py": "ad72968e3766ad140e681b33882ea31a729a883452bbb2c202486f23cb172bba",
+          "tools/skill_router.py": "888b3a12e1abdb4b292388c6e6a4f3c18550fa4c9c6210b0c529ad0d38032268",
+          "tests/test_skill_router.py": "c696b7b639d96fde80c25848345a5de9e280c7d92f5c012f7d20d982644bfa76"
+        }
+      },
+      "batch_members": [
+        {
+          "unit_id": "FINAL_CI_CONTROL_EFFECT_REVIEW",
+          "goal": "Accept or reject complete unchanged original terminal effects plus the original-authority CI control-cache preparation repair. Verify genuine Git stability/CAS and unchanged receipt/hash/owner/source/science guards, before exact-main CI and ACK.",
+          "task_type": "governance_repair",
+          "reads": [
+            "AGENTS.md",
+            "CENTRAL/AI_RUNTIME_LEVELS.json",
+            "CENTRAL/DISPATCH_CONTRACT.md",
+            "CENTRAL/SKILL_ROUTING_POLICY.json",
+            "CENTRAL/SPEC.md",
+            "CENTRAL/WORKSPACE_POLICY.md",
+            "README.md",
+            "SKILLS/rule_audit/SKILL.md",
+            "tests/test_governance_simplification.py",
+            "tests/test_runtime_levels.py",
+            "tools/execution_planner.py",
+            "tools/jev_checkpoints.py",
+            "tools/runtime_levels.py",
+            "tools/work_unit_router.py",
+            "CENTRAL/ROADMAP.md",
+            "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md",
+            "tools/validate_terminal_current_status.ps1",
+            "tests/test_job2_autonomy_contract.py",
+            "tools/skill_router.py",
+            "tests/test_skill_router.py"
+          ],
+          "validates": [],
+          "mutates": [],
+          "reserved": [],
+          "actions": [],
+          "inputs": {
+            "prior_review": {
+              "unit": "FINAL_TERMINAL_EFFECT_REVIEW",
+              "projection": [
+                "result"
+              ]
+            },
+            "source_repair": {
+              "unit": "CI_CONTROL_CACHE_PREPARATION",
+              "projection": [
+                "result"
+              ]
+            }
+          },
+          "outputs": [
+            "result"
+          ],
+          "side_effects": [],
+          "phase": "FINAL_CI_CONTROL_EFFECT_REVIEW",
+          "work_kind": "INDEPENDENT_REVIEW",
+          "semantic_risks": [
+            "GOVERNANCE_MEANING"
+          ],
+          "material_review": {
+            "decision_effect": "Accept or reject complete unchanged original terminal effects plus the original-authority CI control-cache preparation repair. Verify genuine Git stability/CAS and unchanged receipt/hash/owner/source/science guards, before exact-main CI and ACK.",
+            "evidence_hashes": {
+              "AGENTS.md": "47abf8d775a961c86e11d5127be94b425579683039f0f975f6eabe52c0d967ac",
+              "CENTRAL/AI_RUNTIME_LEVELS.json": "d7fb064fee4025dc61ea7f9c0025b61e9342bcb81834924daa872f6dd2ba5b52",
+              "CENTRAL/DISPATCH_CONTRACT.md": "43348d6ee1775798299c3597545e65b6ff8e71b26c998778ece6e508bc3d6a94",
+              "CENTRAL/SKILL_ROUTING_POLICY.json": "93cb159154e0b1f840715eb846ecda2bd36dec674f0b395f012785afbe5faf64",
+              "CENTRAL/SPEC.md": "2bfda23ca6b9535acf16a3b89ccacb5cb1401d65485dbe6dd35b9a97ebf44bcb",
+              "CENTRAL/WORKSPACE_POLICY.md": "dfec4f29e0e3e6bce274f24e721fe80e64de7109ef2095279896ad24d89dcbc1",
+              "README.md": "e26e40f549cb9eceaea1203852527103ecc1e5e575314ad1bb10f8923c75b75f",
+              "SKILLS/rule_audit/SKILL.md": "d5e422119b9407c1ed5496c7dd29ff24ae591ae6798d450037a1e46b7249a36a",
+              "tests/test_governance_simplification.py": "02f7e5166ee96f108d97ab7de5f77f68141041d5bd3be327abea1476c3890830",
+              "tests/test_runtime_levels.py": "2ded43cab4afc825d1f6fd94b6191f0b559945a7bcdbb06718477f06f2bac3f7",
+              "tools/execution_planner.py": "395c3a64f821b7864ae41e3a921be0f7ac1b55dc1097da5ed65b32561b384fed",
+              "tools/jev_checkpoints.py": "80354d49fa68b329ec7376c1032da02d87a55936b0db7296526adb4b60ff2f8d",
+              "tools/runtime_levels.py": "f381fbc0a45337ad639aaa970228229f705da5dbf01d19fd73b52c9e51ee8025",
+              "tools/work_unit_router.py": "cffc6f30b49500343d04e528510d85162301ddacb2eb7fae5b332696395c2fce",
+              "CENTRAL/ROADMAP.md": "535ff306b38e8302b1922ee2c32e5939f0b564a4a6f90d3fb84b51b605c8dde9",
+              "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md": "0fc18ac6dbaccd2254885cef63d5b9a8f815da8ef719496fec92851eae78717f",
+              "tools/validate_terminal_current_status.ps1": "6688e42e3bd2eaebf6ae325ec5072d1103c384126643ef1de1e9fa5950a26e40",
+              "tests/test_job2_autonomy_contract.py": "ad72968e3766ad140e681b33882ea31a729a883452bbb2c202486f23cb172bba",
+              "tools/skill_router.py": "888b3a12e1abdb4b292388c6e6a4f3c18550fa4c9c6210b0c529ad0d38032268",
+              "tests/test_skill_router.py": "c696b7b639d96fde80c25848345a5de9e280c7d92f5c012f7d20d982644bfa76"
+            }
+          },
+          "branch_effect": {
+            "decision_effect": "Accept or reject complete unchanged original terminal effects plus the original-authority CI control-cache preparation repair. Verify genuine Git stability/CAS and unchanged receipt/hash/owner/source/science guards, before exact-main CI and ACK.",
+            "evidence_hashes": {
+              "AGENTS.md": "47abf8d775a961c86e11d5127be94b425579683039f0f975f6eabe52c0d967ac",
+              "CENTRAL/AI_RUNTIME_LEVELS.json": "d7fb064fee4025dc61ea7f9c0025b61e9342bcb81834924daa872f6dd2ba5b52",
+              "CENTRAL/DISPATCH_CONTRACT.md": "43348d6ee1775798299c3597545e65b6ff8e71b26c998778ece6e508bc3d6a94",
+              "CENTRAL/SKILL_ROUTING_POLICY.json": "93cb159154e0b1f840715eb846ecda2bd36dec674f0b395f012785afbe5faf64",
+              "CENTRAL/SPEC.md": "2bfda23ca6b9535acf16a3b89ccacb5cb1401d65485dbe6dd35b9a97ebf44bcb",
+              "CENTRAL/WORKSPACE_POLICY.md": "dfec4f29e0e3e6bce274f24e721fe80e64de7109ef2095279896ad24d89dcbc1",
+              "README.md": "e26e40f549cb9eceaea1203852527103ecc1e5e575314ad1bb10f8923c75b75f",
+              "SKILLS/rule_audit/SKILL.md": "d5e422119b9407c1ed5496c7dd29ff24ae591ae6798d450037a1e46b7249a36a",
+              "tests/test_governance_simplification.py": "02f7e5166ee96f108d97ab7de5f77f68141041d5bd3be327abea1476c3890830",
+              "tests/test_runtime_levels.py": "2ded43cab4afc825d1f6fd94b6191f0b559945a7bcdbb06718477f06f2bac3f7",
+              "tools/execution_planner.py": "395c3a64f821b7864ae41e3a921be0f7ac1b55dc1097da5ed65b32561b384fed",
+              "tools/jev_checkpoints.py": "80354d49fa68b329ec7376c1032da02d87a55936b0db7296526adb4b60ff2f8d",
+              "tools/runtime_levels.py": "f381fbc0a45337ad639aaa970228229f705da5dbf01d19fd73b52c9e51ee8025",
+              "tools/work_unit_router.py": "cffc6f30b49500343d04e528510d85162301ddacb2eb7fae5b332696395c2fce",
+              "CENTRAL/ROADMAP.md": "535ff306b38e8302b1922ee2c32e5939f0b564a4a6f90d3fb84b51b605c8dde9",
+              "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md": "0fc18ac6dbaccd2254885cef63d5b9a8f815da8ef719496fec92851eae78717f",
+              "tools/validate_terminal_current_status.ps1": "6688e42e3bd2eaebf6ae325ec5072d1103c384126643ef1de1e9fa5950a26e40",
+              "tests/test_job2_autonomy_contract.py": "ad72968e3766ad140e681b33882ea31a729a883452bbb2c202486f23cb172bba",
+              "tools/skill_router.py": "888b3a12e1abdb4b292388c6e6a4f3c18550fa4c9c6210b0c529ad0d38032268",
+              "tests/test_skill_router.py": "c696b7b639d96fde80c25848345a5de9e280c7d92f5c012f7d20d982644bfa76"
+            }
+          }
+        }
+      ],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "FINAL_CI_CONTROL_EFFECT_REVIEW",
+        "parent_task_id": "GOV-WORKFLOW-V3-CONTINUOUS-20261011",
+        "goal": "Accept or reject complete unchanged original terminal effects plus the original-authority CI control-cache preparation repair. Verify genuine Git stability/CAS and unchanged receipt/hash/owner/source/science guards, before exact-main CI and ACK.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [
+          "FINAL_TERMINAL_EFFECT_REVIEW",
+          "CI_CONTROL_CACHE_PREPARATION"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:pit_semantics",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a12947-3587-79d1-8752-ecd848831d62",
+          "reused": true
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; governance_risk; DETERMINISTIC_FLOOR_FALLBACK",
+        "reused_agent_or_thread": true,
+        "reuse_handle_or_baton_pointer": "01a12947-3587-79d1-8752-ecd848831d62",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": false,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "FINAL_CI_CONTROL_EFFECT_REVIEW",
+            "goal": "Accept or reject complete unchanged original terminal effects plus the original-authority CI control-cache preparation repair. Verify genuine Git stability/CAS and unchanged receipt/hash/owner/source/science guards, before exact-main CI and ACK.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "FINAL_TERMINAL_EFFECT_REVIEW",
+              "CI_CONTROL_CACHE_PREPARATION"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "f5c9985e7ede448df0548acb0f73e17dca072792e39789bdf0d29fa9559d7d30"
+          },
+          "input_fingerprint": "f5c9985e7ede448df0548acb0f73e17dca072792e39789bdf0d29fa9559d7d30",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics",
+              "governance_risk"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "AGENTS.md",
+          "CENTRAL/AI_RUNTIME_LEVELS.json",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "README.md",
+          "SKILLS/rule_audit/SKILL.md",
+          "tests/test_governance_simplification.py",
+          "tests/test_runtime_levels.py",
+          "tools/execution_planner.py",
+          "tools/jev_checkpoints.py",
+          "tools/runtime_levels.py",
+          "tools/work_unit_router.py",
+          "CENTRAL/ROADMAP.md",
+          "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md",
+          "tools/validate_terminal_current_status.ps1",
+          "tests/test_job2_autonomy_contract.py",
+          "tools/skill_router.py",
+          "tests/test_skill_router.py"
+        ],
+        "shared_state": [],
+        "lineage": "GOV-WORKFLOW-V3-CONTINUOUS-20261011",
+        "domain": "governance_repair",
+        "routing_mode": "CHILD"
+      }
     }
   },
   "order": [
@@ -4689,7 +5411,8 @@
     "ROADMAP",
     "TERMINAL",
     "TERMINAL_PATH_REVIEW",
-    "FINAL_TERMINAL_EFFECT_REVIEW"
+    "FINAL_TERMINAL_EFFECT_REVIEW",
+    "FINAL_CI_CONTROL_EFFECT_REVIEW"
   ],
   "scope_paths": [
     "CENTRAL/ACTIVE_JOB_CONTRACT.json",
@@ -5982,6 +6705,63 @@
           "unit_id": "FINAL_TERMINAL_EFFECT_REVIEW",
           "unit_scope_sha256": "f704c6a7f3ff2ee3dfda53051f892447fd09948acbe24dfde301414a27dbb54a"
         }
+      },
+      "CI_CONTROL_CACHE_PREPARATION": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "status": "PASS",
+            "focused_tests": 9,
+            "focused_log_sha256": "f4c9d507353438022063b3a2587b94618afb88e467f20e81799c90e3811354f5",
+            "initial_fixture_recursion_failure_preserved": "265096450c5a5a089e03e97724ff2d39b1dcc9b85d9495792313cc1eb63bbe90",
+            "source_bindings": {
+              "tools/skill_router.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "888b3a12e1abdb4b292388c6e6a4f3c18550fa4c9c6210b0c529ad0d38032268"
+              },
+              "tests/test_skill_router.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "c696b7b639d96fde80c25848345a5de9e280c7d92f5c012f7d20d982644bfa76"
+              }
+            },
+            "repair": "missing remote cache prepared after exact original checkpoint authority; native empty-old CAS, remote stability and unchanged downstream owner/blob/hash/ancestry guards",
+            "failed_exact_main": "05fa902021596d737419d43c7de82bb60777ee20",
+            "failed_ci_run": 38118158388,
+            "scientific_execution_count": 0
+          }
+        },
+        "output_fingerprint": "7abe485d5a2f5dd8d132f4a6edfda39a31d42ce2be83deb5e7bceb72a7a479c0",
+        "consumed_inputs": {},
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "tools/skill_router.py",
+          "tests/test_skill_router.py"
+        ],
+        "skill": "SKILLS/rule_audit/SKILL.md",
+        "plan_version": 9,
+        "material_effects": {
+          "tools/skill_router.py": "81a27421742d8c537c171e2252dffcb9139524e6a8b12b0040e7e83b504cf8c1",
+          "tests/test_skill_router.py": "c696b7b639d96fde80c25848345a5de9e280c7d92f5c012f7d20d982644bfa76"
+        },
+        "material_text_identities": {
+          "tools/skill_router.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "888b3a12e1abdb4b292388c6e6a4f3c18550fa4c9c6210b0c529ad0d38032268"
+          },
+          "tests/test_skill_router.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "c696b7b639d96fde80c25848345a5de9e280c7d92f5c012f7d20d982644bfa76"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "turn_id": "01a12941-d2d2-7870-9c47-264d85130a81",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\11\\rollout-2026-10-11T02-08-26-01a106b4-ac34-7aa0-92ac-d4b9d4388910_01a12700-8105-7e23-a3af-87fae159c1e8.jsonl",
+          "writer_ownership_certified": false
+        }
       }
     },
     "executions": [
@@ -6079,6 +6859,12 @@
           "TERMINAL__prior": "a24af865d290cf77836be8cf4ff665ea207c1465d7c7485f021fc3dd557a07a1",
           "TERMINAL__prior:file:CENTRAL/ROADMAP.md": "1331f80bff9f4c7ff7e4b203990b24d511d0103fcd26c343b0ee1d97584a6f1c"
         }
+      },
+      {
+        "unit_id": "CI_CONTROL_CACHE_PREPARATION",
+        "plan_version": 9,
+        "output_fingerprint": "7abe485d5a2f5dd8d132f4a6edfda39a31d42ce2be83deb5e7bceb72a7a479c0",
+        "consumed_inputs": {}
       }
     ],
     "reads": {},
@@ -11810,6 +12596,22 @@
       "domain": "governance_repair",
       "handles": [],
       "shared_state": []
+    },
+    "FINAL_CI_CONTROL_EFFECT_REVIEW": {
+      "mode": "CHILD",
+      "lineage": "GOV-WORKFLOW-V3-CONTINUOUS-20261011",
+      "domain": "governance_repair",
+      "shared_state": [],
+      "handles": [
+        {
+          "handle": "01a12947-3587-79d1-8752-ecd848831d62",
+          "lineage": "GOV-WORKFLOW-V3-CONTINUOUS-20261011",
+          "domain": "governance_repair",
+          "available": true,
+          "trustworthy": true,
+          "profile": "SOL_XHIGH"
+        }
+      ]
     }
   },
   "execution_waves": [
@@ -11839,7 +12641,10 @@
     ],
     [
       "FINAL_TERMINAL_EFFECT_REVIEW"
+    ],
+    [
+      "FINAL_CI_CONTROL_EFFECT_REVIEW"
     ]
   ],
-  "plan_sha256": "1e5fb20ff3a49c4a091978f552c869d4c3ede828243ed92d098d1c02a7fc0a6d"
+  "plan_sha256": "0c2db97b4d81d03a27e1abca126e5b72283d053514772535598dfb33ba17ced8"
 }
