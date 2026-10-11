@@ -1,4 +1,4 @@
-status: READY
+status: RUNNING
 task_id: GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
@@ -10,7 +10,6 @@ reopen_job: JOB4_5
 reopen_from_job: JOB4_5
 authority_mode: GOVERNANCE_REOPEN
 job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
-execution_scope: ROADMAP_JOB
 uses_2026_outcomes: false
 terminal_status_sync_required: true
 terminal_status_sync_token: GOVMINIEFF1011
@@ -27,3 +26,12 @@ execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
 read_paths: README.md, CENTRAL/CURRENT_STATUS.md, CENTRAL/ROADMAP.md, CENTRAL/DISPATCH_CONTRACT.md, CENTRAL/MAINLINE_AUTHORIZATION.json, CENTRAL/ACTIVE_JOB_CONTRACT.json, CENTRAL/AI_RUNTIME_LEVELS.json, CENTRAL/SKILL_ROUTING_POLICY.json, .github/workflows/governance.yml, RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.json
 input_path: CENTRAL/CODEX_INPUT.md
 input_hash_or_blob: 599f84397a06178330440d0f5dfc7b4f1d687dfe
+skill_route_class: governance_repair
+resolved_skill_chain: SKILLS/execution-planner/SKILL.md
+architecture_review_triggers: calendar_age
+governance_stage_bundle: workspace-hygiene>rule_audit>rule_audit>workspace-hygiene
+execution_scope: ROADMAP_JOB
+executor_status: ACTIVE
+executor_note: RUNNING lock acquired; executor continues in the current control flow
+running_main_base: b21b8c5e847c05daa34a9cee89b012403cdf8526
+running_input_blob: 599f84397a06178330440d0f5dfc7b4f1d687dfe
