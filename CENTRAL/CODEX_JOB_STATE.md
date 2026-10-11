@@ -31,7 +31,6 @@ resolved_skill_chain: SKILLS/execution-planner/SKILL.md
 architecture_review_triggers: calendar_age
 governance_stage_bundle: workspace-hygiene>rule_audit>rule_audit>workspace-hygiene
 execution_scope: ROADMAP_JOB
-bounded_repair_grant: DATA/Download/GOV-WORKFLOW-V3-CONTINUOUS-20261011/completed-job-terminal-compatibility-authorization.json
 bounded_repair_authorization_id: GOVV3-COMPLETED-JOB-TWO-FILE-20261011
 bounded_repair_original_authorization_blob: 12d4f5af4cf803ca0e801b0aa8effc467b50671f
 bounded_repair_observed_main_head: 9a10f1e656e267e2c6e6bcd8cb05149bf272d9aa
@@ -44,3 +43,4 @@ execution_plan_blob: cf2e3225a344de2e35d0783f438edaccc37933cc
 execution_plan_version: 13
 execution_plan_sha256: ebd4b3905594ea49d43d97f25227a52470e64f0e1f04dbb4c162c27d7ca805c3
 execution_plan_terminal_reference: b21b8c5e847c05daa34a9cee89b012403cdf8526:RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.json#execution_plan
+bounded_repair_terminal_reference: b21b8c5e847c05daa34a9cee89b012403cdf8526:RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.json#execution_plan_role.bounded_repair_proof
