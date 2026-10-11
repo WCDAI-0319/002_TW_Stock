@@ -125,8 +125,21 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 1,
-  "amendments": [],
+  "version": 2,
+  "amendments": [
+    {
+      "version": 2,
+      "parent_plan_sha256": "53edc440d5908838ca106e81fd7f4750fdc07f0bba381b28232cfa49b9322c1d",
+      "kind": "CHECKER_OR_POLICY_INVALIDATION",
+      "reason": "V3 indexed native runtime and sole-owner recovery policy semantics changed; refresh only existing source-bound checks, preserve completed units and retry evidence",
+      "invalidated": [],
+      "invalidated_checks": [
+        "SKILLS/rule_audit/SKILL.md:governance_full_regressions"
+      ],
+      "added": [],
+      "subject_unit_id": null
+    }
+  ],
   "units": [
     {
       "unit_id": "CORE",
@@ -3245,7 +3258,7 @@
         "tests.test_job2_autonomy_contract",
         "tests.test_governance_simplification"
       ],
-      "fingerprint": "456989046a18480e1ba7de53dca44f836c7471fbc6f8fe80be7adbd0149f774f",
+      "fingerprint": "6cff80e4a7b004af673b22ecd900191dcbbbbe03c14374e0048b03f268e198b3",
       "unknown_inputs_fresh_required": false
     }
   ],
@@ -3300,10 +3313,211 @@
     "state": "SKIPPED"
   },
   "ledger": {
-    "units": {},
-    "executions": [],
+    "units": {
+      "CORE": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "status": "PASS",
+            "root_cause": "stale legacy filename despite native indexed continuation page",
+            "native_index_read_only": true,
+            "fail_closed": true,
+            "focused_and_integration_tests": 65,
+            "red": {
+              "file": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\.runtime\\codex\\GOV-WORKFLOW-V3-CONTINUOUS-20261011\\core-red.log",
+              "sha256": "e98241a9fa40125df23a0259ceb748fdd9660cc8a66f522664a1a35b5aba050a"
+            },
+            "green": {
+              "file": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\.runtime\\codex\\GOV-WORKFLOW-V3-CONTINUOUS-20261011\\core-green.log",
+              "sha256": "5ce3889781fc00cdecd27eb6c1133fbad85aa1c04eadea62e87a9b5ff946fe7d"
+            }
+          }
+        },
+        "output_fingerprint": "37c563c8fa7a4196db76a5c20d209facc3ec5c3c01b8a9ccd187068e6010bfd6",
+        "consumed_inputs": {},
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "tools/runtime_levels.py",
+          "tests/test_runtime_levels.py"
+        ],
+        "skill": null,
+        "plan_version": 1,
+        "material_effects": {
+          "tools/runtime_levels.py": "f381fbc0a45337ad639aaa970228229f705da5dbf01d19fd73b52c9e51ee8025",
+          "tests/test_runtime_levels.py": "2ded43cab4afc825d1f6fd94b6191f0b559945a7bcdbb06718477f06f2bac3f7"
+        },
+        "material_text_identities": {
+          "tools/runtime_levels.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "f381fbc0a45337ad639aaa970228229f705da5dbf01d19fd73b52c9e51ee8025"
+          },
+          "tests/test_runtime_levels.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "2ded43cab4afc825d1f6fd94b6191f0b559945a7bcdbb06718477f06f2bac3f7"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "turn_id": "01a1289c-4a0d-7141-9889-098e1ed84c22",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\11\\rollout-2026-10-11T02-08-26-01a106b4-ac34-7aa0-92ac-d4b9d4388910_01a12700-8105-7e23-a3af-87fae159c1e8.jsonl",
+          "writer_ownership_certified": false
+        },
+        "escalation_reason": "CONTINUING_WRITER_CONFIGURED_PROFILE"
+      },
+      "ROUTING_JEV": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "status": "PASS",
+            "focused_native_routing": {
+              "file": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\.runtime\\codex\\GOV-WORKFLOW-V3-CONTINUOUS-20261011\\routing-focused.log",
+              "sha256": "b2868a63834bf42050edae40ea244fb096026eb81dbcb78a53d494a937a91dde"
+            },
+            "jev_availability": {
+              "task_id": "GOV-WORKFLOW-V3-CONTINUOUS-20261011",
+              "secrets_sent": "NO",
+              "secret_scope": "No secrets in model state or evidence; environment credential used only for service authentication.",
+              "api_contract": "https://docs.typesafe.ai/api",
+              "model_requested": "jev-1.13.0",
+              "environment_presence": {
+                "TYPESAFE_API_KEY": false,
+                "JEV_API_KEY": false
+              },
+              "status": "JEV_CAPABILITY_BLOCKED",
+              "failure_class": "CREDENTIALS_UNAVAILABLE"
+            },
+            "http_requests": 0,
+            "successful_service_responses": 0,
+            "fallback": "Existing deterministic guarded routing; no synthetic PASS or credential search"
+          }
+        },
+        "output_fingerprint": "9d462c670bf7a8fcab3e191f575642191004e757b5e9c6281ffc76c94fd3e6a5",
+        "consumed_inputs": {
+          "ROUTING_JEV__prior": "37c563c8fa7a4196db76a5c20d209facc3ec5c3c01b8a9ccd187068e6010bfd6",
+          "ROUTING_JEV__prior:file:tools/runtime_levels.py": "f381fbc0a45337ad639aaa970228229f705da5dbf01d19fd73b52c9e51ee8025"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "tests/test_governance_simplification.py"
+        ],
+        "skill": null,
+        "plan_version": 1,
+        "material_effects": {
+          "tests/test_governance_simplification.py": "02f7e5166ee96f108d97ab7de5f77f68141041d5bd3be327abea1476c3890830"
+        },
+        "material_text_identities": {
+          "tests/test_governance_simplification.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "02f7e5166ee96f108d97ab7de5f77f68141041d5bd3be327abea1476c3890830"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "turn_id": "01a1289c-4a0d-7141-9889-098e1ed84c22",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\11\\rollout-2026-10-11T02-08-26-01a106b4-ac34-7aa0-92ac-d4b9d4388910_01a12700-8105-7e23-a3af-87fae159c1e8.jsonl",
+          "writer_ownership_certified": false
+        },
+        "escalation_reason": "CONTINUING_WRITER_CONFIGURED_PROFILE"
+      },
+      "LEGACY": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "status": "PASS",
+            "owners": [
+              "README.md",
+              "CENTRAL/WORKSPACE_POLICY.md",
+              "CENTRAL/DISPATCH_CONTRACT.md"
+            ],
+            "retention": "Unique historical evidence and old terminal manifests unchanged; no file deletion",
+            "migration": "Single Planner ledger, indexed native evidence, sole writer, non-mutating supervisor and native transport retirement references"
+          }
+        },
+        "output_fingerprint": "4041e412dc2a8843e8cd2bd516291686530ecadce85df775a8e27c6ad3a216a9",
+        "consumed_inputs": {
+          "LEGACY__prior": "9d462c670bf7a8fcab3e191f575642191004e757b5e9c6281ffc76c94fd3e6a5"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "README.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/DISPATCH_CONTRACT.md"
+        ],
+        "skill": null,
+        "plan_version": 1,
+        "material_effects": {
+          "README.md": "7134a0cf6f175de4dffde0e369351c9a59f41a900a1210dcef26455aa5e24bbd",
+          "CENTRAL/WORKSPACE_POLICY.md": "dfec4f29e0e3e6bce274f24e721fe80e64de7109ef2095279896ad24d89dcbc1",
+          "CENTRAL/DISPATCH_CONTRACT.md": "43348d6ee1775798299c3597545e65b6ff8e71b26c998778ece6e508bc3d6a94"
+        },
+        "material_text_identities": {
+          "README.md": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "e26e40f549cb9eceaea1203852527103ecc1e5e575314ad1bb10f8923c75b75f"
+          },
+          "CENTRAL/WORKSPACE_POLICY.md": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "dfec4f29e0e3e6bce274f24e721fe80e64de7109ef2095279896ad24d89dcbc1"
+          },
+          "CENTRAL/DISPATCH_CONTRACT.md": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "43348d6ee1775798299c3597545e65b6ff8e71b26c998778ece6e508bc3d6a94"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "turn_id": "01a1289c-4a0d-7141-9889-098e1ed84c22",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\11\\rollout-2026-10-11T02-08-26-01a106b4-ac34-7aa0-92ac-d4b9d4388910_01a12700-8105-7e23-a3af-87fae159c1e8.jsonl",
+          "writer_ownership_certified": false
+        },
+        "escalation_reason": "CONTINUING_WRITER_CONFIGURED_PROFILE"
+      }
+    },
+    "executions": [
+      {
+        "unit_id": "CORE",
+        "plan_version": 1,
+        "output_fingerprint": "37c563c8fa7a4196db76a5c20d209facc3ec5c3c01b8a9ccd187068e6010bfd6",
+        "consumed_inputs": {}
+      },
+      {
+        "unit_id": "ROUTING_JEV",
+        "plan_version": 1,
+        "output_fingerprint": "9d462c670bf7a8fcab3e191f575642191004e757b5e9c6281ffc76c94fd3e6a5",
+        "consumed_inputs": {
+          "ROUTING_JEV__prior": "37c563c8fa7a4196db76a5c20d209facc3ec5c3c01b8a9ccd187068e6010bfd6",
+          "ROUTING_JEV__prior:file:tools/runtime_levels.py": "f381fbc0a45337ad639aaa970228229f705da5dbf01d19fd73b52c9e51ee8025"
+        }
+      },
+      {
+        "unit_id": "LEGACY",
+        "plan_version": 1,
+        "output_fingerprint": "4041e412dc2a8843e8cd2bd516291686530ecadce85df775a8e27c6ad3a216a9",
+        "consumed_inputs": {
+          "LEGACY__prior": "9d462c670bf7a8fcab3e191f575642191004e757b5e9c6281ffc76c94fd3e6a5"
+        }
+      }
+    ],
     "reads": {},
-    "artifacts": {},
+    "artifacts": {
+      "task-machine-result": {
+        "path": "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.json",
+        "fingerprint": "e782a4e705756f288b5f547487fdf42a4f352638a5271e0ffe3929dbd1991ad0"
+      },
+      "task-human-result": {
+        "path": "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md",
+        "fingerprint": "322f271fbd1e3d7152eb6a1c805d4da25d0d84e08fb39752c78b5f4153f9bf54"
+      }
+    },
     "derivations": {},
     "checks": {},
     "retry_binding": null
@@ -3391,5 +3605,5 @@
       "TERMINAL"
     ]
   ],
-  "plan_sha256": "53edc440d5908838ca106e81fd7f4750fdc07f0bba381b28232cfa49b9322c1d"
+  "plan_sha256": "701ffedb5997234b9e2597a87de317cbf7db0e877d980d170483d6c579681cf1"
 }
