@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "kind": "USER_EXPLICIT_SAME_LOCK_BOUNDED_REPAIR",
+  "authorization_id": "GOVV3-COMPLETED-JOB-TWO-FILE-20261011",
+  "task_id": "GOV-WORKFLOW-V3-CONTINUOUS-20261011",
+  "current_input_blob": "5de15654023867adca7b9eca1b05400badd60491",
+  "running_main_base": "9a10f1e656e267e2c6e6bcd8cb05149bf272d9aa",
+  "original_lock_commit": "77be6b52068c7b8c96a17b86814c9bbee14224fe",
+  "executor_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+  "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+  "target_repo": "WCDAI-0319/002_TW_Stock",
+  "preserve_job": "JOB4_5",
+  "preserve_status": "RUNNING",
+  "preserve_task_id": true,
+  "preserve_research_intent": true,
+  "no_new_top_level_task": true,
+  "no_second_preflight": true,
+  "no_retry_budget_reset": true,
+  "expected_dispatch_head": "c4add9326fe3529e77be1d286047a45afece3415",
+  "observed_main_head": "9a10f1e656e267e2c6e6bcd8cb05149bf272d9aa",
+  "user_authority": {
+    "source": "DIRECT_USER_MESSAGE",
+    "original_user_message": "授權改",
+    "sender_id": "gateway-owner",
+    "approved_context": "Direct approval of the reported same-task/same-lock two-file completed-Job terminal compatibility repair; no new Job or scientific-rule waiver.",
+    "approved_paths": [
+      "tools/validate_terminal_current_status.ps1",
+      "tests/test_job2_autonomy_contract.py"
+    ],
+    "prior_supervisor_proposal": "Narrow scope for tools/validate_terminal_current_status.ps1 and tests/test_job2_autonomy_contract.py, then resume original TW_11 under the existing RUNNING lock."
+  },
+  "one_time_bounded_repair": {
+    "authorized": true,
+    "max_consumptions": 1,
+    "allowed_main_paths": [
+      "tools/validate_terminal_current_status.ps1",
+      "tests/test_job2_autonomy_contract.py"
+    ],
+    "allowed_control_plane_paths": [
+      "CENTRAL/CODEX_JOB_STATE.md",
+      "DATA/Download/GOV-WORKFLOW-V3-CONTINUOUS-20261011/completed-job-terminal-compatibility-authorization.json"
+    ],
+    "required_repairs": [
+      "Fail-closed completed-Job governance terminal compatibility.",
+      "Completed-Job regression fixture compatibility without controller or scientific acceptance changes."
+    ]
+  },
+  "expected_path_identities": {
+    "tools/validate_terminal_current_status.ps1": {
+      "git_blob": "867a3267a4c0f1102221307aa0e7773f5ef7ef75",
+      "sha256_git_bytes": "655c94e69fa144ae868f0d8d37793d42cdfac7dee31d04fa6440d6355ba3387a"
+    },
+    "tests/test_job2_autonomy_contract.py": {
+      "git_blob": "74dfe59f67cad815211225dfbefb7e55bc68366c",
+      "sha256_git_bytes": "1281c0145152d3578c58e2747976fb49a635ca9e762c6157d8b46f5608a540c4"
+    }
+  },
+  "preserve_execution_plan": {
+    "path": "TEMPORARY/GOV-WORKFLOW-V3-CONTINUOUS-20261011/execution-plan.json",
+    "blob": "7769b5bea66de223a7450daa5f831013c964171c",
+    "version": 3,
+    "sha256": "a480c3ac9b0a22a3102780b5cc8a46b4c8251bbb4e4dc2fd4c314949b9faef36",
+    "publication_commit": "5a0b3dc3acf89a5f4bb6c05223b98c1c9a68405a"
+  },
+  "preserve_failed_receipts": {
+    "full_regressions": {
+      "tests": 250,
+      "failures": 1,
+      "skipped": 2,
+      "status": "FAILED"
+    },
+    "failed_check_output_sha256": "17285891fb2fe0b972d2b1fd0e21d9d5e5f6ebed207d0ffa95ccc64846cd641e"
+  },
+  "hard_boundaries": [
+    "No science replay or new Candidate",
+    "Preserve accepted42/42, three UNVERIFIED bindings and nine unaccepted outputs",
+    "No source/PIT/accounting/model/baseline or scientific acceptance relaxation",
+    "No Job5/6 research, Freeze, production or 2026 outcomes",
+    "No history rewrite or unique evidence deletion",
+    "No new writer, controller, daemon or retry reset"
+  ],
+  "acceptance": [
+    "Focused positive and negative regressions",
+    "Affected receipt invalidation and actual retesting with original failure retained",
+    "Independent hash-bound review",
+    "Exact pushed-main governance CI PASS, matching COMPLETE ACK and transport retirement"
+  ]
+}
