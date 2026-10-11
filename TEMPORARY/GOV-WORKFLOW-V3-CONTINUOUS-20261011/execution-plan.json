@@ -125,7 +125,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 12,
+  "version": 13,
   "amendments": [
     {
       "version": 2,
@@ -244,6 +244,16 @@
       "parent_plan_sha256": "0c2db97b4d81d03a27e1abca126e5b72283d053514772535598dfb33ba17ced8",
       "kind": "SELECTIVE_INVALIDATION",
       "reason": "Seal genuine same reused child20-path review for original-authority control-cache preparation. Refresh terminal descriptor and exactly16 actual paths. Preserve all old reviews, original lock/input/base/retry/units and historical FAILED CI; changed selected inputs still require actual retest.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "TERMINAL"
+    },
+    {
+      "version": 13,
+      "parent_plan_sha256": "fb215ff20f57fd1ce9d95e46c5986e9f5e1db5133171e6eef2be6491102b8dbe",
+      "kind": "SELECTIVE_INVALIDATION",
+      "reason": "Actual current-source selected checks and genuine absent-ref preparation pass. Optional cold fetch status=INTERRUPTED_EXTERNAL_FETCH, never substitutes for required exact-main CI. Refresh only terminal acceptance text/effects and exact current plan pointer; source20 bindings, old reviews/FAILED CI, sole original lock/input/base and retry accounting unchanged. Remote exact CI/ACK/retirement still mandatory and unclaimed.",
       "invalidated": [],
       "invalidated_checks": [],
       "added": [],
@@ -6330,13 +6340,13 @@
             "complete_dependency_projection": "PASS",
             "scientific_replays": 0,
             "historical_provenance": "UNVERIFIED_RETAINED",
-            "selected_full_checks": "PENDING_CHANGED_SOURCE_INPUT_RETEST",
+            "selected_full_checks": "PASS_ACTUAL_CURRENT_SOURCE_RECEIPTS",
             "exact_remote_ci_ack_retirement": "MANDATORY_FINALIZER_GATES_NOT_YET_CLAIMED",
             "independent_effect_review": "PASS_EXACT20",
-            "ci_control_preparation": "SOURCE_REPAIR_AND_FOCUSED9_PASS"
+            "ci_control_preparation": "PASS_ABSENT_REF_PROJECTION_AND_FOCUSED9; COLD_PROBE_INTERRUPTED_EXTERNAL_FETCH; EXACT_REMOTE_CI_REQUIRED"
           }
         },
-        "output_fingerprint": "478c4c2c400a9f1a7e062c6b99e295230eaeda6e43e97ab76aa2f4f13173f42e",
+        "output_fingerprint": "f346d7d38e8110c0a309616819f1714231b8bb8217acccf41c80fdac7458ecfb",
         "consumed_inputs": {
           "TERMINAL__prior": "a24af865d290cf77836be8cf4ff665ea207c1465d7c7485f021fc3dd557a07a1",
           "TERMINAL__prior:file:CENTRAL/ROADMAP.md": "1331f80bff9f4c7ff7e4b203990b24d511d0103fcd26c343b0ee1d97584a6f1c"
@@ -6350,12 +6360,12 @@
           "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md"
         ],
         "skill": null,
-        "plan_version": 12,
+        "plan_version": 13,
         "material_effects": {
           "CENTRAL/CURRENT_STATUS.md": "a12363a4321f47127cdc8f8de8e847589af905945288dc238c9431656f33a12e",
-          "CENTRAL/ACTIVE_JOB_CONTRACT.json": "f0e0d548004131eb5fdad8a9403897d319346c6e49680420e4d7419254e29101",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json": "78a835303f947ffabc83199f2012d0c14935dddb5b3f46a69f7ee60c49a71a8b",
           "CENTRAL/MAINLINE_AUTHORIZATION.json": "287a70685c6106fa0bfd0fe89dc2cb565334bc086cc4e1b7d897f97086721342",
-          "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.json": "90bce7bb32dddad787e77ebda097ce04d39e2b3a8da9d5e42c61aefc8b4fada8",
+          "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.json": "f7942c1ee2884ff94a66a4e98bd0710d02f27831b0afbbba1a02003acd9a19f3",
           "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md": "b86726bc487c86ebc2ac802718e4fb86feb4f0a14dee29b6d0a7593337949938"
         },
         "material_text_identities": {
@@ -6366,7 +6376,7 @@
           "CENTRAL/ACTIVE_JOB_CONTRACT.json": {
             "hash_mode": "TASK_POINTER_V1",
             "task_id": "GOV-WORKFLOW-V3-CONTINUOUS-20261011",
-            "sha256": "ed31c26f4a7494d18795d60dd9618ed1ea4bdce5e85c554cfc1c1bb3dafbf403"
+            "sha256": "b6c1225e2d36fa2baadb809231473f7e23d03e89e2fd2fe81dbcb4b2a1f114fb"
           },
           "CENTRAL/MAINLINE_AUTHORIZATION.json": {
             "hash_mode": "UTF8_LF",
@@ -6375,7 +6385,7 @@
           "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.json": {
             "hash_mode": "TASK_MANIFEST_V1",
             "task_id": "GOV-WORKFLOW-V3-CONTINUOUS-20261011",
-            "sha256": "db6c60710aba1961a3771e3c5e3dcdf00f6f76b56e1d661db9dbb263b298236e"
+            "sha256": "81e82b43afd1f426b6c943724f1e062357857e02e3ba93ebbcfd398f9d6b2704"
           },
           "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md": {
             "hash_mode": "UTF8_LF",
@@ -7228,6 +7238,15 @@
         "unit_id": "TERMINAL",
         "plan_version": 12,
         "output_fingerprint": "478c4c2c400a9f1a7e062c6b99e295230eaeda6e43e97ab76aa2f4f13173f42e",
+        "consumed_inputs": {
+          "TERMINAL__prior": "a24af865d290cf77836be8cf4ff665ea207c1465d7c7485f021fc3dd557a07a1",
+          "TERMINAL__prior:file:CENTRAL/ROADMAP.md": "1331f80bff9f4c7ff7e4b203990b24d511d0103fcd26c343b0ee1d97584a6f1c"
+        }
+      },
+      {
+        "unit_id": "TERMINAL",
+        "plan_version": 13,
+        "output_fingerprint": "f346d7d38e8110c0a309616819f1714231b8bb8217acccf41c80fdac7458ecfb",
         "consumed_inputs": {
           "TERMINAL__prior": "a24af865d290cf77836be8cf4ff665ea207c1465d7c7485f021fc3dd557a07a1",
           "TERMINAL__prior:file:CENTRAL/ROADMAP.md": "1331f80bff9f4c7ff7e4b203990b24d511d0103fcd26c343b0ee1d97584a6f1c"
@@ -13013,5 +13032,5 @@
       "FINAL_CI_CONTROL_EFFECT_REVIEW"
     ]
   ],
-  "plan_sha256": "fb215ff20f57fd1ce9d95e46c5986e9f5e1db5133171e6eef2be6491102b8dbe"
+  "plan_sha256": "ebd4b3905594ea49d43d97f25227a52470e64f0e1f04dbb4c162c27d7ca805c3"
 }
