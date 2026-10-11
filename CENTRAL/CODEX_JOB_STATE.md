@@ -1,4 +1,6 @@
 status: RUNNING
+executor_status: PENDING
+executor_note: PROPOSED_SCOPE_EXPANSION: completed-Job terminal compatibility; current status research completion evidence mismatch; required tools/validate_terminal_current_status.ps1 and tests/test_job2_autonomy_contract.py are outside exact authority, both scope probes rejected dynamic path widened. Baseline START_READY != JOB_COMPLETE reproduced. Four selected checks PASS, full regressions FAILED (250 tests,1 failure,2 skips); failed receipt preserved, no retry reset. Need lawful same-task/same-lock narrow source scope; no science or safety change. Main unchanged; no task terminal CI, ACK or retirement claimed.
 task_id: GOV-WORKFLOW-V3-CONTINUOUS-20261011
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
@@ -31,8 +33,6 @@ resolved_skill_chain: SKILLS/execution-planner/SKILL.md
 architecture_review_triggers: calendar_age
 governance_stage_bundle: workspace-hygiene>rule_audit>rule_audit>workspace-hygiene
 execution_scope: ROADMAP_JOB
-executor_status: ACTIVE
-executor_note: RUNNING lock acquired; executor continues in the current control flow
 running_main_base: 9a10f1e656e267e2c6e6bcd8cb05149bf272d9aa
 running_input_blob: 5de15654023867adca7b9eca1b05400badd60491
 execution_plan_path: TEMPORARY/GOV-WORKFLOW-V3-CONTINUOUS-20261011/execution-plan.json
