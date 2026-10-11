@@ -1,10 +1,10 @@
-status: COMPLETE
-task_id: GOV-WORKFLOW-V3-CONTINUOUS-20261011
+status: READY
+task_id: GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 9a10f1e656e267e2c6e6bcd8cb05149bf272d9aa
-dispatch_parent_commit: 2d0b1d17729743ffe1e386849a34af103ce8fcf8
+dispatch_base_commit: b21b8c5e847c05daa34a9cee89b012403cdf8526
+dispatch_parent_commit: 8dd7700313c8411834a83f22ce67a12f2de4c96f
 mainline_job: JOB4_5
 reopen_job: JOB4_5
 reopen_from_job: JOB4_5
@@ -13,8 +13,8 @@ job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
 execution_scope: ROADMAP_JOB
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: GOVV3CONT1
-ingress: DATA/Download/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md
+terminal_status_sync_token: GOVMINIEFF1011
+ingress: DATA/Download/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011.md
 intent_schema: EXECUTION_INTENT_V1
 recommended_level: LEVEL_4
 recommended_runtime_display: GPT-6.1 Sol / XHigh
@@ -24,10 +24,80 @@ runtime_model: gpt-6.1-sol
 runtime_reasoning_effort: xhigh
 executor_thread_id: 01a106b4-ac34-7aa0-92ac-d4b9d4388910
 execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
-read_paths: README.md, AGENTS.md, CENTRAL/CURRENT_STATUS.md, CENTRAL/WORKSPACE_POLICY.md, CENTRAL/DISPATCH_CONTRACT.md, CENTRAL/ROADMAP.md, CENTRAL/MAINLINE_AUTHORIZATION.json, CENTRAL/ACTIVE_JOB_CONTRACT.json, CENTRAL/AI_RUNTIME_LEVELS.json, tools/runtime_levels.py, tools/execution_planner.py, tools/work_unit_router.py, tools/jev_checkpoints.py
+read_paths: README.md, CENTRAL/CURRENT_STATUS.md, CENTRAL/ROADMAP.md, CENTRAL/DISPATCH_CONTRACT.md, CENTRAL/MAINLINE_AUTHORIZATION.json, CENTRAL/ACTIVE_JOB_CONTRACT.json, CENTRAL/AI_RUNTIME_LEVELS.json, CENTRAL/SKILL_ROUTING_POLICY.json, .github/workflows/governance.yml, RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.json
 
-# User-authorized Governance V3
+# Post-V3 small governance: Jev + real AI routing + Actions/token efficiency
 
 ```execution-intent
-{"goal": "Complete the user-authorized Governance V3 operational migration after the verified limited administrative V62 closure, using the original sole writer and existing control plane.", "priorities": ["Core Workflow Simplification first", "Then Planner / AI Routing / Jev", "Then evidence-preserving Legacy Cleanup", "Then Independent Certification", "Then Roadmap Migration with unchanged research gates"], "hard_boundaries": ["No science replay or new Candidate", "No change to accepted42 science, nine unaccepted paused outputs, original plan or retry history", "Three original historical bindings remain permanently UNVERIFIED; no borrowed administrative authority", "No source/PIT/accounting/model/baseline or scientific acceptance relaxation", "No Job5/6 research, Freeze, production or2026 outcome access", "One original canonical writer; no history rewrite or unique evidence deletion", "No new controller, daemon or parallel policy owner", "Jev response or unavailable credentials cannot prove correctness or grant authority"], "acceptance": ["Current native runtime journal correctly resolves the real indexed original thread and fails closed on identity/path/format conflicts", "Planner and runtime routing use real native evidence; source/check receipts preserve exact invalidation and bounded retry semantics", "Jev availability is actually tested and truthfully recorded with deterministic guarded fallback when unavailable", "Active workflow and roadmap references consistently identify their single canonical owners; historical results remain immutable cold evidence", "Positive and negative focused regressions and selected full governance/lifecycle tests pass", "Independent hash-bound review finds no unresolved in-scope semantic or safety defect", "Exact pushed-main governance CI PASS, matching COMPLETE ACK and native transport retirement"], "reserved_decisions": ["FREEZE", "PRODUCTION", "HISTORY_REWRITE", "UNIQUE_EVIDENCE_DELETE", "Job5/6 research", "2026 access", "scientific standards change", "paid credentials or access"], "authority_envelope": {"paths": ["tools/runtime_levels.py", "tests/test_runtime_levels.py", "tools/execution_planner.py", "tests/test_execution_planner.py", "tools/skill_router.py", "tests/test_skill_router.py", "tools/work_unit_router.py", "tests/test_bounded_retry_routing.py", "tools/jev_checkpoints.py", "tools/jev_live_validation.py", "tests/test_jev_checkpoints.py", "tests/test_governance_simplification.py", "CENTRAL/WORKSPACE_POLICY.md", "CENTRAL/DISPATCH_CONTRACT.md", "CENTRAL/ROADMAP.md", "CENTRAL/SKILL_ROUTING_POLICY.json", "CENTRAL/CURRENT_STATUS.md", "CENTRAL/ACTIVE_JOB_CONTRACT.json", "CENTRAL/MAINLINE_AUTHORIZATION.json", "README.md", "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.json", "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md", "docs/superpowers/plans/2026-10-11-governance-v3.md"], "actions": []}, "dynamic_branches": {"PROVED_IN_SCOPE_GOVERNANCE_REPAIR": {"paths": ["tools/runtime_levels.py", "tests/test_runtime_levels.py", "tools/execution_planner.py", "tests/test_execution_planner.py", "tools/skill_router.py", "tests/test_skill_router.py", "tools/work_unit_router.py", "tests/test_bounded_retry_routing.py", "tools/jev_checkpoints.py", "tools/jev_live_validation.py", "tests/test_jev_checkpoints.py", "tests/test_governance_simplification.py", "CENTRAL/WORKSPACE_POLICY.md", "CENTRAL/DISPATCH_CONTRACT.md", "CENTRAL/ROADMAP.md", "CENTRAL/SKILL_ROUTING_POLICY.json", "CENTRAL/CURRENT_STATUS.md", "CENTRAL/ACTIVE_JOB_CONTRACT.json", "CENTRAL/MAINLINE_AUTHORIZATION.json", "README.md", "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.json", "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md", "docs/superpowers/plans/2026-10-11-governance-v3.md"], "actions": [], "task_type": "governance_repair"}}}
+{
+  "goal": "Post-V3 small governance: make Jev truly usable with live authenticated typed service proof; demonstrate actual native L1-L3 work-unit routing while retaining L4 semantic protections; reduce GitHub Actions minutes, redundant push and token/context consumption, without extra payment or weakening science/governance evidence.",
+  "priorities": [
+    "P0: locate existing authorized TypeSafe/Jev credential safely in the actual executor host process/storage; make existing adapter use legitimate process environment without printing, uploading or checking-in secret; live-test synthetic then project checkpoint and retain sanitized HTTP proof; no fabricated Jev success and no new paid access",
+    "P0: diagnose per-unit capability classification vs inherited governance_repair; route truly mechanical/fixed/bounded child work to L1-L3 with native host activation/ownership evidence; keep semantic/protected mutations at correct L4 floor and no second canonical writer",
+    "P1: consolidate GitHub pushes after exact clean-checkout local preflight; minimize re-reads, large baton prompts, repeated unchanged checks and unnecessary new agents",
+    "P1: refine existing governance.yml with evaluated concurrency, timeout and fast/full checks while preserving exact-SHA finalizer, required check names, Windows behavior, all six fail-closed history-owner regressions and GitHub US$0 stop-usage status",
+    "P2: compare identical representative commit/test cases before/after for Actions runner minutes, tokens where measured, task runtime, source identity enforcement and failure interception; publish one compact evidence package"
+  ],
+  "hard_boundaries": [
+    "Single original Codex/TW_11 canonical writer and existing gpt-dispatch control; no second writer, alternate supervisor, workflow daemon or independent overlapping task",
+    "No Job5/6 research, science replay, model adoption, 2026 access, Freeze, production, source/PIT/accounting changes, history rewrite, unique-evidence deletion or weakened exact hash/owner/Git-ref/HEAD-index checks",
+    "Do not turn canceled, skipped, timed-out, unknown or failed CI into PASS; preserve required branch checks and exact commit CI/ACK/retirement, including all six observed historical failure categories",
+    "No secret, paid credential or key value in GitHub, manifests, logs, model payloads or conversation; no new paid enrollment or billable service commitment without separate user authorization; respect Actions zero-dollar stop-usage",
+    "Do not fake actual lower-model runtime or Jev HTTP service response from typed mock tests, plan labels, fallback or unsupported local files",
+    "Keep one minimum new governance task and no additional governance owners or large duplicated documentation; enforce Single Canonical Artifact and unchanged Job4.5 sealed evidence"
+  ],
+  "acceptance": [
+    "Jev produces a real authenticated service success with valid Jev typed response and at least one real bounded project checkpoint; record request/response status, model and timing without credentials; if unavailable, distinguish exact missing credential/network/service condition and do not mark Jev activation accepted",
+    "At least one lawful actual native L1/L2 and one L3 child/independent unit are demonstrated with host-verified model/effort/thread evidence; retain one original canonical writer and independent L4 hard semantic validation; missing host ability is disclosed rather than asserted successful",
+    "Classify all observed work units by actual semantic risk rather than blanket governance_repair; negative tests reject lowering protected paths, forged runtime labels, duplicate writers, inadmissible host availability and a Jev choice below floor",
+    "Preserve six historical failure cases as rejecting regressions: malformed Git binding, candidate fingerprint hash, missing origin/gpt-dispatch, physical source drift, technical successor HEAD/index pins, and administrative bridge owner mismatch",
+    "Workflow optimizations demonstrate unchanged required check contracts and fail-closed ambiguous fast checks; cancellation/skip/timeout cannot certify success; compare before/after elapsed/runner minutes on representative exact commits without fabricated percentage savings",
+    "Token/context efficiency uses incremental read, existing baton/handle reuse and bounded selected check fingerprint; submit measured comparison where telemetry exists, else explicitly state unmeasured",
+    "Selected focused and full applicable governance tests PASS, independent reviewed source pins PASS, exact pushed-main governance CI PASS, matching COMPLETE ACK and native transport retirement"
+  ],
+  "reserved_decisions": [
+    "Job5/6 research or transition",
+    "2026 outcomes/unseal",
+    "Freeze/production/adoption",
+    "new paid service/credential enrollment or charges",
+    "unique-evidence deletion/history rewrite",
+    "scientific evidence or PIT validation relaxation",
+    "new long-running host service"
+  ],
+  "authority_envelope": {
+    "paths": [
+      ".github/workflows/governance.yml",
+      "tools/execution_planner.py",
+      "tools/work_unit_router.py",
+      "tools/runtime_levels.py",
+      "tools/host_execution_evidence.py",
+      "tools/jev_checkpoints.py",
+      "tools/jev_adapter.py",
+      "tools/jev_live_validation.py",
+      "tools/skill_router.py",
+      "tools/gov_ai_routing_audit.py",
+      "CENTRAL/SKILL_ROUTING_POLICY.json",
+      "CENTRAL/AI_RUNTIME_LEVELS.json",
+      "tests/test_execution_planner.py",
+      "tests/test_work_unit_router.py",
+      "tests/test_runtime_levels.py",
+      "tests/test_host_execution_evidence.py",
+      "tests/test_jev_adapter.py",
+      "tests/test_jev_checkpoints.py",
+      "tests/test_gov_ai_routing_dot.py",
+      "tests/test_governance_simplification.py",
+      "tests/test_terminal_workflow_reliability.py",
+      "tests/test_governance_ci_efficiency.py",
+      "CENTRAL/CURRENT_STATUS.md",
+      "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+      "CENTRAL/MAINLINE_AUTHORIZATION.json",
+      "RESULTS/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011.json",
+      "RESULTS/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011.md"
+    ],
+    "actions": [
+      "GOVERNANCE_SEMANTICS"
+    ]
+  },
+  "dynamic_branches": {}
+}
 ```
