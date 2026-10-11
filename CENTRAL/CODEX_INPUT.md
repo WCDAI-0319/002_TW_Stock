@@ -1,4 +1,4 @@
-status: READY
+status: COMPLETE
 task_id: JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008
 task_class: research
 target_repo: WCDAI-0319/002_TW_Stock
