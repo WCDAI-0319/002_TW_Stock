@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "kind": "USER_EXPLICIT_SAME_LOCK_PLANNER_BLOCKER_REPAIR",
+  "authorization_id": "GOVPOSTV3-EXACT-TWO-FILE-SEED-20261012",
+  "task_id": "GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011",
+  "current_input_blob": "599f84397a06178330440d0f5dfc7b4f1d687dfe",
+  "running_main_base": "b21b8c5e847c05daa34a9cee89b012403cdf8526",
+  "original_lock_commit": "44584fc89e573beae5c1fe2dddb6c799651858e6",
+  "executor_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+  "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+  "target_repo": "WCDAI-0319/002_TW_Stock",
+  "preserve_job": "JOB4_5",
+  "expected_dispatch_head": "5357d0bf2ec34a85897bcb3156e5ced301b6728a",
+  "preserve_status": "RUNNING",
+  "preserve_task_id": true,
+  "preserve_research_intent": true,
+  "no_new_top_level_task": true,
+  "no_second_preflight": true,
+  "no_retry_budget_reset": true,
+  "planner_plan_published": false,
+  "proposed_patch_sha256": "914dbf93d0404bed3083a9435daeb58130386132cc7c9ffaa42f084f4684eebe",
+  "patch_hash_mode": "GIT_DIFF_BINARY_RAW_V1",
+  "proposal_ref": "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/proposal.json",
+  "proposal_full_patch_sha256": "95fe03d0b8b6deaf350fd7dde9d7318f5238b48a7a2275b48cfbbaf89cd5354b",
+  "user_authority": {
+    "source": "DIRECT_USER_MESSAGE",
+    "original_user_message": "接續 TW_Stock 現有 GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011，使用者已 GO，無須再次詢問授權。\n\n目標一次解決：\n\n1. Pre-plan Abort / Terminal 死鎖。\n2. 取消 Parent ≥ Child 的能力限制，改成每個 Unit 獨立驗證能力下限。\n3. 支援 L3 Main Coordinator + L4 protected Child，維持唯一 canonical Writer。\n4. 完成必要測試、CI/ACK 與控制面復原。\n\n先在原 RUNNING lock 下：\n\n- 根據最新 Git refs 與原 Executor 身分驗證控制面。\n- 產出完整最小修補 Patch、精確 SHA256、測試結果與全部實際受影響檔案。\n- 經既有合法傳輸通道發布 Coordinator 可讀取的提案及必要證據。\n- 建立符合現有驗證器要求的 PENDING 交接點。\n- 回報唯一 GitHub handoff commit / evidence pointers。\n\nCoordinator Grant 尚未取得前，不可修改 main、消費不存在的授權、解除原鎖或建立新 READY。\n\n取得有效 Grant 後，按合法流程完成後續工作，不因一般 checkpoint 暫停；僅遇真正外部依賴或保留決策才停止。\n\n不得降低 L4 語意能力下限、偽造 native runtime、創建第二 Writer、觸碰 Job5 研究或解封 2026。\n\n修復驗收必須包含 L3→L4 正向測試、低於 Unit floor、偽造身分、重複 Writer、Patch 漂移及無計畫 Abort 的反向測試。",
+    "source_record_sha256": "ec5177f51a1da9e58a2eba262454f415f678c045a821a8108934b739fce61f6e",
+    "original_native_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+    "source_evidence_path": "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/actual-user-decision-evidence.json"
+  },
+  "one_time_pre_plan_repair": {
+    "authorized": true,
+    "max_consumptions": 1,
+    "allowed_main_paths": [
+      "tests/test_execution_planner.py",
+      "tools/execution_planner.py"
+    ],
+    "required_repairs": [
+      "Install only the exact source-bound two-file pre-plan bootstrap seed from the independently reviewed patch; do not install its other eight owners under this grant.",
+      "Preserve the original RUNNING lock, original configured SOL_HIGH writer, independent verified child capability floor and immutable task/input/base identity.",
+      "Enable separate exact admission of the later full ten-source no-plan BLOCKED abort successor; do not create, claim or consume a successor grant from this seed grant."
+    ]
+  },
+  "consumption": {
+    "count": 0
+  }
+}
