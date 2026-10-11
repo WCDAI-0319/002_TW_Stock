@@ -25,10 +25,56 @@ if (Test-Path -LiteralPath $pointerPath) {
             $manifestPath = Join-Path $RepoPath $pointer.terminal_manifest
             $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
             if ($manifest.task_id -cne $pointer.task_id -or $manifest.status -cne 'COMPLETE' -or
-                $manifest.authorized_input_blob -cne $pointer.current_task.input_blob -or $manifest.base_commit -cne $pointer.base_commit -or
-                $manifest.frozen_v62.accepted_done -ne 42 -or $manifest.scientific_execution_count -ne 4) { throw 'current status research completion evidence mismatch' }
-            & (Get-Command python -ErrorAction Stop).Source -B (Join-Path $PSScriptRoot 'execution_planner.py') verify-closure-compatibility --repo $RepoPath --manifest $manifestPath | Out-Null
-            if ($LASTEXITCODE -ne 0) { throw 'current status research completion exact compatibility authority failed' }
+                $manifest.authorized_input_blob -cne $pointer.current_task.input_blob -or $manifest.base_commit -cne $pointer.base_commit) { throw 'current status research completion evidence mismatch' }
+            $governanceClasses = @('governance_audit','governance_repair','repository_cleanup','architecture_cleanup','architecture_review')
+            if ($pointer.current_task.task_class -cin $governanceClasses) {
+                # A later governance Task inherits the immutable accepted research;
+                # it must prove zero new science rather than claim a second replay.
+                if (($manifest.scientific_execution_count -isnot [int] -and $manifest.scientific_execution_count -isnot [long]) -or
+                    $manifest.scientific_execution_count -ne 0 -or $manifest.research_execution_occurred -isnot [bool] -or
+                    $manifest.research_execution_occurred -ne $false -or $manifest.job45_research_previously_complete -isnot [bool] -or
+                    $manifest.job45_research_previously_complete -ne $true -or $manifest.frozen_v62_preservation.accepted_science -ne 42) {
+                    throw 'current status governance science preservation mismatch'
+                }
+                $base = $pointer.base_commit
+                if ($base -cnotmatch '^[a-f0-9]{40}$') { throw 'current status governance base commit unavailable' }
+                $baseType = & git -C $RepoPath cat-file -t $base 2>$null
+                if ($LASTEXITCODE -ne 0 -or $baseType -cne 'commit') { throw 'current status governance base commit unavailable' }
+                $priorText = & git -C $RepoPath show "$($base):CENTRAL/ACTIVE_JOB_CONTRACT.json" 2>$null
+                if ($LASTEXITCODE -ne 0) { throw 'current status prior research authority unavailable' }
+                $prior = ($priorText -join "`n") | ConvertFrom-Json
+                $priorPath = "RESULTS/$($prior.task_id).json"
+                if ($prior.mainline_job -cne 'JOB4_5' -or $prior.job_status -cne 'COMPLETE' -or $prior.status -cne 'COMPLETE' -or
+                    $prior.task_id -ceq $pointer.task_id -or $prior.task_id -cnotmatch '^[A-Za-z0-9][A-Za-z0-9_.-]*$' -or
+                    $prior.current_task.task_class -cne 'research' -or $prior.current_task.task_id -cne $prior.task_id -or
+                    $prior.current_task.status -cne 'COMPLETE' -or $prior.terminal_manifest -cne $priorPath) {
+                    throw 'current status prior research authority mismatch'
+                }
+                $priorFile = Join-Path $RepoPath $priorPath
+                if (-not (Test-Path -LiteralPath $priorFile -PathType Leaf) -or
+                    ((Get-Item -LiteralPath $priorFile).Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                    throw 'current status prior research Git binding mismatch'
+                }
+                $priorBlob = & git -C $RepoPath rev-parse "$($base):$priorPath" 2>$null
+                if ($LASTEXITCODE -ne 0 -or $priorBlob -cnotmatch '^[a-f0-9]{40}$') { throw 'current status prior research Git binding mismatch' }
+                $priorType = & git -C $RepoPath cat-file -t $priorBlob 2>$null
+                if ($LASTEXITCODE -ne 0 -or $priorType -cne 'blob') { throw 'current status prior research Git binding mismatch' }
+                $physicalBlob = & git -C $RepoPath hash-object "--path=$priorPath" -- $priorFile 2>$null
+                if ($LASTEXITCODE -ne 0 -or $physicalBlob -cne $priorBlob -or
+                    $manifest.frozen_v62_preservation.prior_terminal_git_blob -cne $priorBlob) { throw 'current status prior research Git binding mismatch' }
+                $priorManifest = Get-Content -LiteralPath $priorFile -Raw | ConvertFrom-Json
+                if ($priorManifest.task_id -cne $prior.task_id -or $priorManifest.status -cne 'COMPLETE' -or
+                    $priorManifest.authorized_input_blob -cne $prior.current_task.input_blob -or $priorManifest.base_commit -cne $prior.base_commit -or
+                    $priorManifest.job_complete -isnot [bool] -or $priorManifest.job_complete -ne $true -or
+                    $priorManifest.uses_2026_outcomes -isnot [bool] -or $priorManifest.uses_2026_outcomes -ne $false -or
+                    $priorManifest.frozen_v62.accepted_done -ne 42 -or $priorManifest.scientific_execution_count -ne 4) {
+                    throw 'current status prior research completion evidence mismatch'
+                }
+            } else {
+                if ($manifest.frozen_v62.accepted_done -ne 42 -or $manifest.scientific_execution_count -ne 4) { throw 'current status research completion evidence mismatch' }
+                & (Get-Command python -ErrorAction Stop).Source -B (Join-Path $PSScriptRoot 'execution_planner.py') verify-closure-compatibility --repo $RepoPath --manifest $manifestPath | Out-Null
+                if ($LASTEXITCODE -ne 0) { throw 'current status research completion exact compatibility authority failed' }
+            }
             $jobComplete = 'true'
         }
         foreach ($line in @("Task: $($pointer.task_id)", "Task Status: $($pointer.status)", "Job: $($pointer.mainline_job)", "Job Complete: $jobComplete")) {
