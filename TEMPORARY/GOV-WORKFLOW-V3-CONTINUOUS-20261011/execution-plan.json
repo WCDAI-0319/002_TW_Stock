@@ -125,7 +125,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 5,
+  "version": 6,
   "amendments": [
     {
       "version": 2,
@@ -172,6 +172,18 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "TERMINAL"
+    },
+    {
+      "version": 6,
+      "parent_plan_sha256": "e4fdd3aceeaa3fd12ffda7039290e2503eabd39d6c7702f84def4b8faf156998",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Actual finalizer NOT_TERMINAL: focused terminal review omitted task source/authority effects. Original 16-path and separate two-file reviews remain untouched; append the required complete read-only review within the original dynamic class, no source/authority/science changes.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "FINAL_TERMINAL_EFFECT_REVIEW"
+      ],
+      "subject_unit_id": null
     }
   ],
   "units": [
@@ -1922,6 +1934,328 @@
           "tools/work_unit_router.py",
           "CENTRAL/ROADMAP.md",
           "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md"
+        ],
+        "shared_state": [],
+        "lineage": "GOV-WORKFLOW-V3-CONTINUOUS-20261011",
+        "domain": "governance_repair",
+        "routing_mode": "CHILD"
+      }
+    },
+    {
+      "unit_id": "FINAL_TERMINAL_EFFECT_REVIEW",
+      "goal": "Accept or reject the complete unchanged terminal source/Roadmap/report set including the two exact consumed repair effects; native finalizer requires one matching sealed complete review.",
+      "task_type": "governance_repair",
+      "reads": [
+        "AGENTS.md",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "README.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "tests/test_governance_simplification.py",
+        "tests/test_runtime_levels.py",
+        "tools/execution_planner.py",
+        "tools/jev_checkpoints.py",
+        "tools/runtime_levels.py",
+        "tools/work_unit_router.py",
+        "CENTRAL/ROADMAP.md",
+        "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md",
+        "tools/validate_terminal_current_status.ps1",
+        "tests/test_job2_autonomy_contract.py"
+      ],
+      "validates": [],
+      "mutates": [],
+      "reserved": [],
+      "actions": [],
+      "inputs": {
+        "FINAL_TERMINAL_EFFECT_REVIEW__prior_review": {
+          "unit": "TERMINAL_PATH_REVIEW",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [],
+      "phase": "FINAL_FULL_EFFECT_REVIEW",
+      "work_kind": "INDEPENDENT_REVIEW",
+      "semantic_risks": [
+        "GOVERNANCE_MEANING"
+      ],
+      "material_review": {
+        "decision_effect": "Accept or reject the complete unchanged terminal source/Roadmap/report set including the two exact consumed repair effects; native finalizer requires one matching sealed complete review.",
+        "evidence_hashes": {
+          "FINAL_TERMINAL_EFFECT_REVIEW__AGENTS.md": "47abf8d775a961c86e11d5127be94b425579683039f0f975f6eabe52c0d967ac",
+          "FINAL_TERMINAL_EFFECT_REVIEW__CENTRAL/AI_RUNTIME_LEVELS.json": "d7fb064fee4025dc61ea7f9c0025b61e9342bcb81834924daa872f6dd2ba5b52",
+          "FINAL_TERMINAL_EFFECT_REVIEW__CENTRAL/DISPATCH_CONTRACT.md": "43348d6ee1775798299c3597545e65b6ff8e71b26c998778ece6e508bc3d6a94",
+          "FINAL_TERMINAL_EFFECT_REVIEW__CENTRAL/SKILL_ROUTING_POLICY.json": "93cb159154e0b1f840715eb846ecda2bd36dec674f0b395f012785afbe5faf64",
+          "FINAL_TERMINAL_EFFECT_REVIEW__CENTRAL/SPEC.md": "2bfda23ca6b9535acf16a3b89ccacb5cb1401d65485dbe6dd35b9a97ebf44bcb",
+          "FINAL_TERMINAL_EFFECT_REVIEW__CENTRAL/WORKSPACE_POLICY.md": "dfec4f29e0e3e6bce274f24e721fe80e64de7109ef2095279896ad24d89dcbc1",
+          "FINAL_TERMINAL_EFFECT_REVIEW__README.md": "e26e40f549cb9eceaea1203852527103ecc1e5e575314ad1bb10f8923c75b75f",
+          "FINAL_TERMINAL_EFFECT_REVIEW__SKILLS/rule_audit/SKILL.md": "d5e422119b9407c1ed5496c7dd29ff24ae591ae6798d450037a1e46b7249a36a",
+          "FINAL_TERMINAL_EFFECT_REVIEW__tests/test_governance_simplification.py": "02f7e5166ee96f108d97ab7de5f77f68141041d5bd3be327abea1476c3890830",
+          "FINAL_TERMINAL_EFFECT_REVIEW__tests/test_runtime_levels.py": "2ded43cab4afc825d1f6fd94b6191f0b559945a7bcdbb06718477f06f2bac3f7",
+          "FINAL_TERMINAL_EFFECT_REVIEW__tools/execution_planner.py": "395c3a64f821b7864ae41e3a921be0f7ac1b55dc1097da5ed65b32561b384fed",
+          "FINAL_TERMINAL_EFFECT_REVIEW__tools/jev_checkpoints.py": "80354d49fa68b329ec7376c1032da02d87a55936b0db7296526adb4b60ff2f8d",
+          "FINAL_TERMINAL_EFFECT_REVIEW__tools/runtime_levels.py": "f381fbc0a45337ad639aaa970228229f705da5dbf01d19fd73b52c9e51ee8025",
+          "FINAL_TERMINAL_EFFECT_REVIEW__tools/work_unit_router.py": "cffc6f30b49500343d04e528510d85162301ddacb2eb7fae5b332696395c2fce",
+          "FINAL_TERMINAL_EFFECT_REVIEW__CENTRAL/ROADMAP.md": "535ff306b38e8302b1922ee2c32e5939f0b564a4a6f90d3fb84b51b605c8dde9",
+          "FINAL_TERMINAL_EFFECT_REVIEW__RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md": "0fc18ac6dbaccd2254885cef63d5b9a8f815da8ef719496fec92851eae78717f",
+          "FINAL_TERMINAL_EFFECT_REVIEW__tools/validate_terminal_current_status.ps1": "6688e42e3bd2eaebf6ae325ec5072d1103c384126643ef1de1e9fa5950a26e40",
+          "FINAL_TERMINAL_EFFECT_REVIEW__tests/test_job2_autonomy_contract.py": "ad72968e3766ad140e681b33882ea31a729a883452bbb2c202486f23cb172bba"
+        }
+      },
+      "branch_effect": {
+        "decision_effect": "Accept or reject the complete unchanged terminal source/Roadmap/report set including the two exact consumed repair effects; native finalizer requires one matching sealed complete review.",
+        "evidence_hashes": {
+          "AGENTS.md": "47abf8d775a961c86e11d5127be94b425579683039f0f975f6eabe52c0d967ac",
+          "CENTRAL/AI_RUNTIME_LEVELS.json": "d7fb064fee4025dc61ea7f9c0025b61e9342bcb81834924daa872f6dd2ba5b52",
+          "CENTRAL/DISPATCH_CONTRACT.md": "43348d6ee1775798299c3597545e65b6ff8e71b26c998778ece6e508bc3d6a94",
+          "CENTRAL/SKILL_ROUTING_POLICY.json": "93cb159154e0b1f840715eb846ecda2bd36dec674f0b395f012785afbe5faf64",
+          "CENTRAL/SPEC.md": "2bfda23ca6b9535acf16a3b89ccacb5cb1401d65485dbe6dd35b9a97ebf44bcb",
+          "CENTRAL/WORKSPACE_POLICY.md": "dfec4f29e0e3e6bce274f24e721fe80e64de7109ef2095279896ad24d89dcbc1",
+          "README.md": "e26e40f549cb9eceaea1203852527103ecc1e5e575314ad1bb10f8923c75b75f",
+          "SKILLS/rule_audit/SKILL.md": "d5e422119b9407c1ed5496c7dd29ff24ae591ae6798d450037a1e46b7249a36a",
+          "tests/test_governance_simplification.py": "02f7e5166ee96f108d97ab7de5f77f68141041d5bd3be327abea1476c3890830",
+          "tests/test_runtime_levels.py": "2ded43cab4afc825d1f6fd94b6191f0b559945a7bcdbb06718477f06f2bac3f7",
+          "tools/execution_planner.py": "395c3a64f821b7864ae41e3a921be0f7ac1b55dc1097da5ed65b32561b384fed",
+          "tools/jev_checkpoints.py": "80354d49fa68b329ec7376c1032da02d87a55936b0db7296526adb4b60ff2f8d",
+          "tools/runtime_levels.py": "f381fbc0a45337ad639aaa970228229f705da5dbf01d19fd73b52c9e51ee8025",
+          "tools/work_unit_router.py": "cffc6f30b49500343d04e528510d85162301ddacb2eb7fae5b332696395c2fce",
+          "CENTRAL/ROADMAP.md": "535ff306b38e8302b1922ee2c32e5939f0b564a4a6f90d3fb84b51b605c8dde9",
+          "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md": "0fc18ac6dbaccd2254885cef63d5b9a8f815da8ef719496fec92851eae78717f",
+          "tools/validate_terminal_current_status.ps1": "6688e42e3bd2eaebf6ae325ec5072d1103c384126643ef1de1e9fa5950a26e40",
+          "tests/test_job2_autonomy_contract.py": "ad72968e3766ad140e681b33882ea31a729a883452bbb2c202486f23cb172bba"
+        }
+      },
+      "batch_members": [
+        {
+          "unit_id": "FINAL_TERMINAL_EFFECT_REVIEW",
+          "goal": "Accept or reject the complete unchanged terminal source/Roadmap/report set including the two exact consumed repair effects; native finalizer requires one matching sealed complete review.",
+          "task_type": "governance_repair",
+          "reads": [
+            "AGENTS.md",
+            "CENTRAL/AI_RUNTIME_LEVELS.json",
+            "CENTRAL/DISPATCH_CONTRACT.md",
+            "CENTRAL/SKILL_ROUTING_POLICY.json",
+            "CENTRAL/SPEC.md",
+            "CENTRAL/WORKSPACE_POLICY.md",
+            "README.md",
+            "SKILLS/rule_audit/SKILL.md",
+            "tests/test_governance_simplification.py",
+            "tests/test_runtime_levels.py",
+            "tools/execution_planner.py",
+            "tools/jev_checkpoints.py",
+            "tools/runtime_levels.py",
+            "tools/work_unit_router.py",
+            "CENTRAL/ROADMAP.md",
+            "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md",
+            "tools/validate_terminal_current_status.ps1",
+            "tests/test_job2_autonomy_contract.py"
+          ],
+          "validates": [],
+          "mutates": [],
+          "reserved": [],
+          "actions": [],
+          "inputs": {
+            "prior_review": {
+              "unit": "TERMINAL_PATH_REVIEW",
+              "projection": [
+                "result"
+              ]
+            }
+          },
+          "outputs": [
+            "result"
+          ],
+          "side_effects": [],
+          "phase": "FINAL_FULL_EFFECT_REVIEW",
+          "work_kind": "INDEPENDENT_REVIEW",
+          "semantic_risks": [
+            "GOVERNANCE_MEANING"
+          ],
+          "material_review": {
+            "decision_effect": "Accept or reject the complete unchanged terminal source/Roadmap/report set including the two exact consumed repair effects; native finalizer requires one matching sealed complete review.",
+            "evidence_hashes": {
+              "AGENTS.md": "47abf8d775a961c86e11d5127be94b425579683039f0f975f6eabe52c0d967ac",
+              "CENTRAL/AI_RUNTIME_LEVELS.json": "d7fb064fee4025dc61ea7f9c0025b61e9342bcb81834924daa872f6dd2ba5b52",
+              "CENTRAL/DISPATCH_CONTRACT.md": "43348d6ee1775798299c3597545e65b6ff8e71b26c998778ece6e508bc3d6a94",
+              "CENTRAL/SKILL_ROUTING_POLICY.json": "93cb159154e0b1f840715eb846ecda2bd36dec674f0b395f012785afbe5faf64",
+              "CENTRAL/SPEC.md": "2bfda23ca6b9535acf16a3b89ccacb5cb1401d65485dbe6dd35b9a97ebf44bcb",
+              "CENTRAL/WORKSPACE_POLICY.md": "dfec4f29e0e3e6bce274f24e721fe80e64de7109ef2095279896ad24d89dcbc1",
+              "README.md": "e26e40f549cb9eceaea1203852527103ecc1e5e575314ad1bb10f8923c75b75f",
+              "SKILLS/rule_audit/SKILL.md": "d5e422119b9407c1ed5496c7dd29ff24ae591ae6798d450037a1e46b7249a36a",
+              "tests/test_governance_simplification.py": "02f7e5166ee96f108d97ab7de5f77f68141041d5bd3be327abea1476c3890830",
+              "tests/test_runtime_levels.py": "2ded43cab4afc825d1f6fd94b6191f0b559945a7bcdbb06718477f06f2bac3f7",
+              "tools/execution_planner.py": "395c3a64f821b7864ae41e3a921be0f7ac1b55dc1097da5ed65b32561b384fed",
+              "tools/jev_checkpoints.py": "80354d49fa68b329ec7376c1032da02d87a55936b0db7296526adb4b60ff2f8d",
+              "tools/runtime_levels.py": "f381fbc0a45337ad639aaa970228229f705da5dbf01d19fd73b52c9e51ee8025",
+              "tools/work_unit_router.py": "cffc6f30b49500343d04e528510d85162301ddacb2eb7fae5b332696395c2fce",
+              "CENTRAL/ROADMAP.md": "535ff306b38e8302b1922ee2c32e5939f0b564a4a6f90d3fb84b51b605c8dde9",
+              "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md": "0fc18ac6dbaccd2254885cef63d5b9a8f815da8ef719496fec92851eae78717f",
+              "tools/validate_terminal_current_status.ps1": "6688e42e3bd2eaebf6ae325ec5072d1103c384126643ef1de1e9fa5950a26e40",
+              "tests/test_job2_autonomy_contract.py": "ad72968e3766ad140e681b33882ea31a729a883452bbb2c202486f23cb172bba"
+            }
+          },
+          "branch_effect": {
+            "decision_effect": "Accept or reject the complete unchanged terminal source/Roadmap/report set including the two exact consumed repair effects; native finalizer requires one matching sealed complete review.",
+            "evidence_hashes": {
+              "AGENTS.md": "47abf8d775a961c86e11d5127be94b425579683039f0f975f6eabe52c0d967ac",
+              "CENTRAL/AI_RUNTIME_LEVELS.json": "d7fb064fee4025dc61ea7f9c0025b61e9342bcb81834924daa872f6dd2ba5b52",
+              "CENTRAL/DISPATCH_CONTRACT.md": "43348d6ee1775798299c3597545e65b6ff8e71b26c998778ece6e508bc3d6a94",
+              "CENTRAL/SKILL_ROUTING_POLICY.json": "93cb159154e0b1f840715eb846ecda2bd36dec674f0b395f012785afbe5faf64",
+              "CENTRAL/SPEC.md": "2bfda23ca6b9535acf16a3b89ccacb5cb1401d65485dbe6dd35b9a97ebf44bcb",
+              "CENTRAL/WORKSPACE_POLICY.md": "dfec4f29e0e3e6bce274f24e721fe80e64de7109ef2095279896ad24d89dcbc1",
+              "README.md": "e26e40f549cb9eceaea1203852527103ecc1e5e575314ad1bb10f8923c75b75f",
+              "SKILLS/rule_audit/SKILL.md": "d5e422119b9407c1ed5496c7dd29ff24ae591ae6798d450037a1e46b7249a36a",
+              "tests/test_governance_simplification.py": "02f7e5166ee96f108d97ab7de5f77f68141041d5bd3be327abea1476c3890830",
+              "tests/test_runtime_levels.py": "2ded43cab4afc825d1f6fd94b6191f0b559945a7bcdbb06718477f06f2bac3f7",
+              "tools/execution_planner.py": "395c3a64f821b7864ae41e3a921be0f7ac1b55dc1097da5ed65b32561b384fed",
+              "tools/jev_checkpoints.py": "80354d49fa68b329ec7376c1032da02d87a55936b0db7296526adb4b60ff2f8d",
+              "tools/runtime_levels.py": "f381fbc0a45337ad639aaa970228229f705da5dbf01d19fd73b52c9e51ee8025",
+              "tools/work_unit_router.py": "cffc6f30b49500343d04e528510d85162301ddacb2eb7fae5b332696395c2fce",
+              "CENTRAL/ROADMAP.md": "535ff306b38e8302b1922ee2c32e5939f0b564a4a6f90d3fb84b51b605c8dde9",
+              "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md": "0fc18ac6dbaccd2254885cef63d5b9a8f815da8ef719496fec92851eae78717f",
+              "tools/validate_terminal_current_status.ps1": "6688e42e3bd2eaebf6ae325ec5072d1103c384126643ef1de1e9fa5950a26e40",
+              "tests/test_job2_autonomy_contract.py": "ad72968e3766ad140e681b33882ea31a729a883452bbb2c202486f23cb172bba"
+            }
+          }
+        }
+      ],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "FINAL_TERMINAL_EFFECT_REVIEW",
+        "parent_task_id": "GOV-WORKFLOW-V3-CONTINUOUS-20261011",
+        "goal": "Accept or reject the complete unchanged terminal source/Roadmap/report set including the two exact consumed repair effects; native finalizer requires one matching sealed complete review.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [
+          "TERMINAL_PATH_REVIEW"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:pit_semantics",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a12947-3587-79d1-8752-ecd848831d62",
+          "reused": true
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; governance_risk; DETERMINISTIC_FLOOR_FALLBACK",
+        "reused_agent_or_thread": true,
+        "reuse_handle_or_baton_pointer": "01a12947-3587-79d1-8752-ecd848831d62",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": false,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "FINAL_TERMINAL_EFFECT_REVIEW",
+            "goal": "Accept or reject the complete unchanged terminal source/Roadmap/report set including the two exact consumed repair effects; native finalizer requires one matching sealed complete review.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "TERMINAL_PATH_REVIEW"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "db73ece467a21c67b8e532954c0cc7e89e61b4ea33705915f4fdea2ac5347a51"
+          },
+          "input_fingerprint": "db73ece467a21c67b8e532954c0cc7e89e61b4ea33705915f4fdea2ac5347a51",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics",
+              "governance_risk"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "AGENTS.md",
+          "CENTRAL/AI_RUNTIME_LEVELS.json",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "README.md",
+          "SKILLS/rule_audit/SKILL.md",
+          "tests/test_governance_simplification.py",
+          "tests/test_runtime_levels.py",
+          "tools/execution_planner.py",
+          "tools/jev_checkpoints.py",
+          "tools/runtime_levels.py",
+          "tools/work_unit_router.py",
+          "CENTRAL/ROADMAP.md",
+          "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md",
+          "tools/validate_terminal_current_status.ps1",
+          "tests/test_job2_autonomy_contract.py"
         ],
         "shared_state": [],
         "lineage": "GOV-WORKFLOW-V3-CONTINUOUS-20261011",
@@ -3684,6 +4018,328 @@
         "domain": "governance_repair",
         "routing_mode": "CHILD"
       }
+    },
+    "FINAL_TERMINAL_EFFECT_REVIEW": {
+      "unit_id": "FINAL_TERMINAL_EFFECT_REVIEW",
+      "goal": "Accept or reject the complete unchanged terminal source/Roadmap/report set including the two exact consumed repair effects; native finalizer requires one matching sealed complete review.",
+      "task_type": "governance_repair",
+      "reads": [
+        "AGENTS.md",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "README.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "tests/test_governance_simplification.py",
+        "tests/test_runtime_levels.py",
+        "tools/execution_planner.py",
+        "tools/jev_checkpoints.py",
+        "tools/runtime_levels.py",
+        "tools/work_unit_router.py",
+        "CENTRAL/ROADMAP.md",
+        "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md",
+        "tools/validate_terminal_current_status.ps1",
+        "tests/test_job2_autonomy_contract.py"
+      ],
+      "validates": [],
+      "mutates": [],
+      "reserved": [],
+      "actions": [],
+      "inputs": {
+        "FINAL_TERMINAL_EFFECT_REVIEW__prior_review": {
+          "unit": "TERMINAL_PATH_REVIEW",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [],
+      "phase": "FINAL_FULL_EFFECT_REVIEW",
+      "work_kind": "INDEPENDENT_REVIEW",
+      "semantic_risks": [
+        "GOVERNANCE_MEANING"
+      ],
+      "material_review": {
+        "decision_effect": "Accept or reject the complete unchanged terminal source/Roadmap/report set including the two exact consumed repair effects; native finalizer requires one matching sealed complete review.",
+        "evidence_hashes": {
+          "FINAL_TERMINAL_EFFECT_REVIEW__AGENTS.md": "47abf8d775a961c86e11d5127be94b425579683039f0f975f6eabe52c0d967ac",
+          "FINAL_TERMINAL_EFFECT_REVIEW__CENTRAL/AI_RUNTIME_LEVELS.json": "d7fb064fee4025dc61ea7f9c0025b61e9342bcb81834924daa872f6dd2ba5b52",
+          "FINAL_TERMINAL_EFFECT_REVIEW__CENTRAL/DISPATCH_CONTRACT.md": "43348d6ee1775798299c3597545e65b6ff8e71b26c998778ece6e508bc3d6a94",
+          "FINAL_TERMINAL_EFFECT_REVIEW__CENTRAL/SKILL_ROUTING_POLICY.json": "93cb159154e0b1f840715eb846ecda2bd36dec674f0b395f012785afbe5faf64",
+          "FINAL_TERMINAL_EFFECT_REVIEW__CENTRAL/SPEC.md": "2bfda23ca6b9535acf16a3b89ccacb5cb1401d65485dbe6dd35b9a97ebf44bcb",
+          "FINAL_TERMINAL_EFFECT_REVIEW__CENTRAL/WORKSPACE_POLICY.md": "dfec4f29e0e3e6bce274f24e721fe80e64de7109ef2095279896ad24d89dcbc1",
+          "FINAL_TERMINAL_EFFECT_REVIEW__README.md": "e26e40f549cb9eceaea1203852527103ecc1e5e575314ad1bb10f8923c75b75f",
+          "FINAL_TERMINAL_EFFECT_REVIEW__SKILLS/rule_audit/SKILL.md": "d5e422119b9407c1ed5496c7dd29ff24ae591ae6798d450037a1e46b7249a36a",
+          "FINAL_TERMINAL_EFFECT_REVIEW__tests/test_governance_simplification.py": "02f7e5166ee96f108d97ab7de5f77f68141041d5bd3be327abea1476c3890830",
+          "FINAL_TERMINAL_EFFECT_REVIEW__tests/test_runtime_levels.py": "2ded43cab4afc825d1f6fd94b6191f0b559945a7bcdbb06718477f06f2bac3f7",
+          "FINAL_TERMINAL_EFFECT_REVIEW__tools/execution_planner.py": "395c3a64f821b7864ae41e3a921be0f7ac1b55dc1097da5ed65b32561b384fed",
+          "FINAL_TERMINAL_EFFECT_REVIEW__tools/jev_checkpoints.py": "80354d49fa68b329ec7376c1032da02d87a55936b0db7296526adb4b60ff2f8d",
+          "FINAL_TERMINAL_EFFECT_REVIEW__tools/runtime_levels.py": "f381fbc0a45337ad639aaa970228229f705da5dbf01d19fd73b52c9e51ee8025",
+          "FINAL_TERMINAL_EFFECT_REVIEW__tools/work_unit_router.py": "cffc6f30b49500343d04e528510d85162301ddacb2eb7fae5b332696395c2fce",
+          "FINAL_TERMINAL_EFFECT_REVIEW__CENTRAL/ROADMAP.md": "535ff306b38e8302b1922ee2c32e5939f0b564a4a6f90d3fb84b51b605c8dde9",
+          "FINAL_TERMINAL_EFFECT_REVIEW__RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md": "0fc18ac6dbaccd2254885cef63d5b9a8f815da8ef719496fec92851eae78717f",
+          "FINAL_TERMINAL_EFFECT_REVIEW__tools/validate_terminal_current_status.ps1": "6688e42e3bd2eaebf6ae325ec5072d1103c384126643ef1de1e9fa5950a26e40",
+          "FINAL_TERMINAL_EFFECT_REVIEW__tests/test_job2_autonomy_contract.py": "ad72968e3766ad140e681b33882ea31a729a883452bbb2c202486f23cb172bba"
+        }
+      },
+      "branch_effect": {
+        "decision_effect": "Accept or reject the complete unchanged terminal source/Roadmap/report set including the two exact consumed repair effects; native finalizer requires one matching sealed complete review.",
+        "evidence_hashes": {
+          "AGENTS.md": "47abf8d775a961c86e11d5127be94b425579683039f0f975f6eabe52c0d967ac",
+          "CENTRAL/AI_RUNTIME_LEVELS.json": "d7fb064fee4025dc61ea7f9c0025b61e9342bcb81834924daa872f6dd2ba5b52",
+          "CENTRAL/DISPATCH_CONTRACT.md": "43348d6ee1775798299c3597545e65b6ff8e71b26c998778ece6e508bc3d6a94",
+          "CENTRAL/SKILL_ROUTING_POLICY.json": "93cb159154e0b1f840715eb846ecda2bd36dec674f0b395f012785afbe5faf64",
+          "CENTRAL/SPEC.md": "2bfda23ca6b9535acf16a3b89ccacb5cb1401d65485dbe6dd35b9a97ebf44bcb",
+          "CENTRAL/WORKSPACE_POLICY.md": "dfec4f29e0e3e6bce274f24e721fe80e64de7109ef2095279896ad24d89dcbc1",
+          "README.md": "e26e40f549cb9eceaea1203852527103ecc1e5e575314ad1bb10f8923c75b75f",
+          "SKILLS/rule_audit/SKILL.md": "d5e422119b9407c1ed5496c7dd29ff24ae591ae6798d450037a1e46b7249a36a",
+          "tests/test_governance_simplification.py": "02f7e5166ee96f108d97ab7de5f77f68141041d5bd3be327abea1476c3890830",
+          "tests/test_runtime_levels.py": "2ded43cab4afc825d1f6fd94b6191f0b559945a7bcdbb06718477f06f2bac3f7",
+          "tools/execution_planner.py": "395c3a64f821b7864ae41e3a921be0f7ac1b55dc1097da5ed65b32561b384fed",
+          "tools/jev_checkpoints.py": "80354d49fa68b329ec7376c1032da02d87a55936b0db7296526adb4b60ff2f8d",
+          "tools/runtime_levels.py": "f381fbc0a45337ad639aaa970228229f705da5dbf01d19fd73b52c9e51ee8025",
+          "tools/work_unit_router.py": "cffc6f30b49500343d04e528510d85162301ddacb2eb7fae5b332696395c2fce",
+          "CENTRAL/ROADMAP.md": "535ff306b38e8302b1922ee2c32e5939f0b564a4a6f90d3fb84b51b605c8dde9",
+          "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md": "0fc18ac6dbaccd2254885cef63d5b9a8f815da8ef719496fec92851eae78717f",
+          "tools/validate_terminal_current_status.ps1": "6688e42e3bd2eaebf6ae325ec5072d1103c384126643ef1de1e9fa5950a26e40",
+          "tests/test_job2_autonomy_contract.py": "ad72968e3766ad140e681b33882ea31a729a883452bbb2c202486f23cb172bba"
+        }
+      },
+      "batch_members": [
+        {
+          "unit_id": "FINAL_TERMINAL_EFFECT_REVIEW",
+          "goal": "Accept or reject the complete unchanged terminal source/Roadmap/report set including the two exact consumed repair effects; native finalizer requires one matching sealed complete review.",
+          "task_type": "governance_repair",
+          "reads": [
+            "AGENTS.md",
+            "CENTRAL/AI_RUNTIME_LEVELS.json",
+            "CENTRAL/DISPATCH_CONTRACT.md",
+            "CENTRAL/SKILL_ROUTING_POLICY.json",
+            "CENTRAL/SPEC.md",
+            "CENTRAL/WORKSPACE_POLICY.md",
+            "README.md",
+            "SKILLS/rule_audit/SKILL.md",
+            "tests/test_governance_simplification.py",
+            "tests/test_runtime_levels.py",
+            "tools/execution_planner.py",
+            "tools/jev_checkpoints.py",
+            "tools/runtime_levels.py",
+            "tools/work_unit_router.py",
+            "CENTRAL/ROADMAP.md",
+            "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md",
+            "tools/validate_terminal_current_status.ps1",
+            "tests/test_job2_autonomy_contract.py"
+          ],
+          "validates": [],
+          "mutates": [],
+          "reserved": [],
+          "actions": [],
+          "inputs": {
+            "prior_review": {
+              "unit": "TERMINAL_PATH_REVIEW",
+              "projection": [
+                "result"
+              ]
+            }
+          },
+          "outputs": [
+            "result"
+          ],
+          "side_effects": [],
+          "phase": "FINAL_FULL_EFFECT_REVIEW",
+          "work_kind": "INDEPENDENT_REVIEW",
+          "semantic_risks": [
+            "GOVERNANCE_MEANING"
+          ],
+          "material_review": {
+            "decision_effect": "Accept or reject the complete unchanged terminal source/Roadmap/report set including the two exact consumed repair effects; native finalizer requires one matching sealed complete review.",
+            "evidence_hashes": {
+              "AGENTS.md": "47abf8d775a961c86e11d5127be94b425579683039f0f975f6eabe52c0d967ac",
+              "CENTRAL/AI_RUNTIME_LEVELS.json": "d7fb064fee4025dc61ea7f9c0025b61e9342bcb81834924daa872f6dd2ba5b52",
+              "CENTRAL/DISPATCH_CONTRACT.md": "43348d6ee1775798299c3597545e65b6ff8e71b26c998778ece6e508bc3d6a94",
+              "CENTRAL/SKILL_ROUTING_POLICY.json": "93cb159154e0b1f840715eb846ecda2bd36dec674f0b395f012785afbe5faf64",
+              "CENTRAL/SPEC.md": "2bfda23ca6b9535acf16a3b89ccacb5cb1401d65485dbe6dd35b9a97ebf44bcb",
+              "CENTRAL/WORKSPACE_POLICY.md": "dfec4f29e0e3e6bce274f24e721fe80e64de7109ef2095279896ad24d89dcbc1",
+              "README.md": "e26e40f549cb9eceaea1203852527103ecc1e5e575314ad1bb10f8923c75b75f",
+              "SKILLS/rule_audit/SKILL.md": "d5e422119b9407c1ed5496c7dd29ff24ae591ae6798d450037a1e46b7249a36a",
+              "tests/test_governance_simplification.py": "02f7e5166ee96f108d97ab7de5f77f68141041d5bd3be327abea1476c3890830",
+              "tests/test_runtime_levels.py": "2ded43cab4afc825d1f6fd94b6191f0b559945a7bcdbb06718477f06f2bac3f7",
+              "tools/execution_planner.py": "395c3a64f821b7864ae41e3a921be0f7ac1b55dc1097da5ed65b32561b384fed",
+              "tools/jev_checkpoints.py": "80354d49fa68b329ec7376c1032da02d87a55936b0db7296526adb4b60ff2f8d",
+              "tools/runtime_levels.py": "f381fbc0a45337ad639aaa970228229f705da5dbf01d19fd73b52c9e51ee8025",
+              "tools/work_unit_router.py": "cffc6f30b49500343d04e528510d85162301ddacb2eb7fae5b332696395c2fce",
+              "CENTRAL/ROADMAP.md": "535ff306b38e8302b1922ee2c32e5939f0b564a4a6f90d3fb84b51b605c8dde9",
+              "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md": "0fc18ac6dbaccd2254885cef63d5b9a8f815da8ef719496fec92851eae78717f",
+              "tools/validate_terminal_current_status.ps1": "6688e42e3bd2eaebf6ae325ec5072d1103c384126643ef1de1e9fa5950a26e40",
+              "tests/test_job2_autonomy_contract.py": "ad72968e3766ad140e681b33882ea31a729a883452bbb2c202486f23cb172bba"
+            }
+          },
+          "branch_effect": {
+            "decision_effect": "Accept or reject the complete unchanged terminal source/Roadmap/report set including the two exact consumed repair effects; native finalizer requires one matching sealed complete review.",
+            "evidence_hashes": {
+              "AGENTS.md": "47abf8d775a961c86e11d5127be94b425579683039f0f975f6eabe52c0d967ac",
+              "CENTRAL/AI_RUNTIME_LEVELS.json": "d7fb064fee4025dc61ea7f9c0025b61e9342bcb81834924daa872f6dd2ba5b52",
+              "CENTRAL/DISPATCH_CONTRACT.md": "43348d6ee1775798299c3597545e65b6ff8e71b26c998778ece6e508bc3d6a94",
+              "CENTRAL/SKILL_ROUTING_POLICY.json": "93cb159154e0b1f840715eb846ecda2bd36dec674f0b395f012785afbe5faf64",
+              "CENTRAL/SPEC.md": "2bfda23ca6b9535acf16a3b89ccacb5cb1401d65485dbe6dd35b9a97ebf44bcb",
+              "CENTRAL/WORKSPACE_POLICY.md": "dfec4f29e0e3e6bce274f24e721fe80e64de7109ef2095279896ad24d89dcbc1",
+              "README.md": "e26e40f549cb9eceaea1203852527103ecc1e5e575314ad1bb10f8923c75b75f",
+              "SKILLS/rule_audit/SKILL.md": "d5e422119b9407c1ed5496c7dd29ff24ae591ae6798d450037a1e46b7249a36a",
+              "tests/test_governance_simplification.py": "02f7e5166ee96f108d97ab7de5f77f68141041d5bd3be327abea1476c3890830",
+              "tests/test_runtime_levels.py": "2ded43cab4afc825d1f6fd94b6191f0b559945a7bcdbb06718477f06f2bac3f7",
+              "tools/execution_planner.py": "395c3a64f821b7864ae41e3a921be0f7ac1b55dc1097da5ed65b32561b384fed",
+              "tools/jev_checkpoints.py": "80354d49fa68b329ec7376c1032da02d87a55936b0db7296526adb4b60ff2f8d",
+              "tools/runtime_levels.py": "f381fbc0a45337ad639aaa970228229f705da5dbf01d19fd73b52c9e51ee8025",
+              "tools/work_unit_router.py": "cffc6f30b49500343d04e528510d85162301ddacb2eb7fae5b332696395c2fce",
+              "CENTRAL/ROADMAP.md": "535ff306b38e8302b1922ee2c32e5939f0b564a4a6f90d3fb84b51b605c8dde9",
+              "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md": "0fc18ac6dbaccd2254885cef63d5b9a8f815da8ef719496fec92851eae78717f",
+              "tools/validate_terminal_current_status.ps1": "6688e42e3bd2eaebf6ae325ec5072d1103c384126643ef1de1e9fa5950a26e40",
+              "tests/test_job2_autonomy_contract.py": "ad72968e3766ad140e681b33882ea31a729a883452bbb2c202486f23cb172bba"
+            }
+          }
+        }
+      ],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "FINAL_TERMINAL_EFFECT_REVIEW",
+        "parent_task_id": "GOV-WORKFLOW-V3-CONTINUOUS-20261011",
+        "goal": "Accept or reject the complete unchanged terminal source/Roadmap/report set including the two exact consumed repair effects; native finalizer requires one matching sealed complete review.",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [
+          "TERMINAL_PATH_REVIEW"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:pit_semantics",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a12947-3587-79d1-8752-ecd848831d62",
+          "reused": true
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; governance_risk; DETERMINISTIC_FLOOR_FALLBACK",
+        "reused_agent_or_thread": true,
+        "reuse_handle_or_baton_pointer": "01a12947-3587-79d1-8752-ecd848831d62",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": false,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "FINAL_TERMINAL_EFFECT_REVIEW",
+            "goal": "Accept or reject the complete unchanged terminal source/Roadmap/report set including the two exact consumed repair effects; native finalizer requires one matching sealed complete review.",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "TERMINAL_PATH_REVIEW"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "db73ece467a21c67b8e532954c0cc7e89e61b4ea33705915f4fdea2ac5347a51"
+          },
+          "input_fingerprint": "db73ece467a21c67b8e532954c0cc7e89e61b4ea33705915f4fdea2ac5347a51",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics",
+              "governance_risk"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "AGENTS.md",
+          "CENTRAL/AI_RUNTIME_LEVELS.json",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "README.md",
+          "SKILLS/rule_audit/SKILL.md",
+          "tests/test_governance_simplification.py",
+          "tests/test_runtime_levels.py",
+          "tools/execution_planner.py",
+          "tools/jev_checkpoints.py",
+          "tools/runtime_levels.py",
+          "tools/work_unit_router.py",
+          "CENTRAL/ROADMAP.md",
+          "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md",
+          "tools/validate_terminal_current_status.ps1",
+          "tests/test_job2_autonomy_contract.py"
+        ],
+        "shared_state": [],
+        "lineage": "GOV-WORKFLOW-V3-CONTINUOUS-20261011",
+        "domain": "governance_repair",
+        "routing_mode": "CHILD"
+      }
     }
   },
   "order": [
@@ -3693,7 +4349,8 @@
     "CERTIFICATION",
     "ROADMAP",
     "TERMINAL",
-    "TERMINAL_PATH_REVIEW"
+    "TERMINAL_PATH_REVIEW",
+    "FINAL_TERMINAL_EFFECT_REVIEW"
   ],
   "scope_paths": [
     "CENTRAL/ACTIVE_JOB_CONTRACT.json",
@@ -10436,6 +11093,22 @@
         }
       ],
       "shared_state": []
+    },
+    "FINAL_TERMINAL_EFFECT_REVIEW": {
+      "mode": "CHILD",
+      "lineage": "GOV-WORKFLOW-V3-CONTINUOUS-20261011",
+      "domain": "governance_repair",
+      "handles": [
+        {
+          "handle": "01a12947-3587-79d1-8752-ecd848831d62",
+          "lineage": "GOV-WORKFLOW-V3-CONTINUOUS-20261011",
+          "domain": "governance_repair",
+          "available": true,
+          "trustworthy": true,
+          "profile": "SOL_XHIGH"
+        }
+      ],
+      "shared_state": []
     }
   },
   "execution_waves": [
@@ -10459,7 +11132,10 @@
     ],
     [
       "TERMINAL_PATH_REVIEW"
+    ],
+    [
+      "FINAL_TERMINAL_EFFECT_REVIEW"
     ]
   ],
-  "plan_sha256": "e4fdd3aceeaa3fd12ffda7039290e2503eabd39d6c7702f84def4b8faf156998"
+  "plan_sha256": "d84130cdbd2edf18a8da087d8b7bae9fd6041e6be32827249f1d3cac34c95639"
 }
