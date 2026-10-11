@@ -1,0 +1,62 @@
+{
+  "kind": "READ_ONLY_EXACT_BOOTSTRAP_PREPARATION_DIAGNOSIS_NOT_AUTHORITY",
+  "task_id": "GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011",
+  "input_blob": "599f84397a06178330440d0f5dfc7b4f1d687dfe",
+  "base_commit": "b21b8c5e847c05daa34a9cee89b012403cdf8526",
+  "original_lock_commit": "44584fc89e573beae5c1fe2dddb6c799651858e6",
+  "executor_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+  "grant_publication": "110ca19db2370a21fdb0ea5ce2fdad639837b4a3",
+  "grant_path": "DATA/Download/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/planner-transition-bootstrap-repair-authorization.json",
+  "grant_blob": "52446cd7b2ca2d6c910d57ee373ad8266c8491bd",
+  "grant_raw_sha256": "5f851cf4339632741ff4beb6110618a89a6eec935f507dc9af4e8c399f04aa2a",
+  "grant_identity_and_two_file_scope_match": true,
+  "seed_patch_sha256": "914dbf93d0404bed3083a9435daeb58130386132cc7c9ffaa42f084f4684eebe",
+  "seed_apply_check": "PASS",
+  "unique_root_cause": "COORDINATOR_BOOTSTRAP_GRANT_PREPARATION_MISMATCH",
+  "exact_source_predicate_result": "Planner seed publication already contains consumption",
+  "predicate_reproduction_is_not_full_runtime_gate": true,
+  "reviewed_reader_sha256": "f6ecb343c2c4a0fbc34518648b6cabc57fac405e88f8689ad27c7a3fa77d7e5a",
+  "typed_reader_guard_line": 6864,
+  "successor_reader_guard_line": 6673,
+  "actual_published_consumption_field": {
+    "count": 0
+  },
+  "activation_fields_required_on_first_post_publication_activity": {
+    "planner_transition_bootstrap_repair_grant": "DATA/Download/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/planner-transition-bootstrap-repair-authorization.json",
+    "planner_transition_bootstrap_repair_grant_blob": "52446cd7b2ca2d6c910d57ee373ad8266c8491bd",
+    "planner_transition_bootstrap_repair_authorization_id": "GOVPOSTV3-EXACT-TWO-FILE-SEED-20261012",
+    "planner_transition_bootstrap_repair_grant_consumed": "false",
+    "planner_transition_bootstrap_repair_original_lock_commit": "44584fc89e573beae5c1fe2dddb6c799651858e6",
+    "planner_transition_bootstrap_repair_prior_base": "b21b8c5e847c05daa34a9cee89b012403cdf8526",
+    "planner_transition_bootstrap_repair_prior_input_blob": "599f84397a06178330440d0f5dfc7b4f1d687dfe",
+    "planner_transition_bootstrap_repair_proposed_patch_sha256": "914dbf93d0404bed3083a9435daeb58130386132cc7c9ffaa42f084f4684eebe",
+    "planner_transition_bootstrap_repair_grant_publication_commit": "110ca19db2370a21fdb0ea5ce2fdad639837b4a3"
+  },
+  "activation_fields_currently_absent": [
+    "planner_transition_bootstrap_repair_grant",
+    "planner_transition_bootstrap_repair_grant_blob",
+    "planner_transition_bootstrap_repair_authorization_id",
+    "planner_transition_bootstrap_repair_grant_consumed",
+    "planner_transition_bootstrap_repair_original_lock_commit",
+    "planner_transition_bootstrap_repair_prior_base",
+    "planner_transition_bootstrap_repair_prior_input_blob",
+    "planner_transition_bootstrap_repair_proposed_patch_sha256",
+    "planner_transition_bootstrap_repair_grant_publication_commit"
+  ],
+  "normal_CONTINUE_does_not_construct_these_activation_fields": true,
+  "smallest_coordinator_preparation": [
+    "Publish the same exact approved seed authority without a consumption object; preserve the original published record in Git history and bind the new exact pending parent.",
+    "Prepare the first exact post-publication activation with the existing seed proof fields and original owner; no new task, lock, plan, writer or retry reset.",
+    "Source installer must not author approval or hand-edit live controls; the typed gate still requires the existing guarded Coordinator consumption publication."
+  ],
+  "second_stage_authority_not_created": true,
+  "canonical_source_changed": false,
+  "task_status": "RUNNING",
+  "executor_status": "PENDING",
+  "grant_consumed": false,
+  "checkpoint_created": false,
+  "current_task_CI": null,
+  "ACK": null,
+  "retirement": null,
+  "main_and_index_clean": true
+}
