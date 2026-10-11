@@ -3,8 +3,8 @@ task_id: GOV-WORKFLOW-V3-CONTINUOUS-20261011
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: ee184fef7d3bc20341e39f8c77a914baaf575987
-dispatch_parent_commit: a3b819f87b44d7ce637c958cad5f010e4cc7606f
+dispatch_base_commit: 9a10f1e656e267e2c6e6bcd8cb05149bf272d9aa
+dispatch_parent_commit: 2d0b1d17729743ffe1e386849a34af103ce8fcf8
 mainline_job: JOB4_5
 reopen_job: JOB4_5
 reopen_from_job: JOB4_5

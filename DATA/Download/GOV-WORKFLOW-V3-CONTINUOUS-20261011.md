@@ -1,6 +1,6 @@
 status: USER_AUTHORIZED_REOPEN
 task_id: GOV-WORKFLOW-V3-CONTINUOUS-20261011
-dispatch_base_commit: ee184fef7d3bc20341e39f8c77a914baaf575987
+dispatch_base_commit: 9a10f1e656e267e2c6e6bcd8cb05149bf272d9aa
 mainline_job: JOB4_5
 reopen_job: JOB4_5
 reopen_from_job: JOB4_5
