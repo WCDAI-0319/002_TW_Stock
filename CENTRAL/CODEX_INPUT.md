@@ -4,7 +4,7 @@ task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: b21b8c5e847c05daa34a9cee89b012403cdf8526
-dispatch_parent_commit: 8dd7700313c8411834a83f22ce67a12f2de4c96f
+dispatch_parent_commit: 2886bb907a33b5ece15c436a588aa6cebdcd0793
 mainline_job: JOB4_5
 reopen_job: JOB4_5
 reopen_from_job: JOB4_5
@@ -16,12 +16,12 @@ terminal_status_sync_required: true
 terminal_status_sync_token: GOVMINIEFF1011
 ingress: DATA/Download/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011.md
 intent_schema: EXECUTION_INTENT_V1
-recommended_level: LEVEL_4
-recommended_runtime_display: GPT-6.1 Sol / XHigh
-recommended_profile: SOL_XHIGH
-execution_profile: SOL_XHIGH
+recommended_level: LEVEL_3
+recommended_runtime_display: GPT-6.1 Sol / High
+recommended_profile: SOL_HIGH
+execution_profile: SOL_HIGH
 runtime_model: gpt-6.1-sol
-runtime_reasoning_effort: xhigh
+runtime_reasoning_effort: high
 executor_thread_id: 01a106b4-ac34-7aa0-92ac-d4b9d4388910
 execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
 read_paths: README.md, CENTRAL/CURRENT_STATUS.md, CENTRAL/ROADMAP.md, CENTRAL/DISPATCH_CONTRACT.md, CENTRAL/MAINLINE_AUTHORIZATION.json, CENTRAL/ACTIVE_JOB_CONTRACT.json, CENTRAL/AI_RUNTIME_LEVELS.json, CENTRAL/SKILL_ROUTING_POLICY.json, .github/workflows/governance.yml, RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.json
@@ -32,6 +32,7 @@ read_paths: README.md, CENTRAL/CURRENT_STATUS.md, CENTRAL/ROADMAP.md, CENTRAL/DI
 {
   "goal": "Post-V3 small governance: make Jev truly usable with live authenticated typed service proof; demonstrate actual native L1-L3 work-unit routing while retaining L4 semantic protections; reduce GitHub Actions minutes, redundant push and token/context consumption, without extra payment or weakening science/governance evidence.",
   "priorities": [
+    "Cost ceiling: main Executor defaults to GPT-6.1 Sol High (LEVEL_3). Only independently proved protected governance/architecture semantic work may request L4 under existing scope, native runtime and single-writer rules; do not silently raise whole task to XHigh.",
     "P0: locate existing authorized TypeSafe/Jev credential safely in the actual executor host process/storage; make existing adapter use legitimate process environment without printing, uploading or checking-in secret; live-test synthetic then project checkpoint and retain sanitized HTTP proof; no fabricated Jev success and no new paid access",
     "P0: diagnose per-unit capability classification vs inherited governance_repair; route truly mechanical/fixed/bounded child work to L1-L3 with native host activation/ownership evidence; keep semantic/protected mutations at correct L4 floor and no second canonical writer",
     "P1: consolidate GitHub pushes after exact clean-checkout local preflight; minimize re-reads, large baton prompts, repeated unchanged checks and unnecessary new agents",
@@ -39,6 +40,7 @@ read_paths: README.md, CENTRAL/CURRENT_STATUS.md, CENTRAL/ROADMAP.md, CENTRAL/DI
     "P2: compare identical representative commit/test cases before/after for Actions runner minutes, tokens where measured, task runtime, source identity enforcement and failure interception; publish one compact evidence package"
   ],
   "hard_boundaries": [
+    "High runtime choice is not permission to weaken an existing L4 minimum semantic floor; stop only the precise incompatible protected unit if current validated activation cannot meet it. Never publish false readiness or model identity.",
     "Single original Codex/TW_11 canonical writer and existing gpt-dispatch control; no second writer, alternate supervisor, workflow daemon or independent overlapping task",
     "No Job5/6 research, science replay, model adoption, 2026 access, Freeze, production, source/PIT/accounting changes, history rewrite, unique-evidence deletion or weakened exact hash/owner/Git-ref/HEAD-index checks",
     "Do not turn canceled, skipped, timed-out, unknown or failed CI into PASS; preserve required branch checks and exact commit CI/ACK/retirement, including all six observed historical failure categories",

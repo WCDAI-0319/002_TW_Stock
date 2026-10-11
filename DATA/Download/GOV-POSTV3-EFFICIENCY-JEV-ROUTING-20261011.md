@@ -16,3 +16,9 @@ execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
 Exact latest user command: GO 派工
 
 This authorizes one separate bounded Post-V3 small governance task discussed in the immediately preceding chat: make Jev actually live; validate real lower-level routing; reduce unnecessary GitHub Actions/pushes and token costs. User did not authorize new paid access, Job5 research or sealed 2026. This is a user-scope ingress, not proof that native executor/host readiness or Jev live service already passed.
+
+# Latest exact user runtime selection
+
+The user explicitly said: 改成 High, 我覺得過去 token 燒成這樣 Xhigh 也佔一筆.
+
+Coordinator changes this existing unopened READY primary runtime to LEVEL_3 / GPT-6.1 Sol High; no new user grant for lower scientific/semantic floors, protected operations, paid model access or second canonical writer. Actual native runtime must prove High, and any strictly L4-required unit remains fail-closed until lawfully separately resolved.
