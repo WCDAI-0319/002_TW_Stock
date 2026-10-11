@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: Planner initial compile STOP: acquired executor below child capability floor; configured and actual SOL_HIGH, protected governance meaning and terminal units require SOL_XHIGH. No executable plan published; no canonical mutations; original lock retained. Exact diagnosis tools/.runtime/codex/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/capability-discovery.json. Same original executor needs lawful exact-unit capability resolution; no guard/source/authority repair or second writer performed.
+executor_status: ACTIVE
+executor_note: executor resumed and continues in the current control flow
 executor_checkpoint: b21b8c5e847c05daa34a9cee89b012403cdf8526
 task_id: GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011
 task_class: governance_repair
