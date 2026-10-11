@@ -125,7 +125,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 3,
+  "version": 5,
   "amendments": [
     {
       "version": 2,
@@ -150,6 +150,28 @@
         "TERMINAL_PATH_REVIEW"
       ],
       "subject_unit_id": null
+    },
+    {
+      "version": 4,
+      "parent_plan_sha256": "a480c3ac9b0a22a3102780b5cc8a46b4c8251bbb4e4dc2fd4c314949b9faef36",
+      "kind": "CHECKER_OR_POLICY_INVALIDATION",
+      "reason": "Exact consumed GOVV3-COMPLETED-JOB-TWO-FILE-20261011 changes only completed-Job full-regression source binding; retain original failed receipt and all unrelated PASS evidence.",
+      "invalidated": [],
+      "invalidated_checks": [
+        "SKILLS/rule_audit/SKILL.md:governance_full_regressions"
+      ],
+      "added": [],
+      "subject_unit_id": null
+    },
+    {
+      "version": 5,
+      "parent_plan_sha256": "a339e89ddedbedecd9851b6052de3202f10d127153a5fed7e7e585bbcd48c569",
+      "kind": "SELECTIVE_INVALIDATION",
+      "reason": "Selective terminal metadata refresh for authentic one-use two-file repair proof and changed check plan pins; material pointer changes cannot be claimed output-equivalent. Preserve prior receipts/history, no science or unit-scope/retry change.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "TERMINAL"
     }
   ],
   "units": [
@@ -3887,7 +3909,7 @@
         "tests.test_job2_autonomy_contract",
         "tests.test_governance_simplification"
       ],
-      "fingerprint": "6cff80e4a7b004af673b22ecd900191dcbbbbe03c14374e0048b03f268e198b3",
+      "fingerprint": "3dcab3f69c423fb7bae07db43ebeb7e5711345fc707152d50cc2a6b4d714d5b3",
       "unknown_inputs_fresh_required": false
     }
   ],
@@ -4593,12 +4615,12 @@
           "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md"
         ],
         "skill": null,
-        "plan_version": 3,
+        "plan_version": 5,
         "material_effects": {
           "CENTRAL/CURRENT_STATUS.md": "a12363a4321f47127cdc8f8de8e847589af905945288dc238c9431656f33a12e",
-          "CENTRAL/ACTIVE_JOB_CONTRACT.json": "684020ce4d2d552f92147cecbd49c6a64ff46b3b7c054984066501e278ff271c",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json": "5f20038c76562cc318447d7b8f2c4a92a7d86079581c63ded9e081d9add2d4ec",
           "CENTRAL/MAINLINE_AUTHORIZATION.json": "287a70685c6106fa0bfd0fe89dc2cb565334bc086cc4e1b7d897f97086721342",
-          "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.json": "a36e7aff23c5da2ca817ed3476b00b5314de7fcf09fcb4b240e638c5e8412f1e",
+          "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.json": "84b91eca332424761a60e2529f46860f393d974ec9b9a8251bce4c4c3824cd52",
           "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md": "b86726bc487c86ebc2ac802718e4fb86feb4f0a14dee29b6d0a7593337949938"
         },
         "material_text_identities": {
@@ -4609,7 +4631,7 @@
           "CENTRAL/ACTIVE_JOB_CONTRACT.json": {
             "hash_mode": "TASK_POINTER_V1",
             "task_id": "GOV-WORKFLOW-V3-CONTINUOUS-20261011",
-            "sha256": "71dc04e49226f7b8b5c59f95b707911a3ba3a6369ff142142a5eca0ef501e7f4"
+            "sha256": "0b6b4d62f4158e22d4b4331b699b9ace4fe0c41017fe426c4d85d876d0e0d2ec"
           },
           "CENTRAL/MAINLINE_AUTHORIZATION.json": {
             "hash_mode": "UTF8_LF",
@@ -4692,6 +4714,15 @@
       {
         "unit_id": "TERMINAL",
         "plan_version": 3,
+        "output_fingerprint": "541829971e461e2af4bfe65db076152a7933d9a4efdfd979ad6b2e83d4e0feee",
+        "consumed_inputs": {
+          "TERMINAL__prior": "a24af865d290cf77836be8cf4ff665ea207c1465d7c7485f021fc3dd557a07a1",
+          "TERMINAL__prior:file:CENTRAL/ROADMAP.md": "1331f80bff9f4c7ff7e4b203990b24d511d0103fcd26c343b0ee1d97584a6f1c"
+        }
+      },
+      {
+        "unit_id": "TERMINAL",
+        "plan_version": 5,
         "output_fingerprint": "541829971e461e2af4bfe65db076152a7933d9a4efdfd979ad6b2e83d4e0feee",
         "consumed_inputs": {
           "TERMINAL__prior": "a24af865d290cf77836be8cf4ff665ea207c1465d7c7485f021fc3dd557a07a1",
@@ -8916,7 +8947,7 @@
           "tests/test_job2_autonomy_contract.py",
           "tests/test_governance_simplification.py"
         ],
-        "state": "FAILED",
+        "state": "INVALIDATED",
         "execution": "EXECUTED"
       }
     },
@@ -9024,5 +9055,5 @@
       "TERMINAL_PATH_REVIEW"
     ]
   ],
-  "plan_sha256": "a480c3ac9b0a22a3102780b5cc8a46b4c8251bbb4e4dc2fd4c314949b9faef36"
+  "plan_sha256": "e4fdd3aceeaa3fd12ffda7039290e2503eabd39d6c7702f84def4b8faf156998"
 }
