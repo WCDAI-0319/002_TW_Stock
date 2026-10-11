@@ -1,6 +1,7 @@
 status: RUNNING
-executor_status: PENDING
-executor_note: PROPOSED_SCOPE_EXPANSION: completed-Job terminal compatibility; current status research completion evidence mismatch; required tools/validate_terminal_current_status.ps1 and tests/test_job2_autonomy_contract.py are outside exact authority, both scope probes rejected dynamic path widened. Baseline START_READY != JOB_COMPLETE reproduced. Four selected checks PASS, full regressions FAILED (250 tests,1 failure,2 skips); failed receipt preserved, no retry reset. Need lawful same-task/same-lock narrow source scope; no science or safety change. Main unchanged; no task terminal CI, ACK or retirement claimed.
+executor_status: ACTIVE
+executor_note: executor resumed and continues in the current control flow
+executor_checkpoint: 9a10f1e656e267e2c6e6bcd8cb05149bf272d9aa
 task_id: GOV-WORKFLOW-V3-CONTINUOUS-20261011
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
