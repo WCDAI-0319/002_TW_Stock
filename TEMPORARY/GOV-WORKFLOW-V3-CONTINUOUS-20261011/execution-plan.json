@@ -125,7 +125,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 2,
+  "version": 3,
   "amendments": [
     {
       "version": 2,
@@ -137,6 +137,18 @@
         "SKILLS/rule_audit/SKILL.md:governance_full_regressions"
       ],
       "added": [],
+      "subject_unit_id": null
+    },
+    {
+      "version": 3,
+      "parent_plan_sha256": "701ffedb5997234b9e2597a87de317cbf7db0e877d980d170483d6c579681cf1",
+      "kind": "DYNAMIC_BRANCH",
+      "reason": "Final Roadmap/human terminal effects now exist; initial source certification explicitly excludes these later effects. Existing focused terminal guard requires matching sealed native review, within original no-mutation governance branch.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "TERMINAL_PATH_REVIEW"
+      ],
       "subject_unit_id": null
     }
   ],
@@ -1586,6 +1598,314 @@
         "domain": "governance_repair",
         "routing_mode": "COORDINATOR"
       }
+    },
+    {
+      "unit_id": "TERMINAL_PATH_REVIEW",
+      "goal": "Accept or reject exact final operational source/Roadmap/human-result bindings before terminal publication; earlier source certification precedes Roadmap and cannot certify these later bytes",
+      "task_type": "governance_repair",
+      "reads": [
+        "AGENTS.md",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "README.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "tests/test_governance_simplification.py",
+        "tests/test_runtime_levels.py",
+        "tools/execution_planner.py",
+        "tools/jev_checkpoints.py",
+        "tools/runtime_levels.py",
+        "tools/work_unit_router.py",
+        "CENTRAL/ROADMAP.md",
+        "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md"
+      ],
+      "validates": [],
+      "mutates": [],
+      "reserved": [],
+      "actions": [],
+      "inputs": {
+        "TERMINAL_PATH_REVIEW__roadmap": {
+          "unit": "ROADMAP",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [],
+      "phase": "FINAL_TERMINAL_PATH_REVIEW",
+      "work_kind": "INDEPENDENT_REVIEW",
+      "semantic_risks": [
+        "GOVERNANCE_MEANING"
+      ],
+      "material_review": {
+        "decision_effect": "Accept or reject exact final operational source/Roadmap/human-result bindings before terminal publication; earlier source certification precedes Roadmap and cannot certify these later bytes",
+        "evidence_hashes": {
+          "TERMINAL_PATH_REVIEW__AGENTS.md": "47abf8d775a961c86e11d5127be94b425579683039f0f975f6eabe52c0d967ac",
+          "TERMINAL_PATH_REVIEW__CENTRAL/AI_RUNTIME_LEVELS.json": "d7fb064fee4025dc61ea7f9c0025b61e9342bcb81834924daa872f6dd2ba5b52",
+          "TERMINAL_PATH_REVIEW__CENTRAL/DISPATCH_CONTRACT.md": "43348d6ee1775798299c3597545e65b6ff8e71b26c998778ece6e508bc3d6a94",
+          "TERMINAL_PATH_REVIEW__CENTRAL/SKILL_ROUTING_POLICY.json": "93cb159154e0b1f840715eb846ecda2bd36dec674f0b395f012785afbe5faf64",
+          "TERMINAL_PATH_REVIEW__CENTRAL/SPEC.md": "2bfda23ca6b9535acf16a3b89ccacb5cb1401d65485dbe6dd35b9a97ebf44bcb",
+          "TERMINAL_PATH_REVIEW__CENTRAL/WORKSPACE_POLICY.md": "dfec4f29e0e3e6bce274f24e721fe80e64de7109ef2095279896ad24d89dcbc1",
+          "TERMINAL_PATH_REVIEW__README.md": "e26e40f549cb9eceaea1203852527103ecc1e5e575314ad1bb10f8923c75b75f",
+          "TERMINAL_PATH_REVIEW__SKILLS/rule_audit/SKILL.md": "d5e422119b9407c1ed5496c7dd29ff24ae591ae6798d450037a1e46b7249a36a",
+          "TERMINAL_PATH_REVIEW__tests/test_governance_simplification.py": "02f7e5166ee96f108d97ab7de5f77f68141041d5bd3be327abea1476c3890830",
+          "TERMINAL_PATH_REVIEW__tests/test_runtime_levels.py": "2ded43cab4afc825d1f6fd94b6191f0b559945a7bcdbb06718477f06f2bac3f7",
+          "TERMINAL_PATH_REVIEW__tools/execution_planner.py": "395c3a64f821b7864ae41e3a921be0f7ac1b55dc1097da5ed65b32561b384fed",
+          "TERMINAL_PATH_REVIEW__tools/jev_checkpoints.py": "80354d49fa68b329ec7376c1032da02d87a55936b0db7296526adb4b60ff2f8d",
+          "TERMINAL_PATH_REVIEW__tools/runtime_levels.py": "f381fbc0a45337ad639aaa970228229f705da5dbf01d19fd73b52c9e51ee8025",
+          "TERMINAL_PATH_REVIEW__tools/work_unit_router.py": "cffc6f30b49500343d04e528510d85162301ddacb2eb7fae5b332696395c2fce",
+          "TERMINAL_PATH_REVIEW__CENTRAL/ROADMAP.md": "535ff306b38e8302b1922ee2c32e5939f0b564a4a6f90d3fb84b51b605c8dde9",
+          "TERMINAL_PATH_REVIEW__RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md": "4f8d825b58a8bb6847860d1e6d2a7270f8ca84b46d41a6ccfa38ffb317acd00e"
+        }
+      },
+      "branch_effect": {
+        "decision_effect": "Accept or reject exact final operational source/Roadmap/human-result bindings before terminal publication; earlier source certification precedes Roadmap and cannot certify these later bytes",
+        "evidence_hashes": {
+          "AGENTS.md": "47abf8d775a961c86e11d5127be94b425579683039f0f975f6eabe52c0d967ac",
+          "CENTRAL/AI_RUNTIME_LEVELS.json": "d7fb064fee4025dc61ea7f9c0025b61e9342bcb81834924daa872f6dd2ba5b52",
+          "CENTRAL/DISPATCH_CONTRACT.md": "43348d6ee1775798299c3597545e65b6ff8e71b26c998778ece6e508bc3d6a94",
+          "CENTRAL/SKILL_ROUTING_POLICY.json": "93cb159154e0b1f840715eb846ecda2bd36dec674f0b395f012785afbe5faf64",
+          "CENTRAL/SPEC.md": "2bfda23ca6b9535acf16a3b89ccacb5cb1401d65485dbe6dd35b9a97ebf44bcb",
+          "CENTRAL/WORKSPACE_POLICY.md": "dfec4f29e0e3e6bce274f24e721fe80e64de7109ef2095279896ad24d89dcbc1",
+          "README.md": "e26e40f549cb9eceaea1203852527103ecc1e5e575314ad1bb10f8923c75b75f",
+          "SKILLS/rule_audit/SKILL.md": "d5e422119b9407c1ed5496c7dd29ff24ae591ae6798d450037a1e46b7249a36a",
+          "tests/test_governance_simplification.py": "02f7e5166ee96f108d97ab7de5f77f68141041d5bd3be327abea1476c3890830",
+          "tests/test_runtime_levels.py": "2ded43cab4afc825d1f6fd94b6191f0b559945a7bcdbb06718477f06f2bac3f7",
+          "tools/execution_planner.py": "395c3a64f821b7864ae41e3a921be0f7ac1b55dc1097da5ed65b32561b384fed",
+          "tools/jev_checkpoints.py": "80354d49fa68b329ec7376c1032da02d87a55936b0db7296526adb4b60ff2f8d",
+          "tools/runtime_levels.py": "f381fbc0a45337ad639aaa970228229f705da5dbf01d19fd73b52c9e51ee8025",
+          "tools/work_unit_router.py": "cffc6f30b49500343d04e528510d85162301ddacb2eb7fae5b332696395c2fce",
+          "CENTRAL/ROADMAP.md": "535ff306b38e8302b1922ee2c32e5939f0b564a4a6f90d3fb84b51b605c8dde9",
+          "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md": "4f8d825b58a8bb6847860d1e6d2a7270f8ca84b46d41a6ccfa38ffb317acd00e"
+        }
+      },
+      "batch_members": [
+        {
+          "unit_id": "TERMINAL_PATH_REVIEW",
+          "goal": "Accept or reject exact final operational source/Roadmap/human-result bindings before terminal publication; earlier source certification precedes Roadmap and cannot certify these later bytes",
+          "task_type": "governance_repair",
+          "reads": [
+            "AGENTS.md",
+            "CENTRAL/AI_RUNTIME_LEVELS.json",
+            "CENTRAL/DISPATCH_CONTRACT.md",
+            "CENTRAL/SKILL_ROUTING_POLICY.json",
+            "CENTRAL/SPEC.md",
+            "CENTRAL/WORKSPACE_POLICY.md",
+            "README.md",
+            "SKILLS/rule_audit/SKILL.md",
+            "tests/test_governance_simplification.py",
+            "tests/test_runtime_levels.py",
+            "tools/execution_planner.py",
+            "tools/jev_checkpoints.py",
+            "tools/runtime_levels.py",
+            "tools/work_unit_router.py",
+            "CENTRAL/ROADMAP.md",
+            "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md"
+          ],
+          "validates": [],
+          "mutates": [],
+          "reserved": [],
+          "actions": [],
+          "inputs": {
+            "roadmap": {
+              "unit": "ROADMAP",
+              "projection": [
+                "result"
+              ]
+            }
+          },
+          "outputs": [
+            "result"
+          ],
+          "side_effects": [],
+          "phase": "FINAL_TERMINAL_PATH_REVIEW",
+          "work_kind": "INDEPENDENT_REVIEW",
+          "semantic_risks": [
+            "GOVERNANCE_MEANING"
+          ],
+          "material_review": {
+            "decision_effect": "Accept or reject exact final operational source/Roadmap/human-result bindings before terminal publication; earlier source certification precedes Roadmap and cannot certify these later bytes",
+            "evidence_hashes": {
+              "AGENTS.md": "47abf8d775a961c86e11d5127be94b425579683039f0f975f6eabe52c0d967ac",
+              "CENTRAL/AI_RUNTIME_LEVELS.json": "d7fb064fee4025dc61ea7f9c0025b61e9342bcb81834924daa872f6dd2ba5b52",
+              "CENTRAL/DISPATCH_CONTRACT.md": "43348d6ee1775798299c3597545e65b6ff8e71b26c998778ece6e508bc3d6a94",
+              "CENTRAL/SKILL_ROUTING_POLICY.json": "93cb159154e0b1f840715eb846ecda2bd36dec674f0b395f012785afbe5faf64",
+              "CENTRAL/SPEC.md": "2bfda23ca6b9535acf16a3b89ccacb5cb1401d65485dbe6dd35b9a97ebf44bcb",
+              "CENTRAL/WORKSPACE_POLICY.md": "dfec4f29e0e3e6bce274f24e721fe80e64de7109ef2095279896ad24d89dcbc1",
+              "README.md": "e26e40f549cb9eceaea1203852527103ecc1e5e575314ad1bb10f8923c75b75f",
+              "SKILLS/rule_audit/SKILL.md": "d5e422119b9407c1ed5496c7dd29ff24ae591ae6798d450037a1e46b7249a36a",
+              "tests/test_governance_simplification.py": "02f7e5166ee96f108d97ab7de5f77f68141041d5bd3be327abea1476c3890830",
+              "tests/test_runtime_levels.py": "2ded43cab4afc825d1f6fd94b6191f0b559945a7bcdbb06718477f06f2bac3f7",
+              "tools/execution_planner.py": "395c3a64f821b7864ae41e3a921be0f7ac1b55dc1097da5ed65b32561b384fed",
+              "tools/jev_checkpoints.py": "80354d49fa68b329ec7376c1032da02d87a55936b0db7296526adb4b60ff2f8d",
+              "tools/runtime_levels.py": "f381fbc0a45337ad639aaa970228229f705da5dbf01d19fd73b52c9e51ee8025",
+              "tools/work_unit_router.py": "cffc6f30b49500343d04e528510d85162301ddacb2eb7fae5b332696395c2fce",
+              "CENTRAL/ROADMAP.md": "535ff306b38e8302b1922ee2c32e5939f0b564a4a6f90d3fb84b51b605c8dde9",
+              "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md": "4f8d825b58a8bb6847860d1e6d2a7270f8ca84b46d41a6ccfa38ffb317acd00e"
+            }
+          },
+          "branch_effect": {
+            "decision_effect": "Accept or reject exact final operational source/Roadmap/human-result bindings before terminal publication; earlier source certification precedes Roadmap and cannot certify these later bytes",
+            "evidence_hashes": {
+              "AGENTS.md": "47abf8d775a961c86e11d5127be94b425579683039f0f975f6eabe52c0d967ac",
+              "CENTRAL/AI_RUNTIME_LEVELS.json": "d7fb064fee4025dc61ea7f9c0025b61e9342bcb81834924daa872f6dd2ba5b52",
+              "CENTRAL/DISPATCH_CONTRACT.md": "43348d6ee1775798299c3597545e65b6ff8e71b26c998778ece6e508bc3d6a94",
+              "CENTRAL/SKILL_ROUTING_POLICY.json": "93cb159154e0b1f840715eb846ecda2bd36dec674f0b395f012785afbe5faf64",
+              "CENTRAL/SPEC.md": "2bfda23ca6b9535acf16a3b89ccacb5cb1401d65485dbe6dd35b9a97ebf44bcb",
+              "CENTRAL/WORKSPACE_POLICY.md": "dfec4f29e0e3e6bce274f24e721fe80e64de7109ef2095279896ad24d89dcbc1",
+              "README.md": "e26e40f549cb9eceaea1203852527103ecc1e5e575314ad1bb10f8923c75b75f",
+              "SKILLS/rule_audit/SKILL.md": "d5e422119b9407c1ed5496c7dd29ff24ae591ae6798d450037a1e46b7249a36a",
+              "tests/test_governance_simplification.py": "02f7e5166ee96f108d97ab7de5f77f68141041d5bd3be327abea1476c3890830",
+              "tests/test_runtime_levels.py": "2ded43cab4afc825d1f6fd94b6191f0b559945a7bcdbb06718477f06f2bac3f7",
+              "tools/execution_planner.py": "395c3a64f821b7864ae41e3a921be0f7ac1b55dc1097da5ed65b32561b384fed",
+              "tools/jev_checkpoints.py": "80354d49fa68b329ec7376c1032da02d87a55936b0db7296526adb4b60ff2f8d",
+              "tools/runtime_levels.py": "f381fbc0a45337ad639aaa970228229f705da5dbf01d19fd73b52c9e51ee8025",
+              "tools/work_unit_router.py": "cffc6f30b49500343d04e528510d85162301ddacb2eb7fae5b332696395c2fce",
+              "CENTRAL/ROADMAP.md": "535ff306b38e8302b1922ee2c32e5939f0b564a4a6f90d3fb84b51b605c8dde9",
+              "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md": "4f8d825b58a8bb6847860d1e6d2a7270f8ca84b46d41a6ccfa38ffb317acd00e"
+            }
+          }
+        }
+      ],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "TERMINAL_PATH_REVIEW",
+        "parent_task_id": "GOV-WORKFLOW-V3-CONTINUOUS-20261011",
+        "goal": "Accept or reject exact final operational source/Roadmap/human-result bindings before terminal publication; earlier source certification precedes Roadmap and cannot certify these later bytes",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [
+          "ROADMAP"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:pit_semantics",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a12724-1835-7f93-8cf8-c365deae9ea5",
+          "reused": true
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; governance_risk; DETERMINISTIC_FLOOR_FALLBACK",
+        "reused_agent_or_thread": true,
+        "reuse_handle_or_baton_pointer": "01a12724-1835-7f93-8cf8-c365deae9ea5",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": false,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "TERMINAL_PATH_REVIEW",
+            "goal": "Accept or reject exact final operational source/Roadmap/human-result bindings before terminal publication; earlier source certification precedes Roadmap and cannot certify these later bytes",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "ROADMAP"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "b7395b745ffebfff5d09f9f33e3162e092ccf03639b1ce359907644923e3e343"
+          },
+          "input_fingerprint": "b7395b745ffebfff5d09f9f33e3162e092ccf03639b1ce359907644923e3e343",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics",
+              "governance_risk"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "AGENTS.md",
+          "CENTRAL/AI_RUNTIME_LEVELS.json",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "README.md",
+          "SKILLS/rule_audit/SKILL.md",
+          "tests/test_governance_simplification.py",
+          "tests/test_runtime_levels.py",
+          "tools/execution_planner.py",
+          "tools/jev_checkpoints.py",
+          "tools/runtime_levels.py",
+          "tools/work_unit_router.py",
+          "CENTRAL/ROADMAP.md",
+          "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md"
+        ],
+        "shared_state": [],
+        "lineage": "GOV-WORKFLOW-V3-CONTINUOUS-20261011",
+        "domain": "governance_repair",
+        "routing_mode": "CHILD"
+      }
     }
   ],
   "units_by_id": {
@@ -3034,6 +3354,314 @@
         "domain": "governance_repair",
         "routing_mode": "COORDINATOR"
       }
+    },
+    "TERMINAL_PATH_REVIEW": {
+      "unit_id": "TERMINAL_PATH_REVIEW",
+      "goal": "Accept or reject exact final operational source/Roadmap/human-result bindings before terminal publication; earlier source certification precedes Roadmap and cannot certify these later bytes",
+      "task_type": "governance_repair",
+      "reads": [
+        "AGENTS.md",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "README.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "tests/test_governance_simplification.py",
+        "tests/test_runtime_levels.py",
+        "tools/execution_planner.py",
+        "tools/jev_checkpoints.py",
+        "tools/runtime_levels.py",
+        "tools/work_unit_router.py",
+        "CENTRAL/ROADMAP.md",
+        "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md"
+      ],
+      "validates": [],
+      "mutates": [],
+      "reserved": [],
+      "actions": [],
+      "inputs": {
+        "TERMINAL_PATH_REVIEW__roadmap": {
+          "unit": "ROADMAP",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [],
+      "phase": "FINAL_TERMINAL_PATH_REVIEW",
+      "work_kind": "INDEPENDENT_REVIEW",
+      "semantic_risks": [
+        "GOVERNANCE_MEANING"
+      ],
+      "material_review": {
+        "decision_effect": "Accept or reject exact final operational source/Roadmap/human-result bindings before terminal publication; earlier source certification precedes Roadmap and cannot certify these later bytes",
+        "evidence_hashes": {
+          "TERMINAL_PATH_REVIEW__AGENTS.md": "47abf8d775a961c86e11d5127be94b425579683039f0f975f6eabe52c0d967ac",
+          "TERMINAL_PATH_REVIEW__CENTRAL/AI_RUNTIME_LEVELS.json": "d7fb064fee4025dc61ea7f9c0025b61e9342bcb81834924daa872f6dd2ba5b52",
+          "TERMINAL_PATH_REVIEW__CENTRAL/DISPATCH_CONTRACT.md": "43348d6ee1775798299c3597545e65b6ff8e71b26c998778ece6e508bc3d6a94",
+          "TERMINAL_PATH_REVIEW__CENTRAL/SKILL_ROUTING_POLICY.json": "93cb159154e0b1f840715eb846ecda2bd36dec674f0b395f012785afbe5faf64",
+          "TERMINAL_PATH_REVIEW__CENTRAL/SPEC.md": "2bfda23ca6b9535acf16a3b89ccacb5cb1401d65485dbe6dd35b9a97ebf44bcb",
+          "TERMINAL_PATH_REVIEW__CENTRAL/WORKSPACE_POLICY.md": "dfec4f29e0e3e6bce274f24e721fe80e64de7109ef2095279896ad24d89dcbc1",
+          "TERMINAL_PATH_REVIEW__README.md": "e26e40f549cb9eceaea1203852527103ecc1e5e575314ad1bb10f8923c75b75f",
+          "TERMINAL_PATH_REVIEW__SKILLS/rule_audit/SKILL.md": "d5e422119b9407c1ed5496c7dd29ff24ae591ae6798d450037a1e46b7249a36a",
+          "TERMINAL_PATH_REVIEW__tests/test_governance_simplification.py": "02f7e5166ee96f108d97ab7de5f77f68141041d5bd3be327abea1476c3890830",
+          "TERMINAL_PATH_REVIEW__tests/test_runtime_levels.py": "2ded43cab4afc825d1f6fd94b6191f0b559945a7bcdbb06718477f06f2bac3f7",
+          "TERMINAL_PATH_REVIEW__tools/execution_planner.py": "395c3a64f821b7864ae41e3a921be0f7ac1b55dc1097da5ed65b32561b384fed",
+          "TERMINAL_PATH_REVIEW__tools/jev_checkpoints.py": "80354d49fa68b329ec7376c1032da02d87a55936b0db7296526adb4b60ff2f8d",
+          "TERMINAL_PATH_REVIEW__tools/runtime_levels.py": "f381fbc0a45337ad639aaa970228229f705da5dbf01d19fd73b52c9e51ee8025",
+          "TERMINAL_PATH_REVIEW__tools/work_unit_router.py": "cffc6f30b49500343d04e528510d85162301ddacb2eb7fae5b332696395c2fce",
+          "TERMINAL_PATH_REVIEW__CENTRAL/ROADMAP.md": "535ff306b38e8302b1922ee2c32e5939f0b564a4a6f90d3fb84b51b605c8dde9",
+          "TERMINAL_PATH_REVIEW__RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md": "4f8d825b58a8bb6847860d1e6d2a7270f8ca84b46d41a6ccfa38ffb317acd00e"
+        }
+      },
+      "branch_effect": {
+        "decision_effect": "Accept or reject exact final operational source/Roadmap/human-result bindings before terminal publication; earlier source certification precedes Roadmap and cannot certify these later bytes",
+        "evidence_hashes": {
+          "AGENTS.md": "47abf8d775a961c86e11d5127be94b425579683039f0f975f6eabe52c0d967ac",
+          "CENTRAL/AI_RUNTIME_LEVELS.json": "d7fb064fee4025dc61ea7f9c0025b61e9342bcb81834924daa872f6dd2ba5b52",
+          "CENTRAL/DISPATCH_CONTRACT.md": "43348d6ee1775798299c3597545e65b6ff8e71b26c998778ece6e508bc3d6a94",
+          "CENTRAL/SKILL_ROUTING_POLICY.json": "93cb159154e0b1f840715eb846ecda2bd36dec674f0b395f012785afbe5faf64",
+          "CENTRAL/SPEC.md": "2bfda23ca6b9535acf16a3b89ccacb5cb1401d65485dbe6dd35b9a97ebf44bcb",
+          "CENTRAL/WORKSPACE_POLICY.md": "dfec4f29e0e3e6bce274f24e721fe80e64de7109ef2095279896ad24d89dcbc1",
+          "README.md": "e26e40f549cb9eceaea1203852527103ecc1e5e575314ad1bb10f8923c75b75f",
+          "SKILLS/rule_audit/SKILL.md": "d5e422119b9407c1ed5496c7dd29ff24ae591ae6798d450037a1e46b7249a36a",
+          "tests/test_governance_simplification.py": "02f7e5166ee96f108d97ab7de5f77f68141041d5bd3be327abea1476c3890830",
+          "tests/test_runtime_levels.py": "2ded43cab4afc825d1f6fd94b6191f0b559945a7bcdbb06718477f06f2bac3f7",
+          "tools/execution_planner.py": "395c3a64f821b7864ae41e3a921be0f7ac1b55dc1097da5ed65b32561b384fed",
+          "tools/jev_checkpoints.py": "80354d49fa68b329ec7376c1032da02d87a55936b0db7296526adb4b60ff2f8d",
+          "tools/runtime_levels.py": "f381fbc0a45337ad639aaa970228229f705da5dbf01d19fd73b52c9e51ee8025",
+          "tools/work_unit_router.py": "cffc6f30b49500343d04e528510d85162301ddacb2eb7fae5b332696395c2fce",
+          "CENTRAL/ROADMAP.md": "535ff306b38e8302b1922ee2c32e5939f0b564a4a6f90d3fb84b51b605c8dde9",
+          "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md": "4f8d825b58a8bb6847860d1e6d2a7270f8ca84b46d41a6ccfa38ffb317acd00e"
+        }
+      },
+      "batch_members": [
+        {
+          "unit_id": "TERMINAL_PATH_REVIEW",
+          "goal": "Accept or reject exact final operational source/Roadmap/human-result bindings before terminal publication; earlier source certification precedes Roadmap and cannot certify these later bytes",
+          "task_type": "governance_repair",
+          "reads": [
+            "AGENTS.md",
+            "CENTRAL/AI_RUNTIME_LEVELS.json",
+            "CENTRAL/DISPATCH_CONTRACT.md",
+            "CENTRAL/SKILL_ROUTING_POLICY.json",
+            "CENTRAL/SPEC.md",
+            "CENTRAL/WORKSPACE_POLICY.md",
+            "README.md",
+            "SKILLS/rule_audit/SKILL.md",
+            "tests/test_governance_simplification.py",
+            "tests/test_runtime_levels.py",
+            "tools/execution_planner.py",
+            "tools/jev_checkpoints.py",
+            "tools/runtime_levels.py",
+            "tools/work_unit_router.py",
+            "CENTRAL/ROADMAP.md",
+            "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md"
+          ],
+          "validates": [],
+          "mutates": [],
+          "reserved": [],
+          "actions": [],
+          "inputs": {
+            "roadmap": {
+              "unit": "ROADMAP",
+              "projection": [
+                "result"
+              ]
+            }
+          },
+          "outputs": [
+            "result"
+          ],
+          "side_effects": [],
+          "phase": "FINAL_TERMINAL_PATH_REVIEW",
+          "work_kind": "INDEPENDENT_REVIEW",
+          "semantic_risks": [
+            "GOVERNANCE_MEANING"
+          ],
+          "material_review": {
+            "decision_effect": "Accept or reject exact final operational source/Roadmap/human-result bindings before terminal publication; earlier source certification precedes Roadmap and cannot certify these later bytes",
+            "evidence_hashes": {
+              "AGENTS.md": "47abf8d775a961c86e11d5127be94b425579683039f0f975f6eabe52c0d967ac",
+              "CENTRAL/AI_RUNTIME_LEVELS.json": "d7fb064fee4025dc61ea7f9c0025b61e9342bcb81834924daa872f6dd2ba5b52",
+              "CENTRAL/DISPATCH_CONTRACT.md": "43348d6ee1775798299c3597545e65b6ff8e71b26c998778ece6e508bc3d6a94",
+              "CENTRAL/SKILL_ROUTING_POLICY.json": "93cb159154e0b1f840715eb846ecda2bd36dec674f0b395f012785afbe5faf64",
+              "CENTRAL/SPEC.md": "2bfda23ca6b9535acf16a3b89ccacb5cb1401d65485dbe6dd35b9a97ebf44bcb",
+              "CENTRAL/WORKSPACE_POLICY.md": "dfec4f29e0e3e6bce274f24e721fe80e64de7109ef2095279896ad24d89dcbc1",
+              "README.md": "e26e40f549cb9eceaea1203852527103ecc1e5e575314ad1bb10f8923c75b75f",
+              "SKILLS/rule_audit/SKILL.md": "d5e422119b9407c1ed5496c7dd29ff24ae591ae6798d450037a1e46b7249a36a",
+              "tests/test_governance_simplification.py": "02f7e5166ee96f108d97ab7de5f77f68141041d5bd3be327abea1476c3890830",
+              "tests/test_runtime_levels.py": "2ded43cab4afc825d1f6fd94b6191f0b559945a7bcdbb06718477f06f2bac3f7",
+              "tools/execution_planner.py": "395c3a64f821b7864ae41e3a921be0f7ac1b55dc1097da5ed65b32561b384fed",
+              "tools/jev_checkpoints.py": "80354d49fa68b329ec7376c1032da02d87a55936b0db7296526adb4b60ff2f8d",
+              "tools/runtime_levels.py": "f381fbc0a45337ad639aaa970228229f705da5dbf01d19fd73b52c9e51ee8025",
+              "tools/work_unit_router.py": "cffc6f30b49500343d04e528510d85162301ddacb2eb7fae5b332696395c2fce",
+              "CENTRAL/ROADMAP.md": "535ff306b38e8302b1922ee2c32e5939f0b564a4a6f90d3fb84b51b605c8dde9",
+              "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md": "4f8d825b58a8bb6847860d1e6d2a7270f8ca84b46d41a6ccfa38ffb317acd00e"
+            }
+          },
+          "branch_effect": {
+            "decision_effect": "Accept or reject exact final operational source/Roadmap/human-result bindings before terminal publication; earlier source certification precedes Roadmap and cannot certify these later bytes",
+            "evidence_hashes": {
+              "AGENTS.md": "47abf8d775a961c86e11d5127be94b425579683039f0f975f6eabe52c0d967ac",
+              "CENTRAL/AI_RUNTIME_LEVELS.json": "d7fb064fee4025dc61ea7f9c0025b61e9342bcb81834924daa872f6dd2ba5b52",
+              "CENTRAL/DISPATCH_CONTRACT.md": "43348d6ee1775798299c3597545e65b6ff8e71b26c998778ece6e508bc3d6a94",
+              "CENTRAL/SKILL_ROUTING_POLICY.json": "93cb159154e0b1f840715eb846ecda2bd36dec674f0b395f012785afbe5faf64",
+              "CENTRAL/SPEC.md": "2bfda23ca6b9535acf16a3b89ccacb5cb1401d65485dbe6dd35b9a97ebf44bcb",
+              "CENTRAL/WORKSPACE_POLICY.md": "dfec4f29e0e3e6bce274f24e721fe80e64de7109ef2095279896ad24d89dcbc1",
+              "README.md": "e26e40f549cb9eceaea1203852527103ecc1e5e575314ad1bb10f8923c75b75f",
+              "SKILLS/rule_audit/SKILL.md": "d5e422119b9407c1ed5496c7dd29ff24ae591ae6798d450037a1e46b7249a36a",
+              "tests/test_governance_simplification.py": "02f7e5166ee96f108d97ab7de5f77f68141041d5bd3be327abea1476c3890830",
+              "tests/test_runtime_levels.py": "2ded43cab4afc825d1f6fd94b6191f0b559945a7bcdbb06718477f06f2bac3f7",
+              "tools/execution_planner.py": "395c3a64f821b7864ae41e3a921be0f7ac1b55dc1097da5ed65b32561b384fed",
+              "tools/jev_checkpoints.py": "80354d49fa68b329ec7376c1032da02d87a55936b0db7296526adb4b60ff2f8d",
+              "tools/runtime_levels.py": "f381fbc0a45337ad639aaa970228229f705da5dbf01d19fd73b52c9e51ee8025",
+              "tools/work_unit_router.py": "cffc6f30b49500343d04e528510d85162301ddacb2eb7fae5b332696395c2fce",
+              "CENTRAL/ROADMAP.md": "535ff306b38e8302b1922ee2c32e5939f0b564a4a6f90d3fb84b51b605c8dde9",
+              "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md": "4f8d825b58a8bb6847860d1e6d2a7270f8ca84b46d41a6ccfa38ffb317acd00e"
+            }
+          }
+        }
+      ],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "TERMINAL_PATH_REVIEW",
+        "parent_task_id": "GOV-WORKFLOW-V3-CONTINUOUS-20261011",
+        "goal": "Accept or reject exact final operational source/Roadmap/human-result bindings before terminal publication; earlier source certification precedes Roadmap and cannot certify these later bytes",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [
+          "ROADMAP"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:pit_semantics",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a12724-1835-7f93-8cf8-c365deae9ea5",
+          "reused": true
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; governance_risk; DETERMINISTIC_FLOOR_FALLBACK",
+        "reused_agent_or_thread": true,
+        "reuse_handle_or_baton_pointer": "01a12724-1835-7f93-8cf8-c365deae9ea5",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": false,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "TERMINAL_PATH_REVIEW",
+            "goal": "Accept or reject exact final operational source/Roadmap/human-result bindings before terminal publication; earlier source certification precedes Roadmap and cannot certify these later bytes",
+            "task_type": "pit_semantics",
+            "dependencies": [
+              "ROADMAP"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "b7395b745ffebfff5d09f9f33e3162e092ccf03639b1ce359907644923e3e343"
+          },
+          "input_fingerprint": "b7395b745ffebfff5d09f9f33e3162e092ccf03639b1ce359907644923e3e343",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics",
+              "governance_risk"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "AGENTS.md",
+          "CENTRAL/AI_RUNTIME_LEVELS.json",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "README.md",
+          "SKILLS/rule_audit/SKILL.md",
+          "tests/test_governance_simplification.py",
+          "tests/test_runtime_levels.py",
+          "tools/execution_planner.py",
+          "tools/jev_checkpoints.py",
+          "tools/runtime_levels.py",
+          "tools/work_unit_router.py",
+          "CENTRAL/ROADMAP.md",
+          "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md"
+        ],
+        "shared_state": [],
+        "lineage": "GOV-WORKFLOW-V3-CONTINUOUS-20261011",
+        "domain": "governance_repair",
+        "routing_mode": "CHILD"
+      }
     }
   },
   "order": [
@@ -3042,7 +3670,8 @@
     "LEGACY",
     "CERTIFICATION",
     "ROADMAP",
-    "TERMINAL"
+    "TERMINAL",
+    "TERMINAL_PATH_REVIEW"
   ],
   "scope_paths": [
     "CENTRAL/ACTIVE_JOB_CONTRACT.json",
@@ -3480,6 +4109,291 @@
           "writer_ownership_certified": false
         },
         "escalation_reason": "CONTINUING_WRITER_CONFIGURED_PROFILE"
+      },
+      "CERTIFICATION": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "status": "PASS",
+            "unresolved_findings": 0,
+            "findings": [],
+            "review_scope": "SOURCE_AND_MATERIAL_REVIEW_BEFORE_ROADMAP_MIGRATION",
+            "source_binding_format": "TYPED_UTF8_LF_SHA256_CURRENT_STABLE_SOURCES",
+            "source_bindings": {
+              "AGENTS.md": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "47abf8d775a961c86e11d5127be94b425579683039f0f975f6eabe52c0d967ac"
+              },
+              "CENTRAL/AI_RUNTIME_LEVELS.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "d7fb064fee4025dc61ea7f9c0025b61e9342bcb81834924daa872f6dd2ba5b52"
+              },
+              "CENTRAL/DISPATCH_CONTRACT.md": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "43348d6ee1775798299c3597545e65b6ff8e71b26c998778ece6e508bc3d6a94"
+              },
+              "CENTRAL/SKILL_ROUTING_POLICY.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "93cb159154e0b1f840715eb846ecda2bd36dec674f0b395f012785afbe5faf64"
+              },
+              "CENTRAL/SPEC.md": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "2bfda23ca6b9535acf16a3b89ccacb5cb1401d65485dbe6dd35b9a97ebf44bcb"
+              },
+              "CENTRAL/WORKSPACE_POLICY.md": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "dfec4f29e0e3e6bce274f24e721fe80e64de7109ef2095279896ad24d89dcbc1"
+              },
+              "README.md": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "e26e40f549cb9eceaea1203852527103ecc1e5e575314ad1bb10f8923c75b75f"
+              },
+              "SKILLS/rule_audit/SKILL.md": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "d5e422119b9407c1ed5496c7dd29ff24ae591ae6798d450037a1e46b7249a36a"
+              },
+              "tests/test_governance_simplification.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "02f7e5166ee96f108d97ab7de5f77f68141041d5bd3be327abea1476c3890830"
+              },
+              "tests/test_runtime_levels.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "2ded43cab4afc825d1f6fd94b6191f0b559945a7bcdbb06718477f06f2bac3f7"
+              },
+              "tools/execution_planner.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "395c3a64f821b7864ae41e3a921be0f7ac1b55dc1097da5ed65b32561b384fed"
+              },
+              "tools/jev_checkpoints.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "80354d49fa68b329ec7376c1032da02d87a55936b0db7296526adb4b60ff2f8d"
+              },
+              "tools/runtime_levels.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "f381fbc0a45337ad639aaa970228229f705da5dbf01d19fd73b52c9e51ee8025"
+              },
+              "tools/work_unit_router.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "cffc6f30b49500343d04e528510d85162301ddacb2eb7fae5b332696395c2fce"
+              }
+            },
+            "native_runtime": {
+              "model": "gpt-6.1-sol",
+              "reasoning": "xhigh",
+              "thread_id": "01a12724-1835-7f93-8cf8-c365deae9ea5",
+              "turn_id": "01a128a8-5d71-74f0-b63a-9e125f0beba5",
+              "source": "NATIVE_TURN_CONTEXT",
+              "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\11\\rollout-2026-10-11T02-47-19-01a12724-1835-7f93-8cf8-c365deae9ea5.jsonl",
+              "writer_ownership_certified": false,
+              "parent_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+              "agent_path": "/root/terminal_bridge_independent_review",
+              "depth": 1,
+              "unit_id": "CERTIFICATION",
+              "unit_scope_sha256": "f4aec9ba292eb2ca94747c3dfc0f77046a408e94954d19ed75f69577cce9e45c",
+              "native_index_database": "C:\\Users\\User\\.codex\\state_5.sqlite",
+              "native_index_rollout_path": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\11\\rollout-2026-10-11T02-47-19-01a12724-1835-7f93-8cf8-c365deae9ea5.jsonl",
+              "native_index_mode": "READ_ONLY_EXACT_THREAD_QUERY"
+            },
+            "native_parent_runtime": {
+              "model": "gpt-6.1-sol",
+              "reasoning": "xhigh",
+              "thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+              "turn_id": "01a1289c-4a0d-7141-9889-098e1ed84c22",
+              "source": "NATIVE_TURN_CONTEXT",
+              "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\11\\rollout-2026-10-11T02-08-26-01a106b4-ac34-7aa0-92ac-d4b9d4388910_01a12700-8105-7e23-a3af-87fae159c1e8.jsonl",
+              "writer_ownership_certified": false
+            },
+            "sole_canonical_writer": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+            "reviewer_writer_authority": false,
+            "observations": [
+              "Native indexed current-journal selection includes paginated journals. Present missing, duplicate, unreadable, outside-session, foreign-header or malformed latest-context evidence cannot borrow a stale legacy journal.",
+              "Runtime model/effort and exact selected child are independently verified. Native child parent/depth provenance is verified; profile labels and runtime metadata confer no writer ownership.",
+              "Execution Planner, work-unit router and Jev checkpoint source hashes are unchanged. Existing source-bound check invalidation, retry binding, automatic retry ceilings, reserved action guards and original sole writer remain strict.",
+              "README navigation, WORKSPACE_POLICY rule ownership and DISPATCH_CONTRACT publication/retirement procedure remain one-directional; no additional policy owner, watcher, control-plane authority or historical receipt rewrite.",
+              "Original V62 sealed report/manifest and scientific-output subtree compare unchanged from exact terminal ee184fef through current HEAD and worktree. Prior 42 accepted science, nine preserved unaccepted paused outputs and their sealed proofs are inherited, not recertified or rerun. Three historical sources remain UNVERIFIED; historical_reproducibility_certified remains false.",
+              "V1 scratch contract mismatch was resolved by original executor projection to exact published V2; old V1 is preserved. This reviewer changed no canonical files."
+            ],
+            "rule_audit_counts": {
+              "Semantic Conflicts": 0,
+              "Logic Conflicts": 0,
+              "AGENTS Conflicts": 0,
+              "WORKSPACE_POLICY Conflicts": 0,
+              "README Responsibility Violations": 0,
+              "Rule/Authority Duplications": 0,
+              "Responsibility Overlaps": 0,
+              "Legacy Residues": 0,
+              "Wrong-location Artifacts": 0,
+              "Version/Generation Conflicts": 0,
+              "Dead/Stale References": 0,
+              "Missing Registrations/Documentation": 0,
+              "Orphan/Redundant Artifacts": 0,
+              "Unexpected Conflicts": 0,
+              "Repairs Applied": 0,
+              "User Decisions Required": 0,
+              "Total Unresolved": 0,
+              "Status": "PASS"
+            },
+            "focused_checks": {
+              "command": [
+                "python",
+                "-B",
+                "-m",
+                "unittest",
+                "tests.test_runtime_levels",
+                "tests.test_governance_simplification"
+              ],
+              "exit_code": 0,
+              "tests_run": 23,
+              "skipped": 2,
+              "skip_reasons": [
+                "live bootstrap integration is scoped to its active task",
+                "task-bound public CLI integration needs its prepared terminal"
+              ],
+              "elapsed_seconds": 1.295,
+              "observed_output_sha256_utf8_lf": "ce7e19e54063cd379d84d4f017b13b739041296417e3e7e9dafbfd58410ae672",
+              "workflow_projection": {
+                "status": "PASS",
+                "source_sha256": "d1081d36c77390e9d76e7aae4a8a978d0ccea2d5f1f824663ef023f7456e680e",
+                "runtime_mapping_sha256": "0d4d3d3bd195f3b37a8bec8793c52c67a64d01a5dfc0509a0260f8c7f6535277"
+              }
+            },
+            "inherited_executor_check_evidence": {
+              "core-green.log": {
+                "sha256": "5ce3889781fc00cdecd27eb6c1133fbad85aa1c04eadea62e87a9b5ff946fe7d",
+                "independently_rerun": false
+              },
+              "routing-focused.log": {
+                "sha256": "b2868a63834bf42050edae40ea244fb096026eb81dbcb78a53d494a937a91dde",
+                "independently_rerun": false
+              }
+            },
+            "jev": {
+              "availability": {
+                "task_id": "GOV-WORKFLOW-V3-CONTINUOUS-20261011",
+                "secrets_sent": "NO",
+                "secret_scope": "No secrets in model state or evidence; environment credential used only for service authentication.",
+                "api_contract": "https://docs.typesafe.ai/api",
+                "model_requested": "jev-1.13.0",
+                "environment_presence": {
+                  "TYPESAFE_API_KEY": false,
+                  "JEV_API_KEY": false
+                },
+                "status": "JEV_CAPABILITY_BLOCKED",
+                "failure_class": "CREDENTIALS_UNAVAILABLE"
+              },
+              "evidence_sha256": "f0919bd47781a24d620767e2709f5a8a312cbc579b0b81c773d4bfb2b7686c65",
+              "http_requests": 0,
+              "successful_service_responses": 0,
+              "live_service_pass": false,
+              "fallback": "EXISTING_DETERMINISTIC_GUARDED_ROUTING"
+            },
+            "later_task_acceptance_gates": {
+              "full_selected_suites": "PENDING_NOT_CERTIFIED_BY_THIS_UNIT",
+              "ROADMAP_MIGRATION_AND_FINAL_PACKAGE": "NOT_YET_REVIEWED",
+              "exact_final_main_ci": "PENDING_NOT_CERTIFIED_BY_THIS_UNIT",
+              "matching_COMPLETE_ACK": "PENDING_NOT_CERTIFIED_BY_THIS_UNIT",
+              "native_transport_retirement": "PENDING_NOT_CERTIFIED_BY_THIS_UNIT"
+            },
+            "science_executions": 0,
+            "tracked_mutations": 0,
+            "control_or_ref_mutations": 0,
+            "agent_cascades": 0,
+            "pre_migration_observations": {
+              "observation_time": "2026-10-11T01:58:06.333443+00:00",
+              "role": "HISTORICAL_PRE_MIGRATION_OBSERVATIONS",
+              "current_source_pin": false,
+              "qualification": "These observations retain the initial semantic review evidence. They are not current-source pins after lifecycle or Roadmap migration. Final terminal review must verify the new mutable package separately.",
+              "owners": [
+                {
+                  "owner_path": "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+                  "observed_sha256": "5c7235d64bc1848272c8bdc96cb37fb45ccea694dd6c375e3cedb8e741207c6b",
+                  "observation_time": "2026-10-11T01:58:06.333443+00:00",
+                  "hash_mode": "UTF8_LF",
+                  "current_source_pin": false
+                },
+                {
+                  "owner_path": "CENTRAL/MAINLINE_AUTHORIZATION.json",
+                  "observed_sha256": "46aafd0182311cb7a66dc2559f85d250a1b9a5dc2b336feb7b95c3746b749c32",
+                  "observation_time": "2026-10-11T01:58:06.333443+00:00",
+                  "hash_mode": "UTF8_LF",
+                  "current_source_pin": false
+                },
+                {
+                  "owner_path": "CENTRAL/ROADMAP.md",
+                  "observed_sha256": "a65bc6448b975f166fd3967826094169ff2c74337b9185b82ef14b3f9922daf3",
+                  "observation_time": "2026-10-11T01:58:06.333443+00:00",
+                  "hash_mode": "UTF8_LF",
+                  "current_source_pin": false
+                }
+              ]
+            }
+          }
+        },
+        "output_fingerprint": "b78a7042e718dfefb6c3f3569b7e776b5d821cf899f4dc437b1dc73bdc81bf52",
+        "consumed_inputs": {
+          "CERTIFICATION__prior": "4041e412dc2a8843e8cd2bd516291686530ecadce85df775a8e27c6ad3a216a9",
+          "CERTIFICATION__prior:file:README.md": "7134a0cf6f175de4dffde0e369351c9a59f41a900a1210dcef26455aa5e24bbd",
+          "CERTIFICATION__prior:file:CENTRAL/WORKSPACE_POLICY.md": "dfec4f29e0e3e6bce274f24e721fe80e64de7109ef2095279896ad24d89dcbc1",
+          "CERTIFICATION__prior:file:CENTRAL/DISPATCH_CONTRACT.md": "43348d6ee1775798299c3597545e65b6ff8e71b26c998778ece6e508bc3d6a94"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [],
+        "skill": null,
+        "plan_version": 2,
+        "material_effects": {},
+        "material_text_identities": {},
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a12724-1835-7f93-8cf8-c365deae9ea5",
+          "turn_id": "01a128ae-facb-7763-a71a-46e6555d6fb7",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\11\\rollout-2026-10-11T02-47-19-01a12724-1835-7f93-8cf8-c365deae9ea5.jsonl",
+          "writer_ownership_certified": false,
+          "parent_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "agent_path": "/root/terminal_bridge_independent_review",
+          "unit_id": "CERTIFICATION",
+          "unit_scope_sha256": "f4aec9ba292eb2ca94747c3dfc0f77046a408e94954d19ed75f69577cce9e45c"
+        }
+      },
+      "ROADMAP": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "status": "PASS",
+            "job_governance_bytes_unchanged": true,
+            "migration": "Only current operational owner and recovery signposts added; all Job objectives/KPI/gates preserved"
+          }
+        },
+        "output_fingerprint": "a24af865d290cf77836be8cf4ff665ea207c1465d7c7485f021fc3dd557a07a1",
+        "consumed_inputs": {
+          "ROADMAP__prior": "b78a7042e718dfefb6c3f3569b7e776b5d821cf899f4dc437b1dc73bdc81bf52"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "CENTRAL/ROADMAP.md"
+        ],
+        "skill": null,
+        "plan_version": 2,
+        "material_effects": {
+          "CENTRAL/ROADMAP.md": "1331f80bff9f4c7ff7e4b203990b24d511d0103fcd26c343b0ee1d97584a6f1c"
+        },
+        "material_text_identities": {
+          "CENTRAL/ROADMAP.md": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "535ff306b38e8302b1922ee2c32e5939f0b564a4a6f90d3fb84b51b605c8dde9"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "turn_id": "01a1289c-4a0d-7141-9889-098e1ed84c22",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\11\\rollout-2026-10-11T02-08-26-01a106b4-ac34-7aa0-92ac-d4b9d4388910_01a12700-8105-7e23-a3af-87fae159c1e8.jsonl",
+          "writer_ownership_certified": false
+        },
+        "escalation_reason": "CONTINUING_WRITER_CONFIGURED_PROFILE"
       }
     },
     "executions": [
@@ -3504,6 +4418,25 @@
         "output_fingerprint": "4041e412dc2a8843e8cd2bd516291686530ecadce85df775a8e27c6ad3a216a9",
         "consumed_inputs": {
           "LEGACY__prior": "9d462c670bf7a8fcab3e191f575642191004e757b5e9c6281ffc76c94fd3e6a5"
+        }
+      },
+      {
+        "unit_id": "CERTIFICATION",
+        "plan_version": 2,
+        "output_fingerprint": "b78a7042e718dfefb6c3f3569b7e776b5d821cf899f4dc437b1dc73bdc81bf52",
+        "consumed_inputs": {
+          "CERTIFICATION__prior": "4041e412dc2a8843e8cd2bd516291686530ecadce85df775a8e27c6ad3a216a9",
+          "CERTIFICATION__prior:file:README.md": "7134a0cf6f175de4dffde0e369351c9a59f41a900a1210dcef26455aa5e24bbd",
+          "CERTIFICATION__prior:file:CENTRAL/WORKSPACE_POLICY.md": "dfec4f29e0e3e6bce274f24e721fe80e64de7109ef2095279896ad24d89dcbc1",
+          "CERTIFICATION__prior:file:CENTRAL/DISPATCH_CONTRACT.md": "43348d6ee1775798299c3597545e65b6ff8e71b26c998778ece6e508bc3d6a94"
+        }
+      },
+      {
+        "unit_id": "ROADMAP",
+        "plan_version": 2,
+        "output_fingerprint": "a24af865d290cf77836be8cf4ff665ea207c1465d7c7485f021fc3dd557a07a1",
+        "consumed_inputs": {
+          "ROADMAP__prior": "b78a7042e718dfefb6c3f3569b7e776b5d821cf899f4dc437b1dc73bdc81bf52"
         }
       }
     ],
@@ -3583,6 +4516,22 @@
       "shared_state": [
         "canonical:TW_Stock"
       ]
+    },
+    "TERMINAL_PATH_REVIEW": {
+      "mode": "CHILD",
+      "lineage": "GOV-WORKFLOW-V3-CONTINUOUS-20261011",
+      "domain": "governance_repair",
+      "handles": [
+        {
+          "handle": "01a12724-1835-7f93-8cf8-c365deae9ea5",
+          "lineage": "GOV-WORKFLOW-V3-CONTINUOUS-20261011",
+          "domain": "governance_repair",
+          "available": true,
+          "trustworthy": true,
+          "profile": "SOL_XHIGH"
+        }
+      ],
+      "shared_state": []
     }
   },
   "execution_waves": [
@@ -3603,7 +4552,10 @@
     ],
     [
       "TERMINAL"
+    ],
+    [
+      "TERMINAL_PATH_REVIEW"
     ]
   ],
-  "plan_sha256": "701ffedb5997234b9e2597a87de317cbf7db0e877d980d170483d6c579681cf1"
+  "plan_sha256": "a480c3ac9b0a22a3102780b5cc8a46b4c8251bbb4e4dc2fd4c314949b9faef36"
 }
