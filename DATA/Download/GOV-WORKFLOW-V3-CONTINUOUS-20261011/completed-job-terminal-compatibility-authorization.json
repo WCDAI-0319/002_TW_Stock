@@ -84,5 +84,23 @@
     "Affected receipt invalidation and actual retesting with original failure retained",
     "Independent hash-bound review",
     "Exact pushed-main governance CI PASS, matching COMPLETE ACK and transport retirement"
-  ]
+  ],
+  "consumption": {
+    "count": 1,
+    "original_authorization_blob": "12d4f5af4cf803ca0e801b0aa8effc467b50671f",
+    "expected_dispatch_head": "cd17ce7e424f0b205227c8347a13ff4262adce29",
+    "main_checkpoint": "6d261b13becdc89413ea50b3d0f31bb52d4a4b3b",
+    "changed_main_paths": [
+      "tools/validate_terminal_current_status.ps1",
+      "tests/test_job2_autonomy_contract.py"
+    ],
+    "source_before_git_blobs": {
+      "tools/validate_terminal_current_status.ps1": "867a3267a4c0f1102221307aa0e7773f5ef7ef75",
+      "tests/test_job2_autonomy_contract.py": "74dfe59f67cad815211225dfbefb7e55bc68366c"
+    },
+    "source_after_git_blobs": {
+      "tools/validate_terminal_current_status.ps1": "084e7fb3218866ea164dc1816b1e717174ecd83c",
+      "tests/test_job2_autonomy_contract.py": "52cfe5bd962e0622678f03e503660599d9e9566f"
+    }
+  }
 }
