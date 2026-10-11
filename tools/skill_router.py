@@ -1023,11 +1023,56 @@ def _verify_bootstrap_rebind(root, metadata, lock, rebound, rebind, git):
         raise RoutingError('bootstrap rebind changed original intent body')
 
 
+def _prepare_ci_dispatch_cache(root, metadata):
+    """Prepare only a missing control cache; receipt validators still own truth."""
+    if not metadata.get('bounded_repair_consumption_commit'):
+        return None
+    for key in ('input_blob','dispatch_lock_commit','dispatch_base_commit',
+                'bounded_repair_consumption_commit'):
+        if not re.fullmatch('[a-f0-9]{40}',metadata.get(key,'')):
+            raise RoutingError('task recovery exact consumed control binding missing: '+key)
+    cache='refs/remotes/origin/gpt-dispatch'; remote='refs/heads/gpt-dispatch'
+    symbolic=subprocess.run(['git','symbolic-ref','--quiet',cache],cwd=root,capture_output=True)
+    if symbolic.returncode!=1:
+        raise RoutingError('task recovery control cache is symbolic or unreadable')
+    exists=subprocess.run(['git','show-ref','--verify','--quiet',cache],cwd=root,capture_output=True)
+    if exists.returncode not in (0,1):
+        raise RoutingError('task recovery control cache read failed')
+    try:
+        def observe():
+            rows=subprocess.check_output(['git','ls-remote','origin',remote],cwd=root,
+                stderr=subprocess.PIPE).decode('utf8').splitlines()
+            if len(rows)!=1 or not re.fullmatch('[a-f0-9]{40}\t'+re.escape(remote),rows[0]):
+                raise RoutingError('task recovery exact remote control head unavailable')
+            return rows[0].split('\t')[0]
+        head=observe()
+        if exists.returncode==0:
+            cached=subprocess.check_output(['git','rev-parse','--verify',cache],cwd=root,
+                stderr=subprocess.PIPE).decode('utf8').strip()
+            if cached!=head:
+                raise RoutingError('task recovery existing control cache conflicts with remote')
+            return None
+        # Exact object fetch does not move a ref. Create only after the advertised
+        # head is unchanged, with native empty-old CAS so concurrent refs survive.
+        subprocess.run(['git','fetch','--no-tags','--depth=2','origin',head],cwd=root,
+            check=True,capture_output=True)
+        if observe()!=head:
+            raise RoutingError('task recovery remote control head changed')
+        subprocess.run(['git','update-ref',cache,head,'0'*40],cwd=root,
+            check=True,capture_output=True)
+        if observe()!=head:
+            raise RoutingError('task recovery remote control head changed after cache preparation')
+        return head
+    except subprocess.CalledProcessError as error:
+        raise RoutingError('task recovery native control cache preparation failed') from error
+
+
 def prepare_ci_recovery(root):
     """Materialize exact committed task receipts before selected Backup recovery.
 
     This is path preparation only. Selected Skills still own every validator;
-    no data, authority, release decision or Git ref is created here.
+    no data, authority or release decision is created here. A missing local remote
+    cache may be prepared for consumed receipts; existing refs are never replaced.
     """
     root=Path(root).resolve()
     sparse=subprocess.run(['git','config','--bool','core.sparseCheckout'],cwd=root,capture_output=True,text=True)
@@ -1061,6 +1106,7 @@ def prepare_ci_recovery(root):
         try:from tools import execution_planner as planner
         except ModuleNotFoundError:import execution_planner as planner
         _verify_checkpoint_authority(root,pointer)
+        _prepare_ci_dispatch_cache(root,metadata)
         # Recover declared read/check/Skill closure before any full effect or
         # domain validator. HEAD/index identities are verified by the planner.
         plan=planner.resolve_task_plan(root,package,metadata)
