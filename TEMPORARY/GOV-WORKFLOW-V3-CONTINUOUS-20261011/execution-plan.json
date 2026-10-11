@@ -4394,6 +4394,247 @@
           "writer_ownership_certified": false
         },
         "escalation_reason": "CONTINUING_WRITER_CONFIGURED_PROFILE"
+      },
+      "TERMINAL_PATH_REVIEW": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "status": "PASS",
+            "unresolved_findings": 0,
+            "findings": [],
+            "review_scope": "FINAL_TERMINAL_PATH_SOURCE_AND_RECEIPT_ROLE_REVIEW",
+            "source_semantic_review": "PASS_REUSED_STABLE14_PLUS_REVIEWED_ROADMAP_AND_HUMAN_REPORT",
+            "source_bindings": {
+              "AGENTS.md": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "47abf8d775a961c86e11d5127be94b425579683039f0f975f6eabe52c0d967ac"
+              },
+              "CENTRAL/AI_RUNTIME_LEVELS.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "d7fb064fee4025dc61ea7f9c0025b61e9342bcb81834924daa872f6dd2ba5b52"
+              },
+              "CENTRAL/DISPATCH_CONTRACT.md": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "43348d6ee1775798299c3597545e65b6ff8e71b26c998778ece6e508bc3d6a94"
+              },
+              "CENTRAL/SKILL_ROUTING_POLICY.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "93cb159154e0b1f840715eb846ecda2bd36dec674f0b395f012785afbe5faf64"
+              },
+              "CENTRAL/SPEC.md": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "2bfda23ca6b9535acf16a3b89ccacb5cb1401d65485dbe6dd35b9a97ebf44bcb"
+              },
+              "CENTRAL/WORKSPACE_POLICY.md": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "dfec4f29e0e3e6bce274f24e721fe80e64de7109ef2095279896ad24d89dcbc1"
+              },
+              "README.md": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "e26e40f549cb9eceaea1203852527103ecc1e5e575314ad1bb10f8923c75b75f"
+              },
+              "SKILLS/rule_audit/SKILL.md": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "d5e422119b9407c1ed5496c7dd29ff24ae591ae6798d450037a1e46b7249a36a"
+              },
+              "tests/test_governance_simplification.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "02f7e5166ee96f108d97ab7de5f77f68141041d5bd3be327abea1476c3890830"
+              },
+              "tests/test_runtime_levels.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "2ded43cab4afc825d1f6fd94b6191f0b559945a7bcdbb06718477f06f2bac3f7"
+              },
+              "tools/execution_planner.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "395c3a64f821b7864ae41e3a921be0f7ac1b55dc1097da5ed65b32561b384fed"
+              },
+              "tools/jev_checkpoints.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "80354d49fa68b329ec7376c1032da02d87a55936b0db7296526adb4b60ff2f8d"
+              },
+              "tools/runtime_levels.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "f381fbc0a45337ad639aaa970228229f705da5dbf01d19fd73b52c9e51ee8025"
+              },
+              "tools/work_unit_router.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "cffc6f30b49500343d04e528510d85162301ddacb2eb7fae5b332696395c2fce"
+              },
+              "CENTRAL/ROADMAP.md": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "535ff306b38e8302b1922ee2c32e5939f0b564a4a6f90d3fb84b51b605c8dde9"
+              },
+              "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "0fc18ac6dbaccd2254885cef63d5b9a8f815da8ef719496fec92851eae78717f"
+              }
+            },
+            "native_runtime": {
+              "model": "gpt-6.1-sol",
+              "reasoning": "xhigh",
+              "thread_id": "01a12724-1835-7f93-8cf8-c365deae9ea5",
+              "turn_id": "01a128b0-d3d0-7352-af9d-5c47ee6f4d58",
+              "source": "NATIVE_TURN_CONTEXT",
+              "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\11\\rollout-2026-10-11T02-47-19-01a12724-1835-7f93-8cf8-c365deae9ea5.jsonl",
+              "writer_ownership_certified": false,
+              "parent_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+              "agent_path": "/root/terminal_bridge_independent_review",
+              "depth": 1,
+              "unit_id": "TERMINAL_PATH_REVIEW",
+              "unit_scope_sha256": "b6de1343bda8edf255f0cab26a6a211ac5c19e74112dac717e7da0b560921543"
+            },
+            "reused_certification": {
+              "owner_path": "tools/.runtime/codex/GOV-WORKFLOW-V3-CONTINUOUS-20261011/independent-certification.json",
+              "observed_sha256": "c31db30010f4062f533022933e72c46aecadd154a85a04e536a167e84ea45864",
+              "stable_sources_rehashed_unchanged": 14,
+              "tests_repeated": false
+            },
+            "roadmap_formal_block": {
+              "count": 1,
+              "nonempty": true,
+              "unchanged": true,
+              "observed_sha256": "6f9681e5c4c4c1b31f9b60b950d286ecbd8c224a840badd2cb5a6e06ac99222c"
+            },
+            "human_report": {
+              "wording_repair": "RESOLVED_FULL_CHECKS_REQUIRED_NOT_CLAIMED_PASSED",
+              "jev": "CREDENTIALS_UNAVAILABLE_0_HTTP_NO_LIVE_PASS",
+              "original_v62": "42_ACCEPTED_3_PERMANENT_UNVERIFIED_9_PRESERVED_UNACCEPTED",
+              "remote_gates": "EXPLICITLY_REQUIRED_NOT_CLAIMED"
+            },
+            "packaging_observations": {
+              "role": "NONCURRENT_PREPUBLICATION_OBSERVATIONS_NOT_SOURCE_PINS",
+              "machine_full_suite_acceptance": false,
+              "machine_local_selected_checks": "PENDING_NOT_CLAIMED_UNTIL_ACTUAL_RECEIPTS",
+              "lifecycle_projection": "TASK_COMPLETE_PREPARATION_ONLY_NO_REMOTE_CLOSURE_CERTIFIED"
+            },
+            "future_gates_not_certified": [
+              "full selected suites",
+              "exact final-main governance CI",
+              "matching COMPLETE ACK",
+              "native transport retirement"
+            ],
+            "scientific_execution_count": 0,
+            "tracked_or_control_mutations": 0,
+            "new_writer_or_agent": false,
+            "actual_dependency_path": {
+              "status": "PASS",
+              "owner_path": "tools/.runtime/codex/GOV-WORKFLOW-V3-CONTINUOUS-20261011/actual-terminal-dependency-projection.json",
+              "observed_sha256": "37e341e536cc1bef72ed3f78632fa5dcd5f510a5f405b3a66b909e55bdbaaae6",
+              "diagnostic_fixture_commit": "557922cf653bffefabbff49c013d33089cab8d9e",
+              "canonical_package_traversed": false,
+              "paths_count": 268,
+              "selected_reader_code_unmodified": true,
+              "all_reviewed16_committed_fixture_pins_match": true,
+              "remote_publication": false,
+              "writer_ownership_claimed": false,
+              "qualification": "Actual COMPLETE caller uses unit read/validates and selected-check seeds, with no BLOCKED-only terminal_manifest option. Current machine JSON is not traversed; generic recursion over its observation metadata is not an active failure on this task."
+            },
+            "conditional_analysis_correction": {
+              "owner_path": "tools/.runtime/codex/GOV-WORKFLOW-V3-CONTINUOUS-20261011/final-terminal-review-conditional-preserved.json",
+              "observed_sha256": "f1b91cca03a5d543d7a77e5a0da52ac2f839ccdf06200912bf201ba08539d4c2",
+              "prior_classification": "LOCAL_REPAIR_CONDITIONAL_STATIC_ANALYSIS",
+              "current_classification": "RETRACTED_AS_CURRENT_EXECUTION_BLOCKER",
+              "reason": "Previous analysis inferred active reachability from generic recursion. Actual caller/seeds and the real unmodified dependency projection prove the package is not reached. No reader, source, authority or plan repair is needed or justified."
+            },
+            "source_binding_format": "TYPED_UTF8_LF_SHA256_CURRENT_STABLE_SOURCES_PLUS_ROADMAP_AND_HUMAN_REPORT",
+            "science_execution_count": 0
+          }
+        },
+        "output_fingerprint": "399d19d694e10ae5479d222a7a93f3eb7cbb4e14edaa81daa883e9dfc4e2e1a5",
+        "consumed_inputs": {
+          "TERMINAL_PATH_REVIEW__roadmap": "a24af865d290cf77836be8cf4ff665ea207c1465d7c7485f021fc3dd557a07a1",
+          "TERMINAL_PATH_REVIEW__roadmap:file:CENTRAL/ROADMAP.md": "1331f80bff9f4c7ff7e4b203990b24d511d0103fcd26c343b0ee1d97584a6f1c"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [],
+        "skill": "SKILLS/rule_audit/SKILL.md",
+        "plan_version": 3,
+        "material_effects": {},
+        "material_text_identities": {},
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a12724-1835-7f93-8cf8-c365deae9ea5",
+          "turn_id": "01a128b0-d3d0-7352-af9d-5c47ee6f4d58",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\11\\rollout-2026-10-11T02-47-19-01a12724-1835-7f93-8cf8-c365deae9ea5.jsonl",
+          "writer_ownership_certified": false,
+          "parent_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "agent_path": "/root/terminal_bridge_independent_review",
+          "unit_id": "TERMINAL_PATH_REVIEW",
+          "unit_scope_sha256": "b6de1343bda8edf255f0cab26a6a211ac5c19e74112dac717e7da0b560921543"
+        }
+      },
+      "TERMINAL": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "status": "LOCAL_TERMINAL_PACKAGE_READY",
+            "independent_current_source_review": "PASS",
+            "complete_dependency_projection": "PASS",
+            "scientific_replays": 0,
+            "historical_provenance": "UNVERIFIED_RETAINED",
+            "selected_full_checks": "PENDING_ACTUAL_RECEIPTS",
+            "exact_remote_ci_ack_retirement": "MANDATORY_FINALIZER_GATES_NOT_YET_CLAIMED"
+          }
+        },
+        "output_fingerprint": "541829971e461e2af4bfe65db076152a7933d9a4efdfd979ad6b2e83d4e0feee",
+        "consumed_inputs": {
+          "TERMINAL__prior": "a24af865d290cf77836be8cf4ff665ea207c1465d7c7485f021fc3dd557a07a1",
+          "TERMINAL__prior:file:CENTRAL/ROADMAP.md": "1331f80bff9f4c7ff7e4b203990b24d511d0103fcd26c343b0ee1d97584a6f1c"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.json",
+          "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md"
+        ],
+        "skill": null,
+        "plan_version": 3,
+        "material_effects": {
+          "CENTRAL/CURRENT_STATUS.md": "a12363a4321f47127cdc8f8de8e847589af905945288dc238c9431656f33a12e",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json": "684020ce4d2d552f92147cecbd49c6a64ff46b3b7c054984066501e278ff271c",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json": "287a70685c6106fa0bfd0fe89dc2cb565334bc086cc4e1b7d897f97086721342",
+          "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.json": "a36e7aff23c5da2ca817ed3476b00b5314de7fcf09fcb4b240e638c5e8412f1e",
+          "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md": "b86726bc487c86ebc2ac802718e4fb86feb4f0a14dee29b6d0a7593337949938"
+        },
+        "material_text_identities": {
+          "CENTRAL/CURRENT_STATUS.md": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "e44f0f072bd7ba98f6c7390339e55f027cd40783fc97c9977df40cf3499a5332"
+          },
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json": {
+            "hash_mode": "TASK_POINTER_V1",
+            "task_id": "GOV-WORKFLOW-V3-CONTINUOUS-20261011",
+            "sha256": "71dc04e49226f7b8b5c59f95b707911a3ba3a6369ff142142a5eca0ef501e7f4"
+          },
+          "CENTRAL/MAINLINE_AUTHORIZATION.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "7a68324f077a497daf37141ad396e1d8d23b0516998e3531f188ea976677d66d"
+          },
+          "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.json": {
+            "hash_mode": "TASK_MANIFEST_V1",
+            "task_id": "GOV-WORKFLOW-V3-CONTINUOUS-20261011",
+            "sha256": "1c4b174529f2f3cdef5c46a6f160042fe8804cf23f9e3a356b743b8761347162"
+          },
+          "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "0fc18ac6dbaccd2254885cef63d5b9a8f815da8ef719496fec92851eae78717f"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+          "turn_id": "01a1289c-4a0d-7141-9889-098e1ed84c22",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\11\\rollout-2026-10-11T02-08-26-01a106b4-ac34-7aa0-92ac-d4b9d4388910_01a12700-8105-7e23-a3af-87fae159c1e8.jsonl",
+          "writer_ownership_certified": false
+        },
+        "escalation_reason": "CONTINUING_WRITER_CONFIGURED_PROFILE"
       }
     },
     "executions": [
@@ -4437,6 +4678,24 @@
         "output_fingerprint": "a24af865d290cf77836be8cf4ff665ea207c1465d7c7485f021fc3dd557a07a1",
         "consumed_inputs": {
           "ROADMAP__prior": "b78a7042e718dfefb6c3f3569b7e776b5d821cf899f4dc437b1dc73bdc81bf52"
+        }
+      },
+      {
+        "unit_id": "TERMINAL_PATH_REVIEW",
+        "plan_version": 3,
+        "output_fingerprint": "399d19d694e10ae5479d222a7a93f3eb7cbb4e14edaa81daa883e9dfc4e2e1a5",
+        "consumed_inputs": {
+          "TERMINAL_PATH_REVIEW__roadmap": "a24af865d290cf77836be8cf4ff665ea207c1465d7c7485f021fc3dd557a07a1",
+          "TERMINAL_PATH_REVIEW__roadmap:file:CENTRAL/ROADMAP.md": "1331f80bff9f4c7ff7e4b203990b24d511d0103fcd26c343b0ee1d97584a6f1c"
+        }
+      },
+      {
+        "unit_id": "TERMINAL",
+        "plan_version": 3,
+        "output_fingerprint": "541829971e461e2af4bfe65db076152a7933d9a4efdfd979ad6b2e83d4e0feee",
+        "consumed_inputs": {
+          "TERMINAL__prior": "a24af865d290cf77836be8cf4ff665ea207c1465d7c7485f021fc3dd557a07a1",
+          "TERMINAL__prior:file:CENTRAL/ROADMAP.md": "1331f80bff9f4c7ff7e4b203990b24d511d0103fcd26c343b0ee1d97584a6f1c"
         }
       }
     ],
