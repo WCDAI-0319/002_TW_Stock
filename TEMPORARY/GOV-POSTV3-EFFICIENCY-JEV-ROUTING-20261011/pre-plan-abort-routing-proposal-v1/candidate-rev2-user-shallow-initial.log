@@ -1,0 +1,36 @@
+test_full_package_positive (tests.test_pre_plan_abort.PrePlanAbortTests.test_full_package_positive) ... ok
+test_actual_native_query_positive (tests.test_pre_plan_abort.PrePlanAbortTests.test_actual_native_query_positive) ... ok
+test_foreign_same_lock_decision_context_rejected (tests.test_pre_plan_abort.UserDecisionBindingTests.test_foreign_same_lock_decision_context_rejected) ... ok
+test_forged_coordinator_native_attestation_rejected (tests.test_pre_plan_abort.UserDecisionBindingTests.test_forged_coordinator_native_attestation_rejected) ... ok
+test_host_must_find_exact_native_user_raw_line (tests.test_pre_plan_abort.UserDecisionBindingTests.test_host_must_find_exact_native_user_raw_line) ... ok
+test_non_user_native_record_rejected (tests.test_pre_plan_abort.UserDecisionBindingTests.test_non_user_native_record_rejected) ... ok
+test_unrelated_generic_go_rejected (tests.test_pre_plan_abort.UserDecisionBindingTests.test_unrelated_generic_go_rejected) ... ok
+test_existing_depth_two_cache_recovers_exact_intermediate_parents (tests.test_pre_plan_abort.ShallowControlClosureTests.test_existing_depth_two_cache_recovers_exact_intermediate_parents) ... ERROR
+test_foreign_writer_recovered_head_rejected (tests.test_pre_plan_abort.ShallowControlClosureTests.test_foreign_writer_recovered_head_rejected) ... ok
+test_missing_cache_fetch_covers_four_post_consumption_transitions (tests.test_pre_plan_abort.ShallowControlClosureTests.test_missing_cache_fetch_covers_four_post_consumption_transitions) ... ok
+
+======================================================================
+ERROR: test_existing_depth_two_cache_recovers_exact_intermediate_parents (tests.test_pre_plan_abort.ShallowControlClosureTests.test_existing_depth_two_cache_recovers_exact_intermediate_parents)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\OPEN_AI\TW_Stock\tools\.runtime\codex\GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011\full-abort-proposal\tests\test_pre_plan_abort.py", line 484, in test_existing_depth_two_cache_recovers_exact_intermediate_parents
+    with self.assertRaises(subprocess.CalledProcessError):ep._verify_abort_live_control(root,self.facts())
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\OPEN_AI\TW_Stock\tools\.runtime\codex\GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011\full-abort-proposal\tools\execution_planner.py", line 6827, in _verify_abort_live_control
+    chain=list(reversed(_abort_chain(root,live,consumed)))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\OPEN_AI\TW_Stock\tools\.runtime\codex\GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011\full-abort-proposal\tools\execution_planner.py", line 6398, in _abort_chain
+    parents = _abort_parents(root, head)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\OPEN_AI\TW_Stock\tools\.runtime\codex\GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011\full-abort-proposal\tools\execution_planner.py", line 6389, in _abort_parents
+    return re.findall(r'^parent ([a-f0-9]{40})$', _git(root, 'cat-file', '-p', commit), re.M)
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\OPEN_AI\TW_Stock\tools\.runtime\codex\GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011\full-abort-proposal\tools\execution_planner.py", line 1239, in _git
+    if result.returncode: raise PlanError('native Git failed: ' + ' '.join(args))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools.execution_planner.PlanError: native Git failed: cat-file -p f522944f67f0294c8e53a0bbb99eeb2318e50a12
+
+----------------------------------------------------------------------
+Ran 10 tests in 69.614s
+
+FAILED (errors=1)

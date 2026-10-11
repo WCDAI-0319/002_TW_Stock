@@ -1,0 +1,37 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\unittest\__main__.py", line 18, in <module>
+    main(module=None)
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\unittest\main.py", line 104, in __init__
+    self.parseArgs(argv)
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\unittest\main.py", line 153, in parseArgs
+    self.createTests()
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\unittest\main.py", line 164, in createTests
+    self.test = self.testLoader.loadTestsFromNames(self.testNames,
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 207, in loadTestsFromNames
+    suites = [self.loadTestsFromName(name, module) for name in names]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\unittest\loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\OPEN_AI\TW_Stock\tools\.runtime\codex\GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011\full-abort-proposal\tests\test_pre_plan_abort.py", line 13, in <module>
+    from tools import execution_planner as ep, skill_router as sr, jev_checkpoints as jev
+  File "C:\Users\User\Desktop\OPEN_AI\TW_Stock\tools\.runtime\codex\GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011\full-abort-proposal\tools\execution_planner.py", line 23, in <module>
+    from tools import skill_router, work_unit_router, runtime_levels, jev_checkpoints
+  File "C:\Users\User\Desktop\OPEN_AI\TW_Stock\tools\.runtime\codex\GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011\full-abort-proposal\tools\work_unit_router.py", line 26, in <module>
+    _settings = routing_settings()
+                ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\OPEN_AI\TW_Stock\tools\.runtime\codex\GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011\full-abort-proposal\tools\runtime_levels.py", line 42, in routing_settings
+    verify(Path(root))
+  File "C:\Users\User\Desktop\OPEN_AI\TW_Stock\tools\.runtime\codex\GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011\full-abort-proposal\tools\workflow_policy_projection.py", line 57, in verify
+    root=Path(root);routing=json.loads((root/'CENTRAL/SKILL_ROUTING_POLICY.json').read_text(encoding='utf8'))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\.runtime\\codex\\GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011\\full-abort-proposal\\CENTRAL\\SKILL_ROUTING_POLICY.json'

@@ -1,0 +1,64 @@
+test_future_consumption_claim_rejected_before_writes (tests.test_pre_plan_abort.StagedAdmissionTests.test_future_consumption_claim_rejected_before_writes) ... ok
+test_installed_seed_public_cli_admits_before_other_owner_writes (tests.test_pre_plan_abort.StagedAdmissionTests.test_installed_seed_public_cli_admits_before_other_owner_writes) ... FAIL
+test_missing_or_foreign_native_caller_rejected (tests.test_pre_plan_abort.StagedAdmissionTests.test_missing_or_foreign_native_caller_rejected) ... ok
+test_postinstall_typed_payload_exact_checkpoint_positive (tests.test_pre_plan_abort.StagedAdmissionTests.test_postinstall_typed_payload_exact_checkpoint_positive) ... FAIL
+test_published_grant_head_drift_rejected_before_writes (tests.test_pre_plan_abort.StagedAdmissionTests.test_published_grant_head_drift_rejected_before_writes) ... ok
+test_seed_typed_candidate_cli_then_real_native_cas_publication (tests.test_pre_plan_abort.StagedAdmissionTests.test_seed_typed_candidate_cli_then_real_native_cas_publication) ... FAIL
+test_source_drift_after_admission_rejected_at_consumption (tests.test_pre_plan_abort.StagedAdmissionTests.test_source_drift_after_admission_rejected_at_consumption) ... ok
+test_unconsumed_seed_rejected_before_successor_writes (tests.test_pre_plan_abort.StagedAdmissionTests.test_unconsumed_seed_rejected_before_successor_writes) ... ok
+tearDownClass (tests.test_pre_plan_abort.StagedAdmissionTests) ... ERROR
+
+======================================================================
+ERROR: tearDownClass (tests.test_pre_plan_abort.StagedAdmissionTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\OPEN_AI\TW_Stock\tools\.runtime\codex\GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011\full-abort-proposal\tests\test_pre_plan_abort.py", line 540, in tearDownClass
+    def tearDownClass(cls):cls.h.close()
+                           ^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\OPEN_AI\TW_Stock\tools\.runtime\codex\GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011\full-abort-proposal\tests\test_pre_plan_abort.py", line 274, in close
+    def close(self): self.temp.cleanup()
+                     ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 629, in _rmtree_unsafe
+    onexc(os.rmdir, fullname, err)
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 627, in _rmtree_unsafe
+    os.rmdir(fullname)
+OSError: [WinError 145] �ؿ����O�Ū��C: 'C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\.runtime\\codex\\GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011\\full-abort-proposal\\test_runtime\\TEST_NOT_AUTHORITY_mm9sanvg\\tools\\.runtime\\codex\\abort-admission-abcrhf6h\\.git\\objects\\08'
+
+======================================================================
+FAIL: test_installed_seed_public_cli_admits_before_other_owner_writes (tests.test_pre_plan_abort.StagedAdmissionTests.test_installed_seed_public_cli_admits_before_other_owner_writes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\OPEN_AI\TW_Stock\tools\.runtime\codex\GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011\full-abort-proposal\tests\test_pre_plan_abort.py", line 571, in test_installed_seed_public_cli_admits_before_other_owner_writes
+    self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+AssertionError: 2 != 0 : {"status": "STOP", "reason": "[WinError 145] \u76ee\u9304\u4e0d\u662f\u7a7a\u7684\u3002: 'C:\\\\Users\\\\User\\\\Desktop\\\\OPEN_AI\\\\TW_Stock\\\\tools\\\\.runtime\\\\codex\\\\GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011\\\\full-abort-proposal\\\\test_runtime\\\\TEST_NOT_AUTHORITY_mm9sanvg\\\\tools\\\\.runtime\\\\codex\\\\abort-admission-abcrhf6h\\\\.git\\\\objects\\\\08'", "canonical_mutations_allowed": false}
+
+
+======================================================================
+FAIL: test_postinstall_typed_payload_exact_checkpoint_positive (tests.test_pre_plan_abort.StagedAdmissionTests.test_postinstall_typed_payload_exact_checkpoint_positive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\OPEN_AI\TW_Stock\tools\.runtime\codex\GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011\full-abort-proposal\tests\test_pre_plan_abort.py", line 587, in test_postinstall_typed_payload_exact_checkpoint_positive
+    self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+AssertionError: 2 != 0 : {"status": "STOP", "reason": "pre-plan abort admission requires clean exact installed two-file seed", "canonical_mutations_allowed": false}
+
+
+======================================================================
+FAIL: test_seed_typed_candidate_cli_then_real_native_cas_publication (tests.test_pre_plan_abort.StagedAdmissionTests.test_seed_typed_candidate_cli_then_real_native_cas_publication)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\OPEN_AI\TW_Stock\tools\.runtime\codex\GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011\full-abort-proposal\tests\test_pre_plan_abort.py", line 609, in test_seed_typed_candidate_cli_then_real_native_cas_publication
+    self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+AssertionError: 2 != 0 : {"status": "STOP", "reason": "Planner seed candidate source/current native control differs", "canonical_mutations_allowed": false}
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 21.443s
+
+FAILED (failures=3, errors=1)

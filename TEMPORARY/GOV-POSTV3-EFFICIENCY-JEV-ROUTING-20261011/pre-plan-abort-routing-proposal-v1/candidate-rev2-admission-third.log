@@ -1,0 +1,26 @@
+test_future_consumption_claim_rejected_before_writes (tests.test_pre_plan_abort.StagedAdmissionTests.test_future_consumption_claim_rejected_before_writes) ... ok
+test_installed_seed_public_cli_admits_before_other_owner_writes (tests.test_pre_plan_abort.StagedAdmissionTests.test_installed_seed_public_cli_admits_before_other_owner_writes) ... ok
+test_missing_or_foreign_native_caller_rejected (tests.test_pre_plan_abort.StagedAdmissionTests.test_missing_or_foreign_native_caller_rejected) ... ok
+test_postinstall_typed_payload_exact_checkpoint_positive (tests.test_pre_plan_abort.StagedAdmissionTests.test_postinstall_typed_payload_exact_checkpoint_positive) ... ok
+test_published_grant_head_drift_rejected_before_writes (tests.test_pre_plan_abort.StagedAdmissionTests.test_published_grant_head_drift_rejected_before_writes) ... ok
+test_seed_typed_candidate_cli_then_real_native_cas_publication (tests.test_pre_plan_abort.StagedAdmissionTests.test_seed_typed_candidate_cli_then_real_native_cas_publication) ... ERROR
+test_source_drift_after_admission_rejected_at_consumption (tests.test_pre_plan_abort.StagedAdmissionTests.test_source_drift_after_admission_rejected_at_consumption) ... ok
+test_unconsumed_seed_rejected_before_successor_writes (tests.test_pre_plan_abort.StagedAdmissionTests.test_unconsumed_seed_rejected_before_successor_writes) ... ok
+
+======================================================================
+ERROR: test_seed_typed_candidate_cli_then_real_native_cas_publication (tests.test_pre_plan_abort.StagedAdmissionTests.test_seed_typed_candidate_cli_then_real_native_cas_publication)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\OPEN_AI\TW_Stock\tools\.runtime\codex\GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011\full-abort-proposal\tests\test_pre_plan_abort.py", line 612, in test_seed_typed_candidate_cli_then_real_native_cas_publication
+    self.native_push(h.seed_consumed,old)
+  File "C:\Users\User\Desktop\OPEN_AI\TW_Stock\tools\.runtime\codex\GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011\full-abort-proposal\tests\test_pre_plan_abort.py", line 619, in native_push
+    return subprocess.run(['powershell','-NoProfile','-Command',script],check=True,capture_output=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['powershell', '-NoProfile', '-Command', ". 'C:\\Users\\User\\AppData\\Local\\Temp\\twstock-proposal-tests\\TEST_NOT_AUTHORITY_nycgc3f0\\tools\\exact_git_push.ps1';Invoke-ExactGitPush 'C:\\Users\\User\\AppData\\Local\\Temp\\twstock-proposal-tests\\TEST_NOT_AUTHORITY_nycgc3f0' 'bf15ff2962cece48486d10ce0dceff38f35e4c66' '23bdb0ef4a246bde7887e529ec84c70eb1e78390' 'refs/heads/gpt-dispatch'"]' returned non-zero exit status 1.
+
+----------------------------------------------------------------------
+Ran 8 tests in 30.677s
+
+FAILED (errors=1)

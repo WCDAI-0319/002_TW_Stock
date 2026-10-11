@@ -1,0 +1,30 @@
+{
+  "kind": "NONCANONICAL_COMBINED_PATCH_CHECK_NOT_MAIN_CI",
+  "tests_run": 95,
+  "failures": 0,
+  "errors": 22,
+  "source_sha256": {
+    ".github/workflows/governance.yml": "88b213250d30b6a57039144aad67c72fdbd08a50584772b6f24928fcca6887c1",
+    "tests/test_execution_planner.py": "12f393f2d0233b20de7a3a3605e301b7baf44f8bb484464d8bcf0a581564d501",
+    "tests/test_pre_plan_abort.py": "227092be056aa7906e3cf4cf61e72ed35f1178be049331984a05112ada752262",
+    "tools/execution_planner.py": "a78a9660fed3ff1290218a15c43c126375d1a743b17fab633c6ae5e52b1d3e06",
+    "tools/finalize_dispatch.ps1": "3b5d944f050f3337599e8bd0967e2a87045c8dd7135e7290fc81abb25032ec32",
+    "tools/jev_checkpoints.py": "abd667438d8c08066d2a1b0932e65280e72304fa7b13a4785aec6e6207765bfe",
+    "tools/skill_router.py": "acd74bb3e8cc9e53a3c0c2d000fbab19bc6ca8a07388f77800583b286c249a42",
+    "tools/validate_terminal_current_status.ps1": "3e52fa4e464fdcdf0b1ed1615042eff9e6bd92139ac63e40ec35378eb9af3e49"
+  },
+  "patch_sha256": "c7f3d251af591aace8ad6c84ae2625d8a5eef430b4860aa35f34623572a677e7",
+  "python_syntax_files": [
+    "tests/test_execution_planner.py",
+    "tests/test_pre_plan_abort.py",
+    "tools/execution_planner.py",
+    "tools/jev_checkpoints.py",
+    "tools/skill_router.py"
+  ],
+  "synthetic_authority_and_native_fixtures": true,
+  "canonical_source_applied": false,
+  "real_grant_consumed": false,
+  "formal_CI": null,
+  "ACK": null,
+  "retirement": null
+}

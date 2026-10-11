@@ -1,0 +1,65 @@
+{
+  "record_kind": "PROPOSAL_ONLY_STAGED_INSTALLATION_BOUNDARY",
+  "proposal_revision": 2,
+  "authority_granted": false,
+  "real_authority_present": false,
+  "baseline_full_installation_rejected": true,
+  "full_source_paths": [
+    ".github/workflows/governance.yml",
+    "CENTRAL/WORKSPACE_POLICY.md",
+    "tests/test_execution_planner.py",
+    "tests/test_pre_plan_abort.py",
+    "tools/execution_planner.py",
+    "tools/finalize_dispatch.ps1",
+    "tools/jev_checkpoints.py",
+    "tools/set_executor_status.ps1",
+    "tools/skill_router.py",
+    "tools/validate_terminal_current_status.ps1"
+  ],
+  "stages": [
+    {
+      "stage": 1,
+      "name": "EXACT_EXISTING_KIND_TWO_FILE_SEED_INSTALLATION",
+      "source_paths": [
+        "tools/execution_planner.py",
+        "tests/test_execution_planner.py"
+      ],
+      "authority": "Real coordinator USER_EXPLICIT_SAME_LOCK_PLANNER_BLOCKER_REPAIR grant, genuine original user decision, exact approved two-file patch before installation; no Grant exists yet.",
+      "limit": "Child test-Planner copy is baseline. Root must add its reviewed routing tests so the approved seed truly changes exactly two files."
+    },
+    {
+      "stage": 2,
+      "name": "TYPED_SEED_CONSUMPTION_AND_COORDINATOR_CAS",
+      "gate": "Installed seed CLI validate-bootstrap-consumption --repo <source-checkout> --facts <candidate-request>",
+      "publisher": "Coordinator prepares exact grant/state candidate, validates it, uses unchanged gpt_dispatch_write_scope and Invoke-ExactGitPush, then existing two-file durable predicate validates actual receipt.",
+      "limit": "Candidate validation is not durable consumption; source installer does not author a grant or hand-edit live state."
+    },
+    {
+      "stage": 3,
+      "name": "SUCCESSOR_PREINSTALL_ADMISSION",
+      "gate": "Installed seed CLI admit-pre-plan-abort --repo <clean-seed-checkout> --facts <request>",
+      "authority": "Distinct coordinator one-use count-zero successor binding the full ten-source patch, exact user records/context, native L4 review, packet and all after pins.",
+      "limit": "No future consumption/checkpoint claim; all non-seed owners are still baseline. No product/science execution or lock acquisition is admitted."
+    },
+    {
+      "stage": 4,
+      "name": "EXACT_SUCCESSOR_INSTALL_AND_NATIVE_CONSUMPTION",
+      "gate": "set_executor_status.ps1 -Action PRE_PLAN_ABORT_CONSUME -AbortRequestPath <request> -CheckpointSha <direct-seed-child> plus existing full exact identity arguments",
+      "authority": "Postinstallation prepare-abort-consumption checks the real caller locator/native model/effort/cwd, exact source/index pins, direct seed-parent delta, current unconsumed grant and original identity before existing helper CAS publishes count one.",
+      "limit": "Any drift, stale head, foreign caller or replay stops before publication."
+    },
+    {
+      "stage": 5,
+      "name": "HONEST_BLOCKED_FINALIZATION",
+      "gate": "Existing finalizer, full selected checks, actual exact-main CI, matching native BLOCKED ACK and exact pinned transport retirement.",
+      "limit": "Whole prior Job4.5 COMPLETE Git evidence and immutable 42/3UNVERIFIED/9 preservation survive; no fabricated plan or science execution."
+    }
+  ],
+  "hash_distinctions": [
+    "Base-to-seed exact two-file raw delta",
+    "Direct seed-to-final raw delta and changed paths",
+    "Full base-to-final ten-source raw delta"
+  ],
+  "standalone_child_patch_installable": false,
+  "root_combination_and_final_review_required": true
+}

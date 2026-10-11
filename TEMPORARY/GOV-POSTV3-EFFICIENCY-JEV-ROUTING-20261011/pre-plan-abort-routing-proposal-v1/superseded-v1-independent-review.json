@@ -1,0 +1,126 @@
+{
+  "record_kind": "CANDIDATE_INDEPENDENT_REVIEW_NOT_GRANT",
+  "kind": "INDEPENDENT_PRE_PLAN_ABORT_CANDIDATE_REVIEW",
+  "patch_sha256": "c7f3d251af591aace8ad6c84ae2625d8a5eef430b4860aa35f34623572a677e7",
+  "result": "NG",
+  "unresolved_findings": 2,
+  "read_only": true,
+  "material_effect": false,
+  "scope": "Eight-path ignored candidate proposal only. This is not coordinator authorization, main CI, ACK or retirement.",
+  "native_runtime": {
+    "model": "gpt-6.1-sol",
+    "reasoning": "xhigh",
+    "thread_id": "01a12b92-54a0-7de1-aa3c-dbf27262724a",
+    "turn_id": "01a12b92-5590-7702-b9be-96e06fc8858a",
+    "source": "NATIVE_TURN_CONTEXT",
+    "writer_ownership_certified": false,
+    "parent_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+    "agent_path": "/root/abort_routing_independent_review",
+    "depth": 1
+  },
+  "source_bindings": {
+    ".github/workflows/governance.yml": {
+      "git_blob": "6520b88dc65dc30013f61b82e7261e1a8f04d053",
+      "sha256": "88b213250d30b6a57039144aad67c72fdbd08a50584772b6f24928fcca6887c1",
+      "hash_mode": "UTF8_LF",
+      "physical_after_blob_matches_patch": true
+    },
+    "tests/test_execution_planner.py": {
+      "git_blob": "5404a6b71da592750b2e24aa34d0fdfef4a5f0f3",
+      "sha256": "12f393f2d0233b20de7a3a3605e301b7baf44f8bb484464d8bcf0a581564d501",
+      "hash_mode": "UTF8_LF",
+      "physical_after_blob_matches_patch": true
+    },
+    "tools/execution_planner.py": {
+      "git_blob": "90dc084b539f6c1b2e8d546e9aa8a17a4c1881a5",
+      "sha256": "a78a9660fed3ff1290218a15c43c126375d1a743b17fab633c6ae5e52b1d3e06",
+      "hash_mode": "UTF8_LF",
+      "physical_after_blob_matches_patch": true
+    },
+    "tools/finalize_dispatch.ps1": {
+      "git_blob": "2f8d809a1b91a297d569720b1a3bf9ee4c9b11bd",
+      "sha256": "3b5d944f050f3337599e8bd0967e2a87045c8dd7135e7290fc81abb25032ec32",
+      "hash_mode": "UTF8_LF",
+      "physical_after_blob_matches_patch": true
+    },
+    "tools/jev_checkpoints.py": {
+      "git_blob": "cead0123044c2e0f13da68d0dadf98ec532ec7f9",
+      "sha256": "abd667438d8c08066d2a1b0932e65280e72304fa7b13a4785aec6e6207765bfe",
+      "hash_mode": "UTF8_LF",
+      "physical_after_blob_matches_patch": true
+    },
+    "tools/skill_router.py": {
+      "git_blob": "7bcd9182771ee6e36a035bb45a2e09e8501949a1",
+      "sha256": "acd74bb3e8cc9e53a3c0c2d000fbab19bc6ca8a07388f77800583b286c249a42",
+      "hash_mode": "UTF8_LF",
+      "physical_after_blob_matches_patch": true
+    },
+    "tools/validate_terminal_current_status.ps1": {
+      "git_blob": "caede85d1f89e04899a7537159a3ab65087106ca",
+      "sha256": "3e52fa4e464fdcdf0b1ed1615042eff9e6bd92139ac63e40ec35378eb9af3e49",
+      "hash_mode": "UTF8_LF",
+      "physical_after_blob_matches_patch": true
+    },
+    "tests/test_pre_plan_abort.py": {
+      "git_blob": "e3035e6dd827e40d8daa010b88c4848d3afa84b0",
+      "sha256": "227092be056aa7906e3cf4cf61e72ed35f1178be049331984a05112ada752262",
+      "hash_mode": "UTF8_LF",
+      "physical_after_blob_matches_patch": true
+    }
+  },
+  "binding": {
+    "task_id": "GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011",
+    "input_blob": "599f84397a06178330440d0f5dfc7b4f1d687dfe",
+    "dispatch_base_commit": "b21b8c5e847c05daa34a9cee89b012403cdf8526",
+    "dispatch_lock_commit": "44584fc89e573beae5c1fe2dddb6c799651858e6",
+    "executor_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+    "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+    "target_repo": "WCDAI-0319/002_TW_Stock",
+    "mainline_job": "JOB4_5"
+  },
+  "findings": [
+    {
+      "id": "R1",
+      "priority": "P1",
+      "classification": "EXECUTION_BLOCKER",
+      "path": "tools/execution_planner.py",
+      "line": 6657,
+      "title": "Rejects actual native ACK side effects",
+      "detail": "_verify_abort_live_control accepts exactly the two control files. Native ack_dispatch.ps1 also deletes declared ingress and stages TEMPORARY/MANIFEST.csv when present. Both exist for this original task. Synthetic ACK history omits both, so reported post-ACK positives do not cover real native ACK. Exact post-ACK and retired verification fail for the authorized task.",
+      "required_resolution": "Hash-bound exact declared ingress deletion and native manifest transition, no other path exception; native ACK and post-ACK retirement integration negatives."
+    },
+    {
+      "id": "R2",
+      "priority": "P1",
+      "classification": "WORKSPACE_POLICY_CONFLICT",
+      "path": "tools/finalize_dispatch.ps1",
+      "line": 253,
+      "title": "Leaves consumed user-evidence transport live",
+      "detail": "abort retirement pin inventory omits grant.user_evidence.path although the authority verifier consumes it as DATA/Download task ingress. Existing ACK removes only original input.ingress. The new user-evidence path remains a live transport copy after retirement. The verifier retire_bindings also omits it.",
+      "required_resolution": "Bind exact user evidence path/blob into finalizer retirement and post-ACK retirement verifier; reject omitted or drifted user evidence."
+    }
+  ],
+  "test_evidence": {
+    "combined_suite": "PENDING_ROOT_FINAL_RECEIPT",
+    "synthetic_tests_not_runtime_or_authority": "true",
+    "required_assertions_source_inspected": [
+      "L3_parent_L4_read_only_child",
+      "protected_low_floor_rejection",
+      "fake_native_identity",
+      "duplicate_writer",
+      "review_patch_drift",
+      "full_no_plan_abort",
+      "ACK_and_retirement_currently_incomplete"
+    ]
+  },
+  "preservation": {
+    "accepted_science": 42,
+    "historical_unverified": 3,
+    "unaccepted_outputs": 9,
+    "Job5_6_science_2026": "CLOSED"
+  },
+  "formal_grant_consumed": false,
+  "main_ci": null,
+  "ACK": null,
+  "retirement": null
+}

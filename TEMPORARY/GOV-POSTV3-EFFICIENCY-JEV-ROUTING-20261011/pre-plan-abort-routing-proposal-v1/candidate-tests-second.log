@@ -1,0 +1,28 @@
+setUpClass (tests.test_pre_plan_abort.PrePlanAbortTests) ... ERROR
+C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\tempfile.py:940: ResourceWarning: Implicitly cleaning up <TemporaryDirectory 'C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\.runtime\\codex\\GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011\\full-abort-proposal\\test_runtime\\TEST_NOT_AUTHORITY_1d2gocjn'>
+  _warnings.warn(warn_message, ResourceWarning)
+
+======================================================================
+ERROR: setUpClass (tests.test_pre_plan_abort.PrePlanAbortTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\User\Desktop\OPEN_AI\TW_Stock\tools\.runtime\codex\GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011\full-abort-proposal\tests\test_pre_plan_abort.py", line 206, in setUpClass
+    def setUpClass(cls): cls.h=AbortHistory()
+                               ^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\OPEN_AI\TW_Stock\tools\.runtime\codex\GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011\full-abort-proposal\tests\test_pre_plan_abort.py", line 93, in __init__
+    'sha256':hashlib.sha256(self.object(self.attachment,packet_root+p)).hexdigest()}
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\Desktop\OPEN_AI\TW_Stock\tools\.runtime\codex\GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011\full-abort-proposal\tests\test_pre_plan_abort.py", line 189, in object
+    return subprocess.check_output(['git','show',c+':'+p],cwd=self.root,stderr=subprocess.PIPE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', '2a0a8ebb0f72b4841ecb2997ca2eb30a5fef0590:TEMPORARY/TEST-PREPLAN-ABORT/pre-plan-abort-routing-proposal-v1/proposal.json']' returned non-zero exit status 128.
+
+----------------------------------------------------------------------
+Ran 0 tests in 2.063s
+
+FAILED (errors=1)
