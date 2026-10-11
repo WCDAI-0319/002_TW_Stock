@@ -2,10 +2,12 @@
 import copy
 import hashlib
 import json
+import sqlite3
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from contextlib import closing
 from unittest.mock import patch
 
 from tools import execution_planner as planner, job_controller, skill_router
@@ -16,6 +18,31 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class GovernanceSimplificationTests(unittest.TestCase):
+    def test_indexed_native_receipt_retains_selected_actor_and_runtime_floor(self):
+        from tools import runtime_levels
+        thread='12345678-1234-1234-1234-123456789abc'
+        with tempfile.TemporaryDirectory() as temporary:
+            home=Path(temporary)/'sessions'; home.mkdir()
+            journal=home/('rollout-'+thread+'_current.jsonl')
+            journal.write_text('\n'.join(json.dumps(r) for r in [
+                {'type':'session_meta','payload':{'id':thread}},
+                {'type':'turn_context','payload':{'cwd':str(ROOT),'model':'gpt-6.1-sol',
+                    'effort':'xhigh','turn_id':'current'}}])+'\n',encoding='utf8')
+            with closing(sqlite3.connect(Path(temporary)/'state_5.sqlite')) as db:
+                with db:
+                    db.execute('CREATE TABLE threads (id TEXT, rollout_path TEXT)')
+                    db.execute('INSERT INTO threads VALUES (?, ?)',(thread,str(journal)))
+            native=runtime_levels.native_runtime(thread,ROOT,home)
+            self.assertEqual('PASS',runtime_levels.check_runtime('LEVEL_4',native,ROOT)['status'])
+            decision={'routing_mode':'CHILD','continuing_owner':False,'reused_agent_or_thread':True,
+                      'reuse_handle_or_baton_pointer':thread}
+            planner.verify_routed_activation(decision,native,'original-parent')
+            with self.assertRaises(planner.PlanError):
+                planner.verify_routed_activation(decision,{**native,'thread_id':'foreign'},'original-parent')
+            self.assertEqual('MISS_MODEL',runtime_levels.check_runtime('LEVEL_4',
+                {**native,'model':'gpt-6-luna','reasoning':'low'},ROOT)['status'])
+            self.assertFalse(native['writer_ownership_certified'])
+
     def test_terminal_sync_clears_only_this_task_and_preserves_job(self):
         authority = {'active_task_id': 'T', 'mainline_job': 'JOB4', 'uses_2026_outcomes': False}
         pointer = {'task_id': 'T', 'mainline_job': 'JOB4', 'job_status': 'ACTIVE'}

@@ -10,6 +10,14 @@ Every cross-job transition requires a coordinator/review package and explicit us
 
 Roadmap Job, execution task, and user gate are distinct: the six Jobs are mainline units, tasks are traceable bounded work inside the composed SPEC/ROADMAP/authorization/active-pointer envelope, and only a cross-Job transition or a decision reserved outside that Contract is a normal user gate. A completed Job may receive a bounded evidence-only drill-down; it cannot alter a frozen conclusion, current authority, or Roadmap progression without an explicit user-authorized revision/reopen.
 
+Operational recovery follows README -> CURRENT_STATUS -> the exact active
+gpt-dispatch control pair -> necessary authority pointers. WORKSPACE_POLICY owns
+workflow and invocation; DISPATCH_CONTRACT owns transaction construction;
+SKILLS/execution-planner/SKILL.md owns the acquired task's single plan, bounded
+execution and selected receipts. Archived research is preserved evidence, not
+new execution authority. Terminal CI/ACK/retirement closes the task without
+granting a next Job or certifying any unresolved historical provenance.
+
 ## Job 0 - Planning / Reboot Intake
 
 Purpose: understand Run One, recover validated contracts, audit data, audit skills, propose Run Two architecture, establish job contracts, expose decisions/blockers, and do no model optimization.

@@ -58,6 +58,8 @@ unless a task explicitly requires a cited legacy artifact.
 - Before the lock is acquired, preflight is read-only. A `STOP` result is reported, never repaired by the executor. Once locked, ordinary checks and task-owned changes continue until a genuine terminal publish.
 - Unit/Milestone/Terminal validation, lawful dynamic children, bounded same-lock repair, optional advisory review and retention rules are owned by `CENTRAL/WORKSPACE_POLICY.md`; Planner and selected Skills supply the procedure. Terminal Task status is synchronized before exact CI/ACK; Job completion and transition remain separate gates.
 - `tools/.runtime/codex/` is an ignored runtime-copy location retained for executor internals, not a watcher service.
+- After acquisition, `SKILLS/execution-planner/SKILL.md` owns the single published task plan, bounded units and validation receipts. Resume that ledger; completed research is cold evidence and is not replayed to recover activity.
+- Runtime proof uses the native thread index and its current journal, with strict identity and checkout checks. Historical matching filenames, queue delivery and profile labels do not establish a live executor or writer ownership.
 
 ## Bootstrap State
 

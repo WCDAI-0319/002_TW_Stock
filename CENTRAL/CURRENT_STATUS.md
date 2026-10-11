@@ -1,25 +1,17 @@
 # Current Status
 
-Task: JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008
+Task: GOV-WORKFLOW-V3-CONTINUOUS-20261011
 Task Status: COMPLETE
 Job: JOB4_5
 Job Complete: true
-Administrative Disposition: ADMINISTRATIVE_CLOSED_WITH_UNVERIFIED_HISTORICAL_PROVENANCE
-Scientific Acceptance: SCIENCE_ACCEPTED 42/42
-Historical Provenance: UNVERIFIED (exact three pinned historical bindings; full reproducibility not certified)
+terminal_status_sync_token: GOVV3CONT1
 
-Frozen V62 research scope42/42 accepted DONE:38 immutable historical units plus the4 authorized completion units. Exact evidence: RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008.json and RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008.md. Scientific acceptance and scope closure are local terminal truth; exact-main CI, matching COMPLETE ACK and transport retirement remain the existing finalizer's required remote gates.
+Governance V3 operational migration and local terminal package: RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.json, RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md. Native runtime recovery, single Planner ledger, actual routing/retry regressions and workflow/Roadmap signposts are retained. Exact-main CI, matching COMPLETE ACK and native retirement are enforced through the existing finalizer and require actual remote verification.
 
-No baseline/model adoption, new Candidate, R6/R7, Job5/6, Freeze, production or2026 access. V5 and original source/PIT/accounting semantics remain unchanged. Job5 is a separate user gate.
+Job4.5 V62 science remains SCIENCE_ACCEPTED42/42. Prior limited administrative closure was durably verified on main ee184fef7d3bc20341e39f8c77a914baaf575987, governance CI38091368068 SUCCESS, ACK92c1c1cb8639a0af6bb9bbea1b5f3718f494ff72 and transport retirement a3b819f87b44d7ce637c958cad5f010e4cc7606f. Exact cold evidence: RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008.json. Its Engine42edb062, Candidatefb22496f and Closure7ac7c92b remain HISTORICAL_PROVENANCE_UNVERIFIED; full historical reproducibility is not certified. Nine paused outputs remain unaccepted. Old failed CI stays FAILED.
 
-Prior JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005 remains immutable BLOCKED at USER_PAUSE_PLAN_V62 with its original38 DONE/4 pending package. The later completion task reconciles the aggregate; it does not rewrite that historical terminal. Nine external paused outputs are preserved/unaccepted; current outputs came from fresh governed execution.
+Jev actual result: CREDENTIALS_UNAVAILABLE;0 HTTP requests/0 successful responses; optional deterministic guarded fallback. No science replay, new Candidate/adoption, model/baseline/source/PIT/accounting change or sealed2026 access occurred.
 
 ## Next Gate
 
-terminal_status_sync_token: JOB45V62FIN1
-
-Verify the limited administrative procedure through new exact-main governance CI, matching procedural COMPLETE ACK and native/exact consumed-transport retirement. Original run38062957850 remains FAILED; its result and the three original UNVERIFIED proofs are immutable. Governance V3 follows legal closure; Job5 remains a separate user decision.
-
-Current limited-procedure source recovery: exact final preparation ae8b2e8dad94387c609bb8b875f6026e0558054a / governance CI38086521547 FAILED on missing local origin/gpt-dispatch in a fresh shallow checkout. Same-Bridge two-source technical successor baa8db4a183dabbc0885f323c50a9e908f30d677 preserves the original consumption/count1 and all historical UNVERIFIED limits; new exact-main CI/ACK/retirement remain pending.
-
-Current limited-procedure bounded recovery: main 07b5fbceb4b3ba31be89a31bdb81df72977454f3 / exact governance CI38088129046 FAILED on the downstream missing dispatch cache. Second and final same-cause two-source successor 94e68f5dfdfbac6e7d156799cc8b1a0e6753fe30 preserves first checkpoint baa8db4a183dabbc0885f323c50a9e908f30d677, original consumption/count1, all science/plan/retry and three historical UNVERIFIED limits. New exact-main CI/ACK/retirement remain pending.
+GOVV3CONT1: explicit separate user Job5 decision. Job5/6 research, Freeze, production and2026 remain closed.

@@ -40,6 +40,10 @@ configuration contract: fresh native model/effort mismatch is MISS_MODEL before
 RUNNING with zero retry consumption. Recheck every entry. Correct native runtime
 clears mismatch; route labels never prove availability or writer ownership.
 Execution Planner/runtime library own per-unit routing and recommendation HOW.
+Native runtime recovery uses the read-only native thread index to select its
+current journal, including continuation pages. An available index with a missing,
+ambiguous, foreign or malformed binding fails closed; it cannot fall back to a
+stale filename. Only hosts without that index may use a unique legacy journal.
 The acquired model is the task's configured parent/ceiling, not a forced child
 profile. Mechanical metadata uses LEVEL_1; fixed replay LEVEL_2; bounded semantic
 research LEVEL_3; architecture, governance meaning and terminal integration

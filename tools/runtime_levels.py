@@ -1,6 +1,7 @@
 """Resolve stable capability levels; native runtime evidence grants no writer authority."""
 from __future__ import annotations
-import argparse,hashlib,json,os
+import argparse,hashlib,json,os,sqlite3
+from contextlib import closing
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -57,35 +58,67 @@ def manual_runtime_authorized(profile,task_id,work_unit_id,authorization,root=RO
         and authorization.get('authority')=='EXPLICIT_USER_COMMAND')
 
 
+def _native_journal(thread_id, home):
+    """Prefer the native index, which also owns paginated journal selection."""
+    database=home.parent/'state_5.sqlite'
+    if database.exists():
+        try:
+            with closing(sqlite3.connect(database.resolve().as_uri()+'?mode=ro',uri=True)) as db:
+                rows=db.execute('SELECT rollout_path FROM threads WHERE id=?',(thread_id,)).fetchall()
+        except sqlite3.Error as exc:
+            raise ValueError('native runtime index unreadable') from exc
+        if len(rows)!=1 or not isinstance(rows[0][0],str) or not rows[0][0]:
+            raise ValueError('native runtime index identity unavailable or ambiguous')
+        value=rows[0][0]
+        if os.name=='nt' and value.startswith('\\\\?\\'):
+            value=('\\\\'+value[8:]) if value.startswith('\\\\?\\UNC\\') else value[4:]
+        path=Path(value)
+        if not path.is_absolute(): raise ValueError('native runtime index path must be absolute')
+        path=path.resolve()
+        if not path.is_relative_to(home.resolve()) or not path.is_file() or path.suffix!='.jsonl':
+            raise ValueError('native runtime indexed journal outside sessions or unavailable')
+        return path
+    paths=list(home.rglob('*'+thread_id+'.jsonl'))
+    if len(paths)!=1: raise ValueError('native runtime journal unavailable or ambiguous')
+    return paths[0]
+
+
+def _latest_native_turn(lines):
+    latest=None
+    for line in lines:
+        # Interpret metadata only, never content messages as execution evidence.
+        if b'"turn_context"' not in line: continue
+        try: record=json.loads(line)
+        except ValueError as exc:
+            raise ValueError('native runtime turn metadata malformed') from exc
+        if record.get('type')=='turn_context': latest=record.get('payload')
+    return latest
+
+
 def native_runtime(thread_id,repo,session_home=None):
     """Read native journal metadata only. Never accept caller JSON as runtime proof."""
     if not thread_id or any(c not in '0123456789abcdef-' for c in thread_id): raise ValueError('runtime thread identity missing')
     home=Path(session_home) if session_home else Path.home()/'.codex/sessions'
-    paths=list(home.rglob('*'+thread_id+'.jsonl'))
-    if len(paths)!=1: raise ValueError('native runtime journal unavailable or ambiguous')
-    path=paths[0]
+    path=_native_journal(thread_id,home)
     with path.open('rb') as stream:
-        first=json.loads(stream.readline());stream.seek(0,2);size=stream.tell();stream.seek(max(0,size-4*1024*1024));raw=stream.read()
-    if first.get('type')!='session_meta' or first['payload'].get('id')!=thread_id:
+        first=json.loads(stream.readline());stream.seek(0,2);size=stream.tell()
+        offset=max(0,size-4*1024*1024)
+        stream.seek(offset)
+        if offset:
+            stream.seek(offset-1)
+            if stream.read(1)!=b'\n': stream.readline()
+        raw=stream.read()
+    if not isinstance(first,dict) or first.get('type')!='session_meta' or first.get('payload',{}).get('id')!=thread_id:
         raise ValueError('native runtime session identity mismatch')
-    latest=None
-    for line in raw.splitlines():
-        # Skip content messages entirely; only metadata is interpreted.
-        if b'"turn_context"' not in line: continue
-        try:record=json.loads(line)
-        except ValueError:continue
-        if record.get('type')=='turn_context':latest=record['payload']
+    latest=_latest_native_turn(raw.splitlines())
     if latest is None:
         # A one-turn child may emit more than the tail window. Stream metadata
         # from the native journal rather than mistaking a large result for a
         # missing runtime; content is never interpreted as execution evidence.
         with path.open('rb') as stream:
-            for line in stream:
-                if b'"turn_context"' not in line: continue
-                try: record=json.loads(line)
-                except ValueError: continue
-                if record.get('type')=='turn_context': latest=record['payload']
-    if not latest or Path(latest.get('cwd','')).resolve()!=Path(repo).resolve():
+            latest=_latest_native_turn(stream)
+    if (not isinstance(latest,dict) or any(not isinstance(latest.get(k),str) or not latest[k]
+            for k in ('cwd','turn_id','model','effort')) or Path(latest['cwd']).resolve()!=Path(repo).resolve()):
         raise ValueError('fresh native runtime cwd/turn metadata unavailable')
     return {'model':latest.get('model'),'reasoning':latest.get('effort'),
             'thread_id':thread_id,'turn_id':latest.get('turn_id'),'source':'NATIVE_TURN_CONTEXT',

@@ -84,6 +84,9 @@ runtime, readiness and write-scope tools retain their machine enforcement roles.
     expected remote head. Reread the final remote pair and attachment as Git
     objects; verify final input blob, pair fields, parent/base and declared ingress
     identities. Verify no undeclared attachment or forbidden owner delta.
+    The executor and supervisor must not concurrently fetch/pull or update refs
+    in the same checkout. A read-only supervisor observes remote heads without
+    changing shared FETCH_HEAD; coordination does not alter preflight STOP rules.
 11. Repeat the existing readiness/construction checks against the intended
     execution checkout and exact published objects before executor handoff. If
     main, runtime, checkout or control identity moved, hold handoff and rebuild a
@@ -128,6 +131,10 @@ units/scopes before execution and cannot widen hard boundaries, acceptance or
 reserved decisions. Selected whole-task LEVEL/native executor identity remains a
 pre-lock configuration contract; per-unit recommendations are generated later.
 An unaccepted Planner migration does not activate its own execution semantics.
+After a matching terminal ACK, retire transport through the existing native
+procedure. The terminal manifest becomes the single plan owner; Git retains
+the input, original lock, plan publications and consumed authorization evidence.
+Archived receipts remain historical evidence, never successor authority.
 
 ## Reserved decision receipts
 
