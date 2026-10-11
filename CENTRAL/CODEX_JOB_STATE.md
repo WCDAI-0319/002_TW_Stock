@@ -4,7 +4,7 @@ task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: b21b8c5e847c05daa34a9cee89b012403cdf8526
-dispatch_parent_commit: 2886bb907a33b5ece15c436a588aa6cebdcd0793
+dispatch_parent_commit: 991c0d10ac3fb97a1df0ef5ed209fa24252f1d71
 mainline_job: JOB4_5
 reopen_job: JOB4_5
 reopen_from_job: JOB4_5
@@ -26,4 +26,4 @@ executor_thread_id: 01a106b4-ac34-7aa0-92ac-d4b9d4388910
 execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
 read_paths: README.md, CENTRAL/CURRENT_STATUS.md, CENTRAL/ROADMAP.md, CENTRAL/DISPATCH_CONTRACT.md, CENTRAL/MAINLINE_AUTHORIZATION.json, CENTRAL/ACTIVE_JOB_CONTRACT.json, CENTRAL/AI_RUNTIME_LEVELS.json, CENTRAL/SKILL_ROUTING_POLICY.json, .github/workflows/governance.yml, RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.json
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 3400a129170ceb7a2880673691a4783225f07ab0
+input_hash_or_blob: 599f84397a06178330440d0f5dfc7b4f1d687dfe
