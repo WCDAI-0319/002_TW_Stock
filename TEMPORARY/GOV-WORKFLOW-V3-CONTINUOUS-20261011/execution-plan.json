@@ -125,7 +125,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 7,
+  "version": 8,
   "amendments": [
     {
       "version": 2,
@@ -190,6 +190,16 @@
       "parent_plan_sha256": "d84130cdbd2edf18a8da087d8b7bae9fd6041e6be32827249f1d3cac34c95639",
       "kind": "SELECTIVE_INVALIDATION",
       "reason": "Actual native finalizer requires one sealed complete review18. Refresh terminal descriptor and exact plan pointer using the genuine reused independent child result; preserve old review16, exact two-file review, source pins, scientific state, retry journal and all selected PASS receipts.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "TERMINAL"
+    },
+    {
+      "version": 8,
+      "parent_plan_sha256": "165bd4f8edf4fceeeadbe24db5cb167cdc1d549cbc882fbd02e4c6d3ec3f866f",
+      "kind": "SELECTIVE_INVALIDATION",
+      "reason": "Native finalizer handoff requires existing task_changed_paths and pre-staged task-owned source; record exactly the14 actual paths proved by original scope and consumed two-file grant, no unknown path, validator change or scope widening.",
       "invalidated": [],
       "invalidated_checks": [],
       "added": [],
@@ -5282,12 +5292,12 @@
           "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md"
         ],
         "skill": null,
-        "plan_version": 7,
+        "plan_version": 8,
         "material_effects": {
           "CENTRAL/CURRENT_STATUS.md": "a12363a4321f47127cdc8f8de8e847589af905945288dc238c9431656f33a12e",
-          "CENTRAL/ACTIVE_JOB_CONTRACT.json": "2e8277ad2a5928ef10fd713fb97ee48546f286cd91d8b83cbcab913729321af9",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json": "b9dce26293ddd3fb20a953e1777871cda82ee7973776011ef04beb2ea76d21f7",
           "CENTRAL/MAINLINE_AUTHORIZATION.json": "287a70685c6106fa0bfd0fe89dc2cb565334bc086cc4e1b7d897f97086721342",
-          "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.json": "d450d57d0528b56c1c0dd8161fd0032e843ec786adb4642f4f09e4c64895e798",
+          "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.json": "fbbd602851b5145f51039a8cfdb9df7fd3ddc2a96fffcaa125f70635c52f75e2",
           "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md": "b86726bc487c86ebc2ac802718e4fb86feb4f0a14dee29b6d0a7593337949938"
         },
         "material_text_identities": {
@@ -5298,7 +5308,7 @@
           "CENTRAL/ACTIVE_JOB_CONTRACT.json": {
             "hash_mode": "TASK_POINTER_V1",
             "task_id": "GOV-WORKFLOW-V3-CONTINUOUS-20261011",
-            "sha256": "ed51c0e287c1d602515338057cf9b8885ca770eeef2fd62c411e8f9c843a316c"
+            "sha256": "0aeb6222fb3cc5f512219f8019ea77d9ee12079998fa0a929c943998862e6725"
           },
           "CENTRAL/MAINLINE_AUTHORIZATION.json": {
             "hash_mode": "UTF8_LF",
@@ -5307,7 +5317,7 @@
           "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.json": {
             "hash_mode": "TASK_MANIFEST_V1",
             "task_id": "GOV-WORKFLOW-V3-CONTINUOUS-20261011",
-            "sha256": "b0682220481d67f1c47e4235b5555fedeec92f6d6cff212623cf857c968a0863"
+            "sha256": "0183c60f42d632a11045f2fd7df339cf3f7acc6a493548f4541ab82e071870af"
           },
           "RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.md": {
             "hash_mode": "UTF8_LF",
@@ -5732,6 +5742,15 @@
       {
         "unit_id": "TERMINAL",
         "plan_version": 7,
+        "output_fingerprint": "0d9e8c332d456e49f588d4e6dc1d4846b1f1c59436bc1add8079dcab6ebec8da",
+        "consumed_inputs": {
+          "TERMINAL__prior": "a24af865d290cf77836be8cf4ff665ea207c1465d7c7485f021fc3dd557a07a1",
+          "TERMINAL__prior:file:CENTRAL/ROADMAP.md": "1331f80bff9f4c7ff7e4b203990b24d511d0103fcd26c343b0ee1d97584a6f1c"
+        }
+      },
+      {
+        "unit_id": "TERMINAL",
+        "plan_version": 8,
         "output_fingerprint": "0d9e8c332d456e49f588d4e6dc1d4846b1f1c59436bc1add8079dcab6ebec8da",
         "consumed_inputs": {
           "TERMINAL__prior": "a24af865d290cf77836be8cf4ff665ea207c1465d7c7485f021fc3dd557a07a1",
@@ -11489,5 +11508,5 @@
       "FINAL_TERMINAL_EFFECT_REVIEW"
     ]
   ],
-  "plan_sha256": "165bd4f8edf4fceeeadbe24db5cb167cdc1d549cbc882fbd02e4c6d3ec3f866f"
+  "plan_sha256": "91c64e4ef26d955ab93ecde1a3a48a5dd5456bab1920e350b6367f5df1fcbfcd"
 }
