@@ -1,7 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: executor resumed and continues in the current control flow
-executor_checkpoint: b21b8c5e847c05daa34a9cee89b012403cdf8526
+executor_status: PENDING
+executor_note: SECOND_STAGE_EXACT_AUTHORITY_AND_ADMISSION_PENDING: approved two-file seed checkpoint eb8be13d577509b8c5c3e935c67ac3bb6c9a9777 published; exact bootstrap consumption 6bca4bc384b363f905ac607f33968d6d2eec07cd count one verified; independent diagnosis pins preserved grant-correction and supplemental-transport ancestry rejected by current successor reader; scope-bound lawful admission required before other source changes; main CI38186734658 FAILED undeclared actual mutation preserved; no new user GO, plan, retry reset, second writer or lock release
 task_id: GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
