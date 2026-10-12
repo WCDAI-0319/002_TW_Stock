@@ -83,7 +83,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 3,
+  "version": 4,
   "amendments": [
     {
       "version": 2,
@@ -110,6 +110,18 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "WORKFLOW"
+    },
+    {
+      "version": 4,
+      "parent_plan_sha256": "4576ee27b293a85da6ffb9d576eecc8e70e7ce38076abe25a0ea5a673aca0805",
+      "kind": "ROUTING_FACTS",
+      "reason": "Activated existing native LEVEL_4 reviewer reused after its exact bounded test-coverage repair acceptance",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "REVIEW"
+      ],
+      "subject_unit_id": null
     }
   ],
   "units": [
@@ -687,7 +699,8 @@
         "shared_state": [],
         "lineage": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
         "domain": "workflow_independent_review",
-        "routing_mode": "CHILD"
+        "routing_mode": "CHILD",
+        "activated_thread_id": "01a13032-fbbf-7b10-86be-eacedcdd662f"
       }
     },
     {
@@ -1461,7 +1474,8 @@
         "shared_state": [],
         "lineage": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
         "domain": "workflow_independent_review",
-        "routing_mode": "CHILD"
+        "routing_mode": "CHILD",
+        "activated_thread_id": "01a13032-fbbf-7b10-86be-eacedcdd662f"
       }
     },
     "TERMINAL": {
@@ -2095,6 +2109,55 @@
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\12\\rollout-2026-10-12T12-49-39-01a12e71-e966-7071-8736-c33ea5c6da38.jsonl",
           "writer_ownership_certified": false
         }
+      },
+      "REVIEW": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "status": "PASS",
+            "unresolved_findings": 0,
+            "source_bindings": {
+              ".github/workflows/governance.yml": {
+                "hash_mode": "RAW_BYTES",
+                "sha256": "1813dd7ce7b1b80020e016b8cae5ad21f2920f35ab41c2852efa7307928fdd07"
+              },
+              "tests/test_governance_ci_efficiency.py": {
+                "hash_mode": "RAW_BYTES",
+                "sha256": "ace51ecf32cedb26f403a772310bd7e0abd418e9f32dc47856f1ab7ba534e67c"
+              }
+            },
+            "scope": "Exact lock fetch reuse and real workflow-step fixtures; all triggers, Windows runner, named checks and terminal/source verifiers preserved",
+            "coverage_repair_accepted": true,
+            "remote_ci_verified": false,
+            "terminal_ack_verified": false,
+            "rollback": "Reachable exact Git base; no protected deletion"
+          }
+        },
+        "output_fingerprint": "b8fa20f7b66960b25ec853d5549e0b8edfbf993868cfccc217e6d1384ac57176",
+        "consumed_inputs": {
+          "change": "f9a6a76de3253a29a3f4626e3c080a4157408332d2e6ff61add2359e74776c45",
+          "change:file:.github/workflows/governance.yml": "1813dd7ce7b1b80020e016b8cae5ad21f2920f35ab41c2852efa7307928fdd07",
+          "change:file:tests/test_governance_ci_efficiency.py": "ace51ecf32cedb26f403a772310bd7e0abd418e9f32dc47856f1ab7ba534e67c"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [],
+        "skill": null,
+        "plan_version": 4,
+        "material_effects": {},
+        "material_text_identities": {},
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a13032-fbbf-7b10-86be-eacedcdd662f",
+          "turn_id": "01a13036-0480-7d00-a238-24509fe6ca74",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\12\\rollout-2026-10-12T21-00-10-01a13032-fbbf-7b10-86be-eacedcdd662f.jsonl",
+          "writer_ownership_certified": false,
+          "parent_thread_id": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "agent_path": "/root/workflow_review",
+          "unit_id": "REVIEW",
+          "unit_scope_sha256": "dd99b01525a12438202e2b25716a6f89d466d78c5f881e79138fb6e240959f9b"
+        }
       }
     },
     "executions": [
@@ -2124,6 +2187,16 @@
         "output_fingerprint": "f9a6a76de3253a29a3f4626e3c080a4157408332d2e6ff61add2359e74776c45",
         "consumed_inputs": {
           "actions": "953f7a07a41abec201d2151903c40a7dc26a8ddc9361a90ee62daf6ada8366a8"
+        }
+      },
+      {
+        "unit_id": "REVIEW",
+        "plan_version": 4,
+        "output_fingerprint": "b8fa20f7b66960b25ec853d5549e0b8edfbf993868cfccc217e6d1384ac57176",
+        "consumed_inputs": {
+          "change": "f9a6a76de3253a29a3f4626e3c080a4157408332d2e6ff61add2359e74776c45",
+          "change:file:.github/workflows/governance.yml": "1813dd7ce7b1b80020e016b8cae5ad21f2920f35ab41c2852efa7307928fdd07",
+          "change:file:tests/test_governance_ci_efficiency.py": "ace51ecf32cedb26f403a772310bd7e0abd418e9f32dc47856f1ab7ba534e67c"
         }
       }
     ],
@@ -2192,7 +2265,12 @@
         "semantic_reads": 1
       }
     },
-    "artifacts": {},
+    "artifacts": {
+      "lean_maintenance_result": {
+        "path": "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.json",
+        "fingerprint": "be1a4b17d0372e735dfca61192a69a7a7c56758d66051b36f19c17847531a41a"
+      }
+    },
     "derivations": {},
     "checks": {},
     "retry_binding": null
@@ -2225,7 +2303,8 @@
       "handles": [],
       "new_agent_reason": "independent_review",
       "baton_pointer": "tools/.runtime/codex/review-baton.json",
-      "shared_state": []
+      "shared_state": [],
+      "activated_thread_id": "01a13032-fbbf-7b10-86be-eacedcdd662f"
     },
     "WORKFLOW": {
       "mode": "COORDINATOR",
@@ -2261,5 +2340,5 @@
       "TERMINAL"
     ]
   ],
-  "plan_sha256": "4576ee27b293a85da6ffb9d576eecc8e70e7ce38076abe25a0ea5a673aca0805"
+  "plan_sha256": "294a4a4d66450010a8cb1897840bc1e0a82a332144f7d50eada5f5808261ef67"
 }
