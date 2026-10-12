@@ -4688,4 +4688,105 @@ class AdministrativeClosureBridgeTests(unittest.TestCase):
         with self.assertRaisesRegex(planner.PlanError,'canonical limited disposition changed'):
             planner.committed_dependency_paths(r,self.plan,metadata,entries,self.plan['skills'])
 
+class HigherReadOnlyChildTests(unittest.TestCase):
+    def make_plan(self, *, mode='CHILD', mutation=None, handle='higher-child'):
+        md = {**metadata(), 'recommended_level': 'LEVEL_3'}
+        row = unit('R', mutation=mutation)
+        facts = {'mode': mode, 'lineage': md['task_id'],
+                 'domain': row['task_type'], 'shared_state': [],
+                 'handles': ([{'handle': handle, 'lineage': md['task_id'],
+                               'domain': row['task_type'], 'available': True,
+                               'trustworthy': True, 'profile': 'SOL_XHIGH'}]
+                             if mode == 'CHILD' else [])}
+        inventory = {'reads': [], 'mutations': row['mutates'],
+                     'validations': [], 'artifacts': [],
+                     'routing_facts': {'R': facts}}
+        return planner.compile_plan(ROOT, md, intent(), inventory, units=[row])
+
+    def record(self, plan, *, model='gpt-6.1-sol', reasoning='xhigh',
+               parent='fixture-native-thread', spawn_parent=None,
+               depth=1, agent_path='/root/protected_review',
+               selected_thread='higher-child'):
+        from io import BytesIO
+        journal = Path('/fixture-native-journal.jsonl')
+        header = {'payload': {'parent_thread_id': parent,
+                  'source': {'subagent': {'thread_spawn': {
+                      'parent_thread_id': parent if spawn_parent is None else spawn_parent,
+                      'depth': depth, 'agent_path': agent_path}}}}}
+        native = {'source': 'NATIVE_TURN_CONTEXT', 'thread_id': selected_thread,
+                  'turn_id': 'fixture-turn', 'model': model, 'reasoning': reasoning,
+                  'journal': str(journal), 'writer_ownership_certified': False}
+        real_open = Path.open
+        real_exists = Path.exists
+        def exists_fixture(path):
+            # Explicit synthetic host presence, not native runtime evidence.
+            return True if path == ROOT / '.git' else real_exists(path)
+        def open_fixture(path, *args, **kwargs):
+            if path == journal:
+                return BytesIO((json.dumps(header) + '\n').encode('utf-8'))
+            return real_open(path, *args, **kwargs)
+        with patch.object(planner.runtime_levels, 'native_runtime', return_value=native), \
+             patch.object(Path, 'exists', exists_fixture), \
+             patch.object(Path, 'open', open_fixture):
+            return planner.ExecutionLedger(plan, root=ROOT).record_unit(
+                'R', {'value': 'review', 'unconsumed': None},
+                runtime_profile='SOL_XHIGH', native_thread_id=selected_thread)
+
+    def test_high_parent_can_select_xhigh_read_only_child_without_changing_binding(self):
+        plan = self.make_plan()
+        self.assertEqual('SOL_HIGH', plan['binding']['configured_profile'])
+        runtime = plan['units_by_id']['R']['runtime']
+        self.assertEqual('SOL_XHIGH', runtime['effective_profile'])
+        self.assertEqual('CHILD', runtime['routing_mode'])
+        self.assertFalse(runtime['continuing_owner'])
+        self.assertEqual('higher-child', runtime['reuse_handle_or_baton_pointer'])
+        planner.verify_derived_plan(ROOT, plan)
+
+    def test_high_coordinator_still_cannot_execute_protected_semantics(self):
+        with self.assertRaisesRegex(planner.PlanError, 'capability floor'):
+            self.make_plan(mode='COORDINATOR')
+
+    def test_unclassified_continuing_owner_still_cannot_escape_floor(self):
+        with self.assertRaisesRegex(planner.PlanError, 'capability floor'):
+            planner.compile_plan(ROOT, {**metadata(), 'recommended_level': 'LEVEL_3'},
+                                 intent(), {'reads': [], 'mutations': [],
+                                            'validations': [], 'artifacts': []},
+                                 units=[unit('R')])
+
+    def test_higher_child_cannot_take_canonical_mutations(self):
+        with self.assertRaisesRegex(planner.PlanError, 'canonical writer'):
+            self.make_plan(mutation='tools/fixture.py')
+
+    def test_original_writer_cannot_masquerade_as_child(self):
+        with self.assertRaisesRegex(planner.PlanError, 'canonical writer'):
+            self.make_plan(handle=metadata()['executor_thread_id'])
+
+    def test_exact_xhigh_child_native_fixture_records_read_only_result(self):
+        plan = self.make_plan()
+        record = self.record(plan)
+        self.assertEqual('DONE', record['state'])
+        self.assertEqual([], record['mutations'])
+        self.assertEqual('fixture-native-thread',
+                         record['native_runtime']['parent_thread_id'])
+        self.assertEqual('SOL_HIGH', plan['binding']['configured_profile'])
+
+    def test_planned_floor_never_substitutes_for_actual_child_model(self):
+        for changes in ({'reasoning': 'high'}, {'model': 'gpt-6-luna'}):
+            with self.subTest(changes=changes), \
+                 self.assertRaisesRegex(planner.PlanError, 'actual native unit runtime'):
+                self.record(self.make_plan(), **changes)
+
+    def test_direct_native_parentage_depth_and_agent_path_remain_required(self):
+        for changes in ({'parent': 'foreign-parent'},
+                        {'spawn_parent': 'foreign-parent'},
+                        {'depth': 2}, {'agent_path': ''}):
+            with self.subTest(changes=changes), \
+                 self.assertRaisesRegex(planner.PlanError, 'parent provenance'):
+                self.record(self.make_plan(), **changes)
+
+    def test_different_native_child_cannot_satisfy_selected_actor(self):
+        with self.assertRaisesRegex(planner.PlanError, 'selected child'):
+            self.record(self.make_plan(), selected_thread='foreign-child')
+
+
 if __name__ == '__main__': unittest.main()

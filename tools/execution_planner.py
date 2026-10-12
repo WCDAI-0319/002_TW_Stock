@@ -557,9 +557,11 @@ def _route_unit(root, binding, row, *, cache, routing_facts=None):
     floor, _ = work_unit_router.minimum_floor(unit, root)
     profiles = runtime_levels.routing_settings(root)['profiles']
     configured = binding.get('configured_profile')
-    if configured and profiles.index(configured) < profiles.index(floor):
-        raise PlanError('acquired executor below child capability floor; resolve exact-unit capability before execution')
     f=_routing_inventory(root,binding,[row],{row['unit_id']:routing_facts})[row['unit_id']] if routing_facts is not None else None
+    # Parent configuration bounds the continuing writer. Read-only children
+    # retain their own floor and require the existing native activation proof.
+    if (not f or f['mode'] != 'CHILD') and configured and profiles.index(configured) < profiles.index(floor):
+        raise PlanError('acquired executor below child capability floor; resolve exact-unit capability before execution')
     kwargs={'continuing_owner_handle':binding['executor_thread_id']}
     if f:
         unit=replace(unit,lineage=f['lineage'],domain=f['domain'],
@@ -4142,7 +4144,7 @@ def _planner_bootstrap_source_delta(root, base, checkpoint):
                                           cwd=root) for path in paths)
 
 
-def _planner_bootstrap_repair_scope(root, binding, proof, *, pause_successor=None):
+def _planner_bootstrap_repair_scope(root, binding, proof, *, pause_successor=None, abort_successor=None, authority_head=None):
     """Prove a consumed pre-plan source repair without expanding research authority."""
     prefix = 'planner_transition_bootstrap_repair'
     publication = proof.get(prefix + '_grant_publication_commit')
@@ -4239,7 +4241,7 @@ def _planner_bootstrap_repair_scope(root, binding, proof, *, pause_successor=Non
         authoritative_chain = None
         commit = proof.get(prefix + '_consumption_commit')
         if not commit:
-            authoritative_chain = control_chain(_git(root, 'rev-parse', 'origin/gpt-dispatch'), lock)
+            authoritative_chain = control_chain(authority_head or _git(root, 'rev-parse', 'origin/gpt-dispatch'), lock)
             matches = [c for c in authoritative_chain if parents(c) == [proof.get(prefix + '_consumption_parent')]]
             if len(matches) != 1:
                 raise PlanError('Planner bootstrap exact consumption publication missing')
@@ -4307,6 +4309,10 @@ def _planner_bootstrap_repair_scope(root, binding, proof, *, pause_successor=Non
             attributes = _git(root, 'check-attr', 'filter', 'working-tree-encoding', '--', relative).splitlines()
             if len(attributes) != 2 or any(row.rsplit(': ', 1)[-1] not in {'unspecified', 'unset'} for row in attributes):
                 raise PlanError('Planner bootstrap custom source transformation')
+            if abort_successor:
+                if pause_successor or blob(abort_successor['seed_checkpoint'],relative)!=after[relative]:
+                    raise PlanError('Planner bootstrap abort successor predecessor mismatch')
+                after[relative]=abort_successor['source_after_git_blobs'][relative]
             if pause_successor and relative in pause_successor['source_after_git_blobs']:
                 if blob(pause_successor['pause_main'], relative) != after[relative]:
                     raise PlanError('Planner bootstrap pause successor predecessor mismatch')
@@ -4318,7 +4324,7 @@ def _planner_bootstrap_repair_scope(root, binding, proof, *, pause_successor=Non
                     or _git(root, 'rev-parse', ':' + relative) != after[relative]):
                 raise PlanError('Planner bootstrap physical/index source drift')
         if authoritative_chain is None:
-            authoritative_chain = control_chain(_git(root, 'rev-parse', 'origin/gpt-dispatch'), lock)
+            authoritative_chain = control_chain(authority_head or _git(root, 'rev-parse', 'origin/gpt-dispatch'), lock)
         if commit not in authoritative_chain:
             raise PlanError('PLANNER_BOOTSTRAP_CONSUMPTION_NOT_DURABLE')
         return paths
@@ -6364,10 +6370,700 @@ def committed_registry_reference_paths(root, plan, proof, entries, selected):
     return sorted(seen)
 
 
+PRE_PLAN_ABORT_SOURCES = frozenset({
+    'tools/execution_planner.py', 'tools/skill_router.py', 'tools/jev_checkpoints.py',
+    '.github/workflows/governance.yml', 'tools/finalize_dispatch.ps1',
+    'tools/validate_terminal_current_status.ps1', 'tests/test_pre_plan_abort.py',
+    'tests/test_execution_planner.py', 'tools/set_executor_status.ps1', 'CENTRAL/WORKSPACE_POLICY.md'})
+
+
+def _abort_object(root, commit, path, *, json_value=False):
+    """Exact local objects only; CI preparation owns explicit object recovery."""
+    if not re.fullmatch('[a-f0-9]{40}', commit or ''):
+        raise PlanError('pre-plan abort exact commit missing')
+    path_guard(path)
+    _git(root, 'cat-file', '-e', commit + '^{commit}')
+    raw = subprocess.check_output(['git', 'show', commit + ':' + path], cwd=root)
+    return json.loads(raw) if json_value else raw
+
+
+def _abort_parents(root, commit):
+    return re.findall(r'^parent ([a-f0-9]{40})$', _git(root, 'cat-file', '-p', commit), re.M)
+
+
+def _abort_chain(root, head, ancestor):
+    chain = []
+    while head != ancestor:
+        if len(chain) >= 128 or head in chain:
+            raise PlanError('pre-plan abort control ancestry invalid/unbounded')
+        chain.append(head)
+        parents = _abort_parents(root, head)
+        if len(parents) != 1:
+            raise PlanError('pre-plan abort control must retain the original single-parent lock')
+        head = parents[0]
+    return chain
+
+
+def _abort_delta(root, base, checkpoint):
+    flags = ['--binary', '--full-index', '--no-color', '--no-ext-diff', '--no-textconv',
+             '--no-renames', '--diff-algorithm=myers', '--no-indent-heuristic', '--unified=3',
+             '--src-prefix=a/', '--dst-prefix=b/', '--line-prefix=', '--no-relative', '--inter-hunk-context=0']
+    return b''.join(subprocess.check_output(['git', '-c', 'diff.suppressBlankEmpty=false',
+        'diff', *flags, base, checkpoint, '--', p], cwd=root) for p in sorted(PRE_PLAN_ABORT_SOURCES))
+
+
+def _abort_user_decision(root, publication, grant, binding, review):
+    """Verify factual native user records and the coordinator's exact decision binding."""
+    task=binding['task_id']; ref=grant.get('user_evidence',{})
+    if (ref.get('source')!='DIRECT_USER_MESSAGE'
+            or ref.get('path')!='DATA/Download/'+task+'/pre-plan-abort-user-evidence.json'
+            or _git(root,'rev-parse',publication+':'+ref['path'])!=ref.get('git_blob')):
+        raise PlanError('pre-plan abort original user object binding missing')
+    evidence=_abort_object(root,publication,ref['path'],json_value=True)
+    events=evidence.get('events',[])
+    if (evidence.get('kind')!='FACTUAL_NATIVE_USER_EVIDENCE_NOT_GRANT'
+            or evidence.get('authority_granted') is not False or evidence.get('author_approving_grant') is not False
+            or evidence.get('task_id')!=task or evidence.get('executor_thread_id')!=binding['executor_thread_id']
+            or len(events)!=2):
+        raise PlanError('pre-plan abort factual original-thread user records missing')
+    previous=0
+    for event in events:
+        record=event.get('raw_source_record',{});payload=record.get('payload',{})
+        content=payload.get('content',[])
+        if (event.get('source')!='NATIVE_USER_RESPONSE_ITEM'
+                or event.get('source_record_hash_mode')!='NATIVE_JSONL_RAW_LINE_V1'
+                or event.get('thread_id')!=binding['executor_thread_id']
+                or type(event.get('source_record_line')) is not int or event['source_record_line']<=previous
+                or not re.fullmatch('[a-f0-9]{64}',event.get('source_record_sha256',''))
+                or record.get('type')!='response_item' or payload.get('type')!='message'
+                or payload.get('role')!='user' or not content
+                or any(c.get('type')!='input_text' or not isinstance(c.get('text'),str) for c in content)
+                or event.get('timestamp')!=record.get('timestamp')):
+            raise PlanError('pre-plan abort malformed original native user record')
+        text='\n'.join(c['text'] for c in content)
+        if (text!=event.get('user_text') or hashlib.sha256(text.encode('utf8')).hexdigest()!=event.get('user_text_sha256')):
+            raise PlanError('pre-plan abort native user text hash mismatch')
+        previous=event['source_record_line']
+    # These cues are only scope rejection guards. Authority also requires the
+    # coordinator's immutable attestation and the independent native L4 review.
+    if (task not in events[0]['user_text'] or 'BLOCKED' not in events[0]['user_text']
+            or task not in events[1]['user_text'] or 'Pre-plan Abort' not in events[1]['user_text']
+            or 'GO' not in events[1]['user_text'] or 'canonical Writer' not in events[1]['user_text']):
+        raise PlanError('pre-plan abort unrelated/generic user continuation is not an abort decision')
+    raw_hashes=[e['source_record_sha256'] for e in events]
+    text_hashes=[e['user_text_sha256'] for e in events]
+    context={'schema':'BOUND_SAME_LOCK_ABORT_REPAIR_DECISION_V1','binding':binding,
+        'requested_disposition':'USER_AUTHORIZED_PRE_PLAN_ABORT','source_event_raw_line_sha256':raw_hashes,
+        'patch_sha256':grant.get('proposal',{}).get('sha256'),'allowed_source_paths':sorted(PRE_PLAN_ABORT_SOURCES),
+        'no_new_lock':True,'no_writer_transfer':True,'preserve_runtime_floors':True,
+        'preserve_retry_accounting':True,'routing_activation_after_original_terminal':True}
+    if grant.get('decision_context')!=context:
+        raise PlanError('pre-plan abort exact user decision context changed')
+    context_sha=hashlib.sha256(json.dumps(context,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode('utf8')).hexdigest()
+    verification=grant.get('coordinator_verification',{})
+    if (verification.get('path')!='DATA/Download/'+task+'/pre-plan-abort-native-user-verification.json'
+            or _git(root,'rev-parse',publication+':'+verification['path'])!=verification.get('git_blob')):
+        raise PlanError('pre-plan abort native coordinator verification object missing')
+    attestation=_abort_object(root,publication,verification['path'],json_value=True)
+    expected={'kind':'COORDINATOR_NATIVE_USER_DECISION_VERIFICATION_V1',
+        'source':'ORIGINAL_THREAD_NATIVE_USER_RESPONSE_ITEMS','verification':'PASS',
+        'authority_owner':'GPT_DISPATCH_COORDINATOR','binding':binding,'user_evidence_git_blob':ref['git_blob'],
+        'source_event_raw_line_sha256':raw_hashes,'user_text_sha256':text_hashes,
+        'decision_context_sha256':context_sha,'expected_dispatch_head':grant.get('expected_dispatch_head'),
+        'no_generated_or_delegated_user_message':True}
+    if attestation!=expected:
+        raise PlanError('pre-plan abort coordinator native decision attestation mismatch')
+    validated={'source_event_raw_line_sha256':raw_hashes,'user_text_sha256':text_hashes,
+        'decision_context_sha256':context_sha,'semantic_scope_validation':'PASS'}
+    if review.get('user_authority_validation')!=validated:
+        raise PlanError('pre-plan abort L4 review does not bind original user decision scope')
+    if (Path.home()/'.codex/state_5.sqlite').is_file():
+        actual=runtime_levels.native_runtime(binding['executor_thread_id'],root)
+        wanted={e['source_record_line']:e for e in events};found=set()
+        with Path(actual['journal']).open('rb') as stream:
+            first=stream.readline();header=json.loads(first).get('payload',{})
+            if actual.get('thread_id')!=binding['executor_thread_id'] or header.get('id')!=binding['executor_thread_id']:
+                raise PlanError('pre-plan abort actual original user journal identity mismatch')
+            for number,line in enumerate(stream,2):
+                if number in wanted:
+                    event=wanted[number]
+                    if hashlib.sha256(line).hexdigest()!=event['source_record_sha256'] or json.loads(line)!=event['raw_source_record']:
+                        raise PlanError('pre-plan abort actual native user event is forged/missing')
+                    found.add(number)
+                if number>=max(wanted):break
+        if found!=set(wanted):raise PlanError('pre-plan abort actual native user event missing')
+    return {'evidence':ref,'coordinator_verification':verification,'validated_context':validated}
+
+
+def _abort_proposed_sources(root, base, patch, pins):
+    """Apply approved bytes only in an isolated ignored copy, never the caller's index."""
+    import tempfile
+    if set(pins)!=PRE_PLAN_ABORT_SOURCES:raise PlanError('pre-plan abort proposed source inventory differs')
+    runtime=Path(root)/'tools/.runtime/codex';runtime.mkdir(parents=True,exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='abort-admission-',dir=runtime) as directory:
+        isolated=Path(directory)
+        def git(*args,data=None):
+            return subprocess.check_output(['git',*args],cwd=isolated,input=data,stderr=subprocess.PIPE)
+        git('init','-b','proposal');git('config','user.name','Admission copy')
+        git('config','user.email','admission@example.invalid');git('config','core.autocrlf','false')
+        git('config','core.longpaths','true')
+        for p in sorted(PRE_PLAN_ABORT_SOURCES):
+            rows=_git(root,'ls-tree',base,'--',p)
+            if rows:
+                if not re.fullmatch(r'100644 blob [a-f0-9]{40}\t'+re.escape(p),rows):
+                    raise PlanError('pre-plan abort non-regular proposed base source')
+                full=isolated/p;full.parent.mkdir(parents=True,exist_ok=True)
+                full.write_bytes(_abort_object(root,base,p))
+        git('add','--all');git('commit','-m','Exact original source copy');before=git('rev-parse','HEAD').decode().strip()
+        git('apply','--index','--whitespace=error-all','-',data=patch)
+        if set(git('diff','--cached','--name-only').decode().splitlines())-PRE_PLAN_ABORT_SOURCES:
+            raise PlanError('pre-plan abort proposed patch contains undeclared paths')
+        git('commit','-m','Exact proposed source copy');after=git('rev-parse','HEAD').decode().strip()
+        if _abort_delta(isolated,before,after)!=patch:
+            raise PlanError('pre-plan abort proposed delta is not canonical exact bytes')
+        for p,pin in pins.items():
+            raw=_abort_object(isolated,after,p);raw.decode('utf8')
+            if (pin.get('hash_mode')!='UTF8_LF' or pin.get('git_blob')!=_git(isolated,'rev-parse',after+':'+p)
+                    or pin.get('sha256')!=hashlib.sha256(raw.replace(b'\r\n',b'\n')).hexdigest()):
+                raise PlanError('pre-plan abort proposed after-source pins mismatch')
+
+
+def _pre_plan_abort_authority(root, manifest, metadata, *, admission_head=None, install_checkpoint=None):
+    """Coordinator-owned one-use source exception, never executable product authority."""
+    root = Path(root); proof = manifest.get('pre_plan_abort', {})
+    if (manifest.get('schema_version') != 3 or manifest.get('status') != 'BLOCKED'
+            or metadata.get('intent_schema') != INTENT_SCHEMA
+            or proof.get('kind') != 'PRE_PLAN_ABORT_V1'
+            or metadata.get('task_class') != 'governance_repair'):
+        raise PlanError('pre-plan abort exact BLOCKED thin-governance mode missing')
+    binding = {k: metadata.get(k) for k in ('task_id', 'input_blob', 'dispatch_base_commit',
+        'dispatch_lock_commit', 'executor_thread_id', 'execution_checkout', 'target_repo', 'mainline_job')}
+    if any(not v for v in binding.values()) or any(not re.fullmatch('[a-f0-9]{40}', binding[k])
+            for k in ('input_blob', 'dispatch_base_commit', 'dispatch_lock_commit')):
+        raise PlanError('pre-plan abort original identity missing')
+    if (manifest.get('task_id') != binding['task_id']
+            or manifest.get('authorized_input_blob') != binding['input_blob']
+            or manifest.get('base_commit') != binding['dispatch_base_commit']
+            or manifest.get('original_lock_commit') != binding['dispatch_lock_commit']
+            or manifest.get('executor_thread_id') != binding['executor_thread_id']):
+        raise PlanError('pre-plan abort terminal identity mismatch')
+    forbidden = {'execution_plan', 'execution_plan_role', 'current_execution_plan_reference', 'plan_acceptance'}
+    if forbidden & set(manifest) or any(k.startswith('execution_plan_') for k in metadata):
+        raise PlanError('pre-plan abort cannot coexist with any execution plan')
+    task = binding['task_id']; path = 'DATA/Download/' + task + '/pre-plan-abort-authorization.json'
+    if proof.get('grant_path') != path:
+        raise PlanError('pre-plan abort grant path mismatch')
+    pub = proof.get('grant_publication_commit'); consumed = proof.get('consumption_commit')
+    grant = _abort_object(root, pub, path, json_value=True)
+    blob = _git(root, 'rev-parse', pub + ':' + path)
+    if (blob != proof.get('original_authorization_blob')
+            or grant.get('schema_version') != 1
+            or grant.get('kind') != 'USER_EXPLICIT_SAME_LOCK_PRE_PLAN_ABORT_REPAIR'
+            or grant.get('binding') != binding or not grant.get('authorization_id')
+            or grant.get('requested_terminal_status') != 'BLOCKED'
+            or grant.get('abort_disposition') != 'USER_AUTHORIZED_PRE_PLAN_ABORT'
+            or grant.get('consume_once') is not True
+            or 'consumption' in grant
+            or type(grant.get('consumption_count')) is not int or grant['consumption_count'] != 0
+            or set(grant.get('allowed_source_paths', [])) != PRE_PLAN_ABORT_SOURCES
+            or len(grant['allowed_source_paths']) != len(PRE_PLAN_ABORT_SOURCES)
+            or any(grant.get(k) is not True for k in ('no_new_lock', 'no_writer_transfer',
+                'no_product_execution', 'preserve_runtime_floors', 'preserve_retry_accounting'))):
+        raise PlanError('pre-plan abort exact coordinator authority missing')
+    user = grant.get('user_evidence', {})
+    import base64
+    review_ref = grant.get('review', {}); proposal = grant.get('proposal', {})
+    packet_root='TEMPORARY/'+task+'/pre-plan-abort-routing-proposal-v1/'
+    attachment=proposal.get('attachment_commit'); transport=proposal.get('transport_bindings',{})
+    packet=_abort_object(root,attachment,packet_root+'proposal.json',json_value=True)
+    files=packet.get('files',{})
+    if (not isinstance(files,dict) or not {'source-pins.json','repair.patch.b64'}.issubset(files)
+            or len(files)>64 or any(not re.fullmatch('[A-Za-z0-9][A-Za-z0-9_.-]{0,127}',p) or '..' in p for p in files)):
+        raise PlanError('pre-plan abort packet exact file inventory invalid')
+    packet_paths={packet_root+p for p in files}|{packet_root+'proposal.json'}
+    if set(transport)!=packet_paths or proposal.get('path')!=packet_root+'proposal.json':
+        raise PlanError('pre-plan abort exact proposal packet missing')
+    for p,pin in transport.items():
+        raw=_abort_object(root,attachment,p)
+        if (_git(root,'rev-parse',attachment+':'+p)!=pin.get('git_blob')
+                or hashlib.sha256(raw).hexdigest()!=pin.get('sha256')
+                or _git(root,'rev-parse',pub+':'+p)!=pin.get('git_blob')
+                or (p!=proposal['path'] and files[p.removeprefix(packet_root)]!=pin.get('sha256'))):
+            raise PlanError('pre-plan abort proposal transport drift')
+    if (packet.get('record_kind')!='PROPOSAL_ONLY' or packet.get('authority_granted') is not False
+            or packet.get('kind')!='EXECUTOR_PATCH_PROPOSAL_NOT_AUTHORITY' or packet.get('authorization_granted') is not False):
+        raise PlanError('pre-plan abort attachment must remain proposal only')
+    try: patch=base64.b64decode(_abort_object(root,attachment,packet_root+'repair.patch.b64').strip(),validate=True)
+    except ValueError as error: raise PlanError('pre-plan abort malformed base64 patch') from error
+    if (hashlib.sha256(patch).hexdigest()!=proposal.get('sha256')
+            or packet.get('patch_hash_mode')!='GIT_DIFF_BINARY_RAW_V1'
+            or packet.get('patch_sha256')!=proposal['sha256']):
+        raise PlanError('pre-plan abort proposed patch fingerprint mismatch')
+    if (review_ref.get('path')!='TEMPORARY/'+task+'/pre-plan-abort-review.json'
+            or _git(root,'rev-parse',pub+':'+review_ref['path'])!=review_ref.get('git_blob')):
+        raise PlanError('pre-plan abort published review object mismatch')
+    review = _abort_object(root, pub, review_ref['path'], json_value=True)
+    native = review.get('native_runtime', {})
+    if (review != manifest.get('terminal_path_review') or review.get('kind') != 'INDEPENDENT_PRE_PLAN_ABORT'
+            or review.get('result') != 'PASS' or type(review.get('unresolved_findings')) is not int
+            or review['unresolved_findings'] != 0 or review.get('binding') != binding
+            or review.get('patch_sha256') != proposal['sha256'] or review.get('read_only') is not True
+            or review.get('material_effect') is not False or native.get('source') != 'NATIVE_TURN_CONTEXT'
+            or not native.get('thread_id') or native['thread_id'] == binding['executor_thread_id']
+            or native.get('parent_thread_id') != binding['executor_thread_id']
+            or not native.get('turn_id') or not native.get('agent_path')
+            or (native.get('model'), native.get('reasoning')) != ('gpt-6.1-sol', 'xhigh')
+            or grant.get('native_review_verified') != review_ref['git_blob']):
+        raise PlanError('pre-plan abort independent L4 native review mismatch')
+    user_proof=_abort_user_decision(root,pub,grant,binding,review)
+    # On an executor host with the native index, labels are rechecked against actual evidence.
+    if (Path.home()/'.codex/state_5.sqlite').is_file():
+        actual = runtime_levels.native_runtime(native['thread_id'], root)
+        with Path(actual['journal']).open('rb') as stream:
+            header = json.loads(stream.readline())['payload']
+        spawn = header.get('source', {}).get('subagent', {}).get('thread_spawn', {})
+        if (any(actual.get(k) != native.get(k) for k in ('thread_id', 'turn_id', 'model', 'reasoning', 'source'))
+                or header.get('parent_thread_id') != binding['executor_thread_id']
+                or spawn.get('parent_thread_id') != binding['executor_thread_id']
+                or spawn.get('depth') != 1 or spawn.get('agent_path') != native['agent_path']):
+            raise PlanError('pre-plan abort actual native provenance mismatch')
+    admission=admission_head is not None
+    if admission:
+        if any(k in proof for k in ('consumption_commit','consumed_grant_blob','source_checkpoint')):
+            raise PlanError('pre-plan abort admission cannot claim future consumption/checkpoint')
+        consumed=admission_head;record={}
+        advertised=_git(root,'ls-remote','origin','refs/heads/gpt-dispatch')
+        if (advertised!=consumed+'\trefs/heads/gpt-dispatch'
+                or _git(root,'rev-parse','origin/gpt-dispatch')!=consumed):
+            raise PlanError('pre-plan abort admission current advertised control differs')
+    else:
+        receipt = _abort_object(root, consumed, path, json_value=True)
+        record = receipt.get('consumption', {})
+    if not admission and ({k:v for k,v in receipt.items() if k != 'consumption'} != grant
+            or type(record.get('count')) is not int or record['count'] != 1
+            or record.get('original_authorization_blob') != blob
+            or record.get('source_checkpoint') != proof.get('source_checkpoint')
+            or record.get('reported_patch_sha256') != proposal['sha256']
+            or _git(root, 'rev-parse', consumed+':'+path) != proof.get('consumed_grant_blob')):
+        raise PlanError('pre-plan abort one-use consumption mismatch')
+    state_path = 'CENTRAL/CODEX_JOB_STATE.md'
+    state = lambda c: skill_router._parse_metadata('\n'.join(line for line in _abort_object(root,c,state_path).decode('utf8').splitlines() if re.match(r'^[a-z_0-9]+:',line)))
+    locked = state(binding['dispatch_lock_commit'])
+    expected_state = {'status':'RUNNING', 'task_id':task, 'running_input_blob':binding['input_blob'],
+        'running_main_base':binding['dispatch_base_commit'], 'executor_thread_id':binding['executor_thread_id'],
+        'execution_checkout':binding['execution_checkout'], 'target_repo':binding['target_repo']}
+    if any(locked.get(k) != v for k,v in expected_state.items()) or any(k.startswith('execution_plan_') for k in locked):
+        raise PlanError('pre-plan abort original lock mismatch/plan already existed')
+    original = skill_router._parse_metadata(subprocess.check_output(['git','cat-file','blob',binding['input_blob']],cwd=root).decode('utf8'))
+    if any(metadata.get(k) != v for k,v in original.items() if k != 'status'):
+        raise PlanError('pre-plan abort immutable input/runtime changed')
+    chain = list(reversed(_abort_chain(root, consumed, binding['dispatch_lock_commit'])))
+    if pub not in chain or _abort_parents(root,pub) != [grant.get('expected_dispatch_head')]:
+        raise PlanError('pre-plan abort publication ancestry mismatch')
+    if state(grant['expected_dispatch_head']).get('executor_status') != 'PENDING':
+        raise PlanError('pre-plan abort coordinator grant did not follow genuine PENDING')
+    if attachment not in chain or state(_abort_parents(root,attachment)[0]).get('executor_status')!='PENDING':
+        raise PlanError('pre-plan abort exact proposal attachment must follow PENDING')
+    seed=proof.get('seed',{}); seed_prefix='planner_transition_bootstrap_repair'
+    if not seed.get(seed_prefix+'_grant_publication_commit'):
+        raise PlanError('pre-plan abort supported two-file seed receipt missing')
+    seed_path='DATA/Download/'+task+'/planner-transition-bootstrap-repair-authorization.json'
+    seed_pub=seed[seed_prefix+'_grant_publication_commit']; seed_consumed=seed.get(seed_prefix+'_consumption_commit')
+    if 'consumption' in _abort_object(root,seed_pub,seed_path,json_value=True):
+        raise PlanError('pre-plan abort seed publication already contained consumption')
+    seed_fields={k for k in state(seed_consumed) if k.startswith(seed_prefix+'_')}
+    if any(seed.get(k)!=state(seed_consumed).get(k) for k in seed_fields):
+        raise PlanError('pre-plan abort seed metadata differs from consumed native receipt')
+    abort_fields={'pre_plan_abort_grant','pre_plan_abort_grant_blob','pre_plan_abort_grant_publication_commit',
+        'pre_plan_abort_original_authorization_blob','pre_plan_abort_source_checkpoint',
+        'pre_plan_abort_consumption_parent','pre_plan_abort_grant_consumed'}
+    allowed_state = seed_fields | {'executor_status','executor_note','executor_checkpoint'} | abort_fields
+    previous = binding['dispatch_lock_commit']; seed_sealed=False
+    for commit in chain:
+        current = state(commit)
+        if (_git(root,'rev-parse',commit+':CENTRAL/CODEX_INPUT.md') != binding['input_blob']
+                or any(k.startswith('execution_plan_') for k in current)
+                or {k:v for k,v in current.items() if k not in allowed_state} != {k:v for k,v in locked.items() if k not in allowed_state}):
+            raise PlanError('pre-plan abort control identity/retry drift')
+        if seed_sealed and any(current.get(k)!=seed.get(k) for k in seed_fields):
+            raise PlanError('pre-plan abort consumed seed fields changed')
+        if commit!=consumed and any(k in current for k in abort_fields):
+            raise PlanError('pre-plan abort consumption fields appeared before native consumption')
+        if commit==seed_consumed: seed_sealed=True
+        changes = set(_git(root,'diff','--name-only',previous,commit).splitlines())
+        permitted = {state_path}
+        if commit==attachment: permitted |= packet_paths
+        if commit==pub: permitted |= {path,user['path'],review_ref['path'],user_proof['coordinator_verification']['path']}
+        if commit==consumed and not admission: permitted.add(path)
+        if commit in (seed_pub,seed_consumed): permitted.add(seed_path)
+        if commit==attachment and current!=state(previous):
+            raise PlanError('pre-plan abort attachment altered control state')
+        if changes - permitted:
+            raise PlanError('pre-plan abort intervening control mutation')
+        previous = commit
+    if not admission and (_abort_parents(root,consumed) != [record.get('expected_dispatch_head')] or state(consumed).get('executor_status') != 'ACTIVE'):
+        raise PlanError('pre-plan abort consumption CAS/activation mismatch')
+    if admission:
+        seed_checkpoint=seed.get(seed_prefix+'_checkpoint');base=binding['dispatch_base_commit']
+        if (_git(root,'rev-parse','HEAD')!=(install_checkpoint or seed_checkpoint)
+                or _git(root,'status','--porcelain','--untracked-files=all')):
+            raise PlanError('pre-plan abort admission requires clean exact installed two-file seed')
+        if (_git(root,'rev-parse',consumed+':'+path)!=blob or any(k in state(consumed) for k in abort_fields)):
+            raise PlanError('pre-plan abort published successor is already consumed/changed')
+        pins=review.get('source_bindings',{})
+        successor=None
+        if install_checkpoint:
+            if (_abort_parents(root,install_checkpoint)!=[seed_checkpoint]
+                    or _abort_delta(root,base,install_checkpoint)!=patch
+                    or set(_git(root,'diff','--name-only',seed_checkpoint,install_checkpoint).splitlines())-PRE_PLAN_ABORT_SOURCES):
+                raise PlanError('pre-plan abort installed successor direct source delta differs')
+            for p,pin in pins.items():
+                full=root/p
+                if (not full.is_file() or full.is_symlink() or not full.resolve().is_relative_to(root.resolve())
+                        or _git(root,'rev-parse',install_checkpoint+':'+p)!=pin.get('git_blob')
+                        or _git(root,'rev-parse',':'+p)!=pin.get('git_blob')
+                        or hashlib.sha256(full.read_bytes().replace(b'\r\n',b'\n')).hexdigest()!=pin.get('sha256')):
+                    raise PlanError('pre-plan abort installed successor source/index drift')
+            successor={'seed_checkpoint':seed_checkpoint,'source_after_git_blobs':{
+                p:pins[p]['git_blob'] for p in ('tools/execution_planner.py','tests/test_execution_planner.py')}}
+        legal_seed=_planner_bootstrap_repair_scope(root,{**binding,'base_commit':base},seed,
+            authority_head=consumed,abort_successor=successor)
+        if legal_seed!={'tools/execution_planner.py','tests/test_execution_planner.py'}:
+            raise PlanError('pre-plan abort admission supported consumed seed missing')
+        _abort_proposed_sources(root,base,patch,pins)
+        return {'binding':binding,'proof':proof,'grant':grant,'review':review,
+            'expected_dispatch_head':consumed,'original_authorization_blob':blob,
+            'direct_source_parent':seed_checkpoint,'source_paths':set(PRE_PLAN_ABORT_SOURCES)}
+    expected_abort={'pre_plan_abort_grant':path,'pre_plan_abort_grant_blob':proof['consumed_grant_blob'],
+        'pre_plan_abort_grant_publication_commit':pub,'pre_plan_abort_original_authorization_blob':blob,
+        'pre_plan_abort_source_checkpoint':proof['source_checkpoint'],
+        'pre_plan_abort_consumption_parent':record['expected_dispatch_head'],'pre_plan_abort_grant_consumed':'true'}
+    if any(state(consumed).get(k)!=v for k,v in expected_abort.items()):
+        raise PlanError('pre-plan abort native consumed state receipt fields mismatch')
+    checkpoint = proof['source_checkpoint']; base = binding['dispatch_base_commit']
+    _git(root, 'merge-base', '--is-ancestor', base, checkpoint)
+    changed_source=set(_git(root,'diff','--name-only',base,checkpoint).splitlines())
+    if not changed_source or changed_source-PRE_PLAN_ABORT_SOURCES:
+        raise PlanError('pre-plan abort source checkpoint contains undeclared work')
+    if _abort_delta(root,base,checkpoint) != patch:
+        raise PlanError('pre-plan abort applied patch differs from approved bytes')
+    seed_checkpoint=seed.get(seed_prefix+'_checkpoint')
+    if _abort_parents(root,checkpoint)!=[seed_checkpoint]:
+        raise PlanError('pre-plan abort successor must directly follow the proved two-file seed')
+    stage_delta=_abort_delta(root,seed_checkpoint,checkpoint)
+    if (record.get('source_delta_hash_mode')!='GIT_DIFF_BINARY_RAW_V1'
+            or record.get('direct_source_parent')!=seed_checkpoint
+            or record.get('source_delta_sha256')!=hashlib.sha256(stage_delta).hexdigest()
+            or record.get('changed_source_paths')!=sorted(_git(root,'diff','--name-only',seed_checkpoint,checkpoint).splitlines())):
+        raise PlanError('pre-plan abort direct checkpoint source delta mismatch')
+    pins = review.get('source_bindings', {})
+    if set(pins) != PRE_PLAN_ABORT_SOURCES:
+        raise PlanError('pre-plan abort review scope missing/extra')
+    for p in PRE_PLAN_ABORT_SOURCES:
+        raw = _abort_object(root,checkpoint,p)
+        pin = pins[p]
+        if (pin.get('hash_mode') != 'UTF8_LF' or pin.get('git_blob') != _git(root,'rev-parse',checkpoint+':'+p)
+                or pin.get('sha256') != hashlib.sha256(raw.replace(b'\r\n',b'\n')).hexdigest()):
+            raise PlanError('pre-plan abort approved source hash mismatch')
+    seed_grant=_abort_object(root,seed_pub,seed_path,json_value=True)
+    seed_delta=_planner_bootstrap_source_delta(root,base,seed_checkpoint)
+    if hashlib.sha256(seed_delta).hexdigest()!=seed_grant.get('proposed_patch_sha256'):
+        raise PlanError('pre-plan abort installed seed differs from proposed seed bytes')
+    legal_seed=_planner_bootstrap_repair_scope(root,{**binding,'base_commit':base},seed,abort_successor={
+        'seed_checkpoint':seed_checkpoint,'source_after_git_blobs':{p:pins[p]['git_blob'] for p in ('tools/execution_planner.py','tests/test_execution_planner.py')}},authority_head=consumed)
+    if legal_seed!={'tools/execution_planner.py','tests/test_execution_planner.py'}:
+        raise PlanError('pre-plan abort supported exact two-file seed not consumed')
+    retire={seed_path:seed[seed_prefix+'_grant_blob'],path:proof['consumed_grant_blob'],
+        review_ref['path']:review_ref['git_blob'],user['path']:user['git_blob'],
+        user_proof['coordinator_verification']['path']:user_proof['coordinator_verification']['git_blob'],
+        **{p:pin['git_blob'] for p,pin in transport.items()}}
+    if len(retire)!=5+len(transport):
+        raise PlanError('pre-plan abort consumed transport aliases collide')
+    return {'binding':binding,'proof':proof,'grant':grant,'review':review,
+        'source_paths':set(PRE_PLAN_ABORT_SOURCES),'retire_bindings':retire}
+
+
+def admit_pre_plan_abort(root, request):
+    """Installed-seed read-only admission before successor source mutation."""
+    root=Path(root);metadata=request['metadata'];manifest=request['manifest']
+    facts=_pre_plan_abort_authority(root,manifest,metadata,admission_head=request['expected_dispatch_head'])
+    return {'status':'PASS','mode':'PRE_PLAN_ABORT_SOURCE_ADMISSION','acquire_lock':False,
+        'consume_grant':False,'canonical_product_execution_allowed':False,
+        'binding':facts['binding'],'expected_dispatch_head':facts['expected_dispatch_head'],
+        'grant_publication_commit':facts['proof']['grant_publication_commit'],
+        'original_authorization_blob':facts['original_authorization_blob'],
+        'direct_source_parent':facts['direct_source_parent'],
+        'patch_sha256':facts['grant']['proposal']['sha256'],
+        'allowed_source_paths':sorted(facts['source_paths']),
+        'after_source_bindings':facts['review']['source_bindings']}
+
+
+def prepare_pre_plan_abort_consumption(root, request, checkpoint):
+    """Prepare an exact native-consumption payload; never publish or approve it."""
+    root=Path(root)
+    caller=_abort_native_caller(root,request['metadata'])
+    facts=_pre_plan_abort_authority(root,request['manifest'],request['metadata'],
+        admission_head=request['expected_dispatch_head'],install_checkpoint=checkpoint)
+    b=facts['binding'];g=facts['grant'];head=facts['expected_dispatch_head'];path=facts['proof']['grant_path']
+    record={'count':1,'original_authorization_blob':facts['original_authorization_blob'],
+        'source_checkpoint':checkpoint,'reported_patch_sha256':g['proposal']['sha256'],
+        'expected_dispatch_head':head,'source_delta_hash_mode':'GIT_DIFF_BINARY_RAW_V1',
+        'direct_source_parent':facts['direct_source_parent'],
+        'source_delta_sha256':hashlib.sha256(_abort_delta(root,facts['direct_source_parent'],checkpoint)).hexdigest(),
+        'changed_source_paths':sorted(_git(root,'diff','--name-only',facts['direct_source_parent'],checkpoint).splitlines())}
+    receipt={**g,'consumption':record};raw=(json.dumps(receipt,sort_keys=True,indent=2)+'\n').encode('utf8')
+    receipt_blob=subprocess.check_output(['git','hash-object','--stdin'],cwd=root,input=raw).decode().strip()
+    before=_abort_object(root,head,'CENTRAL/CODEX_JOB_STATE.md').decode('utf8')
+    state=skill_router._parse_metadata('\n'.join(line for line in before.splitlines() if re.match(r'^[a-z_0-9]+:',line)))
+    if state.get('executor_status') not in {'PENDING','ACTIVE','INTERRUPTED'}:
+        raise PlanError('pre-plan abort native consumption activity is invalid')
+    values={'executor_status':'ACTIVE','executor_note':'exact one-use pre-plan abort repair consumed; no product authority',
+        'pre_plan_abort_grant':path,'pre_plan_abort_grant_blob':receipt_blob,
+        'pre_plan_abort_grant_publication_commit':facts['proof']['grant_publication_commit'],
+        'pre_plan_abort_original_authorization_blob':facts['original_authorization_blob'],
+        'pre_plan_abort_source_checkpoint':checkpoint,'pre_plan_abort_consumption_parent':head,
+        'pre_plan_abort_grant_consumed':'true'}
+    lines=[line for line in before.splitlines() if line.split(':',1)[0] not in values]
+    lines.extend(k+': '+v for k,v in values.items())
+    return {'status':'PASS','mode':'PRE_PLAN_ABORT_CONSUMPTION_PAYLOAD_NOT_PUBLICATION',
+        'binding':b,'expected_dispatch_head':head,'grant_path':path,'consumed_grant_blob':receipt_blob,
+        'grant_utf8':raw.decode('utf8'),'state_utf8':'\n'.join(lines)+'\n','native_caller':caller}
+
+
+def _abort_native_caller(root, binding):
+    """Corroborate the host's caller locator, never a supplied writer UUID."""
+    import os
+    thread=os.environ.get('CODEX_THREAD_ID')
+    if not thread or thread!=binding['executor_thread_id']:
+        raise PlanError('pre-plan abort missing/foreign native calling thread locator')
+    original=skill_router._parse_metadata(subprocess.check_output(['git','cat-file','blob',binding['input_blob']],cwd=root).decode('utf8'))
+    actual=runtime_levels.native_runtime(thread,root)
+    with Path(actual['journal']).open('rb') as stream:header=json.loads(stream.readline()).get('payload',{})
+    header_source=header.get('source')
+    if (header.get('id')!=thread or header.get('parent_thread_id')
+            or (isinstance(header_source,dict) and header_source.get('subagent'))
+            or not isinstance(header_source,(dict,str)) or actual.get('source')!='NATIVE_TURN_CONTEXT'
+            or not actual.get('turn_id') or actual.get('thread_id')!=thread
+            or not original.get('runtime_model') or not original.get('runtime_reasoning_effort')
+            or actual.get('model')!=original['runtime_model']
+            or actual.get('reasoning')!=original['runtime_reasoning_effort']):
+        raise PlanError('pre-plan abort actual native caller configuration/parentage mismatch')
+    return {**actual,'caller_locator_source':'CODEX_THREAD_ID','actual_caller_validated':True}
+
+
+def validate_bootstrap_consumption(root, request):
+    """Typed coordinator candidate gate for the existing exact two-file seed kind."""
+    root=Path(root);b=request['binding'];proof=request['proof'];candidate=request['candidate_commit'];head=request['expected_dispatch_head']
+    if (_abort_parents(root,candidate)!=[head]
+            or _git(root,'ls-remote','origin','refs/heads/gpt-dispatch')!=head+'\trefs/heads/gpt-dispatch'
+            or _git(root,'rev-parse','HEAD')!=proof.get('planner_transition_bootstrap_repair_checkpoint')
+            or _git(root,'status','--porcelain','--untracked-files=all')):
+        raise PlanError('Planner seed candidate source/current native control differs')
+    prefix='planner_transition_bootstrap_repair';path=proof[prefix+'_grant'];pub=proof[prefix+'_grant_publication_commit']
+    grant=_abort_object(root,pub,path,json_value=True)
+    if 'consumption' in grant:
+        raise PlanError('Planner seed publication already contains consumption')
+    delta=_planner_bootstrap_source_delta(root,b['base_commit'],proof[prefix+'_checkpoint'])
+    if (hashlib.sha256(delta).hexdigest()!=grant.get('proposed_patch_sha256')
+            or proof.get(prefix+'_consumption_commit')!=candidate
+            or _planner_bootstrap_repair_scope(root,b,proof,authority_head=candidate)!={'tools/execution_planner.py','tests/test_execution_planner.py'}):
+        raise PlanError('Planner seed exact typed candidate consumption mismatch')
+    return {'status':'PASS','mode':'PLANNER_SEED_CANDIDATE_VALIDATION_NOT_DURABLE',
+        'expected_dispatch_head':head,'candidate_commit':candidate,'binding':b,
+        'requires_coordinator_publication':True,'publish_via':'existing gpt_dispatch_write_scope and Invoke-ExactGitPush',
+        'acquire_lock':False,'canonical_product_execution_allowed':False}
+
+
+
+def _abort_native_ack_effects(root, binding, previous, acknowledged, original_input):
+    """Mirror only native ACK's declared ingress deletion and exact CSV supersession."""
+    import csv,io
+    effects=set();input_owner=skill_router._parse_metadata(original_input.decode('utf8'))
+    def entry(commit,path):
+        row=_git(root,'ls-tree',commit,'--',path)
+        if not row:return None
+        match=re.fullmatch(r'(100644|100755) blob ([a-f0-9]{40})\t'+re.escape(path),row)
+        if not match:raise PlanError('pre-plan abort native ACK nonregular transport owner')
+        return match[1],match[2]
+    ingress=input_owner.get('ingress','')
+    if ingress:
+        if ingress!='DATA/Download/'+binding['task_id']+'.md':
+            raise PlanError('pre-plan abort native ACK foreign ingress declaration')
+        locked=entry(binding['dispatch_lock_commit'],ingress)
+        if (locked is None or entry(previous,ingress)!=locked or entry(acknowledged,ingress) is not None):
+            raise PlanError('pre-plan abort native ACK exact ingress deletion/blob mismatch')
+        effects.add(ingress)
+    path='TEMPORARY/MANIFEST.csv';locked=entry(binding['dispatch_lock_commit'],path)
+    prior=entry(previous,path);after=entry(acknowledged,path)
+    if locked is None:
+        if prior is not None or after is not None:
+            raise PlanError('pre-plan abort native ACK unbound manifest appeared')
+        return effects
+    if prior!=locked or after is None or after[0]!=locked[0]:
+        raise PlanError('pre-plan abort native ACK manifest original blob/retention mismatch')
+    before_raw=_abort_object(root,previous,path);after_raw=_abort_object(root,acknowledged,path)
+    try:
+        before=list(csv.reader(io.StringIO(before_raw.decode('utf-8-sig'),newline=''),strict=True))
+        observed=list(csv.reader(io.StringIO(after_raw.decode('utf-8-sig'),newline=''),strict=True))
+    except (UnicodeError,csv.Error) as error:
+        raise PlanError('pre-plan abort native ACK malformed manifest CSV') from error
+    if not before or len(before)==1:
+        # Native Import-Csv produces no objects; ConvertTo-Csv then emits no header.
+        expected=[]
+    else:
+        headers=before[0];names=[name.casefold() for name in headers]
+        if len(set(names))!=len(names) or not {'task_id','status'}.issubset(names):
+            raise PlanError('pre-plan abort native ACK manifest schema mismatch')
+        task_index=names.index('task_id');status_index=names.index('status')
+        expected=[headers]
+        for row in before[1:]:
+            if len(row)!=len(headers):
+                raise PlanError('pre-plan abort native ACK malformed manifest row')
+            replacement=list(row)
+            if row[task_index].casefold()==binding['task_id'].casefold() and row[status_index].casefold()=='temporary':
+                replacement[status_index]='SUPERSEDED'
+            expected.append(replacement)
+    if observed!=expected:
+        raise PlanError('pre-plan abort native ACK changed foreign manifest data')
+    if after[1]!=prior[1]:effects.add(path)
+    return effects
+
+
+def _verify_abort_live_control(root, facts):
+    """Only activity, exact native ACK, and exact post-ACK retirement may follow consumption."""
+    b=facts['binding']; proof=facts['proof']; state_path='CENTRAL/CODEX_JOB_STATE.md'
+    input_path='CENTRAL/CODEX_INPUT.md'; consumed=proof['consumption_commit']
+    live=_git(root,'rev-parse','origin/gpt-dispatch')
+    chain=list(reversed(_abort_chain(root,live,consumed)))
+    def state(c):
+        raw=_abort_object(root,c,state_path).decode('utf8')
+        return skill_router._parse_metadata('\n'.join(line for line in raw.splitlines() if re.match(r'^[a-z_0-9]+:',line)))
+    original=subprocess.check_output(['git','cat-file','blob',b['input_blob']],cwd=root).replace(b'\r\n',b'\n')
+    terminal_input=re.sub(br'^status:\s*READY$',b'status: BLOCKED',original,flags=re.M)
+    previous=consumed; prior=state(previous); ack=False; retired=False
+    for commit in chain:
+        current=state(commit)
+        changed=set(_git(root,'diff','--name-only',previous,commit).splitlines())
+        if not ack and current.get('status')=='RUNNING':
+            activity={'executor_status','executor_note','executor_checkpoint'}
+            if (current.get('executor_status') not in {'ACTIVE','PENDING','INTERRUPTED'}
+                    or changed!={state_path} or _git(root,'rev-parse',commit+':'+input_path)!=b['input_blob']
+                    or {k:v for k,v in current.items() if k not in activity}!={k:v for k,v in prior.items() if k not in activity}):
+                raise PlanError('pre-plan abort post-consumption activity changed authority')
+        elif not ack:
+            removed={'executor_status','executor_note','executor_checkpoint','running_input_blob','running_main_base'}
+            expected={k:v for k,v in prior.items() if k not in removed};expected['status']='BLOCKED'
+            side_effects=_abort_native_ack_effects(root,b,previous,commit,original)
+            if (changed!={state_path,input_path}|side_effects or current!=expected
+                    or _abort_object(root,commit,input_path).replace(b'\r\n',b'\n')!=terminal_input):
+                raise PlanError('pre-plan abort exact native ACK identity/input changed')
+            ack=True
+        elif not retired:
+            expected={k:v for k,v in prior.items() if k not in {'pre_plan_abort_grant','planner_transition_bootstrap_repair_grant'}}
+            reference=current.get('pre_plan_abort_terminal_reference','')
+            pattern=r'([a-f0-9]{40}):RESULTS/'+re.escape(b['task_id'])+r'\.json#pre_plan_abort'
+            match=re.fullmatch(pattern,reference)
+            if not match: raise PlanError('pre-plan abort retirement terminal reference missing')
+            owner='RESULTS/'+b['task_id']+'.json'
+            if _git(root,'rev-parse',match[1]+':'+owner)!=_git(root,'rev-parse','HEAD:'+owner):
+                raise PlanError('pre-plan abort retirement canonical terminal blob changed')
+            expected['pre_plan_abort_terminal_reference']=reference
+            pins=facts['retire_bindings']
+            if changed!=set(pins)|{state_path} or current!=expected:
+                raise PlanError('pre-plan abort exact retirement state/scope changed')
+            for path,blob in pins.items():
+                if (_git(root,'rev-parse',previous+':'+path)!=blob
+                        or _git(root,'ls-tree','--name-only',commit,'--',path)):
+                    raise PlanError('pre-plan abort retirement pinned transport missing/changed')
+            retired=True
+        else:
+            raise PlanError('pre-plan abort current authority has a later control transition')
+        previous=commit;prior=current
+    return {'ack_observed':ack,'retirement_observed':retired}
+
+
+def verify_pre_plan_abort(root, manifest, metadata=None):
+    """Terminal-only verified abort; no plan, model execution or Job promotion."""
+    root=Path(root)
+    pointer=load_task_manifest(root/'CENTRAL/ACTIVE_JOB_CONTRACT.json')
+    metadata=metadata if metadata is not None else pointer['current_task']
+    facts=_pre_plan_abort_authority(root,manifest,metadata); b=facts['binding']; proof=facts['proof']
+    control=_verify_abort_live_control(root,facts)
+    _git(root,'merge-base','--is-ancestor',proof['source_checkpoint'],'HEAD')
+    for field in ('canonical_product_execution_count','scientific_execution_count'):
+        if type(manifest.get(field)) is not int or manifest[field] != 0:
+            raise PlanError('pre-plan abort requires zero canonical product/science execution')
+    if (manifest.get('research_execution_occurred') is not False or manifest.get('job_complete') is not False
+            or manifest.get('uses_2026_outcomes') is not False or manifest.get('product_executions') != []):
+        raise PlanError('pre-plan abort cannot certify product/research/Job completion')
+    report=root/('RESULTS/'+b['task_id']+'.md')
+    from tools.job_controller import validate_blocker_evidence_text
+    if (manifest.get('terminal_evidence') != report.relative_to(root).as_posix()
+            or not validate_blocker_evidence_text(report.read_text(encoding='utf8'))):
+        raise PlanError('pre-plan abort complete blocker matrix missing')
+    prior_pointer=json.loads(_abort_object(root,b['dispatch_base_commit'],'CENTRAL/ACTIVE_JOB_CONTRACT.json'))
+    prior_auth=json.loads(_abort_object(root,b['dispatch_base_commit'],'CENTRAL/MAINLINE_AUTHORIZATION.json'))
+    prior_path=prior_pointer['terminal_manifest']; prior_blob=_git(root,'rev-parse',b['dispatch_base_commit']+':'+prior_path)
+    prior=json.loads(_abort_object(root,b['dispatch_base_commit'],prior_path))
+    preserve={'base_pointer_blob':_git(root,'rev-parse',b['dispatch_base_commit']+':CENTRAL/ACTIVE_JOB_CONTRACT.json'),
+        'prior_terminal_path':prior_path,'prior_terminal_git_blob':prior_blob,
+        'prior_frozen_v62_preservation':prior.get('frozen_v62_preservation')}
+    if (manifest.get('prior_job_preservation') != preserve or prior_pointer.get('job_status') != 'COMPLETE'
+            or prior_pointer.get('status') != 'COMPLETE' or prior.get('status') != 'COMPLETE'
+            or prior.get('job45_research_previously_complete') is not True
+            or prior.get('frozen_v62_preservation',{}).get('accepted_science') != 42):
+        raise PlanError('pre-plan abort immutable completed Job inheritance missing')
+    authority=load_task_manifest(root/'CENTRAL/MAINLINE_AUTHORIZATION.json')
+    ignored={'active_task_id','last_terminal_task_id','last_terminal_task_status'}
+    if ({k:v for k,v in authority.items() if k not in ignored} != {k:v for k,v in prior_auth.items() if k not in ignored}
+            or authority.get('active_task_id') is not None or authority.get('last_terminal_task_id') != b['task_id']
+            or authority.get('last_terminal_task_status') != 'BLOCKED'):
+        raise PlanError('pre-plan abort Job authorization/gates changed')
+    if any(pointer['current_task'].get(k)!=metadata.get(k) for k in b):
+        raise PlanError('pre-plan abort pointer owner immutable identity mismatch')
+    mutable={'task_id','status','base_commit','current_task','terminal_manifest','terminal_evidence',
+             'last_terminal_task_id','last_terminal_task_status'}
+    if ({k:v for k,v in pointer.items() if k not in mutable} != {k:v for k,v in prior_pointer.items() if k not in mutable}
+            or pointer.get('task_id') != b['task_id'] or pointer.get('status') != 'BLOCKED'
+            or pointer.get('base_commit') != b['dispatch_base_commit'] or pointer.get('job_status') != 'COMPLETE'
+            or pointer.get('terminal_manifest') != 'RESULTS/'+b['task_id']+'.json'
+            or pointer.get('terminal_evidence') != manifest['terminal_evidence']):
+        raise PlanError('pre-plan abort thin pointer/Job inheritance mismatch')
+    lifecycle={'CENTRAL/CURRENT_STATUS.md','CENTRAL/ACTIVE_JOB_CONTRACT.json','CENTRAL/MAINLINE_AUTHORIZATION.json','CENTRAL/ARCHITECTURE_REVIEW_STATE.json'}
+    prior_accounting=json.loads(_abort_object(root,b['dispatch_base_commit'],'CENTRAL/ARCHITECTURE_REVIEW_STATE.json'))
+    current_accounting=load_task_manifest(root/'CENTRAL/ARCHITECTURE_REVIEW_STATE.json')
+    policy=skill_router.load_policy(root/'CENTRAL/SKILL_ROUTING_POLICY.json')
+    from datetime import datetime,timezone
+    now=skill_router._parse_time(current_accounting.get('architecture_review_due_at')) or datetime.now(timezone.utc)
+    locked_text=_abort_object(root,b['dispatch_lock_commit'],'CENTRAL/CODEX_JOB_STATE.md').decode('utf8')
+    locked=skill_router._parse_metadata('\n'.join(line for line in locked_text.splitlines() if re.match(r'^[a-z_0-9]+:',line)))
+    due=skill_router._entries(locked.get('architecture_review_triggers'))
+    expected=skill_router.apply_terminal_transition(copy.deepcopy(prior_accounting),metadata,'BLOCKED',b['mainline_job'],now,policy,due)
+    if current_accounting not in (prior_accounting,expected):
+        raise PlanError('pre-plan abort ordinary architecture/retry accounting changed')
+    results={'RESULTS/'+b['task_id']+s for s in ('.json','.md')}
+    changed=set(_git(root,'diff','--name-only',b['dispatch_base_commit'],'--').splitlines())
+    changed.update(_git(root,'ls-files','--others','--exclude-standard').splitlines())
+    if changed-facts['source_paths']-lifecycle-results:
+        raise PlanError('pre-plan abort product/ungranted canonical mutation')
+    for p,pin in facts['review']['source_bindings'].items():
+        full=root/p
+        if (full.is_symlink() or not full.is_file()
+                or hashlib.sha256(full.read_bytes().replace(b'\r\n',b'\n')).hexdigest() != pin['sha256']
+                or _git(root,'rev-parse',':'+p) != pin['git_blob']):
+            raise PlanError('pre-plan abort physical/index source drift')
+    return {'status':'PASS','mode':'PRE_PLAN_ABORT','fresh_execution':False,
+            'task_id':b['task_id'],'job_complete':False,'source_paths':sorted(facts['source_paths']),**control}
+
+
 def verify_package(root, manifest, *, metadata=None, verify_checks=True, return_compiled_metadata=False):
     """Bind the frozen plan, all physical effects and selected receipts, without execution."""
     if metadata is None:
         pointer=load_task_manifest(Path(root)/'CENTRAL/ACTIVE_JOB_CONTRACT.json');metadata=pointer['current_task']
+    if 'pre_plan_abort' in manifest:
+        result=verify_pre_plan_abort(root,manifest,metadata)
+        compiled=skill_router._pre_plan_abort_metadata(root,metadata,manifest,result)
+        return (result,compiled) if return_compiled_metadata else result
     if metadata.get('intent_schema')!=INTENT_SCHEMA:
         return {'status':'PASS','mode':'EXACT_BASE_LEGACY','fresh_execution':False}
     metadata,plan,compiled,legacy_text_bindings,repair_paths,changed,implicit = _verify_package_structure(root,manifest,metadata)
@@ -6393,7 +7089,7 @@ def verify_package(root, manifest, *, metadata=None, verify_checks=True, return_
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['bootstrap', 'compile', 'verify-plan', 'verify-terminal', 'verify-package', 'validate-publication','verify-closure-compatibility'])
+    parser.add_argument('command', choices=['bootstrap', 'compile', 'verify-plan', 'verify-terminal', 'verify-package', 'validate-publication','verify-closure-compatibility','admit-pre-plan-abort','prepare-abort-consumption','validate-bootstrap-consumption'])
     parser.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument('--input', type=Path); parser.add_argument('--state', type=Path)
     parser.add_argument('--base'); parser.add_argument('--plan', type=Path)
@@ -6402,7 +7098,13 @@ def main():
     parser.add_argument('--previous-plan', type=Path); parser.add_argument('--manifest', type=Path)
     args = parser.parse_args()
     try:
-        if args.command == 'bootstrap':
+        if args.command == 'validate-bootstrap-consumption':
+            result=validate_bootstrap_consumption(args.repo,json.loads(args.facts.read_text(encoding='utf8')))
+        elif args.command == 'prepare-abort-consumption':
+            result=prepare_pre_plan_abort_consumption(args.repo,json.loads(args.facts.read_text(encoding='utf8')),args.base)
+        elif args.command == 'admit-pre-plan-abort':
+            result=admit_pre_plan_abort(args.repo,json.loads(args.facts.read_text(encoding='utf8')))
+        elif args.command == 'bootstrap':
             text = args.input.read_text(encoding='utf8'); metadata = skill_router._parse_metadata(text)
             result = bootstrap(args.repo, metadata, text, base=args.base)
         elif args.command == 'compile':
