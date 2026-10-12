@@ -8,14 +8,17 @@
   "source": {
     "repo": "WCDAI-0319/002_TW_Stock",
     "expected_main_head": "10f09d3c05940cbac5b48834a3015db5838de3ca",
-    "expected_dispatch_head": "b655e1e4b6a2774b128a781ff47b60b2a90aec47",
     "prior_task": "GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011",
     "prior_disposition": "USER_CANCELLED_STOPLOSS_NOT_FORMAL_TERMINAL",
     "prior_ci": {
       "run_id": 38213583368,
       "conclusion": "failure",
       "not_accepted_as_pass": true
-    }
+    },
+    "prior_executor_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+    "prior_executor_alias": "TW_11",
+    "expected_dispatch_head_at_initial_preparation": "b655e1e4b6a2774b128a781ff47b60b2a90aec47",
+    "dispatch_ref_validation": "Fetch current gpt-dispatch and main immediately before any action; do not treat historical preparation SHA as latest ref."
   },
   "task_header_candidates": {
     "task_class": "governance_repair",
@@ -26,9 +29,12 @@
     "requested_level": "LEVEL_3",
     "writer_native_model": "gpt-6.1-sol",
     "writer_reasoning": "high",
-    "executor_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+    "executor_thread_id": null,
     "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
-    "model_floor_note": "The governance_repair class contains SOL_XHIGH (L4) protected units under the current policy; requested L3 parent is tentative, not proof of a legal final writer/terminal. OpenClaw audit uses its separate L1-L3 advisory-only routing; it cannot bypass protected unit floors."
+    "model_floor_note": "L3 SOL_HIGH writer is tentative and must be native-verified in TW12. Governance-repair and terminal semantic units retain SOL_XHIGH L4 floors; protected higher read-only child proof does not transfer sole canonical writer. Never fake an L4 parent with L3 session.",
+    "executor_session_alias": "TW12",
+    "executor_thread_id_resolution": "MUST_RESOLVE_ACTUAL_NATIVE_THREAD_ID_FROM_TW12_BEFORE_FORMAL_READY",
+    "executor_session_identity_source": "OpenClaw TW12 native runtime probe; do not infer from TW_11 or GitHub history"
   },
   "goal": "Minimal original-feature completion: verify Jev connectivity, reduce redundant GitHub Actions minutes and push/recheck cost, and reduce actual token/context waste, with no additional governance-framework architecture.",
   "workstreams": [
@@ -70,15 +76,16 @@
     "Original previous CANCELLED remains immutable history and is never represented as formal COMPLETE/BLOCKED/FAILED"
   ],
   "readiness_gate": {
-    "status": "WAITING_FOR_REAL_EXECUTOR_PRE_READY_PROOF",
-    "reason": "Original control pair was manually CANCELLED outside the enumerated normal lifecycle; do not assume native tool accepts the transition. Original Windows checkout cannot be inspected by this ChatGPT GitHub connector.",
+    "status": "WAITING_FOR_TW12_NATIVE_READINESS",
+    "reason": "A new TW12 Codex session is requested to avoid TW_11's long history. TW12's actual native thread_id/model/effort/checkout and this manually-CANCELLED predecessor's admission compatibility are unverified; this file is not READY.",
     "required_native_verification": [
-      "Confirm original Codex thread identity gpt-6.1-sol/high, literal checkout and origin identity",
-      "Run tools/execution_readiness.py --repo <real_checkout> --checkout <real_checkout> --target-repo WCDAI-0319/002_TW_Stock --base 10f09d3c05940cbac5b48834a3015db5838de3ca --phase pre-ready and record exact PASS/STOP",
-      "Confirm scope-based new task GOVERNANCE_REOPEN authority and no conflicting RUNNING task; distinguish administrative CANCELLED from ordinary terminal",
-      "Provide only small PASS/STOP evidence with exact head and dirty-path detail if any; no source mutations or new READY by executor"
+      "OpenClaw calls TW12, not TW_11. Obtain actual TW12 native session/thread ID and model/effort from real Codex host. Do not invent or copy TW_11 ID.",
+      "Verify TW12 actual execution checkout and origin; compare current main and gpt-dispatch heads freshly; check project state and no active conflicting RUNNING lock.",
+      "Run existing tools/execution_readiness.py --repo <actual TW12 checkout> --checkout <actual TW12 checkout> --target-repo WCDAI-0319/002_TW_Stock --base <fresh current main SHA> --phase pre-ready, read-only. Report exact result and native identity (not credentials).",
+      "Use real TW12 identity, not historical TW_11 binding, in a proposed fresh READY pair. Check governance_repair L4 work-unit floors and no-plan original incident without fabricating normal terminal state.",
+      "If any native identity or legitimate READY verification fails, report one minimal STOP and findings gathered, without initiating Bootstrap, mutation or Lock reset."
     ],
-    "coordinator_next_action": "Only after host native readiness PASS, build a fresh exact-pair READY + USER_AUTHORIZED_REOPEN ingress via existing CENTRAL/DISPATCH_CONTRACT.md checks and expected-SHA publication. Do not force the CANCELLED state or self-certify a native runner."
+    "coordinator_next_action": "After verified TW12 native runtime and exact checkout evidence, GPT Coordinator may publish a NEW valid READY pair, using original DISPATCH_CONTRACT.md and fresh current refs; no automatic grant from old JSON or TW_11 history. Only then may OpenClaw invoke TW12's 'do job'."
   },
   "not_ready": true,
   "not_execution_plan": true,
@@ -86,9 +93,9 @@
   "not_authority_receipt": true,
   "openclaw_supervisor_dispatch": {
     "actor": "OpenClaw (龍蝦)",
-    "responsibility": "Orchestrate and supervise the original native Codex executor: invoke Codex for read-only host checks and diagnostics now, choose truthful model tiers per work unit, review outcomes, and after legitimate READY invoke Codex 'do job' for canonical changes. GPT remains coordinator, Codex alone is canonical writer; OpenClaw is NOT a separate writer.",
-    "start": "Read the single GitHub task file and check current refs. Invoke original Codex for the smallest native read-only diagnostics and pre-READY identity/check, then coordinate lawful READY through existing Coordinator. Once exact READY is published and verified, call original Codex 'do job' and monitor until lawful terminal or one blocker. No redundant user GO requests.",
-    "authorization": "User explicitly assigned OpenClaw to CALL and supervise Codex. Current task file is PRE-READY; this authorizes read-only Codex diagnostics now but NOT acquiring RUNNING or changing main before actual valid READY. Existing user's Go next authorizes the task goal but does not itself manufacture native proof.",
+    "responsibility": "OpenClaw supervises NEW TW12 Codex session for this TW_Stock task. Invoke TW12 for read-only native identity, host readiness, GitHub/Token/Jev diagnostics; after legally published fresh READY invoke TW12 'do job' under sole canonical-writer lock. Preserve TW_11 as retired historical evidence; GPT coordinates approvals.",
+    "start": "Fetch this single GitHub file from latest gpt-dispatch. Route to Codex session alias TW12 (new context), never default TW_11. Obtain actual TW12 host thread ID/model and perform read-only native readiness/diagnostics. Ask Coordinator for fresh valid READY after PASS. Then call TW12 'do job' and supervise; on STOP report exact cause.",
+    "authorization": "User authorized switching from TW_11 to new TW12 Codex session to reduce reused historical context. Current file authorizes limited read-only checks via TW12 and workflow coordination; source mutations and RUNNING lock remain subject to the actual legally validated new READY.",
     "runtime_routing": {
       "selection_rule": "Actual host-verified model profile only; prefer deterministic shell/API before AI. Escalate only when needed for unresolved analysis; do not invent runtime availability or token savings.",
       "L1": {
@@ -123,15 +130,15 @@
         "invocation": "DISABLED_FOR_THIS_TASK"
       },
       "manual_high_profiles": "No Astra XHigh/Max/Pro or other manual profile automatic invocation; only with an explicit user command.",
-      "keep_supervisor_actor": "OpenClaw calls and supervises native Codex; do not change the one canonical Writer, forge runtime levels, spawn agents per substep, or misapply L3 to protected L4 units. Higher protected work may require L4 authorized runtime and explicit handoff, not automatic illegal upgrade."
+      "keep_supervisor_actor": "OpenClaw orchestrates and supervises actual native TW12 Codex. Keep single canonical writer, no cross-session writer while RUNNING, no fabricated native model/effort or thread ID. L3 is only tentative; protected semantics must obey verified L4 floors with lawful actor."
     },
     "instructions": {
       "github": "Use actual Actions run/job billing and timestamps when available. Compare push and PR duplication, concurrency, fetch/checkout churn, fast/full and cache opportunities, runner OS split. Protect exact SHA/CI/ACK and required safety tests. Do not assume every push/PR overlap is redundant.",
       "token": "Assess unchanged-hash evidence rereads, duplicated verification, repeated escalations and baton size. Report actual usage only with available host metrics; otherwise proxy estimates clearly labeled. Fixed scripts/queries before L1.",
       "jev": "Prior evidence is CREDENTIALS_UNAVAILABLE/zero HTTP. Verify preexisting TYPESAFE_API_KEY/JEV_API_KEY presence without printing or exporting secrets; inspect existing adapter and endpoint. A single real minimal typed choice only when credential and already-approved non-additional-cost usage are demonstrable. Report actual HTTP/schema/latency only when genuinely observed; otherwise stop Jev subtask with exact reason. Continue other work.",
-      "capabilities": "Verify what OpenClaw can actually access: GitHub read/API/Actions minutes, token metrics, existing Jev key reference and native Codex status. Do not imply unavailable systems were inspected.",
+      "capabilities": "Determine actual OpenClaw→TW12 Codex invocation route and actual TW12 session/thread ID, GitHub/Actions, cost telemetry, existing Jev key presence and native status. If no TW12 host route is exposed, report TW12_ROUTING_UNAVAILABLE, do not fall back silently to TW_11.",
       "no_changes": "Before new READY: Codex/OpenClaw read-only on canonical branches (tests in safe isolated/nontracked workspace only); no CI restart or GitHub settings/source/lock mutations. After valid READY: original Codex may change only task-authorized paths, tests and exact CI with its RUNNING lock. Do not alter Planner/Terminal/Bootstrap, secrets, paid credentials, history, or permanent monitoring services.",
-      "scope_guard": "Prior CODEX task is administratively CANCELLED, not normal terminal CI/ACK. The current file is not READY. OpenClaw MUST call Codex for native pre-ready now; ONLY after proof and Coordinator-published lawful READY shall it invoke 'do job'. Do not pretend manual cancellation is normal tool-supported terminal; STOP once with evidence if admission rejects transition.",
+      "scope_guard": "Prior TW_11 task was administratively CANCELLED, not formally CI/ACK-retired. This is a new TW12 session, not authority to steal/transfer an actively owned lock. This JSON is PRE-READY diagnostic instruction only. After lawful fresh READY, TW12 alone may invoke 'do job'.",
       "retry_guard": "Retry an identical root cause at most twice; then give one blocker and the smallest safe alternative. Jev failure never blocks GitHub/Token reporting."
     },
     "outputs": {
@@ -141,11 +148,12 @@
       "terminal_rule": "For diagnosis, state actual evidence and waiting READY; once implementation is legitimately triggered by later READY, require real CI/ACK/retirement and truthful status. Never call the old CANCELLED task formal COMPLETE or rewrite failed CI."
     },
     "execution_protocol": {
-      "step1": "OpenClaw summons original Codex executor in native environment. Read current GitHub file and perform real host/pre-READY safety check and read-only GitHub Actions/token/Jev diagnostics. Codex can inspect, test without canonical mutation and report PASS/STOP; no 'do job' acquisition before READY.",
-      "step2": "Upon original native pre-READY PASS, pass exact proof/heads to GPT Coordinator to publish validated fresh READY via existing contract. If old manually-CANCELLED state or authority prevents valid READY, return one concrete STOP without fabricating it.",
-      "step3": "After verified READY, OpenClaw invokes Codex 'do job' for authorized scoped implementation, with original identity and relevant model profile. Codex acquires RUNNING, remains sole canonical writer, performs minimal necessary source/tests/CI/evidence and rightful terminal.",
-      "step4": "OpenClaw polls real statuses without creating a second controller or lock; on genuine unresolvable blocker report exact root cause and smallest action rather than repeated repair subprojects.",
-      "trigger_usage": "'do job' is the Codex acquired-task execution entry, not a standalone OpenClaw-only diagnostic command. OpenClaw should call Codex in BOTH read-only initial phase and after READY; use do job in the latter."
+      "step1": "OpenClaw summons TW12 (new Codex session), proves its REAL native thread ID/model/effort and checkout. It performs the minimum read-only host/pre-READY check plus GitHub/Token/Jev diagnostics, not TW_11.",
+      "step2": "Give actual TW12 native proof and fresh refs to GPT for independently validated READY under existing dispatch contract. A manually-CANCELLED prior task is not ordinary terminal CI/ACK. If validator rejects, STOP once with exact reason.",
+      "step3": "Only once TW12-binding fresh READY is verified, OpenClaw invokes TW12 'do job', respecting verified L3/L4 per-unit routing and sole original task writer rule; Codex alone performs any bounded canonical changes and CI/ACK.",
+      "step4": "OpenClaw tracks TW12's actual GitHub status until terminal or one blocker, without another writer or recursive governance repair.",
+      "trigger_usage": "OpenClaw calls TW12 Codex for initial READ-ONLY verification now. Call TW12 'do job' only after valid fresh READY; do not call TW_11 and do not rewrite old session/lock."
     }
-  }
+  },
+  "new_session_rationale": "TW12 is the user's new Codex session to avoid TW_11 accumulated transcript context; changing session does not alter GitHub single Writer and does not automatically reduce any unrelated OpenClaw memory/tool prompt overhead. Measure rather than invent token savings."
 }
