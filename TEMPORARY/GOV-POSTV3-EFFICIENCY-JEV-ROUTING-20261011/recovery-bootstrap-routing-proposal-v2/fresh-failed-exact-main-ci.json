@@ -1,0 +1,50 @@
+{
+  "status": "NG",
+  "reason": "REMOTE_WORKFLOW_NOT_SUCCESS",
+  "matching_runs": 1,
+  "conclusions": [
+    "failure"
+  ],
+  "sha": "eb8be13d577509b8c5c3e935c67ac3bb6c9a9777",
+  "workflow": "governance.yml",
+  "runs": [
+    {
+      "id": 38186734658,
+      "head_sha": "eb8be13d577509b8c5c3e935c67ac3bb6c9a9777",
+      "head_branch": "main",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/WCDAI-0319/002_TW_Stock/actions/runs/38186734658",
+      "created_at": "2026-10-12T00:06:13Z",
+      "updated_at": "2026-10-12T00:07:11Z"
+    }
+  ],
+  "jobs": [
+    {
+      "id": 114610555062,
+      "name": "checks",
+      "conclusion": "failure",
+      "failed_steps": [
+        "Recover exact committed task receipts"
+      ]
+    }
+  ],
+  "annotations": [
+    {
+      "path": ".github",
+      "start_line": 2,
+      "end_line": 2,
+      "annotation_level": "warning",
+      "message": "Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/",
+      "title": ""
+    },
+    {
+      "path": ".github",
+      "start_line": 25,
+      "end_line": 25,
+      "annotation_level": "failure",
+      "message": "Process completed with exit code 1.",
+      "title": ""
+    }
+  ]
+}

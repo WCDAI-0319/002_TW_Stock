@@ -1,0 +1,48 @@
+{
+  "actual_source_evidence": {
+    "canonical_status": "",
+    "exact_uniform_crlf_equivalence": true,
+    "git_blob": "5eb2073389b86d45c564b16130d4c38081935909",
+    "git_lf_raw_sha256": "f6ecb343c2c4a0fbc34518648b6cabc57fac405e88f8689ad27c7a3fa77d7e5a",
+    "installed_seed": "eb8be13d577509b8c5c3e935c67ac3bb6c9a9777",
+    "physical_raw_sha256": "682565ba74fa3eb3087491d637e4a53227311dabf1c11707268cb77b396ba13c",
+    "source_path": "tools/execution_planner.py",
+    "utf8_lf_sha256": "f6ecb343c2c4a0fbc34518648b6cabc57fac405e88f8689ad27c7a3fa77d7e5a"
+  },
+  "applies_to_v4_snapshot_only": true,
+  "authority_granted": false,
+  "canonical_source_changed": false,
+  "created_at_utc": "2026-10-12T03:05:17.498931+00:00",
+  "finding": {
+    "effect": "A genuine preinstall PASS can be stranded by postinstall validation even though source matches the approved UTF8_LF Git blob.",
+    "function": "_abort_recovery_bootstrap",
+    "line": 6685,
+    "minimum_fix": "Retain the physical raw hash, bind the normalized UTF8_LF hash to the exact installed seed Git blob, and permit physical raw bytes only as exact Git LF or uniformly converted Git CRLF. Prove a fresh installed-CRLF subprocess path without changing actual source/config/runtime proof.",
+    "path": "tools/execution_planner.py",
+    "severity": "P1",
+    "trigger": "Genuine clean installed seed imports physical CRLF bytes. Checker records their raw SHA256, while postinstall comparison demands SHA256 of Git LF bytes."
+  },
+  "kind": "FACTUAL_NONAUTHORITY_LATE_SOURCE_FINDING",
+  "native_runtime": {
+    "agent_path": "/root/govv3_two_file_review",
+    "depth": 1,
+    "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\11\\rollout-2026-10-11T12-44-55-01a12947-3587-79d1-8752-ecd848831d62.jsonl",
+    "model": "gpt-6.1-sol",
+    "parent_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+    "reasoning": "xhigh",
+    "source": "NATIVE_TURN_CONTEXT",
+    "thread_id": "01a12947-3587-79d1-8752-ecd848831d62",
+    "turn_id": "01a12e10-0f41-7a13-ad20-93d3542afa8c",
+    "writer_ownership_certified": false
+  },
+  "prior_full_patch_sha256": "f58c3d39b4222e66c494ace24e3f2cb5ebb025d91b259ef5835a3bb0217099cd",
+  "prior_review": {
+    "path": "recovery-bootstrap-independent-source-review-v4.json",
+    "preserved_immutable": true,
+    "raw_sha256": "42ace4ee8351930a7d58d3b3434b9c7d6fbf42e5801e18b41b072ef8814d9229",
+    "superseded_for_source_acceptance": true
+  },
+  "record_kind": "PROPOSAL_REVIEW_CORRECTION_NOT_GRANT",
+  "result": "CHANGES_REQUIRED",
+  "unresolved_findings": 1
+}

@@ -1,0 +1,266 @@
+{
+  "authority_granted": false,
+  "binding": {
+    "dispatch_base_commit": "b21b8c5e847c05daa34a9cee89b012403cdf8526",
+    "dispatch_lock_commit": "44584fc89e573beae5c1fe2dddb6c799651858e6",
+    "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+    "executor_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+    "input_blob": "599f84397a06178330440d0f5dfc7b4f1d687dfe",
+    "mainline_job": "JOB4_5",
+    "target_repo": "WCDAI-0319/002_TW_Stock",
+    "task_id": "GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011"
+  },
+  "canonical_source_applied_by_reviewer": false,
+  "canonical_status_clean": true,
+  "confirmed_effects": {
+    "exact_real_retirement_blob_pins_checked": 106,
+    "exact_real_transactions_checked": 5,
+    "ordinary_current_packet_hash_validation_remains_strict": true,
+    "raw_git_blob_and_sha_checks_unchanged": true,
+    "real_history_negatives": [
+      "ordinary kind rejects old mismatched publication",
+      "omitted EOL path rejects",
+      "actual Git raw hash alteration rejects",
+      "proposal manifest normalization rejects"
+    ],
+    "real_pure_history_AST_check": "PASS_READ_ONLY_NOT_AUTHORITY",
+    "route_and_native_writer_ownership_guards_not_changed_by_v6": true,
+    "separate_failed_nonauthority_EOL_history_kind": true,
+    "standalone_history_reader_AST_identical": true,
+    "unchanged_source_owner_count": 8,
+    "unchanged_source_owners": [
+      ".github/workflows/governance.yml",
+      "CENTRAL/WORKSPACE_POLICY.md",
+      "tests/test_execution_planner.py",
+      "tools/finalize_dispatch.ps1",
+      "tools/jev_checkpoints.py",
+      "tools/set_executor_status.ps1",
+      "tools/skill_router.py",
+      "tools/validate_terminal_current_status.ps1"
+    ]
+  },
+  "created_at_utc": "2026-10-12T04:30:43.428990+00:00",
+  "current_indexed_original_runtime": {
+    "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\11\\rollout-2026-10-11T02-08-26-01a106b4-ac34-7aa0-92ac-d4b9d4388910_01a12700-8105-7e23-a3af-87fae159c1e8.jsonl",
+    "model": "gpt-6.1-sol",
+    "reasoning": "high",
+    "source": "NATIVE_TURN_CONTEXT",
+    "thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+    "turn_id": "01a12e4c-3d15-7c11-b5ec-35034a51d458",
+    "writer_ownership_certified": false
+  },
+  "findings": [
+    {
+      "file": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\.runtime\\codex\\GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011\\recovery-bootstrap-source-proposal-v3\\tools\\execution_planner.py",
+      "finding": "Post-install consumption verification accepts verifier.path in any task packet directory, while the new standalone verifier requires the exact current proposal v1/v2 packet directory. The new same-root invariant is not rechecked at receipt admission.",
+      "function": "_abort_recovery_bootstrap",
+      "id": "POSTINSTALL_VERIFIER_PACKET_ROOT_INVARIANT",
+      "line": 6672,
+      "minimal_requested_change": "Validate grant.proposal.path with the existing exact recovery v[12] grammar and require verifier.path equal that proposal directory plus recovery-bootstrap-verifier.py in the post-install owner; add wrong-root negative. Preserve all raw blob/hash/owner/native/checkpoint checks.",
+      "predicate_evidence": {
+        "current_proposal_path": "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/recovery-bootstrap-routing-proposal-v2/proposal.json",
+        "existing_postinstall_regex_accepts": true,
+        "genuine_wrong_root_coordinator_grant_or_receipt_created": false,
+        "new_standalone_same_root_predicate_accepts": false,
+        "wrong_root_verifier_path": "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/recovery-bootstrap-routing-proposal-v1/recovery-bootstrap-verifier.py"
+      },
+      "priority": "P2"
+    }
+  ],
+  "kind": "INDEPENDENT_RECOVERY_BOOTSTRAP_SOURCE_REVIEW_NOT_AUTHORITY",
+  "limits": [
+    "No existing lawful installed entry or approving Grant is inferred from this proposed protocol.",
+    "Current native High is corroborated; indexed proof does not by itself certify calling writer ownership.",
+    "Old af1f transport FAIL and valid earlier local-only freshness/source/test evidence remain preserved.",
+    "No source/grant/index/ref writes, science execution, terminal, remote CI PASS, ACK or retirement claimed."
+  ],
+  "mode": "READ_ONLY",
+  "native_runtime": {
+    "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\11\\rollout-2026-10-11T12-44-55-01a12947-3587-79d1-8752-ecd848831d62.jsonl",
+    "model": "gpt-6.1-sol",
+    "native_source": {
+      "subagent": {
+        "thread_spawn": {
+          "agent_nickname": "Poincare",
+          "agent_path": "/root/govv3_two_file_review",
+          "agent_role": null,
+          "depth": 1,
+          "parent_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910"
+        }
+      }
+    },
+    "parent_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+    "reasoning": "xhigh",
+    "session_meta_raw_line_sha256": "1239633df5f1af51a43f51c875bd6fc83e5a5adba012ab2d7a04797e6df18e8a",
+    "source": "NATIVE_TURN_CONTEXT",
+    "thread_id": "01a12947-3587-79d1-8752-ecd848831d62",
+    "turn_id": "01a12e56-9a33-7dc2-88d2-19c6ae07b4c2",
+    "writer_ownership_certified": false
+  },
+  "observed_refs": {
+    "main": "eb8be13d577509b8c5c3e935c67ac3bb6c9a9777",
+    "origin_dispatch": "f4da86a8c62d1ab5297e37093c1289dd301cbf3e",
+    "origin_main": "eb8be13d577509b8c5c3e935c67ac3bb6c9a9777"
+  },
+  "operational_admission_authorized": false,
+  "patch_bindings": {
+    "full_patch_sha256": {
+      "hash_mode": "GIT_DIFF_BINARY_RAW_V1",
+      "sha256": "63a69283aceb39cf732c48a8144e6ee5aa34371a38a0ab6af2a7df6eb4de5710",
+      "transport_raw_sha256": "d82828e3173b58fb7d69bfa247aebfd7b583267ab1212e1d8b9c97862bd9d0dd"
+    },
+    "recovery_patch_sha256": {
+      "hash_mode": "GIT_DIFF_BINARY_RAW_V1",
+      "sha256": "6587002803f923493075d1381e257a1fd3cdc8b29dfe96c1c248140ad8348102",
+      "transport_raw_sha256": "91446b626b781317b96310e9c48617574ae31232805d2e93063ba73b2fa9e40d"
+    },
+    "remaining_patch_sha256": {
+      "hash_mode": "GIT_DIFF_BINARY_RAW_V1",
+      "sha256": "8043905913ba9b185df0c81c2803c29d8d9b430d2b5d7414eaef4f33750e6209",
+      "transport_raw_sha256": "0072ad391f9694313a76abc968d5dfe2a7c2a00142f0a935f6073b5defacbd58"
+    }
+  },
+  "patch_hash_mode": "GIT_DIFF_BINARY_RAW_V1",
+  "patch_lineage": {
+    "bootstrap_changed_paths": [
+      "tests/test_execution_planner.py",
+      "tools/execution_planner.py"
+    ],
+    "full_changed_paths": [
+      ".github/workflows/governance.yml",
+      "CENTRAL/WORKSPACE_POLICY.md",
+      "tests/test_execution_planner.py",
+      "tests/test_pre_plan_abort.py",
+      "tools/execution_planner.py",
+      "tools/finalize_dispatch.ps1",
+      "tools/jev_checkpoints.py",
+      "tools/set_executor_status.ps1",
+      "tools/skill_router.py",
+      "tools/validate_terminal_current_status.ps1"
+    ],
+    "full_patch_sha256": "63a69283aceb39cf732c48a8144e6ee5aa34371a38a0ab6af2a7df6eb4de5710",
+    "installed_seed": "eb8be13d577509b8c5c3e935c67ac3bb6c9a9777",
+    "original_base": "b21b8c5e847c05daa34a9cee89b012403cdf8526",
+    "patch_hash_mode": "GIT_DIFF_BINARY_RAW_V1",
+    "recovery_patch_sha256": "6587002803f923493075d1381e257a1fd3cdc8b29dfe96c1c248140ad8348102",
+    "remaining_changed_paths": [
+      ".github/workflows/governance.yml",
+      "CENTRAL/WORKSPACE_POLICY.md",
+      "tests/test_pre_plan_abort.py",
+      "tools/finalize_dispatch.ps1",
+      "tools/jev_checkpoints.py",
+      "tools/set_executor_status.ps1",
+      "tools/skill_router.py",
+      "tools/validate_terminal_current_status.ps1"
+    ],
+    "remaining_patch_sha256": "8043905913ba9b185df0c81c2803c29d8d9b430d2b5d7414eaef4f33750e6209",
+    "source_after_git_blobs": {
+      "tests/test_execution_planner.py": "f6a4a1e36a1c0ed1e30456ab306e77292fb2e9ca",
+      "tools/execution_planner.py": "d0dae5c9c3e31284140b3f225e99fe3bd821f67b"
+    },
+    "source_before_git_blobs": {
+      "tests/test_execution_planner.py": "48ff99fbe027ebcfea8613c6699d7e24ec210736",
+      "tools/execution_planner.py": "5eb2073389b86d45c564b16130d4c38081935909"
+    }
+  },
+  "record_kind": "FACTUAL_NONAUTHORITY",
+  "result": "CHANGES_REQUIRED",
+  "reviewed_verifier": {
+    "path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\.runtime\\codex\\GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011\\recovery-bootstrap-source-proposal-v3\\recovery-bootstrap-verifier.py",
+    "raw_sha256": "b221a7752b3c4bb2f713a6dfde42daf10ae5f57ef45df9b91e1a18a4ee84b535"
+  },
+  "source_bindings": {
+    ".github/workflows/governance.yml": {
+      "git_blob": "eeecf02a76cdd1cd6ed24c0aa5a021a8fded904e",
+      "hash_mode": "UTF8_LF",
+      "raw_sha256": "f656b0092db6b4ccd36e02e28a5a2f52f5eb8c083f1928a5b446cf23aeb1380d",
+      "sha256": "f656b0092db6b4ccd36e02e28a5a2f52f5eb8c083f1928a5b446cf23aeb1380d"
+    },
+    "CENTRAL/WORKSPACE_POLICY.md": {
+      "git_blob": "9a29bf1c97d96a62e41b011065b12211f1de349a",
+      "hash_mode": "UTF8_LF",
+      "raw_sha256": "0cc8aaab1c157d1c686027455388ae509158fd8614a45132d51b7ae3e673c0a1",
+      "sha256": "0cc8aaab1c157d1c686027455388ae509158fd8614a45132d51b7ae3e673c0a1"
+    },
+    "tests/test_execution_planner.py": {
+      "git_blob": "f6a4a1e36a1c0ed1e30456ab306e77292fb2e9ca",
+      "hash_mode": "UTF8_LF",
+      "raw_sha256": "38fdf46c935c8805e1232d6ca9b0315298bd0f7dc57ff4b0820b7c609f8fd3e2",
+      "sha256": "38fdf46c935c8805e1232d6ca9b0315298bd0f7dc57ff4b0820b7c609f8fd3e2"
+    },
+    "tests/test_pre_plan_abort.py": {
+      "git_blob": "03da16047fcbbb2cd8f4495068714eb126b65027",
+      "hash_mode": "UTF8_LF",
+      "raw_sha256": "781bd89993dfa28a0015f19389f58771537f513c33316126ad4d9b7f9ee6ca48",
+      "sha256": "781bd89993dfa28a0015f19389f58771537f513c33316126ad4d9b7f9ee6ca48"
+    },
+    "tools/execution_planner.py": {
+      "git_blob": "d0dae5c9c3e31284140b3f225e99fe3bd821f67b",
+      "hash_mode": "UTF8_LF",
+      "raw_sha256": "763ca48ac283a5d996dea3e5fbcbe7124014dce4034efc580c4c25677a993f4a",
+      "sha256": "763ca48ac283a5d996dea3e5fbcbe7124014dce4034efc580c4c25677a993f4a"
+    },
+    "tools/finalize_dispatch.ps1": {
+      "git_blob": "b58ae28d5a747d245189e8853cc8b549f2a140df",
+      "hash_mode": "UTF8_LF",
+      "raw_sha256": "2e8a34d2f62c03a68a4d79082e2d7571efc551cd4891860fad870e8bf3eb8c04",
+      "sha256": "2e8a34d2f62c03a68a4d79082e2d7571efc551cd4891860fad870e8bf3eb8c04"
+    },
+    "tools/jev_checkpoints.py": {
+      "git_blob": "cead0123044c2e0f13da68d0dadf98ec532ec7f9",
+      "hash_mode": "UTF8_LF",
+      "raw_sha256": "abd667438d8c08066d2a1b0932e65280e72304fa7b13a4785aec6e6207765bfe",
+      "sha256": "abd667438d8c08066d2a1b0932e65280e72304fa7b13a4785aec6e6207765bfe"
+    },
+    "tools/set_executor_status.ps1": {
+      "git_blob": "28fd1240898f22449acb4bc86cd1383fbaa9d629",
+      "hash_mode": "UTF8_LF",
+      "raw_sha256": "f1a4629cdeabe736470302a1be49254a45764824a333dadcf6c2d5a6f67f5060",
+      "sha256": "f1a4629cdeabe736470302a1be49254a45764824a333dadcf6c2d5a6f67f5060"
+    },
+    "tools/skill_router.py": {
+      "git_blob": "b06e12af3f3f3d259037184d7fbde17ec84c2f87",
+      "hash_mode": "UTF8_LF",
+      "raw_sha256": "e0cc58d7fb41576cdf07665ff535fbe49e09f7e9b7ef89f1451f355c2f389313",
+      "sha256": "e0cc58d7fb41576cdf07665ff535fbe49e09f7e9b7ef89f1451f355c2f389313"
+    },
+    "tools/validate_terminal_current_status.ps1": {
+      "git_blob": "caede85d1f89e04899a7537159a3ab65087106ca",
+      "hash_mode": "UTF8_LF",
+      "raw_sha256": "3e52fa4e464fdcdf0b1ed1615042eff9e6bd92139ac63e40ec35378eb9af3e49",
+      "sha256": "3e52fa4e464fdcdf0b1ed1615042eff9e6bd92139ac63e40ec35378eb9af3e49"
+    }
+  },
+  "source_installation_authorized": false,
+  "task_id": "GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011",
+  "unresolved_findings_count": 1,
+  "verification": {
+    "actual_log_44_tests_OK": true,
+    "focused_receipt": {
+      "canonical_source_applied": false,
+      "errors": 0,
+      "failures": 0,
+      "grant_consumed": false,
+      "kind": "IGNORED_PROPOSAL_SYNTHETIC_REGRESSION_NOT_CI",
+      "log_sha256": "79edd310fd9eb9fac12b922bbcde45336aac4f66a7950c9bfb24bd93cf4e9903",
+      "result": "PASS",
+      "seconds": 263.609,
+      "tests_run": 44
+    },
+    "focused_tests_rerun_by_reviewer": false,
+    "fresh_full_current_suite_or_remote_ci_pass_claimed": false,
+    "log_raw_sha256": "79edd310fd9eb9fac12b922bbcde45336aac4f66a7950c9bfb24bd93cf4e9903",
+    "prior_v5_review": {
+      "path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\.runtime\\codex\\GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011\\recovery-bootstrap-independent-source-review-v5.json",
+      "preserved_immutable": true,
+      "raw_sha256": "51603d9e111ba9ad3449c0c7a5d2c19d8872e9fc58727b31fcbc586a14a51cfa"
+    },
+    "prior_v6_red_receipt": {
+      "path": "recovery-tests-focused-v6-red.json",
+      "raw_sha256": "f0472569683d961e8cdd9fc81c2b2cfeb2cf0cd47811c1522d2ea1988ae700bb",
+      "result": "FAIL_PRESERVED"
+    },
+    "receipt_raw_sha256": "67ffd7991b43d978a309422613dd2bf18f542f066e3beea028259460e47bd071",
+    "tests_remain_truthful_on_frozen_v6_bytes": true
+  }
+}
