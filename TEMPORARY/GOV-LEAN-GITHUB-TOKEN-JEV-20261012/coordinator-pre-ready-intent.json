@@ -86,9 +86,9 @@
   "not_authority_receipt": true,
   "openclaw_supervisor_dispatch": {
     "actor": "OpenClaw (龍蝦)",
-    "responsibility": "Read-only investigation, low-cost deterministic monitoring and compact improvement report; GPT coordinator retains decisions; Codex original native executor remains sole canonical writer.",
-    "start": "Read this canonical file from latest gpt-dispatch; verify current main/dispatch. Perform only the A/B/C workstreams and supervisor capability scan defined here. No preliminary GO or extra user interview.",
-    "authorization": "User explicitly assigned this existing package for OpenClaw read-only analysis and safe minimal diagnostic checks; not a new source mutation or READY permission.",
+    "responsibility": "Orchestrate and supervise the original native Codex executor: invoke Codex for read-only host checks and diagnostics now, choose truthful model tiers per work unit, review outcomes, and after legitimate READY invoke Codex 'do job' for canonical changes. GPT remains coordinator, Codex alone is canonical writer; OpenClaw is NOT a separate writer.",
+    "start": "Read the single GitHub task file and check current refs. Invoke original Codex for the smallest native read-only diagnostics and pre-READY identity/check, then coordinate lawful READY through existing Coordinator. Once exact READY is published and verified, call original Codex 'do job' and monitor until lawful terminal or one blocker. No redundant user GO requests.",
+    "authorization": "User explicitly assigned OpenClaw to CALL and supervise Codex. Current task file is PRE-READY; this authorizes read-only Codex diagnostics now but NOT acquiring RUNNING or changing main before actual valid READY. Existing user's Go next authorizes the task goal but does not itself manufacture native proof.",
     "runtime_routing": {
       "selection_rule": "Actual host-verified model profile only; prefer deterministic shell/API before AI. Escalate only when needed for unresolved analysis; do not invent runtime availability or token savings.",
       "L1": {
@@ -123,22 +123,29 @@
         "invocation": "DISABLED_FOR_THIS_TASK"
       },
       "manual_high_profiles": "No Astra XHigh/Max/Pro or other manual profile automatic invocation; only with an explicit user command.",
-      "keep_supervisor_actor": "Do not acquire task RUNNING, create a second canonical writer, relabel L1/L2 work as L3, or spawn an agent per substep. Reuse existing trusted tool/agent context."
+      "keep_supervisor_actor": "OpenClaw calls and supervises native Codex; do not change the one canonical Writer, forge runtime levels, spawn agents per substep, or misapply L3 to protected L4 units. Higher protected work may require L4 authorized runtime and explicit handoff, not automatic illegal upgrade."
     },
     "instructions": {
       "github": "Use actual Actions run/job billing and timestamps when available. Compare push and PR duplication, concurrency, fetch/checkout churn, fast/full and cache opportunities, runner OS split. Protect exact SHA/CI/ACK and required safety tests. Do not assume every push/PR overlap is redundant.",
       "token": "Assess unchanged-hash evidence rereads, duplicated verification, repeated escalations and baton size. Report actual usage only with available host metrics; otherwise proxy estimates clearly labeled. Fixed scripts/queries before L1.",
       "jev": "Prior evidence is CREDENTIALS_UNAVAILABLE/zero HTTP. Verify preexisting TYPESAFE_API_KEY/JEV_API_KEY presence without printing or exporting secrets; inspect existing adapter and endpoint. A single real minimal typed choice only when credential and already-approved non-additional-cost usage are demonstrable. Report actual HTTP/schema/latency only when genuinely observed; otherwise stop Jev subtask with exact reason. Continue other work.",
       "capabilities": "Verify what OpenClaw can actually access: GitHub read/API/Actions minutes, token metrics, existing Jev key reference and native Codex status. Do not imply unavailable systems were inspected.",
-      "no_changes": "Do not modify main, dispatch controls, GitHub CI settings, secrets, git history, task locks, schedules or processes; do not publish READY, restart CI, modify Planner/Terminal/Bootstrap, or install a new persistent service.",
-      "scope_guard": "Original CODEX task remains administrative CANCELLED; this OpenClaw supervisor analysis does not release/replace any writer or greenlight a new execution task. If native pre-READY is unavailable, note it; do not build a new bootstrap.",
+      "no_changes": "Before new READY: Codex/OpenClaw read-only on canonical branches (tests in safe isolated/nontracked workspace only); no CI restart or GitHub settings/source/lock mutations. After valid READY: original Codex may change only task-authorized paths, tests and exact CI with its RUNNING lock. Do not alter Planner/Terminal/Bootstrap, secrets, paid credentials, history, or permanent monitoring services.",
+      "scope_guard": "Prior CODEX task is administratively CANCELLED, not normal terminal CI/ACK. The current file is not READY. OpenClaw MUST call Codex for native pre-ready now; ONLY after proof and Coordinator-published lawful READY shall it invoke 'do job'. Do not pretend manual cancellation is normal tool-supported terminal; STOP once with evidence if admission rejects transition.",
       "retry_guard": "Retry an identical root cause at most twice; then give one blocker and the smallest safe alternative. Jev failure never blocks GitHub/Token reporting."
     },
     "outputs": {
       "count": 1,
       "format": "Compact report with real evidence or explicit unavailable labels; GitHub/Token/Jev status, OpenClaw capabilities, prioritized changes, expected impacts (measured vs unmeasured), minimum Codex file-level work, recommended native model floor per changed unit, blockers.",
       "no_extra_repo_artifact": "Do not create a second plan or duplicate this file. Return findings to the caller through the current OpenClaw channel.",
-      "terminal_rule": "Do not claim original task COMPLETE, formal ACK, exact-main green CI, or a completed user-requested optimization; this is diagnostic only."
+      "terminal_rule": "For diagnosis, state actual evidence and waiting READY; once implementation is legitimately triggered by later READY, require real CI/ACK/retirement and truthful status. Never call the old CANCELLED task formal COMPLETE or rewrite failed CI."
+    },
+    "execution_protocol": {
+      "step1": "OpenClaw summons original Codex executor in native environment. Read current GitHub file and perform real host/pre-READY safety check and read-only GitHub Actions/token/Jev diagnostics. Codex can inspect, test without canonical mutation and report PASS/STOP; no 'do job' acquisition before READY.",
+      "step2": "Upon original native pre-READY PASS, pass exact proof/heads to GPT Coordinator to publish validated fresh READY via existing contract. If old manually-CANCELLED state or authority prevents valid READY, return one concrete STOP without fabricating it.",
+      "step3": "After verified READY, OpenClaw invokes Codex 'do job' for authorized scoped implementation, with original identity and relevant model profile. Codex acquires RUNNING, remains sole canonical writer, performs minimal necessary source/tests/CI/evidence and rightful terminal.",
+      "step4": "OpenClaw polls real statuses without creating a second controller or lock; on genuine unresolvable blocker report exact root cause and smallest action rather than repeated repair subprojects.",
+      "trigger_usage": "'do job' is the Codex acquired-task execution entry, not a standalone OpenClaw-only diagnostic command. OpenClaw should call Codex in BOTH read-only initial phase and after READY; use do job in the latter."
     }
   }
 }
