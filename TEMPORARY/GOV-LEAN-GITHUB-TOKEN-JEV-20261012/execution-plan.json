@@ -2030,6 +2030,60 @@
           "unit_id": "JEV",
           "unit_scope_sha256": "3389ec927c441463885cf0c6fec49ee98df014e351642cbfc9361038e201fc4a"
         }
+      },
+      "WORKFLOW": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "change": "Reuse locally present exact lock commit before fetch; missing object still fetched and failures preserved",
+            "targeted_tests": {
+              "ran": 4,
+              "pass": 4,
+              "tdd_before": {
+                "expected_failures": 2,
+                "pass": 2
+              }
+            },
+            "triggers_changed": false,
+            "required_steps_removed": false,
+            "representative_before_fetch_step_seconds": 3,
+            "saved_minutes": null
+          }
+        },
+        "output_fingerprint": "302a4a52e8a74bbd0bc2795814ec9801e720cfe4f626d15790f7002219e6bfda",
+        "consumed_inputs": {
+          "actions": "953f7a07a41abec201d2151903c40a7dc26a8ddc9361a90ee62daf6ada8366a8"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          ".github/workflows/governance.yml",
+          "tests/test_governance_ci_efficiency.py"
+        ],
+        "skill": null,
+        "plan_version": 2,
+        "material_effects": {
+          ".github/workflows/governance.yml": "1813dd7ce7b1b80020e016b8cae5ad21f2920f35ab41c2852efa7307928fdd07",
+          "tests/test_governance_ci_efficiency.py": "1babe5f786a5f5e45760f8e8f566bf551fa6713e0da8dffbd7effbf42624b775"
+        },
+        "material_text_identities": {
+          ".github/workflows/governance.yml": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "79573d2978759f1bf707b721edd28e179ae7078d7315ac34a96e7c2b246e1576"
+          },
+          "tests/test_governance_ci_efficiency.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "1babe5f786a5f5e45760f8e8f566bf551fa6713e0da8dffbd7effbf42624b775"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "turn_id": "01a13027-1205-7c12-993d-d1b0e20bb546",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\12\\rollout-2026-10-12T12-49-39-01a12e71-e966-7071-8736-c33ea5c6da38.jsonl",
+          "writer_ownership_certified": false
+        }
       }
     },
     "executions": [
@@ -2044,6 +2098,14 @@
         "plan_version": 2,
         "output_fingerprint": "daa0ef450709089134987cc0f3768d663f6b7f151926f302e4cf38f341b4a434",
         "consumed_inputs": {}
+      },
+      {
+        "unit_id": "WORKFLOW",
+        "plan_version": 2,
+        "output_fingerprint": "302a4a52e8a74bbd0bc2795814ec9801e720cfe4f626d15790f7002219e6bfda",
+        "consumed_inputs": {
+          "actions": "953f7a07a41abec201d2151903c40a7dc26a8ddc9361a90ee62daf6ada8366a8"
+        }
       }
     ],
     "reads": {
