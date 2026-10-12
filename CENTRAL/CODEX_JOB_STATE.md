@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: User stop-loss routing-only rollback blocked by unchanged source verifier: Planner bootstrap physical/index source drift. Consumed seed checkpoint pins Planner 5eb2073389b86d45c564b16130d4c38081935909; requested rollback blob 095e5bf7775ba94cbadc42b251deb4e39eaf4daf is unapplied. Exact isolated candidate 22 tests PASS; source-admission-verdict.json and test-receipt-isolated-checkout.json retained under ignored task runtime. Main and tests unchanged; no new CI ACK retirement or Bootstrap development. Original lock and evidence preserved.
+executor_status: ACTIVE
+executor_note: executor resumed and continues in the current control flow
 executor_checkpoint: eb8be13d577509b8c5c3e935c67ac3bb6c9a9777
 task_id: GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011
 task_class: governance_repair
