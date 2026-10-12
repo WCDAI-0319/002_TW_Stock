@@ -83,8 +83,25 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 1,
-  "amendments": [],
+  "version": 2,
+  "amendments": [
+    {
+      "version": 2,
+      "parent_plan_sha256": "3b0d3cb0551f4e6eb0357f06a6d4d7413b6698297293dee4e04df3f0a6083865",
+      "kind": "ROUTING_FACTS",
+      "reason": "Host-returned native LEVEL_2 read-only child activation for the two independent diagnostic domains",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "ACTIONS",
+        "JEV",
+        "REVIEW",
+        "TERMINAL",
+        "WORKFLOW"
+      ],
+      "subject_unit_id": null
+    }
+  ],
   "units": [
     {
       "unit_id": "ACTIONS",
@@ -190,9 +207,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "f953ed4c251a5b4e72be5b210741b1615d850b9fc34811d74da178ae942b65aa"
+            "sha256": "45590e47559934547e1adaa3870a0d6376a8ee598b41ece87eaf20fbb8f6407d"
           },
-          "input_fingerprint": "f953ed4c251a5b4e72be5b210741b1615d850b9fc34811d74da178ae942b65aa",
+          "input_fingerprint": "45590e47559934547e1adaa3870a0d6376a8ee598b41ece87eaf20fbb8f6407d",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -215,7 +232,8 @@
         "shared_state": [],
         "lineage": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
         "domain": "actions_statistics",
-        "routing_mode": "CHILD"
+        "routing_mode": "CHILD",
+        "activated_thread_id": "01a1302b-4153-7660-a855-d4e1098d66fe"
       }
     },
     {
@@ -325,9 +343,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "33fb1dd553347d8c8458138c2defe473ebdbff0d7dd3ba6efd010e838f9fc557"
+            "sha256": "e38d29fe965fcceccfb73ed54ee448296009031198862fd8b69d1087538514c4"
           },
-          "input_fingerprint": "33fb1dd553347d8c8458138c2defe473ebdbff0d7dd3ba6efd010e838f9fc557",
+          "input_fingerprint": "e38d29fe965fcceccfb73ed54ee448296009031198862fd8b69d1087538514c4",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -353,7 +371,8 @@
         "shared_state": [],
         "lineage": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
         "domain": "jev_diagnostics",
-        "routing_mode": "CHILD"
+        "routing_mode": "CHILD",
+        "activated_thread_id": "01a1302b-7287-7740-af7f-ef3f1af80776"
       }
     },
     {
@@ -483,9 +502,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "7c4a576853b32568973df9e09e9fe442dc420a2c8eadb88797f3dd4d3608304d"
+            "sha256": "bfa89a169e6167ec126eb9d13687fa8627e8ff9d96b80bb61f4ac409b40d55d9"
           },
-          "input_fingerprint": "7c4a576853b32568973df9e09e9fe442dc420a2c8eadb88797f3dd4d3608304d",
+          "input_fingerprint": "bfa89a169e6167ec126eb9d13687fa8627e8ff9d96b80bb61f4ac409b40d55d9",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -632,9 +651,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "c96d112103911433392213dc1b8482d7ea8cdb8ebbbcfa17a8fe3f7fc28fc0ed"
+            "sha256": "87864109c9306f7235b64daa3b75aecb75516c95203ffb133ce07da036445f60"
           },
-          "input_fingerprint": "c96d112103911433392213dc1b8482d7ea8cdb8ebbbcfa17a8fe3f7fc28fc0ed",
+          "input_fingerprint": "87864109c9306f7235b64daa3b75aecb75516c95203ffb133ce07da036445f60",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -819,9 +838,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "4947b0f6bf53086ab46714d1fede88ae78c9017b3541d4f7cf5de404a6804309"
+            "sha256": "cb7c32e3d8f096a37b84933a19cb19bbc07f7b3c8a9adcd6ec5b12fcba52cbc4"
           },
-          "input_fingerprint": "4947b0f6bf53086ab46714d1fede88ae78c9017b3541d4f7cf5de404a6804309",
+          "input_fingerprint": "cb7c32e3d8f096a37b84933a19cb19bbc07f7b3c8a9adcd6ec5b12fcba52cbc4",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -962,9 +981,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "f953ed4c251a5b4e72be5b210741b1615d850b9fc34811d74da178ae942b65aa"
+            "sha256": "45590e47559934547e1adaa3870a0d6376a8ee598b41ece87eaf20fbb8f6407d"
           },
-          "input_fingerprint": "f953ed4c251a5b4e72be5b210741b1615d850b9fc34811d74da178ae942b65aa",
+          "input_fingerprint": "45590e47559934547e1adaa3870a0d6376a8ee598b41ece87eaf20fbb8f6407d",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -987,7 +1006,8 @@
         "shared_state": [],
         "lineage": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
         "domain": "actions_statistics",
-        "routing_mode": "CHILD"
+        "routing_mode": "CHILD",
+        "activated_thread_id": "01a1302b-4153-7660-a855-d4e1098d66fe"
       }
     },
     "JEV": {
@@ -1097,9 +1117,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "33fb1dd553347d8c8458138c2defe473ebdbff0d7dd3ba6efd010e838f9fc557"
+            "sha256": "e38d29fe965fcceccfb73ed54ee448296009031198862fd8b69d1087538514c4"
           },
-          "input_fingerprint": "33fb1dd553347d8c8458138c2defe473ebdbff0d7dd3ba6efd010e838f9fc557",
+          "input_fingerprint": "e38d29fe965fcceccfb73ed54ee448296009031198862fd8b69d1087538514c4",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -1125,7 +1145,8 @@
         "shared_state": [],
         "lineage": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
         "domain": "jev_diagnostics",
-        "routing_mode": "CHILD"
+        "routing_mode": "CHILD",
+        "activated_thread_id": "01a1302b-7287-7740-af7f-ef3f1af80776"
       }
     },
     "WORKFLOW": {
@@ -1255,9 +1276,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "7c4a576853b32568973df9e09e9fe442dc420a2c8eadb88797f3dd4d3608304d"
+            "sha256": "bfa89a169e6167ec126eb9d13687fa8627e8ff9d96b80bb61f4ac409b40d55d9"
           },
-          "input_fingerprint": "7c4a576853b32568973df9e09e9fe442dc420a2c8eadb88797f3dd4d3608304d",
+          "input_fingerprint": "bfa89a169e6167ec126eb9d13687fa8627e8ff9d96b80bb61f4ac409b40d55d9",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -1404,9 +1425,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "c96d112103911433392213dc1b8482d7ea8cdb8ebbbcfa17a8fe3f7fc28fc0ed"
+            "sha256": "87864109c9306f7235b64daa3b75aecb75516c95203ffb133ce07da036445f60"
           },
-          "input_fingerprint": "c96d112103911433392213dc1b8482d7ea8cdb8ebbbcfa17a8fe3f7fc28fc0ed",
+          "input_fingerprint": "87864109c9306f7235b64daa3b75aecb75516c95203ffb133ce07da036445f60",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -1591,9 +1612,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "4947b0f6bf53086ab46714d1fede88ae78c9017b3541d4f7cf5de404a6804309"
+            "sha256": "cb7c32e3d8f096a37b84933a19cb19bbc07f7b3c8a9adcd6ec5b12fcba52cbc4"
           },
-          "input_fingerprint": "4947b0f6bf53086ab46714d1fede88ae78c9017b3541d4f7cf5de404a6804309",
+          "input_fingerprint": "cb7c32e3d8f096a37b84933a19cb19bbc07f7b3c8a9adcd6ec5b12fcba52cbc4",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -1891,9 +1912,205 @@
     "failure_class": "CREDENTIALS_UNAVAILABLE"
   },
   "ledger": {
-    "units": {},
-    "executions": [],
-    "reads": {},
+    "units": {
+      "ACTIONS": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "repository": "WCDAI-0319/002_TW_Stock",
+            "runs_returned": 100,
+            "sample_bounds_utc": [
+              "2026-10-03T17:32:21Z",
+              "2026-10-12T06:39:19Z"
+            ],
+            "push_main_success": 43,
+            "push_main_failure": 57,
+            "push_pr_duplicate_sha_count": 0,
+            "observed_jobs": [
+              {
+                "run_id": 38213583368,
+                "seconds": 83
+              },
+              {
+                "run_id": 38186734658,
+                "seconds": 54
+              },
+              {
+                "run_id": 38122802690,
+                "seconds": 231
+              },
+              {
+                "run_id": 38118158388,
+                "seconds": 53
+              },
+              {
+                "run_id": 38112629333,
+                "seconds": 46
+              }
+            ],
+            "observed_job_seconds_sum": 467,
+            "billed_minutes": null,
+            "usage_http": 404,
+            "workflow_timing_http": 200,
+            "billable": {},
+            "branch_protection_http": 403,
+            "branch_rules_http": 403,
+            "required_checks_confirmed": false,
+            "workflow_check_contracts": [
+              "governance / checks"
+            ],
+            "api_calls_count": 11,
+            "branch_filter_change_justified": false
+          }
+        },
+        "output_fingerprint": "953f7a07a41abec201d2151903c40a7dc26a8ddc9361a90ee62daf6ada8366a8",
+        "consumed_inputs": {},
+        "runtime_profile": "LUNA_MEDIUM",
+        "mutations": [],
+        "skill": null,
+        "plan_version": 2,
+        "material_effects": {},
+        "material_text_identities": {},
+        "native_runtime": {
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "thread_id": "01a1302b-4153-7660-a855-d4e1098d66fe",
+          "turn_id": "01a1302d-8b40-7161-ac03-0409d86893c4",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\12\\rollout-2026-10-12T20-51-43-01a1302b-4153-7660-a855-d4e1098d66fe.jsonl",
+          "writer_ownership_certified": false,
+          "parent_thread_id": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "agent_path": "/root/actions_stats",
+          "unit_id": "ACTIONS",
+          "unit_scope_sha256": "5a3398ca7dcd648908f928b32af95ff23e6b5e6a4621f124fe38ec8e6801659b"
+        }
+      },
+      "JEV": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "status": "CREDENTIALS_UNAVAILABLE",
+            "credential_presence": {
+              "TYPESAFE_API_KEY": {
+                "process": false,
+                "user": false,
+                "machine": false
+              },
+              "JEV_API_KEY": {
+                "process": false,
+                "user": false,
+                "machine": false
+              }
+            },
+            "http_attempts": 0,
+            "typed_validity": null,
+            "latency_ms": null,
+            "cost": null,
+            "aggregate_source_sha256": "e6d7cc20d9df4c5060d52d52cae4f151bc8220ef5e6ac22369f0d939d99ce9aa"
+          }
+        },
+        "output_fingerprint": "daa0ef450709089134987cc0f3768d663f6b7f151926f302e4cf38f341b4a434",
+        "consumed_inputs": {},
+        "runtime_profile": "LUNA_MEDIUM",
+        "mutations": [],
+        "skill": null,
+        "plan_version": 2,
+        "material_effects": {},
+        "material_text_identities": {},
+        "native_runtime": {
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "thread_id": "01a1302b-7287-7740-af7f-ef3f1af80776",
+          "turn_id": "01a1302b-7373-7370-ab97-0575993f94e3",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\12\\rollout-2026-10-12T20-51-56-01a1302b-7287-7740-af7f-ef3f1af80776.jsonl",
+          "writer_ownership_certified": false,
+          "parent_thread_id": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "agent_path": "/root/jev_diag",
+          "unit_id": "JEV",
+          "unit_scope_sha256": "3389ec927c441463885cf0c6fec49ee98df014e351642cbfc9361038e201fc4a"
+        }
+      }
+    },
+    "executions": [
+      {
+        "unit_id": "ACTIONS",
+        "plan_version": 2,
+        "output_fingerprint": "953f7a07a41abec201d2151903c40a7dc26a8ddc9361a90ee62daf6ada8366a8",
+        "consumed_inputs": {}
+      },
+      {
+        "unit_id": "JEV",
+        "plan_version": 2,
+        "output_fingerprint": "daa0ef450709089134987cc0f3768d663f6b7f151926f302e4cf38f341b4a434",
+        "consumed_inputs": {}
+      }
+    ],
+    "reads": {
+      "07ed669322920113b8cc6324862ebb37cc260a848da20091b0faca40d4fc3a76": {
+        "path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\.github\\workflows\\governance.yml",
+        "content_sha256": "eba86013cf82541ab40409be422ecb94162b7b390743bce9fe35975fd93d8061",
+        "slice": [
+          1,
+          97
+        ],
+        "semantic_reads": 1
+      },
+      "3814dcde478c044d62625dd78cf14a99d1b0ae40d7b0746af8a7529f92512da7": {
+        "path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\remote_governance_verification.py",
+        "content_sha256": "7a4a610e949ea1095fa6606b8c6294954afc799f64672fe51c9097308ef74a0d",
+        "slice": [
+          1,
+          111
+        ],
+        "semantic_reads": 1
+      },
+      "e8082400aca621f10ffae8364c0e0cabb81caee2b34aaebf7a7993a957db5d73": {
+        "path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\jev_adapter.py",
+        "content_sha256": "3793a709cc5b75415f2247935be4e38934cc6c8699470e22ef41e5e143c0d7da",
+        "slice": [
+          1,
+          95
+        ],
+        "semantic_reads": 1
+      },
+      "d70c1cffa2ca0bc00bf8c8f9ff2ce0559a62ef9d87b4db3b9e28a2fb7f13b58c": {
+        "path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\jev_checkpoints.py",
+        "content_sha256": "80354d49fa68b329ec7376c1032da02d87a55936b0db7296526adb4b60ff2f8d",
+        "slice": [
+          1,
+          600
+        ],
+        "semantic_reads": 1
+      },
+      "14199aa724f8b5e4c88747ab1971ccba18dbbe3851773188dff883b09b6b7bde": {
+        "path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\jev_live_validation.py",
+        "content_sha256": "7d77458f484c32f799c8b1b4f96cd4654f16a8ee6c8c31b6c6b83bd2d1464ece",
+        "slice": [
+          1,
+          43
+        ],
+        "semantic_reads": 1
+      },
+      "c98c77a3105434ec23e8276497ce8173f1535524f85d8494b669f4815072ac81": {
+        "path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tests\\test_jev_adapter.py",
+        "content_sha256": "0b9dbdd059eaebb73b0b94dd7faeaa5ca59f40102d6d8e8f40a383775f426e06",
+        "slice": [
+          1,
+          39
+        ],
+        "semantic_reads": 1
+      },
+      "40ca8dd4899b21dc689dc8b5306b0eddd52fec9e2519c08e7ac13edac44d5494": {
+        "path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tests\\test_jev_checkpoints.py",
+        "content_sha256": "ffd7df55ef0276afab44dad225b376fc5dd73662bff3c3821063e6d3f9336664",
+        "slice": [
+          1,
+          435
+        ],
+        "semantic_reads": 1
+      }
+    },
     "artifacts": {},
     "derivations": {},
     "checks": {},
@@ -1907,7 +2124,8 @@
       "handles": [],
       "new_agent_reason": "independent_domain",
       "baton_pointer": "tools/.runtime/codex/actions-baton.json",
-      "shared_state": []
+      "shared_state": [],
+      "activated_thread_id": "01a1302b-4153-7660-a855-d4e1098d66fe"
     },
     "JEV": {
       "mode": "CHILD",
@@ -1916,7 +2134,8 @@
       "handles": [],
       "new_agent_reason": "independent_domain",
       "baton_pointer": "tools/.runtime/codex/jev-baton.json",
-      "shared_state": []
+      "shared_state": [],
+      "activated_thread_id": "01a1302b-7287-7740-af7f-ef3f1af80776"
     },
     "REVIEW": {
       "mode": "CHILD",
@@ -1961,5 +2180,5 @@
       "TERMINAL"
     ]
   ],
-  "plan_sha256": "3b0d3cb0551f4e6eb0357f06a6d4d7413b6698297293dee4e04df3f0a6083865"
+  "plan_sha256": "83dba34b42209c8a0cf6c1481d9bdad8b553300527ee3fc49f601ba1ee54bb55"
 }

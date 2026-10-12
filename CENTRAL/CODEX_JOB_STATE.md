@@ -36,6 +36,6 @@ executor_note: RUNNING lock acquired; executor continues in the current control 
 running_main_base: 10f09d3c05940cbac5b48834a3015db5838de3ca
 running_input_blob: 4834acecc55191b31969a8bf93bf4a425548e81b
 execution_plan_path: TEMPORARY/GOV-LEAN-GITHUB-TOKEN-JEV-20261012/execution-plan.json
-execution_plan_blob: a6969d68bf7f4013009ab09b68e84b7bfccae602
-execution_plan_version: 1
-execution_plan_sha256: 3b0d3cb0551f4e6eb0357f06a6d4d7413b6698297293dee4e04df3f0a6083865
+execution_plan_blob: 3c5cf333f518928700cff0aa9a903fa9d8eef7ee
+execution_plan_version: 2
+execution_plan_sha256: 83dba34b42209c8a0cf6c1481d9bdad8b553300527ee3fc49f601ba1ee54bb55
