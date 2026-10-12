@@ -83,7 +83,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 2,
+  "version": 3,
   "amendments": [
     {
       "version": 2,
@@ -100,6 +100,16 @@
         "WORKFLOW"
       ],
       "subject_unit_id": null
+    },
+    {
+      "version": 3,
+      "parent_plan_sha256": "83dba34b42209c8a0cf6c1481d9bdad8b553300527ee3fc49f601ba1ee54bb55",
+      "kind": "SELECTIVE_INVALIDATION",
+      "reason": "Independent native reviewer identified exact coverage gap at new missing-lock failure branch; only the task-owned test now adds this case and 5 tests passed",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "WORKFLOW"
     }
   ],
   "units": [
@@ -2037,8 +2047,8 @@
           "result": {
             "change": "Reuse locally present exact lock commit before fetch; missing object still fetched and failures preserved",
             "targeted_tests": {
-              "ran": 4,
-              "pass": 4,
+              "ran": 5,
+              "pass": 5,
               "tdd_before": {
                 "expected_failures": 2,
                 "pass": 2
@@ -2047,10 +2057,11 @@
             "triggers_changed": false,
             "required_steps_removed": false,
             "representative_before_fetch_step_seconds": 3,
-            "saved_minutes": null
+            "saved_minutes": null,
+            "review_local_repair": "Added direct missing-lock fetch failure case with present input; no production change"
           }
         },
-        "output_fingerprint": "302a4a52e8a74bbd0bc2795814ec9801e720cfe4f626d15790f7002219e6bfda",
+        "output_fingerprint": "f9a6a76de3253a29a3f4626e3c080a4157408332d2e6ff61add2359e74776c45",
         "consumed_inputs": {
           "actions": "953f7a07a41abec201d2151903c40a7dc26a8ddc9361a90ee62daf6ada8366a8"
         },
@@ -2060,10 +2071,10 @@
           "tests/test_governance_ci_efficiency.py"
         ],
         "skill": null,
-        "plan_version": 2,
+        "plan_version": 3,
         "material_effects": {
           ".github/workflows/governance.yml": "1813dd7ce7b1b80020e016b8cae5ad21f2920f35ab41c2852efa7307928fdd07",
-          "tests/test_governance_ci_efficiency.py": "1babe5f786a5f5e45760f8e8f566bf551fa6713e0da8dffbd7effbf42624b775"
+          "tests/test_governance_ci_efficiency.py": "ace51ecf32cedb26f403a772310bd7e0abd418e9f32dc47856f1ab7ba534e67c"
         },
         "material_text_identities": {
           ".github/workflows/governance.yml": {
@@ -2072,7 +2083,7 @@
           },
           "tests/test_governance_ci_efficiency.py": {
             "hash_mode": "UTF8_LF",
-            "sha256": "1babe5f786a5f5e45760f8e8f566bf551fa6713e0da8dffbd7effbf42624b775"
+            "sha256": "ace51ecf32cedb26f403a772310bd7e0abd418e9f32dc47856f1ab7ba534e67c"
           }
         },
         "native_runtime": {
@@ -2103,6 +2114,14 @@
         "unit_id": "WORKFLOW",
         "plan_version": 2,
         "output_fingerprint": "302a4a52e8a74bbd0bc2795814ec9801e720cfe4f626d15790f7002219e6bfda",
+        "consumed_inputs": {
+          "actions": "953f7a07a41abec201d2151903c40a7dc26a8ddc9361a90ee62daf6ada8366a8"
+        }
+      },
+      {
+        "unit_id": "WORKFLOW",
+        "plan_version": 3,
+        "output_fingerprint": "f9a6a76de3253a29a3f4626e3c080a4157408332d2e6ff61add2359e74776c45",
         "consumed_inputs": {
           "actions": "953f7a07a41abec201d2151903c40a7dc26a8ddc9361a90ee62daf6ada8366a8"
         }
@@ -2242,5 +2261,5 @@
       "TERMINAL"
     ]
   ],
-  "plan_sha256": "83dba34b42209c8a0cf6c1481d9bdad8b553300527ee3fc49f601ba1ee54bb55"
+  "plan_sha256": "4576ee27b293a85da6ffb9d576eecc8e70e7ce38076abe25a0ea5a673aca0805"
 }
