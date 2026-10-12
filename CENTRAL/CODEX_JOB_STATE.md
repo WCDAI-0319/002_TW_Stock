@@ -1,7 +1,7 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: executor resumed and continues in the current control flow
-executor_checkpoint: eb8be13d577509b8c5c3e935c67ac3bb6c9a9777
+executor_status: INTERRUPTED
+executor_note: Owner-authorized exact-blob source recovery pushed as direct child 10f09d3c05940cbac5b48834a3015db5838de3ca. Planner 095e5bf7775ba94cbadc42b251deb4e39eaf4daf and unchanged tests 48ff99fbe027ebcfea8613c6699d7e24ec210736 verified. Focused 22 PASS; scoped integration 88 ran, 86 PASS and 2 skipped; oversized history suite interrupted with nonzero receipt and 264 completed OK cases, not certified PASS. Exact governance CI 38213583368 FAILED: undeclared actual mutation. Existing administrative CANCELLED rejected by finalizer ValidateSet COMPLETE,BLOCKED,FAILED; no published plan and no lawful administrative cancellation/retirement seam. Original lock, input, base, writer and all history retained. No fake terminal ACK, no lock release, no new Bootstrap Grant or READY. Single audit retained in task runtime for durable evidence transport.
+executor_checkpoint: 10f09d3c05940cbac5b48834a3015db5838de3ca
 task_id: GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
