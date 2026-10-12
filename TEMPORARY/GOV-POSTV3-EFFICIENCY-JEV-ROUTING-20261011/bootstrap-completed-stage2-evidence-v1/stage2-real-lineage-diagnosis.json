@@ -1,0 +1,556 @@
+{
+  "record_kind": "FACTUAL_READ_ONLY_STAGE2_LINEAGE_DIAGNOSIS_NOT_GRANT",
+  "authority_granted": false,
+  "authorization_granted": false,
+  "source_mutated": false,
+  "index_mutated": false,
+  "refs_mutated": false,
+  "fetch_pull_actions_invoked": false,
+  "created_at": "2026-10-12T00:06:58.553908+00:00",
+  "task_id": "GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011",
+  "result": "SECOND_STAGE_ADMISSION_BLOCKED_BY_INSTALLED_LINEAGE_GATE",
+  "unresolved_findings": 3,
+  "binding": {
+    "task_id": "GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011",
+    "input_blob": "599f84397a06178330440d0f5dfc7b4f1d687dfe",
+    "dispatch_base_commit": "b21b8c5e847c05daa34a9cee89b012403cdf8526",
+    "dispatch_lock_commit": "44584fc89e573beae5c1fe2dddb6c799651858e6",
+    "executor_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+    "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+    "target_repo": "WCDAI-0319/002_TW_Stock",
+    "mainline_job": "JOB4_5"
+  },
+  "snapshot": {
+    "main_head": "eb8be13d577509b8c5c3e935c67ac3bb6c9a9777",
+    "control_head_reviewed": "9a4f79e06c5dbebb05fc4f934e35f7d379a21381",
+    "control_head_at_save": "6bca4bc384b363f905ac607f33968d6d2eec07cd",
+    "seed_publication": "2be212f271c443fa4ed8e54581fbc8f16109f0ed",
+    "seed_activation": "c7f468ded93d3b48565ec9a8667bbd3aa51badf3",
+    "seed_consumed_at_reviewed_head": false,
+    "source_checkpoint_committed_at_reviewed_head": false,
+    "original_input_blob_at_all_observed_control_commits": true,
+    "control_head_at_final_diagnosis": "6bca4bc384b363f905ac607f33968d6d2eec07cd"
+  },
+  "source_bindings": {
+    "tools/execution_planner.py": {
+      "physical_raw_sha256": "682565ba74fa3eb3087491d637e4a53227311dabf1c11707268cb77b396ba13c",
+      "utf8_lf_sha256": "f6ecb343c2c4a0fbc34518648b6cabc57fac405e88f8689ad27c7a3fa77d7e5a",
+      "git_blob": "5eb2073389b86d45c564b16130d4c38081935909",
+      "index_git_blob": "5eb2073389b86d45c564b16130d4c38081935909",
+      "base_git_blob": "adc79915bbc7157d9ab9830274a2985cfc56788c"
+    },
+    "tests/test_execution_planner.py": {
+      "physical_raw_sha256": "6f9a47426e4359ed5636b3dfbea63bee3da4be93d7d0556bbb858fada7470e8c",
+      "utf8_lf_sha256": "3524bd74bd23e8ea13810b0c3ec572dafa5bd8a42d236a0c01376764fd737553",
+      "git_blob": "48ff99fbe027ebcfea8613c6699d7e24ec210736",
+      "index_git_blob": "48ff99fbe027ebcfea8613c6699d7e24ec210736",
+      "base_git_blob": "c4a28234b7b3f9613a55fd2d7008d1ff4c2d8a45"
+    }
+  },
+  "native_runtime": {
+    "model": "gpt-6.1-sol",
+    "reasoning": "xhigh",
+    "thread_id": "01a12947-3587-79d1-8752-ecd848831d62",
+    "turn_id": "01a12d68-ee97-7b62-844e-77d241d8a7ae",
+    "source": "NATIVE_TURN_CONTEXT",
+    "writer_ownership_certified": false,
+    "parent_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+    "agent_path": "/root/govv3_two_file_review",
+    "depth": 1
+  },
+  "observed_original_runtime": {
+    "model": "gpt-6.1-sol",
+    "reasoning": "high",
+    "thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+    "turn_id": "01a12d61-21c8-7b11-afd0-52d9b6e8057d",
+    "source": "NATIVE_TURN_CONTEXT",
+    "writer_ownership_certified": false
+  },
+  "reproduction": {
+    "mode": "ACTUAL_INSTALLED_ABORT_CHAIN_AND_IDENTICAL_ALLOWED_PATH_PREDICATE",
+    "commands": [
+      "git cat-file -p <exact commit>",
+      "git diff --name-only <exact parent> <exact commit>",
+      "tools.execution_planner._abort_chain(repo,9a4f79...,44584f...)"
+    ],
+    "full_admission_invoked": false,
+    "full_admission_not_invoked_reason": "No second-stage Grant, consumed seed receipt or clean committed seed checkpoint exists at the reviewed snapshot. No hypothetical Grant was manufactured. The immutable exact-path rejection is reached independently of those future values.",
+    "control_chain_commit_count": 13,
+    "violations": [
+      {
+        "commit": "110ca19db2370a21fdb0ea5ce2fdad639837b4a3",
+        "parent": "5357d0bf2ec34a85897bcb3156e5ced301b6728a",
+        "changed_paths": [
+          "DATA/Download/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/planner-transition-bootstrap-repair-authorization.json"
+        ],
+        "input_blob": "599f84397a06178330440d0f5dfc7b4f1d687dfe",
+        "executor_status": "PENDING",
+        "unexpected_paths": [
+          "DATA/Download/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/planner-transition-bootstrap-repair-authorization.json"
+        ],
+        "machine_stop": "pre-plan abort intervening control mutation"
+      },
+      {
+        "commit": "4e43a0dade686635c86e0e612b6078d03d417f67",
+        "parent": "110ca19db2370a21fdb0ea5ce2fdad639837b4a3",
+        "changed_paths": [
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/bootstrap-grant-preparation-blocker-v1/current-native-runtime.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/bootstrap-grant-preparation-blocker-v1/grant-preparation-diagnosis.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/bootstrap-grant-preparation-blocker-v1/literal-checkout-identity.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/bootstrap-grant-preparation-blocker-v1/proposal.json"
+        ],
+        "input_blob": "599f84397a06178330440d0f5dfc7b4f1d687dfe",
+        "executor_status": "PENDING",
+        "unexpected_paths": [
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/bootstrap-grant-preparation-blocker-v1/current-native-runtime.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/bootstrap-grant-preparation-blocker-v1/grant-preparation-diagnosis.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/bootstrap-grant-preparation-blocker-v1/literal-checkout-identity.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/bootstrap-grant-preparation-blocker-v1/proposal.json"
+        ],
+        "machine_stop": "pre-plan abort intervening control mutation"
+      }
+    ]
+  },
+  "historical_objects": {
+    "original_proposal_attachment": {
+      "commit": "5357d0bf2ec34a85897bcb3156e5ced301b6728a",
+      "parent": "360dd118ff91bfab40b8b0c7127d6a07f6ea9d72",
+      "packet_file_count": 60,
+      "proposal_pin": {
+        "path": "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/proposal.json",
+        "git_blob": "ede5955dd0b6e1ade98cd9b6002811f0917a4a45",
+        "raw_sha256": "2d3a9d4f7d276100a232e6465186fb31edbdd2c144e2c6df44a2b2648a6cc7e1",
+        "utf8_lf_sha256": "2d3a9d4f7d276100a232e6465186fb31edbdd2c144e2c6df44a2b2648a6cc7e1",
+        "mode": "100644"
+      },
+      "full_patch_sha256": "95fe03d0b8b6deaf350fd7dde9d7318f5238b48a7a2275b48cfbbaf89cd5354b",
+      "seed_patch_sha256": "914dbf93d0404bed3083a9435daeb58130386132cc7c9ffaa42f084f4684eebe"
+    },
+    "invalid_earlier_seed_publication": {
+      "commit": "110ca19db2370a21fdb0ea5ce2fdad639837b4a3",
+      "parent": "5357d0bf2ec34a85897bcb3156e5ced301b6728a",
+      "path": "DATA/Download/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/planner-transition-bootstrap-repair-authorization.json",
+      "git_blob": "52446cd7b2ca2d6c910d57ee373ad8266c8491bd",
+      "raw_sha256": "5f851cf4339632741ff4beb6110618a89a6eec935f507dc9af4e8c399f04aa2a",
+      "utf8_lf_sha256": "5f851cf4339632741ff4beb6110618a89a6eec935f507dc9af4e8c399f04aa2a",
+      "mode": "100644",
+      "consumption_count_in_invalid_object": 0,
+      "disposition": "IMMUTABLE_SUPERSEDED_INVALID_OBJECT_NOT_CONSUMED_AUTHORITY"
+    },
+    "non_authority_diagnosis_transaction": {
+      "commit": "4e43a0dade686635c86e0e612b6078d03d417f67",
+      "parent": "110ca19db2370a21fdb0ea5ce2fdad639837b4a3",
+      "file_bindings": [
+        {
+          "path": "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/bootstrap-grant-preparation-blocker-v1/current-native-runtime.json",
+          "git_blob": "0c3c3bfff43c59c64fc4dc46047ab0554fd4a11d",
+          "raw_sha256": "343f6cd7540be1b106371777f58787a378fcb5c60cb5e3a186014e9d53dc0e21",
+          "utf8_lf_sha256": "343f6cd7540be1b106371777f58787a378fcb5c60cb5e3a186014e9d53dc0e21",
+          "mode": "100644"
+        },
+        {
+          "path": "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/bootstrap-grant-preparation-blocker-v1/grant-preparation-diagnosis.json",
+          "git_blob": "08a0e1cbe8e624a90998a96ac59a8384fbebbbdb",
+          "raw_sha256": "5d30d9944404c99bcd05dfd875f0abeb86335df06101106519ee42016b1104c7",
+          "utf8_lf_sha256": "5d30d9944404c99bcd05dfd875f0abeb86335df06101106519ee42016b1104c7",
+          "mode": "100644"
+        },
+        {
+          "path": "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/bootstrap-grant-preparation-blocker-v1/literal-checkout-identity.json",
+          "git_blob": "d3fdbe5b58689c6d080659e3b12ad9ac0b361392",
+          "raw_sha256": "dd6dec00eada4b8f39ba4a04cbe43f5c47ee061bd7d8c4d1a5ebe6d04cdbaefb",
+          "utf8_lf_sha256": "dd6dec00eada4b8f39ba4a04cbe43f5c47ee061bd7d8c4d1a5ebe6d04cdbaefb",
+          "mode": "100644"
+        },
+        {
+          "path": "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/bootstrap-grant-preparation-blocker-v1/proposal.json",
+          "git_blob": "88b3dc3c5d49be5aede014c78406a58a4e82f4ce",
+          "raw_sha256": "d2ed4c4007b79f86c8dcb44e6f333db9f1b0187394bf52c9eb837569087ce785",
+          "utf8_lf_sha256": "d2ed4c4007b79f86c8dcb44e6f333db9f1b0187394bf52c9eb837569087ce785",
+          "mode": "100644"
+        }
+      ],
+      "disposition": "NON_AUTHORITY_EVIDENCE_TRANSPORT; preserve exact reachable Git blobs"
+    },
+    "corrected_seed_publication": {
+      "commit": "2be212f271c443fa4ed8e54581fbc8f16109f0ed",
+      "parent": "4e43a0dade686635c86e0e612b6078d03d417f67",
+      "path": "DATA/Download/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/planner-transition-bootstrap-repair-authorization.json",
+      "git_blob": "0526b848a42063ae2cc8013b0b9e51b8a2056014",
+      "raw_sha256": "9653fa882421d132a0e029ca51a451906507401739f2c191bd608a3fc7b738aa",
+      "utf8_lf_sha256": "9653fa882421d132a0e029ca51a451906507401739f2c191bd608a3fc7b738aa",
+      "mode": "100644",
+      "contains_consumption_object": false
+    }
+  },
+  "findings": [
+    {
+      "id": "L1",
+      "severity": "BLOCKER",
+      "owner": "tools/execution_planner.py::_pre_plan_abort_authority",
+      "lines": [
+        6660,
+        6702
+      ],
+      "detail": "The whole lock-to-consumption loop permits the seed grant path only at selected corrected seed_pub and seed_consumed. It rejects the same path added at immutable earlier invalid publication110ca19 and all four immutable diagnosis attachment paths at4e43a0. The corrected consumed two-file predicate validates the selected grant but does not authorize ignoring these earlier mutations.",
+      "observed_machine_reason": "pre-plan abort intervening control mutation",
+      "first_failing_commit": "110ca19db2370a21fdb0ea5ce2fdad639837b4a3"
+    },
+    {
+      "id": "L2",
+      "severity": "BLOCKER",
+      "owners": [
+        "tools/execution_planner.py::_pre_plan_abort_authority",
+        "tools/execution_planner.py::_verify_abort_live_control",
+        "tools/finalize_dispatch.ps1 abort transport retirement"
+      ],
+      "lines": {
+        "execution_planner.py": [
+          6574,
+          6595,
+          6693,
+          6702,
+          6776,
+          6781,
+          6961,
+          6977
+        ],
+        "proposal_finalize_dispatch.ps1": [
+          253,
+          265
+        ]
+      },
+      "detail": "Only one fixed original packet attachment and the grant-publication user/review/verification objects are admitted. A task-owned future stage2 evidence handoff outside that packet has no supported transaction exception. Current retirement pins omit the four diagnosis files and any future supplemental handoff; generic TEMPORARY permission would bypass exact authority and leave evidence closure incomplete."
+    },
+    {
+      "id": "L3",
+      "severity": "ACTIVATION_GAP",
+      "owner": "Installed seed admit_pre_plan_abort -> _pre_plan_abort_authority",
+      "lines": [
+        6786,
+        6798,
+        6660,
+        6702
+      ],
+      "detail": "The proposed lineage extension changes the installed admission gate itself. A count-zero second-stage Grant alone does not make this unchanged gate accept its own patch; installing revised Planner bytes before a supported preinstall authority would be self-hosting. Current exact seed grant pins914dbf93 and cannot be silently broadened, repeated or relabelled after consumption.",
+      "minimum_missing_condition": "A supported, exact same-lock preinstallation authority for the admission-gate revision must be established and validated before any revised Planner source write. First-stage eb8be13/6bca4bc is now durably consumed; its914dbf93 grant cannot be expanded, repeated, replaced as if unconsumed, or reused for this revision. The installed gate itself rejects the true history, so an arbitrary successor Grant JSON or postinstall validation does not close this gap. This read-only diagnosis establishes no currently supported alternative installer."
+    }
+  ],
+  "minimum_proposed_extension": {
+    "proposal_only": true,
+    "implemented": false,
+    "approving_schema": false,
+    "minimum_source_owners": [
+      "tools/execution_planner.py",
+      "tools/finalize_dispatch.ps1",
+      "tests/test_pre_plan_abort.py"
+    ],
+    "seed_gate_regression_owner_if_seed_is_lawfully_revised": "tests/test_execution_planner.py",
+    "fixed_full_scope_remains": [
+      ".github/workflows/governance.yml",
+      "CENTRAL/WORKSPACE_POLICY.md",
+      "tests/test_execution_planner.py",
+      "tests/test_pre_plan_abort.py",
+      "tools/execution_planner.py",
+      "tools/finalize_dispatch.ps1",
+      "tools/jev_checkpoints.py",
+      "tools/set_executor_status.ps1",
+      "tools/skill_router.py",
+      "tools/validate_terminal_current_status.ps1"
+    ],
+    "semantics": [
+      "Add one bounded exact transaction-proof reader shared by source admission, postinstall consumption and terminal verification. Accept only enumerated same-task single-parent commits already on the original lock chain; preserve input/runtime/retry/no-plan identity at every step.",
+      "For the earlier invalid grant replacement, pin110ca19 commit+direct parent+path+before-absence+exact old blob/raw SHA and corrected2be replacement blob. Verify count-zero old object was never consumed or activated as accepted authority. Treat it as superseded historical evidence, never a grant.",
+      "For4e43a0 diagnosis and each future factual stage2 handoff, require exact publication commit/parent, unchanged complete control state, exact changed-path set, regular-file mode and before/after blob/raw SHA for every file; strict task prefix+flat names, non-authority labels, no wildcard/prefix-only permission.",
+      "Keep original5357 packet and its decoded full patch separately immutable. Future handoff must bind actual durable seed consumption commit, seed checkpoint, exact two seed blob/hash pins, full base-to-final raw delta, direct seed-to-final raw delta, exact10 after-source pins, user proof/context and fresh native independent L4 review.",
+      "Compute one exact unique retire inventory from successfully validated transaction proofs plus existing five grant/review/user/verification pins and original packet pins. Finalizer must use this same inventory; _verify_abort_live_control must require its exact pinned deletions only after matching native ACK and preserved terminal reference. Reachable Git objects retain unique evidence.",
+      "Changed proposed source bytes require a new proposal fingerprint, exact after-source pins and genuine independent review/context. Original95fe03 full patch,914dbf93 seed and existing review are not approval of new bytes."
+    ],
+    "required_positive_tests": [
+      "Replay exact immutable110ca19/4e43a0/2be/c7f/9a lineage, then real committed seed/count-one receipt and exact factual handoff, before public installed-seed admission.",
+      "Verify full source installation/consumption and native ACK plus complete exact retirement of original packet and every supplemental declared transport.",
+      "Shallow actual Git fixture retains all exact transaction objects and direct parents before full predicate; no missing-parent acceptance exception."
+    ],
+    "required_negative_tests": [
+      "Unpinned extra commit/path/blob, source or retry/input drift, duplicate or merged transaction, false supersession and previously consumed old grant.",
+      "Forged/wrong-task handoff, changed state during attachment, unrelated user GO, stale/missing native L4 provenance or mismatched decision context.",
+      "Handoff omitted from retention inventory, premature/deletion of foreign or unique unpreserved evidence, changed pin, second consumption and remote CAS drift.",
+      "Installing revised admission gate based only on an authority it cannot yet admit must not be certified legal."
+    ],
+    "no_additional_source_owner_currently_shown_necessary": {
+      "tools/skill_router.py": "Existing full verifier and current exact bounded sparse ancestry recovery can consume validated transaction proofs kept on this same control chain; retain strict depth/head limits.",
+      "tools/jev_checkpoints.py": "Existing independent abort audit invokes full terminal verification; no grant semantics waiver.",
+      ".github/workflows/governance.yml": "Existing exact abort/seed publication+consumption ancestry fetch covers this short chain; a future out-of-chain dependency must instead be explicitly added, never assumed.",
+      "tools/set_executor_status.ps1": "Existing proposed PRE_PLAN_ABORT_CONSUME remains sole native successor consumer once lawfully installed; this diagnostic does not change its caller/CAS guards."
+    },
+    "remaining_installation_condition": "Coordinator-owned exact authorization/admission for changing the consumed installed seed gate; current admit-pre-plan-abort cannot certify that authority because it encounters L1 first. Do not install the proposed extension until an actually supported original-lock installation procedure is named and verified."
+  },
+  "native_and_user_conditions": {
+    "existing_packet_native_review_matches_actual_current_turn": true,
+    "observed_review_runtime": {
+      "model": "gpt-6.1-sol",
+      "reasoning": "xhigh",
+      "thread_id": "01a12b92-54a0-7de1-aa3c-dbf27262724a",
+      "turn_id": "01a12b92-5590-7702-b9be-96e06fc8858a",
+      "source": "NATIVE_TURN_CONTEXT",
+      "writer_ownership_certified": false
+    },
+    "actual_original_user_records": [
+      {
+        "line": 9568,
+        "raw_line_sha256": "26fe392f1771c4061071190f89975c6d65d3407bd28a3eb96bcf0f0c2616e7a1",
+        "user_text_sha256": "3251adb1ff355c639859cad52e40d07e551ad3365e4c1666044b6772a26d8225",
+        "exact_native_record": true
+      },
+      {
+        "line": 10082,
+        "raw_line_sha256": "ec5177f51a1da9e58a2eba262454f415f678c045a821a8108934b739fce61f6e",
+        "user_text_sha256": "a606a781e9abf779d633c4f04ebab17a044fe06ff673d1de4129c2dd60de6b33",
+        "exact_native_record": true
+      }
+    ],
+    "requires_fresh_review_for_revised_patch": true,
+    "requires_real_coordinator_user_verification_object": true,
+    "exact_user_context_owner": "_abort_user_decision lines6415-6495 binds actual two raw events, full10 source scope, current approved patch and pinned coordinator attestation; no repeated human GO or invented future message ID required.",
+    "conditional_reserved_pending": "Native PENDING with PendingDecisionPath adds pending_decision_b64, which abort activity guards do not permit. It is only the reserved-action API and must not be repurposed for this repair or treated as a generic continuation approval."
+  },
+  "closure_conditions": {
+    "preserve_current_initial_seed_consumption_semantics": true,
+    "preserve_two_consumption_receipts_separately": true,
+    "no_alternative_lock_or_controller": true,
+    "no_floor_lowering_or_writer_transfer": true,
+    "no_science_execution_or_job_promotion": true,
+    "no_exact_remote_ci_ack_claim": true,
+    "current_selected_source_tests_not_rerun_by_reviewer": true,
+    "full_control_chain": [
+      {
+        "commit": "0b9758ec8b2dd30d1f98ec9b733fcae48d15ce04",
+        "parent": "44584fc89e573beae5c1fe2dddb6c799651858e6",
+        "changed_paths": [
+          "CENTRAL/CODEX_JOB_STATE.md"
+        ],
+        "input_blob": "599f84397a06178330440d0f5dfc7b4f1d687dfe",
+        "executor_status": "INTERRUPTED"
+      },
+      {
+        "commit": "ee77adc1c208693981c165493f9023b91e8a3e6d",
+        "parent": "0b9758ec8b2dd30d1f98ec9b733fcae48d15ce04",
+        "changed_paths": [
+          "CENTRAL/CODEX_JOB_STATE.md"
+        ],
+        "input_blob": "599f84397a06178330440d0f5dfc7b4f1d687dfe",
+        "executor_status": "ACTIVE"
+      },
+      {
+        "commit": "bb946f74649c1396ffbe46fedc16baa8a974b331",
+        "parent": "ee77adc1c208693981c165493f9023b91e8a3e6d",
+        "changed_paths": [
+          "CENTRAL/CODEX_JOB_STATE.md"
+        ],
+        "input_blob": "599f84397a06178330440d0f5dfc7b4f1d687dfe",
+        "executor_status": "INTERRUPTED"
+      },
+      {
+        "commit": "8e47cbb2e4a4a3b89d0abab6d5fcbcbf6da896fb",
+        "parent": "bb946f74649c1396ffbe46fedc16baa8a974b331",
+        "changed_paths": [
+          "CENTRAL/CODEX_JOB_STATE.md"
+        ],
+        "input_blob": "599f84397a06178330440d0f5dfc7b4f1d687dfe",
+        "executor_status": "ACTIVE"
+      },
+      {
+        "commit": "2569a8f8ae6d9e599876b1d71d7baba377688fdb",
+        "parent": "8e47cbb2e4a4a3b89d0abab6d5fcbcbf6da896fb",
+        "changed_paths": [
+          "CENTRAL/CODEX_JOB_STATE.md"
+        ],
+        "input_blob": "599f84397a06178330440d0f5dfc7b4f1d687dfe",
+        "executor_status": "INTERRUPTED"
+      },
+      {
+        "commit": "e6848de4f52e747cf20089a6c608c5c0f38ff7ed",
+        "parent": "2569a8f8ae6d9e599876b1d71d7baba377688fdb",
+        "changed_paths": [
+          "CENTRAL/CODEX_JOB_STATE.md"
+        ],
+        "input_blob": "599f84397a06178330440d0f5dfc7b4f1d687dfe",
+        "executor_status": "ACTIVE"
+      },
+      {
+        "commit": "360dd118ff91bfab40b8b0c7127d6a07f6ea9d72",
+        "parent": "e6848de4f52e747cf20089a6c608c5c0f38ff7ed",
+        "changed_paths": [
+          "CENTRAL/CODEX_JOB_STATE.md"
+        ],
+        "input_blob": "599f84397a06178330440d0f5dfc7b4f1d687dfe",
+        "executor_status": "PENDING"
+      },
+      {
+        "commit": "5357d0bf2ec34a85897bcb3156e5ced301b6728a",
+        "parent": "360dd118ff91bfab40b8b0c7127d6a07f6ea9d72",
+        "changed_paths": [
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/abort-owner-integration.patch.b64",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/actual-user-decision-evidence.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/baseline-source-manifest.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/bootstrap-seed.patch.b64",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-independent-review.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-integration-report.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-l4-semantic-assessment.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-native-checks.log",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-post-ack-checks.log",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-rev2-admission-debug.log",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-rev2-admission-initial.log",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-rev2-admission-second.log",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-rev2-admission-third.log",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-rev2-full-clean.log",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-rev2-full-final.log",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-rev2-native-ack.log",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-rev2-native-consumption-initial.log",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-rev2-seed-publication-debug.log.b64",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-rev2-shallow-corrected.log",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-rev2-syntax.log",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-rev2-user-shallow-initial.log",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-revision2-receipt.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-status.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-syntax-checks.log",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-tests-fifth.log",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-tests-fourth.log",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-tests-initial.log",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-tests-second.log",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-tests-third.log",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/combined-regression.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/combined-regression.log",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/full-combined-independent-review.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/immutable-test-dependencies.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/initial-unsealed-manifest.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/literal-checkout-identity.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/native-proposal-capability-proof.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/powershell-syntax.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/preparer-candidate-rev2-syntax.log",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/preparer-source-pins.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/previous-sealed-proposal-v2.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/proposal.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/real-native-caller-check.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/repair.patch.b64",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/revision-1-preservation.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/seed-installation-boundary.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/source-pins.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/stage2-expanded-regression.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/stage2-expanded-regression.log",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/superseded-evidence-inventory.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/superseded-evidence-manifest.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/superseded-v1-combined-harness-initial-failure.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/superseded-v1-combined-harness-initial-failure.log.b64",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/superseded-v1-combined-regression.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/superseded-v1-combined-regression.log.b64",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/superseded-v1-independent-review.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/superseded-v1-repair.patch.b64",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/superseded-v1-routing-harness-check.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/superseded-v1-routing-harness-check.log.b64",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/transport-packaging.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/workflow-syntax.json"
+        ],
+        "input_blob": "599f84397a06178330440d0f5dfc7b4f1d687dfe",
+        "executor_status": "PENDING"
+      },
+      {
+        "commit": "110ca19db2370a21fdb0ea5ce2fdad639837b4a3",
+        "parent": "5357d0bf2ec34a85897bcb3156e5ced301b6728a",
+        "changed_paths": [
+          "DATA/Download/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/planner-transition-bootstrap-repair-authorization.json"
+        ],
+        "input_blob": "599f84397a06178330440d0f5dfc7b4f1d687dfe",
+        "executor_status": "PENDING"
+      },
+      {
+        "commit": "4e43a0dade686635c86e0e612b6078d03d417f67",
+        "parent": "110ca19db2370a21fdb0ea5ce2fdad639837b4a3",
+        "changed_paths": [
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/bootstrap-grant-preparation-blocker-v1/current-native-runtime.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/bootstrap-grant-preparation-blocker-v1/grant-preparation-diagnosis.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/bootstrap-grant-preparation-blocker-v1/literal-checkout-identity.json",
+          "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/bootstrap-grant-preparation-blocker-v1/proposal.json"
+        ],
+        "input_blob": "599f84397a06178330440d0f5dfc7b4f1d687dfe",
+        "executor_status": "PENDING"
+      },
+      {
+        "commit": "2be212f271c443fa4ed8e54581fbc8f16109f0ed",
+        "parent": "4e43a0dade686635c86e0e612b6078d03d417f67",
+        "changed_paths": [
+          "DATA/Download/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/planner-transition-bootstrap-repair-authorization.json"
+        ],
+        "input_blob": "599f84397a06178330440d0f5dfc7b4f1d687dfe",
+        "executor_status": "PENDING"
+      },
+      {
+        "commit": "c7f468ded93d3b48565ec9a8667bbd3aa51badf3",
+        "parent": "2be212f271c443fa4ed8e54581fbc8f16109f0ed",
+        "changed_paths": [
+          "CENTRAL/CODEX_JOB_STATE.md"
+        ],
+        "input_blob": "599f84397a06178330440d0f5dfc7b4f1d687dfe",
+        "executor_status": "PENDING"
+      },
+      {
+        "commit": "9a4f79e06c5dbebb05fc4f934e35f7d379a21381",
+        "parent": "c7f468ded93d3b48565ec9a8667bbd3aa51badf3",
+        "changed_paths": [
+          "CENTRAL/CODEX_JOB_STATE.md"
+        ],
+        "input_blob": "599f84397a06178330440d0f5dfc7b4f1d687dfe",
+        "executor_status": "ACTIVE"
+      }
+    ],
+    "first_stage_durably_consumed_now": true
+  },
+  "completed_first_stage_verified_after_initial_snapshot": {
+    "checkpoint": "eb8be13d577509b8c5c3e935c67ac3bb6c9a9777",
+    "checkpoint_direct_parent": "b21b8c5e847c05daa34a9cee89b012403cdf8526",
+    "changed_source_paths": [
+      "tests/test_execution_planner.py",
+      "tools/execution_planner.py"
+    ],
+    "source_delta_hash_mode": "GIT_DIFF_BINARY_RAW_V1",
+    "source_delta_sha256": "914dbf93d0404bed3083a9435daeb58130386132cc7c9ffaa42f084f4684eebe",
+    "source_before_git_blobs": {
+      "tests/test_execution_planner.py": "c4a28234b7b3f9613a55fd2d7008d1ff4c2d8a45",
+      "tools/execution_planner.py": "adc79915bbc7157d9ab9830274a2985cfc56788c"
+    },
+    "source_after_git_blobs": {
+      "tests/test_execution_planner.py": "48ff99fbe027ebcfea8613c6699d7e24ec210736",
+      "tools/execution_planner.py": "5eb2073389b86d45c564b16130d4c38081935909"
+    },
+    "seed_consumption_commit": "6bca4bc384b363f905ac607f33968d6d2eec07cd",
+    "seed_consumption_parent": "9a4f79e06c5dbebb05fc4f934e35f7d379a21381",
+    "original_authorization_blob": "0526b848a42063ae2cc8013b0b9e51b8a2056014",
+    "consumed_grant_blob": "9556d9247fc250b359d55c1102a486e7adb88223",
+    "consumed_grant_raw_sha256": "485007c3db234d3f9b5c6c3fa95e4ac7153fa8f51274d6b212c51e5dfab9c552",
+    "count": 1,
+    "exact_native_changed_paths": [
+      "DATA/Download/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/planner-transition-bootstrap-repair-authorization.json",
+      "CENTRAL/CODEX_JOB_STATE.md"
+    ],
+    "observed_state": {
+      "status": "RUNNING",
+      "executor_status": "ACTIVE",
+      "task_id": "GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011",
+      "running_input_blob": "599f84397a06178330440d0f5dfc7b4f1d687dfe",
+      "running_main_base": "b21b8c5e847c05daa34a9cee89b012403cdf8526",
+      "executor_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+      "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+      "planner_transition_bootstrap_repair_original_lock_commit": "44584fc89e573beae5c1fe2dddb6c799651858e6"
+    },
+    "main_head_observed": "eb8be13d577509b8c5c3e935c67ac3bb6c9a9777",
+    "origin_main_observed": "eb8be13d577509b8c5c3e935c67ac3bb6c9a9777",
+    "first_stage_tests_reported_by_original_owner": {
+      "focused_tests": 38,
+      "seconds": 99.344,
+      "result": "PASS_REPORTED_NOT_RERUN_BY_REVIEWER",
+      "broad_288_invocation": "INTENTIONALLY_STOPPED_PARTIAL_NOT_PASS_BEFORE_LEGACY_EXECUTION_POLICY_OVERRIDE_CASES"
+    },
+    "independent_exact_source_and_receipt_binding_verification": "PASS",
+    "current_seed_receipt_is_not_the_lineage_bug": true
+  }
+}

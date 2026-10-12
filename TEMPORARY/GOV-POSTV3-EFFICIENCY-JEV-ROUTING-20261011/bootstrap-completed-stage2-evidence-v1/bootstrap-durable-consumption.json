@@ -1,0 +1,49 @@
+{
+  "kind": "DURABLE_EXACT_TWO_FILE_BOOTSTRAP_CONSUMPTION_NOT_TERMINAL",
+  "status": "PASS",
+  "task_id": "GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011",
+  "original_lock": "44584fc89e573beae5c1fe2dddb6c799651858e6",
+  "input_blob": "599f84397a06178330440d0f5dfc7b4f1d687dfe",
+  "original_base": "b21b8c5e847c05daa34a9cee89b012403cdf8526",
+  "grant_publication": "2be212f271c443fa4ed8e54581fbc8f16109f0ed",
+  "original_authorization_blob": "0526b848a42063ae2cc8013b0b9e51b8a2056014",
+  "consumption_commit": "6bca4bc384b363f905ac607f33968d6d2eec07cd",
+  "consumed_grant_blob": "9556d9247fc250b359d55c1102a486e7adb88223",
+  "consumed_grant_sha256": "485007c3db234d3f9b5c6c3fa95e4ac7153fa8f51274d6b212c51e5dfab9c552",
+  "count": 1,
+  "source_checkpoint": "eb8be13d577509b8c5c3e935c67ac3bb6c9a9777",
+  "source_paths": [
+    "tests/test_execution_planner.py",
+    "tools/execution_planner.py"
+  ],
+  "proof": {
+    "planner_transition_bootstrap_repair_authorization_id": "GOVPOSTV3-EXACT-TWO-FILE-SEED-20261012",
+    "planner_transition_bootstrap_repair_checkpoint": "eb8be13d577509b8c5c3e935c67ac3bb6c9a9777",
+    "planner_transition_bootstrap_repair_consumption_commit": "6bca4bc384b363f905ac607f33968d6d2eec07cd",
+    "planner_transition_bootstrap_repair_consumption_parent": "9a4f79e06c5dbebb05fc4f934e35f7d379a21381",
+    "planner_transition_bootstrap_repair_grant": "DATA/Download/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/planner-transition-bootstrap-repair-authorization.json",
+    "planner_transition_bootstrap_repair_grant_blob": "9556d9247fc250b359d55c1102a486e7adb88223",
+    "planner_transition_bootstrap_repair_grant_consumed": "true",
+    "planner_transition_bootstrap_repair_grant_publication_commit": "2be212f271c443fa4ed8e54581fbc8f16109f0ed",
+    "planner_transition_bootstrap_repair_original_authorization_blob": "0526b848a42063ae2cc8013b0b9e51b8a2056014",
+    "planner_transition_bootstrap_repair_original_lock_commit": "44584fc89e573beae5c1fe2dddb6c799651858e6",
+    "planner_transition_bootstrap_repair_prior_base": "b21b8c5e847c05daa34a9cee89b012403cdf8526",
+    "planner_transition_bootstrap_repair_prior_input_blob": "599f84397a06178330440d0f5dfc7b4f1d687dfe",
+    "planner_transition_bootstrap_repair_proposed_patch_sha256": "914dbf93d0404bed3083a9435daeb58130386132cc7c9ffaa42f084f4684eebe"
+  },
+  "binding": {
+    "base_commit": "b21b8c5e847c05daa34a9cee89b012403cdf8526",
+    "dispatch_lock_commit": "44584fc89e573beae5c1fe2dddb6c799651858e6",
+    "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+    "executor_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+    "input_blob": "599f84397a06178330440d0f5dfc7b4f1d687dfe",
+    "mainline_job": "JOB4_5",
+    "target_repo": "WCDAI-0319/002_TW_Stock",
+    "task_id": "GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011"
+  },
+  "second_stage_consumed": false,
+  "current_task_CI": null,
+  "ACK": null,
+  "retirement": null,
+  "original_lock_released": false
+}

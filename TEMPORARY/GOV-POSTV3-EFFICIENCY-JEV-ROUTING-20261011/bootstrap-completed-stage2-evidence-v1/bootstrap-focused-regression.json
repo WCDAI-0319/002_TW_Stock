@@ -1,0 +1,20 @@
+{
+  "kind": "EXACT_TWO_FILE_FOCUSED_REGRESSION_NOT_MAIN_CI",
+  "checks": [
+    "tests.test_execution_planner.HigherReadOnlyChildTests",
+    "tests.test_execution_planner.PlannerBootstrapRepairScopeTests",
+    "tests.test_execution_planner.CompilerTests"
+  ],
+  "source_sha256": {
+    "tests/test_execution_planner.py": "3524bd74bd23e8ea13810b0c3ec572dafa5bd8a42d236a0c01376764fd737553",
+    "tools/execution_planner.py": "f6ecb343c2c4a0fbc34518648b6cabc57fac405e88f8689ad27c7a3fa77d7e5a"
+  },
+  "tests_run": 38,
+  "elapsed_seconds": 99.344,
+  "exit_code": 0,
+  "status": "PASS",
+  "raw_log_sha256": "1a38e75a2a8431cac76eafc61ab7616fd9ce34ed8714a89675cd94be7d8ee1bd",
+  "policy_override": false,
+  "broad_interrupted_attempt_is_not_PASS": true,
+  "formal_CI": null
+}

@@ -1,0 +1,383 @@
+{
+  "record_kind": "CANDIDATE_INDEPENDENT_REVIEW_NOT_GRANT",
+  "kind": "INDEPENDENT_PRE_PLAN_ABORT",
+  "proposal_revision": "v2",
+  "patch_sha256": "95fe03d0b8b6deaf350fd7dde9d7318f5238b48a7a2275b48cfbbaf89cd5354b",
+  "patch_hash_mode": "GIT_DIFF_BINARY_RAW_V1",
+  "result": "PASS",
+  "unresolved_findings": 0,
+  "findings_count": 8,
+  "resolved_findings_count": 8,
+  "read_only": true,
+  "material_effect": false,
+  "reviewer_is_canonical_writer": false,
+  "reviewer_is_grant_owner": false,
+  "authority_granted": false,
+  "authorization_granted": false,
+  "scope": "Exact ten-source ignored combined proposal, its staged executable admission/consumption choreography and terminal verification. This verdict is candidate source review only; it is not a Coordinator Grant, canonical installation, main CI, ACK, retirement or current Task terminal acceptance.",
+  "binding": {
+    "task_id": "GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011",
+    "input_blob": "599f84397a06178330440d0f5dfc7b4f1d687dfe",
+    "dispatch_base_commit": "b21b8c5e847c05daa34a9cee89b012403cdf8526",
+    "dispatch_lock_commit": "44584fc89e573beae5c1fe2dddb6c799651858e6",
+    "executor_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+    "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+    "target_repo": "WCDAI-0319/002_TW_Stock",
+    "mainline_job": "JOB4_5"
+  },
+  "source_bindings": {
+    ".github/workflows/governance.yml": {
+      "hash_mode": "UTF8_LF",
+      "git_blob": "eeecf02a76cdd1cd6ed24c0aa5a021a8fded904e",
+      "sha256": "f656b0092db6b4ccd36e02e28a5a2f52f5eb8c083f1928a5b446cf23aeb1380d"
+    },
+    "CENTRAL/WORKSPACE_POLICY.md": {
+      "hash_mode": "UTF8_LF",
+      "git_blob": "9a29bf1c97d96a62e41b011065b12211f1de349a",
+      "sha256": "0cc8aaab1c157d1c686027455388ae509158fd8614a45132d51b7ae3e673c0a1"
+    },
+    "tests/test_execution_planner.py": {
+      "hash_mode": "UTF8_LF",
+      "git_blob": "48ff99fbe027ebcfea8613c6699d7e24ec210736",
+      "sha256": "3524bd74bd23e8ea13810b0c3ec572dafa5bd8a42d236a0c01376764fd737553"
+    },
+    "tests/test_pre_plan_abort.py": {
+      "hash_mode": "UTF8_LF",
+      "git_blob": "2857274830f652be5dc78133a3db088efdd8dbb5",
+      "sha256": "48905c387fe69c12baf6026d83cb8d2a86988a13fa990c3156a48acf0294f4ca"
+    },
+    "tools/execution_planner.py": {
+      "hash_mode": "UTF8_LF",
+      "git_blob": "5eb2073389b86d45c564b16130d4c38081935909",
+      "sha256": "f6ecb343c2c4a0fbc34518648b6cabc57fac405e88f8689ad27c7a3fa77d7e5a"
+    },
+    "tools/finalize_dispatch.ps1": {
+      "hash_mode": "UTF8_LF",
+      "git_blob": "3562d7eff31db26b0c48b84742969a0846b16bbb",
+      "sha256": "1d915c577eb1f597f85b74b236c1589068ab699bbb10d54ac474d793379dc8db"
+    },
+    "tools/jev_checkpoints.py": {
+      "hash_mode": "UTF8_LF",
+      "git_blob": "cead0123044c2e0f13da68d0dadf98ec532ec7f9",
+      "sha256": "abd667438d8c08066d2a1b0932e65280e72304fa7b13a4785aec6e6207765bfe"
+    },
+    "tools/set_executor_status.ps1": {
+      "hash_mode": "UTF8_LF",
+      "git_blob": "28fd1240898f22449acb4bc86cd1383fbaa9d629",
+      "sha256": "f1a4629cdeabe736470302a1be49254a45764824a333dadcf6c2d5a6f67f5060"
+    },
+    "tools/skill_router.py": {
+      "hash_mode": "UTF8_LF",
+      "git_blob": "b06e12af3f3f3d259037184d7fbde17ec84c2f87",
+      "sha256": "e0cc58d7fb41576cdf07665ff535fbe49e09f7e9b7ef89f1451f355c2f389313"
+    },
+    "tools/validate_terminal_current_status.ps1": {
+      "hash_mode": "UTF8_LF",
+      "git_blob": "caede85d1f89e04899a7537159a3ab65087106ca",
+      "sha256": "3e52fa4e464fdcdf0b1ed1615042eff9e6bd92139ac63e40ec35378eb9af3e49"
+    }
+  },
+  "native_runtime": {
+    "model": "gpt-6.1-sol",
+    "reasoning": "xhigh",
+    "thread_id": "01a12b92-54a0-7de1-aa3c-dbf27262724a",
+    "turn_id": "01a12b92-5590-7702-b9be-96e06fc8858a",
+    "source": "NATIVE_TURN_CONTEXT",
+    "writer_ownership_certified": false,
+    "parent_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+    "depth": 1,
+    "agent_path": "/root/abort_routing_independent_review"
+  },
+  "actual_native_runtime": {
+    "model": "gpt-6.1-sol",
+    "reasoning": "xhigh",
+    "thread_id": "01a12b92-54a0-7de1-aa3c-dbf27262724a",
+    "turn_id": "01a12b92-5590-7702-b9be-96e06fc8858a",
+    "source": "NATIVE_TURN_CONTEXT",
+    "writer_ownership_certified": false,
+    "parent_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+    "depth": 1,
+    "agent_path": "/root/abort_routing_independent_review"
+  },
+  "actual_native_journal_header_proof": {
+    "id": "01a12b92-54a0-7de1-aa3c-dbf27262724a",
+    "parent_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+    "depth": 1,
+    "agent_path": "/root/abort_routing_independent_review",
+    "raw_line_sha256": "bfb88a7d5393595aa0ddb4d7b41eb44ee0ed8be5927079f74c5d97704aabb899",
+    "source": "DIRECT_INDEXED_NATIVE_JOURNAL_HEADER_QUERY"
+  },
+  "user_authority_validation": {
+    "source_event_raw_line_sha256": [
+      "26fe392f1771c4061071190f89975c6d65d3407bd28a3eb96bcf0f0c2616e7a1",
+      "ec5177f51a1da9e58a2eba262454f415f678c045a821a8108934b739fce61f6e"
+    ],
+    "user_text_sha256": [
+      "3251adb1ff355c639859cad52e40d07e551ad3365e4c1666044b6772a26d8225",
+      "a606a781e9abf779d633c4f04ebab17a044fe06ff673d1de4129c2dd60de6b33"
+    ],
+    "decision_context_sha256": "540dd28728c63e61b10c6bd007434335637ef1108dcfdb8e6cdf978469758b76",
+    "semantic_scope_validation": "PASS"
+  },
+  "factual_user_evidence_verification": {
+    "source": "ACTUAL_ORIGINAL_INDEXED_NATIVE_USER_RESPONSE_ITEMS",
+    "original_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+    "actual_original_journal_header_verified": true,
+    "verified_events": [
+      {
+        "line": 9568,
+        "source_record_sha256": "26fe392f1771c4061071190f89975c6d65d3407bd28a3eb96bcf0f0c2616e7a1",
+        "user_text_sha256": "3251adb1ff355c639859cad52e40d07e551ad3365e4c1666044b6772a26d8225",
+        "timestamp": "2026-10-11T10:04:18.091Z"
+      },
+      {
+        "line": 10082,
+        "source_record_sha256": "ec5177f51a1da9e58a2eba262454f415f678c045a821a8108934b739fce61f6e",
+        "user_text_sha256": "a606a781e9abf779d633c4f04ebab17a044fe06ff673d1de4129c2dd60de6b33",
+        "timestamp": "2026-10-11T14:43:26.212Z"
+      }
+    ],
+    "authority_granted": false,
+    "author_approving_grant": false
+  },
+  "prospective_grant_decision_context": {
+    "schema": "BOUND_SAME_LOCK_ABORT_REPAIR_DECISION_V1",
+    "binding": {
+      "task_id": "GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011",
+      "input_blob": "599f84397a06178330440d0f5dfc7b4f1d687dfe",
+      "dispatch_base_commit": "b21b8c5e847c05daa34a9cee89b012403cdf8526",
+      "dispatch_lock_commit": "44584fc89e573beae5c1fe2dddb6c799651858e6",
+      "executor_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+      "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+      "target_repo": "WCDAI-0319/002_TW_Stock",
+      "mainline_job": "JOB4_5"
+    },
+    "requested_disposition": "USER_AUTHORIZED_PRE_PLAN_ABORT",
+    "source_event_raw_line_sha256": [
+      "26fe392f1771c4061071190f89975c6d65d3407bd28a3eb96bcf0f0c2616e7a1",
+      "ec5177f51a1da9e58a2eba262454f415f678c045a821a8108934b739fce61f6e"
+    ],
+    "patch_sha256": "95fe03d0b8b6deaf350fd7dde9d7318f5238b48a7a2275b48cfbbaf89cd5354b",
+    "allowed_source_paths": [
+      ".github/workflows/governance.yml",
+      "CENTRAL/WORKSPACE_POLICY.md",
+      "tests/test_execution_planner.py",
+      "tests/test_pre_plan_abort.py",
+      "tools/execution_planner.py",
+      "tools/finalize_dispatch.ps1",
+      "tools/jev_checkpoints.py",
+      "tools/set_executor_status.ps1",
+      "tools/skill_router.py",
+      "tools/validate_terminal_current_status.ps1"
+    ],
+    "no_new_lock": true,
+    "no_writer_transfer": true,
+    "preserve_runtime_floors": true,
+    "preserve_retry_accounting": true,
+    "routing_activation_after_original_terminal": true
+  },
+  "human_authority_scope": "The earlier native message permits evidence-backed BLOCKED fallback if no lawful same-lock resolution exists. The latest actual human message authorizes complete proposal preparation and later lawful repair after valid Coordinator Grant, while forbidding current main changes, nonexistent Grant consumption, lock release or new READY. Semantic scope PASS binds that bounded intent; this reviewer does not issue or choose the formal Grant.",
+  "findings": [
+    {
+      "id": "R1",
+      "priority": "P1",
+      "status": "RESOLVED",
+      "owner": "tools/execution_planner.py::_abort_native_ack_effects",
+      "title": "Actual native ACK ingress and manifest effects",
+      "resolution": "The verifier binds original locked ingress/mode/blob and native CSV supersession; only the exact declared ingress deletion and preserved-schema/current-task manifest transition are admitted. Real native ACK-body fixtures and foreign-data/deletion negatives passed."
+    },
+    {
+      "id": "R2",
+      "priority": "P1",
+      "status": "RESOLVED",
+      "owner": "tools/finalize_dispatch.ps1 and tools/execution_planner.py::_pre_plan_abort_authority",
+      "title": "Consumed evidence transport retirement",
+      "resolution": "Retirement includes both native user evidence and the Coordinator verification object, alongside seed/successor Grants, review and all exact packet files. Exact pinned deletion and no alias collisions are required; omitted/live evidence negatives passed."
+    },
+    {
+      "id": "R3",
+      "priority": "P1",
+      "status": "RESOLVED",
+      "owner": "tools/skill_router.py::_prepare_pre_plan_abort_control_closure",
+      "title": "Sparse current control recovery after consumption",
+      "resolution": "The exact abort branch recovers a bounded single-parent current control closure using stable advertised/cache heads and exact pinned missing parents, then reruns full authority and terminal verification. Real shallow Git histories cover missing intermediates, four later transitions and foreign-writer rejection."
+    },
+    {
+      "id": "R4",
+      "priority": "P1",
+      "status": "RESOLVED",
+      "owner": "tools/execution_planner.py::_abort_user_decision",
+      "title": "Genuine original user evidence and scope",
+      "resolution": "Both actual original-thread native role=user records were directly verified by this reviewer. The successor requires their pinned object, exact decision context, immutable native Coordinator attestation and exact independent L4 review validation. Host validation rereads the actual indexed raw events; non-user, unrelated GO, wrong context and forged attestation negatives passed. Current human authority permits preparation; it does not constitute a Coordinator Grant."
+    },
+    {
+      "id": "R5",
+      "priority": "P1",
+      "status": "RESOLVED",
+      "owner": "tools/execution_planner.py admission CLIs and tools/set_executor_status.ps1::PRE_PLAN_ABORT_CONSUME",
+      "title": "Executable staged admission and one-use consumption",
+      "resolution": "The exact existing-kind two-file installation must first be authorized by a real Coordinator Grant. Installed public CLI validate-bootstrap-consumption checks an unpublished exact candidate before native Coordinator CAS publication and durable existing-kind proof. Installed public CLI admit-pre-plan-abort admits the distinct count-zero successor while all other owners remain baseline, without future consumption claims. The existing native status owner prepares and publishes exactly Grant/state count one after direct successor source/index checks. Public CLI, actual native consumer, replay, stale-head/source-drift and conflicting-CAS fixtures passed; pre-consumed publication records are rejected."
+    },
+    {
+      "id": "R6",
+      "priority": "P1",
+      "status": "RESOLVED",
+      "owner": "CENTRAL/WORKSPACE_POLICY.md and tools/execution_planner.py::_route_unit",
+      "title": "Parent ceiling versus independent Unit floors",
+      "resolution": "Canonical wording now preserves the acquired writer profile and sole writer while allowing a verified read-only child above the parent. Only explicit validated CHILD routing avoids the continuing-owner floor check; each Unit floor, actual selected child model/effort, direct parentage and mutation prohibition remain enforced. L3 parent/L4 child positive and lower-floor, forged identity/parentage, duplicate writer and mutation negatives passed."
+    },
+    {
+      "id": "R7",
+      "priority": "P1",
+      "status": "RESOLVED",
+      "owner": ".github/workflows/governance.yml",
+      "title": "Native CI lifecycle regression coverage",
+      "resolution": "The existing workflow runs the abort module and HigherReadOnlyChildTests only for the exact verified no-plan PRE_PLAN_ABORT terminal branch after ordinary selected checks. Full package verification and actual exact-main CI/ACK requirements remain. No generic no-plan, failed-audit or domain-rerun exception was found; exact final workflow YAML parsed with unique keys and the focused guard."
+    },
+    {
+      "id": "R8",
+      "priority": "P1",
+      "status": "RESOLVED",
+      "owner": "tools/execution_planner.py::_abort_native_caller",
+      "title": "Genuine original root caller and journal shape",
+      "resolution": "The consumer corroborates CODEX_THREAD_ID against the actual indexed native turn, original configured model/effort, cwd and root parentage. It accepts the actual string journal source vscode without treating a subagent as root. This reviewer independently queried the real original root High/header and reviewed the exact-source real root read-only caller PASS; missing/foreign locator fixtures reject. No policy override is used."
+    }
+  ],
+  "unresolved_finding_details": [],
+  "test_evidence": {
+    "accepted_final_receipt": "full-proposal-packet-v2/combined-regression.json",
+    "accepted_final_receipt_sha256": "8c7640d51264e766c78f0fb94cf46d4390d8ded78925a20d196cad7c48484f07",
+    "accepted_final_log": "full-proposal-packet-v2/combined-regression.log",
+    "accepted_final_log_sha256": "5adeb384059d706a59c4532c6eb5684aa2b9065490c59b46c5ab752e243d47ed",
+    "tests_run": 120,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 360.211,
+    "clean_output_verified": true,
+    "exact_patch_and_all_ten_source_hashes_verified": true,
+    "python_syntax_files": [
+      "tests/test_execution_planner.py",
+      "tests/test_pre_plan_abort.py",
+      "tools/execution_planner.py",
+      "tools/jev_checkpoints.py",
+      "tools/skill_router.py"
+    ],
+    "powershell_syntax": {
+      "kind": "NONCANONICAL_POWERSHELL_PARSE_CHECK_NOT_LIFECYCLE_ACCEPTANCE",
+      "files": [
+        {
+          "path": "tools/finalize_dispatch.ps1",
+          "sha256": "1d915c577eb1f597f85b74b236c1589068ab699bbb10d54ac474d793379dc8db",
+          "errors": []
+        },
+        {
+          "path": "tools/set_executor_status.ps1",
+          "sha256": "f1a4629cdeabe736470302a1be49254a45764824a333dadcf6c2d5a6f67f5060",
+          "errors": []
+        },
+        {
+          "path": "tools/validate_terminal_current_status.ps1",
+          "sha256": "3e52fa4e464fdcdf0b1ed1615042eff9e6bd92139ac63e40ec35378eb9af3e49",
+          "errors": []
+        }
+      ],
+      "all_parse": true
+    },
+    "workflow_syntax": {
+      "kind": "NONCANONICAL_LOCAL_YAML_PARSE_NOT_GITHUB_CI",
+      "path": ".github/workflows/governance.yml",
+      "sha256": "f656b0092db6b4ccd36e02e28a5a2f52f5eb8c083f1928a5b446cf23aeb1380d",
+      "parsed": true,
+      "unique_keys": true,
+      "focused_regression_guard": true,
+      "formal_GitHub_CI": null
+    },
+    "original_writer_native_caller": {
+      "kind": "REAL_NATIVE_CALLER_READ_ONLY_CHECK_NOT_AUTHORITY_OR_CONSUMPTION",
+      "status": "PASS",
+      "task_id": "GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011",
+      "input_blob": "599f84397a06178330440d0f5dfc7b4f1d687dfe",
+      "native_caller": {
+        "model": "gpt-6.1-sol",
+        "reasoning": "high",
+        "thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+        "turn_id": "01a12b6b-2ade-7540-808e-30e8bf0e5835",
+        "source": "NATIVE_TURN_CONTEXT",
+        "writer_ownership_certified": false,
+        "caller_locator_source": "CODEX_THREAD_ID",
+        "actual_caller_validated": true
+      },
+      "source_sha256": "f6ecb343c2c4a0fbc34518648b6cabc57fac405e88f8689ad27c7a3fa77d7e5a",
+      "source_applied": false,
+      "grant_consumed": false,
+      "lock_changed": false,
+      "formal_CI": null,
+      "ACK": null,
+      "retirement": null
+    },
+    "required_coverage": [
+      "L3 parent selects and records actual L4 read-only child",
+      "each protected Unit rejects low actual floor",
+      "fake selected identity and forged direct parentage rejected",
+      "duplicate canonical writer and child mutation rejected",
+      "raw patch/source/review drift rejected",
+      "full no-plan abort positive and plain/fabricated-plan negative",
+      "installed public two-file seed admission with all non-seed owners baseline",
+      "native one-use consumption/replay and CAS conflict",
+      "actual native ACK ingress/manifest effects and exact evidence retirement",
+      "sparse current control recovery and foreign current writer rejection"
+    ],
+    "fixture_limits": "Disposable Git histories exercise actual native status/CAS and ACK bodies, while fixture native/identity answers are explicitly mocked. They are not real Grants or published Unit acceptance. The real reviewer provenance, real original user records and real root caller check are separate direct native evidence.",
+    "superseded_receipts": "Revision 1 NG, infrastructure failures, old override runs and the 60-test CP950 reader-thread exception run are preserved historical evidence and excluded from final acceptance. Only the fresh strict UTF-8/no-override final combined run supports this verdict."
+  },
+  "stage_patch_sha256": {
+    "EXISTING_TWO_FILE_BOOTSTRAP_SEED": "914dbf93d0404bed3083a9435daeb58130386132cc7c9ffaa42f084f4684eebe",
+    "EXACT_ABORT_OWNER_SUCCESSOR": "060da1f4af92d87760ce8ad2ad2b9f8f8e67f521bc076d4d7de176ab5cf88e38"
+  },
+  "proposal_transport_review": {
+    "raw_patch_and_base64_bytes_match": true,
+    "all_ten_after_blobs_match_raw_patch_indexes": true,
+    "initial_listed_packet_file_hashes_verified": true,
+    "inventory_limit": 64,
+    "initial_verified_file_count": 39,
+    "final_sealing": "The root must seal the exact flat inventory after adding this factual receipt and final check evidence; future authority verification pins the sealed attachment and published transport at Grant publication. No packet sealing constitutes approval."
+  },
+  "original_control_observation": {
+    "HEAD": "b21b8c5e847c05daa34a9cee89b012403cdf8526",
+    "origin_main": "b21b8c5e847c05daa34a9cee89b012403cdf8526",
+    "observed_advertised_dispatch_head": "e6848de4f52e747cf20089a6c608c5c0f38ff7ed",
+    "original_input_blob": "599f84397a06178330440d0f5dfc7b4f1d687dfe",
+    "status": "RUNNING",
+    "executor_status": "ACTIVE",
+    "executor_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+    "execution_plan_present": false,
+    "tracked_status_clean": true,
+    "ref_mutations_by_reviewer": false,
+    "observation_only": true
+  },
+  "preservation": {
+    "accepted_science": 42,
+    "historical_unverified": 3,
+    "unaccepted_outputs": 9,
+    "Job5_authorized": false,
+    "Job6_authorized": false,
+    "science_replayed": false,
+    "uses_2026_outcomes": false
+  },
+  "activation_conditions": [
+    "Before any canonical change, a genuine Coordinator must publish the exact existing-kind two-file seed Grant binding the proposed seed patch and original Task/input/base/lock/root identity.",
+    "Only after installed typed seed candidate validation and native Coordinator CAS publication may the durable two-file predicate prove seed consumption.",
+    "A distinct genuine count-zero successor Grant must bind the sealed full packet, exact full patch, all ten after-source pins, actual user records/context, native Coordinator verification object and this independent L4 review blob.",
+    "Installed-seed read-only successor admission must pass before non-seed owners change; native PRE_PLAN_ABORT_CONSUME must then prove the direct seed-child checkpoint, original actual High writer and exact one-use count-one CAS receipt.",
+    "The original Task must retain no execution plan, immutable retry/ownership/input identity and zero product/science execution; routing activation remains after its lawful terminal boundary.",
+    "All ordinary selected checks, actual exact-final-main remote CI, matching native BLOCKED ACK and exact pinned transport retirement must pass. This review substitutes for none of those results."
+  ],
+  "canonical_source_applied": false,
+  "formal_grant_consumed": false,
+  "real_authority_present": false,
+  "current_task_terminal": false,
+  "formal_CI": null,
+  "main_ci": null,
+  "ACK": null,
+  "retirement": null
+}

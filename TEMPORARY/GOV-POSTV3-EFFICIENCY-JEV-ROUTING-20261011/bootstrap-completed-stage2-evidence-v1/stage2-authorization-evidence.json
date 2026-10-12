@@ -1,0 +1,393 @@
+{
+  "record_kind": "EXECUTOR_FACTUAL_STAGE2_AUTHORIZATION_EVIDENCE_NOT_APPROVAL",
+  "task_id": "GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011",
+  "binding": {
+    "task_id": "GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011",
+    "input_blob": "599f84397a06178330440d0f5dfc7b4f1d687dfe",
+    "dispatch_base_commit": "b21b8c5e847c05daa34a9cee89b012403cdf8526",
+    "dispatch_lock_commit": "44584fc89e573beae5c1fe2dddb6c799651858e6",
+    "executor_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+    "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+    "target_repo": "WCDAI-0319/002_TW_Stock",
+    "mainline_job": "JOB4_5"
+  },
+  "source_checkpoint": "eb8be13d577509b8c5c3e935c67ac3bb6c9a9777",
+  "direct_parent": "b21b8c5e847c05daa34a9cee89b012403cdf8526",
+  "current_pending_parent": "07421bb5c1795bd3854ce5353d993d7e7fef9bdc",
+  "seed": {
+    "planner_transition_bootstrap_repair_authorization_id": "GOVPOSTV3-EXACT-TWO-FILE-SEED-20261012",
+    "planner_transition_bootstrap_repair_checkpoint": "eb8be13d577509b8c5c3e935c67ac3bb6c9a9777",
+    "planner_transition_bootstrap_repair_consumption_commit": "6bca4bc384b363f905ac607f33968d6d2eec07cd",
+    "planner_transition_bootstrap_repair_consumption_parent": "9a4f79e06c5dbebb05fc4f934e35f7d379a21381",
+    "planner_transition_bootstrap_repair_grant": "DATA/Download/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/planner-transition-bootstrap-repair-authorization.json",
+    "planner_transition_bootstrap_repair_grant_blob": "9556d9247fc250b359d55c1102a486e7adb88223",
+    "planner_transition_bootstrap_repair_grant_consumed": "true",
+    "planner_transition_bootstrap_repair_grant_publication_commit": "2be212f271c443fa4ed8e54581fbc8f16109f0ed",
+    "planner_transition_bootstrap_repair_original_authorization_blob": "0526b848a42063ae2cc8013b0b9e51b8a2056014",
+    "planner_transition_bootstrap_repair_original_lock_commit": "44584fc89e573beae5c1fe2dddb6c799651858e6",
+    "planner_transition_bootstrap_repair_prior_base": "b21b8c5e847c05daa34a9cee89b012403cdf8526",
+    "planner_transition_bootstrap_repair_prior_input_blob": "599f84397a06178330440d0f5dfc7b4f1d687dfe",
+    "planner_transition_bootstrap_repair_proposed_patch_sha256": "914dbf93d0404bed3083a9435daeb58130386132cc7c9ffaa42f084f4684eebe"
+  },
+  "first_stage_grant_consumption_count": 1,
+  "consumed_grant_blob": "9556d9247fc250b359d55c1102a486e7adb88223",
+  "first_stage_typed_and_durable_readers": "PASS",
+  "focused_tests": {
+    "count": 38,
+    "status": "PASS",
+    "policy_override": false
+  },
+  "checkpoint_governance_CI": {
+    "sha": "eb8be13d577509b8c5c3e935c67ac3bb6c9a9777",
+    "run_id": 38186734658,
+    "conclusion": "failure",
+    "reason": "undeclared actual mutation"
+  },
+  "original_proposal": {
+    "attachment_commit": "5357d0bf2ec34a85897bcb3156e5ced301b6728a",
+    "path": "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/proposal.json",
+    "sha256": "95fe03d0b8b6deaf350fd7dde9d7318f5238b48a7a2275b48cfbbaf89cd5354b",
+    "transport_bindings": {
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/abort-owner-integration.patch.b64": {
+        "git_blob": "a79673de1664210d8f65327dbb812108882d3706",
+        "sha256": "bc990e3f137587bc5e777a6e4fd7d74e5c39ac8f8341ec27f69b7e37444aea86"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/actual-user-decision-evidence.json": {
+        "git_blob": "149fd468590d6464af9167aba08baefa1b363cc5",
+        "sha256": "adcee5afc7be64021f8a609c74ef9be6240dbda3471f2352c6e1477991b30fad"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/baseline-source-manifest.json": {
+        "git_blob": "6967cfb6c43c433f141095bcc4b25ca63725c765",
+        "sha256": "d80909d79e1546445fc6164e286fea6f6ad91602014c8abe1016334e556c80d9"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/bootstrap-seed.patch.b64": {
+        "git_blob": "46196a56ed36af8cf1ddde81918d653dac9ed35e",
+        "sha256": "c445fecc5bc08c82d3c796b0ebfab674f270ca487f7262dd4543bee7b8a3840e"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-independent-review.json": {
+        "git_blob": "8d75b9411e797b64467da13f71290da6906c068c",
+        "sha256": "5cbbed7930b1bb54e4c3e7016601fe728dd7e37ecb1096ef99f04a663b890951"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-integration-report.json": {
+        "git_blob": "f71ab8f0e9306ef3ad68313940ac8214c6a55b53",
+        "sha256": "e40c47e4243be98cc719bc7d4d91df3db3e129b094fd13e830017b3f49ace488"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-l4-semantic-assessment.json": {
+        "git_blob": "7900a42e888af64c3fb2297ccee7e9aed516dfd8",
+        "sha256": "68e7303d31465104d7559400a89051a0281eabb0a06af08adddf13910b6fed5f"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-native-checks.log": {
+        "git_blob": "a3590a6f26b8c7c27087bf565ea9578d6b639e0b",
+        "sha256": "3b616f116efbf417112e33bc4dd7e438085e64552dd27d140855bf254f5642f4"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-post-ack-checks.log": {
+        "git_blob": "60646455ed81595e2b6ad40919073b880d812cc9",
+        "sha256": "7d379e6d6c5dad6cd0c788dccd46d96d9b043d402746fd36ee053ee714b09a98"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-rev2-admission-debug.log": {
+        "git_blob": "03648c3fca0a0b441b2f3375d1a66a7cdc4da1c4",
+        "sha256": "01aebe08e7672c597a9d282eab01ed4cb03160b0ad5fbb2e7ba76652b42d9668"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-rev2-admission-initial.log": {
+        "git_blob": "ed354e8ccc2af54c63056e31e341f5250c34cefc",
+        "sha256": "c918fe2ba159233db7880f1b9595fa93fb956f15058b82ca7c668d27424be503"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-rev2-admission-second.log": {
+        "git_blob": "238efb89272715aebfd496de72f043123294117b",
+        "sha256": "ba46d9f88b3a5dd345025c48beda1bfd577c6aefe3861c25cef82fa5bb1998f9"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-rev2-admission-third.log": {
+        "git_blob": "b8f2680e3f43237ea02aa14e2945f6e03bfc22c3",
+        "sha256": "0e40abe53fa1803f11eed52c0d4fb3faf14fe632e7df350979ff480b6caa2595"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-rev2-full-clean.log": {
+        "git_blob": "a2cb4c47b7944772cd1de9a3328d827de51fa6cf",
+        "sha256": "b1ba3193610c31c08f09a2587ad8aa3bd3583d238d3791dcb16d3ce87398eb07"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-rev2-full-final.log": {
+        "git_blob": "e6c82efa5ff23afcee2d7fdbdf735374d428cd46",
+        "sha256": "730695c42beb43e62b80774a1577ecf9d49b04e86760eab310572972e36c6f30"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-rev2-native-ack.log": {
+        "git_blob": "9a4358c6dd46ed6d6af6a07d38b232f675f67714",
+        "sha256": "a88adb60f29f35324460d71dcacc36f5e3b6f6c4290cea0d087c37605b001fdb"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-rev2-native-consumption-initial.log": {
+        "git_blob": "b534c7555d964224233efc3f6ed14a020717e413",
+        "sha256": "2bc74b322410e9e6d2170abba660c6ac709ccd2b042f46512bdf8e718e72d825"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-rev2-seed-publication-debug.log.b64": {
+        "git_blob": "0188a9aa0ccd46099a527ac365fcb5f7d4f71654",
+        "sha256": "a5549f1eb9af00555fa9f8b7f323023b4a8f9f6563e604f6483f5dec57fc48ab"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-rev2-shallow-corrected.log": {
+        "git_blob": "f1d97ea7261c2bc479487b8cb9c9bbc96de4a0b4",
+        "sha256": "53077ca9ff842a6c5d007e43d79bf98fb86821d6b843e0ab62118ec04939bdff"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-rev2-syntax.log": {
+        "git_blob": "16fdd148b27d32dc40d608abdfb952ae33fe5700",
+        "sha256": "2ee97d3ba0be9b0931d4ddc1e4e7b122aaa6ff2a9f7ac5c2e1b14385565e520a"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-rev2-user-shallow-initial.log": {
+        "git_blob": "0315de4be5a5ed62518c64cb11cecb928edbc610",
+        "sha256": "311194359cd87c5eed24c16a0c05848f9abe248edaf7f887bef69bde9c30b73c"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-revision2-receipt.json": {
+        "git_blob": "17bdbefac59549ab838a89e493898bb6a9b82b5d",
+        "sha256": "696f64f3bc537703618041102d33e08691b81605606131fca743cdbac8c9cb2b"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-status.json": {
+        "git_blob": "f18098989b1d4dcacf1f0e69f30be2908717f33f",
+        "sha256": "e4443150004658ce3dc4213f7bc69bcb033beb8b7219c16af4d27120738365ed"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-syntax-checks.log": {
+        "git_blob": "b02092b8245fc1a69c2ca108961f8b6bf2e85857",
+        "sha256": "c09c9816462576f5b5f1a27c1582fcd0fcca7a9fbe0221a7392e5496469fc06d"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-tests-fifth.log": {
+        "git_blob": "5e7b0cae5514cd01c4d5ec149edea087a742c75d",
+        "sha256": "f635130717e9d995c81e5129d3be4b7dbf4e23f25200cc157fa83d037d41f513"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-tests-fourth.log": {
+        "git_blob": "a00bc3074de0dc25982118cd62f790c14dfa5d68",
+        "sha256": "8697d1d5e61791b6c7ec2ee4ce311f24a8f9913d8615a008c878a78f5fbdadc2"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-tests-initial.log": {
+        "git_blob": "788497c59c1205531b42d74539df5d41f0fa14c3",
+        "sha256": "e5eb017824c22e7545e712df53308370e6993393738c9407a22e77b528f79b12"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-tests-second.log": {
+        "git_blob": "89a542f7a07c18f585b5c76c478de863166129e7",
+        "sha256": "ec8a80a4ccff3efbdbb789bd9262a9fd2b7d5fff27cb32ae24dd796333f3b0db"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/candidate-tests-third.log": {
+        "git_blob": "ab01528a45b54a6d97e04cd8aab7dc5847ba7d86",
+        "sha256": "91e53b27ab7f40f2775ebc628d2ba638275583fe6509eec8fdef72850afcf16e"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/combined-regression.json": {
+        "git_blob": "13b990c411616adabd221ac52021ae403d38044b",
+        "sha256": "8c7640d51264e766c78f0fb94cf46d4390d8ded78925a20d196cad7c48484f07"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/combined-regression.log": {
+        "git_blob": "51d0e94a607da1a94009a370111efb3cf36e6bb7",
+        "sha256": "5adeb384059d706a59c4532c6eb5684aa2b9065490c59b46c5ab752e243d47ed"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/full-combined-independent-review.json": {
+        "git_blob": "30ca98d6196b3738dd259b1404c1fa6cd3d2e808",
+        "sha256": "584c31fc9805a9de73b3d150a9a08509154b84cd5a30f00dfd718c0bff41012e"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/immutable-test-dependencies.json": {
+        "git_blob": "7e9f1da101c9b4fd93419cdc7639f702cc72d9d6",
+        "sha256": "ab0515c8cdc00ff672deffd31b3c399d5736fb37869bd9d70363f9b027faa80f"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/initial-unsealed-manifest.json": {
+        "git_blob": "d81982c5ca29de021851b4497c34795589c403cc",
+        "sha256": "cef9d2cb08b3e11385b89539a8393197223059916ccdb82f2cdaa1ccda9c41f3"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/literal-checkout-identity.json": {
+        "git_blob": "2336ca52e1b6b3818b685bb79ad0266b12908b40",
+        "sha256": "60b51aa14563dd418640b35239da5f0a81c7bb4beb5314d64ea9542566043388"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/native-proposal-capability-proof.json": {
+        "git_blob": "c0f846d0e241f606d776724234a0872cc98c0fc6",
+        "sha256": "dc52c4c3d8a44581addfcd1511239eb6a9554939efea580a24326ad9ad227652"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/powershell-syntax.json": {
+        "git_blob": "40a3cbdd19af74ee183cdc34f1b81cc8e399536b",
+        "sha256": "67b378f96f699db5c94628495b9a622d5d7f18185c0d2be22e85c654504b470a"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/preparer-candidate-rev2-syntax.log": {
+        "git_blob": "16fdd148b27d32dc40d608abdfb952ae33fe5700",
+        "sha256": "2ee97d3ba0be9b0931d4ddc1e4e7b122aaa6ff2a9f7ac5c2e1b14385565e520a"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/preparer-source-pins.json": {
+        "git_blob": "8c4383bc3d2fc20196c35b3453b2d7137929851f",
+        "sha256": "4f7e6a8a04cd08bac0fc022c0fbaff2ef4e1cef1942b8dcd0274f676c65cee90"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/previous-sealed-proposal-v2.json": {
+        "git_blob": "363161aacabe748510db3124bf4440421c9f4577",
+        "sha256": "0e7e8f8a029b61f7aa1c7d5520a48291372516829ed6cd9f624de2c981546646"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/real-native-caller-check.json": {
+        "git_blob": "6949d07905cf92114632d5fb69037ad06551ac6e",
+        "sha256": "f9268bbc6b0b19447499f4e90983b4b6038ecf44e164502d9df8a2d2c3f1b23c"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/repair.patch.b64": {
+        "git_blob": "1a5b26a3c0a3652b03387785896432f64c91f771",
+        "sha256": "b419b58a064da18506577b1490b60e570c8f23f908dee587df15136fc2783da2"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/revision-1-preservation.json": {
+        "git_blob": "17b601678ae77e6586bf4d175a21c5e65e668466",
+        "sha256": "93fcca623cbf964f014ed62238be71cb0467ee345964d7e0fabed8ac69dfb2fb"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/seed-installation-boundary.json": {
+        "git_blob": "e031236e99d2b20cd0c5c20c1c3c59396e6ac985",
+        "sha256": "de34a087a9738c2ffa28f1d838d5862a5fab695528914dddb6366c7545f3042c"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/source-pins.json": {
+        "git_blob": "058ed3751ca2adb6d2b0ddeeab05c9968c221755",
+        "sha256": "5295aaf94e20959eb77810b3d155f6b2307577e967a2c4aef6b364bf6b4ce77d"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/stage2-expanded-regression.json": {
+        "git_blob": "8815adcc20e3b839688d5ecfc55a74a17a0b458e",
+        "sha256": "8704697b5b890dbf8ed84416a41d80a846625e04f086f0b37a175e506e7aaafe"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/stage2-expanded-regression.log": {
+        "git_blob": "4782ec73b5287e28c313723c2bab3a6518fe197f",
+        "sha256": "2487b00032152ca12ec9911f6ea96e7a63736c82b8aeaf5e5ce19f54960a6e6a"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/superseded-evidence-inventory.json": {
+        "git_blob": "c69a9c112586967d2dc3ed999d8dcae15c3cb805",
+        "sha256": "b904ed6b9257a2b56e48eece5c91a238d9461ee1fe367b18eb0d9b565ef14fd6"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/superseded-evidence-manifest.json": {
+        "git_blob": "6b76b773e08f3096ffdcf33620722ff68d3cccd9",
+        "sha256": "590b7dd8446dcf12c1b331b1126050f32fdaa1330a9bdbf9eb6c8823b2e53ec5"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/superseded-v1-combined-harness-initial-failure.json": {
+        "git_blob": "5209699e9ea9491290cdae29345e52ff43fb1f4e",
+        "sha256": "e90afda50c9e7a365ad183dca3d14927d81a248ce0529e37e577a3bb26207099"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/superseded-v1-combined-harness-initial-failure.log.b64": {
+        "git_blob": "b74b50057a036ee5da6bca415f0a43bd23c1b15e",
+        "sha256": "d63ddc5934da25a91ea31b6763a390db3019a909a6322638f5922afe56f9c0aa"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/superseded-v1-combined-regression.json": {
+        "git_blob": "5813626b12fb4ab8e3baa5769d576b9e7b6670de",
+        "sha256": "c9036c8fff6db8e453686bd550d11f59b134804275d98b6f4aea4236f4aa39f9"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/superseded-v1-combined-regression.log.b64": {
+        "git_blob": "a1b2ba7f9047b49d3cfde887c2f32118260d8973",
+        "sha256": "dfdea2bfe0e6ce50304b9aa4d2fbe5b411f864f3c6472a9fec0659b48d5f7488"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/superseded-v1-independent-review.json": {
+        "git_blob": "9b319c93a36ad217aad408dae05b2c1117d5e234",
+        "sha256": "c9a01144ae9327b2a7b421b82446da39d3812e1ae7bf670a912909a9860f5e7e"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/superseded-v1-repair.patch.b64": {
+        "git_blob": "e10bbeab2cfd4a752ec470b62ba718c436f68f8b",
+        "sha256": "f6c534fa8b2ee9b239e572c1ade7bd5392a8a25497e5fedb940355fdcc678345"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/superseded-v1-routing-harness-check.json": {
+        "git_blob": "df4dcda66c7aa99667af858a5c8b55f67e0cd21a",
+        "sha256": "f89744b07ead71d51b8dcf330ba9c6c1c112e0350f6816b3c3c4c53c47c1985b"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/superseded-v1-routing-harness-check.log.b64": {
+        "git_blob": "34954ed75d7cf71027128dc6f0589ad64ffa9615",
+        "sha256": "b8b87e840499b44ad7d84f875d9313692f87d2768af75c94ae3fa0178eac7cc6"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/transport-packaging.json": {
+        "git_blob": "c87dd86e5bd2cfdc0447ddbd9de15d9369825d2c",
+        "sha256": "74f42bf3c128f29ae1c1f39ae45610cff08415f673d449b6f477ce2b7a4cef37"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/workflow-syntax.json": {
+        "git_blob": "09da021670c90ce8389492949957dc8ca7045bfd",
+        "sha256": "28077da5905d65d6b1a244650067559cc07a1e420296f242bdfa659cbd4a0ecc"
+      },
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/proposal.json": {
+        "git_blob": "ede5955dd0b6e1ade98cd9b6002811f0917a4a45",
+        "sha256": "2d3a9d4f7d276100a232e6465186fb31edbdd2c144e2c6df44a2b2648a6cc7e1"
+      }
+    }
+  },
+  "original_review_proposal_binding": {
+    "path": "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/full-combined-independent-review.json",
+    "git_blob": "30ca98d6196b3738dd259b1404c1fa6cd3d2e808",
+    "sha256": "584c31fc9805a9de73b3d150a9a08509154b84cd5a30f00dfd718c0bff41012e"
+  },
+  "proposed_full_source_bindings": {
+    ".github/workflows/governance.yml": {
+      "hash_mode": "UTF8_LF",
+      "git_blob": "eeecf02a76cdd1cd6ed24c0aa5a021a8fded904e",
+      "sha256": "f656b0092db6b4ccd36e02e28a5a2f52f5eb8c083f1928a5b446cf23aeb1380d"
+    },
+    "CENTRAL/WORKSPACE_POLICY.md": {
+      "hash_mode": "UTF8_LF",
+      "git_blob": "9a29bf1c97d96a62e41b011065b12211f1de349a",
+      "sha256": "0cc8aaab1c157d1c686027455388ae509158fd8614a45132d51b7ae3e673c0a1"
+    },
+    "tests/test_execution_planner.py": {
+      "hash_mode": "UTF8_LF",
+      "git_blob": "48ff99fbe027ebcfea8613c6699d7e24ec210736",
+      "sha256": "3524bd74bd23e8ea13810b0c3ec572dafa5bd8a42d236a0c01376764fd737553"
+    },
+    "tests/test_pre_plan_abort.py": {
+      "hash_mode": "UTF8_LF",
+      "git_blob": "2857274830f652be5dc78133a3db088efdd8dbb5",
+      "sha256": "48905c387fe69c12baf6026d83cb8d2a86988a13fa990c3156a48acf0294f4ca"
+    },
+    "tools/execution_planner.py": {
+      "hash_mode": "UTF8_LF",
+      "git_blob": "5eb2073389b86d45c564b16130d4c38081935909",
+      "sha256": "f6ecb343c2c4a0fbc34518648b6cabc57fac405e88f8689ad27c7a3fa77d7e5a"
+    },
+    "tools/finalize_dispatch.ps1": {
+      "hash_mode": "UTF8_LF",
+      "git_blob": "3562d7eff31db26b0c48b84742969a0846b16bbb",
+      "sha256": "1d915c577eb1f597f85b74b236c1589068ab699bbb10d54ac474d793379dc8db"
+    },
+    "tools/jev_checkpoints.py": {
+      "hash_mode": "UTF8_LF",
+      "git_blob": "cead0123044c2e0f13da68d0dadf98ec532ec7f9",
+      "sha256": "abd667438d8c08066d2a1b0932e65280e72304fa7b13a4785aec6e6207765bfe"
+    },
+    "tools/set_executor_status.ps1": {
+      "hash_mode": "UTF8_LF",
+      "git_blob": "28fd1240898f22449acb4bc86cd1383fbaa9d629",
+      "sha256": "f1a4629cdeabe736470302a1be49254a45764824a333dadcf6c2d5a6f67f5060"
+    },
+    "tools/skill_router.py": {
+      "hash_mode": "UTF8_LF",
+      "git_blob": "b06e12af3f3f3d259037184d7fbde17ec84c2f87",
+      "sha256": "e0cc58d7fb41576cdf07665ff535fbe49e09f7e9b7ef89f1451f355c2f389313"
+    },
+    "tools/validate_terminal_current_status.ps1": {
+      "hash_mode": "UTF8_LF",
+      "git_blob": "caede85d1f89e04899a7537159a3ab65087106ca",
+      "sha256": "3e52fa4e464fdcdf0b1ed1615042eff9e6bd92139ac63e40ec35378eb9af3e49"
+    }
+  },
+  "original_reviewed_stage2_delta": {
+    "patch_sha256": "060da1f4af92d87760ce8ad2ad2b9f8f8e67f521bc076d4d7de176ab5cf88e38",
+    "transport_pointer": "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/abort-owner-integration.patch.b64",
+    "source_paths": [
+      ".github/workflows/governance.yml",
+      "CENTRAL/WORKSPACE_POLICY.md",
+      "tests/test_pre_plan_abort.py",
+      "tools/finalize_dispatch.ps1",
+      "tools/jev_checkpoints.py",
+      "tools/set_executor_status.ps1",
+      "tools/skill_router.py",
+      "tools/validate_terminal_current_status.ps1"
+    ],
+    "direct_source_parent": "eb8be13d577509b8c5c3e935c67ac3bb6c9a9777"
+  },
+  "original_stage2_delta_not_executable_on_current_real_history": true,
+  "legal_activation_gap": "Installed admit-pre-plan-abort rejects preserved110ca19/4e43a0 ancestors and supplemental evidence transactions; it cannot pre-admit the source revision required to fix itself. This consumed seed grant cannot be reused.",
+  "complete_independent_diagnosis": "stage2-real-lineage-diagnosis.json",
+  "minimum_proposed_compatibility_owners": [
+    "tools/execution_planner.py",
+    "tools/finalize_dispatch.ps1",
+    "tests/test_pre_plan_abort.py"
+  ],
+  "new_patch_or_native_review_for_changed_sources_not_produced": true,
+  "coordinator_must_establish_existing_lawful_entry_before_any_additional_source_write": true,
+  "no_stage2_approving_grant_authored": true,
+  "no_grant2_consumed": true,
+  "preservation": {
+    "science_accepted": 42,
+    "historical_bindings_unverified": 3,
+    "paused_outputs_unaccepted": 9,
+    "science_replay": false,
+    "original_writer_and_lock_unchanged": true,
+    "retry_reset": false,
+    "plan_created": false,
+    "Job5_6_opened": false,
+    "2026_unsealed": false
+  },
+  "task_status": "RUNNING",
+  "executor_status": "PENDING",
+  "Task_COMPLETE": false,
+  "ACK": null,
+  "retirement": null
+}
