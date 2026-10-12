@@ -1,7 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: executor resumed and continues in the current control flow
-executor_checkpoint: eb8be13d577509b8c5c3e935c67ac3bb6c9a9777
+executor_status: PENDING
+executor_note: COORDINATOR_BOUND_PREINSTALL_RECOVERY_ENTRY_REQUIRED: exact independent proposal 0f60de6af2e29c7549725275ec598f943dfdef222dfad825bd366abe2442bfe7 at tools/.runtime/codex/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/recovery-bootstrap-routing-proposal-v3/proposal.json; original seed consumed once; no executable preinstall delegation; genuine native xhigh differs from immutable high; outside current executable authority, no new GO request, source installation or product execution.
 task_id: GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
