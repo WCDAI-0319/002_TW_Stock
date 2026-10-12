@@ -1,0 +1,235 @@
+{
+  "kind": "ONE_TIME_OWNER_AUTHORIZED_EXACT_BLOB_STOPLOSS_RECOVERY_AUDIT",
+  "task_id": "GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011",
+  "input_blob": "599f84397a06178330440d0f5dfc7b4f1d687dfe",
+  "original_base": "b21b8c5e847c05daa34a9cee89b012403cdf8526",
+  "original_lock": "44584fc89e573beae5c1fe2dddb6c799651858e6",
+  "executor_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+  "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+  "started_at_utc": "2026-10-12T14:06:29.856878+08:00",
+  "authority": {
+    "evidence_channel": "TRUSTED_CODEX_DELEGATION_OF_DIRECT_USER_INSTRUCTION",
+    "source_thread_id": "01a12e71-e966-7071-8736-c33ea5c6da38",
+    "native_receiving_caller": {
+      "model": "gpt-6.1-sol",
+      "reasoning": "high",
+      "thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+      "turn_id": "01a12eb4-df57-7ff0-b2b3-7c68f6ad2575",
+      "source": "NATIVE_TURN_CONTEXT",
+      "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\11\\rollout-2026-10-11T02-08-26-01a106b4-ac34-7aa0-92ac-d4b9d4388910_01a12700-8105-7e23-a3af-87fae159c1e8.jsonl",
+      "writer_ownership_certified": false,
+      "caller_locator_source": "CODEX_THREAD_ID",
+      "actual_caller_validated": true
+    },
+    "direct_user_quote": "若唯一阻擋仍是已確認的「Planner bootstrap physical/index source drift」，本次明確授權使用範圍僅限上述精確 Blob 的人工受控復原。不得永久關閉驗證器、修改其他來源、偽造 PASS、Force Push 或重寫歷史。",
+    "scope": {
+      "tools/execution_planner.py": "095e5bf7775ba94cbadc42b251deb4e39eaf4daf",
+      "tests/test_execution_planner.py": "48ff99fbe027ebcfea8613c6699d7e24ec210736"
+    },
+    "not_coordinator_grant_or_approval_receipt": true,
+    "old_consumed_grant_not_reused_or_reset": true
+  },
+  "before": {
+    "main": "eb8be13d577509b8c5c3e935c67ac3bb6c9a9777",
+    "dispatch": "93d1d3df7e02b43ace05543a58c87223efb0634c",
+    "planner_blob": "5eb2073389b86d45c564b16130d4c38081935909",
+    "tests_blob": "48ff99fbe027ebcfea8613c6699d7e24ec210736",
+    "unchanged_tests_physical_sha256": "6f9a47426e4359ed5636b3dfbea63bee3da4be93d7d0556bbb858fada7470e8c"
+  },
+  "preparation_note": "Initial pre-write raw test-file assertion rejected native CRLF checkout bytes; verified exact Git-clean blob and unchanged physical bytes instead. No canonical mutation occurred in that attempt.",
+  "target": {
+    "planner_blob": "095e5bf7775ba94cbadc42b251deb4e39eaf4daf",
+    "tests_blob": "48ff99fbe027ebcfea8613c6699d7e24ec210736",
+    "planner_sha256": "093da6e1d5b1c2be9af5d0bdf66cc019b133fde86765b8dc6149668831098732"
+  },
+  "preserved_source_rejection": {
+    "path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\.runtime\\codex\\GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011\\user-stoploss-routing-only-rollback\\source-admission-verdict.json",
+    "sha256": "2b2f9fca7a4e673bb34c9488d098b1344e30e84d828f144351f7543cc44f16cb",
+    "reason": "Planner bootstrap physical/index source drift",
+    "result": "REJECTED"
+  },
+  "science_and_other_source_modified": false,
+  "tests_source_modified": false,
+  "history_rewritten": false,
+  "bootstrap_development_continued": false,
+  "tests": [
+    {
+      "suite": "focused",
+      "modules": [
+        "tests.test_execution_planner.HigherReadOnlyChildTests",
+        "tests.test_work_unit_router"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "seconds": 1.047,
+      "log_path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\.runtime\\codex\\GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011\\owner-stoploss-focused-tests.log",
+      "log_sha256": "f29c9a3de47b8cc17ad47b29331495df48d3ddab6140b17aea8332c7a99f7f93",
+      "summary": [
+        "----------------------------------------------------------------------",
+        "Ran 22 tests in 0.625s",
+        "",
+        "OK"
+      ],
+      "tests_run": 22,
+      "passed": 22,
+      "skipped": 0
+    },
+    {
+      "suite": "integration",
+      "modules": [
+        "tests.test_execution_planner",
+        "tests.test_runtime_levels",
+        "tests.test_host_execution_evidence",
+        "tests.test_bounded_retry_routing",
+        "tests.test_governance_simplification",
+        "tests.test_terminal_workflow_reliability"
+      ],
+      "exit_code": 4294967295,
+      "result": "FAIL",
+      "seconds": 1691.156,
+      "log_path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\.runtime\\codex\\GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011\\owner-stoploss-integration-tests.log",
+      "log_sha256": "d6bee5af4e698edda40f5ecb375340793e44b3a5cea916d624aa6cadac6193ca",
+      "summary": [
+        "test_semantic_slice_and_unchanged_context_read_once (tests.test_execution_planner.UniquenessTests.test_semantic_slice_and_unchanged_context_read_once) ... ok",
+        "test_additive_activation_cannot_reset_original_consumption (tests.test_execution_planner.UserPauseBlockedTerminalTests.test_additive_activation_cannot_reset_original_consumption) ... ok",
+        "test_additive_foreign_lineage_extra_source_and_complete_fail (tests.test_execution_planner.UserPauseBlockedTerminalTests.test_additive_foreign_lineage_extra_source_and_complete_fail) ... ok",
+        "test_additive_lineage_carries_only_exact_existing_authorization (tests.test_execution_planner.UserPauseBlockedTerminalTests.test_additive_lineage_carries_only_exact_existing_authorization) ... "
+      ],
+      "classification": "INTENTIONALLY_INTERRUPTED_OVERSIZED_HISTORY_SUITE_NOT_PASS",
+      "observed_completed_ok_cases": 264,
+      "observed_failed_cases": [],
+      "interruption_reason": "Selected full historical module exceeded necessary exact-byte stop-loss scope; preserved all partial results and original nonzero exit. No genuine failure observed or suppressed.",
+      "whole_suite_completion_certified": false
+    },
+    {
+      "suite": "integration-bounded",
+      "modules": [
+        "tests.test_runtime_levels",
+        "tests.test_host_execution_evidence",
+        "tests.test_bounded_retry_routing",
+        "tests.test_governance_simplification",
+        "tests.test_terminal_workflow_reliability"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "seconds": 114.937,
+      "log_path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\.runtime\\codex\\GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011\\owner-stoploss-bounded-integration-tests.log",
+      "log_sha256": "c47f69d6d52a1402ee112a4ef575a72b6d194ece8e72958696e5f484d58d2ab2",
+      "summary": [
+        "----------------------------------------------------------------------",
+        "Ran 88 tests in 114.620s",
+        "",
+        "OK (skipped=2)"
+      ],
+      "planner_compiler_native_integration": "264 completed case results preserved in separate interrupted historical suite; whole historical suite NOT certified PASS",
+      "tests_run": 88,
+      "passed": 86,
+      "skipped": 2,
+      "skip_details": [
+        "test_current_same_lock_bootstrap_checkpoint_is_verifiable (tests.test_governance_simplification.GovernanceSimplificationTests.test_current_same_lock_bootstrap_checkpoint_is_verifiable) ... skipped 'live bootstrap integration is scoped to its active task'",
+        "test_thin_terminal_cli_resolves_only_verified_current_transport (tests.test_governance_simplification.GovernanceSimplificationTests.test_thin_terminal_cli_resolves_only_verified_current_transport) ... skipped 'task-bound public CLI integration needs its prepared terminal'"
+      ]
+    }
+  ],
+  "formal_ci": {
+    "status": "NG",
+    "reason": "REMOTE_WORKFLOW_NOT_SUCCESS",
+    "matching_runs": 1,
+    "conclusions": [
+      "failure"
+    ],
+    "sha": "10f09d3c05940cbac5b48834a3015db5838de3ca",
+    "workflow": "governance.yml",
+    "runs": [
+      {
+        "id": 38213583368,
+        "head_sha": "10f09d3c05940cbac5b48834a3015db5838de3ca",
+        "head_branch": "main",
+        "status": "completed",
+        "conclusion": "failure",
+        "html_url": "https://github.com/WCDAI-0319/002_TW_Stock/actions/runs/38213583368"
+      }
+    ],
+    "jobs": [
+      {
+        "id": 114693048434,
+        "name": "checks",
+        "conclusion": "failure",
+        "failed_steps": [
+          "Recover exact committed task receipts"
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "path": ".github",
+        "start_line": 2,
+        "annotation_level": "warning",
+        "message": "Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/"
+      },
+      {
+        "path": ".github",
+        "start_line": 25,
+        "annotation_level": "failure",
+        "message": "Process completed with exit code 1."
+      }
+    ],
+    "failure_diagnostic": [
+      "2026-10-12T06:40:41.2802817Z ##[error]Process completed with exit code 1.",
+      "{\"status\": \"FAIL\", \"reason\": \"undeclared actual mutation\"}"
+    ]
+  },
+  "terminal_ack": null,
+  "lock_released": false,
+  "transport_retired": false,
+  "physical_restore": {
+    "result": "EXACT_TARGET_COMMITTED_AND_PUSHED",
+    "planner_blob": "095e5bf7775ba94cbadc42b251deb4e39eaf4daf"
+  },
+  "main_publication": {
+    "changed_paths": [
+      "tools/execution_planner.py"
+    ],
+    "main_sha": "10f09d3c05940cbac5b48834a3015db5838de3ca",
+    "result": "EXACT_REMOTE_MAIN_VERIFIED",
+    "direct_parent": "eb8be13d577509b8c5c3e935c67ac3bb6c9a9777",
+    "force_push": false,
+    "dispatch_observed": "93d1d3df7e02b43ace05543a58c87223efb0634c"
+  },
+  "administrative_closure": {
+    "supported": false,
+    "actual_machine_rejection": "finalize_dispatch.ps1: Cannot validate argument on parameter 'Status'. The argument \"CANCELLED\" does not belong to the set \"COMPLETE,BLOCKED,FAILED\" specified by the ValidateSet attribute. Supply an argument that is in the set and then try the command again.",
+    "probe_log_sha256": "208b4ebfc37344e2a4ad11311c0d0c74af97279c8f121db45505d0db77460710",
+    "probe_effect": "PARAMETER_VALIDATION_ONLY_NO_STATE_MUTATION",
+    "published_execution_plan_exists": false,
+    "allowed_existing_terminal_statuses": [
+      "COMPLETE",
+      "BLOCKED",
+      "FAILED"
+    ],
+    "fake_terminal_or_direct_lock_clear_performed": false,
+    "minimum_owner_disposition": "Control-plane owner must lawfully receive one-time administrative cancellation/retirement for this exact original no-plan lock, with this recovery/failed-CI evidence. Existing executor APIs cannot express it; do not substitute COMPLETE/BLOCKED, reset the lock, create READY, or develop Bootstrap."
+  },
+  "final_control": {
+    "interruption_commit": "a2e42819f19374f70a73d166ee13250a6f52acdb",
+    "checkpoint": "10f09d3c05940cbac5b48834a3015db5838de3ca",
+    "task_status": "RUNNING",
+    "executor_status": "INTERRUPTED",
+    "original_lock": "44584fc89e573beae5c1fe2dddb6c799651858e6",
+    "input_blob": "599f84397a06178330440d0f5dfc7b4f1d687dfe",
+    "base": "b21b8c5e847c05daa34a9cee89b012403cdf8526",
+    "fresh_native_runtime": {
+      "model": "gpt-6.1-sol",
+      "reasoning": "high",
+      "thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+      "turn_id": "01a12eb4-df57-7ff0-b2b3-7c68f6ad2575",
+      "source": "NATIVE_TURN_CONTEXT",
+      "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\11\\rollout-2026-10-11T02-08-26-01a106b4-ac34-7aa0-92ac-d4b9d4388910_01a12700-8105-7e23-a3af-87fae159c1e8.jsonl",
+      "writer_ownership_certified": false
+    },
+    "tracked_worktree_clean": true
+  },
+  "original_github_token_jev_task_restart_permitted": false,
+  "restart_blocker": "Original no-plan RUNNING lock has not been lawfully cancelled/retired.",
+  "ended_at_utc": "2026-10-12T06:45:15.449704+00:00"
+}
