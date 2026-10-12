@@ -1,4 +1,7 @@
 status: RUNNING
+executor_status: INTERRUPTED
+executor_note: TERMINAL_FINALIZER_CURRENT_STATUS_SYNC_FAILED:tools/validate_terminal_current_status.ps1 requires immediate base pointer task_class=research; immutable base 10f09d3c05940cbac5b48834a3015db5838de3ca has GOV-WORKFLOW-V3-CONTINUOUS-20261011 governance_repair; task forbids terminal/framework changes; local selected checks and scoped package PASS, no main commit/push or new CI/ACK; preserve staged artifacts and original lock.
+executor_checkpoint: 10f09d3c05940cbac5b48834a3015db5838de3ca
 task_id: GOV-LEAN-GITHUB-TOKEN-JEV-20261012
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
@@ -31,8 +34,6 @@ resolved_skill_chain: SKILLS/execution-planner/SKILL.md
 architecture_review_triggers: calendar_age
 governance_stage_bundle: workspace-hygiene>rule_audit>rule_audit>workspace-hygiene
 execution_scope: ROADMAP_JOB
-executor_status: ACTIVE
-executor_note: RUNNING lock acquired; executor continues in the current control flow
 running_main_base: 10f09d3c05940cbac5b48834a3015db5838de3ca
 running_input_blob: 4834acecc55191b31969a8bf93bf4a425548e81b
 execution_plan_path: TEMPORARY/GOV-LEAN-GITHUB-TOKEN-JEV-20261012/execution-plan.json
