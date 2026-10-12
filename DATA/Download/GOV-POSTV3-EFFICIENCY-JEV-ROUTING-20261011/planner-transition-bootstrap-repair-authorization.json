@@ -1,45 +1,67 @@
 {
-  "schema_version": 1,
-  "kind": "USER_EXPLICIT_SAME_LOCK_PLANNER_BLOCKER_REPAIR",
   "authorization_id": "GOVPOSTV3-EXACT-TWO-FILE-SEED-20261012",
-  "task_id": "GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011",
-  "current_input_blob": "599f84397a06178330440d0f5dfc7b4f1d687dfe",
-  "running_main_base": "b21b8c5e847c05daa34a9cee89b012403cdf8526",
-  "original_lock_commit": "44584fc89e573beae5c1fe2dddb6c799651858e6",
-  "executor_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
-  "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
-  "target_repo": "WCDAI-0319/002_TW_Stock",
-  "preserve_job": "JOB4_5",
-  "expected_dispatch_head": "4e43a0dade686635c86e0e612b6078d03d417f67",
-  "preserve_status": "RUNNING",
-  "preserve_task_id": true,
-  "preserve_research_intent": true,
-  "no_new_top_level_task": true,
-  "no_second_preflight": true,
-  "no_retry_budget_reset": true,
-  "planner_plan_published": false,
-  "proposed_patch_sha256": "914dbf93d0404bed3083a9435daeb58130386132cc7c9ffaa42f084f4684eebe",
-  "patch_hash_mode": "GIT_DIFF_BINARY_RAW_V1",
-  "proposal_ref": "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/proposal.json",
-  "proposal_full_patch_sha256": "95fe03d0b8b6deaf350fd7dde9d7318f5238b48a7a2275b48cfbbaf89cd5354b",
-  "user_authority": {
-    "source": "DIRECT_USER_MESSAGE",
-    "original_user_message": "接續 TW_Stock 現有 GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011，使用者已 GO，無須再次詢問授權。\n\n目標一次解決：\n\n1. Pre-plan Abort / Terminal 死鎖。\n2. 取消 Parent ≥ Child 的能力限制，改成每個 Unit 獨立驗證能力下限。\n3. 支援 L3 Main Coordinator + L4 protected Child，維持唯一 canonical Writer。\n4. 完成必要測試、CI/ACK 與控制面復原。\n\n先在原 RUNNING lock 下：\n\n- 根據最新 Git refs 與原 Executor 身分驗證控制面。\n- 產出完整最小修補 Patch、精確 SHA256、測試結果與全部實際受影響檔案。\n- 經既有合法傳輸通道發布 Coordinator 可讀取的提案及必要證據。\n- 建立符合現有驗證器要求的 PENDING 交接點。\n- 回報唯一 GitHub handoff commit / evidence pointers。\n\nCoordinator Grant 尚未取得前，不可修改 main、消費不存在的授權、解除原鎖或建立新 READY。\n\n取得有效 Grant 後，按合法流程完成後續工作，不因一般 checkpoint 暫停；僅遇真正外部依賴或保留決策才停止。\n\n不得降低 L4 語意能力下限、偽造 native runtime、創建第二 Writer、觸碰 Job5 研究或解封 2026。\n\n修復驗收必須包含 L3→L4 正向測試、低於 Unit floor、偽造身分、重複 Writer、Patch 漂移及無計畫 Abort 的反向測試。",
-    "source_record_sha256": "ec5177f51a1da9e58a2eba262454f415f678c045a821a8108934b739fce61f6e",
-    "original_native_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
-    "source_evidence_path": "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/actual-user-decision-evidence.json"
+  "consumption": {
+    "changed_main_paths": [
+      "tests/test_execution_planner.py",
+      "tools/execution_planner.py"
+    ],
+    "count": 1,
+    "expected_dispatch_head": "9a4f79e06c5dbebb05fc4f934e35f7d379a21381",
+    "main_checkpoint": "eb8be13d577509b8c5c3e935c67ac3bb6c9a9777",
+    "original_authorization_blob": "0526b848a42063ae2cc8013b0b9e51b8a2056014",
+    "original_lock_commit": "44584fc89e573beae5c1fe2dddb6c799651858e6",
+    "reported_proposed_patch_sha256": "914dbf93d0404bed3083a9435daeb58130386132cc7c9ffaa42f084f4684eebe",
+    "source_after_git_blobs": {
+      "tests/test_execution_planner.py": "48ff99fbe027ebcfea8613c6699d7e24ec210736",
+      "tools/execution_planner.py": "5eb2073389b86d45c564b16130d4c38081935909"
+    },
+    "source_before_git_blobs": {
+      "tests/test_execution_planner.py": "c4a28234b7b3f9613a55fd2d7008d1ff4c2d8a45",
+      "tools/execution_planner.py": "adc79915bbc7157d9ab9830274a2985cfc56788c"
+    },
+    "source_delta_hash_mode": "GIT_DIFF_BINARY_RAW_V1",
+    "source_delta_sha256": "914dbf93d0404bed3083a9435daeb58130386132cc7c9ffaa42f084f4684eebe"
   },
+  "current_input_blob": "599f84397a06178330440d0f5dfc7b4f1d687dfe",
+  "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+  "executor_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+  "expected_dispatch_head": "4e43a0dade686635c86e0e612b6078d03d417f67",
+  "kind": "USER_EXPLICIT_SAME_LOCK_PLANNER_BLOCKER_REPAIR",
+  "no_new_top_level_task": true,
+  "no_retry_budget_reset": true,
+  "no_second_preflight": true,
   "one_time_pre_plan_repair": {
-    "authorized": true,
-    "max_consumptions": 1,
     "allowed_main_paths": [
       "tests/test_execution_planner.py",
       "tools/execution_planner.py"
     ],
+    "authorized": true,
+    "max_consumptions": 1,
     "required_repairs": [
       "Install only the exact source-bound two-file pre-plan bootstrap seed from the independently reviewed patch; do not install its other eight owners under this grant.",
       "Preserve the original RUNNING lock, original configured SOL_HIGH writer, independent verified child capability floor and immutable task/input/base identity.",
       "Enable separate exact admission of the later full ten-source no-plan BLOCKED abort successor; do not create, claim or consume a successor grant from this seed grant."
     ]
+  },
+  "original_lock_commit": "44584fc89e573beae5c1fe2dddb6c799651858e6",
+  "patch_hash_mode": "GIT_DIFF_BINARY_RAW_V1",
+  "planner_plan_published": false,
+  "preserve_job": "JOB4_5",
+  "preserve_research_intent": true,
+  "preserve_status": "RUNNING",
+  "preserve_task_id": true,
+  "proposal_full_patch_sha256": "95fe03d0b8b6deaf350fd7dde9d7318f5238b48a7a2275b48cfbbaf89cd5354b",
+  "proposal_ref": "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/proposal.json",
+  "proposed_patch_sha256": "914dbf93d0404bed3083a9435daeb58130386132cc7c9ffaa42f084f4684eebe",
+  "running_main_base": "b21b8c5e847c05daa34a9cee89b012403cdf8526",
+  "schema_version": 1,
+  "target_repo": "WCDAI-0319/002_TW_Stock",
+  "task_id": "GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011",
+  "user_authority": {
+    "original_native_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+    "original_user_message": "\u63a5\u7e8c TW_Stock \u73fe\u6709 GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011\uff0c\u4f7f\u7528\u8005\u5df2 GO\uff0c\u7121\u9808\u518d\u6b21\u8a62\u554f\u6388\u6b0a\u3002\n\n\u76ee\u6a19\u4e00\u6b21\u89e3\u6c7a\uff1a\n\n1. Pre-plan Abort / Terminal \u6b7b\u9396\u3002\n2. \u53d6\u6d88 Parent \u2265 Child \u7684\u80fd\u529b\u9650\u5236\uff0c\u6539\u6210\u6bcf\u500b Unit \u7368\u7acb\u9a57\u8b49\u80fd\u529b\u4e0b\u9650\u3002\n3. \u652f\u63f4 L3 Main Coordinator + L4 protected Child\uff0c\u7dad\u6301\u552f\u4e00 canonical Writer\u3002\n4. \u5b8c\u6210\u5fc5\u8981\u6e2c\u8a66\u3001CI/ACK \u8207\u63a7\u5236\u9762\u5fa9\u539f\u3002\n\n\u5148\u5728\u539f RUNNING lock \u4e0b\uff1a\n\n- \u6839\u64da\u6700\u65b0 Git refs \u8207\u539f Executor \u8eab\u5206\u9a57\u8b49\u63a7\u5236\u9762\u3002\n- \u7522\u51fa\u5b8c\u6574\u6700\u5c0f\u4fee\u88dc Patch\u3001\u7cbe\u78ba SHA256\u3001\u6e2c\u8a66\u7d50\u679c\u8207\u5168\u90e8\u5be6\u969b\u53d7\u5f71\u97ff\u6a94\u6848\u3002\n- \u7d93\u65e2\u6709\u5408\u6cd5\u50b3\u8f38\u901a\u9053\u767c\u5e03 Coordinator \u53ef\u8b80\u53d6\u7684\u63d0\u6848\u53ca\u5fc5\u8981\u8b49\u64da\u3002\n- \u5efa\u7acb\u7b26\u5408\u73fe\u6709\u9a57\u8b49\u5668\u8981\u6c42\u7684 PENDING \u4ea4\u63a5\u9ede\u3002\n- \u56de\u5831\u552f\u4e00 GitHub handoff commit / evidence pointers\u3002\n\nCoordinator Grant \u5c1a\u672a\u53d6\u5f97\u524d\uff0c\u4e0d\u53ef\u4fee\u6539 main\u3001\u6d88\u8cbb\u4e0d\u5b58\u5728\u7684\u6388\u6b0a\u3001\u89e3\u9664\u539f\u9396\u6216\u5efa\u7acb\u65b0 READY\u3002\n\n\u53d6\u5f97\u6709\u6548 Grant \u5f8c\uff0c\u6309\u5408\u6cd5\u6d41\u7a0b\u5b8c\u6210\u5f8c\u7e8c\u5de5\u4f5c\uff0c\u4e0d\u56e0\u4e00\u822c checkpoint \u66ab\u505c\uff1b\u50c5\u9047\u771f\u6b63\u5916\u90e8\u4f9d\u8cf4\u6216\u4fdd\u7559\u6c7a\u7b56\u624d\u505c\u6b62\u3002\n\n\u4e0d\u5f97\u964d\u4f4e L4 \u8a9e\u610f\u80fd\u529b\u4e0b\u9650\u3001\u507d\u9020 native runtime\u3001\u5275\u5efa\u7b2c\u4e8c Writer\u3001\u89f8\u78b0 Job5 \u7814\u7a76\u6216\u89e3\u5c01 2026\u3002\n\n\u4fee\u5fa9\u9a57\u6536\u5fc5\u9808\u5305\u542b L3\u2192L4 \u6b63\u5411\u6e2c\u8a66\u3001\u4f4e\u65bc Unit floor\u3001\u507d\u9020\u8eab\u5206\u3001\u91cd\u8907 Writer\u3001Patch \u6f02\u79fb\u53ca\u7121\u8a08\u756b Abort \u7684\u53cd\u5411\u6e2c\u8a66\u3002",
+    "source": "DIRECT_USER_MESSAGE",
+    "source_evidence_path": "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/pre-plan-abort-routing-proposal-v1/actual-user-decision-evidence.json",
+    "source_record_sha256": "ec5177f51a1da9e58a2eba262454f415f678c045a821a8108934b739fce61f6e"
   }
 }
