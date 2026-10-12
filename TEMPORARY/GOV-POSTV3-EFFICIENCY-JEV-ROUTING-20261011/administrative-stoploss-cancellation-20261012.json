@@ -1,0 +1,67 @@
+{
+  "kind": "DIRECT_USER_AUTHORIZED_MANUAL_ADMINISTRATIVE_CANCELLATION",
+  "schema_version": 1,
+  "task_id": "GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011",
+  "disposition": "CANCELLED_NOT_FORMAL_TERMINAL",
+  "release_scope": "GPT_DISPATCH_CONTROL_PLANE_ONLY",
+  "authority": {
+    "source": "DIRECT_USER_GO_IN_THIS_CONVERSATION",
+    "verbatim_user_message": "Go",
+    "context": "User approved the assistant's immediately preceding proposal to execute one-time administrative cancellation and release of this exact old task lock without further Planner changes.",
+    "not_preexisting_normal_terminal_status": true
+  },
+  "identity": {
+    "target_repo": "WCDAI-0319/002_TW_Stock",
+    "original_task_input_blob": "599f84397a06178330440d0f5dfc7b4f1d687dfe",
+    "original_lock_commit": "44584fc89e573beae5c1fe2dddb6c799651858e6",
+    "original_dispatch_head": "394e6d6927a69f2d5d0a4a0011037b91d1648f6d",
+    "original_main_base": "b21b8c5e847c05daa34a9cee89b012403cdf8526",
+    "original_executor_thread_id": "01a106b4-ac34-7aa0-92ac-d4b9d4388910",
+    "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+    "main_at_release": "10f09d3c05940cbac5b48834a3015db5838de3ca",
+    "code_blob": "095e5bf7775ba94cbadc42b251deb4e39eaf4daf",
+    "tests_blob": "48ff99fbe027ebcfea8613c6699d7e24ec210736"
+  },
+  "actual_result": {
+    "source_rollback_and_L3_to_L4_read_only_child_reuse_committed": true,
+    "focused_tests": {
+      "ran": 22,
+      "passed": 22
+    },
+    "bounded_integration": {
+      "ran": 88,
+      "passed": 86,
+      "skipped": 2
+    },
+    "historical_broad_run": "INTERRUPTED_NOT_PASS",
+    "exact_main_governance_ci": {
+      "run_id": 38213583368,
+      "head_sha": "10f09d3c05940cbac5b48834a3015db5838de3ca",
+      "conclusion": "failure",
+      "reason": "undeclared actual mutation"
+    },
+    "native_formal_terminal_ack": "NOT_ISSUED",
+    "ordinary_terminal_finalizer": "NOT_EXECUTED_SUCCESSFULLY",
+    "original_bootstrap_seed_consumed_once": true,
+    "canonical_job4_5_and_sealed_2026_unchanged": true
+  },
+  "one_time_manual_override": {
+    "release_state": "CANCELLED",
+    "changes_only": [
+      "CENTRAL/CODEX_INPUT.md",
+      "CENTRAL/CODEX_JOB_STATE.md",
+      "TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/administrative-stoploss-cancellation-20261012.json"
+    ],
+    "main_modified": false,
+    "git_history_rewritten": false,
+    "forced_push": false,
+    "new_executor_acquired": false,
+    "new_READY_published": false,
+    "terminal_ci_falsified": false,
+    "transport_deleted": false,
+    "former_executor_host_thread_stopped_by_this_action": false,
+    "new_task_requires_separate_explicit_READY_and_fresh_preflight": true,
+    "normal_controller_supports_cancelled_enum": false,
+    "consequence": "Normal controller will not certify this as COMPLETE/BLOCKED/FAILED. The manual cancellation is an exceptional audit fact; a new valid READY pair requires a deliberate later dispatch. Do not reinterpret this event as green CI or ACK."
+  }
+}

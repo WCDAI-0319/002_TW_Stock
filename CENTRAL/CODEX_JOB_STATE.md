@@ -1,7 +1,13 @@
-status: RUNNING
-executor_status: INTERRUPTED
-executor_note: Owner-authorized exact-blob source recovery pushed as direct child 10f09d3c05940cbac5b48834a3015db5838de3ca. Planner 095e5bf7775ba94cbadc42b251deb4e39eaf4daf and unchanged tests 48ff99fbe027ebcfea8613c6699d7e24ec210736 verified. Focused 22 PASS; scoped integration 88 ran, 86 PASS and 2 skipped; oversized history suite interrupted with nonzero receipt and 264 completed OK cases, not certified PASS. Exact governance CI 38213583368 FAILED: undeclared actual mutation. Existing administrative CANCELLED rejected by finalizer ValidateSet COMPLETE,BLOCKED,FAILED; no published plan and no lawful administrative cancellation/retirement seam. Original lock, input, base, writer and all history retained. No fake terminal ACK, no lock release, no new Bootstrap Grant or READY. Single audit retained in task runtime for durable evidence transport.
-executor_checkpoint: 10f09d3c05940cbac5b48834a3015db5838de3ca
+status: CANCELLED
+administrative_disposition: USER_CANCELLED_STOPLOSS_NOT_FORMAL_TERMINAL
+administrative_audit_path: TEMPORARY/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/administrative-stoploss-cancellation-20261012.json
+administrative_prior_dispatch_head: 394e6d6927a69f2d5d0a4a0011037b91d1648f6d
+administrative_original_lock_commit: 44584fc89e573beae5c1fe2dddb6c799651858e6
+administrative_prior_input_blob: 599f84397a06178330440d0f5dfc7b4f1d687dfe
+administrative_exact_main_head: 10f09d3c05940cbac5b48834a3015db5838de3ca
+administrative_ci_status: FAILED_NOT_OVERRIDDEN
+administrative_terminal_ack: NOT_ISSUED
+administrative_rearm_requires_fresh_READY: true
 task_id: GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
@@ -34,8 +40,6 @@ resolved_skill_chain: SKILLS/execution-planner/SKILL.md
 architecture_review_triggers: calendar_age
 governance_stage_bundle: workspace-hygiene>rule_audit>rule_audit>workspace-hygiene
 execution_scope: ROADMAP_JOB
-running_main_base: b21b8c5e847c05daa34a9cee89b012403cdf8526
-running_input_blob: 599f84397a06178330440d0f5dfc7b4f1d687dfe
 planner_transition_bootstrap_repair_grant: DATA/Download/GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011/planner-transition-bootstrap-repair-authorization.json
 planner_transition_bootstrap_repair_grant_blob: 9556d9247fc250b359d55c1102a486e7adb88223
 planner_transition_bootstrap_repair_authorization_id: GOVPOSTV3-EXACT-TWO-FILE-SEED-20261012

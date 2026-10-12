@@ -1,4 +1,4 @@
-status: READY
+status: CANCELLED
 task_id: GOV-POSTV3-EFFICIENCY-JEV-ROUTING-20261011
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
