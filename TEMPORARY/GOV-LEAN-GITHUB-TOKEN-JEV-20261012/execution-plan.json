@@ -1,0 +1,1965 @@
+{
+  "schema_version": 1,
+  "binding": {
+    "task_id": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
+    "task_class": "governance_repair",
+    "authority_mode": "GOVERNANCE_REOPEN",
+    "base_commit": "10f09d3c05940cbac5b48834a3015db5838de3ca",
+    "input_blob": "4834acecc55191b31969a8bf93bf4a425548e81b",
+    "intent_sha256": "059a42f004d8955acebf2bd4059aadc86781579fdb0f47c5ae83ca259a9ffa79",
+    "compiler_sha256": "093da6e1d5b1c2be9af5d0bdf66cc019b133fde86765b8dc6149668831098732",
+    "policy_sha256": "f41b031fa3f8aa4eea48015f7132135a9a030964925f31d0c6e06a63c3d9f1ae",
+    "mainline_job": "JOB4_5",
+    "executor_thread_id": "01a12e71-e966-7071-8736-c33ea5c6da38",
+    "target_repo": "WCDAI-0319/002_TW_Stock",
+    "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+    "configured_profile": "SOL_XHIGH"
+  },
+  "goal": "Complete a bounded post-V3 GitHub Actions efficiency and Token/context reduction, plus actual Jev credential/service diagnostics, without restarting Planner/Bootstrap governance changes or touching Job4.5 research.",
+  "priorities": [
+    "P0: Measure real GitHub Actions runner executions and identify repeated push/PR/fetch/checks; implement only narrowly verified workflow optimization while preserving exact-main-SHA final CI, ACK and required semantics.",
+    "P0: Reduce repeat reading/context, unchanged fingerprint work and excessive token/model spending; benchmark actual metrics only where accessible, otherwise label savings unknown.",
+    "P0: Test existing Jev credentials without disclosing values, and if preexisting authorized non-paid access is available, perform one real typed-choice service call; otherwise record CREDENTIALS_UNAVAILABLE or exact transport/status cause without blocking A/B.",
+    "P1: Reuse existing focused tests and exact evidence; one compact result and truthful measured/unknown comparison; L4 primary runtime fixed and lower-risk read-only child levels applied only with native proof."
+  ],
+  "hard_boundaries": [
+    "No Planner, terminal, admission, pre-plan abort, bootstrap, dispatch state machine or authority framework modification; root cause loops must not expand the task.",
+    "Do not mutate Job4.5 science, model, source/PIT, benchmark, production, Job5/6, 2026 sealed outcomes, or unique provenance.",
+    "Keep sole canonical Codex writer and task-bound native L4 thread; do not forge protected semantics clearance or extra authorization.",
+    "Do not bypass exact-SHA green CI, required regressions, Git hashes, source ownership and terminal ACK; a failed/cancelled/skip check cannot become PASS.",
+    "No new paid API access, new secrets/account, exposed key, force-push/history rewrite, new long-running daemon or unapproved destructive cleanup."
+  ],
+  "authority_envelope": {
+    "paths": [
+      ".github/workflows/governance.yml",
+      "tools/jev_adapter.py",
+      "tools/jev_checkpoints.py",
+      "tools/jev_live_validation.py",
+      "tools/remote_governance_verification.py",
+      "tools/skill_router.py",
+      "tests/test_jev_adapter.py",
+      "tests/test_jev_checkpoints.py",
+      "tests/test_governance_ci_efficiency.py",
+      "tests/test_terminal_workflow_reliability.py",
+      "CENTRAL/CURRENT_STATUS.md",
+      "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+      "CENTRAL/MAINLINE_AUTHORIZATION.json",
+      "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.json",
+      "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.md"
+    ],
+    "actions": [
+      "GOVERNANCE_SEMANTICS"
+    ]
+  },
+  "reserved_decisions": [
+    "Job5/6 cross-Job transition or research",
+    "2026 unseal or hindsight outcomes",
+    "Freeze, production promotion or scientific baseline adoption",
+    "New paid API access or service credential purchase",
+    "Unique evidence deletion, irreversible history change or force push",
+    "Permanent governance hard-guard relaxation or alternate second writer"
+  ],
+  "dynamic_branches": {},
+  "compiler_trace": [
+    "LOAD_INTENT_AND_PIN_BASE",
+    "VERIFY_AUTHORITY_AND_RESERVED_BOUNDARIES",
+    "INVENTORY_MINIMUM_CONTEXT",
+    "CLASSIFY_READ_VALIDATE_MUTATE_RESERVED",
+    "RESOLVE_OWNER_CLASSES",
+    "DIVIDE_WORK_UNITS_AND_DEPENDENCIES",
+    "RESOLVE_REQUIRED_SKILLS",
+    "RESOLVE_ROLLBACK_BACKUP_REQUIREMENT",
+    "RESOLVE_RUNTIME_AND_AGENT_REUSE",
+    "BUILD_ARTIFACT_AND_DATA_UNIQUENESS_MAP",
+    "BUILD_CHECK_VALIDATION_INVALIDATION_GRAPH",
+    "BUILD_TERMINAL_PLAN",
+    "JEV_OPTIMIZE",
+    "DETERMINISTIC_VERIFY_OPTIMIZED_PLAN",
+    "FREEZE_PIN_PLAN_VERSION"
+  ],
+  "execution_pipeline": [
+    "EXECUTE_UNITS",
+    "DELTA_REPLAN",
+    "TERMINAL_VERIFY",
+    "CI_ACK"
+  ],
+  "version": 1,
+  "amendments": [],
+  "units": [
+    {
+      "unit_id": "ACTIONS",
+      "goal": "Read-only actual recent Actions counts, elapsed time and required branch-check contracts",
+      "task_type": "code_workflow",
+      "reads": [
+        ".github/workflows/governance.yml",
+        "tools/remote_governance_verification.py"
+      ],
+      "validates": [],
+      "mutates": [],
+      "reserved": [],
+      "actions": [],
+      "inputs": {},
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [],
+      "runtime_kind": "DETERMINISTIC_METRICS",
+      "skills": [],
+      "runtime": {
+        "work_unit_id": "ACTIONS",
+        "parent_task_id": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
+        "goal": "Read-only actual recent Actions counts, elapsed time and required branch-check contracts",
+        "task_type": "fixed_replay",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [],
+        "recommended_model_class": "gpt-6-luna",
+        "recommended_reasoning": "medium",
+        "minimum_model_floor": "LUNA_MEDIUM",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:fixed_replay"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_2",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6 Luna / Medium",
+        "resolved_recommended_runtime": {
+          "profile": "LUNA_MEDIUM",
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "display": "GPT-6 Luna / Medium",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_2",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "tools/.runtime/codex/actions-baton.json",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "LUNA_MEDIUM",
+        "effective_profile": "LUNA_MEDIUM",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:fixed_replay; DETERMINISTIC_FLOOR_FALLBACK",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "tools/.runtime/codex/actions-baton.json",
+        "new_agent_reason_if_any": "independent_domain",
+        "continuing_owner": false,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_2": "GPT-6 Luna / Medium",
+              "LEVEL_3": "GPT-6.1 Sol / High",
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "ACTIONS",
+            "goal": "Read-only actual recent Actions counts, elapsed time and required branch-check contracts",
+            "task_type": "fixed_replay",
+            "dependencies": [],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "f953ed4c251a5b4e72be5b210741b1615d850b9fc34811d74da178ae942b65aa"
+          },
+          "input_fingerprint": "f953ed4c251a5b4e72be5b210741b1615d850b9fc34811d74da178ae942b65aa",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "LUNA_MEDIUM",
+            "floor_reasons": [
+              "task_type:fixed_replay"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          ".github/workflows/governance.yml",
+          "tools/remote_governance_verification.py"
+        ],
+        "shared_state": [],
+        "lineage": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
+        "domain": "actions_statistics",
+        "routing_mode": "CHILD"
+      }
+    },
+    {
+      "unit_id": "JEV",
+      "goal": "Presence-only authorized Jev credentials and one existing-adapter typed call if available; record exact unavailable fallback",
+      "task_type": "code_workflow",
+      "reads": [
+        "tools/jev_adapter.py",
+        "tools/jev_checkpoints.py",
+        "tools/jev_live_validation.py",
+        "tests/test_jev_adapter.py",
+        "tests/test_jev_checkpoints.py"
+      ],
+      "validates": [],
+      "mutates": [],
+      "reserved": [],
+      "actions": [],
+      "inputs": {},
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [],
+      "runtime_kind": "FIXED_REPLAY",
+      "skills": [],
+      "runtime": {
+        "work_unit_id": "JEV",
+        "parent_task_id": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
+        "goal": "Presence-only authorized Jev credentials and one existing-adapter typed call if available; record exact unavailable fallback",
+        "task_type": "fixed_replay",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [],
+        "recommended_model_class": "gpt-6-luna",
+        "recommended_reasoning": "medium",
+        "minimum_model_floor": "LUNA_MEDIUM",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:fixed_replay"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_2",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6 Luna / Medium",
+        "resolved_recommended_runtime": {
+          "profile": "LUNA_MEDIUM",
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "display": "GPT-6 Luna / Medium",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_2",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "tools/.runtime/codex/jev-baton.json",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "LUNA_MEDIUM",
+        "effective_profile": "LUNA_MEDIUM",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:fixed_replay; DETERMINISTIC_FLOOR_FALLBACK",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "tools/.runtime/codex/jev-baton.json",
+        "new_agent_reason_if_any": "independent_domain",
+        "continuing_owner": false,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_2": "GPT-6 Luna / Medium",
+              "LEVEL_3": "GPT-6.1 Sol / High",
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "JEV",
+            "goal": "Presence-only authorized Jev credentials and one existing-adapter typed call if available; record exact unavailable fallback",
+            "task_type": "fixed_replay",
+            "dependencies": [],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "33fb1dd553347d8c8458138c2defe473ebdbff0d7dd3ba6efd010e838f9fc557"
+          },
+          "input_fingerprint": "33fb1dd553347d8c8458138c2defe473ebdbff0d7dd3ba6efd010e838f9fc557",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "LUNA_MEDIUM",
+            "floor_reasons": [
+              "task_type:fixed_replay"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "tools/jev_adapter.py",
+          "tools/jev_checkpoints.py",
+          "tools/jev_live_validation.py",
+          "tests/test_jev_adapter.py",
+          "tests/test_jev_checkpoints.py"
+        ],
+        "shared_state": [],
+        "lineage": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
+        "domain": "jev_diagnostics",
+        "routing_mode": "CHILD"
+      }
+    },
+    {
+      "unit_id": "WORKFLOW",
+      "goal": "Narrow workflow optimization justified by actual Actions evidence, preserving exact-main checks and protected regressions",
+      "task_type": "governance_repair",
+      "reads": [
+        ".github/workflows/governance.yml",
+        "tests/test_governance_ci_efficiency.py"
+      ],
+      "validates": [],
+      "mutates": [
+        ".github/workflows/governance.yml",
+        "tests/test_governance_ci_efficiency.py"
+      ],
+      "reserved": [],
+      "actions": [
+        "GOVERNANCE_SEMANTICS"
+      ],
+      "inputs": {
+        "actions": {
+          "unit": "ACTIONS",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [
+        ".github/workflows/governance.yml",
+        "tests/test_governance_ci_efficiency.py"
+      ],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "WORKFLOW",
+        "parent_task_id": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
+        "goal": "Narrow workflow optimization justified by actual Actions evidence, preserving exact-main checks and protected regressions",
+        "task_type": "governance_repair",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [
+          "ACTIONS"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:governance_repair",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:governance_repair; governance_risk; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a12e71-e966-7071-8736-c33ea5c6da38",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          ".github/workflows/governance.yml",
+          "tests/test_governance_ci_efficiency.py"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "WORKFLOW",
+            "goal": "Narrow workflow optimization justified by actual Actions evidence, preserving exact-main checks and protected regressions",
+            "task_type": "governance_repair",
+            "dependencies": [
+              "ACTIONS"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "7c4a576853b32568973df9e09e9fe442dc420a2c8eadb88797f3dd4d3608304d"
+          },
+          "input_fingerprint": "7c4a576853b32568973df9e09e9fe442dc420a2c8eadb88797f3dd4d3608304d",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:governance_repair",
+              "governance_risk"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          ".github/workflows/governance.yml",
+          "tests/test_governance_ci_efficiency.py"
+        ],
+        "shared_state": [
+          "MAIN_INDEX"
+        ],
+        "lineage": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
+        "domain": "canonical_maintenance",
+        "routing_mode": "COORDINATOR"
+      }
+    },
+    {
+      "unit_id": "REVIEW",
+      "goal": "Independent material review of the exact workflow change and targeted tests; decide acceptance without writing",
+      "task_type": "governance_repair",
+      "reads": [
+        ".github/workflows/governance.yml",
+        "tests/test_governance_ci_efficiency.py"
+      ],
+      "validates": [],
+      "mutates": [],
+      "reserved": [],
+      "actions": [
+        "GOVERNANCE_SEMANTICS"
+      ],
+      "inputs": {
+        "change": {
+          "unit": "WORKFLOW",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "REVIEW",
+        "parent_task_id": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
+        "goal": "Independent material review of the exact workflow change and targeted tests; decide acceptance without writing",
+        "task_type": "governance_repair",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [
+          "WORKFLOW"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:governance_repair",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "tools/.runtime/codex/review-baton.json",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:governance_repair; governance_risk; DETERMINISTIC_FLOOR_FALLBACK",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "tools/.runtime/codex/review-baton.json",
+        "new_agent_reason_if_any": "independent_review",
+        "continuing_owner": false,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "REVIEW",
+            "goal": "Independent material review of the exact workflow change and targeted tests; decide acceptance without writing",
+            "task_type": "governance_repair",
+            "dependencies": [
+              "WORKFLOW"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "c96d112103911433392213dc1b8482d7ea8cdb8ebbbcfa17a8fe3f7fc28fc0ed"
+          },
+          "input_fingerprint": "c96d112103911433392213dc1b8482d7ea8cdb8ebbbcfa17a8fe3f7fc28fc0ed",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:governance_repair",
+              "governance_risk"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          ".github/workflows/governance.yml",
+          "tests/test_governance_ci_efficiency.py"
+        ],
+        "shared_state": [],
+        "lineage": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
+        "domain": "workflow_independent_review",
+        "routing_mode": "CHILD"
+      }
+    },
+    {
+      "unit_id": "TERMINAL",
+      "goal": "One compact measured/unknown Actions, Token and Jev result; actual selected checks, exact CI/ACK/retirement and unchanged Job protections",
+      "task_type": "governance_repair",
+      "reads": [
+        "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.json",
+        "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "validates": [],
+      "mutates": [
+        "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.json",
+        "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "GOVERNANCE_SEMANTICS"
+      ],
+      "inputs": {
+        "actions": {
+          "unit": "ACTIONS",
+          "projection": [
+            "result"
+          ]
+        },
+        "jev": {
+          "unit": "JEV",
+          "projection": [
+            "result"
+          ]
+        },
+        "review": {
+          "unit": "REVIEW",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [
+        "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.json",
+        "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json"
+      ],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "TERMINAL",
+        "parent_task_id": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
+        "goal": "One compact measured/unknown Actions, Token and Jev result; actual selected checks, exact CI/ACK/retirement and unchanged Job protections",
+        "task_type": "governance_repair",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [
+          "ACTIONS",
+          "JEV",
+          "REVIEW"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:governance_repair",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:governance_repair; governance_risk; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a12e71-e966-7071-8736-c33ea5c6da38",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.json",
+          "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.md",
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "TERMINAL",
+            "goal": "One compact measured/unknown Actions, Token and Jev result; actual selected checks, exact CI/ACK/retirement and unchanged Job protections",
+            "task_type": "governance_repair",
+            "dependencies": [
+              "ACTIONS",
+              "JEV",
+              "REVIEW"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "4947b0f6bf53086ab46714d1fede88ae78c9017b3541d4f7cf5de404a6804309"
+          },
+          "input_fingerprint": "4947b0f6bf53086ab46714d1fede88ae78c9017b3541d4f7cf5de404a6804309",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:governance_repair",
+              "governance_risk"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.json",
+          "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.md",
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "SKILLS/workspace-hygiene/SKILL.md",
+          "SKILLS/rule_audit/SKILL.md"
+        ],
+        "shared_state": [
+          "MAIN_INDEX"
+        ],
+        "lineage": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
+        "domain": "canonical_maintenance",
+        "routing_mode": "COORDINATOR"
+      }
+    }
+  ],
+  "units_by_id": {
+    "ACTIONS": {
+      "unit_id": "ACTIONS",
+      "goal": "Read-only actual recent Actions counts, elapsed time and required branch-check contracts",
+      "task_type": "code_workflow",
+      "reads": [
+        ".github/workflows/governance.yml",
+        "tools/remote_governance_verification.py"
+      ],
+      "validates": [],
+      "mutates": [],
+      "reserved": [],
+      "actions": [],
+      "inputs": {},
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [],
+      "runtime_kind": "DETERMINISTIC_METRICS",
+      "skills": [],
+      "runtime": {
+        "work_unit_id": "ACTIONS",
+        "parent_task_id": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
+        "goal": "Read-only actual recent Actions counts, elapsed time and required branch-check contracts",
+        "task_type": "fixed_replay",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [],
+        "recommended_model_class": "gpt-6-luna",
+        "recommended_reasoning": "medium",
+        "minimum_model_floor": "LUNA_MEDIUM",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:fixed_replay"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_2",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6 Luna / Medium",
+        "resolved_recommended_runtime": {
+          "profile": "LUNA_MEDIUM",
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "display": "GPT-6 Luna / Medium",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_2",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "tools/.runtime/codex/actions-baton.json",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "LUNA_MEDIUM",
+        "effective_profile": "LUNA_MEDIUM",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:fixed_replay; DETERMINISTIC_FLOOR_FALLBACK",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "tools/.runtime/codex/actions-baton.json",
+        "new_agent_reason_if_any": "independent_domain",
+        "continuing_owner": false,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_2": "GPT-6 Luna / Medium",
+              "LEVEL_3": "GPT-6.1 Sol / High",
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "ACTIONS",
+            "goal": "Read-only actual recent Actions counts, elapsed time and required branch-check contracts",
+            "task_type": "fixed_replay",
+            "dependencies": [],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "f953ed4c251a5b4e72be5b210741b1615d850b9fc34811d74da178ae942b65aa"
+          },
+          "input_fingerprint": "f953ed4c251a5b4e72be5b210741b1615d850b9fc34811d74da178ae942b65aa",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "LUNA_MEDIUM",
+            "floor_reasons": [
+              "task_type:fixed_replay"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          ".github/workflows/governance.yml",
+          "tools/remote_governance_verification.py"
+        ],
+        "shared_state": [],
+        "lineage": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
+        "domain": "actions_statistics",
+        "routing_mode": "CHILD"
+      }
+    },
+    "JEV": {
+      "unit_id": "JEV",
+      "goal": "Presence-only authorized Jev credentials and one existing-adapter typed call if available; record exact unavailable fallback",
+      "task_type": "code_workflow",
+      "reads": [
+        "tools/jev_adapter.py",
+        "tools/jev_checkpoints.py",
+        "tools/jev_live_validation.py",
+        "tests/test_jev_adapter.py",
+        "tests/test_jev_checkpoints.py"
+      ],
+      "validates": [],
+      "mutates": [],
+      "reserved": [],
+      "actions": [],
+      "inputs": {},
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [],
+      "runtime_kind": "FIXED_REPLAY",
+      "skills": [],
+      "runtime": {
+        "work_unit_id": "JEV",
+        "parent_task_id": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
+        "goal": "Presence-only authorized Jev credentials and one existing-adapter typed call if available; record exact unavailable fallback",
+        "task_type": "fixed_replay",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [],
+        "recommended_model_class": "gpt-6-luna",
+        "recommended_reasoning": "medium",
+        "minimum_model_floor": "LUNA_MEDIUM",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:fixed_replay"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_2",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6 Luna / Medium",
+        "resolved_recommended_runtime": {
+          "profile": "LUNA_MEDIUM",
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "display": "GPT-6 Luna / Medium",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_2",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "tools/.runtime/codex/jev-baton.json",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "LUNA_MEDIUM",
+        "effective_profile": "LUNA_MEDIUM",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:fixed_replay; DETERMINISTIC_FLOOR_FALLBACK",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "tools/.runtime/codex/jev-baton.json",
+        "new_agent_reason_if_any": "independent_domain",
+        "continuing_owner": false,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_2": "GPT-6 Luna / Medium",
+              "LEVEL_3": "GPT-6.1 Sol / High",
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "JEV",
+            "goal": "Presence-only authorized Jev credentials and one existing-adapter typed call if available; record exact unavailable fallback",
+            "task_type": "fixed_replay",
+            "dependencies": [],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "33fb1dd553347d8c8458138c2defe473ebdbff0d7dd3ba6efd010e838f9fc557"
+          },
+          "input_fingerprint": "33fb1dd553347d8c8458138c2defe473ebdbff0d7dd3ba6efd010e838f9fc557",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "LUNA_MEDIUM",
+            "floor_reasons": [
+              "task_type:fixed_replay"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "tools/jev_adapter.py",
+          "tools/jev_checkpoints.py",
+          "tools/jev_live_validation.py",
+          "tests/test_jev_adapter.py",
+          "tests/test_jev_checkpoints.py"
+        ],
+        "shared_state": [],
+        "lineage": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
+        "domain": "jev_diagnostics",
+        "routing_mode": "CHILD"
+      }
+    },
+    "WORKFLOW": {
+      "unit_id": "WORKFLOW",
+      "goal": "Narrow workflow optimization justified by actual Actions evidence, preserving exact-main checks and protected regressions",
+      "task_type": "governance_repair",
+      "reads": [
+        ".github/workflows/governance.yml",
+        "tests/test_governance_ci_efficiency.py"
+      ],
+      "validates": [],
+      "mutates": [
+        ".github/workflows/governance.yml",
+        "tests/test_governance_ci_efficiency.py"
+      ],
+      "reserved": [],
+      "actions": [
+        "GOVERNANCE_SEMANTICS"
+      ],
+      "inputs": {
+        "actions": {
+          "unit": "ACTIONS",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [
+        ".github/workflows/governance.yml",
+        "tests/test_governance_ci_efficiency.py"
+      ],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "WORKFLOW",
+        "parent_task_id": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
+        "goal": "Narrow workflow optimization justified by actual Actions evidence, preserving exact-main checks and protected regressions",
+        "task_type": "governance_repair",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [
+          "ACTIONS"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:governance_repair",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:governance_repair; governance_risk; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a12e71-e966-7071-8736-c33ea5c6da38",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          ".github/workflows/governance.yml",
+          "tests/test_governance_ci_efficiency.py"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "WORKFLOW",
+            "goal": "Narrow workflow optimization justified by actual Actions evidence, preserving exact-main checks and protected regressions",
+            "task_type": "governance_repair",
+            "dependencies": [
+              "ACTIONS"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "7c4a576853b32568973df9e09e9fe442dc420a2c8eadb88797f3dd4d3608304d"
+          },
+          "input_fingerprint": "7c4a576853b32568973df9e09e9fe442dc420a2c8eadb88797f3dd4d3608304d",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:governance_repair",
+              "governance_risk"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          ".github/workflows/governance.yml",
+          "tests/test_governance_ci_efficiency.py"
+        ],
+        "shared_state": [
+          "MAIN_INDEX"
+        ],
+        "lineage": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
+        "domain": "canonical_maintenance",
+        "routing_mode": "COORDINATOR"
+      }
+    },
+    "REVIEW": {
+      "unit_id": "REVIEW",
+      "goal": "Independent material review of the exact workflow change and targeted tests; decide acceptance without writing",
+      "task_type": "governance_repair",
+      "reads": [
+        ".github/workflows/governance.yml",
+        "tests/test_governance_ci_efficiency.py"
+      ],
+      "validates": [],
+      "mutates": [],
+      "reserved": [],
+      "actions": [
+        "GOVERNANCE_SEMANTICS"
+      ],
+      "inputs": {
+        "change": {
+          "unit": "WORKFLOW",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "REVIEW",
+        "parent_task_id": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
+        "goal": "Independent material review of the exact workflow change and targeted tests; decide acceptance without writing",
+        "task_type": "governance_repair",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [
+          "WORKFLOW"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:governance_repair",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "tools/.runtime/codex/review-baton.json",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:governance_repair; governance_risk; DETERMINISTIC_FLOOR_FALLBACK",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "tools/.runtime/codex/review-baton.json",
+        "new_agent_reason_if_any": "independent_review",
+        "continuing_owner": false,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "REVIEW",
+            "goal": "Independent material review of the exact workflow change and targeted tests; decide acceptance without writing",
+            "task_type": "governance_repair",
+            "dependencies": [
+              "WORKFLOW"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "c96d112103911433392213dc1b8482d7ea8cdb8ebbbcfa17a8fe3f7fc28fc0ed"
+          },
+          "input_fingerprint": "c96d112103911433392213dc1b8482d7ea8cdb8ebbbcfa17a8fe3f7fc28fc0ed",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:governance_repair",
+              "governance_risk"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          ".github/workflows/governance.yml",
+          "tests/test_governance_ci_efficiency.py"
+        ],
+        "shared_state": [],
+        "lineage": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
+        "domain": "workflow_independent_review",
+        "routing_mode": "CHILD"
+      }
+    },
+    "TERMINAL": {
+      "unit_id": "TERMINAL",
+      "goal": "One compact measured/unknown Actions, Token and Jev result; actual selected checks, exact CI/ACK/retirement and unchanged Job protections",
+      "task_type": "governance_repair",
+      "reads": [
+        "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.json",
+        "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "validates": [],
+      "mutates": [
+        "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.json",
+        "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "GOVERNANCE_SEMANTICS"
+      ],
+      "inputs": {
+        "actions": {
+          "unit": "ACTIONS",
+          "projection": [
+            "result"
+          ]
+        },
+        "jev": {
+          "unit": "JEV",
+          "projection": [
+            "result"
+          ]
+        },
+        "review": {
+          "unit": "REVIEW",
+          "projection": [
+            "result"
+          ]
+        }
+      },
+      "outputs": [
+        "result"
+      ],
+      "side_effects": [
+        "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.json",
+        "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json"
+      ],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "TERMINAL",
+        "parent_task_id": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
+        "goal": "One compact measured/unknown Actions, Token and Jev result; actual selected checks, exact CI/ACK/retirement and unchanged Job protections",
+        "task_type": "governance_repair",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [
+          "ACTIONS",
+          "JEV",
+          "REVIEW"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:governance_repair",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:governance_repair; governance_risk; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a12e71-e966-7071-8736-c33ea5c6da38",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.json",
+          "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.md",
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "TERMINAL",
+            "goal": "One compact measured/unknown Actions, Token and Jev result; actual selected checks, exact CI/ACK/retirement and unchanged Job protections",
+            "task_type": "governance_repair",
+            "dependencies": [
+              "ACTIONS",
+              "JEV",
+              "REVIEW"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "4947b0f6bf53086ab46714d1fede88ae78c9017b3541d4f7cf5de404a6804309"
+          },
+          "input_fingerprint": "4947b0f6bf53086ab46714d1fede88ae78c9017b3541d4f7cf5de404a6804309",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:governance_repair",
+              "governance_risk"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.json",
+          "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.md",
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "SKILLS/workspace-hygiene/SKILL.md",
+          "SKILLS/rule_audit/SKILL.md"
+        ],
+        "shared_state": [
+          "MAIN_INDEX"
+        ],
+        "lineage": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
+        "domain": "canonical_maintenance",
+        "routing_mode": "COORDINATOR"
+      }
+    }
+  },
+  "order": [
+    "ACTIONS",
+    "JEV",
+    "WORKFLOW",
+    "REVIEW",
+    "TERMINAL"
+  ],
+  "scope_paths": [
+    ".github/workflows/governance.yml",
+    "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+    "CENTRAL/CURRENT_STATUS.md",
+    "CENTRAL/MAINLINE_AUTHORIZATION.json",
+    "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.json",
+    "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.md",
+    "tests/test_governance_ci_efficiency.py"
+  ],
+  "owner_classes": {
+    ".github/workflows/governance.yml": "GOVERNANCE_POLICY_ENFORCEMENT",
+    "CENTRAL/ACTIVE_JOB_CONTRACT.json": "LIFECYCLE_STATE",
+    "CENTRAL/CURRENT_STATUS.md": "LIFECYCLE_STATE",
+    "CENTRAL/MAINLINE_AUTHORIZATION.json": "LIFECYCLE_STATE",
+    "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.json": "EVIDENCE",
+    "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.md": "EVIDENCE",
+    "tests/test_governance_ci_efficiency.py": "IMPLEMENTATION"
+  },
+  "skills": [
+    "SKILLS/execution-planner/SKILL.md",
+    "SKILLS/workspace-hygiene/SKILL.md",
+    "SKILLS/rule_audit/SKILL.md"
+  ],
+  "rollback": {
+    "mode": "PINNED_GIT",
+    "base_commit": "10f09d3c05940cbac5b48834a3015db5838de3ca",
+    "physical_copy_required": false
+  },
+  "artifact_map": {
+    "lean_maintenance_result": {
+      "identity": "lean_maintenance_result",
+      "path": "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.json",
+      "fingerprint": "be1a4b17d0372e735dfca61192a69a7a7c56758d66051b36f19c17847531a41a"
+    }
+  },
+  "checks": [
+    {
+      "key": "SKILLS/workspace-hygiene/SKILL.md:workspace_diff",
+      "skill": "SKILLS/workspace-hygiene/SKILL.md",
+      "id": "workspace_diff",
+      "sources": [],
+      "inputs": [],
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "fingerprint": "984c144c17733f44c0862f50d4483bf7213f34885fa25bed92eee7f6fbebad8c",
+      "unknown_inputs_fresh_required": true
+    },
+    {
+      "key": "SKILLS/rule_audit/SKILL.md:workflow_projection",
+      "skill": "SKILLS/rule_audit/SKILL.md",
+      "id": "workflow_projection",
+      "sources": [
+        "tools/workflow_policy_projection.py"
+      ],
+      "inputs": [
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "tools/workflow_policy_projection.py",
+        "tools/runtime_levels.py"
+      ],
+      "argv": [
+        "python",
+        "tools/workflow_policy_projection.py",
+        "--repo",
+        "{repo}"
+      ],
+      "fingerprint": "972665dd0aba2e63f2c3fc0f194221a66c287fd6020bec01ecf7eff7f5aefdc8",
+      "unknown_inputs_fresh_required": false
+    },
+    {
+      "key": "SKILLS/rule_audit/SKILL.md:responsibility_audit",
+      "skill": "SKILLS/rule_audit/SKILL.md",
+      "id": "responsibility_audit",
+      "sources": [
+        "tools/gov_ai_routing_audit.py"
+      ],
+      "inputs": [
+        "tools/**",
+        "tests/**",
+        "SKILLS/**",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        ".github/workflows/**",
+        "README.md",
+        "AGENTS.md"
+      ],
+      "argv": [
+        "python",
+        "tools/gov_ai_routing_audit.py",
+        "--repo",
+        "{repo}"
+      ],
+      "fingerprint": "6b1a21a9f3603cc43857b0f0c38d626956e50f9b25fc03c68f69d48e8159cf27",
+      "unknown_inputs_fresh_required": false
+    },
+    {
+      "key": "SKILLS/rule_audit/SKILL.md:responsibility_regressions",
+      "skill": "SKILLS/rule_audit/SKILL.md",
+      "id": "responsibility_regressions",
+      "sources": [
+        "tests/test_lean_validation.py",
+        "tests/test_workflow_policy_projection.py",
+        "tests/test_skill_router_architecture_review.py",
+        "tests/test_skill_routing_minimality.py",
+        "tests/test_workflow_skill_integration_v2.py"
+      ],
+      "inputs": [
+        "tools/**",
+        "tests/**",
+        "SKILLS/**",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        ".github/workflows/**",
+        "README.md",
+        "AGENTS.md"
+      ],
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "tests.test_lean_validation",
+        "tests.test_workflow_policy_projection",
+        "tests.test_skill_router_architecture_review",
+        "tests.test_skill_routing_minimality",
+        "tests.test_workflow_skill_integration_v2"
+      ],
+      "fingerprint": "3c168f946d3b733a23ff60336c1b536cd4a44112291386ce10e2213078d6fd2d",
+      "unknown_inputs_fresh_required": false
+    },
+    {
+      "key": "SKILLS/rule_audit/SKILL.md:governance_full_regressions",
+      "skill": "SKILLS/rule_audit/SKILL.md",
+      "id": "governance_full_regressions",
+      "sources": [
+        "tests/test_preflight_governance_transition.py",
+        "tests/test_preflight_governance_reopen.py",
+        "tests/test_execution_recovery_guards.py",
+        "tests/test_host_execution_evidence.py",
+        "tests/test_relocation_validation.py",
+        "tests/test_preflight_owned_interruption.py",
+        "tests/test_governance_reconcile.py",
+        "tests/test_jev_checkpoints.py",
+        "tests/test_jev_adapter.py",
+        "tests/test_jev_delegation.py",
+        "tests/test_gov_ai_routing_dot.py",
+        "tests/test_bounded_retry_routing.py",
+        "tests/test_work_unit_router.py",
+        "tests/test_governance_contract_audit.py",
+        "tests/test_govauto2_continuation.py",
+        "tests/test_job_scoped_controller.py",
+        "tests/test_job2_autonomy_contract.py",
+        "tests/test_governance_simplification.py"
+      ],
+      "inputs": [
+        "tools/**",
+        "tests/**",
+        "SKILLS/**",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        ".github/workflows/**",
+        "README.md",
+        "AGENTS.md"
+      ],
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "tests.test_preflight_governance_transition",
+        "tests.test_preflight_governance_reopen",
+        "tests.test_execution_recovery_guards",
+        "tests.test_host_execution_evidence",
+        "tests.test_relocation_validation",
+        "tests.test_preflight_owned_interruption",
+        "tests.test_governance_reconcile",
+        "tests.test_jev_checkpoints",
+        "tests.test_jev_adapter",
+        "tests.test_jev_delegation",
+        "tests.test_gov_ai_routing_dot",
+        "tests.test_bounded_retry_routing",
+        "tests.test_work_unit_router",
+        "tests.test_governance_contract_audit",
+        "tests.test_govauto2_continuation",
+        "tests.test_job_scoped_controller",
+        "tests.test_job2_autonomy_contract",
+        "tests.test_governance_simplification"
+      ],
+      "fingerprint": "3dcab3f69c423fb7bae07db43ebeb7e5711345fc707152d50cc2a6b4d714d5b3",
+      "unknown_inputs_fresh_required": false
+    }
+  ],
+  "terminal_plan": {
+    "mode": "VERIFY_ONLY",
+    "acceptance": [
+      "GitHub Actions audit reports actual counts/minutes where accessible, and any safe narrowly scoped change demonstrates the existing mandatory CI checks still pass on its exact main SHA.",
+      "Token/context actions report actual usage metrics if available, otherwise state unknown without invented percentages or duplicate oversized evidence.",
+      "Jev report differentiates legitimate live schema-validated success from unavailable credentials/service; no fake HTTP or forced payment; other work continues independently.",
+      "Scope-limited targeted tests and required independent review pass, with truthfully recorded exact-main CI, matching terminal ACK and transport retirement for any officially completed task.",
+      "Maintain one minimal conclusion artifact preserving Job4.5 protected evidence and prior administrative CANCELLED task history; do not re-open prior repair loop."
+    ],
+    "required_predicates": [
+      "SKILLS/workspace-hygiene/SKILL.md:workspace_diff",
+      "SKILLS/rule_audit/SKILL.md:workflow_projection",
+      "SKILLS/rule_audit/SKILL.md:responsibility_audit",
+      "SKILLS/rule_audit/SKILL.md:responsibility_regressions",
+      "SKILLS/rule_audit/SKILL.md:governance_full_regressions"
+    ],
+    "fresh_or_reuse": "Only exact PASS fingerprint; changed or unknown input requires fresh",
+    "ci_ack": "existing exact-SHA governance.yml / matching control-plane ACK"
+  },
+  "jev": {
+    "checkpoint": "MULTI_PATH_NEXT_ACTION",
+    "decision_class": "lawful_next_action_ranking",
+    "risk_level": "LOW",
+    "jev_invoked": false,
+    "input_scope": {
+      "question": "Which already legal task ordering minimizes repeated context and checks?",
+      "choices": {
+        "CANONICAL": "Legal order ACTIONS,JEV,WORKFLOW,REVIEW,TERMINAL",
+        "REVERSE_INDEPENDENT": "Legal order JEV,ACTIONS,WORKFLOW,REVIEW,TERMINAL"
+      }
+    },
+    "input_evidence_hashes_or_compact_fingerprint": {
+      "sha256": "a84c0b563abae624551d82084ee66d6bc91832d20585fadc4b90bc5c3565d845"
+    },
+    "input_fingerprint": "a84c0b563abae624551d82084ee66d6bc91832d20585fadc4b90bc5c3565d845",
+    "result": null,
+    "confidence_or_uncertainty": null,
+    "deterministic_facts": {
+      "legal_alternative_hashes": {
+        "CANONICAL": "ada16ac0336d0c956eafd0ddfe11d7499e90705f7f45c4d277234ed0c2b29e21",
+        "REVERSE_INDEPENDENT": "7dea97ad54b46933c42a4c9257d239ac4f4669720989ac107e4ffa4e48f8e332"
+      },
+      "authority_change_permitted": false
+    },
+    "advisory_effect": "NONE",
+    "override_or_fallback": "DETERMINISTIC_FALLBACK",
+    "material_effect": false,
+    "skip_reason": "jev_unavailable",
+    "state": "SKIPPED",
+    "failure_class": "CREDENTIALS_UNAVAILABLE"
+  },
+  "ledger": {
+    "units": {},
+    "executions": [],
+    "reads": {},
+    "artifacts": {},
+    "derivations": {},
+    "checks": {},
+    "retry_binding": null
+  },
+  "routing_facts": {
+    "ACTIONS": {
+      "mode": "CHILD",
+      "lineage": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
+      "domain": "actions_statistics",
+      "handles": [],
+      "new_agent_reason": "independent_domain",
+      "baton_pointer": "tools/.runtime/codex/actions-baton.json",
+      "shared_state": []
+    },
+    "JEV": {
+      "mode": "CHILD",
+      "lineage": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
+      "domain": "jev_diagnostics",
+      "handles": [],
+      "new_agent_reason": "independent_domain",
+      "baton_pointer": "tools/.runtime/codex/jev-baton.json",
+      "shared_state": []
+    },
+    "REVIEW": {
+      "mode": "CHILD",
+      "lineage": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
+      "domain": "workflow_independent_review",
+      "handles": [],
+      "new_agent_reason": "independent_review",
+      "baton_pointer": "tools/.runtime/codex/review-baton.json",
+      "shared_state": []
+    },
+    "WORKFLOW": {
+      "mode": "COORDINATOR",
+      "lineage": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
+      "domain": "canonical_maintenance",
+      "handles": [],
+      "shared_state": [
+        "MAIN_INDEX"
+      ]
+    },
+    "TERMINAL": {
+      "mode": "COORDINATOR",
+      "lineage": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
+      "domain": "canonical_maintenance",
+      "handles": [],
+      "shared_state": [
+        "MAIN_INDEX"
+      ]
+    }
+  },
+  "execution_waves": [
+    [
+      "ACTIONS",
+      "JEV"
+    ],
+    [
+      "WORKFLOW"
+    ],
+    [
+      "REVIEW"
+    ],
+    [
+      "TERMINAL"
+    ]
+  ],
+  "plan_sha256": "3b0d3cb0551f4e6eb0357f06a6d4d7413b6698297293dee4e04df3f0a6083865"
+}
