@@ -83,7 +83,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 10,
+  "version": 11,
   "amendments": [
     {
       "version": 2,
@@ -186,6 +186,16 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "REVIEW"
+    },
+    {
+      "version": 11,
+      "parent_plan_sha256": "18a88198a2cd102cdf5e2cb89ad7307f481e0e9a9bd4cf6b570526bc3180d47b",
+      "kind": "LOCAL_RETRY",
+      "reason": "Package the actual refreshed native REVIEW result and missing report manifest pointer; reuse all five valid selected PASS receipts on the same original lock.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "TERMINAL"
     }
   ],
   "units": [
@@ -2186,6 +2196,7 @@
           "result": {
             "status": "PASS",
             "unresolved_findings": 0,
+            "assessment": "Report delta is exactly one added jev_checkpoint_manifest line pointing to the existing same-task JSON. All five code-source hashes and Git blobs match previously reviewed PASS identities; their semantic reviews are reused. Original Task/Grant/Lock bindings remain unchanged.",
             "source_bindings": {
               ".github/workflows/governance.yml": {
                 "hash_mode": "UTF8_LF",
@@ -2195,16 +2206,27 @@
                 "hash_mode": "UTF8_LF",
                 "sha256": "ace51ecf32cedb26f403a772310bd7e0abd418e9f32dc47856f1ab7ba534e67c"
               },
+              "tools/validate_terminal_current_status.ps1": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "4b40179173142bc82066b3e86775c8c9fce9c27b93f938b364336572d1c56d59"
+              },
+              "tests/test_terminal_workflow_reliability.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "053f7472d1efb7ae3b0612018632d4d4fe93cc2f3631b6dda74f199383af94cf"
+              },
+              "tests/test_job2_autonomy_contract.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "6fc2997038ee57fec061b7f075ad28840a19fce4e4889a7a67ec2a99107da94c"
+              },
               "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.md": {
                 "hash_mode": "UTF8_LF",
-                "sha256": "a0479601139ae5e0ef4e45eea8ec55d41ade13867d3ee047eaae95b8e9ac7a2c"
+                "sha256": "cadaef33266e64751da1fe4c7dd723bb027ae249833f5387cd88f29bba6886ec"
               }
             },
-            "assessment": "Narrow missing-lock probe retains fetch failure, all other CI semantics and protected identities. Human report agrees with supplied observations and separates local package from exact CI/ACK/retirement. Billing, required-check visibility, Jev credentials and savings remain explicitly unavailable or unknown.",
-            "limitations": "Read-only source and dependency report review; focused tests and mandatory checks are separately recorded by the writer."
+            "limitations": "Delta-only read-only review. Existing semantic PASS reviews and recorded receipts reused; no tests rerun, writes, fetches, pushes or authorization issued. No remote CI, ACK, retirement or official completion certification."
           }
         },
-        "output_fingerprint": "e950ad6f27dc9aa6e0d998ec840315e721db67ea4d8714926e6cb5a86949cf31",
+        "output_fingerprint": "9cc2e8bb5964507e0a9e41ebc40ab89669e396c338d4e07b8016931c58d4e985",
         "consumed_inputs": {
           "change": "d0720470c9ee1fd113b95a4d68a7f7ea9d638d9b22ed994d2d33ef80b6895e54",
           "change:file:.github/workflows/governance.yml": "1813dd7ce7b1b80020e016b8cae5ad21f2920f35ab41c2852efa7307928fdd07",
@@ -2213,14 +2235,14 @@
         "runtime_profile": "SOL_XHIGH",
         "mutations": [],
         "skill": null,
-        "plan_version": 5,
+        "plan_version": 10,
         "material_effects": {},
         "material_text_identities": {},
         "native_runtime": {
           "model": "gpt-6.1-sol",
           "reasoning": "xhigh",
           "thread_id": "01a13032-fbbf-7b10-86be-eacedcdd662f",
-          "turn_id": "01a1303e-4008-7bf1-be5b-648d5d7a871f",
+          "turn_id": "01a13563-8f28-7620-a46e-59dfcf704a0e",
           "source": "NATIVE_TURN_CONTEXT",
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\12\\rollout-2026-10-12T21-00-10-01a13032-fbbf-7b10-86be-eacedcdd662f.jsonl",
           "writer_ownership_certified": false,
@@ -2250,7 +2272,7 @@
         "consumed_inputs": {
           "actions": "953f7a07a41abec201d2151903c40a7dc26a8ddc9361a90ee62daf6ada8366a8",
           "jev": "daa0ef450709089134987cc0f3768d663f6b7f151926f302e4cf38f341b4a434",
-          "review": "e950ad6f27dc9aa6e0d998ec840315e721db67ea4d8714926e6cb5a86949cf31"
+          "review": "9cc2e8bb5964507e0a9e41ebc40ab89669e396c338d4e07b8016931c58d4e985"
         },
         "runtime_profile": "SOL_XHIGH",
         "mutations": [
@@ -2261,23 +2283,23 @@
           "CENTRAL/MAINLINE_AUTHORIZATION.json"
         ],
         "skill": null,
-        "plan_version": 9,
+        "plan_version": 11,
         "material_effects": {
-          "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.json": "36bdfa21daedf2f79b0709294e664449fb1d46350e912c71ed67a4513fcea22d",
-          "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.md": "43fc9cd55e9d3692411ac734ee39954e658c278b1b6c9080529d31fd0ac2ade8",
+          "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.json": "79d4b24dbff8bb45e1878ca2cbc6a0c97be8839cb204244a6181a28a5aaac7a0",
+          "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.md": "3c2da9575ace1478c7dedad95ea93307fd384c55a63d0fc250be36c7e2b1ec2e",
           "CENTRAL/CURRENT_STATUS.md": "1f85da5443006fff3040892fbbc5b42caddf6c990f7e20d3c906702dcdfb4843",
-          "CENTRAL/ACTIVE_JOB_CONTRACT.json": "958b5cefcd3bd7a4d0ef08fb57e0f31bd8e59ea0a53169915eae2b2e37f4890d",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json": "c128557cc054565e06661af7ae64b334e582d6e0cf8cc5f1c3eae790e283be3c",
           "CENTRAL/MAINLINE_AUTHORIZATION.json": "3e85b914792f230dd6974ceb2cd9698fd1538943bf1b8ce5a2e3baef5885110e"
         },
         "material_text_identities": {
           "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.json": {
             "hash_mode": "TASK_MANIFEST_V1",
             "task_id": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
-            "sha256": "05736d4d59329c9067ebb84c4bbfa38f2a74e1c4bb2fec057b1cf67ee566b4e3"
+            "sha256": "2d8ded53c05af02bcb1c11b031ed1c5095ac2cd3aa1544c22ed4d37d4be569e7"
           },
           "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.md": {
             "hash_mode": "UTF8_LF",
-            "sha256": "a0479601139ae5e0ef4e45eea8ec55d41ade13867d3ee047eaae95b8e9ac7a2c"
+            "sha256": "cadaef33266e64751da1fe4c7dd723bb027ae249833f5387cd88f29bba6886ec"
           },
           "CENTRAL/CURRENT_STATUS.md": {
             "hash_mode": "UTF8_LF",
@@ -2286,7 +2308,7 @@
           "CENTRAL/ACTIVE_JOB_CONTRACT.json": {
             "hash_mode": "TASK_POINTER_V1",
             "task_id": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
-            "sha256": "a74a2a9f12a3cd5fc7208d72916b17f762ec263bb9548501ce6625b1322d0561"
+            "sha256": "0a392508db45887d466ffbb931f5b3f7aac18ced5fc6e6847445b1ff050b7410"
           },
           "CENTRAL/MAINLINE_AUTHORIZATION.json": {
             "hash_mode": "UTF8_LF",
@@ -2297,9 +2319,9 @@
           "model": "gpt-6.1-sol",
           "reasoning": "xhigh",
           "thread_id": "01a12e71-e966-7071-8736-c33ea5c6da38",
-          "turn_id": "01a13027-1205-7c12-993d-d1b0e20bb546",
+          "turn_id": "01a13527-ce8f-7ef0-82b8-745a5ed5f69a",
           "source": "NATIVE_TURN_CONTEXT",
-          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\12\\rollout-2026-10-12T12-49-39-01a12e71-e966-7071-8736-c33ea5c6da38.jsonl",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\13\\rollout-2026-10-13T02-33-03-01a12e71-e966-7071-8736-c33ea5c6da38_01a13163-c2f6-7530-a2e5-787824f916a6.jsonl",
           "writer_ownership_certified": false
         }
       }
@@ -2399,6 +2421,26 @@
           "actions": "953f7a07a41abec201d2151903c40a7dc26a8ddc9361a90ee62daf6ada8366a8",
           "jev": "daa0ef450709089134987cc0f3768d663f6b7f151926f302e4cf38f341b4a434",
           "review": "e950ad6f27dc9aa6e0d998ec840315e721db67ea4d8714926e6cb5a86949cf31"
+        }
+      },
+      {
+        "unit_id": "REVIEW",
+        "plan_version": 10,
+        "output_fingerprint": "9cc2e8bb5964507e0a9e41ebc40ab89669e396c338d4e07b8016931c58d4e985",
+        "consumed_inputs": {
+          "change": "d0720470c9ee1fd113b95a4d68a7f7ea9d638d9b22ed994d2d33ef80b6895e54",
+          "change:file:.github/workflows/governance.yml": "1813dd7ce7b1b80020e016b8cae5ad21f2920f35ab41c2852efa7307928fdd07",
+          "change:file:tests/test_governance_ci_efficiency.py": "ace51ecf32cedb26f403a772310bd7e0abd418e9f32dc47856f1ab7ba534e67c"
+        }
+      },
+      {
+        "unit_id": "TERMINAL",
+        "plan_version": 11,
+        "output_fingerprint": "63ddda1c44a834fa0860cf5316b9126f31f5883bf3e1001174a5f6e43e609d26",
+        "consumed_inputs": {
+          "actions": "953f7a07a41abec201d2151903c40a7dc26a8ddc9361a90ee62daf6ada8366a8",
+          "jev": "daa0ef450709089134987cc0f3768d663f6b7f151926f302e4cf38f341b4a434",
+          "review": "9cc2e8bb5964507e0a9e41ebc40ab89669e396c338d4e07b8016931c58d4e985"
         }
       }
     ],
@@ -8199,5 +8241,5 @@
       "TERMINAL"
     ]
   ],
-  "plan_sha256": "18a88198a2cd102cdf5e2cb89ad7307f481e0e9a9bd4cf6b570526bc3180d47b"
+  "plan_sha256": "07594b5e2453d9d04ab0dd2f0c5682acf2f1b242d574d22b891961832eda9164"
 }
