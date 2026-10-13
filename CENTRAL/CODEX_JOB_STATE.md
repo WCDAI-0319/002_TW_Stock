@@ -1,7 +1,4 @@
-status: RUNNING
-executor_status: ACTIVE
-executor_note: executor resumed and continues in the current control flow
-executor_checkpoint: b2336f816213f61a94ee8a11666e467f92052e23
+status: COMPLETE
 task_id: GOV-LEAN-GITHUB-TOKEN-JEV-20261012
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
@@ -34,8 +31,6 @@ resolved_skill_chain: SKILLS/execution-planner/SKILL.md
 architecture_review_triggers: calendar_age
 governance_stage_bundle: workspace-hygiene>rule_audit>rule_audit>workspace-hygiene
 execution_scope: ROADMAP_JOB
-running_main_base: 10f09d3c05940cbac5b48834a3015db5838de3ca
-running_input_blob: 4834acecc55191b31969a8bf93bf4a425548e81b
 previous_bounded_repair_grant: DATA/Download/GOV-LEAN-GITHUB-TOKEN-JEV-20261012/terminal-current-status-compatibility-authorization.json
 previous_bounded_repair_grant_blob: f032dcd903eab222136ce287f777450d044e3803
 previous_bounded_repair_original_authorization_blob: e7d806b77469915a2378edc9be85994fc0102460
