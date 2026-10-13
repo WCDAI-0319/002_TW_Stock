@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "kind": "USER_EXPLICIT_SAME_LOCK_BOUNDED_REPAIR",
+  "authorization_id": "GOVLEAN_TERMINAL_RESEARCH_CHAIN_20261013",
+  "task_id": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
+  "current_input_blob": "4834acecc55191b31969a8bf93bf4a425548e81b",
+  "running_main_base": "10f09d3c05940cbac5b48834a3015db5838de3ca",
+  "executor_thread_id": "01a12e71-e966-7071-8736-c33ea5c6da38",
+  "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+  "target_repo": "WCDAI-0319/002_TW_Stock",
+  "original_lock_commit": "6f14acf725601ae47b092dad6ebef0e67b02d78a",
+  "preserve_status": "RUNNING",
+  "preserve_task_id": true,
+  "preserve_job": "JOB4_5",
+  "preserve_research_intent": true,
+  "observed_main_head": "10f09d3c05940cbac5b48834a3015db5838de3ca",
+  "user_authority": {
+    "source": "DIRECT_USER_MESSAGE",
+    "original_user_message": "最小治理修正 讓這張能收掉",
+    "original_user_message_sha256": "c0b3bd5d818f6e1dd8f34af54b236f7ba1912963aac0e504a45362138106e2ea",
+    "approved_paths": [
+      "tools/validate_terminal_current_status.ps1",
+      "tests/test_terminal_workflow_reliability.py"
+    ]
+  },
+  "expected_path_identities": {
+    "tools/validate_terminal_current_status.ps1": {
+      "git_blob": "084e7fb3218866ea164dc1816b1e717174ecd83c",
+      "sha256_git_bytes": "6688e42e3bd2eaebf6ae325ec5072d1103c384126643ef1de1e9fa5950a26e40"
+    },
+    "tests/test_terminal_workflow_reliability.py": {
+      "git_blob": "498973045921bf2daa950f9a5488947fdefd8fd2",
+      "sha256_git_bytes": "b5e83fffef1ab0188ff3836d2ff972c40fdc82722e2ad88bd7fa656c26eef9de"
+    }
+  },
+  "one_time_bounded_repair": {
+    "authorized": true,
+    "max_consumptions": 1,
+    "allowed_main_paths": [
+      "tools/validate_terminal_current_status.ps1",
+      "tests/test_terminal_workflow_reliability.py"
+    ]
+  },
+  "expected_dispatch_head": "5ac8c8f78267eca7b5ed98c067512373c2cdcd09"
+}

@@ -40,3 +40,8 @@ execution_plan_path: TEMPORARY/GOV-LEAN-GITHUB-TOKEN-JEV-20261012/execution-plan
 execution_plan_blob: 58e8a76afa7306be41d7e4be7922f2223191d66f
 execution_plan_version: 5
 execution_plan_sha256: 73080eed09aaa7a9ae5077c657dec99edfecc141130ccf7a317cc15989a93dcc
+bounded_repair_grant: DATA/Download/GOV-LEAN-GITHUB-TOKEN-JEV-20261012/terminal-current-status-compatibility-authorization.json
+bounded_repair_grant_blob: e7d806b77469915a2378edc9be85994fc0102460
+bounded_repair_original_authorization_blob: e7d806b77469915a2378edc9be85994fc0102460
+bounded_repair_authorization_id: GOVLEAN_TERMINAL_RESEARCH_CHAIN_20261013
+bounded_repair_grant_consumed: false
