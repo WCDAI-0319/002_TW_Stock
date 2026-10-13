@@ -83,7 +83,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 13,
+  "version": 14,
   "amendments": [
     {
       "version": 2,
@@ -218,6 +218,16 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "WORKFLOW"
+    },
+    {
+      "version": 14,
+      "parent_plan_sha256": "26e021077ca350af23ba665c884022207f7f0ca8b23dea72100009d9b30e159c",
+      "kind": "LOCAL_RETRY",
+      "reason": "Seal actual dependency metadata review after aligning the original report proposal with its already reviewed current report. Restore only affected REVIEW/TERMINAL, retain all unchanged source/check PASS and original authority.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "TERMINAL"
     }
   ],
   "units": [
@@ -2213,12 +2223,12 @@
         }
       },
       "REVIEW": {
-        "state": "INVALIDATED",
+        "state": "DONE",
         "outputs": {
           "result": {
             "status": "PASS",
             "unresolved_findings": 0,
-            "assessment": "Report delta is exactly one added jev_checkpoint_manifest line pointing to the existing same-task JSON. All five code-source hashes and Git blobs match previously reviewed PASS identities; their semantic reviews are reused. Original Task/Grant/Lock bindings remain unchanged.",
+            "assessment": "Only WORKFLOW.outputs.result.report_proposal.text and sha256 changed. The proposal now exactly matches the previously reviewed current report and its UTF8_LF hash. Receipt fingerprint/version changes reflect that metadata update. All six source identities remain unchanged; prior semantic PASS reviews are reused.",
             "source_bindings": {
               ".github/workflows/governance.yml": {
                 "hash_mode": "UTF8_LF",
@@ -2245,26 +2255,26 @@
                 "sha256": "cadaef33266e64751da1fe4c7dd723bb027ae249833f5387cd88f29bba6886ec"
               }
             },
-            "limitations": "Delta-only read-only review. Existing semantic PASS reviews and recorded receipts reused; no tests rerun, writes, fetches, pushes or authorization issued. No remote CI, ACK, retirement or official completion certification."
+            "limitations": "Metadata-only read-only delta review. No code rereview, tests, writes, fetches, pushes or authorization issued. Final CI on the next SHA, ACK, retirement and official completion remain unverified."
           }
         },
-        "output_fingerprint": "9cc2e8bb5964507e0a9e41ebc40ab89669e396c338d4e07b8016931c58d4e985",
+        "output_fingerprint": "7a28a3fc3dcc0cc402ef19515f1e7426a575410a694ae86a94f56fea0dc4dd74",
         "consumed_inputs": {
-          "change": "d0720470c9ee1fd113b95a4d68a7f7ea9d638d9b22ed994d2d33ef80b6895e54",
+          "change": "2d4e23ad71a6ae4ac5f229bb092edc3a44fbd3b4131cbf75b3be5108bd6ea34a",
           "change:file:.github/workflows/governance.yml": "1813dd7ce7b1b80020e016b8cae5ad21f2920f35ab41c2852efa7307928fdd07",
           "change:file:tests/test_governance_ci_efficiency.py": "ace51ecf32cedb26f403a772310bd7e0abd418e9f32dc47856f1ab7ba534e67c"
         },
         "runtime_profile": "SOL_XHIGH",
         "mutations": [],
         "skill": null,
-        "plan_version": 10,
+        "plan_version": 13,
         "material_effects": {},
         "material_text_identities": {},
         "native_runtime": {
           "model": "gpt-6.1-sol",
           "reasoning": "xhigh",
           "thread_id": "01a13032-fbbf-7b10-86be-eacedcdd662f",
-          "turn_id": "01a13563-8f28-7620-a46e-59dfcf704a0e",
+          "turn_id": "01a13576-2625-7603-9a02-45f29205d257",
           "source": "NATIVE_TURN_CONTEXT",
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\12\\rollout-2026-10-12T21-00-10-01a13032-fbbf-7b10-86be-eacedcdd662f.jsonl",
           "writer_ownership_certified": false,
@@ -2275,7 +2285,7 @@
         }
       },
       "TERMINAL": {
-        "state": "WAIT_INPUT",
+        "state": "DONE",
         "outputs": {
           "result": {
             "local_package": "COMPLETE",
@@ -2294,7 +2304,7 @@
         "consumed_inputs": {
           "actions": "953f7a07a41abec201d2151903c40a7dc26a8ddc9361a90ee62daf6ada8366a8",
           "jev": "daa0ef450709089134987cc0f3768d663f6b7f151926f302e4cf38f341b4a434",
-          "review": "9cc2e8bb5964507e0a9e41ebc40ab89669e396c338d4e07b8016931c58d4e985"
+          "review": "7a28a3fc3dcc0cc402ef19515f1e7426a575410a694ae86a94f56fea0dc4dd74"
         },
         "runtime_profile": "SOL_XHIGH",
         "mutations": [
@@ -2305,19 +2315,19 @@
           "CENTRAL/MAINLINE_AUTHORIZATION.json"
         ],
         "skill": null,
-        "plan_version": 12,
+        "plan_version": 14,
         "material_effects": {
-          "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.json": "85d808666a1da20581f657859f0afd741bc4f76e8469ea1c5e926c6a714c6f78",
+          "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.json": "6abdbc4ec50b70daf7ba802f37a0d29745e5bd90bcdf27ea3449d3a643bf802f",
           "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.md": "3c2da9575ace1478c7dedad95ea93307fd384c55a63d0fc250be36c7e2b1ec2e",
           "CENTRAL/CURRENT_STATUS.md": "1f85da5443006fff3040892fbbc5b42caddf6c990f7e20d3c906702dcdfb4843",
-          "CENTRAL/ACTIVE_JOB_CONTRACT.json": "fe67df1cda135d1d62d19c78e55221ab011ae15f208da2c90ab6985b9ee9c4f5",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json": "700ca76f98e6be1afd8333a972273fd599adcbf558c475a94455dce570355a6d",
           "CENTRAL/MAINLINE_AUTHORIZATION.json": "3e85b914792f230dd6974ceb2cd9698fd1538943bf1b8ce5a2e3baef5885110e"
         },
         "material_text_identities": {
           "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.json": {
             "hash_mode": "TASK_MANIFEST_V1",
             "task_id": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
-            "sha256": "bdfe7e6a55ce5ce200bd8f2cc7256c1396c7dde1047833d2223c78e6325f9c02"
+            "sha256": "9030c57a1392a92a1e419ca13455c02576ed9891be93c2187ba690f78a43da4f"
           },
           "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.md": {
             "hash_mode": "UTF8_LF",
@@ -2330,7 +2340,7 @@
           "CENTRAL/ACTIVE_JOB_CONTRACT.json": {
             "hash_mode": "TASK_POINTER_V1",
             "task_id": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
-            "sha256": "3ced1383de35957516c99ae0f2938ca1818fbf3336437f44d75b53b035af2eff"
+            "sha256": "114f01ec7886b162f995ef41e5ec43d8c89993ea831e0a9d1bcf44f5b5bd86b6"
           },
           "CENTRAL/MAINLINE_AUTHORIZATION.json": {
             "hash_mode": "UTF8_LF",
@@ -2481,6 +2491,26 @@
         "output_fingerprint": "2d4e23ad71a6ae4ac5f229bb092edc3a44fbd3b4131cbf75b3be5108bd6ea34a",
         "consumed_inputs": {
           "actions": "953f7a07a41abec201d2151903c40a7dc26a8ddc9361a90ee62daf6ada8366a8"
+        }
+      },
+      {
+        "unit_id": "REVIEW",
+        "plan_version": 13,
+        "output_fingerprint": "7a28a3fc3dcc0cc402ef19515f1e7426a575410a694ae86a94f56fea0dc4dd74",
+        "consumed_inputs": {
+          "change": "2d4e23ad71a6ae4ac5f229bb092edc3a44fbd3b4131cbf75b3be5108bd6ea34a",
+          "change:file:.github/workflows/governance.yml": "1813dd7ce7b1b80020e016b8cae5ad21f2920f35ab41c2852efa7307928fdd07",
+          "change:file:tests/test_governance_ci_efficiency.py": "ace51ecf32cedb26f403a772310bd7e0abd418e9f32dc47856f1ab7ba534e67c"
+        }
+      },
+      {
+        "unit_id": "TERMINAL",
+        "plan_version": 14,
+        "output_fingerprint": "63ddda1c44a834fa0860cf5316b9126f31f5883bf3e1001174a5f6e43e609d26",
+        "consumed_inputs": {
+          "actions": "953f7a07a41abec201d2151903c40a7dc26a8ddc9361a90ee62daf6ada8366a8",
+          "jev": "daa0ef450709089134987cc0f3768d663f6b7f151926f302e4cf38f341b4a434",
+          "review": "7a28a3fc3dcc0cc402ef19515f1e7426a575410a694ae86a94f56fea0dc4dd74"
         }
       }
     ],
@@ -8281,5 +8311,5 @@
       "TERMINAL"
     ]
   ],
-  "plan_sha256": "26e021077ca350af23ba665c884022207f7f0ca8b23dea72100009d9b30e159c"
+  "plan_sha256": "29b45252c3030f8cec2ec05bb213c58b499f5a4f360405764b4996c886403e74"
 }
