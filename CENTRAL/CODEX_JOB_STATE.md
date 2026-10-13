@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: TERMINAL_FINALIZER_CURRENT_STATUS_SYNC_FAILED:tools/validate_terminal_current_status.ps1 requires immediate base pointer task_class=research; immutable base 10f09d3c05940cbac5b48834a3015db5838de3ca has GOV-WORKFLOW-V3-CONTINUOUS-20261011 governance_repair; task forbids terminal/framework changes; local selected checks and scoped package PASS, no main commit/push or new CI/ACK; preserve staged artifacts and original lock.
+executor_status: ACTIVE
+executor_note: executor resumed and continues in the current control flow
 executor_checkpoint: 10f09d3c05940cbac5b48834a3015db5838de3ca
 task_id: GOV-LEAN-GITHUB-TOKEN-JEV-20261012
 task_class: governance_repair
