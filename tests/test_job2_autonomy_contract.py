@@ -144,7 +144,7 @@ class CompletedJobTerminalCompatibilityTests(unittest.TestCase):
 
     def test_prior_governance_cannot_substitute_for_research(self):
         self.fixture(prior_class='governance_repair')
-        self.reject('current status prior research authority mismatch')
+        self.reject('current status prior governance authority mismatch')
 
     def test_foreign_prior_blob_is_rejected(self):
         self.fixture()
