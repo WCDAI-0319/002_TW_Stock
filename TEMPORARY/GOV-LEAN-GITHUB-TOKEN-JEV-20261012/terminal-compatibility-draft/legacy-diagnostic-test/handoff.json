@@ -1,0 +1,94 @@
+{
+  "is_authority": false,
+  "status": "DRAFT_FOR_EXACT_COORDINATOR_AUTHORIZATION",
+  "task_id": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
+  "input_blob": "4834acecc55191b31969a8bf93bf4a425548e81b",
+  "running_main_base": "10f09d3c05940cbac5b48834a3015db5838de3ca",
+  "original_lock_commit": "6f14acf725601ae47b092dad6ebef0e67b02d78a",
+  "executor_thread_id": "01a12e71-e966-7071-8736-c33ea5c6da38",
+  "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+  "target_repo": "WCDAI-0319/002_TW_Stock",
+  "observed_main_head": "b2336f816213f61a94ee8a11666e467f92052e23",
+  "observed_dispatch_head": "da8afb6b9762f7c304238a1626042c027b276068",
+  "observed_failure": {
+    "check": "governance_full_regressions",
+    "exit_code": 1,
+    "output_sha256": "aa7cb58354d8060dfc419e70c62f04c09db3b773b12f91949e0e333f3bf064f4",
+    "tests": 262,
+    "failures": 1,
+    "skipped": 2,
+    "test": "CompletedJobTerminalCompatibilityTests.test_prior_governance_cannot_substitute_for_research",
+    "reason": "Correct nonzero rejection changed from prior research authority mismatch to prior governance authority mismatch; the existing negative test asserts the old message."
+  },
+  "preserved_current_checks": {
+    "workspace_diff": {
+      "exit_code": 0,
+      "execution": "EXECUTED",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "workflow_projection": {
+      "exit_code": 0,
+      "execution": "REUSE_PRIOR_PASS",
+      "output_sha256": "cc7507b7b40957fe686d870fcc40596df1759913472296c6ab9ad7b037cce633"
+    },
+    "responsibility_audit": {
+      "exit_code": 0,
+      "execution": "EXECUTED",
+      "output_sha256": "341d319c5c49e3d84023827758f0a6894d650ae41b8321821b354058d19a8b14"
+    },
+    "responsibility_regressions": {
+      "exit_code": 0,
+      "execution": "EXECUTED",
+      "output_sha256": "a83f5d602cdec7cf13f9d83baab2e55601f7b3ea9cb9e833d6c4418e828a5d04"
+    },
+    "governance_full_regressions": {
+      "exit_code": 1,
+      "execution": "EXECUTED",
+      "output_sha256": "aa7cb58354d8060dfc419e70c62f04c09db3b773b12f91949e0e333f3bf064f4"
+    }
+  },
+  "candidate_patch": {
+    "changed_paths": [
+      "tests/test_job2_autonomy_contract.py"
+    ],
+    "changed_lines": 1,
+    "path": "legacy-diagnostic-compatibility.patch",
+    "sha256": "ee171942231f5364d69bf57b09fdc35c61c422fbb08bff65d1ae9157732933c5",
+    "before_git_blob": "52cfe5bd962e0622678f03e503660599d9e9566f",
+    "before_sha256_git_bytes": "ad72968e3766ad140e681b33882ea31a729a883452bbb2c202486f23cb172bba",
+    "after_git_blob": "0029c567c5442dc0b778f7b4eff9a526b20e8e06",
+    "after_sha256_utf8_lf": "6fc2997038ee57fec061b7f075ad28840a19fce4e4889a7a67ec2a99107da94c",
+    "nonzero_rejection_assertion_retained": true,
+    "scientific_and_ci_requirements_changed": false
+  },
+  "candidate_validation": {
+    "result": "PASS",
+    "tests": 12,
+    "scope": "Ignored candidate module; actual pinned validator unchanged; isolated temporary Git fixtures."
+  },
+  "preserved_consumed_authority": {
+    "publication": "26bc11d543366ab93042ce2499cba10139889bc1",
+    "grant_path": "DATA/Download/GOV-LEAN-GITHUB-TOKEN-JEV-20261012/terminal-current-status-compatibility-authorization.json",
+    "original_authorization_blob": "e7d806b77469915a2378edc9be85994fc0102460",
+    "consumption_commit": "3a285661028a328a9ca94ddf5e2d9f255aa625af",
+    "consumed_grant_blob": "f032dcd903eab222136ce287f777450d044e3803",
+    "count": 1,
+    "main_checkpoint": "b2336f816213f61a94ee8a11666e467f92052e23",
+    "preserve_original_authorization_and_consumption_unchanged": true
+  },
+  "required_existing_legal_path": {
+    "kind": "USER_EXPLICIT_SAME_LOCK_BOUNDED_REPAIR",
+    "source": "Existing legal Coordinator must publish a disjoint test-only successor grant, bound to the original lock/input/base/executor and this exact source pin.",
+    "allowed_main_paths": [
+      "tests/test_job2_autonomy_contract.py"
+    ],
+    "preserve_original_consumed_grant": true,
+    "mechanism": "execution_planner._bounded_repair_scope prior_consumed_repair branch; no framework, Bootstrap or new Task modification.",
+    "executor_cannot_self_publish_grant": true
+  },
+  "main_source_or_test_modified_by_candidate": false,
+  "final_main_push": false,
+  "formal_ci_pass": false,
+  "complete_ack": false,
+  "lock_released": false
+}
