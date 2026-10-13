@@ -334,5 +334,158 @@ class FinalizerArchitectureReviewStateTests(unittest.TestCase):
             self.assertEqual(first_head, self._git(root, "rev-parse", "HEAD"))
 
 
+class GovernanceResearchEvidenceChainTests(unittest.TestCase):
+    """Exercise immutable Git evidence, not a replay of Job4.5 science."""
+
+    def git(self, root, *args):
+        return subprocess.check_output(
+            ['git', '-C', str(root), *args], stderr=subprocess.PIPE
+        ).decode('utf8').strip()
+
+    def save(self, root, path, value):
+        target = root / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(json.dumps(value), encoding='utf8')
+
+    def commit(self, root):
+        self.git(root, 'add', '.')
+        self.git(root, '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid',
+                 'commit', '-qm', 'immutable terminal fixture')
+        return self.git(root, 'rev-parse', 'HEAD')
+
+    def fixture(self, root, *, hops=1, corrupt=None, corrupt_research=None, physical_drift=False):
+        self.git(root, 'init', '-q')
+        self.git(root, 'config', 'core.autocrlf', 'false')
+        research = 'JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008'
+        task = 'GOV-CURRENT'
+        def pointer(name, kind, base, input_blob):
+            return dict(task_id=name, status='COMPLETE', mainline_job='JOB4_5',
+                job_status='COMPLETE', base_commit=base, terminal_manifest=f'RESULTS/{name}.json',
+                current_task=dict(task_id=name, task_class=kind, status='COMPLETE',
+                    mainline_job='JOB4_5', intent_schema='EXECUTION_INTENT_V1',
+                    dispatch_base_commit=base, input_blob=input_blob))
+        rp = pointer(research, 'research', 'b'*40, 'a'*40)
+        rm = dict(task_id=research, status='COMPLETE', base_commit='b'*40,
+            authorized_input_blob='a'*40, job_complete=True, uses_2026_outcomes=False,
+            frozen_v62={'accepted_done':42}, scientific_execution_count=4)
+        if corrupt_research:
+            corrupt_research(rm)
+        self.save(root, 'CENTRAL/ACTIVE_JOB_CONTRACT.json', rp)
+        self.save(root, f'RESULTS/{research}.json', rm)
+        base = self.commit(root)
+        research_blob = self.git(root, 'rev-parse', f'{base}:RESULTS/{research}.json')
+        preservation = dict(accepted_science=42, replayed=0,
+            prior_terminal_git_blob=research_blob, historical_provenance='UNVERIFIED',
+            full_historical_reproducibility_certified=False)
+        for n in range(hops):
+            name = f'GOV-PRIOR-{n}'
+            gp = pointer(name, 'governance_repair', base, 'c'*40)
+            gm = dict(task_id=name, status='COMPLETE', base_commit=base,
+                authorized_input_blob='c'*40, job_complete=False, uses_2026_outcomes=False,
+                scientific_execution_count=0, research_execution_occurred=False,
+                job45_research_previously_complete=True,
+                frozen_v62_preservation=dict(preservation))
+            if corrupt:
+                corrupt(gp, gm)
+            self.save(root, 'CENTRAL/ACTIVE_JOB_CONTRACT.json', gp)
+            self.save(root, f'RESULTS/{name}.json', gm)
+            base = self.commit(root)
+        cp = pointer(task, 'governance_repair', base, 'd'*40)
+        cm = dict(task_id=task, status='COMPLETE', base_commit=base,
+            authorized_input_blob='d'*40, scientific_execution_count=0,
+            research_execution_occurred=False, job45_research_previously_complete=True,
+            frozen_v62_preservation=preservation)
+        self.save(root, 'CENTRAL/ACTIVE_JOB_CONTRACT.json', cp)
+        self.save(root, f'RESULTS/{task}.json', cm)
+        self.save(root, 'CENTRAL/MAINLINE_AUTHORIZATION.json', dict(mainline_job='JOB4_5',
+            active_task_id=None, job4_5_complete=True, job5_authorized=False, uses_2026_outcomes=False))
+        (root/'CENTRAL/CURRENT_STATUS.md').write_text(
+            f'Task: {task}\nTask Status: COMPLETE\nJob: JOB4_5\nJob Complete: true\n## Next Gate\nTOKEN\n',
+            encoding='utf8')
+        if physical_drift:
+            rm['scientific_execution_count'] = 0
+            self.save(root, f'RESULTS/{research}.json', rm)
+
+    def check(self, **kwargs):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.fixture(root, **kwargs)
+            return subprocess.run(['pwsh', '-NoProfile', '-File',
+                str(ROOT/'tools/validate_terminal_current_status.ps1'),
+                '-RepoPath', str(root), '-Token', 'TOKEN'],
+                capture_output=True, encoding='utf8', errors='replace')
+
+    def test_direct_research_evidence_still_passes(self):
+        result = self.check(hops=0)
+        self.assertEqual(0, result.returncode, result.stdout+result.stderr)
+
+    def test_completed_governance_predecessor_resolves_original_research(self):
+        result = self.check()
+        self.assertEqual(0, result.returncode, result.stdout+result.stderr)
+
+    def test_multiple_governance_predecessors_resolve_same_research_blob(self):
+        result = self.check(hops=2)
+        self.assertEqual(0, result.returncode, result.stdout+result.stderr)
+
+    def test_invalid_governance_chain_fails_closed(self):
+        cases = {
+            'task': lambda p,m: m.update(task_id='FOREIGN'),
+            'input': lambda p,m: m.update(authorized_input_blob='e'*40),
+            'base': lambda p,m: m.update(base_commit='f'*40),
+            'status': lambda p,m: p.update(status='BLOCKED'),
+            'new_science': lambda p,m: m.update(scientific_execution_count=1),
+            '2026': lambda p,m: m.update(uses_2026_outcomes=True),
+            'wrong_blob': lambda p,m: m['frozen_v62_preservation'].update(prior_terminal_git_blob='f'*40),
+            'certification': lambda p,m: m['frozen_v62_preservation'].update(full_historical_reproducibility_certified=True),
+        }
+        for label, corrupt in cases.items():
+            with self.subTest(label=label):
+                result = self.check(corrupt=corrupt)
+                self.assertNotEqual(0, result.returncode, result.stdout+result.stderr)
+
+    def test_changed_research_physical_bytes_fail_closed(self):
+        result = self.check(physical_drift=True)
+        self.assertNotEqual(0, result.returncode, result.stdout+result.stderr)
+
+    def test_missing_intermediate_input_binding_fails_closed(self):
+        def remove_input(pointer, manifest):
+            pointer['current_task'].pop('input_blob')
+            manifest.pop('authorized_input_blob')
+        result = self.check(corrupt=remove_input)
+        self.assertNotEqual(0, result.returncode, result.stdout+result.stderr)
+
+    def test_invalid_original_research_evidence_fails_closed(self):
+        cases = {
+            'science': lambda m: m.update(scientific_execution_count=0),
+            'acceptance': lambda m: m['frozen_v62'].update(accepted_done=41),
+            'job': lambda m: m.update(job_complete=False),
+            '2026': lambda m: m.update(uses_2026_outcomes=True),
+            'input': lambda m: m.update(authorized_input_blob='e'*40),
+        }
+        for label, corrupt in cases.items():
+            with self.subTest(label=label):
+                result = self.check(corrupt_research=corrupt)
+                self.assertNotEqual(0, result.returncode, result.stdout+result.stderr)
+
+    def test_shallow_checkout_fetches_only_exact_research_commit(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            source = Path(temporary)/'source'
+            source.mkdir()
+            self.fixture(source)
+            shallow = Path(temporary)/'shallow'
+            subprocess.run(['git', 'clone', '-q', '--depth=1', '--no-local',
+                            str(source), str(shallow)], check=True, capture_output=True)
+            for path in ['CENTRAL/ACTIVE_JOB_CONTRACT.json', 'CENTRAL/MAINLINE_AUTHORIZATION.json',
+                         'CENTRAL/CURRENT_STATUS.md', 'RESULTS/GOV-CURRENT.json']:
+                shutil.copy2(source/path, shallow/path)
+            original_head = self.git(shallow, 'rev-parse', 'HEAD')
+            result = subprocess.run(['pwsh', '-NoProfile', '-File',
+                str(ROOT/'tools/validate_terminal_current_status.ps1'),
+                '-RepoPath', str(shallow), '-Token', 'TOKEN'],
+                capture_output=True, encoding='utf8', errors='replace')
+            self.assertEqual(0, result.returncode, result.stdout+result.stderr)
+            self.assertEqual(original_head, self.git(shallow, 'rev-parse', 'HEAD'))
+
+
 if __name__ == "__main__":
     unittest.main()

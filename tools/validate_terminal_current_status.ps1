@@ -43,6 +43,48 @@ if (Test-Path -LiteralPath $pointerPath) {
                 $priorText = & git -C $RepoPath show "$($base):CENTRAL/ACTIVE_JOB_CONTRACT.json" 2>$null
                 if ($LASTEXITCODE -ne 0) { throw 'current status prior research authority unavailable' }
                 $prior = ($priorText -join "`n") | ConvertFrom-Json
+                # Governance completion preserves the original research evidence.
+                # Resolve only its immutable, task-bound base chain; a historical
+                # governance manifest does not claim a new science/Job completion.
+                function Read-ExactJob45Json([string]$Commit, [string]$Path) {
+                    if ($Commit -cnotmatch '^[a-f0-9]{40}$') { throw 'current status prior evidence commit mismatch' }
+                    & git -C $RepoPath cat-file -e "$Commit^{commit}" 2>$null
+                    if ($LASTEXITCODE -ne 0) {
+                        & git -C $RepoPath fetch --no-tags --depth=1 origin $Commit 2>$null | Out-Null
+                        if ($LASTEXITCODE -ne 0) { throw 'current status prior evidence commit unavailable' }
+                    }
+                    $text = & git -C $RepoPath show "$($Commit):$Path" 2>$null
+                    if ($LASTEXITCODE -ne 0) { throw 'current status prior evidence unavailable' }
+                    ($text -join "`n") | ConvertFrom-Json
+                }
+                $seen = [Collections.Generic.HashSet[string]]::new()
+                while ($prior.current_task.task_class -cin $governanceClasses) {
+                    if (-not $seen.Add($base)) { throw 'current status prior evidence cycle' }
+                    $governancePath = "RESULTS/$($prior.task_id).json"
+                    if ($prior.mainline_job -cne 'JOB4_5' -or $prior.job_status -cne 'COMPLETE' -or $prior.status -cne 'COMPLETE' -or
+                        $prior.task_id -ceq $pointer.task_id -or $prior.task_id -cnotmatch '^[A-Za-z0-9][A-Za-z0-9_.-]*$' -or
+                        $prior.current_task.task_id -cne $prior.task_id -or $prior.current_task.status -cne 'COMPLETE' -or
+                        $prior.current_task.input_blob -cnotmatch '^[a-f0-9]{40}$' -or
+                        $prior.current_task.mainline_job -cne 'JOB4_5' -or $prior.current_task.dispatch_base_commit -cne $prior.base_commit -or
+                        $prior.terminal_manifest -cne $governancePath) { throw 'current status prior governance authority mismatch' }
+                    $governance = Read-ExactJob45Json $base $governancePath
+                    if ($governance.task_id -cne $prior.task_id -or $governance.status -cne 'COMPLETE' -or
+                        $governance.authorized_input_blob -cne $prior.current_task.input_blob -or $governance.base_commit -cne $prior.base_commit -or
+                        $governance.uses_2026_outcomes -isnot [bool] -or $governance.uses_2026_outcomes -ne $false -or
+                        ($governance.scientific_execution_count -isnot [int] -and $governance.scientific_execution_count -isnot [long]) -or
+                        $governance.scientific_execution_count -ne 0 -or $governance.research_execution_occurred -isnot [bool] -or
+                        $governance.research_execution_occurred -ne $false -or $governance.job45_research_previously_complete -isnot [bool] -or
+                        $governance.job45_research_previously_complete -ne $true -or
+                        $governance.frozen_v62_preservation.accepted_science -ne 42 -or $governance.frozen_v62_preservation.replayed -ne 0 -or
+                        $governance.frozen_v62_preservation.prior_terminal_git_blob -cne $manifest.frozen_v62_preservation.prior_terminal_git_blob -or
+                        $governance.frozen_v62_preservation.historical_provenance -cne 'UNVERIFIED' -or
+                        $governance.frozen_v62_preservation.full_historical_reproducibility_certified -isnot [bool] -or
+                        $governance.frozen_v62_preservation.full_historical_reproducibility_certified -ne $false) {
+                        throw 'current status prior governance preservation evidence mismatch'
+                    }
+                    $base = $governance.base_commit
+                    $prior = Read-ExactJob45Json $base 'CENTRAL/ACTIVE_JOB_CONTRACT.json'
+                }
                 $priorPath = "RESULTS/$($prior.task_id).json"
                 if ($prior.mainline_job -cne 'JOB4_5' -or $prior.job_status -cne 'COMPLETE' -or $prior.status -cne 'COMPLETE' -or
                     $prior.task_id -ceq $pointer.task_id -or $prior.task_id -cnotmatch '^[A-Za-z0-9][A-Za-z0-9_.-]*$' -or
