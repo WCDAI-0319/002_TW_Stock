@@ -1,7 +1,7 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: executor resumed and continues in the current control flow
-executor_checkpoint: 10f09d3c05940cbac5b48834a3015db5838de3ca
+executor_status: INTERRUPTED
+executor_note: COORDINATOR_TEST_DIAGNOSTIC_COMPATIBILITY_GRANT_REQUIRED: governance_full_regressions ran262 with1 failure and2 skipped; test_job2_autonomy_contract expects old research-authority error but validator correctly rejects invalid governance evidence with governance-authority error. One-line test-only draft12 PASS published05cbd452; original two-file grant consumed3a285661 and exact source pins preserved. Original task/input/base/lock/executor and seven staged artifacts retained; no final-main CI PASS or COMPLETE ACK. Existing Coordinator issuer unavailable; no self-issued grant or validation bypass.
+executor_checkpoint: b2336f816213f61a94ee8a11666e467f92052e23
 task_id: GOV-LEAN-GITHUB-TOKEN-JEV-20261012
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
