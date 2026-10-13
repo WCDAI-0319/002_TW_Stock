@@ -83,7 +83,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 9,
+  "version": 10,
   "amendments": [
     {
       "version": 2,
@@ -176,6 +176,16 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "TERMINAL"
+    },
+    {
+      "version": 10,
+      "parent_plan_sha256": "3d7ad12eb868012027cf2a0d841cc23d3b04491710585780160d44ed90860186",
+      "kind": "LOCAL_RETRY",
+      "reason": "Existing finalizer exposed missing report manifest pointer and focused native review bindings for three already authorized repair sources. Reuse unchanged semantic PASS reviews; refresh only the report pointer and exact terminal coverage on the same original unit/lock, without code, tests or authority changes.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "REVIEW"
     }
   ],
   "units": [
@@ -8189,5 +8199,5 @@
       "TERMINAL"
     ]
   ],
-  "plan_sha256": "3d7ad12eb868012027cf2a0d841cc23d3b04491710585780160d44ed90860186"
+  "plan_sha256": "18a88198a2cd102cdf5e2cb89ad7307f481e0e9a9bd4cf6b570526bc3180d47b"
 }
