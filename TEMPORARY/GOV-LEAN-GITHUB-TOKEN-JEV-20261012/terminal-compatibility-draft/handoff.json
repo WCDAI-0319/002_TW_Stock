@@ -1,0 +1,209 @@
+{
+  "status": "WAITING_FOR_COORDINATOR_PUBLICATION",
+  "is_authority": false,
+  "canonical_source_modified": false,
+  "main_commit_created": false,
+  "main_pushed": false,
+  "task_id": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
+  "main_sha": "10f09d3c05940cbac5b48834a3015db5838de3ca",
+  "dispatch_sha": "342ed31ecca41e6a933589f8e83ae3d051a7a5e3",
+  "input_blob": "4834acecc55191b31969a8bf93bf4a425548e81b",
+  "original_lock_commit": "6f14acf725601ae47b092dad6ebef0e67b02d78a",
+  "formal_state": "RUNNING/INTERRUPTED",
+  "sole_executor": "01a12e71-e966-7071-8736-c33ea5c6da38",
+  "runtime": "gpt-6.1-sol/xhigh/LEVEL_4 PASS",
+  "protected_staged_artifacts": {
+    ".github/workflows/governance.yml": {
+      "index_git_blob": "a910ddca652709c52452c0a478321f793efbf513",
+      "physical_git_blob": "a910ddca652709c52452c0a478321f793efbf513"
+    },
+    "CENTRAL/ACTIVE_JOB_CONTRACT.json": {
+      "index_git_blob": "fabe7a79aa3dbb285108c37bbc0c30228a7e4b2a",
+      "physical_git_blob": "fabe7a79aa3dbb285108c37bbc0c30228a7e4b2a"
+    },
+    "CENTRAL/CURRENT_STATUS.md": {
+      "index_git_blob": "3ad215c8216b3ddc1cff6dd67b163e758d9c1f3d",
+      "physical_git_blob": "3ad215c8216b3ddc1cff6dd67b163e758d9c1f3d"
+    },
+    "CENTRAL/MAINLINE_AUTHORIZATION.json": {
+      "index_git_blob": "7b86de90c3263576eb329610bac4c5f4506c736d",
+      "physical_git_blob": "7b86de90c3263576eb329610bac4c5f4506c736d"
+    },
+    "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.json": {
+      "index_git_blob": "dab368ecf645e36b2f114b89cf85a0dcd98e2cb7",
+      "physical_git_blob": "dab368ecf645e36b2f114b89cf85a0dcd98e2cb7"
+    },
+    "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.md": {
+      "index_git_blob": "50b29b5cc6f56a53e7243b3d409460c8e4cced18",
+      "physical_git_blob": "50b29b5cc6f56a53e7243b3d409460c8e4cced18"
+    },
+    "tests/test_governance_ci_efficiency.py": {
+      "index_git_blob": "1594f53e08b4cba2536bd822114f3fd2b6dcf84c",
+      "physical_git_blob": "1594f53e08b4cba2536bd822114f3fd2b6dcf84c"
+    }
+  },
+  "patch": {
+    "path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\.runtime\\codex\\terminal-compatibility-draft\\terminal-compatibility.patch",
+    "sha256": "b26841dc78a17a4b5c26d239c5f019e8ee4f451057d0fd979773a2aa3fbded2c",
+    "source_paths": [
+      "tools/validate_terminal_current_status.ps1",
+      "tests/test_terminal_workflow_reliability.py"
+    ],
+    "original_pins": {
+      "tools/validate_terminal_current_status.ps1": {
+        "git_blob": "084e7fb3218866ea164dc1816b1e717174ecd83c",
+        "sha256_git_bytes": "6688e42e3bd2eaebf6ae325ec5072d1103c384126643ef1de1e9fa5950a26e40"
+      },
+      "tests/test_terminal_workflow_reliability.py": {
+        "git_blob": "498973045921bf2daa950f9a5488947fdefd8fd2",
+        "sha256_git_bytes": "b5e83fffef1ab0188ff3836d2ff972c40fdc82722e2ad88bd7fa656c26eef9de"
+      }
+    },
+    "proposed_identities": {
+      "tools/validate_terminal_current_status.ps1": {
+        "git_blob": "596c6b7040140f7568bf03d163bf944f0da8dc0e",
+        "sha256_utf8_lf": "1f6578c07071da0bea75ab4684c370201cb0be0bd8350730cc7d4ca2da87c3f6"
+      },
+      "tests/test_terminal_workflow_reliability.py": {
+        "git_blob": "d9fe9504c3b220dee48930845bad20cc056ead14",
+        "sha256_utf8_lf": "64bff847c2cb75a972591397519901da1b8c7beabe7a662006728d8bca5b90a0"
+      }
+    },
+    "applied": false
+  },
+  "new_draft_tests": {
+    "red": {
+      "tests": 2,
+      "failures": 2,
+      "cause": "prior research authority mismatch"
+    },
+    "green": {
+      "test_methods": 7,
+      "scenarios": 18,
+      "failures": 0,
+      "existing_pass_checks_rerun": 0
+    },
+    "actual_job45_evidence_copy_validator": "PASS",
+    "formal_ci": false
+  },
+  "science_chain": {
+    "governance_commit": "10f09d3c05940cbac5b48834a3015db5838de3ca",
+    "governance_base": "9a10f1e656e267e2c6e6bcd8cb05149bf272d9aa",
+    "research_path": "RESULTS/JOB4_5-V62-HELD-ROBUSTNESS-COMPLETION-20261008.json",
+    "research_git_blob": "270e4b13d1280c800c09812620d0036fd75cc655",
+    "accepted_science": 42,
+    "science_replayed": 0,
+    "historical_provenance": "UNVERIFIED",
+    "full_historical_reproducibility_certified": false,
+    "paused_outputs_accepted": false
+  },
+  "result_metadata_proposal": {
+    "path": "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.json",
+    "required_additions": [
+      "job45_research_previously_complete",
+      "frozen_v62_preservation"
+    ],
+    "authority": "Existing ordinary result scope; exact published plan/receipts still bind subsequent packaging",
+    "values_source": "10f09d3c05940cbac5b48834a3015db5838de3ca:RESULTS/GOV-WORKFLOW-V3-CONTINUOUS-20261011.json"
+  },
+  "coordinator_publication": {
+    "path": "DATA/Download/GOV-LEAN-GITHUB-TOKEN-JEV-20261012/terminal-current-status-compatibility-authorization.json",
+    "expected_single_parent": "342ed31ecca41e6a933589f8e83ae3d051a7a5e3",
+    "changed_dispatch_paths": [
+      "DATA/Download/GOV-LEAN-GITHUB-TOKEN-JEV-20261012/terminal-current-status-compatibility-authorization.json",
+      "CENTRAL/CODEX_JOB_STATE.md"
+    ],
+    "immutable_input": true,
+    "preserve_original_plan_version": 5,
+    "preserve_original_lock": true,
+    "state_fields_to_add": {
+      "bounded_repair_grant": "DATA/Download/GOV-LEAN-GITHUB-TOKEN-JEV-20261012/terminal-current-status-compatibility-authorization.json",
+      "bounded_repair_grant_blob": "ACTUAL_PUBLISHED_GRANT_BLOB",
+      "bounded_repair_original_authorization_blob": "ACTUAL_PUBLISHED_GRANT_BLOB",
+      "bounded_repair_authorization_id": "GOVLEAN_TERMINAL_RESEARCH_CHAIN_20261013",
+      "bounded_repair_grant_consumed": "false"
+    },
+    "grant_proposal": {
+      "schema_version": 1,
+      "kind": "USER_EXPLICIT_SAME_LOCK_BOUNDED_REPAIR",
+      "authorization_id": "GOVLEAN_TERMINAL_RESEARCH_CHAIN_20261013",
+      "task_id": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
+      "current_input_blob": "4834acecc55191b31969a8bf93bf4a425548e81b",
+      "running_main_base": "10f09d3c05940cbac5b48834a3015db5838de3ca",
+      "executor_thread_id": "01a12e71-e966-7071-8736-c33ea5c6da38",
+      "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+      "target_repo": "WCDAI-0319/002_TW_Stock",
+      "original_lock_commit": "6f14acf725601ae47b092dad6ebef0e67b02d78a",
+      "preserve_status": "RUNNING",
+      "preserve_task_id": true,
+      "preserve_job": "JOB4_5",
+      "preserve_research_intent": true,
+      "observed_main_head": "10f09d3c05940cbac5b48834a3015db5838de3ca",
+      "user_authority": {
+        "source": "DIRECT_USER_MESSAGE",
+        "original_user_message": "接續現有治理任務，目標一次完成合法結案。\n\n1. 保留原 Task / Input / Base / Executor / RUNNING Lock，不重新派工、不重跑已 PASS 項目。\n2. 修復 Terminal Finalizer 對前一任務必須為 research 的錯誤假設。改以原始 Job4.5 科學結案證據驗證，不放寬證據或 CI 要求。\n3. 僅修正必要的 Finalizer／Validator 與測試；若超出原任務授權，走既有精確授權承接，不自行擴權。\n4. 完成現有治理任務剩餘驗收，重用有效測試證據，執行必要的最終測試。\n5. 推送 main，取得 exact-SHA CI PASS、matching COMPLETE ACK，合法退休執行計畫並釋放原鎖。\n6. 回報治理成果、未完成項目、實際修改檔案及 Commit SHA。\n\n禁止啟動 Job5、修改研究模型、重跑 V62 或解封 2026。不得因非阻擋性治理改善再新增任務。",
+        "original_user_message_sha256": "8e2ab9d20e6530abacd9bb8dc455dbc96e3bc41add358a841b70731bf8907352",
+        "approved_paths": [
+          "tools/validate_terminal_current_status.ps1",
+          "tests/test_terminal_workflow_reliability.py"
+        ]
+      },
+      "expected_path_identities": {
+        "tools/validate_terminal_current_status.ps1": {
+          "git_blob": "084e7fb3218866ea164dc1816b1e717174ecd83c",
+          "sha256_git_bytes": "6688e42e3bd2eaebf6ae325ec5072d1103c384126643ef1de1e9fa5950a26e40"
+        },
+        "tests/test_terminal_workflow_reliability.py": {
+          "git_blob": "498973045921bf2daa950f9a5488947fdefd8fd2",
+          "sha256_git_bytes": "b5e83fffef1ab0188ff3836d2ff972c40fdc82722e2ad88bd7fa656c26eef9de"
+        }
+      },
+      "one_time_bounded_repair": {
+        "authorized": true,
+        "max_consumptions": 1,
+        "allowed_main_paths": [
+          "tools/validate_terminal_current_status.ps1",
+          "tests/test_terminal_workflow_reliability.py"
+        ]
+      },
+      "consumption": {
+        "count": 0
+      }
+    }
+  },
+  "existing_acceptance_entry": "tools/execution_planner.py:_bounded_repair_scope first-repair branch",
+  "consumption_requirements": {
+    "only_after_actual_coordinator_publication": true,
+    "original_executor_continue_same_lock_without_preflight": true,
+    "source_checkpoint_single_parent": "10f09d3c05940cbac5b48834a3015db5838de3ca",
+    "changed_main_paths": [
+      "tools/validate_terminal_current_status.ps1",
+      "tests/test_terminal_workflow_reliability.py"
+    ],
+    "preserve_all_seven_staged_artifacts": true,
+    "control_receipt_single_parent": "Exact ACTIVE dispatch head following grant publication",
+    "control_changed_paths": [
+      "DATA/Download/GOV-LEAN-GITHUB-TOKEN-JEV-20261012/terminal-current-status-compatibility-authorization.json",
+      "CENTRAL/CODEX_JOB_STATE.md"
+    ],
+    "count": 1,
+    "unchanged_grant_except_consumption": true,
+    "required_record": [
+      "original_authorization_blob",
+      "main_checkpoint",
+      "expected_dispatch_head",
+      "changed_main_paths",
+      "source_before_git_blobs",
+      "source_after_git_blobs"
+    ],
+    "existing_validator_must_verify_real_published_objects_before_terminal": true
+  },
+  "remaining_acceptance": [
+    "Actual grant publication/consumption validation",
+    "Apply two source changes; scoped source-bound invalidations and independent review",
+    "Ordinary truthful result fields; update and freeze affected terminal receipts without replaying unchanged checks",
+    "Existing finalize_dispatch.ps1; exact pushed-main CI success; matching COMPLETE ACK; retire transport/lock"
+  ],
+  "formal_completion": false,
+  "lock_released": false
+}
