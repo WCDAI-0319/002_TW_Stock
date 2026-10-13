@@ -83,7 +83,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 12,
+  "version": 13,
   "amendments": [
     {
       "version": 2,
@@ -206,6 +206,18 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "TERMINAL"
+    },
+    {
+      "version": 13,
+      "parent_plan_sha256": "d517320d7eda149fb615b743a39c3b9d97cdd59fca4853c1166f477a0a6b5832",
+      "kind": "SELECTIVE_INVALIDATION",
+      "reason": "Actual final Main CI38404697604 rejected the stale report_proposal pin after the one-line required manifest pointer. Update only this existing proposal to the already reviewed exact current report; unchanged workflow/test source PASS reused. Existing REVIEW consumed the full result, so refresh its dependent metadata coverage; no code/check/authority change.",
+      "invalidated": [
+        "REVIEW"
+      ],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "WORKFLOW"
     }
   ],
   "units": [
@@ -2159,13 +2171,13 @@
             "review_local_repair": "Added direct missing-lock fetch failure case with present input; no production change",
             "report_proposal": {
               "path": "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.md",
-              "text": "# Lean GitHub / Token / Jev terminal evidence\n\nTask: GOV-LEAN-GITHUB-TOKEN-JEV-20261012\nStatus: COMPLETE\nterminal_status_sync_token: GOVLEAN1012\n\nThis is the local terminal evidence package. Official completion requires the existing finalizer's exact pushed-main green governance CI, matching ACK and transport retirement. None is inferred from this document.\n\nThe 100 most recent governance runs sampled from 2026-10-03T17:32:21Z to 2026-10-12T06:39:19Z were all main pushes:43 success and57 failure. No push/PR duplicate SHA was observed. Five completed checks jobs took467 observed seconds in total; billed minutes are unavailable. Actions usage returned404 and main protection/rules returned403. Inaccessible rules are not evidence that required checks are absent.\n\nThe only workflow behavior change probes the exact original RUNNING lock commit locally before fetching it again. If the input-recovery fetch already supplied that commit, one duplicate fetch is avoided. Missing lock objects still fetch the exact pin and failed fetch still exits nonzero. Push/PR triggers, checks job, Windows runner and every exact input/plan/base/source/terminal check are preserved. Trigger filtering was rejected for lack of sample evidence. The prior failed recovery run38213583368 took83 job seconds; its input fetch step took3 seconds and failed recovery step50 seconds. These are observed elapsed times, not billing or demonstrated savings.\n\nFive focused real-workflow PowerShell fixture tests pass, including direct missing-lock fetch failure with an already present input. Two expected red tests reproduced the duplicate fetch before the change. Selected mandatory regression results and source-bound completion receipts are in the single machine manifest. A skipped, failed or unavailable result cannot certify PASS.\n\nJev: CREDENTIALS_UNAVAILABLE. TYPESAFE_API_KEY and JEV_API_KEY were absent from Process, User and Machine environments. HTTP attempts0; no live typed-service success, credential value, paid enrollment or purchase is claimed.\n\nToken/context: exact task pointers and unchanged source receipts were reused, along with the existing reviewer handle after its coverage finding. Native host token counts are retained as a snapshot in the machine manifest. No matched before/after token benchmark or token/runner-minute savings percentage is available.\n\nThe native sole writer is01a12e71-e966-7071-8736-c33ea5c6da38, gpt-6.1-sol/xhigh. Two native gpt-6-luna/medium children performed read-only independent diagnostics; a reused native gpt-6.1-sol/xhigh child supplied the material path review. No child wrote Main. Original base10f09d3c05940cbac5b48834a3015db5838de3ca and lock6f14acf725601ae47b092dad6ebef0e67b02d78a remain exact. Ordinary reachable Git rollback is sufficient; no evidence deletion or history rewrite occurred.\n\nPlanner095e5bf7775ba94cbadc42b251deb4e39eaf4daf and tests48ff99fbe027ebcfea8613c6699d7e24ec210736 remain unchanged. Job4.5 scientific/model/PIT/source evidence, 2026 sealing, Governance V3 history, prior administrative CANCELLED and failed CI are preserved. Job5/6, Freeze, production, new paid access and another governance task remain outside this authority.\n\nMachine result: RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.json. The frozen published plan becomes this terminal manifest's sole plan owner after ACK retires transport; exact Git objects retain history. No new Bootstrap, admission or state-machine repair was developed.\n\nWorkflow syntax reference: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax\n",
+              "text": "# Lean GitHub / Token / Jev terminal evidence\n\nTask: GOV-LEAN-GITHUB-TOKEN-JEV-20261012\nStatus: COMPLETE\nterminal_status_sync_token: GOVLEAN1012\njev_checkpoint_manifest: RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.json\n\nThis is the local terminal evidence package. Official completion requires the existing finalizer's exact pushed-main green governance CI, matching ACK and transport retirement. None is inferred from this document.\n\nThe 100 most recent governance runs sampled from 2026-10-03T17:32:21Z to 2026-10-12T06:39:19Z were all main pushes:43 success and57 failure. No push/PR duplicate SHA was observed. Five completed checks jobs took467 observed seconds in total; billed minutes are unavailable. Actions usage returned404 and main protection/rules returned403. Inaccessible rules are not evidence that required checks are absent.\n\nThe only workflow behavior change probes the exact original RUNNING lock commit locally before fetching it again. If the input-recovery fetch already supplied that commit, one duplicate fetch is avoided. Missing lock objects still fetch the exact pin and failed fetch still exits nonzero. Push/PR triggers, checks job, Windows runner and every exact input/plan/base/source/terminal check are preserved. Trigger filtering was rejected for lack of sample evidence. The prior failed recovery run38213583368 took83 job seconds; its input fetch step took3 seconds and failed recovery step50 seconds. These are observed elapsed times, not billing or demonstrated savings.\n\nFive focused real-workflow PowerShell fixture tests pass, including direct missing-lock fetch failure with an already present input. Two expected red tests reproduced the duplicate fetch before the change. Selected mandatory regression results and source-bound completion receipts are in the single machine manifest. A skipped, failed or unavailable result cannot certify PASS.\n\nJev: CREDENTIALS_UNAVAILABLE. TYPESAFE_API_KEY and JEV_API_KEY were absent from Process, User and Machine environments. HTTP attempts0; no live typed-service success, credential value, paid enrollment or purchase is claimed.\n\nToken/context: exact task pointers and unchanged source receipts were reused, along with the existing reviewer handle after its coverage finding. Native host token counts are retained as a snapshot in the machine manifest. No matched before/after token benchmark or token/runner-minute savings percentage is available.\n\nThe native sole writer is01a12e71-e966-7071-8736-c33ea5c6da38, gpt-6.1-sol/xhigh. Two native gpt-6-luna/medium children performed read-only independent diagnostics; a reused native gpt-6.1-sol/xhigh child supplied the material path review. No child wrote Main. Original base10f09d3c05940cbac5b48834a3015db5838de3ca and lock6f14acf725601ae47b092dad6ebef0e67b02d78a remain exact. Ordinary reachable Git rollback is sufficient; no evidence deletion or history rewrite occurred.\n\nPlanner095e5bf7775ba94cbadc42b251deb4e39eaf4daf and tests48ff99fbe027ebcfea8613c6699d7e24ec210736 remain unchanged. Job4.5 scientific/model/PIT/source evidence, 2026 sealing, Governance V3 history, prior administrative CANCELLED and failed CI are preserved. Job5/6, Freeze, production, new paid access and another governance task remain outside this authority.\n\nMachine result: RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.json. The frozen published plan becomes this terminal manifest's sole plan owner after ACK retires transport; exact Git objects retain history. No new Bootstrap, admission or state-machine repair was developed.\n\nWorkflow syntax reference: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax\n",
               "hash_mode": "UTF8_LF",
-              "sha256": "a0479601139ae5e0ef4e45eea8ec55d41ade13867d3ee047eaae95b8e9ac7a2c"
+              "sha256": "cadaef33266e64751da1fe4c7dd723bb027ae249833f5387cd88f29bba6886ec"
             }
           }
         },
-        "output_fingerprint": "d0720470c9ee1fd113b95a4d68a7f7ea9d638d9b22ed994d2d33ef80b6895e54",
+        "output_fingerprint": "2d4e23ad71a6ae4ac5f229bb092edc3a44fbd3b4131cbf75b3be5108bd6ea34a",
         "consumed_inputs": {
           "actions": "953f7a07a41abec201d2151903c40a7dc26a8ddc9361a90ee62daf6ada8366a8"
         },
@@ -2175,7 +2187,7 @@
           "tests/test_governance_ci_efficiency.py"
         ],
         "skill": null,
-        "plan_version": 5,
+        "plan_version": 13,
         "material_effects": {
           ".github/workflows/governance.yml": "1813dd7ce7b1b80020e016b8cae5ad21f2920f35ab41c2852efa7307928fdd07",
           "tests/test_governance_ci_efficiency.py": "ace51ecf32cedb26f403a772310bd7e0abd418e9f32dc47856f1ab7ba534e67c"
@@ -2201,7 +2213,7 @@
         }
       },
       "REVIEW": {
-        "state": "DONE",
+        "state": "INVALIDATED",
         "outputs": {
           "result": {
             "status": "PASS",
@@ -2263,7 +2275,7 @@
         }
       },
       "TERMINAL": {
-        "state": "DONE",
+        "state": "WAIT_INPUT",
         "outputs": {
           "result": {
             "local_package": "COMPLETE",
@@ -2461,6 +2473,14 @@
           "actions": "953f7a07a41abec201d2151903c40a7dc26a8ddc9361a90ee62daf6ada8366a8",
           "jev": "daa0ef450709089134987cc0f3768d663f6b7f151926f302e4cf38f341b4a434",
           "review": "9cc2e8bb5964507e0a9e41ebc40ab89669e396c338d4e07b8016931c58d4e985"
+        }
+      },
+      {
+        "unit_id": "WORKFLOW",
+        "plan_version": 13,
+        "output_fingerprint": "2d4e23ad71a6ae4ac5f229bb092edc3a44fbd3b4131cbf75b3be5108bd6ea34a",
+        "consumed_inputs": {
+          "actions": "953f7a07a41abec201d2151903c40a7dc26a8ddc9361a90ee62daf6ada8366a8"
         }
       }
     ],
@@ -8261,5 +8281,5 @@
       "TERMINAL"
     ]
   ],
-  "plan_sha256": "d517320d7eda149fb615b743a39c3b9d97cdd59fca4853c1166f477a0a6b5832"
+  "plan_sha256": "26e021077ca350af23ba665c884022207f7f0ca8b23dea72100009d9b30e159c"
 }
