@@ -83,7 +83,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 5,
+  "version": 6,
   "amendments": [
     {
       "version": 2,
@@ -134,6 +134,16 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "WORKFLOW"
+    },
+    {
+      "version": 6,
+      "parent_plan_sha256": "73080eed09aaa7a9ae5077c657dec99edfecc141130ccf7a317cc15989a93dcc",
+      "kind": "SELECTIVE_INVALIDATION",
+      "reason": "Coordinator grant 26bc11d543366ab93042ce2499cba10139889bc1 consumed once at 3a285661028a328a9ca94ddf5e2d9f255aa625af; terminal material packaging changed by exact original Job4.5 preservation, grant proof and two-file compatibility audit. Selectively refresh TERMINAL material identities; no dependent unit or any of the five unchanged check predicates is invalidated.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "TERMINAL"
     }
   ],
   "units": [
@@ -2209,19 +2219,19 @@
           "CENTRAL/MAINLINE_AUTHORIZATION.json"
         ],
         "skill": null,
-        "plan_version": 5,
+        "plan_version": 6,
         "material_effects": {
-          "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.json": "77762b8f9fe6c33f9d906e159ecadd2c8e4157a82e883c8c90a8aa27bad9f63d",
+          "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.json": "99c03f7a3b05c111bf2cc9db5e0706f3a64a0e1952c5d6fbfbc88ac12fa27810",
           "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.md": "43fc9cd55e9d3692411ac734ee39954e658c278b1b6c9080529d31fd0ac2ade8",
           "CENTRAL/CURRENT_STATUS.md": "1f85da5443006fff3040892fbbc5b42caddf6c990f7e20d3c906702dcdfb4843",
-          "CENTRAL/ACTIVE_JOB_CONTRACT.json": "f8d3306e7bfdf81e756b0cb65dca2768530f141055e92145be1d936f072d9f11",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json": "b4dee88dd8d506c666a319ccd97af2a854f856dd66d3367f61f6f375aba3ab5f",
           "CENTRAL/MAINLINE_AUTHORIZATION.json": "3e85b914792f230dd6974ceb2cd9698fd1538943bf1b8ce5a2e3baef5885110e"
         },
         "material_text_identities": {
           "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.json": {
             "hash_mode": "TASK_MANIFEST_V1",
             "task_id": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
-            "sha256": "cdbcdc0a81d449df0569fe4259159317ecc1adb26a1cd4ca84e8bbd68b517244"
+            "sha256": "28831317f4ac37fd51676b39ab0d88b42f1107deef0e9e0c1ccbdb64d667755b"
           },
           "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.md": {
             "hash_mode": "UTF8_LF",
@@ -2234,7 +2244,7 @@
           "CENTRAL/ACTIVE_JOB_CONTRACT.json": {
             "hash_mode": "TASK_POINTER_V1",
             "task_id": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
-            "sha256": "5897f2fc19b72c4ff4bbdeb1f86805f3c61ce111efc21cea07622a03d67dfda0"
+            "sha256": "9176f6f5e10e2e6eb3e682e2dd447065aa55b7b00f14ff56113e331bee000637"
           },
           "CENTRAL/MAINLINE_AUTHORIZATION.json": {
             "hash_mode": "UTF8_LF",
@@ -2312,6 +2322,16 @@
       {
         "unit_id": "TERMINAL",
         "plan_version": 5,
+        "output_fingerprint": "63ddda1c44a834fa0860cf5316b9126f31f5883bf3e1001174a5f6e43e609d26",
+        "consumed_inputs": {
+          "actions": "953f7a07a41abec201d2151903c40a7dc26a8ddc9361a90ee62daf6ada8366a8",
+          "jev": "daa0ef450709089134987cc0f3768d663f6b7f151926f302e4cf38f341b4a434",
+          "review": "e950ad6f27dc9aa6e0d998ec840315e721db67ea4d8714926e6cb5a86949cf31"
+        }
+      },
+      {
+        "unit_id": "TERMINAL",
+        "plan_version": 6,
         "output_fingerprint": "63ddda1c44a834fa0860cf5316b9126f31f5883bf3e1001174a5f6e43e609d26",
         "consumed_inputs": {
           "actions": "953f7a07a41abec201d2151903c40a7dc26a8ddc9361a90ee62daf6ada8366a8",
@@ -6703,5 +6723,5 @@
       "TERMINAL"
     ]
   ],
-  "plan_sha256": "73080eed09aaa7a9ae5077c657dec99edfecc141130ccf7a317cc15989a93dcc"
+  "plan_sha256": "1e6318d8492030726b378d12347bf0cadbe452f1a3b584e62783a37892f95868"
 }
