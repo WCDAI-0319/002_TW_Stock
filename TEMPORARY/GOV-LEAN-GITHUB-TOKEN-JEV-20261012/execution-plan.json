@@ -83,7 +83,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 11,
+  "version": 12,
   "amendments": [
     {
       "version": 2,
@@ -192,6 +192,16 @@
       "parent_plan_sha256": "18a88198a2cd102cdf5e2cb89ad7307f481e0e9a9bd4cf6b570526bc3180d47b",
       "kind": "LOCAL_RETRY",
       "reason": "Package the actual refreshed native REVIEW result and missing report manifest pointer; reuse all five valid selected PASS receipts on the same original lock.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "TERMINAL"
+    },
+    {
+      "version": 12,
+      "parent_plan_sha256": "07594b5e2453d9d04ab0dd2f0c5682acf2f1b242d574d22b891961832eda9164",
+      "kind": "SELECTIVE_INVALIDATION",
+      "reason": "Existing native handoff requires task_changed_paths; bind exactly the ten observed original-task and consumed repair paths, without source/check/authority changes. Same original TERMINAL unit; all valid PASS receipts retained.",
       "invalidated": [],
       "invalidated_checks": [],
       "added": [],
@@ -2283,19 +2293,19 @@
           "CENTRAL/MAINLINE_AUTHORIZATION.json"
         ],
         "skill": null,
-        "plan_version": 11,
+        "plan_version": 12,
         "material_effects": {
-          "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.json": "79d4b24dbff8bb45e1878ca2cbc6a0c97be8839cb204244a6181a28a5aaac7a0",
+          "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.json": "85d808666a1da20581f657859f0afd741bc4f76e8469ea1c5e926c6a714c6f78",
           "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.md": "3c2da9575ace1478c7dedad95ea93307fd384c55a63d0fc250be36c7e2b1ec2e",
           "CENTRAL/CURRENT_STATUS.md": "1f85da5443006fff3040892fbbc5b42caddf6c990f7e20d3c906702dcdfb4843",
-          "CENTRAL/ACTIVE_JOB_CONTRACT.json": "c128557cc054565e06661af7ae64b334e582d6e0cf8cc5f1c3eae790e283be3c",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json": "fe67df1cda135d1d62d19c78e55221ab011ae15f208da2c90ab6985b9ee9c4f5",
           "CENTRAL/MAINLINE_AUTHORIZATION.json": "3e85b914792f230dd6974ceb2cd9698fd1538943bf1b8ce5a2e3baef5885110e"
         },
         "material_text_identities": {
           "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.json": {
             "hash_mode": "TASK_MANIFEST_V1",
             "task_id": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
-            "sha256": "2d8ded53c05af02bcb1c11b031ed1c5095ac2cd3aa1544c22ed4d37d4be569e7"
+            "sha256": "bdfe7e6a55ce5ce200bd8f2cc7256c1396c7dde1047833d2223c78e6325f9c02"
           },
           "RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.md": {
             "hash_mode": "UTF8_LF",
@@ -2308,7 +2318,7 @@
           "CENTRAL/ACTIVE_JOB_CONTRACT.json": {
             "hash_mode": "TASK_POINTER_V1",
             "task_id": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
-            "sha256": "0a392508db45887d466ffbb931f5b3f7aac18ced5fc6e6847445b1ff050b7410"
+            "sha256": "3ced1383de35957516c99ae0f2938ca1818fbf3336437f44d75b53b035af2eff"
           },
           "CENTRAL/MAINLINE_AUTHORIZATION.json": {
             "hash_mode": "UTF8_LF",
@@ -2436,6 +2446,16 @@
       {
         "unit_id": "TERMINAL",
         "plan_version": 11,
+        "output_fingerprint": "63ddda1c44a834fa0860cf5316b9126f31f5883bf3e1001174a5f6e43e609d26",
+        "consumed_inputs": {
+          "actions": "953f7a07a41abec201d2151903c40a7dc26a8ddc9361a90ee62daf6ada8366a8",
+          "jev": "daa0ef450709089134987cc0f3768d663f6b7f151926f302e4cf38f341b4a434",
+          "review": "9cc2e8bb5964507e0a9e41ebc40ab89669e396c338d4e07b8016931c58d4e985"
+        }
+      },
+      {
+        "unit_id": "TERMINAL",
+        "plan_version": 12,
         "output_fingerprint": "63ddda1c44a834fa0860cf5316b9126f31f5883bf3e1001174a5f6e43e609d26",
         "consumed_inputs": {
           "actions": "953f7a07a41abec201d2151903c40a7dc26a8ddc9361a90ee62daf6ada8366a8",
@@ -8241,5 +8261,5 @@
       "TERMINAL"
     ]
   ],
-  "plan_sha256": "07594b5e2453d9d04ab0dd2f0c5682acf2f1b242d574d22b891961832eda9164"
+  "plan_sha256": "d517320d7eda149fb615b743a39c3b9d97cdd59fca4853c1166f477a0a6b5832"
 }
