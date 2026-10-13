@@ -43,8 +43,11 @@ jobs:
           if ($taskPointer.current_task.intent_schema -eq 'EXECUTION_INTENT_V1') {
             $lockCommit = $taskPointer.current_task.dispatch_lock_commit
             if (-not $lockCommit) { throw 'Exact original RUNNING lock missing' }
-            git fetch --no-tags --depth=1 origin $lockCommit
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            git cat-file -e "$lockCommit^{commit}" 2>$null
+            if ($LASTEXITCODE -ne 0) {
+              git fetch --no-tags --depth=1 origin $lockCommit
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            }
             $rebindCommit = $taskPointer.current_task.planner_rebind_commit
             if ($rebindCommit) {
               git fetch --no-tags --depth=1 origin $rebindCommit
