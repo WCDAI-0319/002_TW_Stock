@@ -6,7 +6,7 @@
   "main_pushed": false,
   "task_id": "GOV-LEAN-GITHUB-TOKEN-JEV-20261012",
   "main_sha": "10f09d3c05940cbac5b48834a3015db5838de3ca",
-  "dispatch_sha": "342ed31ecca41e6a933589f8e83ae3d051a7a5e3",
+  "dispatch_sha": "0e29755fcb26dc66019a007d74db23342b06ac1f",
   "input_blob": "4834acecc55191b31969a8bf93bf4a425548e81b",
   "original_lock_commit": "6f14acf725601ae47b092dad6ebef0e67b02d78a",
   "formal_state": "RUNNING/INTERRUPTED",
@@ -44,7 +44,7 @@
   },
   "patch": {
     "path": "C:\\Users\\User\\Desktop\\OPEN_AI\\TW_Stock\\tools\\.runtime\\codex\\terminal-compatibility-draft\\terminal-compatibility.patch",
-    "sha256": "b26841dc78a17a4b5c26d239c5f019e8ee4f451057d0fd979773a2aa3fbded2c",
+    "sha256": "5a2dc49603e41d11546bf80b5bb5d2b14649121ca117152f936db5af2b8b31c3",
     "source_paths": [
       "tools/validate_terminal_current_status.ps1",
       "tests/test_terminal_workflow_reliability.py"
@@ -61,12 +61,12 @@
     },
     "proposed_identities": {
       "tools/validate_terminal_current_status.ps1": {
-        "git_blob": "596c6b7040140f7568bf03d163bf944f0da8dc0e",
-        "sha256_utf8_lf": "1f6578c07071da0bea75ab4684c370201cb0be0bd8350730cc7d4ca2da87c3f6"
+        "git_blob": "543a606f03ebd210010977c4bf012b0472d3dfa3",
+        "sha256_utf8_lf": "4b40179173142bc82066b3e86775c8c9fce9c27b93f938b364336572d1c56d59"
       },
       "tests/test_terminal_workflow_reliability.py": {
-        "git_blob": "d9fe9504c3b220dee48930845bad20cc056ead14",
-        "sha256_utf8_lf": "64bff847c2cb75a972591397519901da1b8c7beabe7a662006728d8bca5b90a0"
+        "git_blob": "473532ffb2340d0b25bed308d1523660bd63b1cd",
+        "sha256_utf8_lf": "053f7472d1efb7ae3b0612018632d4d4fe93cc2f3631b6dda74f199383af94cf"
       }
     },
     "applied": false
@@ -78,10 +78,17 @@
       "cause": "prior research authority mismatch"
     },
     "green": {
-      "test_methods": 7,
-      "scenarios": 18,
+      "test_methods": 8,
+      "scenarios": 19,
       "failures": 0,
       "existing_pass_checks_rerun": 0
+    },
+    "independent_review_correction": {
+      "issue": "Missing-both intermediate Input accepted by equality",
+      "red_confirmed": true,
+      "correction": "Require lowercase 40-hex intermediate input_blob",
+      "new_regression": "test_missing_intermediate_input_binding_fails_closed",
+      "canonical_source_modified": false
     },
     "actual_job45_evidence_copy_validator": "PASS",
     "formal_ci": false
@@ -108,7 +115,7 @@
   },
   "coordinator_publication": {
     "path": "DATA/Download/GOV-LEAN-GITHUB-TOKEN-JEV-20261012/terminal-current-status-compatibility-authorization.json",
-    "expected_single_parent": "342ed31ecca41e6a933589f8e83ae3d051a7a5e3",
+    "expected_single_parent": "0e29755fcb26dc66019a007d74db23342b06ac1f",
     "changed_dispatch_paths": [
       "DATA/Download/GOV-LEAN-GITHUB-TOKEN-JEV-20261012/terminal-current-status-compatibility-authorization.json",
       "CENTRAL/CODEX_JOB_STATE.md"

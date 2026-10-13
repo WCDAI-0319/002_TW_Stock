@@ -1,6 +1,6 @@
 --- a/tools/validate_terminal_current_status.ps1
 +++ b/tools/validate_terminal_current_status.ps1
-@@ -43,6 +43,47 @@
+@@ -43,6 +43,48 @@
                  $priorText = & git -C $RepoPath show "$($base):CENTRAL/ACTIVE_JOB_CONTRACT.json" 2>$null
                  if ($LASTEXITCODE -ne 0) { throw 'current status prior research authority unavailable' }
                  $prior = ($priorText -join "`n") | ConvertFrom-Json
@@ -25,6 +25,7 @@
 +                    if ($prior.mainline_job -cne 'JOB4_5' -or $prior.job_status -cne 'COMPLETE' -or $prior.status -cne 'COMPLETE' -or
 +                        $prior.task_id -ceq $pointer.task_id -or $prior.task_id -cnotmatch '^[A-Za-z0-9][A-Za-z0-9_.-]*$' -or
 +                        $prior.current_task.task_id -cne $prior.task_id -or $prior.current_task.status -cne 'COMPLETE' -or
++                        $prior.current_task.input_blob -cnotmatch '^[a-f0-9]{40}$' -or
 +                        $prior.current_task.mainline_job -cne 'JOB4_5' -or $prior.current_task.dispatch_base_commit -cne $prior.base_commit -or
 +                        $prior.terminal_manifest -cne $governancePath) { throw 'current status prior governance authority mismatch' }
 +                    $governance = Read-ExactJob45Json $base $governancePath
@@ -50,7 +51,7 @@
                      $prior.task_id -ceq $pointer.task_id -or $prior.task_id -cnotmatch '^[A-Za-z0-9][A-Za-z0-9_.-]*$' -or
 --- a/tests/test_terminal_workflow_reliability.py
 +++ b/tests/test_terminal_workflow_reliability.py
-@@ -334,5 +334,151 @@
+@@ -334,5 +334,158 @@
              self.assertEqual(first_head, self._git(root, "rev-parse", "HEAD"))
  
  
@@ -165,6 +166,13 @@
 +
 +    def test_changed_research_physical_bytes_fail_closed(self):
 +        result = self.check(physical_drift=True)
++        self.assertNotEqual(0, result.returncode, result.stdout+result.stderr)
++
++    def test_missing_intermediate_input_binding_fails_closed(self):
++        def remove_input(pointer, manifest):
++            pointer['current_task'].pop('input_blob')
++            manifest.pop('authorized_input_blob')
++        result = self.check(corrupt=remove_input)
 +        self.assertNotEqual(0, result.returncode, result.stdout+result.stderr)
 +
 +    def test_invalid_original_research_evidence_fails_closed(self):
