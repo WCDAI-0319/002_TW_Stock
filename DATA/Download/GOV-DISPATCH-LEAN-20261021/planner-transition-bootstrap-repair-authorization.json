@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "kind": "USER_EXPLICIT_SAME_LOCK_PLANNER_BLOCKER_REPAIR",
+  "authorization_id": "GOVLEAN1021_UNKNOWN_AUTHORITY_ACTION_PREPLAN_20261021",
+  "task_id": "GOV-DISPATCH-LEAN-20261021",
+  "current_input_blob": "305e8a187b6879071896c68b738f8699287d2d32",
+  "running_main_base": "483a9bd8a79128718e77ab433e78c8f95a5226d1",
+  "observed_main_head": "483a9bd8a79128718e77ab433e78c8f95a5226d1",
+  "original_lock_commit": "21f81aafd1c953b420c69025190750c481798c60",
+  "executor_thread_id": "01a12e71-e966-7071-8736-c33ea5c6da38",
+  "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+  "target_repo": "WCDAI-0319/002_TW_Stock",
+  "preserve_job": "JOB4_5",
+  "preserve_status": "RUNNING",
+  "preserve_task_id": true,
+  "preserve_research_intent": true,
+  "planner_plan_published": false,
+  "no_new_top_level_task": true,
+  "no_second_preflight": true,
+  "no_retry_budget_reset": true,
+  "expected_dispatch_head": "891565f899f85e06bbd82ce145758ebd306d85df",
+  "user_authority": {
+    "source": "DIRECT_USER_MESSAGE",
+    "original_user_message": "Agree",
+    "approved_context": "The user agreed to the immediately preceding request: authorize a one-time original-lock, two-file pre-plan compatibility repair of tools/execution_planner.py and tests/test_execution_planner.py, interpreting the four undefined descriptive action labels within existing GOVERNANCE_SEMANTICS, preserving Task/Input/Base/Writer/RUNNING and rejecting other unknown actions. No global action expansion, research change, guard weakening or new task.",
+    "approval_request": "是否授權這次原鎖、兩檔、一次性的計畫發布前相容修復？"
+  },
+  "one_time_pre_plan_repair": {
+    "authorized": true,
+    "max_consumptions": 1,
+    "allowed_main_paths": [
+      "tools/execution_planner.py",
+      "tests/test_execution_planner.py"
+    ],
+    "required_repairs": [
+      "Confine compatibility interpretation to this exact original task/input/base/lock/writer and original governance path envelope; preserve the original intent and input bytes.",
+      "Interpret only the four listed descriptive labels within already-authorized GOVERNANCE_SEMANTICS; executable units must retain canonical action/owner Skill and semantic model-floor checks.",
+      "Reject all other unknown actions, foreign identities, scope expansion, reserved actions, 2026 access and forged runtime; do not expand the global policy action vocabulary or create a standing approval service.",
+      "Add focused positive and adversarial tests in the existing test owner, including immutable original intent, foreign task/input/base/lock/writer rejection and unknown-action rejection.",
+      "Use the existing task-bound one-time pre-plan repair consumption mechanism. Before first plan publication bind the actual two-file before/after Git blobs and GIT_DIFF_BINARY_RAW_V1 source delta SHA256; never label this proposal digest as an implemented source-diff digest.",
+      "After successful first plan publication continue the original authorized governance task; diagnose and prevent equivalent invalid authority actions before future lock acquisition as part of the original task, subject to its compiled scope."
+    ]
+  },
+  "proposed_patch_sha256": "8f7d435bb24def8dbfd225761eae034d931deb04159de81f039018fc5b6553b6",
+  "proposed_patch_hash_mode": "CANONICAL_JSON_UTF8_SORT_KEYS_V1",
+  "proposed_patch": {
+    "schema_version": 1,
+    "kind": "BOUNDED_PRE_PLAN_COMPATIBILITY_PATCH_PROPOSAL",
+    "task_id": "GOV-DISPATCH-LEAN-20261021",
+    "allowed_main_paths": [
+      "tools/execution_planner.py",
+      "tests/test_execution_planner.py"
+    ],
+    "input_blob": "305e8a187b6879071896c68b738f8699287d2d32",
+    "base_commit": "483a9bd8a79128718e77ab433e78c8f95a5226d1",
+    "original_lock_commit": "21f81aafd1c953b420c69025190750c481798c60",
+    "compatibility_actions": [
+      "PLANNER_RUNTIME_ROUTING",
+      "TERMINAL_LIFECYCLE",
+      "DOCUMENTATION_DEDUP",
+      "BOUNDED_VALIDATION"
+    ],
+    "canonical_action": "GOVERNANCE_SEMANTICS",
+    "required_repairs": [
+      "Confine compatibility interpretation to this exact original task/input/base/lock/writer and original governance path envelope; preserve the original intent and input bytes.",
+      "Interpret only the four listed descriptive labels within already-authorized GOVERNANCE_SEMANTICS; executable units must retain canonical action/owner Skill and semantic model-floor checks.",
+      "Reject all other unknown actions, foreign identities, scope expansion, reserved actions, 2026 access and forged runtime; do not expand the global policy action vocabulary or create a standing approval service.",
+      "Add focused positive and adversarial tests in the existing test owner, including immutable original intent, foreign task/input/base/lock/writer rejection and unknown-action rejection.",
+      "Use the existing task-bound one-time pre-plan repair consumption mechanism. Before first plan publication bind the actual two-file before/after Git blobs and GIT_DIFF_BINARY_RAW_V1 source delta SHA256; never label this proposal digest as an implemented source-diff digest.",
+      "After successful first plan publication continue the original authorized governance task; diagnose and prevent equivalent invalid authority actions before future lock acquisition as part of the original task, subject to its compiled scope."
+    ]
+  },
+  "proposal_digest_semantics": "SHA256 of the compact sorted-key UTF-8 proposed_patch object. This is the authorized semantic patch proposal, not a claim that an implemented diff exists. Consumption separately records exact actual before/after source blobs and GIT_DIFF_BINARY_RAW_V1 source_delta_sha256.",
+  "consumption": {
+    "count": 0
+  },
+  "resume_instruction": "Original executor only: validate this original-lock grant and proposal digest using the existing planner_transition_bootstrap_repair authority path; bind the grant publication/blob to state, prepare and test exactly the two authorized files, consume once with actual source identities, compile and publish the first plan, then continue the original task. No second preflight, new lock, rewritten input or retry reset. Keep original source/compile failure evidence."
+}
