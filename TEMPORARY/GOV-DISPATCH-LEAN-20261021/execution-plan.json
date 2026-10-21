@@ -1,0 +1,2248 @@
+{
+  "schema_version": 1,
+  "binding": {
+    "task_id": "GOV-DISPATCH-LEAN-20261021",
+    "task_class": "governance_repair",
+    "authority_mode": "GOVERNANCE_REOPEN",
+    "base_commit": "483a9bd8a79128718e77ab433e78c8f95a5226d1",
+    "input_blob": "305e8a187b6879071896c68b738f8699287d2d32",
+    "intent_sha256": "b4df364fcc9250c3736fbe4930c141ab0c722aa6067c697db52f5966012bbf0b",
+    "compiler_sha256": "8d1ab83b2675c688c49194e03cedd82a171924ecdd4f60b66f219aa9b568731a",
+    "policy_sha256": "f41b031fa3f8aa4eea48015f7132135a9a030964925f31d0c6e06a63c3d9f1ae",
+    "mainline_job": "JOB4_5",
+    "executor_thread_id": "01a12e71-e966-7071-8736-c33ea5c6da38",
+    "target_repo": "WCDAI-0319/002_TW_Stock",
+    "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+    "configured_profile": "SOL_XHIGH"
+  },
+  "goal": "Simplify the 002 TW_Stock dispatch, planning and terminal governance by adopting proven 003 AI_Stock patterns selectively, eliminating self-blocking lifecycle and redundant authority layers while retaining actual security and research guards.",
+  "priorities": [
+    "P0: diagnose real 002 READY\u2192lock\u2192plan\u2192execution\u2192terminal failures and cross-check the 003 governance-simplification implementation; produce before/after interaction matrix of blocker \u00d7 guard \u00d7 owner, not a wholesale copy.",
+    "P0: allow evidence-backed safe terminal BLOCKED/CANCELLED for a RUNNING task whose plan compilation failed before canonical mutation; bind exact original task/input/base/lock/writer and preserve retry/evidence without requiring a fabricated plan.",
+    "P0: replace parent>=child model ceiling with each actual native work-unit agent meeting its own semantic floor; L3 coordinator may integrate hash-bound L4-reviewed results but cannot rewrite L4 semantics; sole canonical writer remains unchanged.",
+    "P0: remove duplicate approval/Grant/consumption/terminal checks and duplicated policy/plan/ledger documents only when a single verifiable owner remains; avoid fresh bootstrap or governance framework.",
+    "P1: retain one concise TASK ledger and fixed INPUT/true STATE, hash-bound source CI and conditional non-force publication; use affected checks plus negative tests, reuse unchanged evidence; report measurable steps/tokens/CI where observed, else UNKNOWN."
+  ],
+  "hard_boundaries": [
+    "Do not modify 003_AI_Stock; reference its completed governance report and code read-only.",
+    "Do not modify science, model baseline, raw data, source/PIT/accounting, 2026 sealed outcomes, Job5\u20138 research, Freeze or production.",
+    "No second canonical writer, forged native model evidence, model-floor downgrade, foreign lock release, force push, historical rewrite or unique-evidence deletion.",
+    "Do not bypass actual GitHub exact-SHA required CI or label FAILED/CANCELLED/SKIPPED/UNKNOWN as PASS; preserve user-reserved decisions and original research evidence.",
+    "Do not create new supervisors, standing approval services, extra registries or duplicated authoritative rules; reduce rather than grow governance.",
+    "Main executor for THIS protected migration may use native L4; target normal future main is L3 with independently routed L4 children. Actual native host ability must be proven before claiming this works.",
+    "One continuous authorized task; genuine external/host inability must be recorded exactly, never solved with fabricated status or repeated grant loops."
+  ],
+  "authority_envelope": {
+    "paths": [
+      "CENTRAL/DISPATCH_CONTRACT.md",
+      "CENTRAL/WORKSPACE_POLICY.md",
+      "CENTRAL/AI_RUNTIME_LEVELS.json",
+      "CENTRAL/SKILL_ROUTING_POLICY.json",
+      "SKILLS/execution-planner/**",
+      "tools/*dispatch*",
+      "tools/execution_planner.py",
+      "tools/job_controller.py",
+      "tools/execution_readiness.py",
+      "tools/skill_router.py",
+      "tools/work_unit_router.py",
+      "tools/finalize_dispatch.ps1",
+      "tools/validate_terminal*.ps1",
+      "tests/test_*dispatch*.py",
+      "tests/test_execution_planner.py",
+      "tests/test_execution_recovery_guards.py",
+      "tests/test_terminal_workflow_reliability.py",
+      "README.md",
+      "AGENTS.md",
+      "CENTRAL/CURRENT_STATUS.md",
+      "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+      "CENTRAL/MAINLINE_AUTHORIZATION.json",
+      "RESULTS/GOV-DISPATCH-LEAN-20261021.*",
+      ".github/workflows/governance.yml"
+    ],
+    "actions": [
+      "GOVERNANCE_SEMANTICS",
+      "PLANNER_RUNTIME_ROUTING",
+      "TERMINAL_LIFECYCLE",
+      "DOCUMENTATION_DEDUP",
+      "BOUNDED_VALIDATION"
+    ]
+  },
+  "reserved_decisions": [
+    "Job5\u20138 transitions or research, 2026 OOS opening, Freeze, production and baseline adoption",
+    "Any lower semantic model floor or removal of sole-writer, identity/CAS or exact-CI safeguards",
+    "Paid service/credentials, unique-evidence destruction, history rewrite, force push or external deployment"
+  ],
+  "dynamic_branches": {},
+  "compiler_trace": [
+    "LOAD_INTENT_AND_PIN_BASE",
+    "VERIFY_AUTHORITY_AND_RESERVED_BOUNDARIES",
+    "INVENTORY_MINIMUM_CONTEXT",
+    "CLASSIFY_READ_VALIDATE_MUTATE_RESERVED",
+    "RESOLVE_OWNER_CLASSES",
+    "DIVIDE_WORK_UNITS_AND_DEPENDENCIES",
+    "RESOLVE_REQUIRED_SKILLS",
+    "RESOLVE_ROLLBACK_BACKUP_REQUIREMENT",
+    "RESOLVE_RUNTIME_AND_AGENT_REUSE",
+    "BUILD_ARTIFACT_AND_DATA_UNIQUENESS_MAP",
+    "BUILD_CHECK_VALIDATION_INVALIDATION_GRAPH",
+    "BUILD_TERMINAL_PLAN",
+    "JEV_OPTIMIZE",
+    "DETERMINISTIC_VERIFY_OPTIMIZED_PLAN",
+    "FREEZE_PIN_PLAN_VERSION"
+  ],
+  "execution_pipeline": [
+    "EXECUTE_UNITS",
+    "DELTA_REPLAN",
+    "TERMINAL_VERIFY",
+    "CI_ACK"
+  ],
+  "version": 1,
+  "amendments": [],
+  "units": [
+    {
+      "unit_id": "DIAGNOSE",
+      "goal": "Compare exact 003 sources with observed 002 blockers; retain each distinct safety owner",
+      "task_type": "governance_repair",
+      "reads": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/original-input.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/verified-repair-grant.json",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/CENTRAL/DISPATCH_CONTRACT.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/CENTRAL/WORKSPACE_POLICY.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/tools/dispatch.py",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/tests/test_dispatch.py",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/RESULTS/governance-simplification-20261020/REPORT.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/RESULTS/governance-simplification-20261020/TASK.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/RESULTS/governance-simplification-20261020/NATIVE_EVIDENCE.json",
+        "tools/execution_planner.py",
+        "tests/test_execution_planner.py",
+        "tools/job_controller.py",
+        "tools/execution_readiness.py",
+        "tools/skill_router.py",
+        "tools/work_unit_router.py",
+        "tools/validate_dispatch_content.ps1",
+        "tools/ack_dispatch.ps1",
+        "tools/finalize_dispatch.ps1",
+        "tools/validate_terminal_current_status.ps1",
+        "tests/test_terminal_workflow_reliability.py"
+      ],
+      "validates": [],
+      "mutates": [],
+      "reserved": [],
+      "actions": [
+        "GOVERNANCE_SEMANTICS"
+      ],
+      "inputs": {},
+      "outputs": [
+        "evidence"
+      ],
+      "side_effects": [],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "DIAGNOSE",
+        "parent_task_id": "GOV-DISPATCH-LEAN-20261021",
+        "goal": "Compare exact 003 sources with observed 002 blockers; retain each distinct safety owner",
+        "task_type": "governance_repair",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:governance_repair",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:governance_repair; governance_risk; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a12e71-e966-7071-8736-c33ea5c6da38",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "DIAGNOSE",
+            "goal": "Compare exact 003 sources with observed 002 blockers; retain each distinct safety owner",
+            "task_type": "governance_repair",
+            "dependencies": [],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "714ed79071a932aa131d92b4f510847fe76f989f83acc38362c319e6ece1ef42"
+          },
+          "input_fingerprint": "714ed79071a932aa131d92b4f510847fe76f989f83acc38362c319e6ece1ef42",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:governance_repair",
+              "governance_risk"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "README.md",
+          "AGENTS.md",
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/AI_RUNTIME_LEVELS.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "SKILLS/execution-planner/SKILL.md",
+          "SKILLS/workspace-hygiene/SKILL.md",
+          "SKILLS/rule_audit/SKILL.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/original-input.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/verified-repair-grant.json",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/CENTRAL/DISPATCH_CONTRACT.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/CENTRAL/WORKSPACE_POLICY.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/tools/dispatch.py",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/tests/test_dispatch.py",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/RESULTS/governance-simplification-20261020/REPORT.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/RESULTS/governance-simplification-20261020/TASK.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/RESULTS/governance-simplification-20261020/NATIVE_EVIDENCE.json",
+          "tools/execution_planner.py",
+          "tests/test_execution_planner.py",
+          "tools/job_controller.py",
+          "tools/execution_readiness.py",
+          "tools/skill_router.py",
+          "tools/work_unit_router.py",
+          "tools/validate_dispatch_content.ps1",
+          "tools/ack_dispatch.ps1",
+          "tools/finalize_dispatch.ps1",
+          "tools/validate_terminal_current_status.ps1",
+          "tests/test_terminal_workflow_reliability.py"
+        ],
+        "shared_state": [
+          "canonical-repo"
+        ],
+        "lineage": "GOV-DISPATCH-LEAN-20261021",
+        "domain": "governance_repair",
+        "routing_mode": "COORDINATOR"
+      }
+    },
+    {
+      "unit_id": "IMPLEMENT",
+      "goal": "Implement bounded pre-plan terminal, own-unit runtime floors and early invalid-action rejection; simplify duplicated lifecycle procedure",
+      "task_type": "governance_repair",
+      "reads": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/original-input.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/verified-repair-grant.json",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/CENTRAL/DISPATCH_CONTRACT.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/CENTRAL/WORKSPACE_POLICY.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/tools/dispatch.py",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/tests/test_dispatch.py",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/RESULTS/governance-simplification-20261020/REPORT.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/RESULTS/governance-simplification-20261020/TASK.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/RESULTS/governance-simplification-20261020/NATIVE_EVIDENCE.json",
+        "tools/execution_planner.py",
+        "tests/test_execution_planner.py",
+        "tools/job_controller.py",
+        "tools/execution_readiness.py",
+        "tools/skill_router.py",
+        "tools/work_unit_router.py",
+        "tools/validate_dispatch_content.ps1",
+        "tools/ack_dispatch.ps1",
+        "tools/finalize_dispatch.ps1",
+        "tools/validate_terminal_current_status.ps1",
+        "tests/test_terminal_workflow_reliability.py"
+      ],
+      "validates": [],
+      "mutates": [
+        "tools/execution_planner.py",
+        "tests/test_execution_planner.py",
+        "tools/job_controller.py",
+        "tools/execution_readiness.py",
+        "tools/skill_router.py",
+        "tools/work_unit_router.py",
+        "tools/validate_dispatch_content.ps1",
+        "tools/ack_dispatch.ps1",
+        "tools/finalize_dispatch.ps1",
+        "tools/validate_terminal_current_status.ps1",
+        "tests/test_lean_dispatch.py",
+        "tests/test_terminal_workflow_reliability.py",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "README.md"
+      ],
+      "reserved": [],
+      "actions": [
+        "GOVERNANCE_SEMANTICS"
+      ],
+      "inputs": {
+        "diagnosis": {
+          "unit": "DIAGNOSE",
+          "projection": [
+            "evidence"
+          ]
+        }
+      },
+      "outputs": [
+        "evidence"
+      ],
+      "side_effects": [
+        "tools/execution_planner.py",
+        "tests/test_execution_planner.py",
+        "tools/job_controller.py",
+        "tools/execution_readiness.py",
+        "tools/skill_router.py",
+        "tools/work_unit_router.py",
+        "tools/validate_dispatch_content.ps1",
+        "tools/ack_dispatch.ps1",
+        "tools/finalize_dispatch.ps1",
+        "tools/validate_terminal_current_status.ps1",
+        "tests/test_lean_dispatch.py",
+        "tests/test_terminal_workflow_reliability.py",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "README.md"
+      ],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "IMPLEMENT",
+        "parent_task_id": "GOV-DISPATCH-LEAN-20261021",
+        "goal": "Implement bounded pre-plan terminal, own-unit runtime floors and early invalid-action rejection; simplify duplicated lifecycle procedure",
+        "task_type": "governance_repair",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [
+          "DIAGNOSE"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:governance_repair",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:governance_repair; governance_risk; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a12e71-e966-7071-8736-c33ea5c6da38",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "tools/execution_planner.py",
+          "tests/test_execution_planner.py",
+          "tools/job_controller.py",
+          "tools/execution_readiness.py",
+          "tools/skill_router.py",
+          "tools/work_unit_router.py",
+          "tools/validate_dispatch_content.ps1",
+          "tools/ack_dispatch.ps1",
+          "tools/finalize_dispatch.ps1",
+          "tools/validate_terminal_current_status.ps1",
+          "tests/test_lean_dispatch.py",
+          "tests/test_terminal_workflow_reliability.py",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "README.md"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "IMPLEMENT",
+            "goal": "Implement bounded pre-plan terminal, own-unit runtime floors and early invalid-action rejection; simplify duplicated lifecycle procedure",
+            "task_type": "governance_repair",
+            "dependencies": [
+              "DIAGNOSE"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "5333e1dd600955f6659a75357269212d43fc4742d1edd8f0f9800094e7f6daea"
+          },
+          "input_fingerprint": "5333e1dd600955f6659a75357269212d43fc4742d1edd8f0f9800094e7f6daea",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:governance_repair",
+              "governance_risk"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "README.md",
+          "AGENTS.md",
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/AI_RUNTIME_LEVELS.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "SKILLS/execution-planner/SKILL.md",
+          "SKILLS/workspace-hygiene/SKILL.md",
+          "SKILLS/rule_audit/SKILL.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/original-input.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/verified-repair-grant.json",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/CENTRAL/DISPATCH_CONTRACT.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/CENTRAL/WORKSPACE_POLICY.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/tools/dispatch.py",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/tests/test_dispatch.py",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/RESULTS/governance-simplification-20261020/REPORT.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/RESULTS/governance-simplification-20261020/TASK.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/RESULTS/governance-simplification-20261020/NATIVE_EVIDENCE.json",
+          "tools/execution_planner.py",
+          "tests/test_execution_planner.py",
+          "tools/job_controller.py",
+          "tools/execution_readiness.py",
+          "tools/skill_router.py",
+          "tools/work_unit_router.py",
+          "tools/validate_dispatch_content.ps1",
+          "tools/ack_dispatch.ps1",
+          "tools/finalize_dispatch.ps1",
+          "tools/validate_terminal_current_status.ps1",
+          "tests/test_terminal_workflow_reliability.py"
+        ],
+        "shared_state": [
+          "canonical-repo"
+        ],
+        "lineage": "GOV-DISPATCH-LEAN-20261021",
+        "domain": "governance_repair",
+        "routing_mode": "COORDINATOR"
+      }
+    },
+    {
+      "unit_id": "REVIEW",
+      "goal": "Independent L4 read-only adversarial review of changed source, tests and retained safety predicates",
+      "task_type": "governance_repair",
+      "reads": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/original-input.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/verified-repair-grant.json",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/CENTRAL/DISPATCH_CONTRACT.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/CENTRAL/WORKSPACE_POLICY.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/tools/dispatch.py",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/tests/test_dispatch.py",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/RESULTS/governance-simplification-20261020/REPORT.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/RESULTS/governance-simplification-20261020/TASK.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/RESULTS/governance-simplification-20261020/NATIVE_EVIDENCE.json",
+        "tools/execution_planner.py",
+        "tests/test_execution_planner.py",
+        "tools/job_controller.py",
+        "tools/execution_readiness.py",
+        "tools/skill_router.py",
+        "tools/work_unit_router.py",
+        "tools/validate_dispatch_content.ps1",
+        "tools/ack_dispatch.ps1",
+        "tools/finalize_dispatch.ps1",
+        "tools/validate_terminal_current_status.ps1",
+        "tests/test_terminal_workflow_reliability.py"
+      ],
+      "validates": [],
+      "mutates": [],
+      "reserved": [],
+      "actions": [
+        "GOVERNANCE_SEMANTICS"
+      ],
+      "inputs": {
+        "source": {
+          "unit": "IMPLEMENT",
+          "projection": [
+            "evidence"
+          ]
+        }
+      },
+      "outputs": [
+        "evidence"
+      ],
+      "side_effects": [],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "REVIEW",
+        "parent_task_id": "GOV-DISPATCH-LEAN-20261021",
+        "goal": "Independent L4 read-only adversarial review of changed source, tests and retained safety predicates",
+        "task_type": "governance_repair",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [
+          "IMPLEMENT"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:governance_repair",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/review-baton.json",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:governance_repair; governance_risk; DETERMINISTIC_FLOOR_FALLBACK",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/review-baton.json",
+        "new_agent_reason_if_any": "independent_review",
+        "continuing_owner": false,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "REVIEW",
+            "goal": "Independent L4 read-only adversarial review of changed source, tests and retained safety predicates",
+            "task_type": "governance_repair",
+            "dependencies": [
+              "IMPLEMENT"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "411925ee9e4a45c3521a5b40e4680b0c442df0518bec99e6cbbc3844acff7107"
+          },
+          "input_fingerprint": "411925ee9e4a45c3521a5b40e4680b0c442df0518bec99e6cbbc3844acff7107",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:governance_repair",
+              "governance_risk"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "README.md",
+          "AGENTS.md",
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/AI_RUNTIME_LEVELS.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "SKILLS/execution-planner/SKILL.md",
+          "SKILLS/workspace-hygiene/SKILL.md",
+          "SKILLS/rule_audit/SKILL.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/original-input.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/verified-repair-grant.json",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/CENTRAL/DISPATCH_CONTRACT.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/CENTRAL/WORKSPACE_POLICY.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/tools/dispatch.py",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/tests/test_dispatch.py",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/RESULTS/governance-simplification-20261020/REPORT.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/RESULTS/governance-simplification-20261020/TASK.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/RESULTS/governance-simplification-20261020/NATIVE_EVIDENCE.json",
+          "tools/execution_planner.py",
+          "tests/test_execution_planner.py",
+          "tools/job_controller.py",
+          "tools/execution_readiness.py",
+          "tools/skill_router.py",
+          "tools/work_unit_router.py",
+          "tools/validate_dispatch_content.ps1",
+          "tools/ack_dispatch.ps1",
+          "tools/finalize_dispatch.ps1",
+          "tools/validate_terminal_current_status.ps1",
+          "tests/test_terminal_workflow_reliability.py"
+        ],
+        "shared_state": [],
+        "lineage": "GOV-DISPATCH-LEAN-20261021",
+        "domain": "governance_review",
+        "routing_mode": "CHILD"
+      }
+    },
+    {
+      "unit_id": "TERMINAL",
+      "goal": "Run selected exact-fingerprint checks, record honest host limitations and finish exact main CI/ACK/retirement",
+      "task_type": "governance_repair",
+      "reads": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/original-input.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/verified-repair-grant.json",
+        "tools/execution_planner.py",
+        "tests/test_execution_planner.py",
+        "tools/job_controller.py",
+        "tools/execution_readiness.py",
+        "tools/skill_router.py",
+        "tools/work_unit_router.py",
+        "tools/validate_dispatch_content.ps1",
+        "tools/ack_dispatch.ps1",
+        "tools/finalize_dispatch.ps1",
+        "tools/validate_terminal_current_status.ps1",
+        "tests/test_lean_dispatch.py",
+        "tests/test_terminal_workflow_reliability.py",
+        "RESULTS/GOV-DISPATCH-LEAN-20261021.json",
+        "RESULTS/GOV-DISPATCH-LEAN-20261021.md"
+      ],
+      "validates": [],
+      "mutates": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/CURRENT_STATUS.md",
+        "RESULTS/GOV-DISPATCH-LEAN-20261021.json",
+        "RESULTS/GOV-DISPATCH-LEAN-20261021.md"
+      ],
+      "reserved": [],
+      "actions": [
+        "GOVERNANCE_SEMANTICS"
+      ],
+      "inputs": {
+        "review": {
+          "unit": "REVIEW",
+          "projection": [
+            "evidence"
+          ]
+        }
+      },
+      "outputs": [
+        "evidence"
+      ],
+      "side_effects": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/CURRENT_STATUS.md",
+        "RESULTS/GOV-DISPATCH-LEAN-20261021.json",
+        "RESULTS/GOV-DISPATCH-LEAN-20261021.md"
+      ],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "TERMINAL",
+        "parent_task_id": "GOV-DISPATCH-LEAN-20261021",
+        "goal": "Run selected exact-fingerprint checks, record honest host limitations and finish exact main CI/ACK/retirement",
+        "task_type": "governance_repair",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [
+          "REVIEW"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:governance_repair",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:governance_repair; governance_risk; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a12e71-e966-7071-8736-c33ea5c6da38",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/CURRENT_STATUS.md",
+          "RESULTS/GOV-DISPATCH-LEAN-20261021.json",
+          "RESULTS/GOV-DISPATCH-LEAN-20261021.md"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "TERMINAL",
+            "goal": "Run selected exact-fingerprint checks, record honest host limitations and finish exact main CI/ACK/retirement",
+            "task_type": "governance_repair",
+            "dependencies": [
+              "REVIEW"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "da6e146c53ca5e04bb6a71a3f5272f49ca3f223234308fecd41395bd86cb7f16"
+          },
+          "input_fingerprint": "da6e146c53ca5e04bb6a71a3f5272f49ca3f223234308fecd41395bd86cb7f16",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:governance_repair",
+              "governance_risk"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "README.md",
+          "AGENTS.md",
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/AI_RUNTIME_LEVELS.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "SKILLS/execution-planner/SKILL.md",
+          "SKILLS/workspace-hygiene/SKILL.md",
+          "SKILLS/rule_audit/SKILL.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/original-input.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/verified-repair-grant.json",
+          "tools/execution_planner.py",
+          "tests/test_execution_planner.py",
+          "tools/job_controller.py",
+          "tools/execution_readiness.py",
+          "tools/skill_router.py",
+          "tools/work_unit_router.py",
+          "tools/validate_dispatch_content.ps1",
+          "tools/ack_dispatch.ps1",
+          "tools/finalize_dispatch.ps1",
+          "tools/validate_terminal_current_status.ps1",
+          "tests/test_lean_dispatch.py",
+          "tests/test_terminal_workflow_reliability.py",
+          "RESULTS/GOV-DISPATCH-LEAN-20261021.json",
+          "RESULTS/GOV-DISPATCH-LEAN-20261021.md"
+        ],
+        "shared_state": [
+          "canonical-repo"
+        ],
+        "lineage": "GOV-DISPATCH-LEAN-20261021",
+        "domain": "governance_repair",
+        "routing_mode": "COORDINATOR"
+      }
+    }
+  ],
+  "units_by_id": {
+    "DIAGNOSE": {
+      "unit_id": "DIAGNOSE",
+      "goal": "Compare exact 003 sources with observed 002 blockers; retain each distinct safety owner",
+      "task_type": "governance_repair",
+      "reads": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/original-input.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/verified-repair-grant.json",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/CENTRAL/DISPATCH_CONTRACT.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/CENTRAL/WORKSPACE_POLICY.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/tools/dispatch.py",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/tests/test_dispatch.py",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/RESULTS/governance-simplification-20261020/REPORT.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/RESULTS/governance-simplification-20261020/TASK.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/RESULTS/governance-simplification-20261020/NATIVE_EVIDENCE.json",
+        "tools/execution_planner.py",
+        "tests/test_execution_planner.py",
+        "tools/job_controller.py",
+        "tools/execution_readiness.py",
+        "tools/skill_router.py",
+        "tools/work_unit_router.py",
+        "tools/validate_dispatch_content.ps1",
+        "tools/ack_dispatch.ps1",
+        "tools/finalize_dispatch.ps1",
+        "tools/validate_terminal_current_status.ps1",
+        "tests/test_terminal_workflow_reliability.py"
+      ],
+      "validates": [],
+      "mutates": [],
+      "reserved": [],
+      "actions": [
+        "GOVERNANCE_SEMANTICS"
+      ],
+      "inputs": {},
+      "outputs": [
+        "evidence"
+      ],
+      "side_effects": [],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "DIAGNOSE",
+        "parent_task_id": "GOV-DISPATCH-LEAN-20261021",
+        "goal": "Compare exact 003 sources with observed 002 blockers; retain each distinct safety owner",
+        "task_type": "governance_repair",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:governance_repair",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:governance_repair; governance_risk; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a12e71-e966-7071-8736-c33ea5c6da38",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "DIAGNOSE",
+            "goal": "Compare exact 003 sources with observed 002 blockers; retain each distinct safety owner",
+            "task_type": "governance_repair",
+            "dependencies": [],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "714ed79071a932aa131d92b4f510847fe76f989f83acc38362c319e6ece1ef42"
+          },
+          "input_fingerprint": "714ed79071a932aa131d92b4f510847fe76f989f83acc38362c319e6ece1ef42",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:governance_repair",
+              "governance_risk"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "README.md",
+          "AGENTS.md",
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/AI_RUNTIME_LEVELS.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "SKILLS/execution-planner/SKILL.md",
+          "SKILLS/workspace-hygiene/SKILL.md",
+          "SKILLS/rule_audit/SKILL.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/original-input.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/verified-repair-grant.json",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/CENTRAL/DISPATCH_CONTRACT.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/CENTRAL/WORKSPACE_POLICY.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/tools/dispatch.py",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/tests/test_dispatch.py",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/RESULTS/governance-simplification-20261020/REPORT.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/RESULTS/governance-simplification-20261020/TASK.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/RESULTS/governance-simplification-20261020/NATIVE_EVIDENCE.json",
+          "tools/execution_planner.py",
+          "tests/test_execution_planner.py",
+          "tools/job_controller.py",
+          "tools/execution_readiness.py",
+          "tools/skill_router.py",
+          "tools/work_unit_router.py",
+          "tools/validate_dispatch_content.ps1",
+          "tools/ack_dispatch.ps1",
+          "tools/finalize_dispatch.ps1",
+          "tools/validate_terminal_current_status.ps1",
+          "tests/test_terminal_workflow_reliability.py"
+        ],
+        "shared_state": [
+          "canonical-repo"
+        ],
+        "lineage": "GOV-DISPATCH-LEAN-20261021",
+        "domain": "governance_repair",
+        "routing_mode": "COORDINATOR"
+      }
+    },
+    "IMPLEMENT": {
+      "unit_id": "IMPLEMENT",
+      "goal": "Implement bounded pre-plan terminal, own-unit runtime floors and early invalid-action rejection; simplify duplicated lifecycle procedure",
+      "task_type": "governance_repair",
+      "reads": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/original-input.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/verified-repair-grant.json",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/CENTRAL/DISPATCH_CONTRACT.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/CENTRAL/WORKSPACE_POLICY.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/tools/dispatch.py",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/tests/test_dispatch.py",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/RESULTS/governance-simplification-20261020/REPORT.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/RESULTS/governance-simplification-20261020/TASK.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/RESULTS/governance-simplification-20261020/NATIVE_EVIDENCE.json",
+        "tools/execution_planner.py",
+        "tests/test_execution_planner.py",
+        "tools/job_controller.py",
+        "tools/execution_readiness.py",
+        "tools/skill_router.py",
+        "tools/work_unit_router.py",
+        "tools/validate_dispatch_content.ps1",
+        "tools/ack_dispatch.ps1",
+        "tools/finalize_dispatch.ps1",
+        "tools/validate_terminal_current_status.ps1",
+        "tests/test_terminal_workflow_reliability.py"
+      ],
+      "validates": [],
+      "mutates": [
+        "tools/execution_planner.py",
+        "tests/test_execution_planner.py",
+        "tools/job_controller.py",
+        "tools/execution_readiness.py",
+        "tools/skill_router.py",
+        "tools/work_unit_router.py",
+        "tools/validate_dispatch_content.ps1",
+        "tools/ack_dispatch.ps1",
+        "tools/finalize_dispatch.ps1",
+        "tools/validate_terminal_current_status.ps1",
+        "tests/test_lean_dispatch.py",
+        "tests/test_terminal_workflow_reliability.py",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "README.md"
+      ],
+      "reserved": [],
+      "actions": [
+        "GOVERNANCE_SEMANTICS"
+      ],
+      "inputs": {
+        "diagnosis": {
+          "unit": "DIAGNOSE",
+          "projection": [
+            "evidence"
+          ]
+        }
+      },
+      "outputs": [
+        "evidence"
+      ],
+      "side_effects": [
+        "tools/execution_planner.py",
+        "tests/test_execution_planner.py",
+        "tools/job_controller.py",
+        "tools/execution_readiness.py",
+        "tools/skill_router.py",
+        "tools/work_unit_router.py",
+        "tools/validate_dispatch_content.ps1",
+        "tools/ack_dispatch.ps1",
+        "tools/finalize_dispatch.ps1",
+        "tools/validate_terminal_current_status.ps1",
+        "tests/test_lean_dispatch.py",
+        "tests/test_terminal_workflow_reliability.py",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "README.md"
+      ],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "IMPLEMENT",
+        "parent_task_id": "GOV-DISPATCH-LEAN-20261021",
+        "goal": "Implement bounded pre-plan terminal, own-unit runtime floors and early invalid-action rejection; simplify duplicated lifecycle procedure",
+        "task_type": "governance_repair",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [
+          "DIAGNOSE"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:governance_repair",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:governance_repair; governance_risk; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a12e71-e966-7071-8736-c33ea5c6da38",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "tools/execution_planner.py",
+          "tests/test_execution_planner.py",
+          "tools/job_controller.py",
+          "tools/execution_readiness.py",
+          "tools/skill_router.py",
+          "tools/work_unit_router.py",
+          "tools/validate_dispatch_content.ps1",
+          "tools/ack_dispatch.ps1",
+          "tools/finalize_dispatch.ps1",
+          "tools/validate_terminal_current_status.ps1",
+          "tests/test_lean_dispatch.py",
+          "tests/test_terminal_workflow_reliability.py",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "README.md"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "IMPLEMENT",
+            "goal": "Implement bounded pre-plan terminal, own-unit runtime floors and early invalid-action rejection; simplify duplicated lifecycle procedure",
+            "task_type": "governance_repair",
+            "dependencies": [
+              "DIAGNOSE"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "5333e1dd600955f6659a75357269212d43fc4742d1edd8f0f9800094e7f6daea"
+          },
+          "input_fingerprint": "5333e1dd600955f6659a75357269212d43fc4742d1edd8f0f9800094e7f6daea",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:governance_repair",
+              "governance_risk"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "README.md",
+          "AGENTS.md",
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/AI_RUNTIME_LEVELS.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "SKILLS/execution-planner/SKILL.md",
+          "SKILLS/workspace-hygiene/SKILL.md",
+          "SKILLS/rule_audit/SKILL.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/original-input.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/verified-repair-grant.json",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/CENTRAL/DISPATCH_CONTRACT.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/CENTRAL/WORKSPACE_POLICY.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/tools/dispatch.py",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/tests/test_dispatch.py",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/RESULTS/governance-simplification-20261020/REPORT.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/RESULTS/governance-simplification-20261020/TASK.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/RESULTS/governance-simplification-20261020/NATIVE_EVIDENCE.json",
+          "tools/execution_planner.py",
+          "tests/test_execution_planner.py",
+          "tools/job_controller.py",
+          "tools/execution_readiness.py",
+          "tools/skill_router.py",
+          "tools/work_unit_router.py",
+          "tools/validate_dispatch_content.ps1",
+          "tools/ack_dispatch.ps1",
+          "tools/finalize_dispatch.ps1",
+          "tools/validate_terminal_current_status.ps1",
+          "tests/test_terminal_workflow_reliability.py"
+        ],
+        "shared_state": [
+          "canonical-repo"
+        ],
+        "lineage": "GOV-DISPATCH-LEAN-20261021",
+        "domain": "governance_repair",
+        "routing_mode": "COORDINATOR"
+      }
+    },
+    "REVIEW": {
+      "unit_id": "REVIEW",
+      "goal": "Independent L4 read-only adversarial review of changed source, tests and retained safety predicates",
+      "task_type": "governance_repair",
+      "reads": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/original-input.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/verified-repair-grant.json",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/CENTRAL/DISPATCH_CONTRACT.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/CENTRAL/WORKSPACE_POLICY.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/tools/dispatch.py",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/tests/test_dispatch.py",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/RESULTS/governance-simplification-20261020/REPORT.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/RESULTS/governance-simplification-20261020/TASK.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/RESULTS/governance-simplification-20261020/NATIVE_EVIDENCE.json",
+        "tools/execution_planner.py",
+        "tests/test_execution_planner.py",
+        "tools/job_controller.py",
+        "tools/execution_readiness.py",
+        "tools/skill_router.py",
+        "tools/work_unit_router.py",
+        "tools/validate_dispatch_content.ps1",
+        "tools/ack_dispatch.ps1",
+        "tools/finalize_dispatch.ps1",
+        "tools/validate_terminal_current_status.ps1",
+        "tests/test_terminal_workflow_reliability.py"
+      ],
+      "validates": [],
+      "mutates": [],
+      "reserved": [],
+      "actions": [
+        "GOVERNANCE_SEMANTICS"
+      ],
+      "inputs": {
+        "source": {
+          "unit": "IMPLEMENT",
+          "projection": [
+            "evidence"
+          ]
+        }
+      },
+      "outputs": [
+        "evidence"
+      ],
+      "side_effects": [],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "REVIEW",
+        "parent_task_id": "GOV-DISPATCH-LEAN-20261021",
+        "goal": "Independent L4 read-only adversarial review of changed source, tests and retained safety predicates",
+        "task_type": "governance_repair",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [
+          "IMPLEMENT"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:governance_repair",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/review-baton.json",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:governance_repair; governance_risk; DETERMINISTIC_FLOOR_FALLBACK",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/review-baton.json",
+        "new_agent_reason_if_any": "independent_review",
+        "continuing_owner": false,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "REVIEW",
+            "goal": "Independent L4 read-only adversarial review of changed source, tests and retained safety predicates",
+            "task_type": "governance_repair",
+            "dependencies": [
+              "IMPLEMENT"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "411925ee9e4a45c3521a5b40e4680b0c442df0518bec99e6cbbc3844acff7107"
+          },
+          "input_fingerprint": "411925ee9e4a45c3521a5b40e4680b0c442df0518bec99e6cbbc3844acff7107",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:governance_repair",
+              "governance_risk"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "README.md",
+          "AGENTS.md",
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/AI_RUNTIME_LEVELS.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "SKILLS/execution-planner/SKILL.md",
+          "SKILLS/workspace-hygiene/SKILL.md",
+          "SKILLS/rule_audit/SKILL.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/original-input.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/verified-repair-grant.json",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/CENTRAL/DISPATCH_CONTRACT.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/CENTRAL/WORKSPACE_POLICY.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/tools/dispatch.py",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/tests/test_dispatch.py",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/RESULTS/governance-simplification-20261020/REPORT.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/RESULTS/governance-simplification-20261020/TASK.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/reference003/RESULTS/governance-simplification-20261020/NATIVE_EVIDENCE.json",
+          "tools/execution_planner.py",
+          "tests/test_execution_planner.py",
+          "tools/job_controller.py",
+          "tools/execution_readiness.py",
+          "tools/skill_router.py",
+          "tools/work_unit_router.py",
+          "tools/validate_dispatch_content.ps1",
+          "tools/ack_dispatch.ps1",
+          "tools/finalize_dispatch.ps1",
+          "tools/validate_terminal_current_status.ps1",
+          "tests/test_terminal_workflow_reliability.py"
+        ],
+        "shared_state": [],
+        "lineage": "GOV-DISPATCH-LEAN-20261021",
+        "domain": "governance_review",
+        "routing_mode": "CHILD"
+      }
+    },
+    "TERMINAL": {
+      "unit_id": "TERMINAL",
+      "goal": "Run selected exact-fingerprint checks, record honest host limitations and finish exact main CI/ACK/retirement",
+      "task_type": "governance_repair",
+      "reads": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/original-input.md",
+        "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/verified-repair-grant.json",
+        "tools/execution_planner.py",
+        "tests/test_execution_planner.py",
+        "tools/job_controller.py",
+        "tools/execution_readiness.py",
+        "tools/skill_router.py",
+        "tools/work_unit_router.py",
+        "tools/validate_dispatch_content.ps1",
+        "tools/ack_dispatch.ps1",
+        "tools/finalize_dispatch.ps1",
+        "tools/validate_terminal_current_status.ps1",
+        "tests/test_lean_dispatch.py",
+        "tests/test_terminal_workflow_reliability.py",
+        "RESULTS/GOV-DISPATCH-LEAN-20261021.json",
+        "RESULTS/GOV-DISPATCH-LEAN-20261021.md"
+      ],
+      "validates": [],
+      "mutates": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/CURRENT_STATUS.md",
+        "RESULTS/GOV-DISPATCH-LEAN-20261021.json",
+        "RESULTS/GOV-DISPATCH-LEAN-20261021.md"
+      ],
+      "reserved": [],
+      "actions": [
+        "GOVERNANCE_SEMANTICS"
+      ],
+      "inputs": {
+        "review": {
+          "unit": "REVIEW",
+          "projection": [
+            "evidence"
+          ]
+        }
+      },
+      "outputs": [
+        "evidence"
+      ],
+      "side_effects": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/CURRENT_STATUS.md",
+        "RESULTS/GOV-DISPATCH-LEAN-20261021.json",
+        "RESULTS/GOV-DISPATCH-LEAN-20261021.md"
+      ],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "TERMINAL",
+        "parent_task_id": "GOV-DISPATCH-LEAN-20261021",
+        "goal": "Run selected exact-fingerprint checks, record honest host limitations and finish exact main CI/ACK/retirement",
+        "task_type": "governance_repair",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": true,
+        "evidence_conflict": false,
+        "dependencies": [
+          "REVIEW"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:governance_repair",
+          "governance_risk"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:governance_repair; governance_risk; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a12e71-e966-7071-8736-c33ea5c6da38",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/CURRENT_STATUS.md",
+          "RESULTS/GOV-DISPATCH-LEAN-20261021.json",
+          "RESULTS/GOV-DISPATCH-LEAN-20261021.md"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6 Astra / High",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "TERMINAL",
+            "goal": "Run selected exact-fingerprint checks, record honest host limitations and finish exact main CI/ACK/retirement",
+            "task_type": "governance_repair",
+            "dependencies": [
+              "REVIEW"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "da6e146c53ca5e04bb6a71a3f5272f49ca3f223234308fecd41395bd86cb7f16"
+          },
+          "input_fingerprint": "da6e146c53ca5e04bb6a71a3f5272f49ca3f223234308fecd41395bd86cb7f16",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:governance_repair",
+              "governance_risk"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "README.md",
+          "AGENTS.md",
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/AI_RUNTIME_LEVELS.json",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "SKILLS/execution-planner/SKILL.md",
+          "SKILLS/workspace-hygiene/SKILL.md",
+          "SKILLS/rule_audit/SKILL.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/original-input.md",
+          "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/verified-repair-grant.json",
+          "tools/execution_planner.py",
+          "tests/test_execution_planner.py",
+          "tools/job_controller.py",
+          "tools/execution_readiness.py",
+          "tools/skill_router.py",
+          "tools/work_unit_router.py",
+          "tools/validate_dispatch_content.ps1",
+          "tools/ack_dispatch.ps1",
+          "tools/finalize_dispatch.ps1",
+          "tools/validate_terminal_current_status.ps1",
+          "tests/test_lean_dispatch.py",
+          "tests/test_terminal_workflow_reliability.py",
+          "RESULTS/GOV-DISPATCH-LEAN-20261021.json",
+          "RESULTS/GOV-DISPATCH-LEAN-20261021.md"
+        ],
+        "shared_state": [
+          "canonical-repo"
+        ],
+        "lineage": "GOV-DISPATCH-LEAN-20261021",
+        "domain": "governance_repair",
+        "routing_mode": "COORDINATOR"
+      }
+    }
+  },
+  "order": [
+    "DIAGNOSE",
+    "IMPLEMENT",
+    "REVIEW",
+    "TERMINAL"
+  ],
+  "scope_paths": [
+    "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+    "CENTRAL/CURRENT_STATUS.md",
+    "CENTRAL/DISPATCH_CONTRACT.md",
+    "CENTRAL/MAINLINE_AUTHORIZATION.json",
+    "CENTRAL/WORKSPACE_POLICY.md",
+    "README.md",
+    "RESULTS/GOV-DISPATCH-LEAN-20261021.json",
+    "RESULTS/GOV-DISPATCH-LEAN-20261021.md",
+    "tests/test_execution_planner.py",
+    "tests/test_lean_dispatch.py",
+    "tests/test_terminal_workflow_reliability.py",
+    "tools/ack_dispatch.ps1",
+    "tools/execution_planner.py",
+    "tools/execution_readiness.py",
+    "tools/finalize_dispatch.ps1",
+    "tools/job_controller.py",
+    "tools/skill_router.py",
+    "tools/validate_dispatch_content.ps1",
+    "tools/validate_terminal_current_status.ps1",
+    "tools/work_unit_router.py"
+  ],
+  "owner_classes": {
+    "CENTRAL/ACTIVE_JOB_CONTRACT.json": "LIFECYCLE_STATE",
+    "CENTRAL/CURRENT_STATUS.md": "LIFECYCLE_STATE",
+    "CENTRAL/DISPATCH_CONTRACT.md": "GOVERNANCE_POLICY_ENFORCEMENT",
+    "CENTRAL/MAINLINE_AUTHORIZATION.json": "LIFECYCLE_STATE",
+    "CENTRAL/WORKSPACE_POLICY.md": "GOVERNANCE_POLICY_ENFORCEMENT",
+    "README.md": "NAVIGATION",
+    "RESULTS/GOV-DISPATCH-LEAN-20261021.json": "EVIDENCE",
+    "RESULTS/GOV-DISPATCH-LEAN-20261021.md": "EVIDENCE",
+    "tests/test_execution_planner.py": "IMPLEMENTATION",
+    "tests/test_lean_dispatch.py": "IMPLEMENTATION",
+    "tests/test_terminal_workflow_reliability.py": "IMPLEMENTATION",
+    "tools/ack_dispatch.ps1": "GOVERNANCE_POLICY_ENFORCEMENT",
+    "tools/execution_planner.py": "GOVERNANCE_POLICY_ENFORCEMENT",
+    "tools/execution_readiness.py": "GOVERNANCE_POLICY_ENFORCEMENT",
+    "tools/finalize_dispatch.ps1": "GOVERNANCE_POLICY_ENFORCEMENT",
+    "tools/job_controller.py": "GOVERNANCE_POLICY_ENFORCEMENT",
+    "tools/skill_router.py": "GOVERNANCE_POLICY_ENFORCEMENT",
+    "tools/validate_dispatch_content.ps1": "GOVERNANCE_POLICY_ENFORCEMENT",
+    "tools/validate_terminal_current_status.ps1": "GOVERNANCE_POLICY_ENFORCEMENT",
+    "tools/work_unit_router.py": "IMPLEMENTATION"
+  },
+  "skills": [
+    "SKILLS/execution-planner/SKILL.md",
+    "SKILLS/workspace-hygiene/SKILL.md",
+    "SKILLS/rule_audit/SKILL.md"
+  ],
+  "rollback": {
+    "mode": "PINNED_GIT",
+    "base_commit": "483a9bd8a79128718e77ab433e78c8f95a5226d1",
+    "physical_copy_required": false
+  },
+  "artifact_map": {
+    "task-machine": {
+      "identity": "task-machine",
+      "path": "RESULTS/GOV-DISPATCH-LEAN-20261021.json",
+      "fingerprint": "f783d91f62a3b7f4f217e809d202f272af56fa7ae9bae928e910e31d6c9deeef"
+    },
+    "task-human": {
+      "identity": "task-human",
+      "path": "RESULTS/GOV-DISPATCH-LEAN-20261021.md",
+      "fingerprint": "f783d91f62a3b7f4f217e809d202f272af56fa7ae9bae928e910e31d6c9deeef"
+    }
+  },
+  "checks": [
+    {
+      "key": "SKILLS/workspace-hygiene/SKILL.md:workspace_diff",
+      "skill": "SKILLS/workspace-hygiene/SKILL.md",
+      "id": "workspace_diff",
+      "sources": [],
+      "inputs": [],
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "fingerprint": "984c144c17733f44c0862f50d4483bf7213f34885fa25bed92eee7f6fbebad8c",
+      "unknown_inputs_fresh_required": true
+    },
+    {
+      "key": "SKILLS/rule_audit/SKILL.md:workflow_projection",
+      "skill": "SKILLS/rule_audit/SKILL.md",
+      "id": "workflow_projection",
+      "sources": [
+        "tools/workflow_policy_projection.py"
+      ],
+      "inputs": [
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "tools/workflow_policy_projection.py",
+        "tools/runtime_levels.py"
+      ],
+      "argv": [
+        "python",
+        "tools/workflow_policy_projection.py",
+        "--repo",
+        "{repo}"
+      ],
+      "fingerprint": "972665dd0aba2e63f2c3fc0f194221a66c287fd6020bec01ecf7eff7f5aefdc8",
+      "unknown_inputs_fresh_required": false
+    },
+    {
+      "key": "SKILLS/rule_audit/SKILL.md:responsibility_audit",
+      "skill": "SKILLS/rule_audit/SKILL.md",
+      "id": "responsibility_audit",
+      "sources": [
+        "tools/gov_ai_routing_audit.py"
+      ],
+      "inputs": [
+        "tools/**",
+        "tests/**",
+        "SKILLS/**",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        ".github/workflows/**",
+        "README.md",
+        "AGENTS.md"
+      ],
+      "argv": [
+        "python",
+        "tools/gov_ai_routing_audit.py",
+        "--repo",
+        "{repo}"
+      ],
+      "fingerprint": "6b1a21a9f3603cc43857b0f0c38d626956e50f9b25fc03c68f69d48e8159cf27",
+      "unknown_inputs_fresh_required": false
+    },
+    {
+      "key": "SKILLS/rule_audit/SKILL.md:responsibility_regressions",
+      "skill": "SKILLS/rule_audit/SKILL.md",
+      "id": "responsibility_regressions",
+      "sources": [
+        "tests/test_lean_validation.py",
+        "tests/test_workflow_policy_projection.py",
+        "tests/test_skill_router_architecture_review.py",
+        "tests/test_skill_routing_minimality.py",
+        "tests/test_workflow_skill_integration_v2.py"
+      ],
+      "inputs": [
+        "tools/**",
+        "tests/**",
+        "SKILLS/**",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        ".github/workflows/**",
+        "README.md",
+        "AGENTS.md"
+      ],
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "tests.test_lean_validation",
+        "tests.test_workflow_policy_projection",
+        "tests.test_skill_router_architecture_review",
+        "tests.test_skill_routing_minimality",
+        "tests.test_workflow_skill_integration_v2"
+      ],
+      "fingerprint": "3c168f946d3b733a23ff60336c1b536cd4a44112291386ce10e2213078d6fd2d",
+      "unknown_inputs_fresh_required": false
+    },
+    {
+      "key": "SKILLS/rule_audit/SKILL.md:governance_full_regressions",
+      "skill": "SKILLS/rule_audit/SKILL.md",
+      "id": "governance_full_regressions",
+      "sources": [
+        "tests/test_preflight_governance_transition.py",
+        "tests/test_preflight_governance_reopen.py",
+        "tests/test_execution_recovery_guards.py",
+        "tests/test_host_execution_evidence.py",
+        "tests/test_relocation_validation.py",
+        "tests/test_preflight_owned_interruption.py",
+        "tests/test_governance_reconcile.py",
+        "tests/test_jev_checkpoints.py",
+        "tests/test_jev_adapter.py",
+        "tests/test_jev_delegation.py",
+        "tests/test_gov_ai_routing_dot.py",
+        "tests/test_bounded_retry_routing.py",
+        "tests/test_work_unit_router.py",
+        "tests/test_governance_contract_audit.py",
+        "tests/test_govauto2_continuation.py",
+        "tests/test_job_scoped_controller.py",
+        "tests/test_job2_autonomy_contract.py",
+        "tests/test_governance_simplification.py"
+      ],
+      "inputs": [
+        "tools/**",
+        "tests/**",
+        "SKILLS/**",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        ".github/workflows/**",
+        "README.md",
+        "AGENTS.md"
+      ],
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "tests.test_preflight_governance_transition",
+        "tests.test_preflight_governance_reopen",
+        "tests.test_execution_recovery_guards",
+        "tests.test_host_execution_evidence",
+        "tests.test_relocation_validation",
+        "tests.test_preflight_owned_interruption",
+        "tests.test_governance_reconcile",
+        "tests.test_jev_checkpoints",
+        "tests.test_jev_adapter",
+        "tests.test_jev_delegation",
+        "tests.test_gov_ai_routing_dot",
+        "tests.test_bounded_retry_routing",
+        "tests.test_work_unit_router",
+        "tests.test_governance_contract_audit",
+        "tests.test_govauto2_continuation",
+        "tests.test_job_scoped_controller",
+        "tests.test_job2_autonomy_contract",
+        "tests.test_governance_simplification"
+      ],
+      "fingerprint": "42ee9e452416509c4c97b4fb2412d29757e780b01ddfdf5738c690eca0b3896d",
+      "unknown_inputs_fresh_required": false
+    }
+  ],
+  "terminal_plan": {
+    "mode": "VERIFY_ONLY",
+    "acceptance": [
+      "Demonstrate end-to-end lawful READY, single-writer RUNNING, execution, terminal and exact-main CI/ACK or explicitly report any host-dependent acceptance still blocked.",
+      "Negative tests reject stale input/base, foreign writer, forged child L4, unauthorized 2026 access, duplicate READY, double release, and false green CI; positive tests cover pre-plan abort and L3-parent/L4-child verified routing.",
+      "Reduce duplicate policy/plan/receipt owners with a concrete before/after file-and-step comparison; only preserve distinct safety predicates and minimal needed implementation.",
+      "One compact task report names changed files, required affected test results, original immutable evidence, measured/unknown cost, and the exact remaining user gate."
+    ],
+    "required_predicates": [
+      "SKILLS/workspace-hygiene/SKILL.md:workspace_diff",
+      "SKILLS/rule_audit/SKILL.md:workflow_projection",
+      "SKILLS/rule_audit/SKILL.md:responsibility_audit",
+      "SKILLS/rule_audit/SKILL.md:responsibility_regressions",
+      "SKILLS/rule_audit/SKILL.md:governance_full_regressions"
+    ],
+    "fresh_or_reuse": "Only exact PASS fingerprint; changed or unknown input requires fresh",
+    "ci_ack": "existing exact-SHA governance.yml / matching control-plane ACK"
+  },
+  "jev": {
+    "checkpoint": "MULTI_PATH_NEXT_ACTION",
+    "decision_class": "lawful_next_action_ranking",
+    "risk_level": "LOW",
+    "jev_invoked": false,
+    "input_scope": {
+      "question": "Which already legal task ordering minimizes repeated context and checks?",
+      "choices": {
+        "CANONICAL": "Legal order DIAGNOSE,IMPLEMENT,REVIEW,TERMINAL"
+      }
+    },
+    "input_evidence_hashes_or_compact_fingerprint": {
+      "sha256": "a299e6a5bcc5a6ce69d86c27c38befcd084f5cd2409dbf9b4ef9ef0171710bca"
+    },
+    "input_fingerprint": "a299e6a5bcc5a6ce69d86c27c38befcd084f5cd2409dbf9b4ef9ef0171710bca",
+    "result": null,
+    "confidence_or_uncertainty": null,
+    "deterministic_facts": {
+      "legal_alternative_hashes": {
+        "CANONICAL": "c73733a82798b00d310d614fbb5ce6d64fd30376005275200342ec4eeb8757cd"
+      },
+      "authority_change_permitted": false
+    },
+    "advisory_effect": "NONE",
+    "override_or_fallback": "DETERMINISTIC_FALLBACK",
+    "material_effect": false,
+    "skip_reason": "deterministic_unique_answer",
+    "state": "SKIPPED"
+  },
+  "ledger": {
+    "units": {},
+    "executions": [],
+    "reads": {},
+    "artifacts": {},
+    "derivations": {},
+    "checks": {},
+    "retry_binding": null
+  },
+  "routing_facts": {
+    "DIAGNOSE": {
+      "mode": "COORDINATOR",
+      "lineage": "GOV-DISPATCH-LEAN-20261021",
+      "domain": "governance_repair",
+      "handles": [],
+      "shared_state": [
+        "canonical-repo"
+      ]
+    },
+    "IMPLEMENT": {
+      "mode": "COORDINATOR",
+      "lineage": "GOV-DISPATCH-LEAN-20261021",
+      "domain": "governance_repair",
+      "handles": [],
+      "shared_state": [
+        "canonical-repo"
+      ]
+    },
+    "REVIEW": {
+      "mode": "CHILD",
+      "lineage": "GOV-DISPATCH-LEAN-20261021",
+      "domain": "governance_review",
+      "handles": [],
+      "shared_state": [],
+      "new_agent_reason": "independent_review",
+      "baton_pointer": "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/review-baton.json"
+    },
+    "TERMINAL": {
+      "mode": "COORDINATOR",
+      "lineage": "GOV-DISPATCH-LEAN-20261021",
+      "domain": "governance_repair",
+      "handles": [],
+      "shared_state": [
+        "canonical-repo"
+      ]
+    }
+  },
+  "execution_waves": [
+    [
+      "DIAGNOSE"
+    ],
+    [
+      "IMPLEMENT"
+    ],
+    [
+      "REVIEW"
+    ],
+    [
+      "TERMINAL"
+    ]
+  ],
+  "plan_sha256": "cb67c165a1765605551c6b10e81c87874ab099ef9d906ba8ca240525391f6bae"
+}
