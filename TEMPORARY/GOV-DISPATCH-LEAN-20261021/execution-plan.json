@@ -2773,14 +2773,14 @@
         }
       },
       "REVIEW": {
-        "state": "INVALIDATED",
+        "state": "DONE",
         "outputs": {
           "evidence": {
             "status": "PASS",
             "verdict": "PASS",
             "unresolved_findings": 0,
             "critical_findings": [],
-            "source_checkpoint": "0d99c444ca14beffa3ad22af23f3df6972906b1a",
+            "source_checkpoint": "cce3f84622ee9c54a7129a2c027201dc863693ef",
             "source_bindings": {
               "README.md": {
                 "hash_mode": "UTF8_LF",
@@ -2796,11 +2796,11 @@
               },
               "tools/execution_planner.py": {
                 "hash_mode": "UTF8_LF",
-                "sha256": "f3b51fff5db7ea285673b2a7d1530f5d1b8a4ae3a2692f00d3c55f35ba97f326"
+                "sha256": "979667109bb3a80d8fecac50a6d52d808376847bdf44ee01044e1bf501aa5f01"
               },
               "tests/test_execution_planner.py": {
                 "hash_mode": "UTF8_LF",
-                "sha256": "9cf94d0858ad663c59c76246aa364f7a212183714d13c9811d45a83bdea39da6"
+                "sha256": "f8d66e65e174dd29302eab5dbdc4af918b8a1968c8ca512cfb42826b862ced75"
               },
               "tools/job_controller.py": {
                 "hash_mode": "UTF8_LF",
@@ -2823,27 +2823,37 @@
                 "sha256": "3598142bce5fab51d1a0f764ecf82c02dee2bf8db2af80336146f87d9cfad365"
               }
             },
+            "native_runtime": {
+              "model": "gpt-6.1-sol",
+              "reasoning": "xhigh",
+              "thread_id": "01a15cbc-a12a-7f72-b2b9-4c95d19ca148",
+              "turn_id": "01a15d26-d434-7860-a408-f53e404c6f0e",
+              "source": "NATIVE_TURN_CONTEXT",
+              "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\21\\rollout-2026-10-21T12-33-48-01a15cbc-a12a-7f72-b2b9-4c95d19ca148.jsonl",
+              "writer_ownership_certified": false
+            },
             "host_limitations": [
-              "Actual L3-parent/L4-child activation remains NOT_OBSERVED. This reused L4 review under the original L4 writer does not establish that capability.",
-              "Final stable-source selected checks and external exact-main CI, matching ACK and transport retirement remain PENDING."
+              "Actual L3-parent/L4-child activation remains NOT_OBSERVED; this reused L4 reviewer under the original L4 writer does not establish it.",
+              "Final selected checks and external exact-main CI, matching ACK and transport retirement remain PENDING."
             ],
             "notes": [
-              "The original two-finding LOCAL_REPAIR/NG and subsequent repair acceptance remain historical evidence. Their repaired predicates are unchanged in this delta.",
-              "The new context closure binds exact same-task zero-science governance snapshots to the committed terminal owner, its native original-writer seal and completed reader profiles. It checks snapshot SHA256/Git-blob identities and present bytes while preserving strict tracked source, validation, checker and effect ownership.",
-              "The cache condition now avoids introducing consumed-control dependencies for ordinary tasks. Consumed repair evidence and explicit pre-plan recovery still require exact Input/Base/Lock identities.",
-              "Declared physical source blobs matched the reviewed checkpoint. The projected test text independently matched SHA256 3598142bce5fab51d1a0f764ecf82c02dee2bf8db2af80336146f87d9cfad365 and Git blob a3cfcd4c0f3126f25056977005fffe79db9b0031. Its physical path was not opened. No tests, mutations, fetches or delegation were performed.",
-              "Supplied evidence reports 20 affected tests PASS in 35.02 seconds. The diagnostic invocation with 20 actual passes and two malformed loader IDs remains non-PASS as an invocation; the omitted underlying case has a separate PASS receipt. The prior selected attempt remains non-PASS and is not replaced by these focused results.",
-              "This PASS covers reviewed source. The compact final report, concrete before/after owner and file/step comparison, measured versus UNKNOWN cost, final selected checks and external terminal evidence remain completion requirements. Existing BLOCKED establishes no administrative CANCELLED capability.",
-              "Scoped audit counts: Semantic Conflicts=0; Logic Conflicts=0; AGENTS Conflicts=0; WORKSPACE_POLICY Conflicts=0; README Responsibility Violations=0; Rule/Authority Duplications=0; Responsibility Overlaps=0; Legacy Residues=0; Wrong-location Artifacts=0; Version/Generation Conflicts=0; Dead/Stale References=0; Missing Registrations/Documentation=0; Orphan/Redundant Artifacts=0; Unexpected Conflicts=0; Repairs Applied=0 in this read-only delta review, with the original writer's two repaired findings preserved historically; User Decisions Required=0; Total Unresolved=0; Status=PASS.",
-              "Source bindings use UTF-8 text with CRLF normalized to LF and exclude mutable lifecycle/report files."
+              "The minimal delta permits only lifecycle and task-generated paths already delegated by the immutable original-base policy. A later policy edit cannot expand this exception. Existing terminal ARCHITECTURE_REVIEW_STATE handling is consequently permitted while foreign model paths remain rejected.",
+              "Source ancestry now follows exact commit headers, requires one parent per successor, rejects disconnected or merged ancestry, and uses the existing exact-object recovery seam for missing pinned commits. It avoids shallow merge-base false rejection without granting additional mutation scope.",
+              "The earlier reviewed source remains accepted, including both repaired original findings and the sealed cold-context/cache changes. The original LOCAL_REPAIR/NG and non-PASS selected attempts remain historical evidence.",
+              "The supplied receipt reports 21 scope tests PASS in 132.16 seconds. No tests, mutations, fetches or delegation were performed by this reviewer.",
+              "Reviewed physical source blobs matched cce3f84622ee9c54a7129a2c027201dc863693ef. The unchanged inline test snapshot matched SHA256 3598142bce5fab51d1a0f764ecf82c02dee2bf8db2af80336146f87d9cfad365 and Git blob a3cfcd4c0f3126f25056977005fffe79db9b0031; its physical path was not opened.",
+              "This receipt follows the explicitly requested checkpoint and input.source_checkpoint. The baton top-level source_checkpoint still names the prior checkpoint and is a stale generated pointer, not the reviewed source identity.",
+              "This PASS covers source review. Final selected checks, the compact completion report and before/after comparison, measured versus UNKNOWN cost, exact terminal-main CI, matching ACK and retirement remain completion requirements. No administrative CANCELLED capability is established.",
+              "Scoped audit counts: Semantic Conflicts=0; Logic Conflicts=0; AGENTS Conflicts=0; WORKSPACE_POLICY Conflicts=0; README Responsibility Violations=0; Rule/Authority Duplications=0; Responsibility Overlaps=0; Legacy Residues=0; Wrong-location Artifacts=0; Version/Generation Conflicts=0; Dead/Stale References=0; Missing Registrations/Documentation=0; Orphan/Redundant Artifacts=0; Unexpected Conflicts=0; Repairs Applied=0 in this read-only delta review; User Decisions Required=0; Total Unresolved=0; Status=PASS.",
+              "Source bindings use UTF-8 with CRLF normalized to LF and exclude mutable lifecycle/report files."
             ]
           }
         },
-        "output_fingerprint": "82c302f1cabe963c7092d1a13dc3228b5ba635062a57c969e762a114b11ab2b1",
+        "output_fingerprint": "07ccc79b47ae7375cdf01cf561c77567d1c71c6ae58ea5aa1b03156a4deb218f",
         "consumed_inputs": {
-          "source": "42f87879d9ff3bbf2e087fd6ae3881a09bc1dc6ccfc6bcc7b357ab7cddbd38ee",
-          "source:file:tools/execution_planner.py": "f3b51fff5db7ea285673b2a7d1530f5d1b8a4ae3a2692f00d3c55f35ba97f326",
-          "source:file:tests/test_execution_planner.py": "d9df46a0458934409407873ab9c48b9a50f0aa09b7389f44cf7c473450cd5f8c",
+          "source": "c8cbc7b3a7d70ec4bc6c205cf99af28bdc9a665fb9e9a34ab49b74c35086f4e1",
+          "source:file:tools/execution_planner.py": "979667109bb3a80d8fecac50a6d52d808376847bdf44ee01044e1bf501aa5f01",
+          "source:file:tests/test_execution_planner.py": "fcdd512c960e3fb2a63b99ca52cde2c86147a3da01cfb58e9fd3d2e6e74c4b9b",
           "source:file:tools/job_controller.py": "66d84503e47aaa2bb3ee22cdc3b16e1b0368116cd12a3dd5abbe36764fa907a0",
           "source:file:tools/execution_readiness.py": "b74799ef0f418fcc3ef35c71afc2fb75c7b33e15a056a5942461636a99b9857b",
           "source:file:tools/skill_router.py": "bd796e49369d185c4ed2672bac43743d2c6735181e5cb15a4f63db9419746017",
@@ -2859,15 +2869,15 @@
         },
         "runtime_profile": "SOL_XHIGH",
         "mutations": [],
-        "skill": "SKILLS/rule_audit/SKILL.md",
-        "plan_version": 6,
+        "skill": null,
+        "plan_version": 8,
         "material_effects": {},
         "material_text_identities": {},
         "native_runtime": {
           "model": "gpt-6.1-sol",
           "reasoning": "xhigh",
           "thread_id": "01a15cbc-a12a-7f72-b2b9-4c95d19ca148",
-          "turn_id": "01a15ceb-36eb-7462-8e4d-6c14c75e8051",
+          "turn_id": "01a15d26-d434-7860-a408-f53e404c6f0e",
           "source": "NATIVE_TURN_CONTEXT",
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\21\\rollout-2026-10-21T12-33-48-01a15cbc-a12a-7f72-b2b9-4c95d19ca148.jsonl",
           "writer_ownership_certified": false,
@@ -2981,6 +2991,28 @@
         "output_fingerprint": "c8cbc7b3a7d70ec4bc6c205cf99af28bdc9a665fb9e9a34ab49b74c35086f4e1",
         "consumed_inputs": {
           "diagnosis": "944b3021d81386d199b3c0b6a2f90f0885a8419d3ee57e5dc655963e8c39bc90"
+        }
+      },
+      {
+        "unit_id": "REVIEW",
+        "plan_version": 8,
+        "output_fingerprint": "07ccc79b47ae7375cdf01cf561c77567d1c71c6ae58ea5aa1b03156a4deb218f",
+        "consumed_inputs": {
+          "source": "c8cbc7b3a7d70ec4bc6c205cf99af28bdc9a665fb9e9a34ab49b74c35086f4e1",
+          "source:file:tools/execution_planner.py": "979667109bb3a80d8fecac50a6d52d808376847bdf44ee01044e1bf501aa5f01",
+          "source:file:tests/test_execution_planner.py": "fcdd512c960e3fb2a63b99ca52cde2c86147a3da01cfb58e9fd3d2e6e74c4b9b",
+          "source:file:tools/job_controller.py": "66d84503e47aaa2bb3ee22cdc3b16e1b0368116cd12a3dd5abbe36764fa907a0",
+          "source:file:tools/execution_readiness.py": "b74799ef0f418fcc3ef35c71afc2fb75c7b33e15a056a5942461636a99b9857b",
+          "source:file:tools/skill_router.py": "bd796e49369d185c4ed2672bac43743d2c6735181e5cb15a4f63db9419746017",
+          "source:file:tools/work_unit_router.py": "6b686002ec66bd2271bfcb58f02d45a52a8b96674e144e69ede81161ed02e397",
+          "source:file:tools/validate_dispatch_content.ps1": "417767e49abd4f7ed2a6bd36a8da39c48f92d7f854133a6d20de0f01d0ace11b",
+          "source:file:tools/ack_dispatch.ps1": "219f9afd14ac34a475bd6073cb89946bb68cab1acf6ac986c9f1bac7f0a1ab68",
+          "source:file:tools/finalize_dispatch.ps1": "597b2f981b9d4b132bcf91ddbe6c5665f4b3f03b011055fba632a677ba49ddc3",
+          "source:file:tools/validate_terminal_current_status.ps1": "a0c397fe56bf996838d6925c1ed3effeea29513797b38f032ab4aa801ad1ba00",
+          "source:file:tests/test_terminal_workflow_reliability.py": "23a519b8728ff846b23fe576a727ebf736383093684890becfd1297f0f6c0df2",
+          "source:file:CENTRAL/DISPATCH_CONTRACT.md": "d783b8baae038dd7b49de48c84d102c2af937b59447cdcb7cf3905584a2569d8",
+          "source:file:CENTRAL/WORKSPACE_POLICY.md": "2d1a433f2bb64870ec88790e6a6ac82d6602b914aade67fbaae7e1fe2b71380d",
+          "source:file:README.md": "0957df2ea724d979d30d333b3e3305d6fc52ffa3f5482c8a891a0457df7d19e3"
         }
       }
     ],
