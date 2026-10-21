@@ -2808,7 +2808,7 @@
         }
       },
       "REVIEW": {
-        "state": "INVALIDATED",
+        "state": "DONE",
         "outputs": {
           "evidence": {
             "status": "PASS",
@@ -2856,36 +2856,40 @@
               "tests/test_lean_dispatch.py": {
                 "hash_mode": "UTF8_LF",
                 "sha256": "3598142bce5fab51d1a0f764ecf82c02dee2bf8db2af80336146f87d9cfad365"
+              },
+              "RESULTS/GOV-DISPATCH-LEAN-20261021.md": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "2370d6c3e33910d9edef385783bbcbb5014e3b23ab521e2dace1dbea0080133e"
               }
             },
             "native_runtime": {
               "model": "gpt-6.1-sol",
               "reasoning": "xhigh",
               "thread_id": "01a15cbc-a12a-7f72-b2b9-4c95d19ca148",
-              "turn_id": "01a15d35-184e-7d91-b4a9-ab90eb8db78e",
+              "turn_id": "01a15d56-c012-7523-8c87-fcfbde6dbc91",
               "source": "NATIVE_TURN_CONTEXT",
               "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\21\\rollout-2026-10-21T12-33-48-01a15cbc-a12a-7f72-b2b9-4c95d19ca148.jsonl",
               "writer_ownership_certified": false
             },
             "host_limitations": [
-              "Actual L3-parent/L4-child activation remains NOT_OBSERVED; this reused L4 reviewer under the original L4 writer does not establish it.",
-              "Responsibility regressions remain PENDING. External exact-main CI, matching ACK and transport retirement remain PENDING."
+              "Actual L3-parent/L4-child activation remains NOT_OBSERVED. The report distinguishes it from the observed L4-parent/L4-reviewer relationship and synthetic guard tests.",
+              "External exact-main CI, matching ACK and transport retirement remain PENDING; neither this receipt nor the report predeclares them."
             ],
             "notes": [
-              "Evidence-only delta verified: the projected test snapshot adds exactly git_commit=cce3f84622ee9c54a7129a2c027201dc863693ef and hash_mode=UTF8_LF. Its path, Git blob, SHA256 and text are unchanged from the previously verified snapshot.",
-              "The exact commit:path resolves to Git blob a3cfcd4c0f3126f25056977005fffe79db9b0031. Snapshot text matches that Git-blob identity and UTF8_LF SHA256 3598142bce5fab51d1a0f764ecf82c02dee2bf8db2af80336146f87d9cfad365. This completes the typed source pin without weakening validation.",
-              "Baton top-level source_checkpoint and input.source_checkpoint now both match cce3f84622ee9c54a7129a2c027201dc863693ef. Declared source identities remain unchanged; all prior source-review PASS judgments and source_bindings are preserved.",
-              "No program rescan, tests, mutations, fetches or delegation were performed. The physical tests/test_lean_dispatch.py path was not opened.",
-              "The coordinator reports the governance integration run PASS with 262 tests and two skips. Responsibility regressions are still pending; this evidence-only PASS does not establish final selected-check or external CI completion.",
-              "The original two-finding LOCAL_REPAIR/NG, its repairs, subsequent cold-context/cache repairs and non-PASS historical test attempts remain preserved. Existing BLOCKED establishes no administrative CANCELLED capability.",
-              "Scoped audit counts: Semantic Conflicts=0; Logic Conflicts=0; AGENTS Conflicts=0; WORKSPACE_POLICY Conflicts=0; README Responsibility Violations=0; Rule/Authority Duplications=0; Responsibility Overlaps=0; Legacy Residues=0; Wrong-location Artifacts=0; Version/Generation Conflicts=0; Dead/Stale References=0; Missing Registrations/Documentation=0; Orphan/Redundant Artifacts=0; Unexpected Conflicts=0; Repairs Applied=0 in this evidence-only review; User Decisions Required=0; Total Unresolved=0; Status=PASS.",
-              "Source bindings retain UTF-8 with CRLF normalized to LF and exclude mutable lifecycle/report files."
+              "The projected terminal report was independently reviewed and its exact UTF8_LF SHA256 verified. All eleven bindings are confirmed: the ten previously accepted source bindings remain unchanged, and the declared report artifact is now included.",
+              "The report supplies the concrete blocker/before/after/guard-owner comparison, document line counts and lifecycle-step comparison. It explicitly reports net document growth of 27 lines and makes no unsupported line-count, token, billing or CI-saving claim.",
+              "Versioned test counts are described as overlapping runs rather than aggregated evidence. Supplied reusable receipts record all five selected checks PASS; the coordinator reports responsibility regressions including the complete Planner product run and governance regressions with two explicit skips. No tests were rerun by this reviewer.",
+              "The original two-finding NG, subsequent repairs, cancelled incomplete broad sweep and unknown costs remain visible or referenced to retained machine evidence. CANCELLED describes that stopped sweep, not a fabricated task lifecycle capability.",
+              "The report preserves inherited Job4.5 science and UNVERIFIED historical provenance, the model/PIT/raw-data and 2026 boundaries, the original Task/Input/Base/Lock/Writer, and one-use grant consumption. It grants no successor governance or research authority.",
+              "The report separates completed source/package work from formal external closure. Its Next Gate requires exact-main CI and matching ACK/retirement before treating closure as established.",
+              "No unchanged-program rescan, tests, mutations, fetches, delegation or INDEPENDENT_TERMINAL_OVERLAY was used. The report and new test were consumed only through their projected snapshots; neither physical path was opened.",
+              "Scoped audit counts: Semantic Conflicts=0; Logic Conflicts=0; AGENTS Conflicts=0; WORKSPACE_POLICY Conflicts=0; README Responsibility Violations=0; Rule/Authority Duplications=0; Responsibility Overlaps=0; Legacy Residues=0; Wrong-location Artifacts=0; Version/Generation Conflicts=0; Dead/Stale References=0; Missing Registrations/Documentation=0; Orphan/Redundant Artifacts=0; Unexpected Conflicts=0; Repairs Applied=0 in this read-only report review; User Decisions Required=0; Total Unresolved=0; Status=PASS."
             ]
           }
         },
-        "output_fingerprint": "1ebcdb2be32530470a5547d2a97ea53ccbd41b84ec038d8a9085e8dccfde160b",
+        "output_fingerprint": "5788fe2053c8968b8d6a8988f08aca9d7a19292e4386207401289b6cc41831e1",
         "consumed_inputs": {
-          "source": "f13961aa4e44e31da24986a4c387a43aba110ee4c29eb0071fa78a0fdafe3a4d",
+          "source": "4954dfd5f847d79ff6b22de2e1d314887179a092126f7d1bc41cebe547f4afae",
           "source:file:tools/execution_planner.py": "979667109bb3a80d8fecac50a6d52d808376847bdf44ee01044e1bf501aa5f01",
           "source:file:tests/test_execution_planner.py": "fcdd512c960e3fb2a63b99ca52cde2c86147a3da01cfb58e9fd3d2e6e74c4b9b",
           "source:file:tools/job_controller.py": "66d84503e47aaa2bb3ee22cdc3b16e1b0368116cd12a3dd5abbe36764fa907a0",
@@ -2904,14 +2908,14 @@
         "runtime_profile": "SOL_XHIGH",
         "mutations": [],
         "skill": null,
-        "plan_version": 9,
+        "plan_version": 10,
         "material_effects": {},
         "material_text_identities": {},
         "native_runtime": {
           "model": "gpt-6.1-sol",
           "reasoning": "xhigh",
           "thread_id": "01a15cbc-a12a-7f72-b2b9-4c95d19ca148",
-          "turn_id": "01a15d35-184e-7d91-b4a9-ab90eb8db78e",
+          "turn_id": "01a15d56-c012-7523-8c87-fcfbde6dbc91",
           "source": "NATIVE_TURN_CONTEXT",
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\21\\rollout-2026-10-21T12-33-48-01a15cbc-a12a-7f72-b2b9-4c95d19ca148.jsonl",
           "writer_ownership_certified": false,
@@ -2922,7 +2926,7 @@
         }
       },
       "TERMINAL": {
-        "state": "WAIT_INPUT",
+        "state": "INVALIDATED",
         "outputs": {
           "evidence": {
             "task_id": "GOV-DISPATCH-LEAN-20261021",
@@ -3186,6 +3190,28 @@
         "output_fingerprint": "4954dfd5f847d79ff6b22de2e1d314887179a092126f7d1bc41cebe547f4afae",
         "consumed_inputs": {
           "diagnosis": "944b3021d81386d199b3c0b6a2f90f0885a8419d3ee57e5dc655963e8c39bc90"
+        }
+      },
+      {
+        "unit_id": "REVIEW",
+        "plan_version": 10,
+        "output_fingerprint": "5788fe2053c8968b8d6a8988f08aca9d7a19292e4386207401289b6cc41831e1",
+        "consumed_inputs": {
+          "source": "4954dfd5f847d79ff6b22de2e1d314887179a092126f7d1bc41cebe547f4afae",
+          "source:file:tools/execution_planner.py": "979667109bb3a80d8fecac50a6d52d808376847bdf44ee01044e1bf501aa5f01",
+          "source:file:tests/test_execution_planner.py": "fcdd512c960e3fb2a63b99ca52cde2c86147a3da01cfb58e9fd3d2e6e74c4b9b",
+          "source:file:tools/job_controller.py": "66d84503e47aaa2bb3ee22cdc3b16e1b0368116cd12a3dd5abbe36764fa907a0",
+          "source:file:tools/execution_readiness.py": "b74799ef0f418fcc3ef35c71afc2fb75c7b33e15a056a5942461636a99b9857b",
+          "source:file:tools/skill_router.py": "bd796e49369d185c4ed2672bac43743d2c6735181e5cb15a4f63db9419746017",
+          "source:file:tools/work_unit_router.py": "6b686002ec66bd2271bfcb58f02d45a52a8b96674e144e69ede81161ed02e397",
+          "source:file:tools/validate_dispatch_content.ps1": "417767e49abd4f7ed2a6bd36a8da39c48f92d7f854133a6d20de0f01d0ace11b",
+          "source:file:tools/ack_dispatch.ps1": "219f9afd14ac34a475bd6073cb89946bb68cab1acf6ac986c9f1bac7f0a1ab68",
+          "source:file:tools/finalize_dispatch.ps1": "597b2f981b9d4b132bcf91ddbe6c5665f4b3f03b011055fba632a677ba49ddc3",
+          "source:file:tools/validate_terminal_current_status.ps1": "a0c397fe56bf996838d6925c1ed3effeea29513797b38f032ab4aa801ad1ba00",
+          "source:file:tests/test_terminal_workflow_reliability.py": "23a519b8728ff846b23fe576a727ebf736383093684890becfd1297f0f6c0df2",
+          "source:file:CENTRAL/DISPATCH_CONTRACT.md": "d783b8baae038dd7b49de48c84d102c2af937b59447cdcb7cf3905584a2569d8",
+          "source:file:CENTRAL/WORKSPACE_POLICY.md": "2d1a433f2bb64870ec88790e6a6ac82d6602b914aade67fbaae7e1fe2b71380d",
+          "source:file:README.md": "0957df2ea724d979d30d333b3e3305d6fc52ffa3f5482c8a891a0457df7d19e3"
         }
       }
     ],
