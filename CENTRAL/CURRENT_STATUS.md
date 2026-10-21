@@ -1,21 +1,21 @@
 # Current Status
 
 Task: GOV-DISPATCH-LEAN-20261021
-Task Status: RUNNING
+Task Status: COMPLETE
 Job: JOB4_5
 Job Complete: true
 terminal_status_sync_token: GOVLEAN1021
 
-The original writer and RUNNING lock own this bounded governance migration. The
-one-use two-file pre-plan repair is consumed; the published execution plan owns
-subsequent source changes. Focused implementation tests passed; independent
-read-only review and the selected terminal checks/CI/ACK remain in progress.
-
-Job4.5 science remains previously accepted42/42, with historical provenance
-UNVERIFIED and no new replay. Models, source/PIT/accounting, Job5 and sealed2026
-remain unchanged. Actual L3-parent/L4-child host activation is not yet observed.
+Bounded governance source and independent review are complete. Formal publication
+requires exact-main CI, matching ACK and conditional transport retirement;
+those external records own completion evidence. Original Task/Input/Base/Writer/Lock
+are preserved. Actual L3-parent/L4-child host activation remains NOT_OBSERVED.
+Job4.5 science42/42 remains inherited, provenance UNVERIFIED, replay0. Models,
+Job5-8, production and sealed2026 remain unchanged.
 
 ## Next Gate
 
-GOVLEAN1021: finish this original task's selected checks, exact-main CI, matching
-ACK and transport retirement. No successor governance or research task is started.
+GOVLEAN1021: read exact-main CI and matching terminal dispatch ACK/retirement.
+Once those records establish closure, await the next explicitly authorized
+existing READY; do not rerun this completed task. No next research, governance
+migration or release is authorized by this task.
