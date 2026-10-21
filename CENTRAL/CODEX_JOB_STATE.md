@@ -1,19 +1,20 @@
-status: COMPLETE
-task_id: GOV-LEAN-GITHUB-TOKEN-JEV-20261012
+status: PREPARED_PENDING_NATIVE_PREFLIGHT
+task_id: GOV-DISPATCH-LEAN-20261021
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 10f09d3c05940cbac5b48834a3015db5838de3ca
-dispatch_parent_commit: 5310f06cfa4acd064b821ae812366bbb5581585c
+dispatch_base_commit: 483a9bd8a79128718e77ab433e78c8f95a5226d1
+dispatch_parent_commit: a5064c5cbbfd8e436c7b00b71467664bc7a4270e
 mainline_job: JOB4_5
 reopen_job: JOB4_5
 reopen_from_job: JOB4_5
 authority_mode: GOVERNANCE_REOPEN
 job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
+execution_scope: ROADMAP_JOB
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: GOVLEAN1012
-ingress: DATA/Download/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.md
+terminal_status_sync_token: GOVLEAN1021
+ingress: DATA/Download/GOV-DISPATCH-LEAN-20261021.md
 intent_schema: EXECUTION_INTENT_V1
 recommended_level: LEVEL_4
 recommended_runtime_display: GPT-6.1 Sol / XHigh
@@ -21,29 +22,10 @@ recommended_profile: SOL_XHIGH
 execution_profile: SOL_XHIGH
 runtime_model: gpt-6.1-sol
 runtime_reasoning_effort: xhigh
-executor_thread_id: 01a12e71-e966-7071-8736-c33ea5c6da38
+executor_thread_id: UNVERIFIED_PENDING_NATIVE_PREFLIGHT
 execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
-read_paths: README.md, CENTRAL/CURRENT_STATUS.md, CENTRAL/ROADMAP.md, CENTRAL/DISPATCH_CONTRACT.md, CENTRAL/MAINLINE_AUTHORIZATION.json, CENTRAL/ACTIVE_JOB_CONTRACT.json, .github/workflows/governance.yml, tools/jev_adapter.py, tools/jev_checkpoints.py, CENTRAL/SKILL_ROUTING_POLICY.json, CENTRAL/AI_RUNTIME_LEVELS.json
+read_paths: README.md, CENTRAL/CURRENT_STATUS.md, CENTRAL/DISPATCH_CONTRACT.md, CENTRAL/WORKSPACE_POLICY.md, CENTRAL/ROADMAP.md, CENTRAL/MAINLINE_AUTHORIZATION.json, CENTRAL/ACTIVE_JOB_CONTRACT.json, SKILLS/execution-planner/SKILL.md, tools/execution_planner.py, tools/job_controller.py, tools/finalize_dispatch.ps1, tests/test_execution_planner.py
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 4834acecc55191b31969a8bf93bf4a425548e81b
-skill_route_class: governance_repair
-resolved_skill_chain: SKILLS/execution-planner/SKILL.md
-architecture_review_triggers: calendar_age
-governance_stage_bundle: workspace-hygiene>rule_audit>rule_audit>workspace-hygiene
-execution_scope: ROADMAP_JOB
-previous_bounded_repair_grant: DATA/Download/GOV-LEAN-GITHUB-TOKEN-JEV-20261012/terminal-current-status-compatibility-authorization.json
-previous_bounded_repair_grant_blob: f032dcd903eab222136ce287f777450d044e3803
-previous_bounded_repair_original_authorization_blob: e7d806b77469915a2378edc9be85994fc0102460
-previous_bounded_repair_authorization_id: GOVLEAN_TERMINAL_RESEARCH_CHAIN_20261013
-previous_bounded_repair_grant_consumed: true
-previous_bounded_repair_grant_publication_commit: 26bc11d543366ab93042ce2499cba10139889bc1
-bounded_repair_grant: DATA/Download/GOV-LEAN-GITHUB-TOKEN-JEV-20261012/legacy-diagnostic-compatibility-authorization.json
-bounded_repair_grant_blob: 7d9662bc681db7069e6ed42629ca0606665b7b11
-bounded_repair_original_authorization_blob: c9401471fcb938cbd8483d955ef939a2f0871992
-bounded_repair_authorization_id: GOVLEAN_LEGACY_DIAGNOSTIC_TEST_ONLY_20261013
-bounded_repair_grant_consumed: true
-bounded_repair_grant_publication_commit: 8e8df6b2ffb5f3a203c46851199ead8b7f53abac
-execution_plan_blob: a57ff9bff6a0ee69bd2e5bb552340089cbed710a
-execution_plan_version: 14
-execution_plan_sha256: 29b45252c3030f8cec2ec05bb213c58b499f5a4f360405764b4996c886403e74
-execution_plan_terminal_reference: 483a9bd8a79128718e77ab433e78c8f95a5226d1:RESULTS/GOV-LEAN-GITHUB-TOKEN-JEV-20261012.json#execution_plan
+input_hash_or_blob: 4ff57443bc1b6d089c8dbab80db5b2f5139c1e74
+executor_note: User-authorized scope uploaded to GitHub; pending verified native executor identity and pre-ready host checks. No lock acquired.
+planner_compiled: false
