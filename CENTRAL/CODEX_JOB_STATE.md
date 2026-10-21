@@ -1,6 +1,6 @@
 status: RUNNING
 executor_status: PENDING
-executor_note: User decision received (Agree) for exact same-lock two-file pre-plan compatibility repair; coordinator is durably binding that approved decision. No new lock, preflight, plan or main mutation.
+executor_note: USER_ENTRY_COMMAND do job is the user's sole manual start/resume command. For this already RUNNING task, the originally bound native executor must verify original task/input/base/lock/writer and use the existing same-lock resume/activity path, not acquisition preflight or a new READY. User Agree has already authorized the two-file pre-plan repair; read DATA/Download/GOV-DISPATCH-LEAN-20261021/planner-transition-bootstrap-repair-authorization.json published at 2d7d6dbdb6b7ccaf8dcfab91b7ca419b30e38ab9 (blob e98747fab2629ff8f5c1056f0b43b88de5e5c3e0), verify/bind and consume once, publish the first plan, then continue the original task. No repeated user paste/approval, second lock, rewritten Input/Base, retry reset or main mutation by coordinator. READY tasks still require normal acquisition preflight; a foreign writer must STOP.
 executor_checkpoint: 483a9bd8a79128718e77ab433e78c8f95a5226d1
 task_id: GOV-DISPATCH-LEAN-20261021
 task_class: governance_repair
