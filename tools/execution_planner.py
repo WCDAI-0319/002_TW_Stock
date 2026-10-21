@@ -4307,9 +4307,27 @@ def _planned_repair_source_successor(root, binding, proof, checkpoint, chain, co
             or str(plan['version']) != proof.get('execution_plan_version')
             or plan['plan_sha256'] != proof.get('execution_plan_sha256')):
         raise PlanError('planned source successor changed authority')
-    _git(root, 'merge-base', '--is-ancestor', checkpoint, 'HEAD')
+    tip = _git(root, 'rev-parse', 'HEAD'); seen = set()
+    while tip != checkpoint:
+        if tip in seen or tip == binding['base_commit']:
+            raise PlanError('planned source successor disconnected ancestry')
+        seen.add(tip)
+        _exact_object(root, tip, 'tools/execution_planner.py')
+        headers = _git(root, 'cat-file', '-p', tip).split('\n\n', 1)[0]
+        parents = re.findall(r'^parent ([0-9a-f]{40})$', headers, re.M)
+        if len(parents) != 1:
+            raise PlanError('planned source successor disconnected/merged ancestry')
+        tip = parents[0]
     changed = _git(root, 'diff', '--name-only', checkpoint, 'HEAD').splitlines()
-    if set(changed) - set(plan['scope_paths']):
+    extra = set(changed) - set(plan['scope_paths'])
+    if extra:
+        # Existing lifecycle delegation belongs to the immutable base policy,
+        # never to a newly changed policy or a consumed one-use repair grant.
+        rule = json.loads(_exact_object(root, binding['base_commit'],
+                                       'CENTRAL/SKILL_ROUTING_POLICY.json'))['action_owner_routing']
+        extra -= set(rule['implicit_lifecycle_paths']) | {
+            'RESULTS/' + binding['task_id'] + suffix for suffix in rule['generated_task_suffixes']}
+    if extra:
         raise PlanError('planned source successor exceeded exact scope')
     return {p: _git(root, 'rev-parse', 'HEAD:' + p) for p in changed}
 

@@ -1087,6 +1087,9 @@ class PlannerBootstrapRepairScopeTests(unittest.TestCase):
         self.git('init'); self.git('config', 'user.name', 'Fixture'); self.git('config', 'user.email', 'fixture@example.invalid')
         self.git('config', 'core.autocrlf', 'false')
         for p in self.paths: self.save(p, 'before\n')
+        if getattr(self, 'include_terminal_policy', False):
+            self.save('CENTRAL/SKILL_ROUTING_POLICY.json',
+                      (ROOT / 'CENTRAL/SKILL_ROUTING_POLICY.json').read_text(encoding='utf8'))
         base = self.commit('original main')
         self.save('CENTRAL/CODEX_INPUT.md', getattr(self, 'source_input_text', 'original thin intent\n'))
         input_blob = self.git('hash-object', 'CENTRAL/CODEX_INPUT.md')
@@ -1168,7 +1171,8 @@ class PlannerBootstrapRepairScopeTests(unittest.TestCase):
             self.setUp()
         self.assertEqual(self.paths, self.verify())
 
-    def test_published_plan_allows_its_own_committed_source_successor_only(self):
+    def published_source_successor(self, *, terminal_policy=False):
+        self.include_terminal_policy = terminal_policy
         self.source_input_text = '```execution-intent\n' + json.dumps(intent()) + '\n```\n'
         self.setUp()
         md = {**metadata(), **{'task_id': self.binding['task_id'],
@@ -1188,7 +1192,10 @@ class PlannerBootstrapRepairScopeTests(unittest.TestCase):
         self.proof.update({k:v for k,v in self.state.items() if k.startswith('execution_plan_')})
         self.git('checkout', '--detach', self.checkpoint)
         self.save('tools/execution_planner.py', 'planned successor source\n')
-        successor = self.commit('source change inside published unit')
+        return self.commit('source change inside published unit')
+
+    def test_published_plan_allows_its_own_committed_source_successor_only(self):
+        successor = self.published_source_successor()
         self.assertEqual(self.paths, self.verify())
         self.save('MODEL/foreign.json', '{}'); self.commit('unplanned source scope')
         with self.assertRaises(planner.PlanError): self.verify()
@@ -1197,6 +1204,20 @@ class PlannerBootstrapRepairScopeTests(unittest.TestCase):
             self.verify({**self.proof, 'execution_plan_blob': '0'*40})
         self.save('tools/execution_planner.py', 'unstaged source drift\n')
         with self.assertRaises(planner.PlanError): self.verify()
+
+    def test_planned_source_successor_preserves_existing_terminal_lifecycle_owner(self):
+        self.published_source_successor(terminal_policy=True)
+        self.save('CENTRAL/ARCHITECTURE_REVIEW_STATE.json', '{}')
+        self.commit('existing delegated terminal lifecycle')
+        self.assertEqual(self.paths, self.verify())
+        self.save('MODEL/foreign.json', '{}'); self.commit('not a delegated lifecycle path')
+        with self.assertRaisesRegex(planner.PlanError, 'exceeded exact scope'): self.verify()
+
+    def test_planned_source_successor_uses_raw_single_parent_shallow_ancestry(self):
+        successor = self.published_source_successor()
+        (self.root / '.git/shallow').write_text(successor + '\n', encoding='utf8')
+        self.assertEqual('true', self.git('rev-parse', '--is-shallow-repository'))
+        self.assertEqual(self.paths, self.verify())
 
     def test_shallow_control_and_source_objects_keep_exact_parent_verification(self):
         pending = self.grant['expected_dispatch_head']
