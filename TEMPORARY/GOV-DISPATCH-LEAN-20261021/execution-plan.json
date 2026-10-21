@@ -96,7 +96,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 3,
+  "version": 4,
   "amendments": [
     {
       "version": 2,
@@ -120,6 +120,18 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "IMPLEMENT"
+    },
+    {
+      "version": 4,
+      "parent_plan_sha256": "42be2094449f05069aa9b484122c405b788e3ac90072d5af9f8a5484c2cd740d",
+      "kind": "ROUTING_FACTS",
+      "reason": "Reuse original available native L4 reviewer for hash-bound local retry; preserve completed first review and implementation receipts in previous Git plan versions.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "REVIEW"
+      ],
+      "subject_unit_id": null
     }
   ],
   "units": [
@@ -694,8 +706,8 @@
             "reasoning": null,
             "verified": false
           },
-          "handle": "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/review-baton.json",
-          "reused": false
+          "handle": "01a15cbc-a12a-7f72-b2b9-4c95d19ca148",
+          "reused": true
         },
         "retry_disposition": null,
         "requested_profile": "SOL_XHIGH",
@@ -706,9 +718,9 @@
         "manual_authorization_scope": null,
         "manual_runtime_unavailable_verified": false,
         "routing_reason": "task_type:governance_repair; governance_risk; DETERMINISTIC_FLOOR_FALLBACK",
-        "reused_agent_or_thread": false,
-        "reuse_handle_or_baton_pointer": "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/review-baton.json",
-        "new_agent_reason_if_any": "independent_review",
+        "reused_agent_or_thread": true,
+        "reuse_handle_or_baton_pointer": "01a15cbc-a12a-7f72-b2b9-4c95d19ca148",
+        "new_agent_reason_if_any": null,
         "continuing_owner": false,
         "parallel_with": [],
         "scope_paths": [],
@@ -1594,8 +1606,8 @@
             "reasoning": null,
             "verified": false
           },
-          "handle": "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/review-baton.json",
-          "reused": false
+          "handle": "01a15cbc-a12a-7f72-b2b9-4c95d19ca148",
+          "reused": true
         },
         "retry_disposition": null,
         "requested_profile": "SOL_XHIGH",
@@ -1606,9 +1618,9 @@
         "manual_authorization_scope": null,
         "manual_runtime_unavailable_verified": false,
         "routing_reason": "task_type:governance_repair; governance_risk; DETERMINISTIC_FLOOR_FALLBACK",
-        "reused_agent_or_thread": false,
-        "reuse_handle_or_baton_pointer": "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/review-baton.json",
-        "new_agent_reason_if_any": "independent_review",
+        "reused_agent_or_thread": true,
+        "reuse_handle_or_baton_pointer": "01a15cbc-a12a-7f72-b2b9-4c95d19ca148",
+        "new_agent_reason_if_any": null,
         "continuing_owner": false,
         "parallel_with": [],
         "scope_paths": [],
@@ -2743,10 +2755,19 @@
       "mode": "CHILD",
       "lineage": "GOV-DISPATCH-LEAN-20261021",
       "domain": "governance_review",
-      "handles": [],
+      "handles": [
+        {
+          "handle": "01a15cbc-a12a-7f72-b2b9-4c95d19ca148",
+          "lineage": "GOV-DISPATCH-LEAN-20261021",
+          "domain": "governance_review",
+          "available": true,
+          "trustworthy": true,
+          "profile": "SOL_XHIGH"
+        }
+      ],
       "shared_state": [],
       "new_agent_reason": "independent_review",
-      "baton_pointer": "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/review-baton.json",
+      "baton_pointer": "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/review-baton-round2.json",
       "activated_thread_id": "01a15cbc-a12a-7f72-b2b9-4c95d19ca148"
     },
     "TERMINAL": {
@@ -2773,5 +2794,5 @@
       "TERMINAL"
     ]
   ],
-  "plan_sha256": "42be2094449f05069aa9b484122c405b788e3ac90072d5af9f8a5484c2cd740d"
+  "plan_sha256": "c0e96277e482d44b3af77670fb69c426c1ff974b445f2b06c52abb2f8c0011c3"
 }
