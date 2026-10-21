@@ -96,7 +96,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 5,
+  "version": 6,
   "amendments": [
     {
       "version": 2,
@@ -142,6 +142,18 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "IMPLEMENT"
+    },
+    {
+      "version": 6,
+      "parent_plan_sha256": "a88952300c7ae37e125818b62ad2bb7694c9377290d20fb3f0d9811ea73dd386",
+      "kind": "ROUTING_FACTS",
+      "reason": "Same original available native L4 reviewer rechecks only sealed cold-context closure and cache-scope local fixes; original source PASS remains historical. No new agent/task/writer.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "REVIEW"
+      ],
+      "subject_unit_id": null
     }
   ],
   "units": [
@@ -2919,7 +2931,7 @@
       ],
       "shared_state": [],
       "new_agent_reason": "independent_review",
-      "baton_pointer": "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/review-baton-round2.json",
+      "baton_pointer": "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/review-baton-round3.json",
       "activated_thread_id": "01a15cbc-a12a-7f72-b2b9-4c95d19ca148"
     },
     "TERMINAL": {
@@ -2946,5 +2958,5 @@
       "TERMINAL"
     ]
   ],
-  "plan_sha256": "a88952300c7ae37e125818b62ad2bb7694c9377290d20fb3f0d9811ea73dd386"
+  "plan_sha256": "8a3832b7b68392b5c3f59679d2d56b3299156ae8eded32fc8224d9cbb205d652"
 }
