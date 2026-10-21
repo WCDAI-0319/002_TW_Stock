@@ -2184,8 +2184,129 @@
     "state": "SKIPPED"
   },
   "ledger": {
-    "units": {},
-    "executions": [],
+    "units": {
+      "DIAGNOSE": {
+        "state": "DONE",
+        "outputs": {
+          "evidence": {
+            "status": "DIAGNOSED",
+            "reference_repository": "WCDAI-0319/003_AI_Stock",
+            "reference_commit": "0270ee580d4492a17b77939e9af5ec74f883fc53",
+            "rows": [
+              {
+                "blocker": "Unknown descriptive actions pass thin-intent pre-ready checks then fail compile after RUNNING",
+                "guard": "Exact immutable input and registered semantic action owners",
+                "before_owner": "bootstrap syntax guard plus stricter post-lock compiler",
+                "planned_owner": "pre-ready construction rejects unknown executable actions; this exact consumed repair preserves original intent",
+                "003_pattern": "fixed INPUT and source-bound single TASK"
+              },
+              {
+                "blocker": "Compilation failure cannot produce a genuine plan but finalizer requires one",
+                "guard": "Original task/input/base/lock/writer, zero business effects, exact source CI",
+                "before_owner": "terminal requires plan for every intent task",
+                "planned_owner": "existing job controller verifies bounded pre-plan abort evidence; terminal uses the same verdict",
+                "003_pattern": "truthful cancelled/stopped evidence in original TASK"
+              },
+              {
+                "blocker": "Parent profile treated as universal child ceiling",
+                "guard": "Every actual native unit meets semantic floor; sole canonical writer",
+                "before_owner": "planner child route already supports stronger read-only child; host proof still needed",
+                "planned_owner": "retain own-unit floor and hash-bound review integration without semantic rewriting",
+                "003_pattern": "independent work packets and measured native receipt; no claimed global switch"
+              },
+              {
+                "blocker": "Repeated lifecycle prose and terminal validation owners",
+                "guard": "One control truth, exact SHA CI and conditional non-force publication",
+                "before_owner": "README, policy and dispatch prose plus repeated terminal derivation",
+                "planned_owner": "one policy trigger, dispatch procedure, planner ledger and compact report; retain distinct predicates",
+                "003_pattern": "thin entry and single task ledger, Git history for old evidence"
+              }
+            ],
+            "retained_guards": [
+              "2026 sealed",
+              "science/PIT/model frozen",
+              "original sole writer",
+              "exact immutable input/base/lock",
+              "native semantic floor",
+              "exact-main CI plus matching ACK",
+              "ordinary non-force CAS"
+            ],
+            "not_adopted": [
+              "003 narrative-only skip-CI closure rule",
+              "003 external platform assumptions"
+            ],
+            "costs": {
+              "tokens": "UNKNOWN",
+              "currency": "UNKNOWN",
+              "ci_savings": "UNKNOWN"
+            },
+            "native_l3_parent_l4_child_observation": "NOT_YET_OBSERVED; root migration is fixed native L4",
+            "preplan_repair": {
+              "source_checkpoint": "ce87142521f437896af35c1b5b55b0db2d0f8eda",
+              "grant_publication": "2d7d6dbdb6b7ccaf8dcfab91b7ca419b30e38ab9",
+              "consumption_commit": "f31280ad136cd58fa05aef7ee27055551c33842c",
+              "tests": {
+                "argv": [
+                  "python",
+                  "-B",
+                  "-m",
+                  "unittest",
+                  "-v",
+                  "tests.test_execution_planner.GovernanceActionCompatibilityTests",
+                  "tests.test_execution_planner.PlannerBootstrapRepairScopeTests",
+                  "tests.test_execution_planner.CompilerTests",
+                  "tests.test_execution_planner.InitialPlanRepairOwnershipTests",
+                  "tests.test_execution_planner.InitialTransitionPlanRepairOwnershipTests",
+                  "tests.test_execution_planner.NativePlanIntegrationTests",
+                  "tests.test_execution_planner.HigherReadOnlyChildTests"
+                ],
+                "exit_code": 0,
+                "elapsed_seconds": 127.27,
+                "log": "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/preplan-affected-planner.log",
+                "log_sha256": "6127213b555cb37251f29535dd2a36338357bdcbadff4af0e04eee375790ab83",
+                "source_sha256": {
+                  "tools/execution_planner.py": "8d1ab83b2675c688c49194e03cedd82a171924ecdd4f60b66f219aa9b568731a",
+                  "tests/test_execution_planner.py": "05d49e998c1b3b1f7e08c3ec5d968409d6d943db1efb63244b2d431f0dd7e3a3"
+                },
+                "optional_broad_sweep": "CANCELLED; original partial output retained, no PASS claim",
+                "tdd_red": {
+                  "exit_code": 1,
+                  "observed_reasons": [
+                    "unknown authority action",
+                    "Planner bootstrap intervening activity changed authority"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "output_fingerprint": "944b3021d81386d199b3c0b6a2f90f0885a8419d3ee57e5dc655963e8c39bc90",
+        "consumed_inputs": {},
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [],
+        "skill": null,
+        "plan_version": 1,
+        "material_effects": {},
+        "material_text_identities": {},
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "turn_id": "01a15c6b-d663-7ee3-a616-c7dd13a8dace",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\13\\rollout-2026-10-13T02-33-03-01a12e71-e966-7071-8736-c33ea5c6da38_01a13163-c2f6-7530-a2e5-787824f916a6.jsonl",
+          "writer_ownership_certified": false
+        }
+      }
+    },
+    "executions": [
+      {
+        "unit_id": "DIAGNOSE",
+        "plan_version": 1,
+        "output_fingerprint": "944b3021d81386d199b3c0b6a2f90f0885a8419d3ee57e5dc655963e8c39bc90",
+        "consumed_inputs": {}
+      }
+    ],
     "reads": {},
     "artifacts": {},
     "derivations": {},
