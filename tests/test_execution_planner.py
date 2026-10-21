@@ -1088,7 +1088,7 @@ class PlannerBootstrapRepairScopeTests(unittest.TestCase):
         self.git('config', 'core.autocrlf', 'false')
         for p in self.paths: self.save(p, 'before\n')
         base = self.commit('original main')
-        self.save('CENTRAL/CODEX_INPUT.md', 'original thin intent\n')
+        self.save('CENTRAL/CODEX_INPUT.md', getattr(self, 'source_input_text', 'original thin intent\n'))
         input_blob = self.git('hash-object', 'CENTRAL/CODEX_INPUT.md')
         self.binding = {'task_id': 'BOOTSTRAP-FIXTURE', 'input_blob': input_blob, 'base_commit': base,
             'executor_thread_id': 'native-original', 'execution_checkout': str(self.root),
@@ -1167,6 +1167,36 @@ class PlannerBootstrapRepairScopeTests(unittest.TestCase):
         with patch.object(self, 'create_activation', side_effect=activate_after_note):
             self.setUp()
         self.assertEqual(self.paths, self.verify())
+
+    def test_published_plan_allows_its_own_committed_source_successor_only(self):
+        self.source_input_text = '```execution-intent\n' + json.dumps(intent()) + '\n```\n'
+        self.setUp()
+        md = {**metadata(), **{'task_id': self.binding['task_id'],
+            'dispatch_base_commit': self.binding['base_commit'], 'input_blob': self.binding['input_blob'],
+            'executor_thread_id': self.binding['executor_thread_id'],
+            'execution_checkout': self.binding['execution_checkout'], 'target_repo': self.binding['target_repo']}}
+        row = unit('REPAIR'); row['mutates'] = row['side_effects'] = sorted(self.paths)
+        plan = planner.compile_plan(ROOT, md, intent(),
+            {'reads': [], 'mutations': sorted(self.paths), 'validations': [], 'artifacts': []}, units=[row])
+        self.git('checkout', '--detach', self.consumption)
+        relative = 'TEMPORARY/' + self.binding['task_id'] + '/execution-plan.json'
+        self.save(relative, plan)
+        self.state.update(execution_plan_path=relative, execution_plan_blob=self.git('hash-object', relative),
+            execution_plan_version='1', execution_plan_sha256=plan['plan_sha256'])
+        self.save_state(); publication = self.commit('first real published plan')
+        self.git('update-ref', 'refs/remotes/origin/gpt-dispatch', publication)
+        self.proof.update({k:v for k,v in self.state.items() if k.startswith('execution_plan_')})
+        self.git('checkout', '--detach', self.checkpoint)
+        self.save('tools/execution_planner.py', 'planned successor source\n')
+        successor = self.commit('source change inside published unit')
+        self.assertEqual(self.paths, self.verify())
+        self.save('MODEL/foreign.json', '{}'); self.commit('unplanned source scope')
+        with self.assertRaises(planner.PlanError): self.verify()
+        self.git('checkout', '--detach', successor)
+        with self.assertRaises(planner.PlanError):
+            self.verify({**self.proof, 'execution_plan_blob': '0'*40})
+        self.save('tools/execution_planner.py', 'unstaged source drift\n')
+        with self.assertRaises(planner.PlanError): self.verify()
 
     def test_shallow_control_and_source_objects_keep_exact_parent_verification(self):
         pending = self.grant['expected_dispatch_head']

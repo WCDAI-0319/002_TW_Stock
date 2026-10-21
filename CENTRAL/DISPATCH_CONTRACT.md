@@ -80,6 +80,10 @@ runtime, readiness and write-scope tools retain their machine enforcement roles.
    parent-to-draft range; run execution_readiness on the actual intended executor
    checkout with the construction inputs below. All checks must pass. A failed
    proof leaves the draft unpublished; coordinator repairs belong here.
+   Thin-intent actions must exist in the exact-base policy vocabulary before
+   acquisition. Put descriptive work labels in the goal/priorities, not in the
+   action list. The existing Planner bootstrap check enforces this in both
+   construction and acquisition; an unknown action must not strand a new lock.
 10. Publish only the allowed dispatch controls and declared ingress, using an exact
     expected remote head. Reread the final remote pair and attachment as Git
     objects; verify final input blob, pair fields, parent/base and declared ingress
@@ -135,6 +139,15 @@ After a matching terminal ACK, retire transport through the existing native
 procedure. The terminal manifest becomes the single plan owner; Git retains
 the input, original lock, plan publications and consumed authorization evidence.
 Archived receipts remain historical evidence, never successor authority.
+
+An already RUNNING task uses the original activity/plan transaction and immutable
+Input. A consumed exact pre-plan repair is historical source evidence after the
+first plan: subsequent committed changes must fit that published plan and retain
+physical/index/source identity. It is not a standing repair grant. For a genuine
+zero-effect compilation failure, use the single pre-plan BLOCKED predicate owned
+by WORKSPACE_POLICY and job_controller; existing finalization, exact-source CI,
+matching ACK and release still apply. This does not authorize cancellation by
+fabricating BLOCKED, grant replay or another READY.
 
 ## Reserved decision receipts
 

@@ -16,7 +16,17 @@ if (Test-Path -LiteralPath $pointerPath) {
             $pointer.current_task.dispatch_base_commit -cne $pointer.base_commit -or $pointer.current_task.input_blob -cnotmatch '^[a-f0-9]{40}$' -or
             $null -ne $authority.active_task_id -or $authority.mainline_job -cne $pointer.mainline_job) { throw 'current status terminal ownership sync failed' }
         $jobComplete = 'false'
-        if ($pointer.mainline_job -ceq 'JOB4_5' -and $pointer.job_status -ceq 'COMPLETE') {
+        $preplanAbort = $false
+        if ($pointer.terminal_manifest) {
+            $candidateManifest = Get-Content -LiteralPath (Join-Path $RepoPath $pointer.terminal_manifest) -Raw | ConvertFrom-Json
+            if ($candidateManifest.preplan_abort) {
+                & (Get-Command python -ErrorAction Stop).Source -B (Join-Path $PSScriptRoot 'job_controller.py') verify-preplan-abort --repo $RepoPath --manifest $pointer.terminal_manifest | Out-Null
+                if ($LASTEXITCODE -ne 0) { throw 'current status pre-plan abort integrity mismatch' }
+                $preplanAbort = $true
+                if ($pointer.job_status -ceq 'COMPLETE') { $jobComplete = 'true' }
+            }
+        }
+        if (-not $preplanAbort -and $pointer.mainline_job -ceq 'JOB4_5' -and $pointer.job_status -ceq 'COMPLETE') {
             if ($pointer.mainline_job -cne 'JOB4_5' -or $pointer.status -cne 'COMPLETE' -or $pointer.job_status -cne 'COMPLETE' -or
                 $authority.job4_5_complete -isnot [bool] -or $authority.job4_5_complete -ne $true -or
                 $authority.job5_authorized -isnot [bool] -or $authority.job5_authorized -ne $false -or

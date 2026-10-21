@@ -46,7 +46,7 @@ PHASE_WORK_KINDS = {'SOURCE_BUILD', 'FIXED_REPLAY', 'REGISTRATION',
                     'TERMINAL', 'PHASE_BATCH'}
 CAPABILITY_KINDS = {'MECHANICAL_METADATA': 'mechanical', 'FIXED_REPLAY': 'fixed_replay',
                     'DETERMINISTIC_METRICS': 'fixed_replay', 'BOUNDED_RESEARCH': 'ordinary_research',
-                    'BOUNDED_IMPLEMENTATION': 'implementation'}
+                    'BOUNDED_IMPLEMENTATION': 'implementation', 'REVIEWED_INTEGRATION': 'implementation'}
 SEMANTIC_RISKS = {'PIT_SOURCE_SEMANTICS', 'CAUSAL_IDENTIFICATION', 'ARCHITECTURE',
                   'CROSS_MODULE', 'TERMINAL_INTEGRATION', 'GOVERNANCE_MEANING'}
 
@@ -195,7 +195,8 @@ def _validate_unit(row, authority, policy):
         raise PlanError('invalid unit identity')
     allowed = {'unit_id', 'goal', 'task_type', 'reads', 'validates', 'mutates', 'reserved',
                'actions', 'inputs', 'outputs', 'side_effects', 'argv', 'output_path', 'runtime_kind',
-               'semantic_risks', 'phase', 'work_kind', 'material_review', 'branch_effect', 'batch_members'}
+               'semantic_risks', 'phase', 'work_kind', 'material_review', 'branch_effect', 'batch_members',
+               'reviewed_integration'}
     if set(row) - allowed: raise PlanError('undeclared unit fields')
     if row.get('runtime_kind') and row['runtime_kind'] not in CAPABILITY_KINDS:
         raise PlanError('unknown capability kind')
@@ -263,6 +264,15 @@ def _validate_unit(row, authority, policy):
             raise PlanError('reserved/external Git operation belongs to the existing lifecycle guard')
     if 'output_path' in row and row['output_path'] not in row['mutates']:
         raise PlanError('output path must be a declared mutation')
+    if row.get('runtime_kind') == 'REVIEWED_INTEGRATION':
+        review = row.get('reviewed_integration', {})
+        if (set(review) != {'unit','field'} or not all(isinstance(v,str) and v for v in review.values())
+                or row['actions'] or row.get('semantic_risks') or row.get('argv') or 'batch_members' in row
+                or not row['mutates'] or row['outputs'] != ['integrated_git_blobs']
+                or not any(i['unit']==review['unit'] and review['field'] in i['projection'] for i in row['inputs'].values())):
+            raise PlanError('reviewed integration is mechanical exact-byte import only')
+    elif 'reviewed_integration' in row:
+        raise PlanError('reviewed integration contract lacks its runtime kind')
 
 
 def _batch_projection(root, binding, members, remap):
@@ -396,6 +406,25 @@ def _seal(plan):
     return plan
 
 
+def _verify_reviewed_integration_rows(binding, rows, root, *, routing=None):
+    by_id = {r['unit_id']:r for r in rows}
+    profiles = runtime_levels.routing_settings(root)['profiles']
+    floor4 = runtime_levels.resolve_level('LEVEL_4',root)['profile']
+    for row in rows:
+        if row.get('runtime_kind') != 'REVIEWED_INTEGRATION': continue
+        contract = row['reviewed_integration']; review = by_id.get(contract['unit'])
+        def mode(r):
+            return (routing.get(r['unit_id'],{}).get('mode') if routing is not None
+                    else r.get('runtime',{}).get('routing_mode'))
+        if (not review or mode(row) != 'COORDINATOR' or mode(review) != 'CHILD'
+                or review['mutates'] or review['side_effects'] or review['outputs'] != [contract['field']]
+                or set(row['mutates']) - set(review['reads']+review['validates'])):
+            raise PlanError('reviewed integration lacks exact read-only child scope')
+        floor,_ = work_unit_router.minimum_floor(_runtime_unit(binding,review,root),root)
+        if profiles.index(floor) < profiles.index(floor4):
+            raise PlanError('reviewed integration requires an L4 semantic review unit')
+
+
 def compile_plan(root, metadata, intent, inventory, *, units=None, adviser=None, cache=None):
     """The only compiler entry; callers cannot supply a stage list or skip a stage.
 
@@ -463,6 +492,7 @@ def compile_plan(root, metadata, intent, inventory, *, units=None, adviser=None,
     trace.append(COMPILE_STAGES[8])
     cache = {} if cache is None else cache
     routing = _routing_inventory(root, binding, rows, discovered_routing)
+    _verify_reviewed_integration_rows(binding, rows, root, routing=routing)
     for row in rows:
         row['runtime'] = _route_unit(root, binding, row, cache=cache, routing_facts=routing.get(row['unit_id']))
     trace.append(COMPILE_STAGES[9])
@@ -538,7 +568,7 @@ def _runtime_unit(binding, row, root=None):
         owner_policy = _policy(root or Path(__file__).resolve().parents[1])
         protected_owners = {'MODEL_AUTHORITY', 'DATA_AUTHORITY', 'RESEARCH_AUTHORITY',
                             'GOVERNANCE_POLICY_ENFORCEMENT', 'LIFECYCLE_STATE'}
-        if any(_owner(p, owner_policy) in protected_owners for p in row['mutates']):
+        if row['runtime_kind'] != 'REVIEWED_INTEGRATION' and any(_owner(p, owner_policy) in protected_owners for p in row['mutates']):
             capability = 'pit_semantics'
     if set(row['actions']) & {'MODEL_VALIDATE', 'MODEL_SEMANTIC_CHANGE', 'DATA_SEMANTIC_CHANGE', 'DATA_CERTIFY'}:
         capability = 'pit_semantics'
@@ -696,6 +726,7 @@ def verify_plan(plan):
 def verify_derived_plan(root, plan, *, source_predecessors=None):
     """Re-derive legality; a caller-computed content hash is not a signature."""
     verify_plan(plan); policy = _policy(root)
+    _verify_reviewed_integration_rows(plan['binding'], plan['units'], root)
     _verify_phase_batches(root, plan['binding'], plan['units'], plan.get('routing_facts', {}))
     routing=_routing_inventory(root,plan['binding'],plan['units'],plan.get('routing_facts',{}),
         completed_units=[n for n,r in plan['ledger']['units'].items() if r['state']=='DONE'])
@@ -761,6 +792,54 @@ def _project(output, projection):
     if not projection: return output
     try: return {key: output[key] for key in projection}
     except (KeyError, TypeError): raise PlanError('declared input projection unavailable') from None
+
+
+def _reviewed_integration_receipt(plan, row, record, *, root=None):
+    contract = row['reviewed_integration']; source = plan['ledger']['units'].get(contract['unit'],{})
+    if source.get('state') != 'DONE': raise PlanError('reviewed integration source not complete')
+    packet = source.get('outputs',{}).get(contract['field']); native = source.get('native_runtime') or {}
+    try:
+        proof = work_unit_router.verify_reviewed_integration_packet(packet,plan['binding'],row['unit_id'],
+                                                                    row['mutates'],native)
+    except ValueError as exc: raise PlanError(str(exc)) from exc
+    if (record['outputs'] != {'integrated_git_blobs':proof['approved_git_blobs']}
+            or record['material_effects'] != proof['approved_sha256']):
+        raise PlanError('reviewed integration rewrote approved semantic bytes')
+    if root is not None:
+        actual = runtime_levels.native_runtime(native['thread_id'],root)
+        if any(actual.get(k) != native.get(k) for k in ('thread_id','turn_id','model','reasoning','journal')):
+            raise PlanError('reviewed integration native review changed')
+        lines = Path(actual['journal']).read_text(encoding='utf8').splitlines()
+        header = json.loads(lines[0])['payload']; spawn = header.get('source',{}).get('subagent',{}).get('thread_spawn',{})
+        if (header.get('parent_thread_id') != plan['binding']['executor_thread_id']
+                or spawn.get('parent_thread_id') != plan['binding']['executor_thread_id']
+                or spawn.get('depth') != 1 or not spawn.get('agent_path')):
+            raise PlanError('reviewed integration native parent mismatch')
+        final = None; turn = None
+        for line in lines:
+            event = json.loads(line); payload = event.get('payload',{})
+            if event.get('type') == 'turn_context': turn = payload.get('turn_id')
+            if (event.get('type') == 'response_item' and turn == native['turn_id']
+                    and payload.get('role') == 'assistant'
+                    and (payload.get('channel') == 'final' or payload.get('phase') == 'final_answer')):
+                final = ''.join(c.get('text','') for c in payload.get('content',[]) if c.get('type') in {'text','output_text'})
+        if final is None: raise PlanError('reviewed integration native final output unavailable')
+        if final.strip().startswith('```json') and final.strip().endswith('```'):
+            final = final.strip()[7:-3].strip()
+        from tools.job_controller import _decision_json
+        received = _decision_json(final)
+        if received != source['outputs'] or digest(received) != source['output_fingerprint']:
+            raise PlanError('reviewed integration changed native child output')
+        for relative,value in packet['files'].items():
+            full = Path(root)/relative
+            if any(p.is_symlink() or (hasattr(p,'is_junction') and p.is_junction())
+                   for p in (full,*full.parents) if p==Path(root) or p.is_relative_to(root)):
+                raise PlanError('reviewed integration reparse path')
+            raw = full.read_bytes()
+            if hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest() != value['git_blob']:
+                raise PlanError('reviewed integration approved Git blob mismatch')
+    proof['native_final_outputs_sha256'] = source['output_fingerprint']
+    return proof
 
 
 class ExecutionLedger:
@@ -876,6 +955,9 @@ class ExecutionLedger:
                   'mutations': list(mutations), 'skill': skill, 'plan_version': self.plan['version'],
                   'material_effects': self._material_effects(row),
                   'material_text_identities': self._material_text_identities(row), 'native_runtime': native}
+        if row.get('runtime_kind') == 'REVIEWED_INTEGRATION':
+            if not self.root: raise PlanError('reviewed integration requires native checkout evidence')
+            record['reviewed_integration'] = _reviewed_integration_receipt(self.plan,row,record,root=self.root)
         if row['runtime'].get('deterministic_override') == 'CONTINUING_WRITER_CONFIGURED_PROFILE':
             record['escalation_reason'] = 'CONTINUING_WRITER_CONFIGURED_PROFILE'
         records[unit_id] = record
@@ -1260,6 +1342,9 @@ def verify_terminal(plan, facts):
             raise PlanError('unit output fingerprint differs from recorded output')
         if ledger._consumed(row) != record['consumed_inputs']: raise PlanError('stale dependency receipt')
         if record['runtime_profile'] != row['runtime']['effective_profile']: raise PlanError('illegal runtime receipt')
+        if row.get('runtime_kind') == 'REVIEWED_INTEGRATION':
+            if record.get('reviewed_integration') != _reviewed_integration_receipt(plan,row,record):
+                raise PlanError('reviewed integration receipt changed')
         if record.get('skill') is not None and record['skill'] not in row['skills']: raise PlanError('illegal Skill receipt')
         if set(record['mutations']) - set(row['mutates']): raise PlanError('unit mutation not declared')
         last = next(e for e in reversed(plan['ledger']['executions']) if e['unit_id'] == name)
@@ -1313,8 +1398,12 @@ def bootstrap(root, metadata, text, *, base=None):
     if required and metadata.get('intent_schema') != INTENT_SCHEMA:
         raise PlanError('mandatory Planner requires thin execution intent')
     if metadata.get('intent_schema') == INTENT_SCHEMA:
-        validate_intent({**metadata, 'input_blob': metadata.get('input_blob', '0'*40)}, extract_intent(text))
+        checked = {**metadata, 'input_blob': metadata.get('input_blob', '0'*40)}
+        source = validate_intent(checked, extract_intent(text))
         if not enabled: raise PlanError('Planner not active at exact task base')
+        known = json.loads(_git(root, 'show', base + ':CENTRAL/SKILL_ROUTING_POLICY.json'))['action_owner_routing']['actions']
+        if set(source['authority_envelope']['actions']) - set(known):
+            _authorized_descriptive_actions(root, _bootstrap_repair_binding(checked), source)
         # The migration never executes using its own new product.
         if metadata['task_id'] == MIGRATION_TASK: raise PlanError('self-host authorization forbidden')
         ack = _git(root, 'log', 'origin/gpt-dispatch', '--format=%H', '--fixed-strings',
@@ -4192,6 +4281,39 @@ def _planner_bootstrap_source_delta(root, base, checkpoint):
                                           cwd=root) for path in paths)
 
 
+def _planned_repair_source_successor(root, binding, proof, checkpoint, chain, consumption):
+    """A published plan owns later commits; the consumed repair stays immutable."""
+    if not proof.get('execution_plan_path') or _git(root, 'rev-parse', 'HEAD') == checkpoint:
+        return {}
+    publication = proof.get('execution_plan_dispatch_commit') or _git(root, 'rev-parse', 'origin/gpt-dispatch')
+    relative = 'TEMPORARY/' + binding['task_id'] + '/execution-plan.json'
+    if (publication not in chain or consumption not in chain
+            or chain.index(publication) >= chain.index(consumption)
+            or proof['execution_plan_path'] != relative
+            or _git(root, 'rev-parse', publication + ':' + relative) != proof.get('execution_plan_blob')
+            or _git(root, 'rev-parse', publication + ':CENTRAL/CODEX_INPUT.md') != binding['input_blob']):
+        raise PlanError('planned source successor lacks exact published owner')
+    state = skill_router._parse_metadata(_git(root, 'show', publication + ':CENTRAL/CODEX_JOB_STATE.md'))
+    if (state.get('status') != 'RUNNING'
+            or any(state.get(k) != proof.get(k) for k in ('execution_plan_path', 'execution_plan_blob',
+                                                       'execution_plan_version', 'execution_plan_sha256'))):
+        raise PlanError('planned source successor publication mismatch')
+    plan = json.loads(_git(root, 'show', publication + ':' + relative)); verify_plan(plan)
+    source = extract_intent(_git(root, 'cat-file', 'blob', binding['input_blob']))
+    if (any(plan['binding'].get(k) != v for k,v in binding.items())
+            or plan['binding']['intent_sha256'] != digest(source)
+            or any(plan[k] != source[k] for k in ('authority_envelope','hard_boundaries','reserved_decisions'))
+            or any(not inside(path, source['authority_envelope']['paths']) for path in plan['scope_paths'])
+            or str(plan['version']) != proof.get('execution_plan_version')
+            or plan['plan_sha256'] != proof.get('execution_plan_sha256')):
+        raise PlanError('planned source successor changed authority')
+    _git(root, 'merge-base', '--is-ancestor', checkpoint, 'HEAD')
+    changed = _git(root, 'diff', '--name-only', checkpoint, 'HEAD').splitlines()
+    if set(changed) - set(plan['scope_paths']):
+        raise PlanError('planned source successor exceeded exact scope')
+    return {p: _git(root, 'rev-parse', 'HEAD:' + p) for p in changed}
+
+
 def _planner_bootstrap_repair_scope(root, binding, proof, *, pause_successor=None):
     """Prove a consumed pre-plan source repair without expanding research authority."""
     prefix = 'planner_transition_bootstrap_repair'
@@ -4351,6 +4473,10 @@ def _planner_bootstrap_repair_scope(root, binding, proof, *, pause_successor=Non
         delta = _planner_bootstrap_source_delta(root, binding['base_commit'], checkpoint)
         if hashlib.sha256(delta).hexdigest() != record.get('source_delta_sha256'):
             raise PlanError('Planner bootstrap source delta hash mismatch')
+        if authoritative_chain is None:
+            authoritative_chain = control_chain(_git(root, 'rev-parse', 'origin/gpt-dispatch'), lock)
+        successor = _planned_repair_source_successor(root, binding, proof, checkpoint,
+                                                    authoritative_chain, commit) if not pause_successor else {}
         for relative in paths:
             if blob(binding['base_commit'], relative) != before[relative] or blob(checkpoint, relative) != after[relative]:
                 raise PlanError('Planner bootstrap before/after blob mismatch')
@@ -4365,6 +4491,8 @@ def _planner_bootstrap_repair_scope(root, binding, proof, *, pause_successor=Non
                 if blob(pause_successor['pause_main'], relative) != after[relative]:
                     raise PlanError('Planner bootstrap pause successor predecessor mismatch')
                 after[relative] = pause_successor['source_after_git_blobs'][relative]
+            elif relative in successor:
+                after[relative] = successor[relative]
             physical = full.read_bytes()
             approved = subprocess.check_output(['git', 'cat-file', 'blob', after[relative]], cwd=root)
             physical.decode('utf8'); approved.decode('utf8')
@@ -6420,6 +6548,10 @@ def committed_registry_reference_paths(root, plan, proof, entries, selected):
 
 def verify_package(root, manifest, *, metadata=None, verify_checks=True, return_compiled_metadata=False):
     """Bind the frozen plan, all physical effects and selected receipts, without execution."""
+    if manifest.get('preplan_abort'):
+        from tools.job_controller import verify_preplan_abort
+        result = verify_preplan_abort(root, manifest, metadata)
+        return (result, metadata) if return_compiled_metadata else result
     if metadata is None:
         pointer=load_task_manifest(Path(root)/'CENTRAL/ACTIVE_JOB_CONTRACT.json');metadata=pointer['current_task']
     if metadata.get('intent_schema')!=INTENT_SCHEMA:

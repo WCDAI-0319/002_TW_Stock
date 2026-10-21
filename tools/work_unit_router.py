@@ -92,6 +92,35 @@ def manual_runtime_authorized(profile: str, task_id: str, work_unit_id: str,
 
 
 
+def verify_reviewed_integration_packet(packet, binding, unit_id, paths, native, root=None):
+    """Validate a native L4 decision for mechanical import by the original writer."""
+    import hashlib, json, re
+    context = {k:binding[k] for k in ('task_id','input_blob','base_commit','executor_thread_id')}
+    if (not isinstance(packet,dict) or set(packet) != set(context)|{'target_unit_id','files'}
+            or any(packet.get(k) != v for k,v in context.items()) or packet.get('target_unit_id') != unit_id
+            or not isinstance(packet.get('files'),dict) or set(packet['files']) != set(paths)
+            or native.get('source') != 'NATIVE_TURN_CONTEXT'
+            or native.get('thread_id') == binding['executor_thread_id']
+            or native.get('parent_thread_id') != binding['executor_thread_id'] or not native.get('turn_id')):
+        raise CheckpointError('reviewed integration task/input/base/writer/native scope mismatch')
+    settings = routing_settings(root) if root else routing_settings()
+    actual = (native.get('model'),native.get('reasoning'))
+    matches = [p for p,details in settings['details'].items() if tuple(details) == actual]
+    floor = settings['levels']['LEVEL_4']['profile']
+    if not any(p in settings['profiles'] and settings['profiles'].index(p)>=settings['profiles'].index(floor) for p in matches):
+        raise CheckpointError('reviewed integration requires actual L4 semantic owner')
+    for value in packet['files'].values():
+        if (not isinstance(value,dict) or set(value) != {'git_blob','sha256'}
+                or not re.fullmatch('[a-f0-9]{40}',value['git_blob'])
+                or not re.fullmatch('[a-f0-9]{64}',value['sha256'])):
+            raise CheckpointError('reviewed integration exact source identities missing')
+    canonical = json.dumps(packet,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()
+    return {'packet_sha256':hashlib.sha256(canonical).hexdigest(),
+            'review_thread_id':native['thread_id'],'review_turn_id':native['turn_id'],
+            'approved_git_blobs':{p:v['git_blob'] for p,v in packet['files'].items()},
+            'approved_sha256':{p:v['sha256'] for p,v in packet['files'].items()}}
+
+
 def _reuse(unit: WorkUnit, handles: Sequence[ReuseHandle], *, new_agent_reason: str | None,
            baton_pointer: str | None) -> tuple[bool, str | None, str | None]:
     for candidate in handles:

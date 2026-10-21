@@ -643,6 +643,22 @@ Runtime copies under `tools/.runtime/codex/` are generated local artifacts and m
 
 Governance may diagnose, repair, retry, resume and wait for CI inside the same explicitly approved task. Dot/supervisor must not automatically publish a follow-on governance READY. Audit -> repair -> acceptance -> repair recursion is prohibited. A new governance task requires a new explicit user command. Same-Job research/implementation autonomy remains governed by its canonical envelope. Scope outside the approved task is a `PROPOSED_SCOPE_EXPANSION` proposal and a user gate, not a new lifecycle state.
 
+A plan compilation failure before canonical work may close the original task as
+BLOCKED through the existing terminal path. `job_controller.verify_preplan_abort`
+solely owns the zero-effect/original-lock evidence predicate; Planner package,
+Skill receipt and CI entrances consume that verdict. No executable plan, domain
+PASS or completed work is invented. Preserve the original Input/Base/Writer,
+failure and retry evidence, Job truth, exact-main CI and matching ACK. An available
+authorized repair remains productive work and prevents premature BLOCKED.
+
+Runtime floors belong to each work unit. A stronger read-only native child does
+not raise its parent's model requirement. An L3 coordinator may use the Planner's
+`REVIEWED_INTEGRATION` only to import exact Git-blob/SHA256-bound bytes from an
+actual L4 child final result. The existing original writer, projected dependency,
+native parent/turn, protected Skills and terminal checks remain mandatory;
+semantic decisions stay with L4. A changed byte or rewritten child output fails
+the integration predicate. Synthetic journals establish tests, not host ability.
+
 `EXECUTION_BLOCKER` requires deterministic wrong authority/writer, false EXECUTE/COMPLETE, lock corruption, canonical/data corruption or comparable execution-safety failure. `HARDENING`, `CAPABILITY_GAP`, `EVIDENCE_ONLY` and `BACKLOG` do not block research by default. A theoretical concern, unavailable host observability or more desired evidence is not itself an execution blocker. Classify and cite the actual failure before imposing HOLD; unresolved critical blockers stay fail-closed. Routine approved deterministic repairs remain in the same task; noncritical findings do not spawn tasks.
 
 ### Evidence Budget And Retention

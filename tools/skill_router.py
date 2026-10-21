@@ -632,6 +632,12 @@ def selected_supporting_methods(metadata, policy):
 
 
 def verify_skill_completion(root, metadata, policy, manifest, *, input_blob, status, changed_paths=(), allow_invalidated=False):
+    if manifest.get('preplan_abort'):
+        if status != 'BLOCKED' or input_blob != manifest.get('authorized_input_blob'):
+            raise RoutingError('pre-plan terminal identity mismatch')
+        try: from tools.job_controller import verify_preplan_abort
+        except ModuleNotFoundError: from job_controller import verify_preplan_abort
+        return verify_preplan_abort(root, manifest, metadata)
     metadata={**metadata,'terminal_status':status}
     metadata = _verified_skill_metadata(root, metadata, input_blob, manifest=manifest)
     completion = manifest.get('skill_completion')
@@ -1025,10 +1031,11 @@ def _verify_bootstrap_rebind(root, metadata, lock, rebound, rebind, git):
 
 def _prepare_ci_dispatch_cache(root, metadata):
     """Prepare only a missing control cache; receipt validators still own truth."""
-    if not metadata.get('bounded_repair_consumption_commit'):
+    if metadata.get('intent_schema') != 'EXECUTION_INTENT_V1' and not metadata.get('bounded_repair_consumption_commit'):
         return None
-    for key in ('input_blob','dispatch_lock_commit','dispatch_base_commit',
-                'bounded_repair_consumption_commit'):
+    keys = ['input_blob','dispatch_lock_commit','dispatch_base_commit']
+    if metadata.get('bounded_repair_consumption_commit'): keys.append('bounded_repair_consumption_commit')
+    for key in keys:
         if not re.fullmatch('[a-f0-9]{40}',metadata.get(key,'')):
             raise RoutingError('task recovery exact consumed control binding missing: '+key)
     cache='refs/remotes/origin/gpt-dispatch'; remote='refs/heads/gpt-dispatch'
@@ -1100,6 +1107,18 @@ def prepare_ci_recovery(root):
         raise RoutingError('committed task recovery identity mismatch')
     policy=committed('CENTRAL/SKILL_ROUTING_POLICY.json')
     path=pointer['terminal_manifest'];package=committed(path)
+    if package.get('preplan_abort'):
+        _prepare_ci_dispatch_cache(root, metadata)
+        paths = [path, pointer['terminal_evidence'], 'CENTRAL/CURRENT_STATUS.md',
+                 'CENTRAL/ACTIVE_JOB_CONTRACT.json', 'CENTRAL/MAINLINE_AUTHORIZATION.json',
+                 'CENTRAL/SKILL_ROUTING_POLICY.json', 'tools/execution_planner.py']
+        if any(p not in entries for p in paths): raise RoutingError('pre-plan recovery owner not committed')
+        subprocess.run(['git','sparse-checkout','add','--stdin'],cwd=root,
+            input='\n'.join('/'+p for p in paths)+'\n',text=True,check=True,capture_output=True)
+        try: from tools.job_controller import verify_preplan_abort
+        except ModuleNotFoundError: from job_controller import verify_preplan_abort
+        result = verify_preplan_abort(root, package, metadata)
+        return {**result, 'sparse':True, 'materialized_paths':paths}
     effects=[]
     dependencies=[]
     if metadata.get('intent_schema')=='EXECUTION_INTENT_V1':
@@ -1252,6 +1271,14 @@ def _completion_command(args):
         receipt=execute_skill_checks(root,metadata,policy,input_blob=input_blob,status=status,evidence=evidence,terminal_manifest=manifest_path,changed_paths=changed,prior_completion=manifest.get('skill_completion'))
         Path(args.output).write_text(json.dumps(receipt,indent=2)+'\n')
         return {'status':'PASS' if all(c['exit_code']==0 for r in receipt['receipts'] for c in r['checks']) else 'FAIL','output':args.output}
+    if manifest.get('preplan_abort'):
+        verdict = verify_skill_completion(root, metadata, policy, manifest, input_blob=input_blob,
+                                          status=status, changed_paths=changed)
+        if args.command == 'ci':
+            result = subprocess.run([sys.executable,'-m','unittest',*policy['universal_ci_tests']],cwd=root)
+            if result.returncode: raise RoutingError('universal lifecycle CI failed')
+            verdict['universal_lifecycle_integrity'] = 'PASS'
+        return verdict
     if manifest.get('terminal_repair_proof'):
         rows=re.findall(r'^jev_checkpoint_manifest:\s*([^\r\n]+)\r?$',report,re.M)
         if len(rows)!=1 or rows[0].strip()!=manifest_path:

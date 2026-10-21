@@ -203,6 +203,7 @@ def terminal_current_state(authorization, pointer, task_id, status):
         raise ValueError('terminal current-state nested task identity mismatch')
     authorization = dict(authorization); pointer = dict(pointer)
     authorization.update(active_task_id=None, last_terminal_task_id=task_id, last_terminal_task_status=status)
+    if 'active_task_status' in authorization: authorization['active_task_status'] = status
     if status == 'COMPLETE':
         authorization.update(last_completed_task_id=task_id,last_completed_task_status=status)
     pointer.update(status=status, last_terminal_task_id=task_id, last_terminal_task_status=status)
@@ -210,6 +211,143 @@ def terminal_current_state(authorization, pointer, task_id, status):
         pointer['current_task'] = {**pointer['current_task'], 'status':status}
     return {'authorization':authorization, 'pointer':pointer,
             'task_status':status, 'job_complete':False}
+
+
+def verify_preplan_abort(root, manifest, metadata=None):
+    """Verify an original-lock BLOCKED package with no executable plan or effects.
+
+    This certifies terminal integrity only. Unexecuted Skills never receive PASS;
+    the ordinary exact-main CI, matching ACK and conditional release still apply.
+    """
+    import subprocess
+    try:
+        from tools import skill_router, execution_planner
+        from tools.execution_readiness import assess_identity, literal_directory
+    except ModuleNotFoundError:
+        import skill_router, execution_planner
+        from execution_readiness import assess_identity, literal_directory
+    root = Path(root).resolve()
+    def git(*args):
+        result = subprocess.run(['git', *args], cwd=root, capture_output=True, text=True, encoding='utf8')
+        if result.returncode: raise ValueError('pre-plan Git evidence unavailable: ' + ' '.join(args))
+        return result.stdout.strip()
+    def ensure(ref):
+        if not re.fullmatch('[a-f0-9]{40}', ref or ''): raise ValueError('pre-plan exact object identity required')
+        if subprocess.run(['git','cat-file','-e',ref+'^{commit}'],cwd=root,capture_output=True).returncode:
+            git('fetch','--no-tags','--depth=1','origin',ref)
+    def parents(ref):
+        ensure(ref)
+        return re.findall(r'^parent ([a-f0-9]{40})$',git('cat-file','-p',ref).split('\n\n',1)[0],re.M)
+    def obj(ref, path):
+        ensure(ref)
+        return git('show', ref + ':' + path)
+    def state(ref): return skill_router._parse_metadata(obj(ref, 'CENTRAL/CODEX_JOB_STATE.md'))
+    packet = manifest.get('preplan_abort', {})
+    if (manifest.get('status') != 'BLOCKED' or packet.get('schema_version') != 1
+            or manifest.get('uses_2026_outcomes', False) is not False
+            or packet.get('kind') != 'PLANNER_COMPILE_FAILED_BEFORE_MUTATION'
+            or packet.get('execution_stopped') is not True
+            or packet.get('canonical_mutations_before_failure') != []
+            or packet.get('no_other_productive_path') is not True
+            or not packet.get('blocked_prerequisite') or not packet.get('required_evidence_to_unblock')
+            or any(k in manifest for k in ('execution_plan','current_execution_plan_reference'))
+            or manifest.get('skill_completion', {}).get('receipts')):
+        raise ValueError('invalid zero-effect pre-plan BLOCKED package')
+    head = packet.get('observed_dispatch_head'); lock = manifest.get('original_lock_commit')
+    if any(not re.fullmatch('[a-f0-9]{40}', value or '') for value in (head, lock)):
+        raise ValueError('pre-plan original lock/head missing')
+    live = state(head); original = state(lock)
+    text = obj(lock, 'CENTRAL/CODEX_INPUT.md'); md = skill_router._parse_metadata(text)
+    blob = git('rev-parse', lock + ':CENTRAL/CODEX_INPUT.md'); md['input_blob'] = blob
+    source = execution_planner.validate_intent(md, execution_planner.extract_intent(text))
+    base = md['dispatch_base_commit']; task = md['task_id']
+    if any(manifest.get(k) != value for k,value in [('task_id',task),('authorized_input_blob',blob),
+            ('base_commit',base),('executor_thread_id',md['executor_thread_id'])]):
+        raise ValueError('pre-plan task/input/base/writer mismatch')
+    assess_identity(root, md['execution_checkout'], md['target_repo'])
+    expected = {'status':'RUNNING','task_id':task,'running_input_blob':blob,'running_main_base':base,
+        'dispatch_base_commit':base,'executor_thread_id':md['executor_thread_id'],
+        'execution_checkout':md['execution_checkout'],'target_repo':md['target_repo'],'mainline_job':md['mainline_job']}
+    lock_parents = parents(lock)
+    if len(lock_parents) != 1: raise ValueError('pre-plan lock must have one READY parent')
+    ready_commit = lock_parents[0]; ready = state(ready_commit)
+    if (ready.get('status') != 'READY' or ready.get('input_hash_or_blob') != blob
+            or git('rev-parse', ready_commit+':CENTRAL/CODEX_INPUT.md') != blob):
+        raise ValueError('pre-plan lock lacks original READY pair')
+    cursor = git('rev-parse', 'origin/gpt-dispatch'); seen = set()
+    while cursor != head:
+        if cursor in seen: raise ValueError('pre-plan cyclic publication history')
+        seen.add(cursor); previous = parents(cursor)
+        if len(previous) != 1: raise ValueError('pre-plan observed head was not published')
+        cursor = previous[0]
+    seen = set()
+    while True:
+        if cursor in seen: raise ValueError('pre-plan cyclic control history')
+        seen.add(cursor); current = state(cursor)
+        if (any(current.get(k) != value for k,value in expected.items())
+                or git('rev-parse', cursor+':CENTRAL/CODEX_INPUT.md') != blob
+                or any(k.startswith('execution_plan_') for k in current)
+                or current.get('planner_compiled') == 'true'):
+            raise ValueError('pre-plan foreign, released or already-planned control')
+        if any(k.endswith('_grant_consumed') and value == 'false' for k,value in current.items()):
+            raise ValueError('authorized in-envelope repair remains available')
+        if cursor == lock: break
+        previous = parents(cursor)
+        if len(previous) != 1: raise ValueError('pre-plan disconnected control history')
+        cursor = previous[0]
+    if any(original.get(k) != value for k,value in expected.items()):
+        raise ValueError('pre-plan observed head not in original lock lineage')
+    evidence = 'RESULTS/' + task + '.md'; package = 'RESULTS/' + task + '.json'
+    if manifest.get('terminal_evidence') != evidence:
+        raise ValueError('pre-plan evidence owner mismatch')
+    allowed = {'CENTRAL/CURRENT_STATUS.md','CENTRAL/ACTIVE_JOB_CONTRACT.json',
+               'CENTRAL/MAINLINE_AUTHORIZATION.json', evidence, package}
+    changed = git('diff','--name-only',base,'--').splitlines() + git('ls-files','--others','--exclude-standard').splitlines()
+    if set(changed) - allowed: raise ValueError('canonical mutation before pre-plan abort')
+    pointer = _decision_json((root/'CENTRAL/ACTIVE_JOB_CONTRACT.json').read_bytes())
+    authority = _decision_json((root/'CENTRAL/MAINLINE_AUTHORIZATION.json').read_bytes())
+    old_pointer = _decision_json(obj(base,'CENTRAL/ACTIVE_JOB_CONTRACT.json'))
+    old_authority = _decision_json(obj(base,'CENTRAL/MAINLINE_AUTHORIZATION.json'))
+    pointer_fields = {'task_id','status','base_commit','current_task','terminal_manifest','terminal_evidence',
+                      'last_terminal_task_id','last_terminal_task_status'}
+    authority_fields = {'active_task_id','active_task_status','last_terminal_task_id','last_terminal_task_status'}
+    def unchanged(a,b,fields): return {k:v for k,v in a.items() if k not in fields} == {k:v for k,v in b.items() if k not in fields}
+    current = pointer.get('current_task', {})
+    if (not unchanged(pointer,old_pointer,pointer_fields) or not unchanged(authority,old_authority,authority_fields)
+            or pointer.get('task_id') != task or pointer.get('status') != 'BLOCKED'
+            or pointer.get('base_commit') != base or pointer.get('terminal_manifest') != package
+            or authority.get('active_task_id') is not None
+            or current.get('dispatch_lock_commit') != lock or current.get('input_blob') != blob
+            or any(current.get(k) != value for k,value in md.items() if k not in {'status','input_blob'})
+            or current.get('status') != 'BLOCKED' or any(k.startswith('execution_plan_') for k in current)
+            or current.get('planner_compiled') == 'true'
+            or any(current.get(k) for k in execution_planner.DERIVED_FIELDS)
+            or (metadata and any(metadata.get(k) != md[k] for k in ('task_id','dispatch_base_commit','executor_thread_id')))):
+        raise ValueError('pre-plan terminal truth changed Job/authority or original identity')
+    failure = packet.get('compiler_failure', {}); argv = failure.get('argv', [])
+    if (len(argv) < 4 or Path(argv[0]).name.lower() not in {'python','python3','python.exe'}
+            or argv[1:4] != ['-B','tools/execution_planner.py','compile']
+            or literal_directory(failure.get('cwd')) != root
+            or type(failure.get('exit_code')) is not int or failure['exit_code'] != 2
+            or not isinstance(failure.get('stdout'), str)
+            or hashlib.sha256(failure['stdout'].encode()).hexdigest() != failure.get('stdout_sha256')):
+        raise ValueError('pre-plan compiler failure evidence mismatch')
+    result = _decision_json(failure['stdout'])
+    if result.get('status') != 'STOP' or result.get('canonical_mutations_allowed') is not False or not result.get('reason'):
+        raise ValueError('pre-plan compiler did not report a safe STOP')
+    for path,key in [('tools/execution_planner.py','compiler_git_blob'),
+                     ('CENTRAL/SKILL_ROUTING_POLICY.json','policy_git_blob')]:
+        original_blob = git('rev-parse',base+':'+path)
+        raw = subprocess.check_output(['git','cat-file','blob',original_blob],cwd=root)
+        full = root/path
+        attrs = git('check-attr','filter','working-tree-encoding','--',path).splitlines()
+        if (failure.get(key) != original_blob or git('rev-parse',':'+path) != original_blob
+                or full.is_symlink() or not full.is_file()
+                or len(attrs) != 2 or any(row.rsplit(': ',1)[-1] not in {'unset','unspecified'} for row in attrs)
+                or full.read_bytes().replace(b'\r\n',b'\n') != raw.replace(b'\r\n',b'\n')):
+            raise ValueError('pre-plan compiler/policy source drift')
+    return {'status':'PASS','mode':'PREPLAN_ABORT_INTEGRITY_ONLY','task_id':task,'task_status':'BLOCKED',
+            'executed_work_units':0,'selected_domain_checks':'NOT_EXECUTED','exact_main_ci_and_ack_required':True}
 
 
 def controller_metadata() -> dict[str, Any]:
@@ -318,7 +456,18 @@ def main() -> int:
     terminal.add_argument('--repo', type=Path, required=True)
     terminal.add_argument('--task', required=True)
     terminal.add_argument('--status', choices=['COMPLETE','BLOCKED','FAILED'], required=True)
+    preplan = subparsers.add_parser('verify-preplan-abort', help='Original-lock zero-effect BLOCKED integrity only')
+    preplan.add_argument('--repo', type=Path, required=True)
+    preplan.add_argument('--manifest', type=Path, required=True)
     args = parser.parse_args()
+
+    if args.command == 'verify-preplan-abort':
+        try:
+            manifest_path = args.manifest if args.manifest.is_absolute() else args.repo/args.manifest
+            result = verify_preplan_abort(args.repo, _decision_json(manifest_path.read_bytes()))
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            print(json.dumps({'status':'STOP','reason':str(exc)})); return 2
+        print(json.dumps(result)); return 0
 
     if args.command == 'verify-terminal-state':
         authority = _decision_json((args.repo/'CENTRAL/MAINLINE_AUTHORIZATION.json').read_bytes())
