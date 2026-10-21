@@ -96,7 +96,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 4,
+  "version": 5,
   "amendments": [
     {
       "version": 2,
@@ -132,6 +132,16 @@
         "REVIEW"
       ],
       "subject_unit_id": null
+    },
+    {
+      "version": 5,
+      "parent_plan_sha256": "c0e96277e482d44b3af77670fb69c426c1ff974b445f2b06c52abb2f8c0011c3",
+      "kind": "LOCAL_RETRY",
+      "reason": "CI closure review found nine ignored diagnostic reference reads incorrectly required as tracked current owners. Preserve canonical source checks; add only sealed same-task governance read snapshots so cold CI can verify historical context without runtime authority. Existing selected Windows integration run also reported cp950 decode errors, requiring UTF-8 execution environment.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "IMPLEMENT"
     }
   ],
   "units": [
@@ -2848,5 +2858,5 @@
       "TERMINAL"
     ]
   ],
-  "plan_sha256": "c0e96277e482d44b3af77670fb69c426c1ff974b445f2b06c52abb2f8c0011c3"
+  "plan_sha256": "a88952300c7ae37e125818b62ad2bb7694c9377290d20fb3f0d9811ea73dd386"
 }
