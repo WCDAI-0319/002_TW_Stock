@@ -1,4 +1,7 @@
 status: RUNNING
+executor_status: INTERRUPTED
+executor_note: Pre-plan compile STOP unknown authority action: immutable input 305e8a187b6879071896c68b738f8699287d2d32 declares PLANNER_RUNTIME_ROUTING, TERMINAL_LIFECYCLE, DOCUMENTATION_DEDUP, BOUNDED_VALIDATION absent from policy action_owner_routing.actions. Compiler SHA256 093da6e1d5b1c2be9af5d0bdf66cc019b133fde86765b8dc6149668831098732; policy SHA256 ac0f63b858ec938c0a6359a112c28c704c9fc60e5c857a2db6a3c0c490b1e10d; exit2. No canonical mutations or plan publication. Original lock 21f81aafd1c953b420c69025190750c481798c60 retained. Runtime evidence tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/compile-diagnostic-result.json. Same-lock authoritative pre-plan compatibility repair required; no fake terminal or new Bootstrap.
+executor_checkpoint: 483a9bd8a79128718e77ab433e78c8f95a5226d1
 task_id: GOV-DISPATCH-LEAN-20261021
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
@@ -32,7 +35,5 @@ resolved_skill_chain: SKILLS/execution-planner/SKILL.md
 architecture_review_triggers: calendar_age
 governance_stage_bundle: workspace-hygiene>rule_audit>rule_audit>workspace-hygiene
 execution_scope: ROADMAP_JOB
-executor_status: ACTIVE
-executor_note: RUNNING lock acquired; executor continues in the current control flow
 running_main_base: 483a9bd8a79128718e77ab433e78c8f95a5226d1
 running_input_blob: 305e8a187b6879071896c68b738f8699287d2d32
