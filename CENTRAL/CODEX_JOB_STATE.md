@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: executor resumed and continues in the current control flow
+executor_status: INTERRUPTED
+executor_note: User Continue completed readonly verification while explicitly deferring billing. Same main 19bda18984a89c0d16be5480037327a97960fb40, original Task/Input/Base/Writer/Lock and plan v10 all four units DONE; package/Skill PASS receipts remain valid without domain reruns. Exact-main governance CI still NG (one failed run, provider billing/spending-limit startup block). Only remaining work is genuine CI PASS then existing finalizer ACK/retirement/release. External dependency remains unavailable; no authorized in-envelope source work remains, no next task or validation bypass.
 executor_checkpoint: 19bda18984a89c0d16be5480037327a97960fb40
 task_id: GOV-DISPATCH-LEAN-20261021
 task_class: governance_repair
