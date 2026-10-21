@@ -1,7 +1,7 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: executor resumed and continues in the current control flow
-executor_checkpoint: 483a9bd8a79128718e77ab433e78c8f95a5226d1
+executor_status: INTERRUPTED
+executor_note: External dependency: exact-main governance CI run 39562123957 did not start because GitHub account payments failed or spending limit must be increased (provider annotation). Main 19bda18984a89c0d16be5480037327a97960fb40 is pushed; all five local predicates PASS. No COMPLETE ACK, plan retirement or lock release. Owner must restore GitHub Actions billing/limit, then original writer resumes the same lock and exact SHA CI; no source/test rerun or new dispatch.
+executor_checkpoint: 19bda18984a89c0d16be5480037327a97960fb40
 task_id: GOV-DISPATCH-LEAN-20261021
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
