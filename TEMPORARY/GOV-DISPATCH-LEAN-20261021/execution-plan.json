@@ -96,7 +96,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 2,
+  "version": 3,
   "amendments": [
     {
       "version": 2,
@@ -110,6 +110,16 @@
         "TERMINAL"
       ],
       "subject_unit_id": null
+    },
+    {
+      "version": 3,
+      "parent_plan_sha256": "09a33c05690cd2182bd7c9ebb8686f5bcf6f2acaec7dd5987959ee200129086b",
+      "kind": "LOCAL_RETRY",
+      "reason": "Native independent review LOCAL_REPAIR: stale observed control head skipped later plan/grant; incomplete compiler argv accepted foreign repo. Preserve first NG and repair only original planned sources/tests.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "IMPLEMENT"
     }
   ],
   "units": [
@@ -2530,6 +2540,76 @@
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\13\\rollout-2026-10-13T02-33-03-01a12e71-e966-7071-8736-c33ea5c6da38_01a13163-c2f6-7530-a2e5-787824f916a6.jsonl",
           "writer_ownership_certified": false
         }
+      },
+      "REVIEW": {
+        "state": "DONE",
+        "outputs": {
+          "evidence": {
+            "verdict": "LOCAL_REPAIR",
+            "critical_findings": [
+              {
+                "path": "tools/job_controller.py",
+                "line": 277,
+                "problem": "The walk from current origin/gpt-dispatch to observed_dispatch_head checks ancestry only. Supplying the original lock as the observed head skips later plan publications, available repair grants, release or foreign-task states. With otherwise unchanged canonical files, an already-planned task can consequently pass the special pre-plan BLOCKED route and bypass normal plan/Skill verification.",
+                "required_fix": "Validate intervening control states through the authoritative current head. Reject any later plan publication, available repair or foreign ownership; explicitly handle only a matching terminal ACK when replaying historical verification. Add negative cases using a stale observed head before a plan publication and before an unconsumed repair grant."
+              },
+              {
+                "path": "tools/job_controller.py",
+                "line": 328,
+                "problem": "Compiler evidence validates only argv[1:4], accepting arbitrary trailing arguments. A failure invoked with --repo pointing to another checkout still satisfies the predicate because cwd and compiler blobs are checked separately. The accepted failure therefore need not concern the original task/input/lock.",
+                "required_fix": "Parse and constrain the complete compiler invocation. Resolve its effective repository to the original checkout and bind supplied compilation inputs to the original transaction. Reject foreign --repo targets and unsupported argument combinations; add a focused negative case."
+              }
+            ],
+            "source_checkpoint": "b143501778e24e2b1c79cef8fde9df03d97b4054",
+            "host_limitations": [
+              "Actual L3-parent/L4-child activation remains NOT_OBSERVED. Synthetic journal tests establish guard behavior only; this review under the original L4 writer does not prove that host capability."
+            ],
+            "notes": [
+              "Declared physical source blobs matched the supplied checkpoint. The inline new-test snapshot independently matched SHA256 62acb28f1608fc2d470e1491af59faa10313f0e56fdb1fa1d8338aae17cfabf9 and Git blob 87a4946ecc1fe3b1bf64f7e00409ec83bec35cd7; its undeclared physical path was not opened. No test sweep or repository mutation was performed.",
+              "Immutable intent comparison, narrowly consumed descriptive-action compatibility, committed planned source successors, pre-lock unknown-action rejection, and native final-output/exact-byte integration checks are present. Existing exact-main CI, matching ACK and conditional release gates remain present.",
+              "Required completion evidence not supplied in this review projection: concrete before/after blocker-guard-owner and file/step comparison, compact final task report, terminal exact-main CI/ACK and transport retirement. Preserve measured versus UNKNOWN cost and the explicit host limitation in that report.",
+              "The implemented pre-plan terminal status is existing BLOCKED. No administrative CANCELLED capability or completion is established.",
+              "Scoped audit counts: Semantic Conflicts=0; Logic Conflicts=2; AGENTS Conflicts=0; WORKSPACE_POLICY Conflicts=0; README Responsibility Violations=0; Rule/Authority Duplications=0; Responsibility Overlaps=0; Legacy Residues=0; Wrong-location Artifacts=0; Version/Generation Conflicts=0; Dead/Stale References=0; Missing Registrations/Documentation=0; Orphan/Redundant Artifacts=0; Unexpected Conflicts=0; Repairs Applied=0; User Decisions Required=0; Total Unresolved=2; Status=NG."
+            ]
+          }
+        },
+        "output_fingerprint": "149444f1f971de64b8b863a20609f3002f501a0cd48ff50efd83b7ea315af9d9",
+        "consumed_inputs": {
+          "source": "986fc7eacd435d3cfbb04123d1c555b8ec1e73cc1e0f0543085250fafc576a5e",
+          "source:file:tools/execution_planner.py": "1a79c261f24133dce1f22ea95a4332b5e8ccaeb2903d01796b01febc70daaf33",
+          "source:file:tests/test_execution_planner.py": "d9df46a0458934409407873ab9c48b9a50f0aa09b7389f44cf7c473450cd5f8c",
+          "source:file:tools/job_controller.py": "ecaf619d462ce415b97cb95c119398f679be6657f4c2fbe1873636a8f7b99628",
+          "source:file:tools/execution_readiness.py": "b74799ef0f418fcc3ef35c71afc2fb75c7b33e15a056a5942461636a99b9857b",
+          "source:file:tools/skill_router.py": "f13abbbdd556e255aa39fd17a739f363467979817ac112be4c89f89333968468",
+          "source:file:tools/work_unit_router.py": "6b686002ec66bd2271bfcb58f02d45a52a8b96674e144e69ede81161ed02e397",
+          "source:file:tools/validate_dispatch_content.ps1": "417767e49abd4f7ed2a6bd36a8da39c48f92d7f854133a6d20de0f01d0ace11b",
+          "source:file:tools/ack_dispatch.ps1": "219f9afd14ac34a475bd6073cb89946bb68cab1acf6ac986c9f1bac7f0a1ab68",
+          "source:file:tools/finalize_dispatch.ps1": "597b2f981b9d4b132bcf91ddbe6c5665f4b3f03b011055fba632a677ba49ddc3",
+          "source:file:tools/validate_terminal_current_status.ps1": "a0c397fe56bf996838d6925c1ed3effeea29513797b38f032ab4aa801ad1ba00",
+          "source:file:tests/test_terminal_workflow_reliability.py": "23a519b8728ff846b23fe576a727ebf736383093684890becfd1297f0f6c0df2",
+          "source:file:CENTRAL/DISPATCH_CONTRACT.md": "d783b8baae038dd7b49de48c84d102c2af937b59447cdcb7cf3905584a2569d8",
+          "source:file:CENTRAL/WORKSPACE_POLICY.md": "2d1a433f2bb64870ec88790e6a6ac82d6602b914aade67fbaae7e1fe2b71380d",
+          "source:file:README.md": "0957df2ea724d979d30d333b3e3305d6fc52ffa3f5482c8a891a0457df7d19e3"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [],
+        "skill": "SKILLS/rule_audit/SKILL.md",
+        "plan_version": 2,
+        "material_effects": {},
+        "material_text_identities": {},
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a15cbc-a12a-7f72-b2b9-4c95d19ca148",
+          "turn_id": "01a15cbc-a21e-77f2-91ff-0448cfb19d4d",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\21\\rollout-2026-10-21T12-33-48-01a15cbc-a12a-7f72-b2b9-4c95d19ca148.jsonl",
+          "writer_ownership_certified": false,
+          "parent_thread_id": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "agent_path": "/root/lean_dispatch_review",
+          "unit_id": "REVIEW",
+          "unit_scope_sha256": "357edfeb903a98356c3c8dbf1c180d4ee93d7909d2f37f8700c41b37a96e7ec6"
+        }
       }
     },
     "executions": [
@@ -2545,6 +2625,28 @@
         "output_fingerprint": "986fc7eacd435d3cfbb04123d1c555b8ec1e73cc1e0f0543085250fafc576a5e",
         "consumed_inputs": {
           "diagnosis": "944b3021d81386d199b3c0b6a2f90f0885a8419d3ee57e5dc655963e8c39bc90"
+        }
+      },
+      {
+        "unit_id": "REVIEW",
+        "plan_version": 2,
+        "output_fingerprint": "149444f1f971de64b8b863a20609f3002f501a0cd48ff50efd83b7ea315af9d9",
+        "consumed_inputs": {
+          "source": "986fc7eacd435d3cfbb04123d1c555b8ec1e73cc1e0f0543085250fafc576a5e",
+          "source:file:tools/execution_planner.py": "1a79c261f24133dce1f22ea95a4332b5e8ccaeb2903d01796b01febc70daaf33",
+          "source:file:tests/test_execution_planner.py": "d9df46a0458934409407873ab9c48b9a50f0aa09b7389f44cf7c473450cd5f8c",
+          "source:file:tools/job_controller.py": "ecaf619d462ce415b97cb95c119398f679be6657f4c2fbe1873636a8f7b99628",
+          "source:file:tools/execution_readiness.py": "b74799ef0f418fcc3ef35c71afc2fb75c7b33e15a056a5942461636a99b9857b",
+          "source:file:tools/skill_router.py": "f13abbbdd556e255aa39fd17a739f363467979817ac112be4c89f89333968468",
+          "source:file:tools/work_unit_router.py": "6b686002ec66bd2271bfcb58f02d45a52a8b96674e144e69ede81161ed02e397",
+          "source:file:tools/validate_dispatch_content.ps1": "417767e49abd4f7ed2a6bd36a8da39c48f92d7f854133a6d20de0f01d0ace11b",
+          "source:file:tools/ack_dispatch.ps1": "219f9afd14ac34a475bd6073cb89946bb68cab1acf6ac986c9f1bac7f0a1ab68",
+          "source:file:tools/finalize_dispatch.ps1": "597b2f981b9d4b132bcf91ddbe6c5665f4b3f03b011055fba632a677ba49ddc3",
+          "source:file:tools/validate_terminal_current_status.ps1": "a0c397fe56bf996838d6925c1ed3effeea29513797b38f032ab4aa801ad1ba00",
+          "source:file:tests/test_terminal_workflow_reliability.py": "23a519b8728ff846b23fe576a727ebf736383093684890becfd1297f0f6c0df2",
+          "source:file:CENTRAL/DISPATCH_CONTRACT.md": "d783b8baae038dd7b49de48c84d102c2af937b59447cdcb7cf3905584a2569d8",
+          "source:file:CENTRAL/WORKSPACE_POLICY.md": "2d1a433f2bb64870ec88790e6a6ac82d6602b914aade67fbaae7e1fe2b71380d",
+          "source:file:README.md": "0957df2ea724d979d30d333b3e3305d6fc52ffa3f5482c8a891a0457df7d19e3"
         }
       }
     ],
@@ -2607,5 +2709,5 @@
       "TERMINAL"
     ]
   ],
-  "plan_sha256": "09a33c05690cd2182bd7c9ebb8686f5bcf6f2acaec7dd5987959ee200129086b"
+  "plan_sha256": "42be2094449f05069aa9b484122c405b788e3ac90072d5af9f8a5484c2cd740d"
 }
