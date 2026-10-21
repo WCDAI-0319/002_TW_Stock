@@ -2926,7 +2926,7 @@
         }
       },
       "TERMINAL": {
-        "state": "INVALIDATED",
+        "state": "DONE",
         "outputs": {
           "evidence": {
             "task_id": "GOV-DISPATCH-LEAN-20261021",
@@ -2934,9 +2934,9 @@
             "manifest_substance": {
               "hash_mode": "TASK_MANIFEST_V1",
               "task_id": "GOV-DISPATCH-LEAN-20261021",
-              "sha256": "723352dc91d5d3952f0cc459258c14e952968ea4a6823f52660b891832d52e49"
+              "sha256": "b9dd714707089e1678a5f6043ad1bab58844412bf8d2aff484d79ea2cef8a447"
             },
-            "review": "PASS; Total Unresolved=0",
+            "review": "PASS; Total Unresolved=0; exact declared terminal Markdown reviewed",
             "checks": {
               "workspace_diff": {
                 "exit_code": 0,
@@ -2963,9 +2963,9 @@
             "external_ci_ack_retirement": "REQUIRED_NEXT; not certified by source ledger"
           }
         },
-        "output_fingerprint": "b02feb6a8d305b7593fb774efd052d6b58c7748d89429cccd5038c8b372ca70e",
+        "output_fingerprint": "39915ca647e519c8a0461b15b1defd2e5c6c009dc5a3bbd0f5a81127b8000ef7",
         "consumed_inputs": {
-          "review": "1ebcdb2be32530470a5547d2a97ea53ccbd41b84ec038d8a9085e8dccfde160b"
+          "review": "5788fe2053c8968b8d6a8988f08aca9d7a19292e4386207401289b6cc41831e1"
         },
         "runtime_profile": "SOL_XHIGH",
         "mutations": [
@@ -2976,19 +2976,19 @@
           "RESULTS/GOV-DISPATCH-LEAN-20261021.md"
         ],
         "skill": null,
-        "plan_version": 9,
+        "plan_version": 10,
         "material_effects": {
-          "CENTRAL/ACTIVE_JOB_CONTRACT.json": "5f9c10d50a97042d2aba84d7480ce62580b16895fd6c01bd50b0d6c8434d551c",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json": "3718d1098d9567fad55e1ac3541218df6ae416e7cc10090830f370ee8bd126aa",
           "CENTRAL/MAINLINE_AUTHORIZATION.json": "05ca5247cbfd615f56d6cbfd76a436cb642dc4d9e2840d96540945b2fe1de6ed",
           "CENTRAL/CURRENT_STATUS.md": "813d20b26c323182fa489a2d397d32161c8d7beff1b8c93f8940df703b01c955",
-          "RESULTS/GOV-DISPATCH-LEAN-20261021.json": "29fb9922e3013a17f0b3f239d99db7bc8016911415782999fb51e8138154c644",
+          "RESULTS/GOV-DISPATCH-LEAN-20261021.json": "206d944d5fbbc3e5612ec5816416b961399410f294803ab983609a4197111e59",
           "RESULTS/GOV-DISPATCH-LEAN-20261021.md": "77d1a5b970df9486b6820c3e7fc4a7f1d5fce97b359e4c078c0d79be8b041105"
         },
         "material_text_identities": {
           "CENTRAL/ACTIVE_JOB_CONTRACT.json": {
             "hash_mode": "TASK_POINTER_V1",
             "task_id": "GOV-DISPATCH-LEAN-20261021",
-            "sha256": "f311daf711ee95e3bced2ce7ddfcbe7f3b71337cb42a57b21581dc86bc55da45"
+            "sha256": "80d792fe6b128853e2164af54e2c494870365aea269cd7f80f889b122e729ef9"
           },
           "CENTRAL/MAINLINE_AUTHORIZATION.json": {
             "hash_mode": "UTF8_LF",
@@ -3001,7 +3001,7 @@
           "RESULTS/GOV-DISPATCH-LEAN-20261021.json": {
             "hash_mode": "TASK_MANIFEST_V1",
             "task_id": "GOV-DISPATCH-LEAN-20261021",
-            "sha256": "723352dc91d5d3952f0cc459258c14e952968ea4a6823f52660b891832d52e49"
+            "sha256": "b9dd714707089e1678a5f6043ad1bab58844412bf8d2aff484d79ea2cef8a447"
           },
           "RESULTS/GOV-DISPATCH-LEAN-20261021.md": {
             "hash_mode": "UTF8_LF",
@@ -3212,6 +3212,14 @@
           "source:file:CENTRAL/DISPATCH_CONTRACT.md": "d783b8baae038dd7b49de48c84d102c2af937b59447cdcb7cf3905584a2569d8",
           "source:file:CENTRAL/WORKSPACE_POLICY.md": "2d1a433f2bb64870ec88790e6a6ac82d6602b914aade67fbaae7e1fe2b71380d",
           "source:file:README.md": "0957df2ea724d979d30d333b3e3305d6fc52ffa3f5482c8a891a0457df7d19e3"
+        }
+      },
+      {
+        "unit_id": "TERMINAL",
+        "plan_version": 10,
+        "output_fingerprint": "39915ca647e519c8a0461b15b1defd2e5c6c009dc5a3bbd0f5a81127b8000ef7",
+        "consumed_inputs": {
+          "review": "5788fe2053c8968b8d6a8988f08aca9d7a19292e4386207401289b6cc41831e1"
         }
       }
     ],
