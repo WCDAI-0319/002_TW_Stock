@@ -213,6 +213,111 @@ class PreplanAbortTests(unittest.TestCase):
         self.assertNotEqual(0,self.run_guard().returncode)
 
 
+class DispatchCacheScopeTests(unittest.TestCase):
+    def test_ordinary_task_does_not_invent_a_consumed_control_dependency(self):
+        from tools import skill_router
+        from unittest.mock import patch
+        with patch.object(skill_router.subprocess,'run') as call:
+            self.assertIsNone(skill_router._prepare_ci_dispatch_cache(ROOT,{'intent_schema':'EXECUTION_INTENT_V1'}))
+            call.assert_not_called()
+
+    def test_consumed_repair_and_explicit_preplan_recovery_still_require_exact_lock(self):
+        from tools import skill_router
+        with self.assertRaises(skill_router.RoutingError):
+            skill_router._prepare_ci_dispatch_cache(ROOT,{'planner_transition_bootstrap_repair_grant_consumed':'true'})
+        with self.assertRaises(skill_router.RoutingError):
+            skill_router._prepare_ci_dispatch_cache(ROOT,{},required=True)
+
+
+class HistoricalRuntimeContextTests(unittest.TestCase):
+    """Synthetic seals test cold recovery; they confer no native authority."""
+    def setUp(self):
+        from tools import execution_planner as p
+        from tests.test_execution_planner import compile_units, unit
+        self.p=p;self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup)
+        self.root=Path(self.temp.name)
+        subprocess.run(['git','init','-b','main'],cwd=self.root,capture_output=True,check=True)
+        for key,value in [('user.name','Fixture'),('user.email','fixture@example.invalid'),('core.autocrlf','false')]:
+            subprocess.run(['git','config',key,value],cwd=self.root,check=True)
+        (self.root/'.gitignore').write_text('tools/.runtime/\n',encoding='utf8')
+        config=self.root/'CENTRAL/AI_RUNTIME_LEVELS.json';config.parent.mkdir()
+        config.write_bytes((ROOT/'CENTRAL/AI_RUNTIME_LEVELS.json').read_bytes())
+        (self.root/'CENTRAL/SKILL_ROUTING_POLICY.json').write_bytes((ROOT/'CENTRAL/SKILL_ROUTING_POLICY.json').read_bytes())
+        (self.root/'CENTRAL/WORKSPACE_POLICY.md').write_bytes((ROOT/'CENTRAL/WORKSPACE_POLICY.md').read_bytes())
+        self.context='tools/.runtime/codex/PLANNER-FIXTURE/reference.md'
+        self.owner='RESULTS/PLANNER-FIXTURE.json'
+        read=unit('CONTEXT');read['reads']=[self.context]
+        terminal=unit('TERMINAL', {'source':{'unit':'CONTEXT','projection':['value']}},self.owner)
+        self.plan=compile_units([read,terminal]);binding=self.plan['binding'];text='Exact diagnostic context\n'
+        raw=text.encode();snapshot={'text':text,'sha256':hashlib.sha256(raw).hexdigest(),
+            'git_blob':hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()}
+        self.package={'task_id':binding['task_id'],'status':'COMPLETE','authorized_input_blob':binding['input_blob'],
+            'base_commit':binding['base_commit'],'original_lock_commit':'c'*40,
+            'terminal_evidence':'RESULTS/PLANNER-FIXTURE.md','scientific_execution_count':0,
+            'research_execution_occurred':False,'uses_2026_outcomes':False,
+            'historical_runtime_reads':{'schema_version':1,'kind':'SEALED_GOVERNANCE_CONTEXT_ONLY','inputs':{self.context:snapshot}}}
+        self.metadata={'task_id':binding['task_id'],'input_blob':binding['input_blob'],'dispatch_base_commit':binding['base_commit'],'dispatch_lock_commit':'c'*40}
+        self.native={'source':'NATIVE_TURN_CONTEXT','thread_id':binding['executor_thread_id'],'turn_id':'synthetic-test-turn',
+                     'model':'gpt-6.1-sol','reasoning':'xhigh'}
+        self.seal()
+
+    def seal(self):
+        for name in ('CONTEXT','TERMINAL'):
+            self.plan['ledger']['units'][name]={'state':'DONE','native_runtime':copy.deepcopy(self.native),'material_text_identities':{}}
+        self.plan['ledger']['units']['TERMINAL']['material_text_identities'][self.owner]=self.p.ExecutionLedger._task_manifest_identity(self.owner,json.dumps(self.package).encode())
+
+    def verify(self):
+        return self.p._sealed_runtime_read_inputs(self.root,self.plan,self.metadata,self.package)
+
+    def recover(self):
+        paths=set(self.plan['skills'])|{p for c in self.plan['checks'] for p in c['sources']+c.get('inputs',[]) if not any(x in p for x in '*?[') and not p.startswith('@')}
+        for relative in paths:
+            full=self.root/relative;full.parent.mkdir(parents=True,exist_ok=True);full.write_bytes((ROOT/relative).read_bytes())
+        full=self.root/self.owner;full.parent.mkdir(parents=True,exist_ok=True);full.write_text(json.dumps(self.package),encoding='utf8')
+        subprocess.run(['git','add','.'],cwd=self.root,check=True)
+        subprocess.run(['git','commit','-m','sealed context fixture'],cwd=self.root,capture_output=True,check=True)
+        rows=subprocess.check_output(['git','ls-files','-s','-z'],cwd=self.root).split(b'\0');entries={}
+        for row in rows:
+            if not row:continue
+            info,name=row.split(b'\t',1);mode,blob,_=info.decode().split();entries[name.decode()]=(mode,blob)
+        return self.p.committed_dependency_paths(self.root,self.plan,self.metadata,entries,self.plan['skills'])
+
+    def test_cold_context_is_available_from_exact_sealed_snapshot_without_live_authority(self):
+        self.assertEqual({self.context},self.verify())
+        self.assertFalse((self.root/self.context).exists())
+        recovered=self.recover();self.assertIn(self.owner,recovered);self.assertNotIn(self.context,recovered)
+
+    def test_original_unsealed_runtime_read_fails_cold_recovery(self):
+        del self.package['historical_runtime_reads'];self.seal()
+        with self.assertRaisesRegex(self.p.PlanError,'missing exact tracked owner'):
+            self.recover()
+
+    def test_tampered_snapshot_foreign_identity_unsealed_or_unfinished_reader_reject(self):
+        for change in ('text','foreign_input','missing_seal','unfinished','fake_native','fake_model'):
+            package=copy.deepcopy(self.package);plan=copy.deepcopy(self.plan)
+            if change=='text':self.package['historical_runtime_reads']['inputs'][self.context]['text']='tampered'
+            elif change=='foreign_input':self.package['authorized_input_blob']='f'*40
+            elif change=='missing_seal':self.plan['ledger']['units']['TERMINAL']['material_text_identities']={}
+            elif change=='unfinished':self.plan['ledger']['units']['CONTEXT']['state']='PENDING'
+            elif change=='fake_native':self.plan['ledger']['units']['TERMINAL']['native_runtime']['thread_id']='foreign'
+            else:self.plan['ledger']['units']['TERMINAL']['native_runtime']['model']='fake'
+            with self.subTest(change=change),self.assertRaises(self.p.PlanError):self.verify()
+            self.package=package;self.plan=plan
+
+    def test_snapshot_never_substitutes_for_check_source_validation_or_scientific_input(self):
+        for change in ('check','validates','science','foreign_path','physical_drift'):
+            package=copy.deepcopy(self.package);plan=copy.deepcopy(self.plan)
+            if change=='check':self.plan['checks'][0]['sources'].append(self.context)
+            elif change=='validates':self.plan['units'][0]['validates']=[self.context]
+            elif change=='science':self.package['scientific_execution_count']=1;self.seal()
+            elif change=='foreign_path':self.package['historical_runtime_reads']['inputs']['tools/authority.py']=self.package['historical_runtime_reads']['inputs'].pop(self.context);self.seal()
+            else:
+                full=self.root/self.context;full.parent.mkdir(parents=True);full.write_text('drift',encoding='utf8')
+            with self.subTest(change=change),self.assertRaises(self.p.PlanError):self.verify()
+            if change=='physical_drift':full.unlink()
+            self.package=package;self.plan=plan
+
+
 class ReviewedIntegrationTests(unittest.TestCase):
     """Synthetic native journals prove guards; they are not host activation evidence."""
     def setUp(self):

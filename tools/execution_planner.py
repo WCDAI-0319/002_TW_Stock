@@ -5829,6 +5829,70 @@ def _historical_v62_control_rows(root, plan, owner, pointer, value, entries):
     return [{**{k:v for k,v in row.items() if k!='commit'},'git_commit':row['commit']} for row in value]
 
 
+def _sealed_runtime_read_inputs(root, plan, metadata, package):
+    """Read historical governance context from its sealed terminal owner.
+
+    Generated copies never become current source, a checker input or authority.
+    Canonical source/effect recovery continues to require exact tracked owners.
+    """
+    packet=package.get('historical_runtime_reads')
+    if packet is None:return set()
+    binding=plan['binding'];task=binding['task_id'];owner='RESULTS/'+task+'.json'
+    if (package.get('task_id')!=task or metadata.get('task_id')!=task
+            or package.get('authorized_input_blob')!=binding['input_blob']
+            or metadata.get('input_blob')!=binding['input_blob']
+            or package.get('base_commit')!=binding['base_commit']
+            or metadata.get('dispatch_base_commit')!=binding['base_commit']
+            or package.get('original_lock_commit')!=metadata.get('dispatch_lock_commit')
+            or package.get('status')!='COMPLETE'
+            or type(package.get('scientific_execution_count')) is not int or package['scientific_execution_count']!=0
+            or package.get('research_execution_occurred') is not False or package.get('uses_2026_outcomes') is not False
+            or binding['task_class'] not in {'governance_repair','governance_audit','repository_cleanup','architecture_cleanup','architecture_review'}
+            or not isinstance(packet,dict) or set(packet)!={'schema_version','kind','inputs'}
+            or type(packet.get('schema_version')) is not int or packet['schema_version']!=1 or packet.get('kind')!='SEALED_GOVERNANCE_CONTEXT_ONLY'
+            or not isinstance(packet.get('inputs'),dict) or not packet['inputs']):
+        raise PlanError('historical runtime context task/identity mismatch')
+    records=plan['ledger']['units'];seal=ExecutionLedger._task_manifest_identity(owner,json.dumps(package).encode())
+    sealers=[name for name,row in plan['units_by_id'].items() if owner in row['side_effects']]
+    if len(sealers)!=1:raise PlanError('historical runtime context needs one terminal owner')
+    sealer=records.get(sealers[0],{});native=sealer.get('native_runtime') or {}
+    profiles=runtime_levels.routing_settings(root)['details']
+    expected=profiles[plan['units_by_id'][sealers[0]]['runtime']['effective_profile']]
+    if (seal is None or sealer.get('state')!='DONE'
+            or sealer.get('material_text_identities',{}).get(owner)!=seal
+            or native.get('source')!='NATIVE_TURN_CONTEXT' or not native.get('turn_id')
+            or native.get('thread_id')!=binding['executor_thread_id']
+            or (native.get('model'),native.get('reasoning'))!=expected):
+        raise PlanError('historical runtime context lacks exact native writer seal')
+    prefix='tools/.runtime/codex/'+task+'/'
+    declared={path for row in plan['units'] for path in row['reads'] if path.startswith(prefix)}
+    if set(packet['inputs'])!=declared:raise PlanError('historical runtime context missing/foreign read')
+    protected=set(plan['skills'])|{path for row in plan['units'] for path in row['validates']+row['mutates']+row['side_effects']}
+    protected.update(path for check in plan['checks'] for path in check['sources']+check.get('inputs',[]) if not any(c in path for c in '*?['))
+    for relative,snapshot in packet['inputs'].items():
+        path_guard(relative);full=Path(root)/relative
+        if (relative in protected or Path(relative).suffix not in {'.md','.json','.py'}
+                or subprocess.run(['git','check-ignore','--quiet','--',relative],cwd=root).returncode!=0
+                or any(path.is_symlink() for path in (full,*full.parents) if path==Path(root) or path.is_relative_to(root))
+                or not isinstance(snapshot,dict) or set(snapshot)!={'text','sha256','git_blob'}
+                or not isinstance(snapshot.get('text'),str)):
+            raise PlanError('historical runtime context cannot replace current source/check/effect')
+        raw=snapshot['text'].encode('utf8')
+        if (hashlib.sha256(raw).hexdigest()!=snapshot['sha256']
+                or hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()!=snapshot['git_blob']
+                or (full.exists() and (not full.is_file() or full.read_bytes()!=raw))):
+            raise PlanError('historical runtime context snapshot drift')
+        for row in plan['units']:
+            if relative not in row['reads']:continue
+            record=records.get(row['unit_id'],{});actual=record.get('native_runtime') or {}
+            if (record.get('state')!='DONE' or actual.get('source')!='NATIVE_TURN_CONTEXT'
+                    or not actual.get('thread_id') or not actual.get('turn_id')
+                    or row['task_type'] not in {'governance_repair','governance_audit','repository_cleanup','architecture_cleanup','architecture_review'}
+                    or (actual.get('model'),actual.get('reasoning'))!=profiles[row['runtime']['effective_profile']]):
+                raise PlanError('historical runtime context reader is not sealed DONE')
+    return declared
+
+
 def committed_dependency_paths(root, plan, metadata, entries, selected, *, terminal_manifest=None):
     """Compute read-only terminal closure from exact Git owners before validation.
 
@@ -5867,8 +5931,18 @@ def committed_dependency_paths(root, plan, metadata, entries, selected, *, termi
     if 'SKILLS/validation/SKILL.md' in selected:
         from tools.model_reference_ownership_audit import MANIFEST,TASK_ID
         provenance_manifest,provenance_task=MANIFEST,TASK_ID
+    context_reads=set();context_packet=None
+    context_owner='RESULTS/'+plan['binding']['task_id']+'.json'
+    if context_owner in entries:
+        if _git(root,'rev-parse','HEAD:'+context_owner)!=entries[context_owner][1]:
+            raise PlanError('dependency recovery terminal context owner index differs from HEAD')
+        package=_decision_json(subprocess.check_output(['git','cat-file','blob',entries[context_owner][1]],cwd=root))
+        context_reads=_sealed_runtime_read_inputs(root,plan,metadata,package)
+        context_packet=package.get('historical_runtime_reads')
+        if context_reads:pending.add(context_owner)
     for row in plan['units']:
         for path in row['reads']+row['validates']:
+            if path in context_reads:continue
             pending.add(path);origins.setdefault(path,set()).add(('UNIT',row['unit_id']))
     model_reference_inputs = None
     for check in plan['checks']:
@@ -6210,6 +6284,9 @@ def committed_dependency_paths(root, plan, metadata, entries, selected, *, termi
         binding_owners.setdefault((relative,expected,mode),set()).add(owner)
     def references(value, *, owner, model=False, slot=None, record_task=None, slot_item=False,
                    candidate_commit=None, historical_source=False, provenance_owner=False, pointer=(), declarations=False, checker_review=False,legacy_sources=False):
+        if owner==context_owner and pointer==('historical_runtime_reads',) and context_reads:
+            if value!=context_packet:raise PlanError('historical runtime context owner changed')
+            return  # Exact native-sealed embedded bytes, never a live runtime authority.
         limited=administrative.match(owner,pointer,value) if administrative else None
         if limited:
             pending.add(limited['path']);origins.setdefault(limited['path'],set()).add(('OWNER',owner))

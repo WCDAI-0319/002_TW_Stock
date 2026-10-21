@@ -1029,9 +1029,12 @@ def _verify_bootstrap_rebind(root, metadata, lock, rebound, rebind, git):
         raise RoutingError('bootstrap rebind changed original intent body')
 
 
-def _prepare_ci_dispatch_cache(root, metadata):
+def _prepare_ci_dispatch_cache(root, metadata, *, required=False):
     """Prepare only a missing control cache; receipt validators still own truth."""
-    if metadata.get('intent_schema') != 'EXECUTION_INTENT_V1' and not metadata.get('bounded_repair_consumption_commit'):
+    consumed=metadata.get('bounded_repair_consumption_commit') or any(
+        metadata.get(key)=='true' for key in ('planner_bootstrap_repair_grant_consumed',
+        'planner_transition_bootstrap_repair_grant_consumed','planner_transition_plan_repair_grant_consumed'))
+    if not required and not consumed:
         return None
     keys = ['input_blob','dispatch_lock_commit','dispatch_base_commit']
     if metadata.get('bounded_repair_consumption_commit'): keys.append('bounded_repair_consumption_commit')
@@ -1108,7 +1111,7 @@ def prepare_ci_recovery(root):
     policy=committed('CENTRAL/SKILL_ROUTING_POLICY.json')
     path=pointer['terminal_manifest'];package=committed(path)
     if package.get('preplan_abort'):
-        _prepare_ci_dispatch_cache(root, metadata)
+        _prepare_ci_dispatch_cache(root, metadata, required=True)
         paths = [path, pointer['terminal_evidence'], 'CENTRAL/CURRENT_STATUS.md',
                  'CENTRAL/ACTIVE_JOB_CONTRACT.json', 'CENTRAL/MAINLINE_AUTHORIZATION.json',
                  'CENTRAL/SKILL_ROUTING_POLICY.json', 'tools/execution_planner.py']
