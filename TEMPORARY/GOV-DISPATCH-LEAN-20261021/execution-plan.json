@@ -96,7 +96,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 7,
+  "version": 8,
   "amendments": [
     {
       "version": 2,
@@ -164,6 +164,18 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "IMPLEMENT"
+    },
+    {
+      "version": 8,
+      "parent_plan_sha256": "801b834e0e58d51ca03700f6ea1859ce4c193e25502c21d502b0ba3ca935b089",
+      "kind": "ROUTING_FACTS",
+      "reason": "Reuse original native L4 readonly reviewer for two final-source-construction fixes; unchanged unit DAG, no additional writer or executor.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "REVIEW"
+      ],
+      "subject_unit_id": null
     }
   ],
   "units": [
@@ -3040,5 +3052,5 @@
       "TERMINAL"
     ]
   ],
-  "plan_sha256": "801b834e0e58d51ca03700f6ea1859ce4c193e25502c21d502b0ba3ca935b089"
+  "plan_sha256": "2d9ad01ce56d20984e404edb504dbb201b94df4da7cbc94df0e3916a65ede0eb"
 }
