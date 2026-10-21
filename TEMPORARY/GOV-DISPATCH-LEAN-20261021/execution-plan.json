@@ -96,8 +96,22 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 1,
-  "amendments": [],
+  "version": 2,
+  "amendments": [
+    {
+      "version": 2,
+      "parent_plan_sha256": "cb67c165a1765605551c6b10e81c87874ab099ef9d906ba8ca240525391f6bae",
+      "kind": "ROUTING_FACTS",
+      "reason": "Native host index maps returned agent_path to unique direct child UUID; fresh journal proves LEVEL_4 and checkout",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "REVIEW",
+        "TERMINAL"
+      ],
+      "subject_unit_id": null
+    }
+  ],
   "units": [
     {
       "unit_id": "DIAGNOSE",
@@ -712,9 +726,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "411925ee9e4a45c3521a5b40e4680b0c442df0518bec99e6cbbc3844acff7107"
+            "sha256": "e6cf9a4e868dbdd34e25dd9d5c2793581538b0a0f1d8844549620162ea413aaa"
           },
-          "input_fingerprint": "411925ee9e4a45c3521a5b40e4680b0c442df0518bec99e6cbbc3844acff7107",
+          "input_fingerprint": "e6cf9a4e868dbdd34e25dd9d5c2793581538b0a0f1d8844549620162ea413aaa",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -770,7 +784,8 @@
         "shared_state": [],
         "lineage": "GOV-DISPATCH-LEAN-20261021",
         "domain": "governance_review",
-        "routing_mode": "CHILD"
+        "routing_mode": "CHILD",
+        "activated_thread_id": "01a15cbc-a12a-7f72-b2b9-4c95d19ca148"
       }
     },
     {
@@ -937,9 +952,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "da6e146c53ca5e04bb6a71a3f5272f49ca3f223234308fecd41395bd86cb7f16"
+            "sha256": "d6ee3366bb2f01723035198593425f00ecfdcf1effcfa524025610535e371d16"
           },
-          "input_fingerprint": "da6e146c53ca5e04bb6a71a3f5272f49ca3f223234308fecd41395bd86cb7f16",
+          "input_fingerprint": "d6ee3366bb2f01723035198593425f00ecfdcf1effcfa524025610535e371d16",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -1611,9 +1626,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "411925ee9e4a45c3521a5b40e4680b0c442df0518bec99e6cbbc3844acff7107"
+            "sha256": "e6cf9a4e868dbdd34e25dd9d5c2793581538b0a0f1d8844549620162ea413aaa"
           },
-          "input_fingerprint": "411925ee9e4a45c3521a5b40e4680b0c442df0518bec99e6cbbc3844acff7107",
+          "input_fingerprint": "e6cf9a4e868dbdd34e25dd9d5c2793581538b0a0f1d8844549620162ea413aaa",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -1669,7 +1684,8 @@
         "shared_state": [],
         "lineage": "GOV-DISPATCH-LEAN-20261021",
         "domain": "governance_review",
-        "routing_mode": "CHILD"
+        "routing_mode": "CHILD",
+        "activated_thread_id": "01a15cbc-a12a-7f72-b2b9-4c95d19ca148"
       }
     },
     "TERMINAL": {
@@ -1836,9 +1852,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "da6e146c53ca5e04bb6a71a3f5272f49ca3f223234308fecd41395bd86cb7f16"
+            "sha256": "d6ee3366bb2f01723035198593425f00ecfdcf1effcfa524025610535e371d16"
           },
-          "input_fingerprint": "da6e146c53ca5e04bb6a71a3f5272f49ca3f223234308fecd41395bd86cb7f16",
+          "input_fingerprint": "d6ee3366bb2f01723035198593425f00ecfdcf1effcfa524025610535e371d16",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -2564,7 +2580,8 @@
       "handles": [],
       "shared_state": [],
       "new_agent_reason": "independent_review",
-      "baton_pointer": "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/review-baton.json"
+      "baton_pointer": "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/review-baton.json",
+      "activated_thread_id": "01a15cbc-a12a-7f72-b2b9-4c95d19ca148"
     },
     "TERMINAL": {
       "mode": "COORDINATOR",
@@ -2590,5 +2607,5 @@
       "TERMINAL"
     ]
   ],
-  "plan_sha256": "cb67c165a1765605551c6b10e81c87874ab099ef9d906ba8ca240525391f6bae"
+  "plan_sha256": "09a33c05690cd2182bd7c9ebb8686f5bcf6f2acaec7dd5987959ee200129086b"
 }
