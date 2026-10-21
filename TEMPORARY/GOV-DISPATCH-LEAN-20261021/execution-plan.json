@@ -96,7 +96,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 6,
+  "version": 7,
   "amendments": [
     {
       "version": 2,
@@ -154,6 +154,16 @@
         "REVIEW"
       ],
       "subject_unit_id": null
+    },
+    {
+      "version": 7,
+      "parent_plan_sha256": "8a3832b7b68392b5c3f59679d2d56b3299156ae8eded32fc8224d9cbb205d652",
+      "kind": "LOCAL_RETRY",
+      "reason": "Final construction reproduction: exact published source successor wrongly rejects policy-delegated terminal ARCHITECTURE_REVIEW_STATE and raw single-parent shallow main ancestry. Fix only planner verifier and regression tests within existing scope; retain earlier exact-source PASS receipts.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "IMPLEMENT"
     }
   ],
   "units": [
@@ -2983,5 +2993,5 @@
       "TERMINAL"
     ]
   ],
-  "plan_sha256": "8a3832b7b68392b5c3f59679d2d56b3299156ae8eded32fc8224d9cbb205d652"
+  "plan_sha256": "801b834e0e58d51ca03700f6ea1859ce4c193e25502c21d502b0ba3ca935b089"
 }
