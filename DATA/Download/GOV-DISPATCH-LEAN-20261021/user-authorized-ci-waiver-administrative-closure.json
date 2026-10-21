@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "kind": "USER_EXPLICIT_TASK_CI_WAIVER_AND_BOUNDED_ESCAPE_MECHANISM",
+  "authorization_id": "GOVLEAN1021_ADMIN_CLOSE_CI_WAIVER_20261021",
+  "task_id": "GOV-DISPATCH-LEAN-20261021",
+  "target_repo": "WCDAI-0319/002_TW_Stock",
+  "original_lock_commit": "21f81aafd1c953b420c69025190750c481798c60",
+  "current_input_blob": "305e8a187b6879071896c68b738f8699287d2d32",
+  "running_main_base": "483a9bd8a79128718e77ab433e78c8f95a5226d1",
+  "executor_thread_id": "01a12e71-e966-7071-8736-c33ea5c6da38",
+  "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+  "observed_main_head": "19bda18984a89c0d16be5480037327a97960fb40",
+  "expected_dispatch_head": "a52514e0050fd882c37835e91089c2b033a9c3ce",
+  "preserve_execution_plan": {
+    "path": "TEMPORARY/GOV-DISPATCH-LEAN-20261021/execution-plan.json",
+    "blob": "b2756cf8529288b0ad9373aab4dc4b0567faf6a6",
+    "version": 10,
+    "sha256": "390c12751f70f562922084ef71c65184ad75dc6faab898ac12eee52bb688ba36"
+  },
+  "user_authority": {
+    "source": "DIRECT_USER_MESSAGE",
+    "original_user_message": "額度不補 先忽略直接結案 制度上要有逃生機制",
+    "prior_same_turn_message": "額度不補 先忽略直接結案"
+  },
+  "decision": {
+    "current_task": "Do not replenish billing or spending limit. Explicitly waive the unavailable remote exact-main CI success gate for this task and close administratively; do not leave it waiting for billing.",
+    "priority": "Administrative closure plus the smallest reusable escape mechanism; no new research or new top-level governance task.",
+    "supersedes": "Only this task's original requirement that successful remote CI must precede its administrative terminal acknowledgment, own-lock release and transport retirement. Preserve original Input and record this later user-authorized delta separately.",
+    "ci_truth": "Retain failed workflow 39562123957 on source 19bda18984a89c0d16be5480037327a97960fb40 as FAILURE/provider-billing-startup-block. The terminal source has no successful remote CI; record CI_WAIVED_BY_EXPLICIT_USER or equivalent explicit unverified field, never SUCCESS/PASS.",
+    "existing_evidence": "Reuse unchanged valid local checks/Skill/source receipts. No domain, historical or research rerun. Newly changed governance predicates need only affected local verification and exact-source independent review.",
+    "closure_mode": "USER_AUTHORIZED_ADMINISTRATIVE_CLOSURE; retain existing lifecycle statuses, explicitly distinguish it from CI-verified completion; no fictitious normal CI ACK."
+  },
+  "bounded_escape_mechanism": {
+    "allowed_mutation_envelope": "Only necessary existing task-authorized governance workflow/finalizer/controller/planner/status and affected existing test owners inside the original immutable authority_envelope.paths. Derive and publish exact delta scope before implementation. No new top-level task, controller, standing approval service or parallel policy registry.",
+    "normal_default": "Normal exact-source CI remains the default. Add the smallest reusable explicit user-authorized administrative exit using existing control-plane identity and conditional publication.",
+    "eligibility": "Verified infrastructure startup incapacity such as provider billing/spending-limit blocks; sufficient exact-source local checks and independent review must be preserved and disclosed. Ordinary code/test failures do not automatically qualify.",
+    "authority": "Future CI exceptions require exact task/source/lock-bound explicit user approval; this message approves the present exception and implementation of the reusable procedure, not a standing automatic waiver for future tasks.",
+    "guards": [
+      "Preserve original task/input/base/writer/lock identities and retry accounting.",
+      "Bind the user waiver to exact reviewed source, allowed closure action and observed CI evidence; reject stale/foreign/consumed approvals.",
+      "Keep actual failures and unobserved host activation visible; never forge CI PASS or successful runtime capability.",
+      "Use expected-current CAS and non-force publication for terminal sync and release of only the original task lock.",
+      "No bypass of platform-enforced branch protection, credentials, other writers, source/PIT/science constraints, 2026 seal or production gates.",
+      "No broad permanently enabled skip-CI switch; policy/procedure and machine implementation retain one owner each.",
+      "Focused negative tests cover absent/foreign/stale waiver, real test failure disguised as infrastructure failure, wrong writer, double release and false CI-green claims. Source changes after approval require exact review/binding refresh, not invented successful CI."
+    ]
+  },
+  "reserved": [
+    "No model/baseline adoption, Job transition, science replay, 2026 access, Freeze or production.",
+    "No paid service/credential, force push, historical rewrite, unique-evidence deletion or foreign-lock release."
+  ],
+  "resume_instruction": "User only enters do job. Original native executor must interpret it as same-lock resume, verify this exact user authorization and existing plan/source identities, incorporate the bounded amendment, implement only the minimal reusable administrative escape, run affected local verification and independent review, durably sync the honest terminal package and administrative dispatch acknowledgment, then release/retire only this task transport with CAS. Do not request the already granted billing/CI-waiver approval again, retry billing CI, acquire a second lock, or declare remote CI PASS."
+}
