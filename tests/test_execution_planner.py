@@ -1156,6 +1156,18 @@ class PlannerBootstrapRepairScopeTests(unittest.TestCase):
         self.assertEqual(self.paths, self.verify())
         self.assertEqual(before, self.binding)
 
+    def test_activity_note_before_grant_binding_preserves_exact_authority(self):
+        def activate_after_note():
+            intended = copy.deepcopy(self.state)
+            prior = planner.skill_router._parse_metadata(self.git('show', self.publication + ':CENTRAL/CODEX_JOB_STATE.md'))
+            self.state = {**prior, 'executor_note': 'manual do job resumes the same approved lock'}
+            self.save_state(); self.commit('same-lock entry note')
+            self.state = intended; self.save_state()
+            return self.commit('original executor binds grant')
+        with patch.object(self, 'create_activation', side_effect=activate_after_note):
+            self.setUp()
+        self.assertEqual(self.paths, self.verify())
+
     def test_shallow_control_and_source_objects_keep_exact_parent_verification(self):
         pending = self.grant['expected_dispatch_head']
         (self.root / '.git/shallow').write_text('\n'.join([
@@ -1297,6 +1309,94 @@ class PlannerBootstrapRepairScopeTests(unittest.TestCase):
         self.git('config', 'diff.interHunkContext', '1000')
         self.git('config', 'diff.suppressBlankEmpty', 'true')
         self.assertEqual(expected, planner._planner_bootstrap_source_delta(self.root, base, checkpoint))
+
+
+class GovernanceActionCompatibilityTests(unittest.TestCase):
+    """A consumed exact grant interprets descriptions without changing intent/policy."""
+    def setUp(self):
+        self.md = {**metadata(), 'task_id': 'GOV-DISPATCH-LEAN-20261021'}
+        self.source = intent()
+        self.source['authority_envelope']['actions'] += ['PLANNER_RUNTIME_ROUTING',
+            'TERMINAL_LIFECYCLE', 'DOCUMENTATION_DEDUP', 'BOUNDED_VALIDATION']
+        self.input_text = '```execution-intent\n' + json.dumps(self.source) + '\n```\n'
+        paths = ['tools/execution_planner.py', 'tests/test_execution_planner.py']
+        proposal = {'schema_version': 1, 'kind': 'BOUNDED_PRE_PLAN_COMPATIBILITY_PATCH_PROPOSAL',
+            'task_id': self.md['task_id'], 'input_blob': self.md['input_blob'],
+            'base_commit': self.md['dispatch_base_commit'], 'original_lock_commit': 'c'*40,
+            'allowed_main_paths': paths, 'required_repairs': ['exact two-file compatibility'],
+            'compatibility_actions': self.source['authority_envelope']['actions'][1:],
+            'canonical_action': 'GOVERNANCE_SEMANTICS'}
+        self.grant = {'authorization_id': 'GOVLEAN1021_UNKNOWN_AUTHORITY_ACTION_PREPLAN_20261021',
+            'task_id': self.md['task_id'], 'current_input_blob': self.md['input_blob'],
+            'running_main_base': self.md['dispatch_base_commit'],
+            'executor_thread_id': self.md['executor_thread_id'], 'execution_checkout': self.md['execution_checkout'],
+            'target_repo': self.md['target_repo'], 'preserve_job': self.md['mainline_job'],
+            'original_lock_commit': 'c'*40, 'proposed_patch': proposal,
+            'proposed_patch_sha256': planner.digest(proposal),
+            'proposed_patch_hash_mode': 'CANONICAL_JSON_UTF8_SORT_KEYS_V1',
+            'one_time_pre_plan_repair': {'allowed_main_paths': paths, 'required_repairs': proposal['required_repairs']}}
+        self.proof = {'planner_transition_bootstrap_repair_grant_publication_commit': 'd'*40,
+            'planner_transition_bootstrap_repair_original_lock_commit': self.grant['original_lock_commit'],
+            'planner_transition_bootstrap_repair_grant_consumed': 'true'}
+
+    def compile(self, md=None, source=None, grant=None, proof=None, scope=None, automatic=False):
+        text = self.input_text; chosen_grant = self.grant if grant is None else grant
+        chosen_proof = self.proof if proof is None else proof
+        def objects(root, *args):
+            if args[0] == 'show' and args[1].endswith(':CENTRAL/CODEX_JOB_STATE.md'):
+                return '\n'.join(k + ': ' + v for k, v in chosen_proof.items())
+            if args[0] == 'show' and args[1].endswith('planner-transition-bootstrap-repair-authorization.json'):
+                return json.dumps(chosen_grant)
+            if args[:2] == ('cat-file', 'blob'):
+                return text
+            return subprocess.check_output(['git', *args], cwd=root).decode().strip()
+        inventory = {'reads': [], 'mutations': ['tools/execution_planner.py'], 'validations': [], 'artifacts': []}
+        rows = [unit('IMPLEMENT', mutation='tools/execution_planner.py')]
+        with patch.object(planner, '_git', side_effect=objects), patch.object(planner,
+                '_planner_bootstrap_repair_scope', return_value=self.grant['one_time_pre_plan_repair']['allowed_main_paths'] if scope is None else scope):
+            return planner.compile_plan(ROOT, md or self.md, source or self.source, inventory,
+                                        units=None if automatic else rows)
+
+    def test_exact_authorized_descriptions_preserve_original_intent_and_owner(self):
+        original = copy.deepcopy(self.source); policy = planner._policy(ROOT)
+        result = self.compile()
+        self.assertEqual(original, self.source)
+        self.assertEqual(original['authority_envelope'], result['authority_envelope'])
+        self.assertEqual(planner.digest(original), result['binding']['intent_sha256'])
+        self.assertEqual(['GOVERNANCE_SEMANTICS'], result['units'][0]['actions'])
+        self.assertIn('SKILLS/rule_audit/SKILL.md', result['units'][0]['skills'])
+        self.assertEqual(policy, planner._policy(ROOT))
+        automatic = self.compile(automatic=True)
+        self.assertEqual(['GOVERNANCE_SEMANTICS'], automatic['units'][0]['actions'])
+
+    def test_foreign_task_input_base_writer_checkout_and_job_reject(self):
+        for key, value in [('task_id', 'FOREIGN'), ('input_blob', 'f'*40),
+                ('dispatch_base_commit', 'f'*40), ('executor_thread_id', 'foreign'),
+                ('execution_checkout', 'C:/foreign'), ('target_repo', 'foreign/repo'), ('mainline_job', 'JOB5')]:
+            with self.subTest(key=key), self.assertRaises(planner.PlanError):
+                self.compile(md={**self.md, key: value})
+
+    def test_missing_consumption_foreign_lock_unknown_action_or_changed_intent_reject(self):
+        bad = copy.deepcopy(self.source); bad['authority_envelope']['actions'].append('UNRECOGNIZED')
+        with self.assertRaises(planner.PlanError): self.compile(source=bad)
+        bad = copy.deepcopy(self.source); bad['authority_envelope']['paths'].append('MODEL/**')
+        with self.assertRaises(planner.PlanError): self.compile(source=bad)
+        bad = copy.deepcopy(self.source); bad['goal'] = 'changed research'
+        with self.assertRaises(planner.PlanError): self.compile(source=bad)
+        with self.assertRaises(planner.PlanError): self.compile(scope=[])
+        for field, value in [('planner_transition_bootstrap_repair_grant_consumed', 'false'),
+                ('planner_transition_bootstrap_repair_original_lock_commit', 'f'*40)]:
+            with self.subTest(field=field), self.assertRaises(planner.PlanError):
+                self.compile(proof={**self.proof, field: value})
+
+    def test_proposal_digest_aliases_and_2026_cannot_be_substituted(self):
+        for field, value in [('canonical_action', 'MODEL_SEMANTIC_CHANGE'),
+                ('compatibility_actions', ['UNRECOGNIZED'])]:
+            bad = copy.deepcopy(self.grant); bad['proposed_patch'][field] = value
+            with self.subTest(field=field), self.assertRaises(planner.PlanError):
+                self.compile(grant=bad)
+        with self.assertRaises(planner.PlanError):
+            self.compile(md={**self.md, 'uses_2026_outcomes': 'true'})
 
 
 class ResearchPlannerCompatibilityTests(unittest.TestCase):

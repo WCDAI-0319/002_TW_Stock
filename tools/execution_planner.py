@@ -130,6 +130,53 @@ def _policy(root):
     return skill_router.load_policy(Path(root)/'CENTRAL/SKILL_ROUTING_POLICY.json')
 
 
+def _authorized_descriptive_actions(root, binding, source):
+    """One consumed GOVLEAN1021 repair; descriptions never become unit actions."""
+    aliases = {'PLANNER_RUNTIME_ROUTING', 'TERMINAL_LIFECYCLE',
+               'DOCUMENTATION_DEDUP', 'BOUNDED_VALIDATION'}
+    if binding['task_id'] != 'GOV-DISPATCH-LEAN-20261021':
+        raise PlanError('unknown authority action')
+    prefix = 'planner_transition_bootstrap_repair'
+    proof = skill_router._parse_metadata(_git(root, 'show', 'origin/gpt-dispatch:CENTRAL/CODEX_JOB_STATE.md'))
+    publication = proof.get(prefix + '_grant_publication_commit')
+    if not re.fullmatch('[a-f0-9]{40}', publication or ''):
+        raise PlanError('descriptive actions require exact consumed repair')
+    path = 'DATA/Download/' + binding['task_id'] + '/planner-transition-bootstrap-repair-authorization.json'
+    grant = json.loads(_git(root, 'show', publication + ':' + path))
+    for key, field in [('task_id', 'task_id'), ('current_input_blob', 'input_blob'),
+                       ('running_main_base', 'base_commit'), ('executor_thread_id', 'executor_thread_id'),
+                       ('execution_checkout', 'execution_checkout'), ('target_repo', 'target_repo'),
+                       ('preserve_job', 'mainline_job')]:
+        if grant.get(key) != binding[field]:
+            raise PlanError('foreign descriptive-action repair: ' + field)
+    proposal = grant.get('proposed_patch', {})
+    if (grant.get('authorization_id') != 'GOVLEAN1021_UNKNOWN_AUTHORITY_ACTION_PREPLAN_20261021'
+            or grant.get('proposed_patch_hash_mode') != 'CANONICAL_JSON_UTF8_SORT_KEYS_V1'
+            or digest(proposal) != grant.get('proposed_patch_sha256')
+            or proposal.get('schema_version') != 1
+            or proposal.get('kind') != 'BOUNDED_PRE_PLAN_COMPATIBILITY_PATCH_PROPOSAL'
+            or proposal.get('canonical_action') != 'GOVERNANCE_SEMANTICS'
+            or set(proposal.get('compatibility_actions', [])) != aliases
+            or set(source['authority_envelope']['actions']) != aliases | {'GOVERNANCE_SEMANTICS'}
+            or proof.get(prefix + '_grant_consumed') != 'true'
+            or proof.get(prefix + '_original_lock_commit') != grant.get('original_lock_commit')):
+        raise PlanError('invalid descriptive-action repair proposal/consumption')
+    for key, value in [('task_id', binding['task_id']), ('input_blob', binding['input_blob']),
+                       ('base_commit', binding['base_commit']),
+                       ('original_lock_commit', grant['original_lock_commit']),
+                       ('allowed_main_paths', grant['one_time_pre_plan_repair']['allowed_main_paths']),
+                       ('required_repairs', grant['one_time_pre_plan_repair']['required_repairs'])]:
+        if proposal.get(key) != value:
+            raise PlanError('descriptive-action proposal binding mismatch: ' + key)
+    original = extract_intent(_git(root, 'cat-file', 'blob', binding['input_blob']))
+    if original != source:
+        raise PlanError('descriptive-action repair changed original intent')
+    if set(_planner_bootstrap_repair_scope(root, binding, proof)) != {
+            'tools/execution_planner.py', 'tests/test_execution_planner.py'}:
+        raise PlanError('descriptive-action repair not consumed')
+    return aliases
+
+
 def _owner(path, policy):
     return next((r['owner'] for r in policy['action_owner_routing']['owners']
                  if any(fnmatch.fnmatchcase(path, p) for p in r['patterns'])), 'IMPLEMENTATION')
@@ -372,8 +419,9 @@ def compile_plan(root, metadata, intent, inventory, *, units=None, adviser=None,
                                      if metadata.get('recommended_level') else None}
     trace.append(COMPILE_STAGES[1])
     authority = source['authority_envelope']
-    if any(a not in policy['action_owner_routing']['actions'] for a in authority['actions']):
-        raise PlanError('unknown authority action')
+    known_actions = policy['action_owner_routing']['actions']
+    if set(authority['actions']) - set(known_actions):
+        _authorized_descriptive_actions(root, binding, source)
     trace.append(COMPILE_STAGES[2])
     if set(inventory) - {'reads', 'mutations', 'validations', 'artifacts', 'protected_rollback', 'routing_facts'}:
         raise PlanError('undeclared inventory class')
@@ -391,7 +439,7 @@ def compile_plan(root, metadata, intent, inventory, *, units=None, adviser=None,
         units = [{'unit_id': 'U' + str(n), 'goal': source['goal'] + ' / ' + owner,
                   'task_type': metadata['task_class'], 'reads': list(inventory['reads']),
                   'validates': list(inventory['validations']), 'mutates': paths,
-                  'reserved': [], 'actions': list(authority['actions']), 'inputs': {},
+                  'reserved': [], 'actions': [a for a in authority['actions'] if a in known_actions], 'inputs': {},
                   'outputs': ['result'], 'side_effects': list(paths)}
                  for n, (owner, paths) in enumerate(sorted(groups.items()), 1)]
     rows = copy.deepcopy(units)
@@ -4251,13 +4299,17 @@ def _planner_bootstrap_repair_scope(root, binding, proof, *, pause_successor=Non
         chain = list(reversed(control_chain(parent, publication)))
         if not chain or parents(chain[0]) != [publication]:
             raise PlanError('Planner bootstrap activation publication ancestry mismatch')
-        activated = state(chain[0])
         updates = {prefix + s for s in ('_grant_blob', '_grant_consumed', '_original_authorization_blob', '_checkpoint', '_consumption_parent')}
         activation_fields = {prefix + s for s in ('_grant', '_grant_blob', '_authorization_id',
             '_grant_consumed', '_original_lock_commit', '_prior_base', '_prior_input_blob',
             '_proposed_patch_sha256', '_grant_publication_commit')} | activity
-        for previous, following in zip(chain, chain[1:]):
-            if (parents(following) != [previous] or not same(state(previous), state(following), activity)
+        activation = next((c for c in chain if state(c).get(prefix + '_grant_publication_commit') == publication), None)
+        if activation is None:
+            raise PlanError('Planner bootstrap original activation missing')
+        activated = state(activation)
+        for previous, following in zip([publication] + chain, chain):
+            omitted = activation_fields if following == activation else activity
+            if (parents(following) != [previous] or not same(state(previous), state(following), omitted)
                     or set(_git(root, 'diff', '--name-only', previous, following).splitlines()) != {state_path}):
                 raise PlanError('Planner bootstrap intervening activity changed authority')
         if (parents(commit) != [parent] or parent_state.get('executor_status') != 'ACTIVE'
