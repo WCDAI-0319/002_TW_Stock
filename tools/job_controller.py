@@ -274,16 +274,32 @@ def verify_preplan_abort(root, manifest, metadata=None):
     if (ready.get('status') != 'READY' or ready.get('input_hash_or_blob') != blob
             or git('rev-parse', ready_commit+':CENTRAL/CODEX_INPUT.md') != blob):
         raise ValueError('pre-plan lock lacks original READY pair')
-    cursor = git('rev-parse', 'origin/gpt-dispatch'); seen = set()
-    while cursor != head:
-        if cursor in seen: raise ValueError('pre-plan cyclic publication history')
-        seen.add(cursor); previous = parents(cursor)
-        if len(previous) != 1: raise ValueError('pre-plan observed head was not published')
-        cursor = previous[0]
-    seen = set()
+    cursor = git('rev-parse', 'origin/gpt-dispatch'); latest = cursor
+    seen = set(); observed = False
     while True:
         if cursor in seen: raise ValueError('pre-plan cyclic control history')
-        seen.add(cursor); current = state(cursor)
+        seen.add(cursor); observed |= cursor == head; current = state(cursor)
+        # Historical verification may see the one matching ACK at the tip. It
+        # certifies no new release: the live ACK command still requires RUNNING,
+        # committed terminal truth and exact-main successful remote CI.
+        if cursor == latest and current.get('status') == 'BLOCKED':
+            previous = parents(cursor)
+            if len(previous) != 1: raise ValueError('pre-plan invalid terminal ACK ancestry')
+            prior = state(previous[0]); removed = {'executor_status','executor_note','executor_checkpoint',
+                                                'running_main_base','running_input_blob'}
+            ack_state = {k:v for k,v in prior.items() if k not in removed}
+            ack_state['status'] = 'BLOCKED'
+            ack_input = obj(cursor, 'CENTRAL/CODEX_INPUT.md').splitlines()
+            expected_input = ['status: BLOCKED' if line == 'status: READY' else line for line in text.splitlines()]
+            ack_paths = set(git('diff','--name-only',previous[0],cursor,'--').splitlines())
+            permitted = {'CENTRAL/CODEX_INPUT.md','CENTRAL/CODEX_JOB_STATE.md','TEMPORARY/MANIFEST.csv'}
+            if md.get('ingress'): permitted.add(md['ingress'])
+            if (current != ack_state or prior.get('status') != 'RUNNING' or ack_input != expected_input
+                    or git('show','-s','--format=%s',cursor) != 'ack dispatch '+task+' BLOCKED'
+                    or ack_paths - permitted):
+                raise ValueError('pre-plan terminal ACK identity mismatch')
+            cursor = previous[0]
+            continue
         if (any(current.get(k) != value for k,value in expected.items())
                 or git('rev-parse', cursor+':CENTRAL/CODEX_INPUT.md') != blob
                 or any(k.startswith('execution_plan_') for k in current)
@@ -291,11 +307,21 @@ def verify_preplan_abort(root, manifest, metadata=None):
             raise ValueError('pre-plan foreign, released or already-planned control')
         if any(k.endswith('_grant_consumed') and value == 'false' for k,value in current.items()):
             raise ValueError('authorized in-envelope repair remains available')
+        # Publication can precede state binding. Inspect task ingress as well,
+        # rather than letting an unbound Coordinator grant disappear from view.
+        for path in git('ls-tree','-r','--name-only',cursor,'--','DATA/Download/'+task+'/', 'TEMPORARY/'+task+'/').splitlines():
+            if not path.endswith('.json'): continue
+            try: grant = json.loads(obj(cursor,path))
+            except (ValueError, TypeError): continue
+            if (isinstance(grant,dict) and grant.get('task_id') == task
+                    and grant.get('one_time_pre_plan_repair')
+                    and grant.get('consumption',{}).get('count') == 0):
+                raise ValueError('published in-envelope repair remains available')
         if cursor == lock: break
         previous = parents(cursor)
         if len(previous) != 1: raise ValueError('pre-plan disconnected control history')
         cursor = previous[0]
-    if any(original.get(k) != value for k,value in expected.items()):
+    if not observed or any(original.get(k) != value for k,value in expected.items()):
         raise ValueError('pre-plan observed head not in original lock lineage')
     evidence = 'RESULTS/' + task + '.md'; package = 'RESULTS/' + task + '.json'
     if manifest.get('terminal_evidence') != evidence:
@@ -332,6 +358,40 @@ def verify_preplan_abort(root, manifest, metadata=None):
             or not isinstance(failure.get('stdout'), str)
             or hashlib.sha256(failure['stdout'].encode()).hexdigest() != failure.get('stdout_sha256')):
         raise ValueError('pre-plan compiler failure evidence mismatch')
+    options = {}; tail = iter(argv[4:])
+    for option in tail:
+        key, separator, value = option.partition('=')
+        if key not in {'--repo','--inventory','--units','--output'} or key in options:
+            raise ValueError('unsupported pre-plan compiler invocation')
+        if not separator: value = next(tail, None)
+        if not isinstance(value,str) or not value or value.startswith('--'):
+            raise ValueError('incomplete pre-plan compiler invocation')
+        options[key] = value
+    effective = Path(options.get('--repo', str(root)))
+    if not effective.is_absolute(): effective = root/effective
+    if literal_directory(str(effective)) != root:
+        raise ValueError('pre-plan compiler targets a foreign checkout')
+    inputs = failure.get('compilation_inputs', {})
+    expected_inputs = {name[2:] for name in options if name in {'--inventory','--units'}}
+    if (not isinstance(inputs,dict) or set(inputs) != expected_inputs
+            or ('--units' in options and '--inventory' not in options)):
+        raise ValueError('pre-plan compilation inputs are not bound')
+    binding = {'task_id':task,'input_blob':blob,'base_commit':base,'original_lock_commit':lock,
+               'executor_thread_id':md['executor_thread_id']}
+    runtime = (root/'tools/.runtime/codex').resolve()
+    for name in ('inventory','units','output'):
+        if '--'+name not in options: continue
+        path = Path(options['--'+name]); path = path if path.is_absolute() else root/path
+        if path.is_symlink() or not path.resolve().is_relative_to(runtime):
+            raise ValueError('pre-plan compilation file outside ignored runtime')
+        if name == 'output': continue
+        snapshot = inputs[name]
+        if (not isinstance(snapshot,dict) or snapshot.get('path') != options['--'+name]
+                or snapshot.get('binding') != binding or not isinstance(snapshot.get('text'),str)
+                or hashlib.sha256(snapshot['text'].encode('utf8')).hexdigest() != snapshot.get('sha256')
+                or (path.exists() and path.read_bytes() != snapshot['text'].encode('utf8'))):
+            raise ValueError('pre-plan compilation input snapshot mismatch')
+        _decision_json(snapshot['text'])
     result = _decision_json(failure['stdout'])
     if result.get('status') != 'STOP' or result.get('canonical_mutations_allowed') is not False or not result.get('reason'):
         raise ValueError('pre-plan compiler did not report a safe STOP')

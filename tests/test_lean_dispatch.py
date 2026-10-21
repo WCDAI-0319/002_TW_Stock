@@ -2,6 +2,7 @@
 import copy
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -88,6 +89,75 @@ class PreplanAbortTests(unittest.TestCase):
         return subprocess.run([sys.executable, '-B', str(ROOT/'tools/job_controller.py'),
             'verify-preplan-abort', '--repo', str(self.root), '--manifest', self.manifest_path],
             cwd=ROOT, text=True, capture_output=True)
+
+    def publish_control(self, changes, *, files=None, message='later control'):
+        """Build a disposable control commit without altering canonical files."""
+        env = {**os.environ, 'GIT_INDEX_FILE': str(self.root/'.git/control-index')}
+        def command(*args, data=None):
+            return subprocess.check_output(['git', *args], cwd=self.root, env=env,
+                input=data, text=True, encoding='utf8', stderr=subprocess.DEVNULL).strip()
+        parent = self.git('rev-parse', 'origin/gpt-dispatch')
+        command('read-tree', parent)
+        state = {k:v for k,v in {**self.state, **changes}.items() if v is not None}
+        sources = {'CENTRAL/CODEX_JOB_STATE.md': '\n'.join(k+': '+v for k,v in state.items())+'\n', **(files or {})}
+        for path, text in sources.items():
+            blob = command('hash-object', '-w', '--stdin', data=text)
+            command('update-index', '--add', '--cacheinfo', '100644,'+blob+','+path)
+        tree = command('write-tree'); commit = command('commit-tree', tree, '-p', parent, '-m', message)
+        self.git('update-ref', 'refs/remotes/origin/gpt-dispatch', commit)
+        return commit
+
+    def test_stale_observed_head_cannot_hide_later_plan_or_available_grant(self):
+        for changes in ({'execution_plan_path': 'TEMPORARY/plan.json'},
+                        {'planner_repair_grant_consumed': 'false'}, {'status': 'COMPLETE'}):
+            with self.subTest(changes=changes):
+                self.git('update-ref', 'refs/remotes/origin/gpt-dispatch', self.lock)
+                self.publish_control(changes)
+                self.assertNotEqual(0, self.run_guard().returncode)
+        self.git('update-ref', 'refs/remotes/origin/gpt-dispatch', self.lock)
+        grant = {'task_id': self.task, 'current_input_blob': self.blob,
+            'one_time_pre_plan_repair': {'allowed_main_paths': ['tools/execution_planner.py']},
+            'consumption': {'count': 0}}
+        self.publish_control({}, files={'DATA/Download/'+self.task+'/repair-authorization.json': json.dumps(grant)})
+        self.assertNotEqual(0, self.run_guard().returncode)
+
+    def test_compiler_invocation_rejects_foreign_repo_and_unsupported_arguments(self):
+        original = copy.deepcopy(self.manifest)
+        for tail in (['--repo', str(self.root.parent)], ['--repo'], ['--wat', 'x'],
+                     ['--repo', str(self.root), '--repo', str(self.root)],
+                     ['--units', 'tools/.runtime/codex/units.json']):
+            with self.subTest(tail=tail):
+                self.manifest = copy.deepcopy(original)
+                self.manifest['preplan_abort']['compiler_failure']['argv'] += tail
+                self.save_manifest(); self.assertNotEqual(0, self.run_guard().returncode)
+
+    def test_explicit_original_repo_and_bound_input_snapshot_pass(self):
+        failure = self.manifest['preplan_abort']['compiler_failure']
+        relative = 'tools/.runtime/codex/inventory.json'; snapshot = json.dumps({'reads': [], 'mutations': []})
+        failure['argv'] += ['--repo', str(self.root), '--inventory', relative,
+                            '--output', 'tools/.runtime/codex/plan.json']
+        failure['compilation_inputs'] = {'inventory': {'path': relative, 'text': snapshot,
+            'sha256': hashlib.sha256(snapshot.encode()).hexdigest(),
+            'binding': {'task_id': self.task, 'input_blob': self.blob, 'base_commit': self.base,
+                'original_lock_commit': self.lock, 'executor_thread_id': self.md['executor_thread_id']}}}
+        self.save_manifest(); result = self.run_guard()
+        self.assertEqual(0, result.returncode, result.stdout+result.stderr)
+        failure['compilation_inputs']['inventory']['binding']['input_blob'] = 'f'*40
+        self.save_manifest(); self.assertNotEqual(0, self.run_guard().returncode)
+
+    def test_unbound_compilation_inputs_reject(self):
+        self.manifest['preplan_abort']['compiler_failure']['argv'] += ['--inventory', 'tools/.runtime/codex/inventory.json']
+        self.save_manifest(); self.assertNotEqual(0, self.run_guard().returncode)
+
+    def test_matching_blocked_ack_replays_integrity_without_authorizing_release(self):
+        text = self.git('show', self.lock+':CENTRAL/CODEX_INPUT.md')+'\n'
+        changes = {key: None for key in ('executor_status','executor_note','executor_checkpoint',
+                                        'running_main_base','running_input_blob')}
+        changes['status'] = 'BLOCKED'
+        self.publish_control(changes, files={'CENTRAL/CODEX_INPUT.md': text.replace('status: READY\n','status: BLOCKED\n',1)},
+                             message='ack dispatch '+self.task+' BLOCKED')
+        result = self.run_guard(); self.assertEqual(0,result.returncode,result.stdout+result.stderr)
+        self.assertTrue(json.loads(result.stdout)['exact_main_ci_and_ack_required'])
 
     def test_original_zero_effect_compile_failure_can_close_without_fake_plan(self):
         before = self.git('status', '--porcelain'); result = self.run_guard()
