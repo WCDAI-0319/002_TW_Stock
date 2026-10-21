@@ -23,7 +23,7 @@
     "source": "DIRECT_USER_MESSAGE",
     "original_user_message": "Agree",
     "approved_context": "The user agreed to the immediately preceding request: authorize a one-time original-lock, two-file pre-plan compatibility repair of tools/execution_planner.py and tests/test_execution_planner.py, interpreting the four undefined descriptive action labels within existing GOVERNANCE_SEMANTICS, preserving Task/Input/Base/Writer/RUNNING and rejecting other unknown actions. No global action expansion, research change, guard weakening or new task.",
-    "approval_request": "是否授權這次原鎖、兩檔、一次性的計畫發布前相容修復？"
+    "approval_request": "\u662f\u5426\u6388\u6b0a\u9019\u6b21\u539f\u9396\u3001\u5169\u6a94\u3001\u4e00\u6b21\u6027\u7684\u8a08\u756b\u767c\u5e03\u524d\u76f8\u5bb9\u4fee\u5fa9\uff1f"
   },
   "one_time_pre_plan_repair": {
     "authorized": true,
@@ -72,7 +72,58 @@
   },
   "proposal_digest_semantics": "SHA256 of the compact sorted-key UTF-8 proposed_patch object. This is the authorized semantic patch proposal, not a claim that an implemented diff exists. Consumption separately records exact actual before/after source blobs and GIT_DIFF_BINARY_RAW_V1 source_delta_sha256.",
   "consumption": {
-    "count": 0
+    "count": 1,
+    "original_authorization_blob": "e98747fab2629ff8f5c1056f0b43b88de5e5c3e0",
+    "original_lock_commit": "21f81aafd1c953b420c69025190750c481798c60",
+    "expected_dispatch_head": "8015b3a75bd3af14390ea384e8dffcf14c2331fc",
+    "main_checkpoint": "ce87142521f437896af35c1b5b55b0db2d0f8eda",
+    "reported_proposed_patch_sha256": "8f7d435bb24def8dbfd225761eae034d931deb04159de81f039018fc5b6553b6",
+    "source_delta_sha256": "5309316da3972964c6ebd994fd94830c382f89ed8014528f3db9703bad6a9ddb",
+    "source_delta_hash_mode": "GIT_DIFF_BINARY_RAW_V1",
+    "changed_main_paths": [
+      "tools/execution_planner.py",
+      "tests/test_execution_planner.py"
+    ],
+    "source_before_git_blobs": {
+      "tools/execution_planner.py": "095e5bf7775ba94cbadc42b251deb4e39eaf4daf",
+      "tests/test_execution_planner.py": "48ff99fbe027ebcfea8613c6699d7e24ec210736"
+    },
+    "source_after_git_blobs": {
+      "tools/execution_planner.py": "0636fe5abcd004198596c5a1912b07fac611dacb",
+      "tests/test_execution_planner.py": "cceb49e01412bbca7c264115976a4d84f4f16717"
+    },
+    "validation_evidence": {
+      "argv": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.test_execution_planner.GovernanceActionCompatibilityTests",
+        "tests.test_execution_planner.PlannerBootstrapRepairScopeTests",
+        "tests.test_execution_planner.CompilerTests",
+        "tests.test_execution_planner.InitialPlanRepairOwnershipTests",
+        "tests.test_execution_planner.InitialTransitionPlanRepairOwnershipTests",
+        "tests.test_execution_planner.NativePlanIntegrationTests",
+        "tests.test_execution_planner.HigherReadOnlyChildTests"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 127.27,
+      "log": "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/preplan-affected-planner.log",
+      "log_sha256": "6127213b555cb37251f29535dd2a36338357bdcbadff4af0e04eee375790ab83",
+      "source_sha256": {
+        "tools/execution_planner.py": "8d1ab83b2675c688c49194e03cedd82a171924ecdd4f60b66f219aa9b568731a",
+        "tests/test_execution_planner.py": "05d49e998c1b3b1f7e08c3ec5d968409d6d943db1efb63244b2d431f0dd7e3a3"
+      },
+      "optional_broad_sweep": "CANCELLED; original partial output retained, no PASS claim",
+      "tdd_red": {
+        "exit_code": 1,
+        "observed_reasons": [
+          "unknown authority action",
+          "Planner bootstrap intervening activity changed authority"
+        ]
+      }
+    }
   },
   "resume_instruction": "Original executor only: validate this original-lock grant and proposal digest using the existing planner_transition_bootstrap_repair authority path; bind the grant publication/blob to state, prepare and test exactly the two authorized files, consume once with actual source identities, compile and publish the first plan, then continue the original task. No second preflight, new lock, rewritten input or retry reset. Keep original source/compile failure evidence."
 }
