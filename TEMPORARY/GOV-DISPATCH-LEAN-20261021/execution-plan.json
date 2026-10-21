@@ -2297,6 +2297,223 @@
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\13\\rollout-2026-10-13T02-33-03-01a12e71-e966-7071-8736-c33ea5c6da38_01a13163-c2f6-7530-a2e5-787824f916a6.jsonl",
           "writer_ownership_certified": false
         }
+      },
+      "IMPLEMENT": {
+        "state": "DONE",
+        "outputs": {
+          "evidence": {
+            "source_checkpoint": "b143501778e24e2b1c79cef8fde9df03d97b4054",
+            "source_git_blobs": {
+              "tools/execution_planner.py": "d293db10410ebdbf937bddb2863e89310395d1d3",
+              "tests/test_execution_planner.py": "bdd37e392f291a1d7ad0d9bfb9557bb486ee3957",
+              "tools/job_controller.py": "a5fa1e1462e3750e51c7b792070d97c2f17cea6e",
+              "tools/execution_readiness.py": "3bc5074e4491d3f7ee21e788e17948c42739b811",
+              "tools/skill_router.py": "cbbaaada883b182f04026a9f913d6c6dc3317a77",
+              "tools/work_unit_router.py": "afc8ec05a2f6040b127cbc2d3d94bcbc3487ac64",
+              "tools/validate_dispatch_content.ps1": "8917c73ed7403ddb2954a2c7ff53f2e267230c33",
+              "tools/ack_dispatch.ps1": "eb3a45579625f6adec9e78c6ac407d0cbe422e6e",
+              "tools/finalize_dispatch.ps1": "c4db8568c0151b427ecbac0ac80c1e18cdb8459f",
+              "tools/validate_terminal_current_status.ps1": "441ab3af57efa8b8cb508e710361457bdbd70a3a",
+              "tests/test_lean_dispatch.py": "87a4946ecc1fe3b1bf64f7e00409ec83bec35cd7",
+              "tests/test_terminal_workflow_reliability.py": "473532ffb2340d0b25bed308d1523660bd63b1cd",
+              "CENTRAL/DISPATCH_CONTRACT.md": "b094cb6064d248f218f25a7dc68ffb32705eb28e",
+              "CENTRAL/WORKSPACE_POLICY.md": "5cf8a2225e0688f2ddaa554b7123f2e0a7fde718",
+              "README.md": "e857c4753e73dd343af10e094e8248cd8f0dfd6a"
+            },
+            "affected_tests": [
+              {
+                "argv": [
+                  "python",
+                  "-B",
+                  "-m",
+                  "unittest",
+                  "-v",
+                  "tests.test_lean_dispatch",
+                  "tests.test_execution_planner.GovernanceActionCompatibilityTests",
+                  "tests.test_execution_planner.PlannerBootstrapRepairScopeTests",
+                  "tests.test_execution_planner.CompilerTests",
+                  "tests.test_execution_planner.InitialPlanRepairOwnershipTests",
+                  "tests.test_execution_planner.InitialTransitionPlanRepairOwnershipTests",
+                  "tests.test_execution_planner.NativePlanIntegrationTests",
+                  "tests.test_execution_planner.HigherReadOnlyChildTests"
+                ],
+                "exit_code": 0,
+                "elapsed_seconds": 155.31,
+                "log": "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/implementation-affected.log",
+                "log_sha256": "c6911c90a7a851d69e836d5228b42ed2cd891826ec3026efe20a71808ab887cc",
+                "scope": "Changed pre-plan/compile/native-route/integration predicates; unchanged historical recovery sweeps not replayed",
+                "source_sha256": {
+                  "tools/execution_planner.py": "1a79c261f24133dce1f22ea95a4332b5e8ccaeb2903d01796b01febc70daaf33",
+                  "tests/test_execution_planner.py": "d9df46a0458934409407873ab9c48b9a50f0aa09b7389f44cf7c473450cd5f8c",
+                  "tools/job_controller.py": "6f00c50f78d7f79487fe0919d0aa9ec46c267e9e8067725bdd9e56375532d64a",
+                  "tools/skill_router.py": "f13abbbdd556e255aa39fd17a739f363467979817ac112be4c89f89333968468",
+                  "tools/work_unit_router.py": "6b686002ec66bd2271bfcb58f02d45a52a8b96674e144e69ede81161ed02e397",
+                  "tests/test_lean_dispatch.py": "d46ce1472cdedccf75d61828aab0e99bbffae10a057225dad2f0f6e2808b7c2c"
+                }
+              },
+              {
+                "argv": [
+                  "python",
+                  "-B",
+                  "-m",
+                  "unittest",
+                  "-v",
+                  "tests.test_lean_dispatch.PreplanAbortTests"
+                ],
+                "exit_code": 0,
+                "elapsed_seconds": 13.81,
+                "log": "tools/.runtime/codex/GOV-DISPATCH-LEAN-20261021/preplan-final-localfix.log",
+                "log_sha256": "1c8ba469a8b62a34195b67823ff13217b93a0e79268c2f2fe241da828e4cb1c4",
+                "source_sha256": {
+                  "tools/job_controller.py": "ecaf619d462ce415b97cb95c119398f679be6657f4c2fbe1873636a8f7b99628",
+                  "tests/test_lean_dispatch.py": "62acb28f1608fc2d470e1491af59faa10313f0e56fdb1fa1d8338aae17cfabf9"
+                },
+                "invalidated_predicates": [
+                  "equivalent checkout log identity",
+                  "reserved 2026 package claim"
+                ],
+                "tdd_red_exit_code": 1
+              }
+            ],
+            "implemented": [
+              "pre-lock unknown-action rejection",
+              "original-lock zero-effect pre-plan BLOCKED integrity",
+              "published-plan committed source succession",
+              "L3 exact-byte integration of native L4 decisions",
+              "single workflow/procedure document owners"
+            ],
+            "unchanged": [
+              "global runtime mappings",
+              "science/models/PIT/raw data",
+              "2026 seal",
+              "exact-main CI and matching ACK",
+              "original Task/Input/Base/Writer/Lock"
+            ],
+            "scope_note": "Pre-plan failures use existing BLOCKED; no administrative cancellation is fabricated.",
+            "native_host_observation": {
+              "root_level": "LEVEL_4",
+              "l3_parent_l4_child": "NOT_OBSERVED; original migration writer remains L4"
+            },
+            "new_test_dependency_snapshot": {
+              "path": "tests/test_lean_dispatch.py",
+              "git_blob": "87a4946ecc1fe3b1bf64f7e00409ec83bec35cd7",
+              "sha256": "62acb28f1608fc2d470e1491af59faa10313f0e56fdb1fa1d8338aae17cfabf9",
+              "text": "\"\"\"Original-lock, zero-effect pre-plan terminal evidence and runtime integration.\"\"\"\nimport copy\nimport hashlib\nimport json\nfrom pathlib import Path\nimport subprocess\nimport sys\nimport tempfile\nimport unittest\n\nROOT = Path(__file__).resolve().parents[1]\n\n\nclass PreplanAbortTests(unittest.TestCase):\n    def git(self, *args):\n        return subprocess.check_output(['git', *args], cwd=self.root,\n            stderr=subprocess.DEVNULL, text=True, encoding='utf8').strip()\n\n    def save(self, path, data):\n        full = self.root/path; full.parent.mkdir(parents=True, exist_ok=True)\n        full.write_text(json.dumps(data, indent=2) if isinstance(data, dict) else data, encoding='utf8')\n\n    def commit(self, message):\n        self.git('add', '.'); self.git('commit', '-m', message)\n        return self.git('rev-parse', 'HEAD')\n\n    def setUp(self):\n        from tests.test_execution_planner import intent\n        self.temp = tempfile.TemporaryDirectory(); self.addCleanup(self.temp.cleanup)\n        self.root = Path(self.temp.name); self.task = 'PREPLAN-ABORT-FIXTURE'\n        self.git('init', '-b', 'main'); self.git('config', 'user.name', 'Fixture')\n        self.git('config', 'user.email', 'fixture@example.invalid'); self.git('config', 'core.autocrlf', 'false')\n        self.git('remote', 'add', 'origin', 'https://github.com/fixture/repo.git')\n        self.save('tools/execution_planner.py', 'original compiler\\n')\n        self.save('CENTRAL/SKILL_ROUTING_POLICY.json', {'action_owner_routing': {'actions': {'GOVERNANCE_SEMANTICS': []}}})\n        self.authority = {'mainline_job': 'JOB4_5', 'uses_2026_outcomes': False,\n            'job4_5_complete': True, 'job5_authorized': False, 'active_task_id': None}\n        self.pointer = {'schema_version': 3, 'mainline_job': 'JOB4_5', 'active_job': 'JOB4_5',\n            'job_status': 'COMPLETE', 'uses_2026_outcomes': False, 'task_id': 'PREVIOUS', 'status': 'COMPLETE'}\n        self.save('CENTRAL/MAINLINE_AUTHORIZATION.json', self.authority)\n        self.save('CENTRAL/ACTIVE_JOB_CONTRACT.json', self.pointer)\n        self.save('MODEL/frozen.json', {'sealed': True}); self.base = self.commit('immutable base')\n        self.md = {'task_id': self.task, 'task_class': 'governance_repair', 'status': 'READY',\n            'intent_schema': 'EXECUTION_INTENT_V1', 'mainline_job': 'JOB4_5', 'authority_mode': 'GOVERNANCE_REOPEN',\n            'dispatch_base_commit': self.base, 'executor_thread_id': 'original-native-thread',\n            'execution_checkout': str(self.root), 'target_repo': 'fixture/repo',\n            'uses_2026_outcomes': 'false', 'terminal_status_sync_token': 'ABORTFIXTURE'}\n        source = intent(); source['authority_envelope']['actions'].append('UNREGISTERED_DESCRIPTION')\n        text = '\\n'.join(k+': '+v for k,v in self.md.items()) + '\\n\\n```execution-intent\\n'+json.dumps(source)+'\\n```\\n'\n        self.save('CENTRAL/CODEX_INPUT.md', text); self.blob = self.git('hash-object', 'CENTRAL/CODEX_INPUT.md')\n        self.state = {**self.md, 'status': 'READY', 'input_hash_or_blob': self.blob}\n        self.state_text(); self.ready = self.commit('READY pair')\n        self.state.update(status='RUNNING', executor_status='ACTIVE', running_main_base=self.base, running_input_blob=self.blob)\n        self.state_text(); self.lock = self.commit('original lock')\n        self.git('update-ref', 'refs/remotes/origin/gpt-dispatch', self.lock)\n        self.git('checkout', '--detach', self.base)\n        self.manifest_path = 'RESULTS/'+self.task+'.json'; self.evidence_path = 'RESULTS/'+self.task+'.md'\n        stdout = json.dumps({'status': 'STOP', 'reason': 'unknown authority action', 'canonical_mutations_allowed': False})\n        self.manifest = {'schema_version': 3, 'task_id': self.task, 'status': 'BLOCKED',\n            'authorized_input_blob': self.blob, 'base_commit': self.base,\n            'executor_thread_id': self.md['executor_thread_id'], 'original_lock_commit': self.lock,\n            'terminal_evidence': self.evidence_path, 'terminal_status_sync_token': 'ABORTFIXTURE',\n            'preplan_abort': {'kind': 'PLANNER_COMPILE_FAILED_BEFORE_MUTATION', 'schema_version': 1,\n                'observed_dispatch_head': self.lock, 'execution_stopped': True,\n                'canonical_mutations_before_failure': [], 'no_other_productive_path': True,\n                'blocked_prerequisite': 'Compiler rejected unknown authority action',\n                'required_evidence_to_unblock': 'A lawful correction of the original authority incompatibility',\n                'compiler_failure': {'argv': [sys.executable, '-B', 'tools/execution_planner.py', 'compile'],\n                    'cwd': str(self.root), 'exit_code': 2, 'stdout': stdout,\n                    'stdout_sha256': hashlib.sha256(stdout.encode()).hexdigest(),\n                    'compiler_git_blob': self.git('rev-parse', self.base+':tools/execution_planner.py'),\n                    'policy_git_blob': self.git('rev-parse', self.base+':CENTRAL/SKILL_ROUTING_POLICY.json')}}}\n        self.pointer.update(task_id=self.task, status='BLOCKED', base_commit=self.base,\n            terminal_manifest=self.manifest_path, terminal_evidence=self.evidence_path,\n            current_task={**self.md, 'status': 'BLOCKED', 'input_blob': self.blob, 'dispatch_lock_commit': self.lock})\n        self.save('CENTRAL/ACTIVE_JOB_CONTRACT.json', self.pointer)\n        self.save('CENTRAL/CURRENT_STATUS.md', 'Task: '+self.task+'\\nTask Status: BLOCKED\\nterminal_status_sync_token: ABORTFIXTURE\\n')\n        self.save(self.evidence_path, 'Task: '+self.task+'\\nStatus: BLOCKED\\nterminal_status_sync_token: ABORTFIXTURE\\n')\n        self.save_manifest()\n\n    def state_text(self):\n        self.save('CENTRAL/CODEX_JOB_STATE.md', '\\n'.join(k+': '+v for k,v in self.state.items())+'\\n')\n\n    def save_manifest(self):\n        self.save(self.manifest_path, self.manifest)\n\n    def run_guard(self):\n        return subprocess.run([sys.executable, '-B', str(ROOT/'tools/job_controller.py'),\n            'verify-preplan-abort', '--repo', str(self.root), '--manifest', self.manifest_path],\n            cwd=ROOT, text=True, capture_output=True)\n\n    def test_original_zero_effect_compile_failure_can_close_without_fake_plan(self):\n        before = self.git('status', '--porcelain'); result = self.run_guard()\n        self.assertEqual(0, result.returncode, result.stdout+result.stderr)\n        verdict = json.loads(result.stdout)\n        self.assertEqual('PREPLAN_ABORT_INTEGRITY_ONLY', verdict['mode'])\n        self.assertEqual('BLOCKED', verdict['task_status'])\n        self.assertEqual(before, self.git('status', '--porcelain'))\n        from tools import execution_planner, skill_router\n        self.assertEqual(verdict, execution_planner.verify_package(self.root, self.manifest))\n        self.assertEqual(verdict, skill_router.verify_skill_completion(self.root, self.pointer['current_task'],\n            {}, self.manifest, input_blob=self.blob, status='BLOCKED'))\n\n    def test_future_unknown_actions_are_rejected_before_lock_acquisition(self):\n        from tools import execution_planner\n        from unittest.mock import patch\n        md = {**self.md, 'input_blob': self.blob}\n        text = self.git('show', self.lock+':CENTRAL/CODEX_INPUT.md')\n        with patch.object(execution_planner, 'base_planner_policy', return_value={'active':True}):\n            with self.assertRaisesRegex(execution_planner.PlanError, 'unknown authority action'):\n                execution_planner.bootstrap(self.root, md, text)\n\n    def test_stale_input_base_foreign_writer_lock_and_complete_reject(self):\n        for key, value in [('authorized_input_blob', 'f'*40), ('base_commit', 'f'*40),\n                ('executor_thread_id', 'foreign'), ('original_lock_commit', 'f'*40), ('status', 'COMPLETE')]:\n            original = copy.deepcopy(self.manifest); self.manifest[key] = value; self.save_manifest()\n            with self.subTest(key=key): self.assertNotEqual(0, self.run_guard().returncode)\n            self.manifest = original\n\n\n    def test_canonical_science_mutation_failed_output_and_fake_plan_reject(self):\n        self.save('MODEL/frozen.json', {'sealed': False})\n        self.assertNotEqual(0, self.run_guard().returncode)\n        self.git('checkout', '--', 'MODEL/frozen.json')\n        for change in ('failed_exit', 'stdout_hash', 'fake_plan', 'false_domain_pass'):\n            original = copy.deepcopy(self.manifest)\n            if change == 'failed_exit': self.manifest['preplan_abort']['compiler_failure']['exit_code'] = 0\n            elif change == 'stdout_hash': self.manifest['preplan_abort']['compiler_failure']['stdout_sha256'] = '0'*64\n            elif change == 'fake_plan': self.manifest['execution_plan'] = {}\n            else: self.manifest['skill_completion'] = {'receipts': [{'status': 'PASS'}]}\n            self.save_manifest()\n            with self.subTest(change=change): self.assertNotEqual(0, self.run_guard().returncode)\n            self.manifest = original\n\n\n    def test_equivalent_absolute_checkout_log_does_not_self_block(self):\n        self.manifest['preplan_abort']['compiler_failure']['cwd'] = str(self.root)+'/.'\n        self.save_manifest(); result = self.run_guard()\n        self.assertEqual(0,result.returncode,result.stdout+result.stderr)\n\n    def test_preplan_package_cannot_claim_reserved_2026_access(self):\n        self.manifest['uses_2026_outcomes'] = True; self.save_manifest()\n        self.assertNotEqual(0,self.run_guard().returncode)\n\n\nclass ReviewedIntegrationTests(unittest.TestCase):\n    \"\"\"Synthetic native journals prove guards; they are not host activation evidence.\"\"\"\n    def setUp(self):\n        from tests.test_execution_planner import metadata, intent, unit\n        from tools import execution_planner as p\n        self.p = p\n        self.temp = tempfile.TemporaryDirectory(); self.addCleanup(self.temp.cleanup)\n        self.root = Path(self.temp.name); (self.root/'.git').mkdir()\n        for relative in ('CENTRAL/SKILL_ROUTING_POLICY.json','CENTRAL/WORKSPACE_POLICY.md','CENTRAL/AI_RUNTIME_LEVELS.json'):\n            full = self.root/relative; full.parent.mkdir(parents=True,exist_ok=True)\n            full.write_bytes((ROOT/relative).read_bytes())\n        self.path = 'tools/execution_planner.py'\n        self.target = self.root/self.path; self.target.parent.mkdir(); self.target.write_bytes(b'original\\n')\n        md = {**metadata(), 'recommended_level':'LEVEL_3', 'execution_checkout':str(self.root)}\n        review = unit('REVIEW'); review.update(reads=[self.path], outputs=['approved_patch'])\n        integrate = unit('INTEGRATE', {'review':{'unit':'REVIEW','projection':['approved_patch']}}, self.path)\n        integrate.update(actions=[], runtime_kind='REVIEWED_INTEGRATION',\n            reviewed_integration={'unit':'REVIEW','field':'approved_patch'}, outputs=['integrated_git_blobs'])\n        self.rows = [review, integrate]; self.md = md; self.source = intent()\n        self.inventory = {'reads':[self.path], 'mutations':[self.path], 'validations':[], 'artifacts':[],\n            'routing_facts':{\n                'REVIEW':{'mode':'CHILD','lineage':md['task_id'],'domain':'review','shared_state':[],\n                    'handles':[{'handle':'native-child','lineage':md['task_id'],'domain':'review',\n                                'available':True,'trustworthy':True,'profile':'SOL_XHIGH'}]},\n                'INTEGRATE':{'mode':'COORDINATOR','lineage':md['task_id'],'domain':'integration',\n                             'handles':[],'shared_state':['canonical-repo']}}}\n\n    def compile(self):\n        return self.p.compile_plan(ROOT, self.md, self.source, self.inventory, units=self.rows)\n\n    def prepare(self):\n        from unittest.mock import patch\n        plan = self.compile(); binding = plan['binding']; data = b'exact L4 approved content\\n'\n        blob = hashlib.sha1(b'blob '+str(len(data)).encode()+b'\\0'+data).hexdigest()\n        packet = {k:binding[k] for k in ('task_id','input_blob','base_commit','executor_thread_id')}\n        packet.update(target_unit_id='INTEGRATE', files={self.path:{'git_blob':blob,'sha256':hashlib.sha256(data).hexdigest()}})\n        outputs = {'approved_patch':packet}; journal = self.root/'native-child.jsonl'\n        header = {'type':'session_meta','payload':{'id':'native-child','parent_thread_id':binding['executor_thread_id'],\n            'source':{'subagent':{'thread_spawn':{'parent_thread_id':binding['executor_thread_id'],\n                                                'depth':1,'agent_path':'/root/native_review'}}}}}\n        events = [header, {'type':'turn_context','payload':{'turn_id':'child-turn','model':'gpt-6.1-sol','reasoning_effort':'xhigh'}},\n            {'type':'response_item','payload':{'type':'message','role':'assistant','channel':'final',\n                'content':[{'type':'output_text','text':json.dumps(outputs)}]}}]\n        journal.write_text('\\n'.join(json.dumps(r) for r in events)+'\\n',encoding='utf8')\n        def native(thread, root):\n            child = thread == 'native-child'\n            return {'thread_id':thread,'turn_id':'child-turn' if child else 'root-turn',\n                'model':'gpt-6.1-sol','reasoning':'xhigh' if child else 'high','source':'NATIVE_TURN_CONTEXT',\n                'journal':str(journal),'writer_ownership_certified':False}\n        self.native = native; self.packet = packet; self.data = data; self.outputs = outputs\n        ledger = self.p.ExecutionLedger(plan,root=self.root)\n        with patch.object(self.p.runtime_levels,'native_runtime',side_effect=native):\n            ledger.record_unit('REVIEW',outputs,runtime_profile='SOL_XHIGH',native_thread_id='native-child')\n        return ledger\n\n    def test_l3_integrates_exact_l4_native_result_without_semantic_rewrite(self):\n        from unittest.mock import patch\n        ledger = self.prepare(); self.target.write_bytes(self.data)\n        self.assertEqual('SOL_HIGH',ledger.plan['units_by_id']['INTEGRATE']['runtime']['effective_profile'])\n        with patch.object(self.p.runtime_levels,'native_runtime',side_effect=self.native):\n            ledger.record_unit('INTEGRATE',{'integrated_git_blobs':{self.path:self.packet['files'][self.path]['git_blob']}},\n                               runtime_profile='SOL_HIGH')\n        self.p.verify_plan(ledger.plan)\n\n    def test_l3_cannot_rewrite_approved_bytes_or_native_child_outputs(self):\n        from unittest.mock import patch\n        ledger = self.prepare(); self.target.write_bytes(b'L3 semantic rewrite\\n')\n        with patch.object(self.p.runtime_levels,'native_runtime',side_effect=self.native), self.assertRaises(self.p.PlanError):\n            ledger.record_unit('INTEGRATE',{'integrated_git_blobs':{self.path:self.packet['files'][self.path]['git_blob']}},\n                               runtime_profile='SOL_HIGH')\n        self.target.write_bytes(self.data)\n        source = ledger.plan['ledger']['units']['REVIEW']; source['outputs']['approved_patch']['target_unit_id']='FOREIGN'\n        with patch.object(self.p.runtime_levels,'native_runtime',side_effect=self.native), self.assertRaises(self.p.PlanError):\n            ledger.record_unit('INTEGRATE',{'integrated_git_blobs':{self.path:self.packet['files'][self.path]['git_blob']}},\n                               runtime_profile='SOL_HIGH')\n\n    def test_semantic_action_missing_review_scope_or_low_review_floor_reject(self):\n        for change in ('semantic_action','missing_scope','low_floor'):\n            original = copy.deepcopy(self.rows)\n            if change == 'semantic_action': self.rows[1]['actions']=['GOVERNANCE_SEMANTICS']\n            elif change == 'missing_scope': self.rows[0]['reads']=[]\n            else: self.rows[0].update(task_type='code_workflow', actions=[])\n            with self.subTest(change=change), self.assertRaises(self.p.PlanError): self.compile()\n            self.rows = original\n"
+            }
+          }
+        },
+        "output_fingerprint": "986fc7eacd435d3cfbb04123d1c555b8ec1e73cc1e0f0543085250fafc576a5e",
+        "consumed_inputs": {
+          "diagnosis": "944b3021d81386d199b3c0b6a2f90f0885a8419d3ee57e5dc655963e8c39bc90"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "tools/execution_planner.py",
+          "tests/test_execution_planner.py",
+          "tools/job_controller.py",
+          "tools/execution_readiness.py",
+          "tools/skill_router.py",
+          "tools/work_unit_router.py",
+          "tools/validate_dispatch_content.ps1",
+          "tools/ack_dispatch.ps1",
+          "tools/finalize_dispatch.ps1",
+          "tools/validate_terminal_current_status.ps1",
+          "tests/test_lean_dispatch.py",
+          "tests/test_terminal_workflow_reliability.py",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "README.md"
+        ],
+        "skill": null,
+        "plan_version": 1,
+        "material_effects": {
+          "tools/execution_planner.py": "1a79c261f24133dce1f22ea95a4332b5e8ccaeb2903d01796b01febc70daaf33",
+          "tests/test_execution_planner.py": "d9df46a0458934409407873ab9c48b9a50f0aa09b7389f44cf7c473450cd5f8c",
+          "tools/job_controller.py": "ecaf619d462ce415b97cb95c119398f679be6657f4c2fbe1873636a8f7b99628",
+          "tools/execution_readiness.py": "b74799ef0f418fcc3ef35c71afc2fb75c7b33e15a056a5942461636a99b9857b",
+          "tools/skill_router.py": "f13abbbdd556e255aa39fd17a739f363467979817ac112be4c89f89333968468",
+          "tools/work_unit_router.py": "6b686002ec66bd2271bfcb58f02d45a52a8b96674e144e69ede81161ed02e397",
+          "tools/validate_dispatch_content.ps1": "417767e49abd4f7ed2a6bd36a8da39c48f92d7f854133a6d20de0f01d0ace11b",
+          "tools/ack_dispatch.ps1": "219f9afd14ac34a475bd6073cb89946bb68cab1acf6ac986c9f1bac7f0a1ab68",
+          "tools/finalize_dispatch.ps1": "597b2f981b9d4b132bcf91ddbe6c5665f4b3f03b011055fba632a677ba49ddc3",
+          "tools/validate_terminal_current_status.ps1": "a0c397fe56bf996838d6925c1ed3effeea29513797b38f032ab4aa801ad1ba00",
+          "tests/test_lean_dispatch.py": "62acb28f1608fc2d470e1491af59faa10313f0e56fdb1fa1d8338aae17cfabf9",
+          "tests/test_terminal_workflow_reliability.py": "23a519b8728ff846b23fe576a727ebf736383093684890becfd1297f0f6c0df2",
+          "CENTRAL/DISPATCH_CONTRACT.md": "d783b8baae038dd7b49de48c84d102c2af937b59447cdcb7cf3905584a2569d8",
+          "CENTRAL/WORKSPACE_POLICY.md": "2d1a433f2bb64870ec88790e6a6ac82d6602b914aade67fbaae7e1fe2b71380d",
+          "README.md": "0957df2ea724d979d30d333b3e3305d6fc52ffa3f5482c8a891a0457df7d19e3"
+        },
+        "material_text_identities": {
+          "tools/execution_planner.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "1a79c261f24133dce1f22ea95a4332b5e8ccaeb2903d01796b01febc70daaf33"
+          },
+          "tests/test_execution_planner.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "9cf94d0858ad663c59c76246aa364f7a212183714d13c9811d45a83bdea39da6"
+          },
+          "tools/job_controller.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "edd3bc8326cf3a81a2cf420d5062853bc68cb3f3f4ccb087afd559a8fe6a56df"
+          },
+          "tools/execution_readiness.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "b74799ef0f418fcc3ef35c71afc2fb75c7b33e15a056a5942461636a99b9857b"
+          },
+          "tools/skill_router.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "0e8149bac6a233c7a882e42dfef46c8218568d6b0b2428b5350d761b60619ce7"
+          },
+          "tools/work_unit_router.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "5e06b48dcf225ab87708aa5d9615e2f02e33c8c725ad00f91cf494b50d42c1c3"
+          },
+          "tools/validate_dispatch_content.ps1": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "417767e49abd4f7ed2a6bd36a8da39c48f92d7f854133a6d20de0f01d0ace11b"
+          },
+          "tools/ack_dispatch.ps1": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "aaafe40a9fb3570fd66a22b7c5b68392d7070489919a200dc4b69eceafc79cf0"
+          },
+          "tools/finalize_dispatch.ps1": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "0dbcfd45a452191cef6ce22a265a9fd499ebc6cc5856cba5907a2c44f9a312b9"
+          },
+          "tools/validate_terminal_current_status.ps1": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "3b1c53c3088e9f876f669d07194ffc090f1b34a874e0808bdee4b621a4a863bb"
+          },
+          "tests/test_lean_dispatch.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "62acb28f1608fc2d470e1491af59faa10313f0e56fdb1fa1d8338aae17cfabf9"
+          },
+          "tests/test_terminal_workflow_reliability.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "053f7472d1efb7ae3b0612018632d4d4fe93cc2f3631b6dda74f199383af94cf"
+          },
+          "CENTRAL/DISPATCH_CONTRACT.md": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "d783b8baae038dd7b49de48c84d102c2af937b59447cdcb7cf3905584a2569d8"
+          },
+          "CENTRAL/WORKSPACE_POLICY.md": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "2d1a433f2bb64870ec88790e6a6ac82d6602b914aade67fbaae7e1fe2b71380d"
+          },
+          "README.md": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "525513d1bcca24a8d06e5ebf57c35078ff16bdcbfdba1d9595da379d8efdf69e"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "turn_id": "01a15c6b-d663-7ee3-a616-c7dd13a8dace",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\13\\rollout-2026-10-13T02-33-03-01a12e71-e966-7071-8736-c33ea5c6da38_01a13163-c2f6-7530-a2e5-787824f916a6.jsonl",
+          "writer_ownership_certified": false
+        }
       }
     },
     "executions": [
@@ -2305,6 +2522,14 @@
         "plan_version": 1,
         "output_fingerprint": "944b3021d81386d199b3c0b6a2f90f0885a8419d3ee57e5dc655963e8c39bc90",
         "consumed_inputs": {}
+      },
+      {
+        "unit_id": "IMPLEMENT",
+        "plan_version": 1,
+        "output_fingerprint": "986fc7eacd435d3cfbb04123d1c555b8ec1e73cc1e0f0543085250fafc576a5e",
+        "consumed_inputs": {
+          "diagnosis": "944b3021d81386d199b3c0b6a2f90f0885a8419d3ee57e5dc655963e8c39bc90"
+        }
       }
     ],
     "reads": {},
