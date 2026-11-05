@@ -1,4 +1,4 @@
-status: READY
+status: COMPLETE
 task_id: GOV-DISPATCH-LEAN-20261021
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock

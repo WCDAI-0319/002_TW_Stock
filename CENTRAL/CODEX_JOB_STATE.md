@@ -1,7 +1,4 @@
-status: RUNNING
-executor_status: ACTIVE
-executor_note: executor resumed and continues in the current control flow
-executor_checkpoint: 19bda18984a89c0d16be5480037327a97960fb40
+status: COMPLETE
 task_id: GOV-DISPATCH-LEAN-20261021
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
@@ -35,8 +32,6 @@ resolved_skill_chain: SKILLS/execution-planner/SKILL.md
 architecture_review_triggers: calendar_age
 governance_stage_bundle: workspace-hygiene>rule_audit>rule_audit>workspace-hygiene
 execution_scope: ROADMAP_JOB
-running_main_base: 483a9bd8a79128718e77ab433e78c8f95a5226d1
-running_input_blob: 305e8a187b6879071896c68b738f8699287d2d32
 planner_transition_bootstrap_repair_grant: DATA/Download/GOV-DISPATCH-LEAN-20261021/planner-transition-bootstrap-repair-authorization.json
 planner_transition_bootstrap_repair_authorization_id: GOVLEAN1021_UNKNOWN_AUTHORITY_ACTION_PREPLAN_20261021
 planner_transition_bootstrap_repair_original_lock_commit: 21f81aafd1c953b420c69025190750c481798c60
