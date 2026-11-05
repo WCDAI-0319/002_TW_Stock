@@ -1,14 +1,19 @@
 # Current Status
 
 Task: GOV-RUNTIME-LEVELS-TERRA-20261105
-Task Status: RUNNING
+Task Status: COMPLETE
 Job: JOB4_5
 Job Complete: true
 terminal_status_sync_token: TERRA1105
 
-The preceding GOV-DISPATCH-LEAN-20261021 closed normally with CI attempt2 SUCCESS, matching COMPLETE ACK and retired transport. Its records remain unchanged.
-Current bounded work aligns the runtime mapping/parser/projection and tests. L6 remains sealed; no model API/probe, credentials, research, 2026 or other-project change.
+Current six-level runtime mapping/parser/projection and independent review are complete.
+Only L1-L5 are automatic; L6 Astra/xhigh is sealed and needs exact task/unit explicit unseal approval.
+Formal task closure requires the exact-main successful CI, matching ACK and retirement;
+their external records own completion. No live Terra/L6 invocation or paid probe occurred.
+Frozen task records, research/model/PIT/data, 2026, 003 and OpenClaw P2 remain unchanged.
+Job4.5 science42/42 and UNVERIFIED provenance are inherited, replay0.
 
 ## Next Gate
 
-TERRA1105: finish independent source review, selected governance checks and normal exact-main CI/ACK/retirement for this task only.
+TERRA1105: read this task's exact-main CI and terminal dispatch records. Once closure is verified,
+await separately authorized work. No L6 activation, paid probe or research/other-project work is authorized.
