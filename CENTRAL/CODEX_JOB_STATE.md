@@ -1,19 +1,20 @@
-status: COMPLETE
-task_id: GOV-DISPATCH-LEAN-20261021
+status: READY
+task_id: GOV-RUNTIME-LEVELS-TERRA-20261105
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 483a9bd8a79128718e77ab433e78c8f95a5226d1
-dispatch_parent_commit: c632bfbb844d1df445eed957e4924e3279248bb9
+dispatch_base_commit: 19bda18984a89c0d16be5480037327a97960fb40
+dispatch_parent_commit: 2c6c8854ea14d0f1a0aa796a446c44d222b4f79a
 mainline_job: JOB4_5
 reopen_job: JOB4_5
 reopen_from_job: JOB4_5
 authority_mode: GOVERNANCE_REOPEN
 job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
+execution_scope: ROADMAP_JOB
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: GOVLEAN1021
-ingress: DATA/Download/GOV-DISPATCH-LEAN-20261021.md
+terminal_status_sync_token: TERRA1105
+ingress: DATA/Download/GOV-RUNTIME-LEVELS-TERRA-20261105.md
 intent_schema: EXECUTION_INTENT_V1
 recommended_level: LEVEL_4
 recommended_runtime_display: GPT-6.1 Sol / XHigh
@@ -23,28 +24,6 @@ runtime_model: gpt-6.1-sol
 runtime_reasoning_effort: xhigh
 executor_thread_id: 01a12e71-e966-7071-8736-c33ea5c6da38
 execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
-read_paths: README.md, CENTRAL/CURRENT_STATUS.md, CENTRAL/DISPATCH_CONTRACT.md, CENTRAL/WORKSPACE_POLICY.md, CENTRAL/ROADMAP.md, CENTRAL/MAINLINE_AUTHORIZATION.json, CENTRAL/ACTIVE_JOB_CONTRACT.json, SKILLS/execution-planner/SKILL.md, tools/execution_planner.py, tools/job_controller.py, tools/finalize_dispatch.ps1, tests/test_execution_planner.py
+read_paths: README.md, AGENTS.md, CENTRAL/CURRENT_STATUS.md, CENTRAL/DISPATCH_CONTRACT.md, CENTRAL/WORKSPACE_POLICY.md, CENTRAL/MAINLINE_AUTHORIZATION.json, CENTRAL/ACTIVE_JOB_CONTRACT.json, CENTRAL/AI_RUNTIME_LEVELS.json, CENTRAL/SKILL_ROUTING_POLICY.json, CENTRAL/WORKSPACE_POLICY.md, tools/runtime_levels.py, tools/workflow_policy_projection.py, tools/work_unit_router.py, tools/gov_ai_routing_audit.py, tools/governance_contract_audit.py, tests/test_runtime_levels.py, tests/test_work_unit_router.py, tests/test_workflow_policy_projection.py, tests/test_execution_planner.py, tests/test_bounded_retry_routing.py, tests/test_gov_ai_routing_dot.py, tests/test_governance_simplification.py, tests/test_job45_governance_integration.py, tests/test_multiagent_conformance.py
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 305e8a187b6879071896c68b738f8699287d2d32
-planner_compiled: false
-skill_route_class: governance_repair
-resolved_skill_chain: SKILLS/execution-planner/SKILL.md
-architecture_review_triggers: calendar_age
-governance_stage_bundle: workspace-hygiene>rule_audit>rule_audit>workspace-hygiene
-execution_scope: ROADMAP_JOB
-planner_transition_bootstrap_repair_grant: DATA/Download/GOV-DISPATCH-LEAN-20261021/planner-transition-bootstrap-repair-authorization.json
-planner_transition_bootstrap_repair_authorization_id: GOVLEAN1021_UNKNOWN_AUTHORITY_ACTION_PREPLAN_20261021
-planner_transition_bootstrap_repair_original_lock_commit: 21f81aafd1c953b420c69025190750c481798c60
-planner_transition_bootstrap_repair_prior_base: 483a9bd8a79128718e77ab433e78c8f95a5226d1
-planner_transition_bootstrap_repair_prior_input_blob: 305e8a187b6879071896c68b738f8699287d2d32
-planner_transition_bootstrap_repair_proposed_patch_sha256: 8f7d435bb24def8dbfd225761eae034d931deb04159de81f039018fc5b6553b6
-planner_transition_bootstrap_repair_grant_publication_commit: 2d7d6dbdb6b7ccaf8dcfab91b7ca419b30e38ab9
-planner_transition_bootstrap_repair_grant_consumed: true
-planner_transition_bootstrap_repair_original_authorization_blob: e98747fab2629ff8f5c1056f0b43b88de5e5c3e0
-planner_transition_bootstrap_repair_checkpoint: ce87142521f437896af35c1b5b55b0db2d0f8eda
-planner_transition_bootstrap_repair_consumption_parent: 8015b3a75bd3af14390ea384e8dffcf14c2331fc
-planner_transition_bootstrap_repair_grant_blob: db6d17b140bf040832a255e4e0a976c86c9f22b9
-execution_plan_blob: b2756cf8529288b0ad9373aab4dc4b0567faf6a6
-execution_plan_version: 10
-execution_plan_sha256: 390c12751f70f562922084ef71c65184ad75dc6faab898ac12eee52bb688ba36
-execution_plan_terminal_reference: 19bda18984a89c0d16be5480037327a97960fb40:RESULTS/GOV-DISPATCH-LEAN-20261021.json#execution_plan
+input_hash_or_blob: 7c417995f79aaacb8469d5e5fb919dac0622108d
