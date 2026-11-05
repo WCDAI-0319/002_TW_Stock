@@ -279,6 +279,12 @@ def route_work_unit(
             model, reasoning = verified_runtime["model"], verified_runtime.get("reasoning")
         if verified_runtime.get("model") != model or verified_runtime.get("reasoning") != reasoning:
             raise CheckpointError("effective runtime does not match verified capability")
+        for sealed in (row for row in levels.values() if row.get('sealed')):
+            if (model, reasoning) == (sealed['model'], sealed['reasoning']) and not _manual_authorized(
+                    sealed['profile'], unit.parent_task_id, unit.work_unit_id,
+                    dict(user_runtime_authorization) if user_runtime_authorization else None,
+                    **({'root':root} if root is not None else {})):
+                raise CheckpointError('sealed runtime identity requires exact canonical task/unit unseal approval')
         actual = {"model": model, "reasoning": reasoning, "verified": True, "source": "HOST_RUNTIME_PROBE"}
     return {
         "work_unit_id": unit.work_unit_id, "parent_task_id": unit.parent_task_id,

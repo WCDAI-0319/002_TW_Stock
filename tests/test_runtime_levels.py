@@ -156,6 +156,15 @@ class TerraLevelContractTests(unittest.TestCase):
             (root/'CENTRAL/AI_RUNTIME_LEVELS.json').write_text(json.dumps(data), encoding='utf8')
             with self.assertRaisesRegex(ValueError, 'alias'): load_mapping(root)
 
+    def test_unsealed_manual_alias_cannot_enable_sealed_model(self):
+        from tools.runtime_levels import load_mapping
+        data = json.loads((self.root/'CENTRAL/AI_RUNTIME_LEVELS.json').read_text(encoding='utf8'))
+        data['manual']['ASTRA_MAX'].update(model='gpt-6-astra', reasoning='xhigh')
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name); (root/'CENTRAL').mkdir()
+            (root/'CENTRAL/AI_RUNTIME_LEVELS.json').write_text(json.dumps(data), encoding='utf8')
+            with self.assertRaisesRegex(ValueError, 'alias'): load_mapping(root)
+
 
 if __name__ == '__main__':
     unittest.main()

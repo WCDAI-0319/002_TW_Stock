@@ -30,6 +30,9 @@ def load_mapping(root=ROOT):
     if any((row['model'],row['reasoning'])==(sealed['model'],sealed['reasoning'])
            for row in list(data['levels'].values())[:5]):
         raise ValueError('automatic alias cannot enable the sealed runtime')
+    if any(profile!=sealed['profile'] and (row.get('model'),row.get('reasoning'))==
+           (sealed['model'],sealed['reasoning']) for profile,row in data['manual'].items()):
+        raise ValueError('manual alias cannot enable the sealed runtime')
     return data
 
 

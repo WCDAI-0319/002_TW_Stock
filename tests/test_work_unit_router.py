@@ -25,6 +25,26 @@ def unavailable(_):
 
 
 class WorkUnitRouterTests(unittest.TestCase):
+    def test_pro_receipt_cannot_alias_sealed_level_six(self):
+        receipt = {'source':'HOST_RUNTIME_PROBE', 'available':True, 'mode':'pro',
+                   'model':'gpt-6-astra', 'reasoning':'xhigh'}
+        for unseal in (False, True):
+            approval = {'parent_task_id':TASK, 'work_unit_id':'W1A', 'profile':'PRO',
+                        'authority':'EXPLICIT_USER_COMMAND', 'unseal':unseal}
+            with self.subTest(unseal=unseal), self.assertRaisesRegex(CheckpointError, 'sealed'):
+                route_work_unit(unit(), adviser=unavailable, continuing_owner_handle='/root',
+                    user_runtime_override='PRO', user_runtime_authorization=approval,
+                    verified_runtime=receipt)
+
+    def test_exact_canonical_unseal_receipt_is_distinct_from_pro_alias(self):
+        approval = {'parent_task_id':TASK, 'work_unit_id':'W1A', 'profile':'ASTRA_XHIGH',
+                    'authority':'EXPLICIT_USER_COMMAND', 'unseal':True}
+        result = route_work_unit(unit(), adviser=unavailable, continuing_owner_handle='/root',
+            user_runtime_override='ASTRA_XHIGH', user_runtime_authorization=approval,
+            verified_runtime={'source':'HOST_RUNTIME_PROBE', 'available':True,
+                              'model':'gpt-6-astra', 'reasoning':'xhigh'})
+        self.assertTrue(result['effective_model_and_reasoning']['verified'])
+
     def test_policy_matches_router_floor_contract(self):
         policy = json.loads((Path(__file__).resolve().parents[1] / "CENTRAL" / "SKILL_ROUTING_POLICY.json").read_text(encoding="utf-8"))["work_unit_routing"]
         self.assertEqual(list(PROFILES), policy["profiles_low_to_high"])
