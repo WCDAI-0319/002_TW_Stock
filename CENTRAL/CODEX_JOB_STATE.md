@@ -36,6 +36,6 @@ executor_note: RUNNING lock acquired; executor continues in the current control 
 running_main_base: 19bda18984a89c0d16be5480037327a97960fb40
 running_input_blob: 7c417995f79aaacb8469d5e5fb919dac0622108d
 execution_plan_path: TEMPORARY/GOV-RUNTIME-LEVELS-TERRA-20261105/execution-plan.json
-execution_plan_blob: e9c4a60b489cd1985f0d0c03e2b20b4bc4c686ea
-execution_plan_version: 3
-execution_plan_sha256: b65a2be1aeb6be128d34c5df4254a62b3cc84b3887993af45839a8f221b47283
+execution_plan_blob: 4f3d74b4a2039d51b21c2b680a2c8565d3e87158
+execution_plan_version: 4
+execution_plan_sha256: f10c510e8e3581ed81ec0eefed437561048bc3e49549a1f30ffae7347c2a46ec
