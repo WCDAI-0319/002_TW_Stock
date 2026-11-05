@@ -31,7 +31,7 @@ resolved_skill_chain: SKILLS/execution-planner/SKILL.md
 architecture_review_triggers: calendar_age
 governance_stage_bundle: workspace-hygiene>rule_audit>rule_audit>workspace-hygiene
 execution_scope: ROADMAP_JOB
-execution_plan_path: TEMPORARY/GOV-RUNTIME-LEVELS-TERRA-20261105/execution-plan.json
 execution_plan_blob: 7deb2ea3fa3f4b9d20e97d4127fdc670b374ef79
 execution_plan_version: 6
 execution_plan_sha256: 94463380aa6919ee67e17a40a818db27f139accb707c4c2cf7ebb4bcef7131d1
+execution_plan_terminal_reference: 63b5447e44466e5fb1625797b6ae737044018586:RESULTS/GOV-RUNTIME-LEVELS-TERRA-20261105.json#execution_plan
