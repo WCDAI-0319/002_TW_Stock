@@ -83,7 +83,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 2,
+  "version": 3,
   "amendments": [
     {
       "version": 2,
@@ -97,6 +97,19 @@
         "SKILLS/rule_audit/SKILL.md:workflow_projection"
       ],
       "added": [],
+      "subject_unit_id": null
+    },
+    {
+      "version": 3,
+      "parent_plan_sha256": "224175d6f4f8717dd1c89371742576de7cc6d207be216285a559a982aebbe998",
+      "kind": "ROUTING_FACTS",
+      "reason": "Independent readonly reviewer native Sol/XHigh/direct-parent metadata verified; prior old-task handle unavailable, no canonical writer transfer.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "REVIEW",
+        "TERMINAL"
+      ],
       "subject_unit_id": null
     }
   ],
@@ -670,7 +683,7 @@
             "question": "Which lawful runtime profile is appropriate for this work unit?",
             "choices": {
               "LEVEL_4": "GPT-6.1 Sol / XHigh",
-              "LEVEL_5": "GPT-6 Astra / High",
+              "LEVEL_5": "GPT-6.1 Sol / Max",
               "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
               "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
               "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
@@ -685,9 +698,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "6dfa1df0d871e18e577ad72015a11fbab4867b4747d1e15f98d289123edf73eb"
+            "sha256": "bc347698a19cebde78492f715c53122c49994ce44924c9a35afeedef5ed25081"
           },
-          "input_fingerprint": "6dfa1df0d871e18e577ad72015a11fbab4867b4747d1e15f98d289123edf73eb",
+          "input_fingerprint": "bc347698a19cebde78492f715c53122c49994ce44924c9a35afeedef5ed25081",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -736,7 +749,8 @@
         "shared_state": [],
         "lineage": "GOV-RUNTIME-LEVELS-TERRA-20261105",
         "domain": "runtime_alignment_review",
-        "routing_mode": "CHILD"
+        "routing_mode": "CHILD",
+        "activated_thread_id": "01a1aa16-aa65-72a3-a338-bfb9157edd96"
       }
     },
     {
@@ -885,7 +899,7 @@
             "question": "Which lawful runtime profile is appropriate for this work unit?",
             "choices": {
               "LEVEL_4": "GPT-6.1 Sol / XHigh",
-              "LEVEL_5": "GPT-6 Astra / High",
+              "LEVEL_5": "GPT-6.1 Sol / Max",
               "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
               "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
               "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
@@ -900,9 +914,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "604b9f4b6f775304ad84b454717a96a19e792061f28269020750180356bfd908"
+            "sha256": "0ac645a2ec38ed2576fe283a78aa77a6a578140c7b4e7268968b8f3cfea4478a"
           },
-          "input_fingerprint": "604b9f4b6f775304ad84b454717a96a19e792061f28269020750180356bfd908",
+          "input_fingerprint": "0ac645a2ec38ed2576fe283a78aa77a6a578140c7b4e7268968b8f3cfea4478a",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -1527,7 +1541,7 @@
             "question": "Which lawful runtime profile is appropriate for this work unit?",
             "choices": {
               "LEVEL_4": "GPT-6.1 Sol / XHigh",
-              "LEVEL_5": "GPT-6 Astra / High",
+              "LEVEL_5": "GPT-6.1 Sol / Max",
               "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
               "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
               "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
@@ -1542,9 +1556,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "6dfa1df0d871e18e577ad72015a11fbab4867b4747d1e15f98d289123edf73eb"
+            "sha256": "bc347698a19cebde78492f715c53122c49994ce44924c9a35afeedef5ed25081"
           },
-          "input_fingerprint": "6dfa1df0d871e18e577ad72015a11fbab4867b4747d1e15f98d289123edf73eb",
+          "input_fingerprint": "bc347698a19cebde78492f715c53122c49994ce44924c9a35afeedef5ed25081",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -1593,7 +1607,8 @@
         "shared_state": [],
         "lineage": "GOV-RUNTIME-LEVELS-TERRA-20261105",
         "domain": "runtime_alignment_review",
-        "routing_mode": "CHILD"
+        "routing_mode": "CHILD",
+        "activated_thread_id": "01a1aa16-aa65-72a3-a338-bfb9157edd96"
       }
     },
     "TERMINAL": {
@@ -1742,7 +1757,7 @@
             "question": "Which lawful runtime profile is appropriate for this work unit?",
             "choices": {
               "LEVEL_4": "GPT-6.1 Sol / XHigh",
-              "LEVEL_5": "GPT-6 Astra / High",
+              "LEVEL_5": "GPT-6.1 Sol / Max",
               "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
               "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
               "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
@@ -1757,9 +1772,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "604b9f4b6f775304ad84b454717a96a19e792061f28269020750180356bfd908"
+            "sha256": "0ac645a2ec38ed2576fe283a78aa77a6a578140c7b4e7268968b8f3cfea4478a"
           },
-          "input_fingerprint": "604b9f4b6f775304ad84b454717a96a19e792061f28269020750180356bfd908",
+          "input_fingerprint": "0ac645a2ec38ed2576fe283a78aa77a6a578140c7b4e7268968b8f3cfea4478a",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -2473,7 +2488,8 @@
       "handles": [],
       "shared_state": [],
       "new_agent_reason": "independent_review",
-      "baton_pointer": "tools/.runtime/codex/GOV-RUNTIME-LEVELS-TERRA-20261105/review-baton.json"
+      "baton_pointer": "tools/.runtime/codex/GOV-RUNTIME-LEVELS-TERRA-20261105/review-baton.json",
+      "activated_thread_id": "01a1aa16-aa65-72a3-a338-bfb9157edd96"
     },
     "TERMINAL": {
       "mode": "COORDINATOR",
@@ -2499,5 +2515,5 @@
       "TERMINAL"
     ]
   ],
-  "plan_sha256": "224175d6f4f8717dd1c89371742576de7cc6d207be216285a559a982aebbe998"
+  "plan_sha256": "b65a2be1aeb6be128d34c5df4254a62b3cc84b3887993af45839a8f221b47283"
 }
