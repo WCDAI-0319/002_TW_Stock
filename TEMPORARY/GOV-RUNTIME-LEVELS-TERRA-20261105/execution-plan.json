@@ -2091,8 +2091,79 @@
     "state": "SKIPPED"
   },
   "ledger": {
-    "units": {},
-    "executions": [],
+    "units": {
+      "DIAGNOSE": {
+        "state": "DONE",
+        "outputs": {
+          "evidence": {
+            "prior_task_closed_normally": {
+              "task_id": "GOV-DISPATCH-LEAN-20261021",
+              "main": "19bda18984a89c0d16be5480037327a97960fb40",
+              "ci_run": 39562123957,
+              "ci_attempt": 2,
+              "ci_status": "SUCCESS",
+              "ack": "50a56c4a790f821207b06a3da93ca50aac6e8804",
+              "retirement": "2c6c8854ea14d0f1a0aa796a446c44d222b4f79a",
+              "manifest_blob": "24b4c3a67485f6c16047fffa0158dea760beff1f",
+              "historical_waiver_consumed": false
+            },
+            "target": {
+              "LEVEL_1": [
+                "gpt-6-luna",
+                "medium"
+              ],
+              "LEVEL_2": [
+                "gpt-6.1-terra",
+                "medium"
+              ],
+              "LEVEL_3": [
+                "gpt-6.1-sol",
+                "high"
+              ],
+              "LEVEL_4": [
+                "gpt-6.1-sol",
+                "xhigh"
+              ],
+              "LEVEL_5": [
+                "gpt-6.1-sol",
+                "max"
+              ],
+              "LEVEL_6": [
+                "gpt-6-astra",
+                "xhigh",
+                "SEALED"
+              ]
+            },
+            "design": "One mapping owns levels; automatic routing includes only L1-L5. L6 remains nonautomatic and sealed, requiring exact explicit task/unit unseal approval. Parser/projection/current guards/tests migrate together; old task evidence stays untouched. No model API calls or capability claims."
+          }
+        },
+        "output_fingerprint": "39ff7020ce39660f85e23c710eb55ec0c7894668055f2274689c36d88d628b89",
+        "consumed_inputs": {},
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [],
+        "skill": null,
+        "plan_version": 1,
+        "material_effects": {},
+        "material_text_identities": {},
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "turn_id": "01a1a9fe-cf67-79c2-b9a1-104285a4c032",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\13\\rollout-2026-10-13T02-33-03-01a12e71-e966-7071-8736-c33ea5c6da38_01a13163-c2f6-7530-a2e5-787824f916a6.jsonl",
+          "writer_ownership_certified": false
+        }
+      }
+    },
+    "executions": [
+      {
+        "unit_id": "DIAGNOSE",
+        "plan_version": 1,
+        "output_fingerprint": "39ff7020ce39660f85e23c710eb55ec0c7894668055f2274689c36d88d628b89",
+        "consumed_inputs": {}
+      }
+    ],
     "reads": {},
     "artifacts": {},
     "derivations": {},
