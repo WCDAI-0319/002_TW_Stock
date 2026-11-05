@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: USER_AUTHORIZED_ADMINISTRATIVE_CLOSURE. User explicitly says no billing top-up, waive unavailable CI and close; also implement the smallest reusable explicit-user escape mechanism within this task's existing governance scope. do job means original-writer same-lock resume, not acquisition. Read DATA/Download/GOV-DISPATCH-LEAN-20261021/user-authorized-ci-waiver-administrative-closure.json. Preserve actual CI failure/unverified status, unchanged passing local evidence, original Input/Base/Lock/Writer and retry accounting. Refresh only affected local checks and independent source review for necessary governance changes; complete honest administrative terminal sync, own-lock release and conditional retirement. No new task, repeated waiver approval, fake CI PASS, blanket skip-CI, domain replay or protected action expansion.
+executor_status: ACTIVE
+executor_note: executor resumed and continues in the current control flow
 executor_checkpoint: 19bda18984a89c0d16be5480037327a97960fb40
 task_id: GOV-DISPATCH-LEAN-20261021
 task_class: governance_repair
