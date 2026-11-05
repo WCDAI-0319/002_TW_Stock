@@ -1,4 +1,4 @@
-status: RUNNING
+status: COMPLETE
 task_id: GOV-RUNTIME-LEVELS-TERRA-20261105
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
@@ -31,10 +31,6 @@ resolved_skill_chain: SKILLS/execution-planner/SKILL.md
 architecture_review_triggers: calendar_age
 governance_stage_bundle: workspace-hygiene>rule_audit>rule_audit>workspace-hygiene
 execution_scope: ROADMAP_JOB
-executor_status: ACTIVE
-executor_note: RUNNING lock acquired; executor continues in the current control flow
-running_main_base: 19bda18984a89c0d16be5480037327a97960fb40
-running_input_blob: 7c417995f79aaacb8469d5e5fb919dac0622108d
 execution_plan_path: TEMPORARY/GOV-RUNTIME-LEVELS-TERRA-20261105/execution-plan.json
 execution_plan_blob: 7deb2ea3fa3f4b9d20e97d4127fdc670b374ef79
 execution_plan_version: 6
