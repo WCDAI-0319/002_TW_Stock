@@ -33,8 +33,8 @@ SKIPPED checklist is required. Scientific readiness and release proof remain
 owned by their selected Skills. Historical checkpoint schemas retain their rules.
 Next-runtime recommendations remain advisory, not current host capabilities.
 
-AI_RUNTIME_LEVELS solely owns stable LEVEL_1 through automatic LEVEL_5 mappings.
-Above LEVEL_5 requires exact parent-task AND work-unit user command; no actor,
+AI_RUNTIME_LEVELS solely owns LEVEL_1 through LEVEL_6 mappings; only LEVEL_1 through LEVEL_5 are automatic. LEVEL_6 remains sealed and nonautomatic.
+Unsealing LEVEL_6 requires explicit `unseal: true` approval bound to the exact parent-task AND work-unit; no actor,
 Jev recommendation or alias activates it. Explicit selected dispatch LEVEL is a
 configuration contract: fresh native model/effort mismatch is MISS_MODEL before
 RUNNING with zero retry consumption. Recheck every entry. Correct native runtime
@@ -569,7 +569,10 @@ The following machine block is the human-owned routing contract. `tools/workflow
     "activation_gate": "TERMINAL_PRODUCT_PASS_EXACT_CI_ACK",
     "active_plan": "gpt-dispatch:TEMPORARY/<task_id>/execution-plan.json",
     "legacy_lock": "EXACT_ACQUIRED_BASE_ONLY"
-  }
+  },
+  "sealed_levels": [
+    "LEVEL_6"
+  ]
 }
 ```
 

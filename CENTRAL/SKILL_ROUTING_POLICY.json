@@ -125,15 +125,15 @@
       "jev_advisory"
     ],
     "profiles_low_to_high": [
-      "LUNA_LOW",
       "LUNA_MEDIUM",
+      "TERRA_MEDIUM",
       "SOL_HIGH",
       "SOL_XHIGH",
-      "ASTRA_HIGH"
+      "SOL_MAX"
     ],
     "task_floors": {
-      "mechanical": "LUNA_LOW",
-      "fixed_replay": "LUNA_MEDIUM",
+      "mechanical": "LUNA_MEDIUM",
+      "fixed_replay": "TERRA_MEDIUM",
       "bounded_semantic": "SOL_HIGH",
       "ordinary_research": "SOL_HIGH",
       "implementation": "SOL_HIGH",
@@ -195,14 +195,14 @@
       "ASTRA_MAX",
       "PRO"
     ],
-    "automatic_ceiling": "ASTRA_HIGH",
+    "automatic_ceiling": "SOL_MAX",
     "runtime_mapping": {
-      "LUNA_LOW": [
-        "gpt-6-luna",
-        "low"
-      ],
       "LUNA_MEDIUM": [
         "gpt-6-luna",
+        "medium"
+      ],
+      "TERRA_MEDIUM": [
+        "gpt-6.1-terra",
         "medium"
       ],
       "SOL_HIGH": [
@@ -213,9 +213,9 @@
         "gpt-6.1-sol",
         "xhigh"
       ],
-      "ASTRA_HIGH": [
-        "gpt-6-astra",
-        "high"
+      "SOL_MAX": [
+        "gpt-6.1-sol",
+        "max"
       ],
       "ASTRA_XHIGH": [
         "gpt-6-astra",
@@ -448,7 +448,7 @@
       "DECIDE_WITH_GUARDS",
       "ADVISE_ONLY"
     ],
-    "automatic_runtime_ceiling": "ASTRA_HIGH",
+    "automatic_runtime_ceiling": "SOL_MAX",
     "manual_runtime_effect": "RECOMMENDATION_ONLY",
     "gpt_runtime_default": {
       "level": "LEVEL_3",
@@ -461,7 +461,7 @@
   },
   "workflow_projection": {
     "source": "CENTRAL/WORKSPACE_POLICY.md",
-    "sha256": "d1081d36c77390e9d76e7aae4a8a978d0ccea2d5f1f824663ef023f7456e680e",
+    "sha256": "85a7a3a718f1a72104abcb6ba12d299ea2f903127fd0cdf49c1ffc1dc0620163",
     "contract": {
       "skill_bundles": {
         "governance_audit": [
@@ -877,10 +877,13 @@
         "activation_gate": "TERMINAL_PRODUCT_PASS_EXACT_CI_ACK",
         "active_plan": "gpt-dispatch:TEMPORARY/<task_id>/execution-plan.json",
         "legacy_lock": "EXACT_ACQUIRED_BASE_ONLY"
-      }
+      },
+      "sealed_levels": [
+        "LEVEL_6"
+      ]
     },
     "runtime_mapping_source": "CENTRAL/AI_RUNTIME_LEVELS.json",
-    "runtime_mapping_sha256": "0d4d3d3bd195f3b37a8bec8793c52c67a64d01a5dfc0509a0260f8c7f6535277"
+    "runtime_mapping_sha256": "93a3ddc7fc853167be5691ff4c809c24b60a32383a54c5c7e9607f52b0b6f6f6"
   },
   "governance_skill_bundles": {
     "governance_audit": [

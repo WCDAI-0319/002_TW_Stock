@@ -907,7 +907,7 @@ class RoutingAmendmentAuthorityTests(unittest.TestCase):
         from tests.test_multiagent_conformance import compile_rows,row,facts
         before=compile_rows([row('A'),row('B')],{})
         ledger=planner.ExecutionLedger(before)
-        ledger.record_unit('A',{'result':1},runtime_profile='LUNA_LOW')
+        ledger.record_unit('A',{'result':1},runtime_profile='LUNA_MEDIUM')
         after=copy.deepcopy(before)
         planner.ExecutionLedger(after).refresh_routing({'B':facts()},reason='verified pending handle')
         for mutate in (lambda p:p['binding'].update(input_blob='c'*40),
@@ -1492,7 +1492,7 @@ class ResearchPlannerCompatibilityTests(unittest.TestCase):
         for row in plan['units']:
             self.assertEqual(planner._unit_skills(row, planner._policy(ROOT)), row['skills'])
             expected = {'research':'SOL_HIGH', 'optimize':'SOL_XHIGH',
-                        'validation':'SOL_XHIGH', 'documentation':'LUNA_LOW'}[row['task_type']]
+                        'validation':'SOL_XHIGH', 'documentation':'LUNA_MEDIUM'}[row['task_type']]
             self.assertEqual(expected, row['runtime']['effective_profile'])
         self.assertIn('SKILLS/optimize/SKILL.md', plan['skills'])
         self.assertIn('SKILLS/validation/SKILL.md', plan['skills'])
@@ -1548,7 +1548,7 @@ class ResearchPlannerCompatibilityTests(unittest.TestCase):
 
     def test_resealed_research_runtime_cannot_claim_a_weaker_classification(self):
         plan = self.compile_research()
-        for field, value in [('task_type', 'mechanical'), ('effective_profile', 'LUNA_MEDIUM')]:
+        for field, value in [('task_type', 'mechanical'), ('effective_profile', 'TERRA_MEDIUM')]:
             altered = copy.deepcopy(plan)
             altered['units_by_id']['O']['runtime'][field] = value
             planner._seal(altered)
@@ -1564,7 +1564,7 @@ class CompilerTests(unittest.TestCase):
 
     def test_compiled_metadata_binds_job_repo_checkout_and_runtime_level(self):
         for field, value in [('mainline_job','JOB3'), ('target_repo','foreign/repo'),
-                             ('execution_checkout','foreign'), ('configured_profile','LUNA_MEDIUM'),
+                             ('execution_checkout','foreign'), ('configured_profile','TERRA_MEDIUM'),
                              ('task_class','documentation'), ('authority_mode','ACTIVE_OTHER')]:
             plan = compile_units(); plan['binding'][field] = value; planner._seal(plan)
             with self.subTest(field=field), self.assertRaises(planner.PlanError):

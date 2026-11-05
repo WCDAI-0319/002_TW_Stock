@@ -24,7 +24,7 @@ def unit(**delta):
 
 def auth(profile='ASTRA_XHIGH', **delta):
     args = dict(parent_task_id=TASK, work_unit_id='U1', profile=profile,
-                authority='EXPLICIT_USER_COMMAND')
+                authority='EXPLICIT_USER_COMMAND', unseal=True)
     args.update(delta)
     return args
 
@@ -44,10 +44,10 @@ class ApprovedRoutingRegressionTests(unittest.TestCase):
                                          {'entry':entry, **evidence})
 
     def test_01_mechanical(self):
-        self.assertEqual('LUNA_LOW', route(unit(task_type='mechanical'))['effective_profile'])
+        self.assertEqual('LUNA_MEDIUM', route(unit(task_type='mechanical'))['effective_profile'])
 
     def test_02_fixed_replay(self):
-        self.assertEqual('LUNA_MEDIUM', route(unit(task_type='fixed_replay'))['effective_profile'])
+        self.assertEqual('TERRA_MEDIUM', route(unit(task_type='fixed_replay'))['effective_profile'])
 
     def test_03_ordinary_research_implementation_sol_high(self):
         for kind in ('ordinary_research', 'implementation', 'bug_fix', 'bounded_semantic'):
@@ -86,9 +86,9 @@ class ApprovedRoutingRegressionTests(unittest.TestCase):
         self.assertEqual('SOL_XHIGH', result['effective_profile'])
         self.assertIn('contradictory_evidence', result['manual_escalation_reason'])
 
-    def test_11_astra_high_level5_automatic(self):
-        self.assertIn('ASTRA_HIGH', PROFILES)
-        self.assertNotIn('ASTRA_HIGH', NON_AUTOMATIC)
+    def test_11_sol_max_level5_automatic(self):
+        self.assertIn('SOL_MAX', PROFILES)
+        self.assertNotIn('SOL_MAX', NON_AUTOMATIC)
 
     def test_12_astra_xhigh_manual_only(self):
         self.assertIn('ASTRA_XHIGH', NON_AUTOMATIC)

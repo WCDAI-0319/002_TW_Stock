@@ -22,11 +22,14 @@ def generated(root,routing):
     root=Path(root);result=copy.deepcopy(routing)
     contract,digest=canonical_contract((root/'CENTRAL/WORKSPACE_POLICY.md').read_text(encoding='utf8'))
     mapping=load_mapping(root);levels=mapping['levels'];manual=mapping['manual']
-    if contract.get('runtime_mapping_owner')!=MAPPING or contract['automatic_levels']!=list(levels):
+    automatic={level:row for level,row in levels.items() if row['automatic']}
+    sealed=[level for level,row in levels.items() if row.get('sealed')]
+    if (contract.get('runtime_mapping_owner')!=MAPPING or contract['automatic_levels']!=list(automatic)
+            or contract.get('sealed_levels')!=sealed):
         raise ProjectionError('stable level authority drift')
     result['workflow_projection']={'source':'CENTRAL/WORKSPACE_POLICY.md','sha256':digest,'contract':contract,
         'runtime_mapping_source':MAPPING,'runtime_mapping_sha256':mapping_digest(mapping)}
-    units=result['work_unit_routing'];units['profiles_low_to_high']=[r['profile'] for r in levels.values()]
+    units=result['work_unit_routing'];units['profiles_low_to_high']=[r['profile'] for r in automatic.values()]
     units['nonautomatic_profiles']=list(manual)
     units['runtime_mapping']={r['profile']:[r['model'],r['reasoning']] for r in levels.values()}
     units['runtime_mapping'].update({p:[r['model'],r['reasoning']] for p,r in manual.items() if p!='PRO'})

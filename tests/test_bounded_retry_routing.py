@@ -411,7 +411,9 @@ class LevelMappingTests(unittest.TestCase):
         self.assertEqual('MISS_MODEL',check_runtime('LEVEL_4',{'model':'gpt-6.1-sol','reasoning':'high'})['status'])
         corrected=check_runtime('LEVEL_4',{'model':'gpt-6.1-sol','reasoning':'xhigh'})
         self.assertEqual('PASS',corrected['status']);self.assertEqual(0,corrected['retry_budget_consumed'])
-        with self.assertRaises(ValueError):resolve_level('LEVEL_6')
+        self.assertTrue(resolve_level('LEVEL_6')['sealed'])
+        sealed=check_runtime('LEVEL_6',{'model':'gpt-6-astra','reasoning':'xhigh'})
+        self.assertEqual('MISS_MODEL',sealed['status']);self.assertIn('SEALED',sealed['reason'])
 
     def test_native_metadata_matches_current_thread_not_caller_booleans(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -559,8 +561,8 @@ class ApprovedRoutingDeltaTests(unittest.TestCase):
         self.assertTrue(result['effective_model_and_reasoning']['verified'])
 
     def test_level5_is_automatic_higher_profiles_are_manual(self):
-        self.assertIn('ASTRA_HIGH',PROFILES)
-        self.assertNotIn('ASTRA_HIGH',NON_AUTOMATIC)
+        self.assertIn('SOL_MAX',PROFILES)
+        self.assertNotIn('SOL_MAX',NON_AUTOMATIC)
         self.assertEqual(('ASTRA_XHIGH','ASTRA_MAX','PRO'),NON_AUTOMATIC)
 
     def test_controller_has_shared_retry_guard(self):

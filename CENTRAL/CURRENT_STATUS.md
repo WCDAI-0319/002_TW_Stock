@@ -1,21 +1,14 @@
 # Current Status
 
-Task: GOV-DISPATCH-LEAN-20261021
-Task Status: COMPLETE
+Task: GOV-RUNTIME-LEVELS-TERRA-20261105
+Task Status: RUNNING
 Job: JOB4_5
 Job Complete: true
-terminal_status_sync_token: GOVLEAN1021
+terminal_status_sync_token: TERRA1105
 
-Bounded governance source and independent review are complete. Formal publication
-requires exact-main CI, matching ACK and conditional transport retirement;
-those external records own completion evidence. Original Task/Input/Base/Writer/Lock
-are preserved. Actual L3-parent/L4-child host activation remains NOT_OBSERVED.
-Job4.5 science42/42 remains inherited, provenance UNVERIFIED, replay0. Models,
-Job5-8, production and sealed2026 remain unchanged.
+The preceding GOV-DISPATCH-LEAN-20261021 closed normally with CI attempt2 SUCCESS, matching COMPLETE ACK and retired transport. Its records remain unchanged.
+Current bounded work aligns the runtime mapping/parser/projection and tests. L6 remains sealed; no model API/probe, credentials, research, 2026 or other-project change.
 
 ## Next Gate
 
-GOVLEAN1021: read exact-main CI and matching terminal dispatch ACK/retirement.
-Once those records establish closure, await the next explicitly authorized
-existing READY; do not rerun this completed task. No next research, governance
-migration or release is authorized by this task.
+TERRA1105: finish independent source review, selected governance checks and normal exact-main CI/ACK/retirement for this task only.

@@ -10,10 +10,10 @@ MAPPING='CENTRAL/AI_RUNTIME_LEVELS.json'
 
 def load_mapping(root=ROOT):
     data=json.loads((Path(root)/MAPPING).read_text(encoding='utf8'))
-    if data.get('owner')!=MAPPING or list(data.get('levels',{}))!=[f'LEVEL_{n}' for n in range(1,6)]:
+    if data.get('owner')!=MAPPING or list(data.get('levels',{}))!=[f'LEVEL_{n}' for n in range(1,7)]:
         raise ValueError('invalid stable runtime levels')
     profiles=[]
-    for row in data['levels'].values():
+    for row in list(data['levels'].values())[:5]:
         if row.get('automatic') is not True or not all(row.get(k) for k in ('profile','model','reasoning','display')):
             raise ValueError('invalid automatic runtime mapping')
         profiles.append(row['profile'])
@@ -21,6 +21,15 @@ def load_mapping(root=ROOT):
         raise ValueError('invalid automatic/manual boundary')
     if any(row.get('automatic') is not False for row in data['manual'].values()):
         raise ValueError('manual profile cannot become automatic by alias')
+    sealed=data['levels']['LEVEL_6']; manual=data['manual']['ASTRA_XHIGH']
+    if (sealed.get('profile')!='ASTRA_XHIGH' or sealed.get('automatic') is not False
+            or sealed.get('sealed') is not True or manual.get('sealed') is not True
+            or not sealed.get('display') or any(not sealed.get(k) or sealed[k]!=manual.get(k)
+                                              for k in ('model','reasoning'))):
+        raise ValueError('LEVEL_6 must retain its sealed manual profile')
+    if any((row['model'],row['reasoning'])==(sealed['model'],sealed['reasoning'])
+           for row in list(data['levels'].values())[:5]):
+        raise ValueError('automatic alias cannot enable the sealed runtime')
     return data
 
 
@@ -42,7 +51,7 @@ def routing_settings(root=ROOT):
     verify(Path(root))
     projection=json.loads((Path(root)/'CENTRAL/SKILL_ROUTING_POLICY.json').read_text(encoding='utf8'))
     mapping=load_mapping(root);contract=projection['workflow_projection']['contract']
-    levels=mapping['levels'];profiles=tuple(r['profile'] for r in levels.values());manual=tuple(mapping['manual'])
+    levels=mapping['levels'];profiles=tuple(r['profile'] for r in levels.values() if r['automatic']);manual=tuple(mapping['manual'])
     details={r['profile']:(r['model'],r['reasoning']) for r in levels.values()}
     details.update({p:(r['model'],r['reasoning']) for p,r in mapping['manual'].items() if p!='PRO'})
     return {'profiles':profiles,'manual':manual,'details':details,'levels':levels,
@@ -52,10 +61,12 @@ def routing_settings(root=ROOT):
 
 
 def manual_runtime_authorized(profile,task_id,work_unit_id,authorization,root=ROOT):
-    return bool(profile in load_mapping(root)['manual'] and task_id and work_unit_id
+    manual=load_mapping(root)['manual']
+    return bool(profile in manual and task_id and work_unit_id
         and isinstance(authorization,dict) and authorization.get('parent_task_id')==task_id
         and authorization.get('work_unit_id')==work_unit_id and authorization.get('profile')==profile
-        and authorization.get('authority')=='EXPLICIT_USER_COMMAND')
+        and authorization.get('authority')=='EXPLICIT_USER_COMMAND'
+        and (not manual[profile].get('sealed') or authorization.get('unseal') is True))
 
 
 def _native_journal(thread_id, home):
@@ -127,6 +138,10 @@ def native_runtime(thread_id,repo,session_home=None):
 
 def check_runtime(level,actual,root=ROOT):
     required=resolve_level(level,root)
+    if required.get('sealed'):
+        return {'status':'MISS_MODEL','reason':'SEALED_RUNTIME_REQUIRES_EXPLICIT_TASK_UNIT_UNSEAL',
+                'recommended_level':level,'recommended_runtime_display':required['display'],
+                'resolved_runtime':required,'actual_runtime':dict(actual),'retry_budget_consumed':0}
     match=actual.get('model')==required['model'] and actual.get('reasoning')==required['reasoning']
     return {'status':'PASS' if match else 'MISS_MODEL','recommended_level':level,
             'recommended_runtime_display':required['display'],'resolved_runtime':required,

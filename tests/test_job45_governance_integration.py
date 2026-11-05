@@ -151,11 +151,11 @@ class Job45GovernanceInteractionTests(unittest.TestCase):
             plan = compile_rows(rows)
         except ep.PlanError as error:
             self.fail('Capability facts must retain selected Skills and semantic-risk escalation: ' + str(error))
-        self.assertEqual(['LUNA_LOW', 'LUNA_MEDIUM', 'SOL_HIGH', 'SOL_XHIGH'],
+        self.assertEqual(['LUNA_MEDIUM', 'TERRA_MEDIUM', 'SOL_HIGH', 'SOL_XHIGH'],
                          [plan['units_by_id'][r['unit_id']]['runtime']['effective_profile'] for r in rows])
         self.assertEqual(ep._unit_skills(rows[1], ep._policy(ROOT)), plan['units_by_id']['REPLAY']['skills'])
         forged = copy.deepcopy(plan)
-        forged['units_by_id']['PIT']['runtime']['effective_profile'] = 'LUNA_MEDIUM'
+        forged['units_by_id']['PIT']['runtime']['effective_profile'] = 'TERRA_MEDIUM'
         ep._seal(forged)
         with self.assertRaises(ep.PlanError):
             ep.verify_derived_plan(ROOT, forged)
@@ -163,13 +163,13 @@ class Job45GovernanceInteractionTests(unittest.TestCase):
     def test_override_or_available_host_cannot_lower_the_semantic_floor(self):
         risk = router.WorkUnit('PIT', 'FIXTURE', 'Exact PIT semantic certification', 'pit_semantics')
         preference = router.route_work_unit(risk, continuing_owner_handle='writer',
-            planner_deterministic_floor=True, user_runtime_override='LUNA_MEDIUM')
+            planner_deterministic_floor=True, user_runtime_override='TERRA_MEDIUM')
         self.assertFalse(preference['semantic_floor_satisfied'])
         self.assertFalse(preference['effective_model_and_reasoning']['verified'])
-        for kwargs in ({'user_runtime_override': 'LUNA_MEDIUM', 'verified_runtime': {
+        for kwargs in ({'user_runtime_override': 'TERRA_MEDIUM', 'verified_runtime': {
                            'source': 'HOST_RUNTIME_PROBE', 'available': True,
                            'model': 'gpt-6-luna', 'reasoning': 'medium'}},
-                       {'available_profiles': ['LUNA_LOW', 'LUNA_MEDIUM']}):
+                       {'available_profiles': ['LUNA_MEDIUM', 'TERRA_MEDIUM']}):
             with self.subTest(kwargs=kwargs), self.assertRaisesRegex(ValueError, 'floor|capab'):
                 router.route_work_unit(risk, continuing_owner_handle='writer',
                     planner_deterministic_floor=True, **kwargs)
@@ -288,6 +288,14 @@ class FrozenBlockedArchiveRecoveryTests(unittest.TestCase):
         old_unit = unit('UNFINISHED', mutation=self.future)
         old = ep.compile_plan(ROOT, old_md, intent(),
             {'reads': [], 'validations': [], 'mutations': [self.future], 'artifacts': []}, units=[old_unit])
+        lock_state = ('status: READY\ntask_id: PAUSED-FIXTURE\n'
+            'running_input_blob: '+old_md['input_blob']+'\nrunning_main_base: '+seed+'\n'
+            'executor_thread_id: '+old_md['executor_thread_id']+'\n')
+        self.save('CENTRAL/CODEX_JOB_STATE.md', lock_state.encode())
+        self.git('add', '.'); self.git('commit', '-m', 'fixture ready')
+        self.save('CENTRAL/CODEX_JOB_STATE.md', lock_state.replace('status: READY', 'status: RUNNING').encode())
+        self.git('add', '.'); self.git('commit', '-m', 'fixture original lock')
+        original_lock = self.git('rev-parse', 'HEAD')
         path = 'TEMPORARY/PAUSED-FIXTURE/execution-plan.json'
         self.save(path, json.dumps(old).encode())
         blob = self.git('hash-object', path)
@@ -300,15 +308,17 @@ class FrozenBlockedArchiveRecoveryTests(unittest.TestCase):
         pub = self.git('rev-parse', 'HEAD')
         self.archive = {'task_id': old_md['task_id'], 'status': 'BLOCKED',
             'authorized_input_blob': old_md['input_blob'], 'base_commit': seed,
-            'original_lock_commit': seed, 'executor_thread_id': old_md['executor_thread_id'],
+            'original_lock_commit': original_lock, 'executor_thread_id': old_md['executor_thread_id'],
             'unfinished_plan_units': ['UNFINISHED'], 'job45_complete': False, 'execution_plan': old,
             'execution_plan_role': {'role': 'TERMINAL_CANONICAL_LEDGER', 'active_authority': True,
                                     'source_blob': blob, 'publication_commit': pub}}
+        self.archive['final_execution_plan_publication'] = {
+            'commit':pub, 'blob':blob, 'version':old['version'], 'sha256':old['plan_sha256']}
         self.archive['historical_control_record'] = {'git_source_bindings': [{
             'commit': pub, 'path': 'CENTRAL/CODEX_INPUT.md', 'git_blob': old_md['input_blob'],
             'hash_mode': 'UTF8_LF', 'sha256': hashlib.sha256(b'paused fixture intent\n').hexdigest()}]}
         self.pointer = {'task_id': old_md['task_id'], 'status': 'BLOCKED', 'current_task': {
-            **old_md, 'status': 'BLOCKED', 'dispatch_lock_commit': seed,
+            **old_md, 'status': 'BLOCKED', 'dispatch_lock_commit': original_lock,
             'execution_plan_path': path, 'execution_plan_blob': blob,
             'execution_plan_dispatch_commit': pub, 'execution_plan_version': str(old['version']),
             'execution_plan_sha256': old['plan_sha256']}}
@@ -358,7 +368,7 @@ class FrozenBlockedArchiveRecoveryTests(unittest.TestCase):
 
     def test_missing_terminal_certificate_and_changed_plan_fail_closed(self):
         original = copy.deepcopy(self.archive)
-        for mutate in (lambda: self.pointer.update(status='RUNNING'),
+        for mutate in (lambda: self.archive.pop('final_execution_plan_publication'),
                        lambda: self.archive.update(unfinished_plan_units=[]),
                        lambda: self.archive['execution_plan_role'].update(source_blob='a'*40)):
             self.archive = copy.deepcopy(original)

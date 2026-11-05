@@ -120,7 +120,7 @@ def orchestration_conformance(root: Path):
     def facts(handle,domain):
         return dict(mode='CHILD',lineage=task,domain=domain,
                     handles=[dict(handle=handle,lineage=task,domain=domain,available=True,
-                                  trustworthy=True,profile='LUNA_LOW')],
+                                  trustworthy=True,profile='LUNA_MEDIUM')],
                     new_agent_reason='prior_unavailable',baton_pointer='RESULTS/exact-fixture-baton.json',shared_state=[])
     def unavailable(_): raise JevUnavailable('CONFORMANCE_HAS_NO_EXTERNAL_ADVISER')
     rows=[row('A'),row('B'),row('C',['A'])]
@@ -138,7 +138,7 @@ def orchestration_conformance(root: Path):
         raise ValueError('conformance guard did not reject '+label)
     rejects(lambda:ep.verify_routed_activation(p['units_by_id']['A']['runtime'],
               {'thread_id':'wrong-child'},'fixture-root'),'wrong selected activation')
-    ledger=ep.ExecutionLedger(p);ledger.record_unit('A',{'result':1},runtime_profile='LUNA_LOW')
+    ledger=ep.ExecutionLedger(p);ledger.record_unit('A',{'result':1},runtime_profile='LUNA_MEDIUM')
     before=dict(p['binding']);p['ledger']['retry_binding']={'store':'original-lock-store'}
     ledger.replan('A','OUTPUT_EQUIVALENT',reason='identical fixture output',outputs={'result':1})
     if p['binding']!=before or p['ledger']['retry_binding']!={'store':'original-lock-store'}:

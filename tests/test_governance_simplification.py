@@ -72,8 +72,8 @@ class GovernanceSimplificationTests(unittest.TestCase):
         row = unit('M')
         row.update(task_type='documentation', actions=[])
         routed = planner._route_unit(ROOT, {**metadata(), 'configured_profile': 'SOL_XHIGH'}, row, cache={})
-        self.assertEqual('LUNA_LOW', routed['effective_profile'])
-        self.assertEqual('LUNA_LOW', routed['minimum_model_floor'])
+        self.assertEqual('LUNA_MEDIUM', routed['effective_profile'])
+        self.assertEqual('LUNA_MEDIUM', routed['minimum_model_floor'])
 
     def test_thin_terminal_cli_resolves_only_verified_current_transport(self):
         pointer=json.loads((ROOT/'CENTRAL/ACTIVE_JOB_CONTRACT.json').read_text(encoding='utf8'))

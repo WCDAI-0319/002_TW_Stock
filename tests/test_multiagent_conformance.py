@@ -26,7 +26,7 @@ def row(name, *, writes=(), reads=(), deps=()):
 def facts(handle='metadata-child', *, domain='repository_cleanup', **changes):
     result=dict(mode='CHILD', lineage='CONFORMANCE-FIXTURE', domain=domain,
                 handles=[dict(handle=handle,lineage='CONFORMANCE-FIXTURE',domain=domain,
-                              available=True,trustworthy=True,profile='LUNA_LOW')],
+                              available=True,trustworthy=True,profile='LUNA_MEDIUM')],
                 new_agent_reason='prior_unavailable',baton_pointer='RESULTS/exact-baton.json',shared_state=[])
     result.update(changes)
     return result
@@ -53,7 +53,7 @@ def compile_rows(rows, routing):
 class MultiAgentConformanceTests(unittest.TestCase):
     def test_serialized_transition_rejects_runtime_neutral_done_fact_or_subject(self):
         p=compile_rows([row('A')],{'A':facts()})
-        ep.ExecutionLedger(p).record_unit('A',{'result':1},runtime_profile='LUNA_LOW')
+        ep.ExecutionLedger(p).record_unit('A',{'result':1},runtime_profile='LUNA_MEDIUM')
         before=json.loads(json.dumps(p))
         for change in (False,True):
             bad=copy.deepcopy(before)
@@ -80,7 +80,7 @@ class MultiAgentConformanceTests(unittest.TestCase):
     def test_completed_routing_snapshot_does_not_join_pending_inventory(self):
         p=compile_rows([row('A'),row('B')],{'A':facts('old-child'),'B':facts('old-child')})
         ledger=ep.ExecutionLedger(p)
-        ledger.record_unit('A',{'result':1},runtime_profile='LUNA_LOW')
+        ledger.record_unit('A',{'result':1},runtime_profile='LUNA_MEDIUM')
         before=copy.deepcopy(p)
         ledger.refresh_routing({'B':facts('new-child')},reason='Fresh pending host inventory')
         self.assertEqual(before['routing_facts']['A'],p['routing_facts']['A'])
@@ -127,7 +127,7 @@ class MultiAgentConformanceTests(unittest.TestCase):
             def header(depth=1):
                 journal.write_text(json.dumps({'payload':{'parent_thread_id':'root-native','source':{
                     'subagent':{'thread_spawn':{'parent_thread_id':'root-native','depth':depth,'agent_path':'/root/fixture'}}}}})+'\n',encoding='utf8')
-            def record(thread='host-child', *, bound=True, depth=1, profile='LUNA_LOW'):
+            def record(thread='host-child', *, bound=True, depth=1, profile='LUNA_MEDIUM'):
                 header(depth)
                 f=facts(handles=[])
                 if bound:f['activated_thread_id']='host-child'
@@ -135,7 +135,7 @@ class MultiAgentConformanceTests(unittest.TestCase):
                 model,effort=ep.runtime_levels.routing_settings(ROOT)['details'][profile]
                 native=dict(thread_id=thread,journal=str(journal),model=model,reasoning=effort)
                 with patch.object(ep.runtime_levels,'native_runtime',return_value=native):
-                    ep.ExecutionLedger(p,root=ROOT).record_unit('M',{'result':1},runtime_profile='LUNA_LOW',native_thread_id=thread)
+                    ep.ExecutionLedger(p,root=ROOT).record_unit('M',{'result':1},runtime_profile='LUNA_MEDIUM',native_thread_id=thread)
                 return p['ledger']['units']['M']['native_runtime']
             native=record()
             self.assertEqual('host-child',native['thread_id'])
@@ -150,7 +150,7 @@ class MultiAgentConformanceTests(unittest.TestCase):
         self.assertTrue(routed['reused_agent_or_thread'])
         self.assertEqual('metadata-child',routed['reuse_handle_or_baton_pointer'])
         self.assertFalse(routed['continuing_owner'])
-        self.assertEqual('LUNA_LOW',routed['effective_profile'])
+        self.assertEqual('LUNA_MEDIUM',routed['effective_profile'])
         self.assertEqual([['M']],plan['execution_waves'])
         self.assertEqual('PASS',ep.verify_derived_plan(ROOT,plan)['status'])
 
@@ -207,7 +207,7 @@ class MultiAgentConformanceTests(unittest.TestCase):
     def test_pending_routing_amendment_preserves_done_scope_and_retry(self):
         p=compile_rows([row('A'),row('B')],{})
         ledger=ep.ExecutionLedger(p)
-        ledger.record_unit('A',{'result':1},runtime_profile='LUNA_LOW')
+        ledger.record_unit('A',{'result':1},runtime_profile='LUNA_MEDIUM')
         saved=copy.deepcopy(p['units_by_id']['A']);receipt=copy.deepcopy(p['ledger']['units']['A'])
         p['ledger']['retry_binding']={'store':'same-original-counter'}
         before=copy.deepcopy(p)

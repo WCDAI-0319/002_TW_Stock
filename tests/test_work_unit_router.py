@@ -31,8 +31,8 @@ class WorkUnitRouterTests(unittest.TestCase):
         self.assertEqual(TASK_FLOORS, policy["task_floors"])
 
     def test_mechanical_and_fixed_replay_floor(self):
-        self.assertEqual("LUNA_LOW", minimum_floor(unit(task_type="mechanical"))[0])
-        self.assertEqual("LUNA_MEDIUM", minimum_floor(unit(task_type="fixed_replay"))[0])
+        self.assertEqual("LUNA_MEDIUM", minimum_floor(unit(task_type="mechanical"))[0])
+        self.assertEqual("TERRA_MEDIUM", minimum_floor(unit(task_type="fixed_replay"))[0])
 
     def test_semantic_and_architecture_escalation(self):
         self.assertEqual("SOL_XHIGH", minimum_floor(unit(semantic_ambiguity=True))[0])
@@ -50,18 +50,18 @@ class WorkUnitRouterTests(unittest.TestCase):
         self.assertFalse(routed["effective_model_and_reasoning"]["verified"])
 
     def test_jev_below_floor_is_rejected_and_legal_choice_applies(self):
-        bad = lambda _: {"result": {"choice": "LUNA_MEDIUM"}, "confidence": 0.9}
+        bad = lambda _: {"result": {"choice": "TERRA_MEDIUM"}, "confidence": 0.9}
         good = lambda _: {"result": {"choice": "SOL_XHIGH"}, "confidence": 0.7}
         common = dict(new_agent_reason="independent_domain", baton_pointer="baton.json")
         self.assertEqual("SOL_HIGH", route_work_unit(unit(), adviser=bad, **common)["requested_profile"])
         self.assertEqual("SOL_XHIGH", route_work_unit(unit(), adviser=good, **common)["requested_profile"])
 
     def test_user_override_precedes_jev_and_records_floor_exception(self):
-        advice = lambda _: {"result": {"choice": "ASTRA_HIGH"}, "confidence": 0.8}
+        advice = lambda _: {"result": {"choice": "SOL_MAX"}, "confidence": 0.8}
         routed = route_work_unit(unit(task_type="architecture"), adviser=advice,
-                                 user_runtime_override="LUNA_MEDIUM",
+                                 user_runtime_override="TERRA_MEDIUM",
                                  new_agent_reason="independent_review", baton_pointer="baton.json")
-        self.assertEqual("LUNA_MEDIUM", routed["requested_profile"])
+        self.assertEqual("TERRA_MEDIUM", routed["requested_profile"])
         self.assertTrue(routed["downgrade_allowed"])
         self.assertEqual("USER_RUNTIME_OVERRIDE", routed["deterministic_override"])
 
@@ -75,7 +75,7 @@ class WorkUnitRouterTests(unittest.TestCase):
                     unit(), adviser=unavailable, continuing_owner_handle="/root",
                     user_runtime_override=profile,
                     user_runtime_authorization={"parent_task_id": TASK, "work_unit_id": "W1A", "profile": profile,
-                                                "authority": "EXPLICIT_USER_COMMAND"},
+                                                "authority": "EXPLICIT_USER_COMMAND", "unseal": profile == 'ASTRA_XHIGH'},
                 )
                 self.assertEqual(profile, routed["requested_profile"])
 

@@ -96,5 +96,66 @@ class NativeRuntimeIndexTests(unittest.TestCase):
             native_runtime(self.thread, self.repo, self.home)
 
 
+class TerraLevelContractTests(unittest.TestCase):
+    """Current configuration only; synthetic values never invoke a model."""
+    root = Path(__file__).resolve().parents[1]
+
+    def test_six_levels_match_authorized_current_contract(self):
+        from tools.runtime_levels import load_mapping
+        mapping = load_mapping(self.root)
+        expected = [('gpt-6-luna', 'medium'), ('gpt-6.1-terra', 'medium'),
+                    ('gpt-6.1-sol', 'high'), ('gpt-6.1-sol', 'xhigh'),
+                    ('gpt-6.1-sol', 'max'), ('gpt-6-astra', 'xhigh')]
+        self.assertEqual(['LEVEL_'+str(n) for n in range(1, 7)], list(mapping['levels']))
+        self.assertEqual(expected, [(v['model'], v['reasoning']) for v in mapping['levels'].values()])
+
+    def test_only_first_five_profiles_are_automatic(self):
+        from tools.runtime_levels import routing_settings
+        settings = routing_settings(self.root)
+        self.assertEqual(('LUNA_MEDIUM', 'TERRA_MEDIUM', 'SOL_HIGH', 'SOL_XHIGH', 'SOL_MAX'), settings['profiles'])
+        self.assertIn('LEVEL_6', settings['levels'])
+        self.assertTrue(settings['levels']['LEVEL_6']['sealed'])
+        self.assertNotIn('ASTRA_XHIGH', settings['profiles'])
+
+    def test_sealed_profile_needs_explicit_unseal_for_exact_task_unit(self):
+        from tools.runtime_levels import manual_runtime_authorized
+        approval = {'parent_task_id':'T', 'work_unit_id':'U', 'profile':'ASTRA_XHIGH',
+                    'authority':'EXPLICIT_USER_COMMAND'}
+        self.assertFalse(manual_runtime_authorized('ASTRA_XHIGH', 'T', 'U', approval, self.root))
+        approval['unseal'] = True
+        self.assertTrue(manual_runtime_authorized('ASTRA_XHIGH', 'T', 'U', approval, self.root))
+        self.assertFalse(manual_runtime_authorized('ASTRA_XHIGH', 'FOREIGN', 'U', approval, self.root))
+        self.assertFalse(manual_runtime_authorized('ASTRA_XHIGH', 'T', 'FOREIGN', approval, self.root))
+
+    def test_native_match_alone_cannot_enable_sealed_level(self):
+        from tools.runtime_levels import check_runtime
+        try:
+            result = check_runtime('LEVEL_6', {'model':'gpt-6-astra', 'reasoning':'xhigh'}, self.root)
+        except ValueError:
+            self.fail('LEVEL_6 must be parsed as a sealed level, not omitted')
+        self.assertEqual('MISS_MODEL', result['status'])
+        self.assertIn('SEALED', result['reason'])
+
+    def test_mapping_rejects_automatic_or_unsealed_level_six(self):
+        from tools.runtime_levels import load_mapping
+        original = json.loads((self.root/'CENTRAL/AI_RUNTIME_LEVELS.json').read_text(encoding='utf8'))
+        self.assertIn('LEVEL_6', original['levels'])
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name); (root/'CENTRAL').mkdir()
+            for delta in ({'automatic':True}, {'sealed':False}):
+                data = json.loads(json.dumps(original)); data['levels']['LEVEL_6'].update(delta)
+                (root/'CENTRAL/AI_RUNTIME_LEVELS.json').write_text(json.dumps(data), encoding='utf8')
+                with self.assertRaises(ValueError): load_mapping(root)
+
+    def test_automatic_alias_cannot_enable_sealed_model(self):
+        from tools.runtime_levels import load_mapping
+        data = json.loads((self.root/'CENTRAL/AI_RUNTIME_LEVELS.json').read_text(encoding='utf8'))
+        data['levels']['LEVEL_5'].update(model='gpt-6-astra', reasoning='xhigh')
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name); (root/'CENTRAL').mkdir()
+            (root/'CENTRAL/AI_RUNTIME_LEVELS.json').write_text(json.dumps(data), encoding='utf8')
+            with self.assertRaisesRegex(ValueError, 'alias'): load_mapping(root)
+
+
 if __name__ == '__main__':
     unittest.main()
