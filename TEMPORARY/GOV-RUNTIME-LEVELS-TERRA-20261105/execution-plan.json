@@ -83,7 +83,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 4,
+  "version": 5,
   "amendments": [
     {
       "version": 2,
@@ -121,6 +121,18 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "IMPLEMENT"
+    },
+    {
+      "version": 5,
+      "parent_plan_sha256": "f10c510e8e3581ed81ec0eefed437561048bc3e49549a1f30ffae7347c2a46ec",
+      "kind": "CHECKER_OR_POLICY_INVALIDATION",
+      "reason": "Refresh exact changed work-unit-router test source hash after sealed identity repair; preserve unaffected definitions and original task binding.",
+      "invalidated": [],
+      "invalidated_checks": [
+        "SKILLS/rule_audit/SKILL.md:governance_full_regressions"
+      ],
+      "added": [],
+      "subject_unit_id": null
     }
   ],
   "units": [
@@ -2079,7 +2091,7 @@
         "tests.test_job2_autonomy_contract",
         "tests.test_governance_simplification"
       ],
-      "fingerprint": "99b5fb951195153882330889c9ceb0e78e986a295ae229a1fcb2078656307df4",
+      "fingerprint": "b2a288ba2ba81878559fc2f8937fac50729093326a31ec784d2aaa6c4416a5f9",
       "unknown_inputs_fresh_required": false
     }
   ],
@@ -2199,18 +2211,18 @@
         "state": "DONE",
         "outputs": {
           "evidence": {
-            "source_checkpoint": "b14f24493b9ff2e278193b2e60bd5cbecaa60b4f",
+            "source_checkpoint": "bde1c2a77b11ce6ac158b30ccb4a900a59fa2b05",
             "source_git_blobs": {
               "CENTRAL/AI_RUNTIME_LEVELS.json": "346e4b6071975975ead95568cc359720f2a6ffab",
               "CENTRAL/SKILL_ROUTING_POLICY.json": "6c0eba6742b6e17ca598e860e4fd8d19645e62d9",
               "CENTRAL/WORKSPACE_POLICY.md": "85b978bd9b01f792900a87bcf693e114cf8312db",
-              "tools/runtime_levels.py": "d5486d3c4478ad7657d7b9d002caa9305cab8320",
+              "tools/runtime_levels.py": "36c4a4e260089c6f1c99a6197800c68ea5eb92de",
               "tools/workflow_policy_projection.py": "ebbaf841e905ec763b01b55b4e730e7529092c17",
-              "tools/work_unit_router.py": "afc8ec05a2f6040b127cbc2d3d94bcbc3487ac64",
+              "tools/work_unit_router.py": "4934210605360d14f236940938d719a61ed00d1a",
               "tools/gov_ai_routing_audit.py": "925d365a2c6fafcf60e9c2f89614a0f41c83307d",
               "tools/governance_contract_audit.py": "5fc0d967586bf35593b882c748432350c3bb40ff",
-              "tests/test_runtime_levels.py": "5bcfecf0dbd405622262b95391a9e71334813e7a",
-              "tests/test_work_unit_router.py": "eca6481d03b5604fd61b89ba420795cb3bdd3acc",
+              "tests/test_runtime_levels.py": "d8822cb633d5653cafd7aea478b613b0ef0209a6",
+              "tests/test_work_unit_router.py": "569ffd872fec30a6e8cf4daa8f4524559a1bb093",
               "tests/test_workflow_policy_projection.py": "ce92f3871ee299524c37e091e52b5f1c01e7043c",
               "tests/test_execution_planner.py": "656b49c22901cd596a6585881ac2abda2218c654",
               "tests/test_bounded_retry_routing.py": "286bdffa3b1ca8abd58ab484a3691459a2767d84",
@@ -2303,9 +2315,9 @@
             },
             "terminal_report_dependency_snapshot": {
               "path": "RESULTS/GOV-RUNTIME-LEVELS-TERRA-20261105.md",
-              "sha256": "0e408697342eb76d8cd9041c31a04370be8c7f77c80a7a2c2cabc02f9b4a9cc5",
+              "sha256": "63ff72211e58ea35ea3bd14cdadfca912c29ab9ef683a8e29928cae974023a1e",
               "hash_mode": "UTF8_LF",
-              "text": "# GOV-RUNTIME-LEVELS-TERRA-20261105\n\nTask: GOV-RUNTIME-LEVELS-TERRA-20261105\nStatus: COMPLETE\nterminal_status_sync_token: TERRA1105\njev_checkpoint_manifest: RESULTS/GOV-RUNTIME-LEVELS-TERRA-20261105.json\n\nSource checkpoint: b14f24493b9ff2e278193b2e60bd5cbecaa60b4f. This is the source/package report. Formal task closure requires exact pushed-main governance CI, matching COMPLETE ACK and transport retirement; their durable external records own those results.\n\n| Level | Current mapping | Invocation rule |\n|---|---|---|\n| L1 | Luna medium | Automatic |\n| L2 | Terra medium | Automatic |\n| L3 | Sol high | Automatic |\n| L4 | Sol xhigh | Automatic |\n| L5 | Sol max | Automatic |\n| L6 | Astra xhigh | Sealed, nonautomatic; exact task/unit explicit unseal approval required |\n\nAI_RUNTIME_LEVELS owns the mapping. The parser validates six levels, the projection and router expose only five automatic profiles, and native-model equality cannot enable L6. Automatic profile aliases that point to the sealed model are rejected. Legacy nonautomatic records retain their existing explicit authorization boundaries; this task invokes none of them.\n\nThe current writer is the original native Sol/XHigh thread. Terra availability and L6 activation were not probed or asserted. Tests use synthetic metadata. No paid model calls, credentials/permissions, 003_AI_Stock or OpenClaw P2 operations occurred.\n\nAffected verification: 170 tests ran successfully (2 skips) in 198.38 seconds. The selected final governance check results and exact fingerprints are recorded once in the machine manifest. An initial affected run exposed an obsolete L6-absent expectation and a synthetic archive fixture lacking the certificate/READY/original-lock facts already required by the unchanged validator. Only that temporary test fixture was corrected; no historical task record or production validator was weakened. An incorrect focused testcase selector was corrected before the final passing run.\n\nPrevious task GOV-DISPATCH-LEAN-20261021 closed normally on main 19bda18984a89c0d16be5480037327a97960fb40: workflow 39562123957 attempt2 SUCCESS; ACK 50a56c4a790f821207b06a3da93ca50aac6e8804; transport retirement 2c6c8854ea14d0f1a0aa796a446c44d222b4f79a. Attempt1 and the unused historical waiver remain historical evidence. Frozen task records were not rewritten.\n\nJob4.5 accepted science42/42 and UNVERIFIED historical provenance remain inherited, not reexecuted or newly certified. Research/model baseline/PIT/raw data, Job5-8, Freeze/production and sealed2026 remain unchanged. Token/billing savings are UNKNOWN.\n\n## Next Gate\n\nTERRA1105: verify this commit's actual normal CI/ACK/retirement records; once complete, await separately authorized work. No L6 activation, paid probe or other-project work is authorized.\n"
+              "text": "# GOV-RUNTIME-LEVELS-TERRA-20261105\n\nTask: GOV-RUNTIME-LEVELS-TERRA-20261105\nStatus: COMPLETE\nterminal_status_sync_token: TERRA1105\njev_checkpoint_manifest: RESULTS/GOV-RUNTIME-LEVELS-TERRA-20261105.json\n\nSource checkpoint: bde1c2a77b11ce6ac158b30ccb4a900a59fa2b05. This is the source/package report. Formal task closure requires exact pushed-main governance CI, matching COMPLETE ACK and transport retirement; their durable external records own those results.\n\n| Level | Current mapping | Invocation rule |\n|---|---|---|\n| L1 | Luna medium | Automatic |\n| L2 | Terra medium | Automatic |\n| L3 | Sol high | Automatic |\n| L4 | Sol xhigh | Automatic |\n| L5 | Sol max | Automatic |\n| L6 | Astra xhigh | Sealed, nonautomatic; exact task/unit explicit unseal approval required |\n\nAI_RUNTIME_LEVELS owns the mapping. The parser validates six levels, the projection and router expose only five automatic profiles, and native-model equality cannot enable L6. Automatic and noncanonical manual aliases that point to the sealed model are rejected. Host-supplied PRO identity cannot bypass canonical L6 unseal approval. Legacy nonautomatic records retain their existing explicit authorization boundaries; this task invokes none of them.\n\nThe current writer is the original native Sol/XHigh thread. Terra availability and L6 activation were not probed or asserted. Tests use synthetic metadata. No paid model calls, credentials/permissions, 003_AI_Stock or OpenClaw P2 operations occurred.\n\nAffected verification: 170 tests ran successfully (2 skips) in 198.38 seconds. Independent review found one sealed-identity alias gap; the original writer repaired it and 55 affected tests then passed in 4.28 seconds. These runs overlap and are not summed. The selected final governance check results and exact fingerprints are recorded once in the machine manifest. An initial affected run exposed an obsolete L6-absent expectation and a synthetic archive fixture lacking the certificate/READY/original-lock facts already required by the unchanged validator. Only that temporary test fixture was corrected; no historical task record or production validator was weakened. An incorrect focused testcase selector was corrected before the final passing run.\n\nPrevious task GOV-DISPATCH-LEAN-20261021 closed normally on main 19bda18984a89c0d16be5480037327a97960fb40: workflow 39562123957 attempt2 SUCCESS; ACK 50a56c4a790f821207b06a3da93ca50aac6e8804; transport retirement 2c6c8854ea14d0f1a0aa796a446c44d222b4f79a. Attempt1 and the unused historical waiver remain historical evidence. Frozen task records were not rewritten.\n\nJob4.5 accepted science42/42 and UNVERIFIED historical provenance remain inherited, not reexecuted or newly certified. Research/model baseline/PIT/raw data, Job5-8, Freeze/production and sealed2026 remain unchanged. Token/billing savings are UNKNOWN.\n\n## Next Gate\n\nTERRA1105: verify this commit's actual normal CI/ACK/retirement records; once complete, await separately authorized work. No L6 activation, paid probe or other-project work is authorized.\n"
             },
             "earlier_attempts": [
               {
@@ -2321,10 +2333,40 @@
                 "error": "incorrect focused testcase selector"
               }
             ],
-            "no_model_probe": true
+            "no_model_probe": true,
+            "prior_checkpoint": "b14f24493b9ff2e278193b2e60bd5cbecaa60b4f",
+            "sealed_identity_repair": {
+              "finding": "SEALED-IDENTITY-ALIAS-01",
+              "tests": {
+                "argv": [
+                  "python",
+                  "-B",
+                  "-m",
+                  "unittest",
+                  "tests.test_runtime_levels",
+                  "tests.test_work_unit_router",
+                  "tests.test_gov_ai_routing_dot"
+                ],
+                "exit_code": 0,
+                "seconds": 4.28,
+                "output_sha256": "f0b7b294e60cdd3ce407fc9379b1163c509d476f38c530acee27ea7a24a0fe23",
+                "source_hashes": {
+                  "tools/runtime_levels.py": "bf471654ff211b5073ebb1af12cea47e760c9b005bf873ed1be8ade952a91b37",
+                  "tools/work_unit_router.py": "2aaf4fc5bee3994b6bb5467ab1cf39c25ba5553244201745b3571adb15d257c4",
+                  "tests/test_runtime_levels.py": "13e771933f2b742688aa4c6a187362e34db25a46a0e379017962150298a0ad48",
+                  "tests/test_work_unit_router.py": "1581aaf584bb753c696192abe67a65faea5195c33a85a1080c1a6dea234717c0"
+                },
+                "summary": ".......................................................\n----------------------------------------------------------------------\nRan 55 tests in 3.900s\n\nOK\n"
+              },
+              "red": "2 tests exposed 3 missing alias rejections before repair",
+              "repairs": [
+                "Reject noncanonical manual alias mapping to sealed model/effort",
+                "Require exact canonical sealed-profile unseal approval after host identity resolution; PRO approval cannot substitute"
+              ]
+            }
           }
         },
-        "output_fingerprint": "ae16806cf37e1d53b6c25871fc39ec948260239ea516a27aef578929b8948a67",
+        "output_fingerprint": "d666da6bea5c3794024f64ddcb49608afc518400c04020d7a4c68a481e5d7883",
         "consumed_inputs": {
           "diagnosis": "39ff7020ce39660f85e23c710eb55ec0c7894668055f2274689c36d88d628b89"
         },
@@ -2349,18 +2391,18 @@
           "tests/test_multiagent_conformance.py"
         ],
         "skill": null,
-        "plan_version": 2,
+        "plan_version": 4,
         "material_effects": {
           "CENTRAL/AI_RUNTIME_LEVELS.json": "40f9043c3a01e10e1356a6295af86ae9ca74819f34ec03d1298b3245a02db9ea",
           "CENTRAL/SKILL_ROUTING_POLICY.json": "3898ed427290867c863554604aa804239e53033f7cca386a6867def22a6e58d5",
           "CENTRAL/WORKSPACE_POLICY.md": "084d253e5fec0afae96f222529557981059bcbe70c965f660af6e8bfc5ea12f0",
-          "tools/runtime_levels.py": "da6416ca977213d2fb5fc2b0850a71760975a9d77fcd2d76f8ba1421b7c4c60a",
+          "tools/runtime_levels.py": "bf471654ff211b5073ebb1af12cea47e760c9b005bf873ed1be8ade952a91b37",
           "tools/workflow_policy_projection.py": "0a5a5ad5d3adf30f50372ff3425d980a7de4342ce816a65c3010aced436512bd",
-          "tools/work_unit_router.py": "6b686002ec66bd2271bfcb58f02d45a52a8b96674e144e69ede81161ed02e397",
+          "tools/work_unit_router.py": "2aaf4fc5bee3994b6bb5467ab1cf39c25ba5553244201745b3571adb15d257c4",
           "tools/gov_ai_routing_audit.py": "93d818d303a7bf10378ec229134417c37088648d09b41ef261940ff2813e5fdc",
           "tools/governance_contract_audit.py": "2c23748d5efabc5ac26b90a3b45d58e7b6c72217d11c94a318e4ca47594e7dca",
-          "tests/test_runtime_levels.py": "ec7c7ae2eab0263088752a619623eb87411b6f5a0559b424542925a6693e7ddb",
-          "tests/test_work_unit_router.py": "7a777494b289fa573ad41b213dfb782903c2393da7e9680828a51367d6d4e615",
+          "tests/test_runtime_levels.py": "13e771933f2b742688aa4c6a187362e34db25a46a0e379017962150298a0ad48",
+          "tests/test_work_unit_router.py": "1581aaf584bb753c696192abe67a65faea5195c33a85a1080c1a6dea234717c0",
           "tests/test_workflow_policy_projection.py": "b7998b2f32c77f035d7cb998bf00f196703a05125d2e3e16493e2d3ae114f5ac",
           "tests/test_execution_planner.py": "e78ffbf4f4d2c920ba3ec110ebe7ccd086e45ceea5c7df6ec3d9628c334dc0ef",
           "tests/test_bounded_retry_routing.py": "c68998c9945bfbd7f2c4ac89bd58c59a248494214dae2bcc2a3cf46e5aea6526",
@@ -2384,7 +2426,7 @@
           },
           "tools/runtime_levels.py": {
             "hash_mode": "UTF8_LF",
-            "sha256": "da6416ca977213d2fb5fc2b0850a71760975a9d77fcd2d76f8ba1421b7c4c60a"
+            "sha256": "bf471654ff211b5073ebb1af12cea47e760c9b005bf873ed1be8ade952a91b37"
           },
           "tools/workflow_policy_projection.py": {
             "hash_mode": "UTF8_LF",
@@ -2392,7 +2434,7 @@
           },
           "tools/work_unit_router.py": {
             "hash_mode": "UTF8_LF",
-            "sha256": "5e06b48dcf225ab87708aa5d9615e2f02e33c8c725ad00f91cf494b50d42c1c3"
+            "sha256": "74f9df0be22aa88252c7a0d225a35360f3678a86ad9e5a8c8d5ea0352c43d123"
           },
           "tools/gov_ai_routing_audit.py": {
             "hash_mode": "UTF8_LF",
@@ -2404,11 +2446,11 @@
           },
           "tests/test_runtime_levels.py": {
             "hash_mode": "UTF8_LF",
-            "sha256": "ec7c7ae2eab0263088752a619623eb87411b6f5a0559b424542925a6693e7ddb"
+            "sha256": "13e771933f2b742688aa4c6a187362e34db25a46a0e379017962150298a0ad48"
           },
           "tests/test_work_unit_router.py": {
             "hash_mode": "UTF8_LF",
-            "sha256": "186e7a883a9495b6405941fd9bf04c593ba8df7b4fb5d7378441dfb141a612a0"
+            "sha256": "822ca8a4e99bc1800c575d36c9bacb558ad40412dd54e1a49b91ac2d170bb41a"
           },
           "tests/test_workflow_policy_projection.py": {
             "hash_mode": "UTF8_LF",
@@ -2450,7 +2492,7 @@
         }
       },
       "REVIEW": {
-        "state": "DONE",
+        "state": "INVALIDATED",
         "outputs": {
           "evidence": {
             "status": "LOCAL_REPAIR",
@@ -2670,6 +2712,14 @@
           "source:file:tests/test_job45_governance_integration.py": "659f2a655fc60939fb4ede5e40979ded9a3fdccc7959cb2f2b2589aacc661e82",
           "source:file:tests/test_multiagent_conformance.py": "4493051a100d642a30bd9a2224b583c367aff37f054cd7273354c6cf6662b182"
         }
+      },
+      {
+        "unit_id": "IMPLEMENT",
+        "plan_version": 4,
+        "output_fingerprint": "d666da6bea5c3794024f64ddcb49608afc518400c04020d7a4c68a481e5d7883",
+        "consumed_inputs": {
+          "diagnosis": "39ff7020ce39660f85e23c710eb55ec0c7894668055f2274689c36d88d628b89"
+        }
       }
     ],
     "reads": {},
@@ -2731,5 +2781,5 @@
       "TERMINAL"
     ]
   ],
-  "plan_sha256": "f10c510e8e3581ed81ec0eefed437561048bc3e49549a1f30ffae7347c2a46ec"
+  "plan_sha256": "6fda9960251247705da769e16bb7e721fb6f9c09f6d01d5201cc8e40cf38df15"
 }
