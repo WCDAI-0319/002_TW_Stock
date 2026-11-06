@@ -748,6 +748,12 @@ Before any checkpoint/push, verify main has no `DATA/Download/` files. A termina
 
 Do not use the inbox as canonical storage and do not archive new consumed transport into `HISTORY/ingress/`. The normal lifecycle is `Download → TEMPORARY if needed → canonical location or delete`; terminal ACK removes consumed inbox content.
 
+### Source Evidence Gates For Research
+
+[DATA/PROJECT_DATA_TRUST_POLICY](../DATA/PROJECT_DATA_TRUST_POLICY.md) is the sole owner of exploratory-proxy, formal-adoption and paper/LIVE evidence-use boundaries. An evidence gap is classified against its actual consumer, period and materiality: it blocks only the invalid experiment or dependent formal result while independent work in the already-authorized Job continues. Do not escalate a proxy or historically reconstructed input into formal PIT evidence, and do not silently weaken a Module's stricter gate, SPEC finalization, 2026 seal, authority or exact-main CI/ACK.
+
+New governance work must not be triggered by routine source triage, isolated failed cases, CI-not-run on nonterminal exploratory work or a need for more background. Reuse previously established findings and task-local evidence before opening another audit or Agent. This is a clarification of existing bounded-work/validation-layer policy, **not** an override of dispatch readiness, the single canonical Writer, task completion or Job transition gates.
+
 ## Research Autonomy
 
 Durable research knowledge is owned by `CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json`. Keep only conclusions that constrain future research, with scope, KNOWN/SUPPORTED/FALSIFIED/OPEN status, exact evidence/hashes, remaining uncertainty, rejected repairs and allowed reopen conditions. New research must inherit applicable conclusions before experimenting. A conclusion change or revival of a rejected path requires a named allowed condition and new contrary or compatibility-reconciliation evidence; preserve the prior measured result. Unknown transferability is not permission to relabel an established scoped finding as unknown. `tools/research_conclusion_regression_audit.py` checks the current registry against the previous revision and typed terminal inheritance/path claims. Research contracts point to `terminal_manifest`; the selected Research Skill owns this audit and its completion receipt. Generic lifecycle/CI enforce that receipt. Human reports must agree with the typed claims; independent semantic review checks prose, which a deterministic schema checker cannot interpret universally.
