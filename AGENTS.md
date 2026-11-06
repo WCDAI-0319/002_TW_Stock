@@ -17,6 +17,8 @@ Use the minimal read order in `README.md`. Keep recovery task-scoped.
 - Do not promote releases, alter global governance, or change authority ownership without explicit user approval unless a formal authority file delegates that decision.
 - Verify relevant evidence before claiming work is complete, migrated, audited, backed up, pushed, or passing.
 
+Research data/proxy scope is owned only by `DATA/PROJECT_DATA_TRUST_POLICY.md`: exploratory candidates may use lawful clearly-labeled proxy evidence; formal adoption/Freeze retains all original PIT, Module, accounting and user gates. A local source gap blocks the dependent claim, not independent authorized experiments. Other projects' market data, models, performance, prices, costs and agent receipts must never be imported; G/I/M is 002-owned research content.
+
 Workflow details are owned by `CENTRAL/WORKSPACE_POLICY.md`.
 
 Agent delegation, reuse, compact-baton fallback, and parallel-dispatch rules are owned solely by `CENTRAL/WORKSPACE_POLICY.md` under **Agent Reuse And Parallel Dispatch**.
