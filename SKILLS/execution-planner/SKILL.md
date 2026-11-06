@@ -83,6 +83,10 @@ identities can own distinct artifacts. Identical bytes alone do not merge distin
 historical observations. Refer to WORKSPACE_POLICY's Single Canonical Artifact
 Rule for reference/replacement semantics. Unknown/failed prior results are not reuse.
 
+### Evidence-scope planning for research units
+
+When a data gap appears, consult [the sole DATA trust authority](../../DATA/PROJECT_DATA_TRUST_POLICY.md) before declaring all research blocked. Attach the gap to its exact Unit/Module/Candidate, decision time, observed source, likely trade/selection impact and needed sensitivity. Continue independent lawful exploratory units with explicit `PIT_PROXY_RESEARCH_ONLY` or `UNVERIFIED` labeling; do not claim formal G, formal net returns or PIT certification from such proxies. On the path to adoption/Freeze, the original forward/historical PIT, validation, broker/accounting, exact-CI and user decision gates remain fully binding. Reuse completed research and Agent handles, and do not create new tasks for repeat source searches absent new evidence.
+
 ## Delta replanning and validation
 
 The original user grant, input and authority base remain immutable. Current plan
