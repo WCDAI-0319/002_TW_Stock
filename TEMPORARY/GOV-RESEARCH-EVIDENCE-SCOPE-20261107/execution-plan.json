@@ -72,7 +72,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 2,
+  "version": 3,
   "amendments": [
     {
       "version": 2,
@@ -86,6 +86,16 @@
         "TERMINAL"
       ],
       "subject_unit_id": null
+    },
+    {
+      "version": 3,
+      "parent_plan_sha256": "48b9a984a21bba94ba94ccebe98beb3cba6dd590acb5e17152c0b73c9e7c8809",
+      "kind": "LOCAL_RETRY",
+      "reason": "Independent findings REVIEW-01 and REVIEW-02 are exact DATA trust prose repairs, preserving all other unit boundaries and selected-check inputs.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "IMPLEMENT"
     }
   ],
   "units": [
@@ -2117,6 +2127,85 @@
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\13\\rollout-2026-10-13T02-33-03-01a12e71-e966-7071-8736-c33ea5c6da38_01a13163-c2f6-7530-a2e5-787824f916a6.jsonl",
           "writer_ownership_certified": false
         }
+      },
+      "REVIEW": {
+        "state": "DONE",
+        "outputs": {
+          "evidence": {
+            "status": "LOCAL_REPAIR",
+            "source_bindings": {
+              "DATA/PROJECT_DATA_TRUST_POLICY.md": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "5e2da9058a5e701e4e02670cc8cb8917dd16d5eba23a2b8f7ba0719221ef2a9c"
+              },
+              "CENTRAL/WORKSPACE_POLICY.md": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "9be1bffc6b6c9ff0f1306d7fc37fe84493e8c17d0f8789ad9dfc460357d01226"
+              },
+              "SKILLS/execution-planner/SKILL.md": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "c6bc87b1a6ca800405709c1f142a827cdfc9c46a65a6925e64641219eb1ad105"
+              },
+              "README.md": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "96128bb1a09f9a4da7190c074dada91767fc322e813915d5cce3986db68004dd"
+              },
+              "RESULTS/GOV-RESEARCH-EVIDENCE-SCOPE-20261107.md": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "39858bd8db3120199894b1fd1b389d4c231fc0d1210df5c292efaeed62ae05ea"
+              }
+            },
+            "unresolved_findings": 2,
+            "findings": [
+              {
+                "id": "REVIEW-01",
+                "path": "DATA/PROJECT_DATA_TRUST_POLICY.md",
+                "line": 64,
+                "finding": "The affected-comparison rule omits a source that exists but has unestablished decision-time availability. The proxy row screens such proxies, but the general rule lists only missing, unauthorized, forward-looking or materially erroneous inputs. It also leaves silent exclusion of an otherwise eligible security or sensor implicit. Both cases are explicit in the pinned work order.",
+                "repair": "Explicitly block a dependent comparison when required availability cannot be established. Preserve NA or UNKNOWN and expressly prohibit zero substitution and silent exclusion from the eligible universe or required inputs."
+              },
+              {
+                "id": "REVIEW-02",
+                "path": "DATA/PROJECT_DATA_TRUST_POLICY.md",
+                "line": 66,
+                "finding": "The blanket statement that research inputs, results and receipts stay within their own project can be read to prohibit the existing, separately governed use of Run One evidence and verified references under WORKSPACE_POLICY lines 713\u2013730. The pinned draft limits the nontransfer rule to 003 and 004.",
+                "repair": "Name 003 and 004 explicitly and retain documented governance lessons as the permitted reuse. Preserve the existing Run One evidence boundary."
+              }
+            ],
+            "summary": "Independently recomputed all five bindings. The report hash is for the proposed baton snapshot, which matches the implementation snapshot. The workflow projection is exact against base 63b5447e44466e5fb1625797b6ae737044018586 and PR #1 head 6c6b749a0c06dd9730db220d759e5f230d489b9b. The four-document split preserves DATA evidence ownership, same-source relabeling restrictions, formal PIT and G, Job2 Freeze, Job4.5 scientific closure, the 2026 seal, and single-Writer and terminal CI/ACK authority. The proposed report keeps external closure separate.",
+            "declined_items": [
+              "AGENTS.md duplication and unrelated cleanup",
+              "Execution, writes, tests, CI, external calls, and terminal closure attestation outside the review unit"
+            ]
+          }
+        },
+        "output_fingerprint": "159200ba7023f21e4e51b757be7841f8d5b80b9cffee9b4ce405ca372bd64a85",
+        "consumed_inputs": {
+          "prior": "aa96109664fba8daba2a9c307d355a15c945e18757eb0066554919a836a0bad7",
+          "prior:file:DATA/PROJECT_DATA_TRUST_POLICY.md": "25e79545a3cbb4b52e5c9edee5881fe6f96aecff06ae7926cb822129573c6e48",
+          "prior:file:CENTRAL/WORKSPACE_POLICY.md": "6f46edb8e4ae09788284912e4e58f6650ec1f36e73b916de2cf2de873893c78e",
+          "prior:file:SKILLS/execution-planner/SKILL.md": "c6bc87b1a6ca800405709c1f142a827cdfc9c46a65a6925e64641219eb1ad105",
+          "prior:file:README.md": "11ff6e965df6cbdb17d53d545145dde9cd1dbefcb5d228f67730072fbd53f268"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [],
+        "skill": null,
+        "plan_version": 2,
+        "material_effects": {},
+        "material_text_identities": {},
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a1b41f-6564-72f2-81d4-bcc4c308d755",
+          "turn_id": "01a1b41f-6690-70f1-ba7f-c40a27d11eb3",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\11\\07\\rollout-2026-11-07T11-48-39-01a1b41f-6564-72f2-81d4-bcc4c308d755.jsonl",
+          "writer_ownership_certified": false,
+          "parent_thread_id": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "agent_path": "/root/evidence_scope_review",
+          "unit_id": "REVIEW",
+          "unit_scope_sha256": "258e8a30891838bd54c5a453ed82b28bfbed91aa13d2644bc4a51dd03e501748"
+        }
       }
     },
     "executions": [
@@ -2132,6 +2221,18 @@
         "output_fingerprint": "aa96109664fba8daba2a9c307d355a15c945e18757eb0066554919a836a0bad7",
         "consumed_inputs": {
           "prior": "467d957547839f5af3504b3e43913dab41c9b0f3cd49fb4c94b59c121aaa7373"
+        }
+      },
+      {
+        "unit_id": "REVIEW",
+        "plan_version": 2,
+        "output_fingerprint": "159200ba7023f21e4e51b757be7841f8d5b80b9cffee9b4ce405ca372bd64a85",
+        "consumed_inputs": {
+          "prior": "aa96109664fba8daba2a9c307d355a15c945e18757eb0066554919a836a0bad7",
+          "prior:file:DATA/PROJECT_DATA_TRUST_POLICY.md": "25e79545a3cbb4b52e5c9edee5881fe6f96aecff06ae7926cb822129573c6e48",
+          "prior:file:CENTRAL/WORKSPACE_POLICY.md": "6f46edb8e4ae09788284912e4e58f6650ec1f36e73b916de2cf2de873893c78e",
+          "prior:file:SKILLS/execution-planner/SKILL.md": "c6bc87b1a6ca800405709c1f142a827cdfc9c46a65a6925e64641219eb1ad105",
+          "prior:file:README.md": "11ff6e965df6cbdb17d53d545145dde9cd1dbefcb5d228f67730072fbd53f268"
         }
       }
     ],
@@ -2194,5 +2295,5 @@
       "TERMINAL"
     ]
   ],
-  "plan_sha256": "48b9a984a21bba94ba94ccebe98beb3cba6dd590acb5e17152c0b73c9e7c8809"
+  "plan_sha256": "7408b6cb2978e597640df91fbc868989ec729769a7faa718dfd54ce2e54a8290"
 }
