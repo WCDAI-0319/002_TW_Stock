@@ -4153,8 +4153,94 @@
     "failure_class": "CREDENTIALS_UNAVAILABLE"
   },
   "ledger": {
-    "units": {},
-    "executions": [],
+    "units": {
+      "SOURCE_MAP": {
+        "state": "DONE",
+        "outputs": {
+          "source_map": {
+            "status": "DONE",
+            "report": "**`source_map`** \u2014 Read-only mapping of 003 at `4925370d81b2a6f3b76d720f12fc0801a9aaa663` for `GOV-003-FULL-CUTOVER-20261107`.\n\n| 003 source | 002 mapping |\n|---|---|\n| `DISPATCH_CONTRACT.md` \u00a7\u00a7 publication, admission, closure \u2192 `dispatch.py:253 check_publication` and `:556 prepare_task` | The guard compares caller-supplied remote and local INPUT/STATE blobs, rejects reuse of the published task ID, and requires matching predecessor terminal status, TASK stop evidence and completion SHA where applicable. `prepare_task` writes only an exclusive draft TASK. In 003, conditional publication, early native admission, remote readback, stop confirmation and terminal publication are manual Publisher/Writer transactions. Put those transactions in `dispatch_transaction.py`, with Writer, cancellation and 002 Job authority checks in `dispatch_002_authority.py`. Preserve the published INPUT and original TASK across continuation. |\n| `execution-planner` \u2192 `resolve_runtime_plan` \u2192 `route_task` \u2192 `prepare_subtask` | Keep explicit work class, task-local mapping snapshot/digest, independent main recommendation, sealed L6, and delegation on safe parallelism **or** a different requested configuration. Enforce dependencies and overlapping write scopes before dispatch. Reuse requires an idle or completed, saved, context-fit agent with the full matching requested profile/model/effort. Replace 003\u2019s lowercase-only task ID validation and scope checks that depend on `HISTORY/COPY_MANIFEST.json` and hardcoded 003 frozen paths. |\n| `prepare_native_call` \u2192 actual host `collaboration.spawn_agent` / `followup_task` \u2192 `integrate_subtask` | Python serializes the actual host schema and correlates evidence. The parent performs the call and reviews the result. Bind task, packet, call, arguments and agent identity. Spawn uses returned `task_name`. Followup uses the original target and preserves a null return. Verified completion requires the actual matching `FINAL_ANSWER` and evidence reference. Store consumed event digests in the same TASK. Event provenance and same-agent call chronology remain parent-owned. Preserve `LEGACY_UNBOUND`, `UNKNOWN` and `BLOCKED_NATIVE` separately. Three total attempts per task/logical step/cause and no replay of unknown, terminal or denied work are contract rules in 003. |\n| `AI_RUNTIME_LEVELS.json`, `SKILL_ROUTING_POLICY.json`, `dispatch.py` \u2192 `jev_adapter.py` \u2192 `jev_credentials.py` | Carry the runtime mapping and task-kind-to-skill separation. The current route always has one eligible profile, so it skips Jev without loading its private configuration. The optional adapter\u2019s credential loader and network call are separate from deterministic routing. The credential-output filter is still invoked by deterministic preparation. |\n| `.github/workflows/checks.yml` \u2192 `tools/run_tests.py` + `tools/verify_package.py` \u2192 `CODE/repository_runtime` | Reuse exact-result-SHA CI verification, affected checks and narrative closure referencing source CI. Actions runs the checks, while the contract leaves exact-SHA result lookup to the Writer. Use 002\u2019s verifier and evidence owners. The 003 verifier transitively depends on its own frozen calculation sources, copy manifest, strategies and wallet ledgers. The 003 data policy contributes the three evidence stages and materiality-based blocking. 002 retains its own research predicates and authority. |\n\n**Runtime evidence:** This review establishes the source call chain and its boundaries. The four pinned test files describe synthetic regressions. No tests, remote transactions, host calls, research access or CI runs were performed by this unit.",
+            "report_sha256": "8438244e5aaafa8969d1d7d95f8793c17a18d726cb2b2bf5560cbb8e3cdee1fb",
+            "message_id": "msg_0f613b3d74d6d2c1016aef11d72fb487d090551c832150f29a",
+            "final_line": 75,
+            "completion_line": 78,
+            "native_turn_id": "01a1b5dc-c95e-7283-99df-5f54048f6be0",
+            "adoption": "Source mapping and closure coupling accepted as read-only findings. No domain completion or live cutover claimed."
+          }
+        },
+        "output_fingerprint": "ea692990e16ec4884ffd650486eba5edd400532d1628b988e1523d5bc9f89b5c",
+        "consumed_inputs": {},
+        "runtime_profile": "SOL_HIGH",
+        "mutations": [],
+        "skill": null,
+        "plan_version": 2,
+        "material_effects": {},
+        "material_text_identities": {},
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "high",
+          "thread_id": "01a1b5dc-c8ac-7a92-9b22-83d907363ee7",
+          "turn_id": "01a1b5dc-c95e-7283-99df-5f54048f6be0",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\11\\07\\rollout-2026-11-07T19-55-07-01a1b5dc-c8ac-7a92-9b22-83d907363ee7.jsonl",
+          "writer_ownership_certified": false,
+          "parent_thread_id": "01a1b5d3-f1d0-7ca3-b783-211ef8016b86",
+          "agent_path": "/root/source_map",
+          "unit_id": "SOURCE_MAP",
+          "unit_scope_sha256": "18da2da9258af7f900a8ebae4c734ca7cad58e281cf59b34b876ed56a0cf8ad2"
+        }
+      },
+      "LEGACY_GATES": {
+        "state": "DONE",
+        "outputs": {
+          "legacy_gates": {
+            "status": "DONE",
+            "report": "**`legacy_gates`**\n\n- **Original binding.** Local Git objects bind `GOV-003-FULL-CUTOVER-20261107` to Writer `01a1b5d3-f1d0-7ca3-b783-211ef8016b86`, base `0032025b5e511073c1b74c1c039797368af56f42`, INPUT `38d50ba79b678411062a43d9424f2dfb0a2ca477`, RUNNING lock `348a9587866ac30d04fa9f197e663bd4284cc2de`, and token `GOV0031107`. The plan publication `f374906b42fbde63cc4c906f42dad38c66215947` is the lock\u2019s direct child and contains the specified plan blob. Prior Job 5 exit `0bcedf18\u2026` records administrative cancellation without formal ACK.\n- **Minimum transition.** Keep `.github/workflows/governance.yml` and its exact INPUT, lock, plan, base, and selected-receipt checks for the bound legacy task. Stage the native entry with publication disabled. Synchronize committed terminal status, push the result to `main`, verify successful governance CI at that exact SHA, publish the matching legacy ACK, and verify retirement as its exact child. The retirement record links the exact main SHA and manifest and removes live plan transport. Enable main-only publication after that proof. If interrupted after ACK, recover through retirement-only verification against the durable ACK. The existing finalizer expects RUNNING on re-entry.\n- **Ordering blocker.** `execution_planner.py:1320` requires every unit and acceptance predicate before legacy `COMPLETE`, while the frozen acceptance includes running a controlled new task. If that means a live main-only task, its publication must follow the very ACK and retirement that `COMPLETE` unlocks. A possible resolution is a governed same-lock amendment that separates an isolated pre-cutover native exercise from the post-retirement live task and keeps overall acceptance open until the live receipt. The code inspection establishes the dependency cycle. The alternative has no execution evidence from this unit.\n- **Coupling and owners.** `execution_planner.py:726` re-derives the frozen plan against current policy, routing floors, owner classes and check fingerprints. `skill_router.py:1230` verifies the current projection and runs universal and selected checks. Changes to the policy block, runtime map, Skill HOW or frozen test sources need compatible semantics or a governed amendment with fresh receipts. `job_authority.py:96` composes the Job envelope and enforces the 2026 seal, and `job_controller.py:627` applies reserved, G-defense and matched-evaluation guards. `DATA/PROJECT_DATA_TRUST_POLICY.md` and stricter Module contracts own PIT admission. Keep historical Job4/4.5 fixtures and test live authorization relationships separately. `test_job_scoped_controller.py:145` is coupled to current pointer shape and literal policy text. Roadmap V4, Job5 execution, and PIT alignment tests cover domain contracts.\n- **Observed checks.** `git diff --check` and the local workflow projection check passed. This unit performed source inspection and local checks. Native runtime, remote CI, ACK, retirement, and live smoke remain unverified here.",
+            "report_sha256": "a844504e2c9e7d928281c7b24cb79f9765a48fd560a67f1ad2126f8eb3501ec7",
+            "message_id": "msg_0221f6e7bd100a69016aef15a0f80087d0a67ebaa09a9d0567",
+            "final_line": 162,
+            "completion_line": 165,
+            "native_turn_id": "01a1b5ec-5ab9-70e2-9ff0-0e98bf5d35b4",
+            "adoption": "Source mapping and closure coupling accepted as read-only findings. No domain completion or live cutover claimed."
+          }
+        },
+        "output_fingerprint": "9e5a3a19fdfc608c1cbd58b9a4282e9f2e76dd94187462c9ff10f60833644755",
+        "consumed_inputs": {},
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [],
+        "skill": "SKILLS/rule_audit/SKILL.md",
+        "plan_version": 2,
+        "material_effects": {},
+        "material_text_identities": {},
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a1b5dc-ea4d-72e2-9665-288340aa7873",
+          "turn_id": "01a1b5ec-5ab9-70e2-9ff0-0e98bf5d35b4",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\11\\07\\rollout-2026-11-07T19-55-16-01a1b5dc-ea4d-72e2-9665-288340aa7873.jsonl",
+          "writer_ownership_certified": false,
+          "parent_thread_id": "01a1b5d3-f1d0-7ca3-b783-211ef8016b86",
+          "agent_path": "/root/legacy_gates",
+          "unit_id": "LEGACY_GATES",
+          "unit_scope_sha256": "5593f3553f48f8b6ee24cf1319a931737c80a7099b665bb5fb566ee333f8f0a5"
+        }
+      }
+    },
+    "executions": [
+      {
+        "unit_id": "SOURCE_MAP",
+        "plan_version": 2,
+        "output_fingerprint": "ea692990e16ec4884ffd650486eba5edd400532d1628b988e1523d5bc9f89b5c",
+        "consumed_inputs": {}
+      },
+      {
+        "unit_id": "LEGACY_GATES",
+        "plan_version": 2,
+        "output_fingerprint": "9e5a3a19fdfc608c1cbd58b9a4282e9f2e76dd94187462c9ff10f60833644755",
+        "consumed_inputs": {}
+      }
+    ],
     "reads": {},
     "artifacts": {},
     "derivations": {},
