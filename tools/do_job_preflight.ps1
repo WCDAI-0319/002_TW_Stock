@@ -188,12 +188,18 @@ Invoke-CheckedGit fetch origin $DispatchBranch
 if ($LASTEXITCODE -ne 0) { Stop-Preflight "git fetch dispatch branch failed" }
 
 # The main-only pair owns all future acquisition. Legacy historical fixtures do not acquire a live lock.
-if ((Test-Path -LiteralPath $StatePath -PathType Leaf) -and -not $TestMode) {
+$nativeControlPattern = '^(status: CUTOVER_STAGED$|input_blob_sha:|writer_thread_id:)'
+function Test-NativeMainState {
+    (Test-Path -LiteralPath $StatePath -PathType Leaf) -and
+        (Select-String -LiteralPath $StatePath -Pattern $nativeControlPattern -Quiet)
+}
+if (-not $TestMode -and (Test-NativeMainState)) {
     Stop-Preflight 'MAIN_ONLY_DISPATCH_REQUIRED'
 }
 if (-not $TestMode) {
     Invoke-CheckedGit fetch origin $Branch
-    if (@(Invoke-CheckedGit ls-tree "origin/$Branch" -- $StatePath).Count) {
+    if (@(Invoke-CheckedGit ls-tree "origin/$Branch" -- $StatePath).Count -and
+        (Invoke-CheckedGit show "origin/$Branch`:$StatePath" | Select-String -Pattern $nativeControlPattern -Quiet)) {
         Stop-Preflight 'MAIN_ONLY_DISPATCH_REQUIRED'
     }
 }
@@ -255,7 +261,7 @@ if (-not $SkipPull) {
     try { Invoke-CheckedGit pull --ff-only origin $Branch } catch { Stop-Preflight "git pull --ff-only failed: $($_.Exception.Message)" }
 }
 $afterHead = (Invoke-CheckedGit rev-parse HEAD).Trim()
-if (-not $TestMode -and (Test-Path -LiteralPath $StatePath -PathType Leaf)) {
+if (-not $TestMode -and (Test-NativeMainState)) {
     Stop-Preflight 'MAIN_ONLY_DISPATCH_REQUIRED'
 }
 try {

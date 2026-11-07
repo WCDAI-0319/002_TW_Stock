@@ -77,8 +77,8 @@
       "sha256": "6b32c4bc784dabfdb69187ba04e1f27c9d6bf5f273c7db1e1ddecf882398d604"
     }
   },
-  "candidate_commit_local": "c95fbf76297df4967aa21904f0975162762e91cf",
-  "candidate_tree": "3ca2163925f7513f874d9cc4df6524475018c60d",
+  "candidate_commit_local": "5c24f0b1675835e707da98e0aa7de53590f335cc",
+  "candidate_tree": "3428f5e5faadff0b4bb29b5710f31fcc7bdfaf71",
   "candidate_source_blobs": {
     ".github/workflows/governance.yml": "7004cb470485101da3444bbe709a9d69a97052f4",
     "AGENTS.md": "e726271a30097cc48cb83a3a00a50118ca7b1ce1",
@@ -91,7 +91,7 @@
     "DATA/PROJECT_DATA_TRUST_POLICY.md": "ff5cdfbe62e2aa7772d4b6a39eae7dcfb162d513",
     "README.md": "8ba901371b31e078aca971a21c79f5c7ed1803f2",
     "SKILLS/execution-planner/SKILL.md": "03fd5b0dcaf57f99fd105210f6f808fee8e768cf",
-    "tests/test_dispatch.py": "30ddf283e7a75fa5a6de81c784fccf172f34f007",
+    "tests/test_dispatch.py": "d7ddf5383d5f7bb4c68723863844cc01caa578a2",
     "tests/test_dispatch_002_authority.py": "a9ddfa38c48634064a23627e8c6e81ddbd0ce5fc",
     "tests/test_dispatch_jev.py": "413b43664d2e159f4388063071e6168de3d7491f",
     "tests/test_dispatch_transaction.py": "70003cddaab6db64140635e9d599d387e212a386",
@@ -99,19 +99,19 @@
     "tests/test_native_receipts.py": "37b8ae2b921a4352607d44b5d01f667aed92770f",
     "tests/test_routing_plan.py": "d58a02415cf4de7e62a1a4040a5b5ab7af981032",
     "tools/README.md": "b9bce18edcd02d20b91a1b0c8aa4f28f177768ef",
-    "tools/ack_dispatch.ps1": "fb264c352f967bfcaee94007e402e02ec71b553b",
+    "tools/ack_dispatch.ps1": "8c0dc02b7190bc7e4a449413962e284f562f93a6",
     "tools/dispatch.py": "3734ec6bd7a7e1ee93e1c9cf608689c9975a9bb8",
     "tools/dispatch_002_authority.py": "514f28b11190236b926cdfa841d6e4acaa187f84",
     "tools/dispatch_jev.py": "4a1ad5a2041981d2d2d89cbac397ac43c9d44799",
     "tools/dispatch_legacy_cutover.py": "f7f87ec59dc2bbeab7d4413945ada8daafdd8051",
     "tools/dispatch_transaction.py": "025dc33922d3ff3f265c17790ad8254b70306a8c",
-    "tools/do_job_preflight.ps1": "4609db2a8800203b37ba85f60ff68c96ec3f0ce1",
-    "tools/finalize_dispatch.ps1": "807c7709b67c1059f36571e22b7a4496b51b2c45",
+    "tools/do_job_preflight.ps1": "bb4006d022c9469f5ed24c6e360b2f1465a3c83d",
+    "tools/finalize_dispatch.ps1": "f4fa3759a1a3936a31dea79ed7f4150a8d61d261",
     "tools/run_dispatch_checks.py": "06ca36dbead9ac20285bfcb9c9cd1e235fa284a6",
-    "tools/set_executor_status.ps1": "ff7436073f6290482b07783cbb98ce83c7293a46",
+    "tools/set_executor_status.ps1": "2a16a7c365c7ef94de7fd47c3e0eb5c3060f4ce7",
     "tools/verify_dispatch_package.py": "e16e421645082e4e8623d1cfbda11e0260d2f81c"
   },
-  "revert_commit_local": "dd81e5f979a98182f1fbe65f53722f4d77bb2eb1",
+  "revert_commit_local": "38abe9826223b693231632dce019302df3e8a0ac",
   "revert_tree": "673f35a5be08342d22800d04afca946009b12210",
   "exact_git_revert": true,
   "no_production_push_from_rehearsal": true,
@@ -216,5 +216,35 @@
       "current_status_sync": 1
     },
     "ci_python_utf8": "1"
+  },
+  "exact_remote_ci_compatibility_repair": {
+    "prior_source": "d0877ceac80bc5473d745b9c0d5352cb5456f798",
+    "prior_run_id": 42392260938,
+    "prior_conclusion": "FAILURE",
+    "failures": [
+      "LEGACY_FIXTURE_STATE_MISCLASSIFIED",
+      "WINDOWS_LONG_SHORT_PATH_ALIAS"
+    ],
+    "prior_candidate": "c95fbf76297df4967aa21904f0975162762e91cf",
+    "prior_revert": "dd81e5f979a98182f1fbe65f53722f4d77bb2eb1",
+    "repaired_paths": [
+      "tests/test_dispatch.py",
+      "tools/ack_dispatch.ps1",
+      "tools/do_job_preflight.ps1",
+      "tools/finalize_dispatch.ps1",
+      "tools/set_executor_status.ps1"
+    ],
+    "isolated_ci_equivalent_suites": {
+      "universal": {
+        "tests": 58,
+        "status": "PASS",
+        "local_log_sha256": "cfcfca9b7afde41dc776f63c360e2e0f49456dfac685ec4d827afd1050f85fc7"
+      },
+      "native": {
+        "tests": 105,
+        "status": "PASS",
+        "local_log_sha256": "48760b285c874066a2e4a21399fb3bd0ac76f6bf1cc0a6f8e0560af6cd608637"
+      }
+    }
   }
 }

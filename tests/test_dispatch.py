@@ -105,7 +105,7 @@ class DispatchTests(unittest.TestCase):
             record = prepare_task('new-study', 'new hypothesis', 'comparison report',
                                   '/root/researcher', ['CODE/new_study'],
                                   route_task('research'), inputs=['RESULTS/RESEARCH_INDEX.md'], root=root)
-            self.assertEqual(record, root / 'RESULTS/new-study/TASK.md')
+            self.assertEqual(record, (root / 'RESULTS/new-study/TASK.md').resolve())
             content = record.read_text(encoding='utf-8')
             self.assertIn('待派工', content)
             self.assertIn('gpt-6.1-sol', content)
