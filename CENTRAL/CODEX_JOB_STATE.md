@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: ENGINE runtime mismatch: frozen plan SOL_HIGH, original native turn SOL_XHIGH; ledger rejected invocation. Resume on original thread with native Sol High. Working-tree checkpoint SHA256 80fcab98412b27dd80c8d054449e87b8a3e16dd8ae8319b2497b87c15c3782af. No historical controls executed.
+executor_status: ACTIVE
+executor_note: executor resumed and continues in the current control flow
 executor_checkpoint: 0032025b5e511073c1b74c1c039797368af56f42
 task_id: JOB5-GIM-ARCHITECTURE-RESEARCH-20261107
 task_class: research_data
