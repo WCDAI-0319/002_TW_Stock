@@ -1,10 +1,10 @@
-status: COMPLETE
-task_id: GOV-RESEARCH-EVIDENCE-SCOPE-20261107
+status: READY
+task_id: GOV-ROADMAP-V4-RETARGET-20261107
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 63b5447e44466e5fb1625797b6ae737044018586
-dispatch_parent_commit: ab62ce476a6efd712a5863609d26c95557917f24
+dispatch_base_commit: 28b4c4ab2613d261cc41dd26484e7f9f08152766
+dispatch_parent_commit: a2830fba371b07c7c83052aeeb90eff414ba6143
 mainline_job: JOB4_5
 reopen_job: JOB4_5
 reopen_from_job: JOB4_5
@@ -12,8 +12,8 @@ authority_mode: GOVERNANCE_REOPEN
 job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: EVID1107
-ingress: DATA/Download/GOV-RESEARCH-EVIDENCE-SCOPE-20261107.md
+terminal_status_sync_token: ROADMAPV41107
+ingress: DATA/Download/GOV-ROADMAP-V4-RETARGET-20261107.md
 intent_schema: EXECUTION_INTENT_V1
 recommended_level: LEVEL_4
 recommended_runtime_display: GPT-6.1 Sol / XHigh
@@ -23,15 +23,7 @@ runtime_model: gpt-6.1-sol
 runtime_reasoning_effort: xhigh
 executor_thread_id: 01a12e71-e966-7071-8736-c33ea5c6da38
 execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
-read_paths: CENTRAL/DISPATCH_CONTRACT.md, CENTRAL/MAINLINE_AUTHORIZATION.json, CENTRAL/ACTIVE_JOB_CONTRACT.json, CENTRAL/AI_RUNTIME_LEVELS.json, CENTRAL/SKILL_ROUTING_POLICY.json, AGENTS.md, README.md, CENTRAL/WORKSPACE_POLICY.md, DATA/PROJECT_DATA_TRUST_POLICY.md, SKILLS/execution-planner/SKILL.md
-input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 4999fb19b7df55c8b51b3685fd822a79d7bb0b51
-skill_route_class: governance_repair
-resolved_skill_chain: SKILLS/execution-planner/SKILL.md
-architecture_review_triggers: calendar_age
-governance_stage_bundle: workspace-hygiene>rule_audit>rule_audit>workspace-hygiene
 execution_scope: ROADMAP_JOB
-execution_plan_blob: ff4569969c521d976f8bab7e96cadd0ea4382547
-execution_plan_version: 5
-execution_plan_sha256: cd0f5d5f5c001da46098667a5eb900f3c9c796641e0eef4db44f19e54358d53c
-execution_plan_terminal_reference: 28b4c4ab2613d261cc41dd26484e7f9f08152766:RESULTS/GOV-RESEARCH-EVIDENCE-SCOPE-20261107.json#execution_plan
+read_paths: CENTRAL/DISPATCH_CONTRACT.md, CENTRAL/ROADMAP.md, CENTRAL/SPEC.md, CENTRAL/WORKSPACE_POLICY.md, CENTRAL/SKILL_ROUTING_POLICY.json, CENTRAL/MAINLINE_AUTHORIZATION.json, CENTRAL/ACTIVE_JOB_CONTRACT.json, CENTRAL/CURRENT_STATUS.md, tools/job_authority.py, tools/job_controller.py, tools/do_job_preflight.ps1, tools/execution_readiness.py, tools/validate_terminal_current_status.ps1
+input_path: CENTRAL/CODEX_INPUT.md
+input_hash_or_blob: 86ddd94f4709e56fde85a50701ae72c38cfcdd35
