@@ -72,7 +72,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 4,
+  "version": 5,
   "amendments": [
     {
       "version": 2,
@@ -108,6 +108,16 @@
         "REVIEW"
       ],
       "subject_unit_id": null
+    },
+    {
+      "version": 5,
+      "parent_plan_sha256": "74fd3c4512ec83c6cf52b60f30df35c99d30f6a599ad08ba1617485c7396cb64",
+      "kind": "LOCAL_RETRY",
+      "reason": "Finalizer NOT_TERMINAL:evidence_invalid on missing literal Task/Status report headers. Add required headers and manifest pointer, rebind same reviewer and terminal package; source/test semantics unchanged.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "IMPLEMENT"
     }
   ],
   "units": [
@@ -2516,5 +2526,5 @@
       "TERMINAL"
     ]
   ],
-  "plan_sha256": "74fd3c4512ec83c6cf52b60f30df35c99d30f6a599ad08ba1617485c7396cb64"
+  "plan_sha256": "cd0f5d5f5c001da46098667a5eb900f3c9c796641e0eef4db44f19e54358d53c"
 }
