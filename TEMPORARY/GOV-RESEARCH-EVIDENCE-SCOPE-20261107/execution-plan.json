@@ -2209,6 +2209,98 @@
           "unit_id": "REVIEW",
           "unit_scope_sha256": "258e8a30891838bd54c5a453ed82b28bfbed91aa13d2644bc4a51dd03e501748"
         }
+      },
+      "TERMINAL": {
+        "state": "DONE",
+        "outputs": {
+          "evidence": {
+            "task_id": "GOV-RESEARCH-EVIDENCE-SCOPE-20261107",
+            "manifest": "RESULTS/GOV-RESEARCH-EVIDENCE-SCOPE-20261107.json",
+            "manifest_substance": {
+              "hash_mode": "TASK_MANIFEST_V1",
+              "task_id": "GOV-RESEARCH-EVIDENCE-SCOPE-20261107",
+              "sha256": "abc55f1dfd16b8a97e47d73f745e99d677a7a4b4aeaa103c64e220f3ccd83fcd"
+            },
+            "review": "PASS; Total Unresolved=0",
+            "checks": {
+              "workspace_diff": {
+                "exit_code": 0,
+                "output_sha256": "c8861dfd7ec6a80a9e6502ce2175d1035e798805c5ce9cf3f6d4805486f2f196"
+              },
+              "workflow_projection": {
+                "exit_code": 0,
+                "output_sha256": "7e5d6ca032b3fcf3ae570689dc222463103fb141173b08734e7f707fc808871c"
+              },
+              "responsibility_audit": {
+                "exit_code": 0,
+                "output_sha256": "3e6d1b9e12dd6c5f0b00a58694e73cebe8200ccd89c4026a69445395aab2b7b9"
+              },
+              "responsibility_regressions": {
+                "exit_code": 0,
+                "output_sha256": "7af9212094b4c293bd3526537b73dc0e9718650b066c65e17ba5f68ec276d1e9"
+              },
+              "governance_full_regressions": {
+                "exit_code": 0,
+                "output_sha256": "438732d7b15df6842708e07550f347dbb7b91b79f8a969dd8b809004daece81c"
+              }
+            },
+            "external_ci_ack_retirement": "REQUIRED_NEXT; not certified by source ledger"
+          }
+        },
+        "output_fingerprint": "8e424cb17d51395ac0a93adbfd62106e3e8e1d92f4a9adee019ffda0dd31e5f8",
+        "consumed_inputs": {
+          "prior": "0910d62506d0e590362c8ba6224794ffcc40a1956b733ded4cf00e50f88ce2f9"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/CURRENT_STATUS.md",
+          "RESULTS/GOV-RESEARCH-EVIDENCE-SCOPE-20261107.json",
+          "RESULTS/GOV-RESEARCH-EVIDENCE-SCOPE-20261107.md"
+        ],
+        "skill": null,
+        "plan_version": 4,
+        "material_effects": {
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json": "899b801bd6b0b54557c860f89e47bf65db147568bdf69a6a4fdecdfa4b8210f3",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json": "18ce1cbfb69f03e1ab813ca0f2972c55991a831cf0a610cf584e1c8357fb4c98",
+          "CENTRAL/CURRENT_STATUS.md": "9b32570f34add348439184f27ab3c0954dc685559a96e682da7bacfae7c43283",
+          "RESULTS/GOV-RESEARCH-EVIDENCE-SCOPE-20261107.json": "03c0b2565deefc93df85cc2342e183dc4c67a9df39ce7c55747b090aec0f9934",
+          "RESULTS/GOV-RESEARCH-EVIDENCE-SCOPE-20261107.md": "663276580c3cc7b05eb345cf7bad2eed70b79646bd36704aec045478a15c842a"
+        },
+        "material_text_identities": {
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json": {
+            "hash_mode": "TASK_POINTER_V1",
+            "task_id": "GOV-RESEARCH-EVIDENCE-SCOPE-20261107",
+            "sha256": "7fe659f9b44104eaa717123915ae5e4f75be25e7a3f25c41614c4b03c1bdb44e"
+          },
+          "CENTRAL/MAINLINE_AUTHORIZATION.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "7f116a70acbc8dc441daf1a2ab7fec247ab451d374a2261d4225fd3362ba6f7c"
+          },
+          "CENTRAL/CURRENT_STATUS.md": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "b7d3c87625a56ce17c04ce11957b42e13781d827db8540b6454d976a21aad406"
+          },
+          "RESULTS/GOV-RESEARCH-EVIDENCE-SCOPE-20261107.json": {
+            "hash_mode": "TASK_MANIFEST_V1",
+            "task_id": "GOV-RESEARCH-EVIDENCE-SCOPE-20261107",
+            "sha256": "abc55f1dfd16b8a97e47d73f745e99d677a7a4b4aeaa103c64e220f3ccd83fcd"
+          },
+          "RESULTS/GOV-RESEARCH-EVIDENCE-SCOPE-20261107.md": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "39858bd8db3120199894b1fd1b389d4c231fc0d1210df5c292efaeed62ae05ea"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "turn_id": "01a1b40e-147d-7151-bb97-c443b9e7b327",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\13\\rollout-2026-10-13T02-33-03-01a12e71-e966-7071-8736-c33ea5c6da38_01a13163-c2f6-7530-a2e5-787824f916a6.jsonl",
+          "writer_ownership_certified": false
+        }
       }
     },
     "executions": [
@@ -2257,12 +2349,109 @@
           "prior:file:SKILLS/execution-planner/SKILL.md": "c6bc87b1a6ca800405709c1f142a827cdfc9c46a65a6925e64641219eb1ad105",
           "prior:file:README.md": "11ff6e965df6cbdb17d53d545145dde9cd1dbefcb5d228f67730072fbd53f268"
         }
+      },
+      {
+        "unit_id": "TERMINAL",
+        "plan_version": 4,
+        "output_fingerprint": "8e424cb17d51395ac0a93adbfd62106e3e8e1d92f4a9adee019ffda0dd31e5f8",
+        "consumed_inputs": {
+          "prior": "0910d62506d0e590362c8ba6224794ffcc40a1956b733ded4cf00e50f88ce2f9"
+        }
       }
     ],
     "reads": {},
-    "artifacts": {},
+    "artifacts": {
+      "task-machine": {
+        "path": "RESULTS/GOV-RESEARCH-EVIDENCE-SCOPE-20261107.json",
+        "fingerprint": "4b73d6e17c6b2fc3d2fbe345cb4ebb934bace4d1a8f3f99a530b5d217fd27023"
+      },
+      "task-human": {
+        "path": "RESULTS/GOV-RESEARCH-EVIDENCE-SCOPE-20261107.md",
+        "fingerprint": "4b73d6e17c6b2fc3d2fbe345cb4ebb934bace4d1a8f3f99a530b5d217fd27023"
+      }
+    },
     "derivations": {},
-    "checks": {},
+    "checks": {
+      "f5376ed5f8f9a34ff58c6f4f1de83eabe4716bb54e87bcc3be5d3eb24e328d68": {
+        "exit_code": 0,
+        "output_sha256": "c8861dfd7ec6a80a9e6502ce2175d1035e798805c5ce9cf3f6d4805486f2f196",
+        "elapsed_seconds": 0.12,
+        "predicate": "SKILLS/workspace-hygiene/SKILL.md:workspace_diff",
+        "fingerprint": "984c144c17733f44c0862f50d4483bf7213f34885fa25bed92eee7f6fbebad8c",
+        "sources": [],
+        "state": "PASS",
+        "execution": "EXECUTED"
+      },
+      "0c6e0b2b893314204d71e69e9de4a347d8eb64811bc0e24ad4ee4bf4bacd7eb8": {
+        "exit_code": 0,
+        "output_sha256": "7e5d6ca032b3fcf3ae570689dc222463103fb141173b08734e7f707fc808871c",
+        "elapsed_seconds": 0.16,
+        "predicate": "SKILLS/rule_audit/SKILL.md:workflow_projection",
+        "fingerprint": "f695a7b7afe63291540e94d6fe5b1f6751dbaec660c2f6578c21bf6657719f50",
+        "sources": [
+          "tools/workflow_policy_projection.py"
+        ],
+        "state": "PASS",
+        "execution": "EXECUTED"
+      },
+      "edaf1b35223dbb95d446b4b69bda3f1b06fb8338e15fce9c77c6fc6bbff5b66c": {
+        "exit_code": 0,
+        "output_sha256": "3e6d1b9e12dd6c5f0b00a58694e73cebe8200ccd89c4026a69445395aab2b7b9",
+        "elapsed_seconds": 0.86,
+        "predicate": "SKILLS/rule_audit/SKILL.md:responsibility_audit",
+        "fingerprint": "027ad90a27e4b68e3ef244c61c36515cc345d4887af30bff9b455164b6d071c5",
+        "sources": [
+          "tools/gov_ai_routing_audit.py"
+        ],
+        "state": "PASS",
+        "execution": "EXECUTED"
+      },
+      "b19a819adfd8aa9a5ed7102e38f804f4f91800f8fa45840efa5b0471dc94154a": {
+        "exit_code": 0,
+        "output_sha256": "7af9212094b4c293bd3526537b73dc0e9718650b066c65e17ba5f68ec276d1e9",
+        "elapsed_seconds": 4764.98,
+        "predicate": "SKILLS/rule_audit/SKILL.md:responsibility_regressions",
+        "fingerprint": "3c168f946d3b733a23ff60336c1b536cd4a44112291386ce10e2213078d6fd2d",
+        "sources": [
+          "tests/test_lean_validation.py",
+          "tests/test_workflow_policy_projection.py",
+          "tests/test_skill_router_architecture_review.py",
+          "tests/test_skill_routing_minimality.py",
+          "tests/test_workflow_skill_integration_v2.py"
+        ],
+        "state": "PASS",
+        "execution": "EXECUTED"
+      },
+      "41ac20e7a6aea56495125310b10e05ccd96fd3c44ea386a21d141219d70ae00f": {
+        "exit_code": 0,
+        "output_sha256": "438732d7b15df6842708e07550f347dbb7b91b79f8a969dd8b809004daece81c",
+        "elapsed_seconds": 908.3,
+        "predicate": "SKILLS/rule_audit/SKILL.md:governance_full_regressions",
+        "fingerprint": "b2a288ba2ba81878559fc2f8937fac50729093326a31ec784d2aaa6c4416a5f9",
+        "sources": [
+          "tests/test_preflight_governance_transition.py",
+          "tests/test_preflight_governance_reopen.py",
+          "tests/test_execution_recovery_guards.py",
+          "tests/test_host_execution_evidence.py",
+          "tests/test_relocation_validation.py",
+          "tests/test_preflight_owned_interruption.py",
+          "tests/test_governance_reconcile.py",
+          "tests/test_jev_checkpoints.py",
+          "tests/test_jev_adapter.py",
+          "tests/test_jev_delegation.py",
+          "tests/test_gov_ai_routing_dot.py",
+          "tests/test_bounded_retry_routing.py",
+          "tests/test_work_unit_router.py",
+          "tests/test_governance_contract_audit.py",
+          "tests/test_govauto2_continuation.py",
+          "tests/test_job_scoped_controller.py",
+          "tests/test_job2_autonomy_contract.py",
+          "tests/test_governance_simplification.py"
+        ],
+        "state": "PASS",
+        "execution": "EXECUTED"
+      }
+    },
     "retry_binding": null
   },
   "routing_facts": {
