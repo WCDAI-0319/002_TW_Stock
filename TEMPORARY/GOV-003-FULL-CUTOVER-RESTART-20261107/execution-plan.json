@@ -3825,7 +3825,7 @@
         "escalation_reason": "CONTINUING_WRITER_CONFIGURED_PROFILE"
       },
       "TERMINAL_REVIEW": {
-        "state": "INVALIDATED",
+        "state": "DONE",
         "outputs": {
           "result": {
             "status": "PASS",
@@ -3833,7 +3833,7 @@
             "source_bindings": {
               ".github/workflows/governance.yml": {
                 "hash_mode": "UTF8_LF",
-                "sha256": "fd42284b983cb227c959a5f5685bbddfeaa04958bd79d76f585c9ae0a6fb5ee0"
+                "sha256": "6212cfe82da8a7324e9c35add86ff656a204556a9cb7d81fff2d99f0d8813a13"
               },
               "AGENTS.md": {
                 "hash_mode": "UTF8_LF",
@@ -3881,11 +3881,11 @@
               },
               "RESULTS/GOV-003-FULL-CUTOVER-RESTART-20261107.md": {
                 "hash_mode": "UTF8_LF",
-                "sha256": "99d508185957b6238e0b6335c02aead725753bcf9f300e8b202c538638e1503f"
+                "sha256": "80902426dd1b2c27bbd7c45e3ae219dc72a7c51bb7438e7bd7b524ad6e50865d"
               },
               "RESULTS/GOV-003-FULL-CUTOVER-RESTART-20261107/ISOLATION.json": {
                 "hash_mode": "UTF8_LF",
-                "sha256": "a6a37a656b5a37d12c4db3120798c6a24c9466d3800b22481673f78557b1ddb9"
+                "sha256": "f4f4a93bf77614dcfbb88242ac100e10bce72d3224c888d1df07a24a48e4cbc8"
               },
               "SKILLS/execution-planner/SKILL.md": {
                 "hash_mode": "UTF8_LF",
@@ -4170,28 +4170,28 @@
                 "sha256": "603ca8b02a3b92bb2cbd93fd92a592fc89d53801c76c78bb0476db149c584d26"
               }
             },
-            "native_final_sha256": "fb85cddac8da991ec6e2b2f3cb41069eda39c5535cd8e729ad30a9131797f9e1",
-            "native_map_call_id": "call_b2bd8264eaaa4023ab9cd71b8198db37",
-            "native_map_output_sha256": "41e87ff18ac82f70ac4ae3120db63ddde705afa0adeb4889a9985d67d51b75e4"
+            "native_final_sha256": "10c7d640d78d87fc50d3c427b123653d2ac7cf5a8d7e56c94a7a6dd1bc228000",
+            "native_map_call_id": "call_ee466f3dd49942d5ada2df9d9312752a",
+            "native_map_output_sha256": "4b2d9f057a206de827a7423ec1d1acdae038dc352157119d06969d98d9e47659"
           }
         },
-        "output_fingerprint": "cb48553f343d1c979add43423ab8d2d705e95717650509ce5371346825b46b23",
+        "output_fingerprint": "3fef6aebaedce9bccff9892291c0f916e451e19a4eb5fdb9e51b742be7557533",
         "consumed_inputs": {
           "PACKAGE_STAGE_ONE_TWO": "0ffc9bd4d13517e0acffb74b7bd6b3f8dad72ed4ffead0b2f85b2f911784fb28",
-          "PACKAGE_STAGE_ONE_TWO:file:RESULTS/GOV-003-FULL-CUTOVER-RESTART-20261107.md": "99d508185957b6238e0b6335c02aead725753bcf9f300e8b202c538638e1503f",
-          "PACKAGE_STAGE_ONE_TWO:file:RESULTS/GOV-003-FULL-CUTOVER-RESTART-20261107/ISOLATION.json": "a6a37a656b5a37d12c4db3120798c6a24c9466d3800b22481673f78557b1ddb9"
+          "PACKAGE_STAGE_ONE_TWO:file:RESULTS/GOV-003-FULL-CUTOVER-RESTART-20261107.md": "80902426dd1b2c27bbd7c45e3ae219dc72a7c51bb7438e7bd7b524ad6e50865d",
+          "PACKAGE_STAGE_ONE_TWO:file:RESULTS/GOV-003-FULL-CUTOVER-RESTART-20261107/ISOLATION.json": "f4f4a93bf77614dcfbb88242ac100e10bce72d3224c888d1df07a24a48e4cbc8"
         },
         "runtime_profile": "SOL_XHIGH",
         "mutations": [],
         "skill": null,
-        "plan_version": 5,
+        "plan_version": 6,
         "material_effects": {},
         "material_text_identities": {},
         "native_runtime": {
           "model": "gpt-6.1-sol",
           "reasoning": "xhigh",
           "thread_id": "01a1b674-7446-7ec0-a0c5-ee2729828b42",
-          "turn_id": "01a1b68b-f051-7d20-8fbc-ef5469fd747e",
+          "turn_id": "01a1b69f-9523-7713-92c1-0e4de4527397",
           "source": "NATIVE_TURN_CONTEXT",
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\11\\07\\rollout-2026-11-07T22-40-47-01a1b674-7446-7ec0-a0c5-ee2729828b42.jsonl",
           "writer_ownership_certified": false,
@@ -4471,6 +4471,16 @@
           "ISOLATE_AND_STAGE:file:tools/validate_terminal_current_status.ps1": "a0c397fe56bf996838d6925c1ed3effeea29513797b38f032ab4aa801ad1ba00",
           "ISOLATE_AND_STAGE:file:tools/validate_terminal_evidence.ps1": "37e637b3ba716f6c0f6feba6e800b36c780fd334feaafea814031f752d127f38",
           "ISOLATE_AND_STAGE:file:tools/verify_dispatch_package.py": "c2b6b5b8d83b6d677405db208805dc80c2f2e79bb0c29cebadaaa39935c4684d"
+        }
+      },
+      {
+        "unit_id": "TERMINAL_REVIEW",
+        "plan_version": 6,
+        "output_fingerprint": "3fef6aebaedce9bccff9892291c0f916e451e19a4eb5fdb9e51b742be7557533",
+        "consumed_inputs": {
+          "PACKAGE_STAGE_ONE_TWO": "0ffc9bd4d13517e0acffb74b7bd6b3f8dad72ed4ffead0b2f85b2f911784fb28",
+          "PACKAGE_STAGE_ONE_TWO:file:RESULTS/GOV-003-FULL-CUTOVER-RESTART-20261107.md": "80902426dd1b2c27bbd7c45e3ae219dc72a7c51bb7438e7bd7b524ad6e50865d",
+          "PACKAGE_STAGE_ONE_TWO:file:RESULTS/GOV-003-FULL-CUTOVER-RESTART-20261107/ISOLATION.json": "f4f4a93bf77614dcfbb88242ac100e10bce72d3224c888d1df07a24a48e4cbc8"
         }
       }
     ],
