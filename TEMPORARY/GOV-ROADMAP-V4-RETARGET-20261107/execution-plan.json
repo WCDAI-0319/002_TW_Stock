@@ -83,7 +83,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 5,
+  "version": 6,
   "amendments": [
     {
       "version": 2,
@@ -130,6 +130,18 @@
         "SKILLS/rule_audit/SKILL.md:governance_full_regressions"
       ],
       "added": [],
+      "subject_unit_id": null
+    },
+    {
+      "version": 6,
+      "parent_plan_sha256": "e9a2f4f9b673f36f1aed5a9bf050d3bb2504172d2f717a605a368f967a2057c7",
+      "kind": "ROUTING_FACTS",
+      "reason": "Reuse exact native independent reviewer for the five scoped repairs.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "REVIEW"
+      ],
       "subject_unit_id": null
     }
   ],
@@ -642,8 +654,8 @@
             "reasoning": null,
             "verified": false
           },
-          "handle": "tools/.runtime/codex/GOV-ROADMAP-V4-RETARGET-20261107/review-baton.json",
-          "reused": false
+          "handle": "01a1b4c4-8eda-7843-a11a-5d9bb6d95690",
+          "reused": true
         },
         "retry_disposition": null,
         "requested_profile": "SOL_XHIGH",
@@ -654,9 +666,9 @@
         "manual_authorization_scope": null,
         "manual_runtime_unavailable_verified": false,
         "routing_reason": "task_type:governance_repair; governance_risk; DETERMINISTIC_FLOOR_FALLBACK",
-        "reused_agent_or_thread": false,
-        "reuse_handle_or_baton_pointer": "tools/.runtime/codex/GOV-ROADMAP-V4-RETARGET-20261107/review-baton.json",
-        "new_agent_reason_if_any": "independent_review",
+        "reused_agent_or_thread": true,
+        "reuse_handle_or_baton_pointer": "01a1b4c4-8eda-7843-a11a-5d9bb6d95690",
+        "new_agent_reason_if_any": null,
         "continuing_owner": false,
         "parallel_with": [],
         "scope_paths": [],
@@ -1460,8 +1472,8 @@
             "reasoning": null,
             "verified": false
           },
-          "handle": "tools/.runtime/codex/GOV-ROADMAP-V4-RETARGET-20261107/review-baton.json",
-          "reused": false
+          "handle": "01a1b4c4-8eda-7843-a11a-5d9bb6d95690",
+          "reused": true
         },
         "retry_disposition": null,
         "requested_profile": "SOL_XHIGH",
@@ -1472,9 +1484,9 @@
         "manual_authorization_scope": null,
         "manual_runtime_unavailable_verified": false,
         "routing_reason": "task_type:governance_repair; governance_risk; DETERMINISTIC_FLOOR_FALLBACK",
-        "reused_agent_or_thread": false,
-        "reuse_handle_or_baton_pointer": "tools/.runtime/codex/GOV-ROADMAP-V4-RETARGET-20261107/review-baton.json",
-        "new_agent_reason_if_any": "independent_review",
+        "reused_agent_or_thread": true,
+        "reuse_handle_or_baton_pointer": "01a1b4c4-8eda-7843-a11a-5d9bb6d95690",
+        "new_agent_reason_if_any": null,
         "continuing_owner": false,
         "parallel_with": [],
         "scope_paths": [],
@@ -2460,7 +2472,16 @@
       "mode": "CHILD",
       "lineage": "GOV-ROADMAP-V4-RETARGET-20261107",
       "domain": "roadmap_review",
-      "handles": [],
+      "handles": [
+        {
+          "handle": "01a1b4c4-8eda-7843-a11a-5d9bb6d95690",
+          "lineage": "GOV-ROADMAP-V4-RETARGET-20261107",
+          "domain": "roadmap_review",
+          "available": true,
+          "trustworthy": true,
+          "profile": "SOL_XHIGH"
+        }
+      ],
       "shared_state": [],
       "new_agent_reason": "independent_review",
       "baton_pointer": "tools/.runtime/codex/GOV-ROADMAP-V4-RETARGET-20261107/review-baton.json",
@@ -2490,5 +2511,5 @@
       "TERMINAL"
     ]
   ],
-  "plan_sha256": "e9a2f4f9b673f36f1aed5a9bf050d3bb2504172d2f717a605a368f967a2057c7"
+  "plan_sha256": "62bf3dcc9b7a4025ce8d4d3974436a2547020ee3e4f508cf206a0649dbab5eae"
 }
