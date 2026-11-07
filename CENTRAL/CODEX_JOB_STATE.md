@@ -1,4 +1,6 @@
 status: RUNNING
+executor_status: PENDING
+executor_note: CUTOVER_ACCEPTANCE_ORDER: exact native publication returns LEGACY_EXACT_RETIREMENT_REQUIRED. Existing immutable plan requires controlled native workflow acceptance before legacy COMPLETE. Exact legacy COMPLETE CI ACK and transport retirement are required before production native publication. Need user decision on two-stage acceptance with the same Writer and a production smoke receipt after retirement. Local candidate c25131facef3777ece5e9374f0d0c27bb95b2fc4 verified, no main publication.
 task_id: GOV-003-FULL-CUTOVER-20261107
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
@@ -31,8 +33,6 @@ resolved_skill_chain: SKILLS/execution-planner/SKILL.md
 architecture_review_triggers: calendar_age
 governance_stage_bundle: workspace-hygiene>rule_audit>rule_audit>workspace-hygiene
 execution_scope: ROADMAP_JOB
-executor_status: ACTIVE
-executor_note: RUNNING lock acquired; executor continues in the current control flow
 running_main_base: 0032025b5e511073c1b74c1c039797368af56f42
 running_input_blob: 38d50ba79b678411062a43d9424f2dfb0a2ca477
 execution_plan_path: TEMPORARY/GOV-003-FULL-CUTOVER-20261107/execution-plan.json
