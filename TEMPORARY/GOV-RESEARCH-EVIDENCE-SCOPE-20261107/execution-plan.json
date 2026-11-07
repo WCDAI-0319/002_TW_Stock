@@ -1981,8 +1981,144 @@
     "state": "SKIPPED"
   },
   "ledger": {
-    "units": {},
-    "executions": [],
+    "units": {
+      "DIAGNOSE": {
+        "state": "DONE",
+        "outputs": {
+          "evidence": {
+            "pr_head": "6c6b749a0c06dd9730db220d759e5f230d489b9b",
+            "base": "63b5447e44466e5fb1625797b6ae737044018586",
+            "input_blob": "4999fb19b7df55c8b51b3685fd822a79d7bb0b51",
+            "original_lock": "d4d15315dba95438a35f0d962d94c669eb855015",
+            "prior_task_terminal": "ab62ce476a6efd712a5863609d26c95557917f24",
+            "decisions": {
+              "A": "SIMPLIFY single DATA owner and distinct procedure",
+              "B": "KEEP existing dispatch and CAS",
+              "C": "KEEP native routing and single writer",
+              "D": "SIMPLIFY independent proxy versus formal PIT/G",
+              "E": "KEEP lightweight Candidate and formal Module/Freeze gates",
+              "F": "KEEP selected checks and exact CI",
+              "G": "KEEP registry and Git rollback; DEFER cleanup",
+              "H": "SIMPLIFY dependent blockers and independent continuation"
+            },
+            "protected": "Existing 2017-2025 shadow prohibition, formal PIT/G/Freeze/2026 and source verdicts remain. No original data or replay."
+          }
+        },
+        "output_fingerprint": "467d957547839f5af3504b3e43913dab41c9b0f3cd49fb4c94b59c121aaa7373",
+        "consumed_inputs": {},
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [],
+        "skill": null,
+        "plan_version": 1,
+        "material_effects": {},
+        "material_text_identities": {},
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "turn_id": "01a1b40e-147d-7151-bb97-c443b9e7b327",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\13\\rollout-2026-10-13T02-33-03-01a12e71-e966-7071-8736-c33ea5c6da38_01a13163-c2f6-7530-a2e5-787824f916a6.jsonl",
+          "writer_ownership_certified": false
+        }
+      },
+      "IMPLEMENT": {
+        "state": "DONE",
+        "outputs": {
+          "evidence": {
+            "source_git_blobs": {
+              "DATA/PROJECT_DATA_TRUST_POLICY.md": "383498df9b9e422c0c9d305cc02c0316bc2ded8c",
+              "CENTRAL/WORKSPACE_POLICY.md": "6798065828bb8c302e939fffb686ebe313d76855",
+              "SKILLS/execution-planner/SKILL.md": "32efb740bcbd29cf37b96db647f5acedec7d29f3",
+              "README.md": "f9c19bdc53a2b906bc3fc2ef32e80a2993ff0345"
+            },
+            "before_git_blobs": {
+              "DATA/PROJECT_DATA_TRUST_POLICY.md": "72caa4de3018fde21a6da537c1b6d4434f80d0b4",
+              "CENTRAL/WORKSPACE_POLICY.md": "85b978bd9b01f792900a87bcf693e114cf8312db",
+              "SKILLS/execution-planner/SKILL.md": "563fe4f59d66e7e04a7c0b2b0b2f20c592ec8b79",
+              "README.md": "e857c4753e73dd343af10e094e8248cd8f0dfd6a"
+            },
+            "terminal_report_dependency_snapshot": {
+              "path": "RESULTS/GOV-RESEARCH-EVIDENCE-SCOPE-20261107.md",
+              "hash_mode": "UTF8_LF",
+              "sha256": "39858bd8db3120199894b1fd1b389d4c231fc0d1210df5c292efaeed62ae05ea",
+              "text": "# Research evidence use and scoped blocking\n\nTask GOV-RESEARCH-EVIDENCE-SCOPE-20261107 implements the bounded governance clarification from PR #1, source `6c6b749a0c06dd9730db220d759e5f230d489b9b`.\n\nThe data trust policy owns exploratory, formal, and paper or LIVE evidence use. An independent, lawful, reproducible proxy may support an authorized exploratory Candidate. The original source restrictions still govern a prohibited source under any label. Record source gaps at the affected consumer, time and materiality. Independent work may continue inside the same authority. Unknown inputs stay NA or UNKNOWN.\n\nThe four document edits keep the machine workflow projection, existing formal PIT and G decisions, Job2 Freeze, Job4.5 science and 2026 seal intact. README points to the DATA owner, WORKSPACE_POLICY owns continuation, and the Planner describes the affected-unit procedure. AGENTS already directs recovery through README and WORKSPACE_POLICY.\n\n| Area | Disposition |\n| --- | --- |\n| A ownership | Simplified under the DATA policy, with role-specific pointers. |\n| B dispatch | Kept the native READY, lock, CAS, CI and ACK procedure. |\n| C runtime and Agent | Kept native identity verification and the original Writer. |\n| D PIT | Clarified proxy provenance, blocked same-source relabeling and retained formal gates. |\n| E Candidate and Module | Kept evidence lineage and formal adoption gates. |\n| F validation | Kept selected checks and terminal verification. |\n| G knowledge and rollback | Kept Registry ownership and exact Git rollback. Unrelated cleanup deferred. |\n| H autonomy | Clarified dependent blockers and independent authorized continuation. |\n\nThe machine manifest records the exact file identities, focused case decisions, actual test receipts, original Task/Input/Base/Lock, and final ledger. The external exact-main CI, matching ACK and retirement records govern formal closure. No real research run, source certification, or live execution was performed.\n"
+            },
+            "projection_block_identical": true,
+            "pr_source_head": "6c6b749a0c06dd9730db220d759e5f230d489b9b",
+            "decision_cases": {
+              "independent_free_reconstructible_proxy": "PIT_PROXY_RESEARCH_ONLY",
+              "same_prohibited_source_relabel": "REJECT",
+              "illegal_lookahead_or_unknown_availability": "BLOCK_DEPENDENT_COMPARISON",
+              "formal_g_or_2026_relaxation": "REJECT",
+              "paper_fill": "MODELED_ASSUMPTION_ONLY"
+            }
+          }
+        },
+        "output_fingerprint": "aa96109664fba8daba2a9c307d355a15c945e18757eb0066554919a836a0bad7",
+        "consumed_inputs": {
+          "prior": "467d957547839f5af3504b3e43913dab41c9b0f3cd49fb4c94b59c121aaa7373"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "DATA/PROJECT_DATA_TRUST_POLICY.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "SKILLS/execution-planner/SKILL.md",
+          "README.md"
+        ],
+        "skill": null,
+        "plan_version": 1,
+        "material_effects": {
+          "DATA/PROJECT_DATA_TRUST_POLICY.md": "25e79545a3cbb4b52e5c9edee5881fe6f96aecff06ae7926cb822129573c6e48",
+          "CENTRAL/WORKSPACE_POLICY.md": "6f46edb8e4ae09788284912e4e58f6650ec1f36e73b916de2cf2de873893c78e",
+          "SKILLS/execution-planner/SKILL.md": "c6bc87b1a6ca800405709c1f142a827cdfc9c46a65a6925e64641219eb1ad105",
+          "README.md": "11ff6e965df6cbdb17d53d545145dde9cd1dbefcb5d228f67730072fbd53f268"
+        },
+        "material_text_identities": {
+          "DATA/PROJECT_DATA_TRUST_POLICY.md": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "5e2da9058a5e701e4e02670cc8cb8917dd16d5eba23a2b8f7ba0719221ef2a9c"
+          },
+          "CENTRAL/WORKSPACE_POLICY.md": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "9be1bffc6b6c9ff0f1306d7fc37fe84493e8c17d0f8789ad9dfc460357d01226"
+          },
+          "SKILLS/execution-planner/SKILL.md": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "c6bc87b1a6ca800405709c1f142a827cdfc9c46a65a6925e64641219eb1ad105"
+          },
+          "README.md": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "96128bb1a09f9a4da7190c074dada91767fc322e813915d5cce3986db68004dd"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "turn_id": "01a1b40e-147d-7151-bb97-c443b9e7b327",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\13\\rollout-2026-10-13T02-33-03-01a12e71-e966-7071-8736-c33ea5c6da38_01a13163-c2f6-7530-a2e5-787824f916a6.jsonl",
+          "writer_ownership_certified": false
+        }
+      }
+    },
+    "executions": [
+      {
+        "unit_id": "DIAGNOSE",
+        "plan_version": 1,
+        "output_fingerprint": "467d957547839f5af3504b3e43913dab41c9b0f3cd49fb4c94b59c121aaa7373",
+        "consumed_inputs": {}
+      },
+      {
+        "unit_id": "IMPLEMENT",
+        "plan_version": 1,
+        "output_fingerprint": "aa96109664fba8daba2a9c307d355a15c945e18757eb0066554919a836a0bad7",
+        "consumed_inputs": {
+          "prior": "467d957547839f5af3504b3e43913dab41c9b0f3cd49fb4c94b59c121aaa7373"
+        }
+      }
+    ],
     "reads": {},
     "artifacts": {},
     "derivations": {},
