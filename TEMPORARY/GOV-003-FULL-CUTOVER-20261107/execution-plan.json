@@ -4312,6 +4312,192 @@
           "writer_ownership_certified": false
         },
         "escalation_reason": "CONTINUING_WRITER_CONFIGURED_PROFILE"
+      },
+      "OWNER_AND_CI": {
+        "state": "DONE",
+        "outputs": {
+          "gates_and_ci": {
+            "controlled_transport": {
+              "mode": "isolated_bare_git_remote",
+              "competition": "ONE_WINNER",
+              "immutable_input": "PASS",
+              "same_task_resume_cancel_successor": "PASS"
+            },
+            "focused_native_and_transport_tests": 64,
+            "legacy_002_job_and_policy_tests": 76,
+            "candidate_ci": "NOT_RUN_ON_REMOTE",
+            "job5_admin_archive": "Historical original verified audit and SHA preserved; raw archive not opened."
+          }
+        },
+        "output_fingerprint": "f4d05341c3e24aeda339c0af87059f4125c121348edf32e23e4f40d4d9b613b9",
+        "consumed_inputs": {
+          "NATIVE_CORE": "8961b5167b39a688663470b6593816a3f06365f34721fa0a6c664c4950634963",
+          "NATIVE_CORE:file:tools/dispatch.py": "d4954d7c1dd7bf05bc978febdd08ee5aab2759236edce1bdb4c0d620f846e8f6",
+          "NATIVE_CORE:file:tools/dispatch_transaction.py": "2d208864e487b10096610b30d4d185c0191ba47fd7cf362806aac3aa966a53ab",
+          "NATIVE_CORE:file:tools/dispatch_002_authority.py": "41bcca3844528b4115ad78db8e20e691bfacd4d56fe0922b455f7907c9a5fcef",
+          "NATIVE_CORE:file:tools/dispatch_jev.py": "c4ab1959f7638ff0f53e2f93f76e0f5460610733fa00b9656a550b4235e9dd96",
+          "NATIVE_CORE:file:CENTRAL/AI_RUNTIME_LEVELS.json": "37763473dc386b745f4254923444fdea17377ee5c51e85b121e4dcbb132b65ce",
+          "NATIVE_CORE:file:CENTRAL/SKILL_ROUTING_POLICY.json": "8ce4f8aeab18a6d176404793ac16ba60bd4fd71c9594e2c6762e2a33a52bc27d",
+          "NATIVE_CORE:file:CENTRAL/CODEX_INPUT.md": "a99732ef9cbec0bd4d1133f7aadf9ac0890f49d689c4921344b5af09cf6fb7c1",
+          "NATIVE_CORE:file:CENTRAL/CODEX_JOB_STATE.md": "fc444a157134268a92e41c433075b554645e4d0b72d3553ff1884f6e7b630ead"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "tools/do_job_preflight.ps1",
+          "tools/set_executor_status.ps1",
+          "tools/ack_dispatch.ps1",
+          "tools/finalize_dispatch.ps1",
+          "tools/validate_dispatch_content.ps1",
+          "tools/validate_terminal_current_status.ps1",
+          "tools/validate_terminal_evidence.ps1",
+          "tools/gpt_dispatch_write_scope.ps1",
+          "tools/dispatch_legacy_cutover.py",
+          "tools/verify_dispatch_package.py",
+          "tools/run_dispatch_checks.py",
+          ".github/workflows/governance.yml",
+          "tests/test_dispatch.py",
+          "tests/test_native_receipts.py",
+          "tests/test_routing_plan.py",
+          "tests/test_dispatch_jev.py",
+          "tests/test_dispatch_transaction.py",
+          "tests/test_dispatch_002_authority.py",
+          "tests/test_governance_cutover.py",
+          "tests/test_govauto2_continuation.py",
+          "tests/test_job_scoped_controller.py",
+          "tests/test_roadmap_v4.py",
+          "tests/test_project_data_policy_alignment.py"
+        ],
+        "skill": null,
+        "plan_version": 2,
+        "material_effects": {
+          "tools/do_job_preflight.ps1": "350be84938b1db3fa53834ff16bbf7891b06d9811d19ded797d03a318ff04f5e",
+          "tools/set_executor_status.ps1": "9006bc6c3b0c1d10490cd762928bc804dba6170f034be910b449f728f5812ae4",
+          "tools/ack_dispatch.ps1": "0c9627abfd1bc76226a6f751d03b5c6ad22afe0cafcd638c832ac971ea4319a4",
+          "tools/finalize_dispatch.ps1": "505c35638d6e3898e63f0e9a067fa4a1e4b0ce736a66544dace969f231b7b81e",
+          "tools/validate_dispatch_content.ps1": "fa57109c51a778819da49f8a4d0a7e558db1b9f2e8d7ca382c87d615936c4064",
+          "tools/validate_terminal_current_status.ps1": "a0c397fe56bf996838d6925c1ed3effeea29513797b38f032ab4aa801ad1ba00",
+          "tools/validate_terminal_evidence.ps1": "37e637b3ba716f6c0f6feba6e800b36c780fd334feaafea814031f752d127f38",
+          "tools/gpt_dispatch_write_scope.ps1": "a7a271d338accc84af0d192f8db1e4011f17a4f1e084a20b5618e17f5dbdaca8",
+          "tools/dispatch_legacy_cutover.py": "25fee8806f11cd6e4bf3f581f68dbf9bd3bf655527bd1add1e5f2a68af2093cd",
+          "tools/verify_dispatch_package.py": "5a57d2c131eb33b17f1e9d62812e536108ee3a8ec1e3727c45ef2ecd49773002",
+          "tools/run_dispatch_checks.py": "46c3a7b69afedd0c6bfff8dce32807b9a3b5a62d471f449e07820daebbbe513d",
+          ".github/workflows/governance.yml": "2ce3b0668211f15cbd86b97d511158c5a124291d16a6d862f54e848c8ed2a406",
+          "tests/test_dispatch.py": "75d69e24b1ab9e7adb4625caca6f37eed98c0284aa56cd2ce0397389e422289f",
+          "tests/test_native_receipts.py": "2dbbb685dff20502da3db536ec5cbb490a49cb930f0425096d961f4328181bbc",
+          "tests/test_routing_plan.py": "b0723fdc68654864869e2f24c9f1a35bab78c80077f0c871857a72b34fe9e950",
+          "tests/test_dispatch_jev.py": "4593df180313aa3aedbe48b996de8d92c1b980c0e70e5689af7ff46744ced054",
+          "tests/test_dispatch_transaction.py": "9a29c9a39393bb099e338588eebd14b9d9f40f6f351d9f46a33f121b3bd6c57d",
+          "tests/test_dispatch_002_authority.py": "772b501dd8317f7d4aa24de0ff05267b45f60757e4d2e62b2de9984201460914",
+          "tests/test_governance_cutover.py": "315c9e52ca66f0e71890a379dbc2598f72a3cfefc200c31019b022dcb3c17803",
+          "tests/test_govauto2_continuation.py": "526a26beb74554f5392b47b5954d33ec480bd09fd713e35c727dc265c08bb6b4",
+          "tests/test_job_scoped_controller.py": "a898823dd80ea6751805eb239781bd0dc513599896fc44be5aade139d797fefb",
+          "tests/test_roadmap_v4.py": "20d46d07d8ff2d811ac7b046e240f93c8642032b0efe6e3e0396db3868f1d783",
+          "tests/test_project_data_policy_alignment.py": "dcc73122351a8f95115378de4400d312abd40752c7b250faafb7e687ac3419a5"
+        },
+        "material_text_identities": {
+          "tools/do_job_preflight.ps1": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "d64356d5e24224d3b85f9cc73587a49b86ac72888a6a3a2399f43a4bab3acf32"
+          },
+          "tools/set_executor_status.ps1": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "3f823b46290630ddb5f61e5f1faa63f3f62732eace452f824842d1dfe26a8e51"
+          },
+          "tools/ack_dispatch.ps1": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "884f6d5b64f6dd408af1f0f438835fd970bfc86728eaf27c90db74a4d8bd3132"
+          },
+          "tools/finalize_dispatch.ps1": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "ddd17b27db090e74c21659b2ae76bba5f4965310588198a2a556cce392e10cf0"
+          },
+          "tools/validate_dispatch_content.ps1": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "417767e49abd4f7ed2a6bd36a8da39c48f92d7f854133a6d20de0f01d0ace11b"
+          },
+          "tools/validate_terminal_current_status.ps1": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "3b1c53c3088e9f876f669d07194ffc090f1b34a874e0808bdee4b621a4a863bb"
+          },
+          "tools/validate_terminal_evidence.ps1": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "0f0ca6386fdf4f7cbaf47adc435b1e87cc2a83072761cc263fc89b79c8c67f7e"
+          },
+          "tools/gpt_dispatch_write_scope.ps1": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "4e775e780469a5be7633acf408dcc68f10652fafb9a80a65416cd35a18f8e3d4"
+          },
+          "tools/dispatch_legacy_cutover.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "39b9492aa03ead605fc37b92762adb24c548b7afc6d674a08e5d372f10906cc5"
+          },
+          "tools/verify_dispatch_package.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "c8d6b85297cf5f46c682014c90405310f5777b8022231523d7e23e8c5649a804"
+          },
+          "tools/run_dispatch_checks.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "53e59bd89b0f64c9cdb11bb68a2f75f90cf6e115943a30cac11376650584e1af"
+          },
+          ".github/workflows/governance.yml": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "9b3908870798b8467fe0ea5213a2f2ce54e12db8f04d4b7915ce8dca7bedbe09"
+          },
+          "tests/test_dispatch.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "da00f9e969334df315dea5b0568b8e64bfff48378ab2a417aa68676d0aa929e0"
+          },
+          "tests/test_native_receipts.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "433379f6e5dfa0b64d88b9a6d51015b8e8146619d5cea534750212d58faa34c2"
+          },
+          "tests/test_routing_plan.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "c26a830f2239271e4fdec8e4a9379a98b3dac1404a2d6250a45ad5ff112d8dab"
+          },
+          "tests/test_dispatch_jev.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "988e2d2a242dc86dc847959eed1190ac33e7fd247f7d8b2f66a458b774dabc07"
+          },
+          "tests/test_dispatch_transaction.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "9db2a8f69570abf4520669a049bfd5413af36976bee4b1336c56d19490f27e4f"
+          },
+          "tests/test_dispatch_002_authority.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "8a6b2f5c0c923d54fb61ef4fb085a03b1cfa92983dc6b3656bbc5e55368d0774"
+          },
+          "tests/test_governance_cutover.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "a4263ed634b3fdca9ada10c4f48b89646eb17f5f4fac5173cf1bd43d96e80dac"
+          },
+          "tests/test_govauto2_continuation.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "5b98d88556ea763b2d5ffb811db89027551fdb276b6dcc81626124d544cfe975"
+          },
+          "tests/test_job_scoped_controller.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "d3fb0d22eb10df4415c9d7f0d2bee5e79da280b1441c15fa45603bcba0ae10e3"
+          },
+          "tests/test_roadmap_v4.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "5e710caaab70c3bb88e153a125bd726a2f388070c0eec96a29610d6942e0dc48"
+          },
+          "tests/test_project_data_policy_alignment.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "2382eed0a817ef59334e349f0884ebd49d3f62c8244cbe5c2133373c657d1bd9"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a1b5d3-f1d0-7ca3-b783-211ef8016b86",
+          "turn_id": "01a1b5eb-7c79-7dc2-bec0-f02f6c27b6e2",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\11\\07\\rollout-2026-11-07T19-45-28-01a1b5d3-f1d0-7ca3-b783-211ef8016b86.jsonl",
+          "writer_ownership_certified": false
+        },
+        "escalation_reason": "CONTINUING_WRITER_CONFIGURED_PROFILE"
       }
     },
     "executions": [
@@ -4334,6 +4520,22 @@
         "consumed_inputs": {
           "SOURCE_MAP": "ea692990e16ec4884ffd650486eba5edd400532d1628b988e1523d5bc9f89b5c",
           "LEGACY_GATES": "9e5a3a19fdfc608c1cbd58b9a4282e9f2e76dd94187462c9ff10f60833644755"
+        }
+      },
+      {
+        "unit_id": "OWNER_AND_CI",
+        "plan_version": 2,
+        "output_fingerprint": "f4d05341c3e24aeda339c0af87059f4125c121348edf32e23e4f40d4d9b613b9",
+        "consumed_inputs": {
+          "NATIVE_CORE": "8961b5167b39a688663470b6593816a3f06365f34721fa0a6c664c4950634963",
+          "NATIVE_CORE:file:tools/dispatch.py": "d4954d7c1dd7bf05bc978febdd08ee5aab2759236edce1bdb4c0d620f846e8f6",
+          "NATIVE_CORE:file:tools/dispatch_transaction.py": "2d208864e487b10096610b30d4d185c0191ba47fd7cf362806aac3aa966a53ab",
+          "NATIVE_CORE:file:tools/dispatch_002_authority.py": "41bcca3844528b4115ad78db8e20e691bfacd4d56fe0922b455f7907c9a5fcef",
+          "NATIVE_CORE:file:tools/dispatch_jev.py": "c4ab1959f7638ff0f53e2f93f76e0f5460610733fa00b9656a550b4235e9dd96",
+          "NATIVE_CORE:file:CENTRAL/AI_RUNTIME_LEVELS.json": "37763473dc386b745f4254923444fdea17377ee5c51e85b121e4dcbb132b65ce",
+          "NATIVE_CORE:file:CENTRAL/SKILL_ROUTING_POLICY.json": "8ce4f8aeab18a6d176404793ac16ba60bd4fd71c9594e2c6762e2a33a52bc27d",
+          "NATIVE_CORE:file:CENTRAL/CODEX_INPUT.md": "a99732ef9cbec0bd4d1133f7aadf9ac0890f49d689c4921344b5af09cf6fb7c1",
+          "NATIVE_CORE:file:CENTRAL/CODEX_JOB_STATE.md": "fc444a157134268a92e41c433075b554645e4d0b72d3553ff1884f6e7b630ead"
         }
       }
     ],
