@@ -1,31 +1,19 @@
-status: CANCELLED
-administrative_disposition: USER_CANCELLED_UNFINISHED_NOT_FORMAL_TERMINAL
-administrative_note: Job 5 未結案，行政退場
-administrative_audit_path: TEMPORARY/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/administrative-exit-20261107.json
-administrative_prior_dispatch_head: a5587ef879bffe502297ee58abfc5eb208819dff
-administrative_original_lock_commit: 991c725ddd5d3cf5e3e6ffa839dac41ca18307a1
-administrative_prior_input_blob: 9d49012924b0bbc3f0afe1634f5a22ad669eb1ef
-administrative_exact_main_head: 0032025b5e511073c1b74c1c039797368af56f42
-administrative_prior_plan_reference: a5587ef879bffe502297ee58abfc5eb208819dff:TEMPORARY/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/execution-plan.json
-administrative_prior_plan_blob: 17c2d1334620e7dbd0dbd2e85c66cc3e4450b4c0
-administrative_terminal_ack: NOT_ISSUED
-administrative_rearm_requires_fresh_READY: true
-input_hash_or_blob: 6c6fc9379db4e9022cfe72e389eb757b92999ac8
-task_id: JOB5-GIM-ARCHITECTURE-RESEARCH-20261107
-task_class: research_data
+status: READY
+task_id: GOV-003-FULL-CUTOVER-20261107
+task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
 dispatch_base_commit: 0032025b5e511073c1b74c1c039797368af56f42
-dispatch_parent_commit: e0346d42d77b6d769b115a3d1a0da001280dcd56
-mainline_job: JOB5
-transition_from_job: JOB4_5
-transition_to_job: JOB5
-authority_mode: GOVERNANCE_TRANSITION
+dispatch_parent_commit: 0bcedf18cbbac8a3a63e439da11b9b9b322d27a7
+mainline_job: JOB4_5
+reopen_job: JOB4_5
+reopen_from_job: JOB4_5
+authority_mode: GOVERNANCE_REOPEN
 job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: GIMJ51107
-ingress: DATA/Download/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107.md
+terminal_status_sync_token: GOV0031107
+ingress: DATA/Download/GOV-003-FULL-CUTOVER-20261107.md
 intent_schema: EXECUTION_INTENT_V1
 recommended_level: LEVEL_4
 recommended_runtime_display: GPT-6.1 Sol / XHigh
@@ -33,11 +21,9 @@ recommended_profile: SOL_XHIGH
 execution_profile: SOL_XHIGH
 runtime_model: gpt-6.1-sol
 runtime_reasoning_effort: xhigh
-executor_thread_id: 01a12e71-e966-7071-8736-c33ea5c6da38
-execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
-read_paths: CENTRAL/DISPATCH_CONTRACT.md, CENTRAL/ROADMAP.md, CENTRAL/SPEC.md, CENTRAL/MAINLINE_AUTHORIZATION.json, CENTRAL/ACTIVE_JOB_CONTRACT.json, DATA/PROJECT_DATA_TRUST_POLICY.md, CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json, MODEL/LATEST_MODEL.md, CODE/research/job4_rotation_replay.py, CODE/research/job4_rotation_exit_clock.py, CODE/research/job4_rotation_metrics.py, CODE/research/job45_held_routine_batch.py
-input_path: CENTRAL/CODEX_INPUT.md
-skill_route_class: research_data
-resolved_skill_chain: SKILLS/execution-planner/SKILL.md
-architecture_review_triggers: calendar_age,roadmap_phase
+executor_thread_id: 01a1b5d3-f1d0-7ca3-b783-211ef8016b86
+execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock_002_Gov
 execution_scope: ROADMAP_JOB
+read_paths: AGENTS.md, README.md, CENTRAL/DISPATCH_CONTRACT.md, CENTRAL/WORKSPACE_POLICY.md, CENTRAL/MAINLINE_AUTHORIZATION.json, CENTRAL/ACTIVE_JOB_CONTRACT.json, CENTRAL/AI_RUNTIME_LEVELS.json, CENTRAL/SKILL_ROUTING_POLICY.json, CENTRAL/SPEC.md, CENTRAL/ROADMAP.md, DATA/PROJECT_DATA_TRUST_POLICY.md
+input_path: CENTRAL/CODEX_INPUT.md
+input_hash_or_blob: 38d50ba79b678411062a43d9424f2dfb0a2ca477
