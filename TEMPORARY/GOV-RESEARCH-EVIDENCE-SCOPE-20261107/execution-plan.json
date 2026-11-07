@@ -72,7 +72,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 3,
+  "version": 4,
   "amendments": [
     {
       "version": 2,
@@ -96,6 +96,18 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "IMPLEMENT"
+    },
+    {
+      "version": 4,
+      "parent_plan_sha256": "7408b6cb2978e597640df91fbc868989ec729769a7faa718dfd54ce2e54a8290",
+      "kind": "ROUTING_FACTS",
+      "reason": "Reuse the same verified readonly native reviewer for the DATA-only delta.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "REVIEW"
+      ],
+      "subject_unit_id": null
     }
   ],
   "units": [
@@ -604,8 +616,8 @@
             "reasoning": null,
             "verified": false
           },
-          "handle": "tools/.runtime/codex/GOV-RESEARCH-EVIDENCE-SCOPE-20261107/review-baton.json",
-          "reused": false
+          "handle": "01a1b41f-6564-72f2-81d4-bcc4c308d755",
+          "reused": true
         },
         "retry_disposition": null,
         "requested_profile": "SOL_XHIGH",
@@ -616,9 +628,9 @@
         "manual_authorization_scope": null,
         "manual_runtime_unavailable_verified": false,
         "routing_reason": "task_type:governance_repair; governance_risk; DETERMINISTIC_FLOOR_FALLBACK",
-        "reused_agent_or_thread": false,
-        "reuse_handle_or_baton_pointer": "tools/.runtime/codex/GOV-RESEARCH-EVIDENCE-SCOPE-20261107/review-baton.json",
-        "new_agent_reason_if_any": "independent_review",
+        "reused_agent_or_thread": true,
+        "reuse_handle_or_baton_pointer": "01a1b41f-6564-72f2-81d4-bcc4c308d755",
+        "new_agent_reason_if_any": null,
         "continuing_owner": false,
         "parallel_with": [],
         "scope_paths": [],
@@ -1425,8 +1437,8 @@
             "reasoning": null,
             "verified": false
           },
-          "handle": "tools/.runtime/codex/GOV-RESEARCH-EVIDENCE-SCOPE-20261107/review-baton.json",
-          "reused": false
+          "handle": "01a1b41f-6564-72f2-81d4-bcc4c308d755",
+          "reused": true
         },
         "retry_disposition": null,
         "requested_profile": "SOL_XHIGH",
@@ -1437,9 +1449,9 @@
         "manual_authorization_scope": null,
         "manual_runtime_unavailable_verified": false,
         "routing_reason": "task_type:governance_repair; governance_risk; DETERMINISTIC_FLOOR_FALLBACK",
-        "reused_agent_or_thread": false,
-        "reuse_handle_or_baton_pointer": "tools/.runtime/codex/GOV-RESEARCH-EVIDENCE-SCOPE-20261107/review-baton.json",
-        "new_agent_reason_if_any": "independent_review",
+        "reused_agent_or_thread": true,
+        "reuse_handle_or_baton_pointer": "01a1b41f-6564-72f2-81d4-bcc4c308d755",
+        "new_agent_reason_if_any": null,
         "continuing_owner": false,
         "parallel_with": [],
         "scope_paths": [],
@@ -2282,7 +2294,16 @@
       "mode": "CHILD",
       "lineage": "GOV-RESEARCH-EVIDENCE-SCOPE-20261107",
       "domain": "source_evidence_review",
-      "handles": [],
+      "handles": [
+        {
+          "handle": "01a1b41f-6564-72f2-81d4-bcc4c308d755",
+          "lineage": "GOV-RESEARCH-EVIDENCE-SCOPE-20261107",
+          "domain": "source_evidence_review",
+          "available": true,
+          "trustworthy": true,
+          "profile": "SOL_XHIGH"
+        }
+      ],
       "shared_state": [],
       "new_agent_reason": "independent_review",
       "baton_pointer": "tools/.runtime/codex/GOV-RESEARCH-EVIDENCE-SCOPE-20261107/review-baton.json",
@@ -2312,5 +2333,5 @@
       "TERMINAL"
     ]
   ],
-  "plan_sha256": "7408b6cb2978e597640df91fbc868989ec729769a7faa718dfd54ce2e54a8290"
+  "plan_sha256": "74fd3c4512ec83c6cf52b60f30df35c99d30f6a599ad08ba1617485c7396cb64"
 }
