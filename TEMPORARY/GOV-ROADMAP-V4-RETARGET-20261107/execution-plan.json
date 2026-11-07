@@ -83,8 +83,21 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 1,
-  "amendments": [],
+  "version": 2,
+  "amendments": [
+    {
+      "version": 2,
+      "parent_plan_sha256": "292a6defac9726905fa2b3777a7b3c4c3aab79a44511acbbf470e07a80e91000",
+      "kind": "CHECKER_OR_POLICY_INVALIDATION",
+      "reason": "Use current checker definitions for the changed prospective continuation tests",
+      "invalidated": [],
+      "invalidated_checks": [
+        "SKILLS/rule_audit/SKILL.md:governance_full_regressions"
+      ],
+      "added": [],
+      "subject_unit_id": null
+    }
+  ],
   "units": [
     {
       "unit_id": "DIAGNOSE",
@@ -1943,7 +1956,7 @@
         "tests.test_job2_autonomy_contract",
         "tests.test_governance_simplification"
       ],
-      "fingerprint": "b2a288ba2ba81878559fc2f8937fac50729093326a31ec784d2aaa6c4416a5f9",
+      "fingerprint": "629c7cef6632e319e705ed8914ffdaed2645e425b7be45db5a62ec71c89e6d78",
       "unknown_inputs_fresh_required": false
     }
   ],
@@ -1996,8 +2009,199 @@
     "state": "SKIPPED"
   },
   "ledger": {
-    "units": {},
-    "executions": [],
+    "units": {
+      "DIAGNOSE": {
+        "state": "DONE",
+        "outputs": {
+          "evidence": {
+            "pr_head": "07dda53b34eb86bda9231a5cd9c848ae244b3765",
+            "proposal_blob": "70c8b2ca672210fdb795d4cc5a911371b9c57fba",
+            "base": "28b4c4ab2613d261cc41dd26484e7f9f08152766",
+            "lock": "b0e9230c70ab4c870731ebde62d299b6b19a8687",
+            "confirmed_drift": [
+              "Current canonical Roadmap has Jobs 0\u20136; PR maps the approved prospective V4 order",
+              "Current job_authority and job_controller hardcode JOB6 2026 access",
+              "Current supervisor and frozen held-routine execution include a 15-holding check"
+            ],
+            "decision": "Use one versioned SPEC execution policy and Roadmap stage rules. Leave historical carriers immutable and put prospective fill/ticket validation in CODE/job5.",
+            "prior_terminal": {
+              "main": "28b4c4ab2613d261cc41dd26484e7f9f08152766",
+              "dispatch": "a2830fba371b07c7c83052aeeb90eff414ba6143",
+              "ci_run": 42341954553,
+              "ack": "6190b19efcc5a6206105c4149df61580016f33f1"
+            }
+          }
+        },
+        "output_fingerprint": "e7928dfdea8729756e40473a22414e49a27a176f96758da91baed097b86c8723",
+        "consumed_inputs": {},
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [],
+        "skill": null,
+        "plan_version": 1,
+        "material_effects": {},
+        "material_text_identities": {},
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "turn_id": "01a1b4b7-c712-7c52-a843-3caf5f5bd00f",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\13\\rollout-2026-10-13T02-33-03-01a12e71-e966-7071-8736-c33ea5c6da38_01a13163-c2f6-7530-a2e5-787824f916a6.jsonl",
+          "writer_ownership_certified": false
+        }
+      },
+      "IMPLEMENT": {
+        "state": "DONE",
+        "outputs": {
+          "evidence": {
+            "source_git_blobs": {
+              "CENTRAL/SPEC.md": "05455885f76645b24c6961724c9853c56ce673b7",
+              "CENTRAL/ROADMAP.md": "87c8deee76f5f1308227948193254cf3322f8f8f",
+              "CENTRAL/WORKSPACE_POLICY.md": "b14a9c24380bf4df233a94f86b2e561aabd1d45a",
+              "tools/job_authority.py": "3f8dd1a69d71d3644c4a46286910d994e7ef4d65",
+              "tools/job_controller.py": "aa12076f10944764995e161c7965d4edb99c83d6",
+              "CODE/job5/execution.py": "37e6c9c6b6ce89a2209b3c30b6db6bdc2a747b1a",
+              "tests/test_roadmap_v4.py": "3d13dd4d5649bcd83ccacde76e55bbaa959ea65c",
+              "tests/test_job5_execution.py": "c51a685a6581175f61114f58ad9f41b068e3b0dc",
+              "tests/test_govauto2_continuation.py": "e982f4a46d624f4bdc652f2b7f702db44880cc55"
+            },
+            "before_git_blobs": {
+              "CENTRAL/SPEC.md": "8eacc462fb41efb45e67c0a59efc6b413a8c92ef",
+              "CENTRAL/ROADMAP.md": "da2d7a05973849a18650ca888c4c43ad50922406",
+              "CENTRAL/WORKSPACE_POLICY.md": "6798065828bb8c302e939fffb686ebe313d76855",
+              "tools/job_authority.py": "bbab0db67b1f4f0583dad3f044b3e5938ce66d13",
+              "tools/job_controller.py": "013afd20ca9a11574dbedf8b9b1b222f9c6ae99e",
+              "CODE/job5/execution.py": "ABSENT",
+              "tests/test_roadmap_v4.py": "ABSENT",
+              "tests/test_job5_execution.py": "ABSENT",
+              "tests/test_govauto2_continuation.py": "1996edbfbcf6f292ee4442c9a97eead5896f035c"
+            },
+            "terminal_report_dependency_snapshot": {
+              "path": "RESULTS/GOV-ROADMAP-V4-RETARGET-20261107.md",
+              "hash_mode": "UTF8_LF",
+              "sha256": "44da015715c6525a774ed994deac83a072ef1efd57fa19308c454974b503ff8e",
+              "text": "# 002 Roadmap V4 migration\n\nTask: GOV-ROADMAP-V4-RETARGET-20261107\nStatus: COMPLETE\nterminal_status_sync_token: ROADMAPV41107\njev_checkpoint_manifest: RESULTS/GOV-ROADMAP-V4-RETARGET-20261107.json\n\nThis task implements the prospective Roadmap and SPEC migration from PR #2 head `07dda53b34eb86bda9231a5cd9c848ae244b3765`. The inherited Job4.5 research terminal is preserved with 42 accepted units and its original provenance limits. The next task is the separately published Job4.5 to Job5 transition under the same user authorization.\n\nThe Roadmap now assigns architecture research to Job5, 2019 attribution and new alpha to Job6, recursive optimization to Job7, BSL shadow and paper to Job8, and independently authorized 2026 OOS to Job9. The 65% recursive floor belongs to Job7. The SPEC owns the matched continuous 2017\u20132025 evaluation, the 70x and nine strict annual-win targets, and the 35 bps per side prospective research policy.\n\nThe prospective ticket planner admits required G sells before discretionary orders, splits round and odd lots, preserves explicit unfilled observations and reserves purchases against confirmed buying power. A fillable required ticket beyond the target produces bounded study limits. An unfilled required ticket alone does not. The comparison reports research completion separately from historical acceptance. Simulation, including the future Job5 matched account, still requires valid source and actual market/fill evidence for each observed research outcome.\n\nThe machine manifest records affected tests, exact source bytes, active authority and task evidence. Final exact-main CI, matching ACK and retired transport are separate durable records. This migration has no scientific replay or candidate adoption.\n"
+            },
+            "focused_tests": {
+              "argv": [
+                "-B",
+                "-m",
+                "unittest",
+                "tests.test_roadmap_v4",
+                "tests.test_job5_execution"
+              ],
+              "exit_code": 0,
+              "elapsed_seconds": 0.24,
+              "output_sha256": "9a6fe6d48bdf1316b9b324cf3e0d2b707f88d03039b94712187ad14908bbb62a",
+              "source_hashes": {
+                "CENTRAL/SPEC.md": "f9796b20310b8b0f14b850116734027d1704b0197ddd7ff506fd5a3733bd729e",
+                "CENTRAL/ROADMAP.md": "bb68e083f8169c587e28645900e2cc9859f541aff027608a413ce6ac5fd9e18d",
+                "CENTRAL/WORKSPACE_POLICY.md": "6b0675a4701dac7524457379f9260c947d8b8761f805ede4c019b6d3c6e6cf29",
+                "tools/job_authority.py": "bea1d4ebb174dce7874645b66d8f7cd22fe207859761b03ccd871c579443eda3",
+                "tools/job_controller.py": "a428c5dae81f924cf90d145a6ca80c351f82d254ecc3655592495dd5f3fd80db",
+                "CODE/job5/execution.py": "c998594bb295fd2defb664c3832b84a8d53534bd4d9f14b1ad8806bde40ce50f",
+                "tests/test_roadmap_v4.py": "4e7eafe9d43545cd7b99ed65a23b4735fb4cee91bff4e32984c691c37a6591a0",
+                "tests/test_job5_execution.py": "bb69a8798d2b7ddc073bd9cd70e091ce26119875b7ed72c613a866bb8c387d00",
+                "tests/test_govauto2_continuation.py": "0182aac85889a6cac567015f2330ec12c2e314eac77f2dc75a2433c337068089"
+              }
+            },
+            "workflow_projection_unchanged": true
+          }
+        },
+        "output_fingerprint": "e1e6983732de97b1f3cf3dd1c9429da0b779e9f01d739d20871c5dc0ed3a81a1",
+        "consumed_inputs": {
+          "prior": "e7928dfdea8729756e40473a22414e49a27a176f96758da91baed097b86c8723"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "CENTRAL/SPEC.md",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "tools/job_authority.py",
+          "tools/job_controller.py",
+          "CODE/job5/execution.py",
+          "tests/test_roadmap_v4.py",
+          "tests/test_job5_execution.py",
+          "tests/test_govauto2_continuation.py"
+        ],
+        "skill": null,
+        "plan_version": 2,
+        "material_effects": {
+          "CENTRAL/SPEC.md": "9d1552484604680a45548ba3717b3f2f8aad4c5e1a17a14ae42a56f031d9213a",
+          "CENTRAL/ROADMAP.md": "c7785798a90015d9f661bab0d079bae0eb5c4667ac2ac2ee94bf562e91e835b5",
+          "CENTRAL/WORKSPACE_POLICY.md": "db41a0ad1c1b501b2756d9ebdeb5382e28ed6d0cf5f36f4d3c74efed0a256bd6",
+          "tools/job_authority.py": "97b3ccf10cc15af88e781b33917c48428cc021c7b47f911930fef48b20f1944f",
+          "tools/job_controller.py": "81635d67dcbdb11df24da023bc98af76cdf9581b3a97144b05e8881790d39101",
+          "CODE/job5/execution.py": "c998594bb295fd2defb664c3832b84a8d53534bd4d9f14b1ad8806bde40ce50f",
+          "tests/test_roadmap_v4.py": "4e7eafe9d43545cd7b99ed65a23b4735fb4cee91bff4e32984c691c37a6591a0",
+          "tests/test_job5_execution.py": "bb69a8798d2b7ddc073bd9cd70e091ce26119875b7ed72c613a866bb8c387d00",
+          "tests/test_govauto2_continuation.py": "0182aac85889a6cac567015f2330ec12c2e314eac77f2dc75a2433c337068089"
+        },
+        "material_text_identities": {
+          "CENTRAL/SPEC.md": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "f9796b20310b8b0f14b850116734027d1704b0197ddd7ff506fd5a3733bd729e"
+          },
+          "CENTRAL/ROADMAP.md": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "bb68e083f8169c587e28645900e2cc9859f541aff027608a413ce6ac5fd9e18d"
+          },
+          "CENTRAL/WORKSPACE_POLICY.md": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "6b0675a4701dac7524457379f9260c947d8b8761f805ede4c019b6d3c6e6cf29"
+          },
+          "tools/job_authority.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "bea1d4ebb174dce7874645b66d8f7cd22fe207859761b03ccd871c579443eda3"
+          },
+          "tools/job_controller.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "a428c5dae81f924cf90d145a6ca80c351f82d254ecc3655592495dd5f3fd80db"
+          },
+          "CODE/job5/execution.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "c998594bb295fd2defb664c3832b84a8d53534bd4d9f14b1ad8806bde40ce50f"
+          },
+          "tests/test_roadmap_v4.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "4e7eafe9d43545cd7b99ed65a23b4735fb4cee91bff4e32984c691c37a6591a0"
+          },
+          "tests/test_job5_execution.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "bb69a8798d2b7ddc073bd9cd70e091ce26119875b7ed72c613a866bb8c387d00"
+          },
+          "tests/test_govauto2_continuation.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "0182aac85889a6cac567015f2330ec12c2e314eac77f2dc75a2433c337068089"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "turn_id": "01a1b4b7-c712-7c52-a843-3caf5f5bd00f",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\13\\rollout-2026-10-13T02-33-03-01a12e71-e966-7071-8736-c33ea5c6da38_01a13163-c2f6-7530-a2e5-787824f916a6.jsonl",
+          "writer_ownership_certified": false
+        }
+      }
+    },
+    "executions": [
+      {
+        "unit_id": "DIAGNOSE",
+        "plan_version": 1,
+        "output_fingerprint": "e7928dfdea8729756e40473a22414e49a27a176f96758da91baed097b86c8723",
+        "consumed_inputs": {}
+      },
+      {
+        "unit_id": "IMPLEMENT",
+        "plan_version": 2,
+        "output_fingerprint": "e1e6983732de97b1f3cf3dd1c9429da0b779e9f01d739d20871c5dc0ed3a81a1",
+        "consumed_inputs": {
+          "prior": "e7928dfdea8729756e40473a22414e49a27a176f96758da91baed097b86c8723"
+        }
+      }
+    ],
     "reads": {},
     "artifacts": {},
     "derivations": {},
@@ -2056,5 +2260,5 @@
       "TERMINAL"
     ]
   ],
-  "plan_sha256": "292a6defac9726905fa2b3777a7b3c4c3aab79a44511acbbf470e07a80e91000"
+  "plan_sha256": "f47e3c37eeb2b9da6fd4395a75382e17cbb36dc037fcf0a5ce405600cb2b1ffc"
 }
