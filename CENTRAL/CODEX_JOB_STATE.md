@@ -1,6 +1,7 @@
 status: RUNNING
-executor_status: PENDING
-executor_note: CUTOVER_COORDINATOR_REPAIR_GRANT_REQUIRED: isolated candidate 8cd3198a4285507e80eec987336527bb8ae6adcb passed 31 tests. Unmodified validator rejected actual mutation outside compiled plan for tools/execution_planner.py, plan amendment changes acceptance, and dynamic class is not authorized. Need Coordinator to publish exact one-use bounded repair for sole additional verifier path, preserving original v3 input/base/plan/lock/Writer and the ACTlVATION_PENDING stage declaration. No canonical patch publication.
+executor_status: ACTIVE
+executor_note: executor resumed and continues in the current control flow
+executor_checkpoint: 0032025b5e511073c1b74c1c039797368af56f42
 task_id: GOV-003-FULL-CUTOVER-20261107
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
