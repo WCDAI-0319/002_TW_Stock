@@ -89,7 +89,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 7,
+  "version": 9,
   "amendments": [
     {
       "version": 2,
@@ -157,6 +157,28 @@
       "parent_plan_sha256": "4b614fed9f909b13b779815cd8e1d27a49849ee2b812b04c8a733cb462eff896",
       "kind": "LOCAL_RETRY",
       "reason": "Complete the bounded terminal packaging inventory for the existing staged handoff gate. The 37 staged paths are already verified against the plan.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "TERMINAL"
+    },
+    {
+      "version": 8,
+      "parent_plan_sha256": "2bdacd6d89ff5f734611172fc2f04fa754eac6f5375915b1a80729d34a16f81a",
+      "kind": "SELECTIVE_INVALIDATION",
+      "reason": "Repair the exact failed remote CI compatibility findings within the published source scope; leave the cutover marker gated and retain all previous receipts.",
+      "invalidated": [
+        "PACKAGE_STAGE_ONE_TWO"
+      ],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "ISOLATE_AND_STAGE"
+    },
+    {
+      "version": 9,
+      "parent_plan_sha256": "d94ff1182ede522cc613246312791a5bf6688a30a6a64a1a401bf9b6fdf318ea",
+      "kind": "CHECKER_OR_POLICY_INVALIDATION",
+      "reason": "The exact source and selected input fingerprints changed. Prior local PASS receipts are historical.",
       "invalidated": [],
       "invalidated_checks": [],
       "added": [],
@@ -3453,9 +3475,9 @@
         "outputs": {
           "result": {
             "status": "PASS",
-            "candidate_commit": "c95fbf76297df4967aa21904f0975162762e91cf",
-            "candidate_tree": "3ca2163925f7513f874d9cc4df6524475018c60d",
-            "exact_git_revert": "dd81e5f979a98182f1fbe65f53722f4d77bb2eb1",
+            "candidate_commit": "5c24f0b1675835e707da98e0aa7de53590f335cc",
+            "candidate_tree": "3428f5e5faadff0b4bb29b5710f31fcc7bdfaf71",
+            "exact_git_revert": "38abe9826223b693231632dce019302df3e8a0ac",
             "source_blobs": {
               ".github/workflows/governance.yml": "7004cb470485101da3444bbe709a9d69a97052f4",
               "AGENTS.md": "e726271a30097cc48cb83a3a00a50118ca7b1ce1",
@@ -3468,7 +3490,7 @@
               "DATA/PROJECT_DATA_TRUST_POLICY.md": "ff5cdfbe62e2aa7772d4b6a39eae7dcfb162d513",
               "README.md": "8ba901371b31e078aca971a21c79f5c7ed1803f2",
               "SKILLS/execution-planner/SKILL.md": "03fd5b0dcaf57f99fd105210f6f808fee8e768cf",
-              "tests/test_dispatch.py": "30ddf283e7a75fa5a6de81c784fccf172f34f007",
+              "tests/test_dispatch.py": "d7ddf5383d5f7bb4c68723863844cc01caa578a2",
               "tests/test_dispatch_002_authority.py": "a9ddfa38c48634064a23627e8c6e81ddbd0ce5fc",
               "tests/test_dispatch_jev.py": "413b43664d2e159f4388063071e6168de3d7491f",
               "tests/test_dispatch_transaction.py": "70003cddaab6db64140635e9d599d387e212a386",
@@ -3476,25 +3498,34 @@
               "tests/test_native_receipts.py": "37b8ae2b921a4352607d44b5d01f667aed92770f",
               "tests/test_routing_plan.py": "d58a02415cf4de7e62a1a4040a5b5ab7af981032",
               "tools/README.md": "b9bce18edcd02d20b91a1b0c8aa4f28f177768ef",
-              "tools/ack_dispatch.ps1": "fb264c352f967bfcaee94007e402e02ec71b553b",
+              "tools/ack_dispatch.ps1": "8c0dc02b7190bc7e4a449413962e284f562f93a6",
               "tools/dispatch.py": "3734ec6bd7a7e1ee93e1c9cf608689c9975a9bb8",
               "tools/dispatch_002_authority.py": "514f28b11190236b926cdfa841d6e4acaa187f84",
               "tools/dispatch_jev.py": "4a1ad5a2041981d2d2d89cbac397ac43c9d44799",
               "tools/dispatch_legacy_cutover.py": "f7f87ec59dc2bbeab7d4413945ada8daafdd8051",
               "tools/dispatch_transaction.py": "025dc33922d3ff3f265c17790ad8254b70306a8c",
-              "tools/do_job_preflight.ps1": "4609db2a8800203b37ba85f60ff68c96ec3f0ce1",
-              "tools/finalize_dispatch.ps1": "807c7709b67c1059f36571e22b7a4496b51b2c45",
+              "tools/do_job_preflight.ps1": "bb4006d022c9469f5ed24c6e360b2f1465a3c83d",
+              "tools/finalize_dispatch.ps1": "f4fa3759a1a3936a31dea79ed7f4150a8d61d261",
               "tools/run_dispatch_checks.py": "06ca36dbead9ac20285bfcb9c9cd1e235fa284a6",
-              "tools/set_executor_status.ps1": "ff7436073f6290482b07783cbb98ce83c7293a46",
+              "tools/set_executor_status.ps1": "2a16a7c365c7ef94de7fd47c3e0eb5c3060f4ce7",
               "tools/verify_dispatch_package.py": "e16e421645082e4e8623d1cfbda11e0260d2f81c"
             },
             "isolated_transactions": "PASS",
-            "corrected_review_paths": [
-              ".github/workflows/governance.yml"
-            ]
+            "ci_compatibility_repair": {
+              "universal": {
+                "tests": 58,
+                "status": "PASS",
+                "local_log_sha256": "cfcfca9b7afde41dc776f63c360e2e0f49456dfac685ec4d827afd1050f85fc7"
+              },
+              "native": {
+                "tests": 105,
+                "status": "PASS",
+                "local_log_sha256": "48760b285c874066a2e4a21399fb3bd0ac76f6bf1cc0a6f8e0560af6cd608637"
+              }
+            }
           }
         },
-        "output_fingerprint": "e096a8047d4972258eb66adcce38f13c11bd2a62254a2c63a5834467c1ebd8f1",
+        "output_fingerprint": "98ed11edf8276788b91ae1a95b50a2d8a739a9dd92cd238b5d3daba9ecaa9377",
         "consumed_inputs": {},
         "runtime_profile": "SOL_XHIGH",
         "mutations": [
@@ -3538,7 +3569,7 @@
           "tools/verify_dispatch_package.py"
         ],
         "skill": null,
-        "plan_version": 6,
+        "plan_version": 8,
         "material_effects": {
           ".github/workflows/governance.yml": "6212cfe82da8a7324e9c35add86ff656a204556a9cb7d81fff2d99f0d8813a13",
           "AGENTS.md": "046775d3bf62ad8b82f105223c355a9c04ecea02c531c24815452d583986a604",
@@ -3551,7 +3582,7 @@
           "DATA/PROJECT_DATA_TRUST_POLICY.md": "7473f35e928216440975303f6ec43195d287d07cdb338cc9af2c23a1e246faab",
           "README.md": "94710d6475e3fdc0fe585a59e3a76800685640c8f641b8a5c2cc739d9316b720",
           "SKILLS/execution-planner/SKILL.md": "65b43d7fc2cfd4b49ab679d3279366e0cf0499d6ab38b7883d0a92142bf21db3",
-          "tests/test_dispatch.py": "da00f9e969334df315dea5b0568b8e64bfff48378ab2a417aa68676d0aa929e0",
+          "tests/test_dispatch.py": "b396b0e91c35c1fff0beaab13ffa37d29ab29ac45684329ff32e800c86eb41e9",
           "tests/test_dispatch_002_authority.py": "58817d82bf1b4b9620f6900ee09888ee11643641c70e7e0dfb2004e67cb09ac9",
           "tests/test_dispatch_jev.py": "988e2d2a242dc86dc847959eed1190ac33e7fd247f7d8b2f66a458b774dabc07",
           "tests/test_dispatch_transaction.py": "9db2a8f69570abf4520669a049bfd5413af36976bee4b1336c56d19490f27e4f",
@@ -3563,17 +3594,17 @@
           "tests/test_roadmap_v4.py": "20d46d07d8ff2d811ac7b046e240f93c8642032b0efe6e3e0396db3868f1d783",
           "tests/test_routing_plan.py": "c26a830f2239271e4fdec8e4a9379a98b3dac1404a2d6250a45ad5ff112d8dab",
           "tools/README.md": "943cb529178e60aa9aee697472e9246e397269be9dc1c2b67c63fa4d6af15fa0",
-          "tools/ack_dispatch.ps1": "acf8603842480b0bfa535fde351449c4cae9fbc9403e58c0d4c42406f417eb1c",
+          "tools/ack_dispatch.ps1": "ad1f14d61e8447fc6798909ad6e61be3826768dd90b0317de54b7ffedf177445",
           "tools/dispatch.py": "566b06b7b1bcfba512647d5be280dda18c3bc56c707f8a3decb2a87909ece1f9",
           "tools/dispatch_002_authority.py": "f72ac3cc98bc02e577653f74149135916c9f2253b8ea0bca203a524e26828e69",
           "tools/dispatch_jev.py": "d8d2b1c3f2ce9f6bbb61b62156614a55203453e1f53d55890a762dd16a6a9f14",
           "tools/dispatch_legacy_cutover.py": "84ba6c97b4aadf54ede18f073a7740f923f546170bb67fba48917a2b230ec5be",
           "tools/dispatch_transaction.py": "2dffacf20a651ea47753b5d458a31325a1a59e2e4eb17e863520ca761ac3bc23",
-          "tools/do_job_preflight.ps1": "f1a5b9d03a2fea6e2f77e244eb45fdde2ef9cdcea98a152251e2259982b795c6",
-          "tools/finalize_dispatch.ps1": "a58f7dd9ece90ea3e936ae3d2b938d26b8300b86fbb46aab9572fdd93214e25f",
+          "tools/do_job_preflight.ps1": "f802c24630958c1d8c26666522ff217a28f8bf03ea409358d9de3d3438a3b992",
+          "tools/finalize_dispatch.ps1": "627ab73f8e99542f37a1b1ac849ab72ba39cb8fc6f20ef3bf99fd6840fb52d8f",
           "tools/gpt_dispatch_write_scope.ps1": "a7a271d338accc84af0d192f8db1e4011f17a4f1e084a20b5618e17f5dbdaca8",
           "tools/run_dispatch_checks.py": "53e59bd89b0f64c9cdb11bb68a2f75f90cf6e115943a30cac11376650584e1af",
-          "tools/set_executor_status.ps1": "c946eec78a526406927b1edfb377789b6f90ca8346e5299f3ea943b995014248",
+          "tools/set_executor_status.ps1": "38c7821aa1ef5bc7f52240314c5d1be7c8ed39c5ff3a0ca3d0e5935a286a884c",
           "tools/validate_dispatch_content.ps1": "fa57109c51a778819da49f8a4d0a7e558db1b9f2e8d7ca382c87d615936c4064",
           "tools/validate_terminal_current_status.ps1": "a0c397fe56bf996838d6925c1ed3effeea29513797b38f032ab4aa801ad1ba00",
           "tools/validate_terminal_evidence.ps1": "37e637b3ba716f6c0f6feba6e800b36c780fd334feaafea814031f752d127f38",
@@ -3626,7 +3657,7 @@
           },
           "tests/test_dispatch.py": {
             "hash_mode": "UTF8_LF",
-            "sha256": "da00f9e969334df315dea5b0568b8e64bfff48378ab2a417aa68676d0aa929e0"
+            "sha256": "b396b0e91c35c1fff0beaab13ffa37d29ab29ac45684329ff32e800c86eb41e9"
           },
           "tests/test_dispatch_002_authority.py": {
             "hash_mode": "UTF8_LF",
@@ -3674,7 +3705,7 @@
           },
           "tools/ack_dispatch.ps1": {
             "hash_mode": "UTF8_LF",
-            "sha256": "acf8603842480b0bfa535fde351449c4cae9fbc9403e58c0d4c42406f417eb1c"
+            "sha256": "ad1f14d61e8447fc6798909ad6e61be3826768dd90b0317de54b7ffedf177445"
           },
           "tools/dispatch.py": {
             "hash_mode": "UTF8_LF",
@@ -3698,11 +3729,11 @@
           },
           "tools/do_job_preflight.ps1": {
             "hash_mode": "UTF8_LF",
-            "sha256": "f1a5b9d03a2fea6e2f77e244eb45fdde2ef9cdcea98a152251e2259982b795c6"
+            "sha256": "f802c24630958c1d8c26666522ff217a28f8bf03ea409358d9de3d3438a3b992"
           },
           "tools/finalize_dispatch.ps1": {
             "hash_mode": "UTF8_LF",
-            "sha256": "a58f7dd9ece90ea3e936ae3d2b938d26b8300b86fbb46aab9572fdd93214e25f"
+            "sha256": "627ab73f8e99542f37a1b1ac849ab72ba39cb8fc6f20ef3bf99fd6840fb52d8f"
           },
           "tools/gpt_dispatch_write_scope.ps1": {
             "hash_mode": "UTF8_LF",
@@ -3714,7 +3745,7 @@
           },
           "tools/set_executor_status.ps1": {
             "hash_mode": "UTF8_LF",
-            "sha256": "c946eec78a526406927b1edfb377789b6f90ca8346e5299f3ea943b995014248"
+            "sha256": "38c7821aa1ef5bc7f52240314c5d1be7c8ed39c5ff3a0ca3d0e5935a286a884c"
           },
           "tools/validate_dispatch_content.ps1": {
             "hash_mode": "UTF8_LF",
@@ -3754,15 +3785,19 @@
             "production_smoke_id": "GOV-003-CUTOVER-SMOKE-RESTART-20261107",
             "production_activation": "PENDING",
             "legacy_prerequisites": "EXACT_CI_ACK_RETIREMENT",
-            "prior_independent_findings": 11,
+            "prior_failed_ci_sha": "d0877ceac80bc5473d745b9c0d5352cb5456f798",
             "reviewed_correction_paths": [
-              ".github/workflows/governance.yml"
+              "tests/test_dispatch.py",
+              "tools/ack_dispatch.ps1",
+              "tools/do_job_preflight.ps1",
+              "tools/finalize_dispatch.ps1",
+              "tools/set_executor_status.ps1"
             ]
           }
         },
-        "output_fingerprint": "0ffc9bd4d13517e0acffb74b7bd6b3f8dad72ed4ffead0b2f85b2f911784fb28",
+        "output_fingerprint": "68d384e3e0ace1c2ba02042ce03a131ddbd875ede4271655440479bfd9978370",
         "consumed_inputs": {
-          "ISOLATE_AND_STAGE": "e096a8047d4972258eb66adcce38f13c11bd2a62254a2c63a5834467c1ebd8f1",
+          "ISOLATE_AND_STAGE": "98ed11edf8276788b91ae1a95b50a2d8a739a9dd92cd238b5d3daba9ecaa9377",
           "ISOLATE_AND_STAGE:file:.github/workflows/governance.yml": "6212cfe82da8a7324e9c35add86ff656a204556a9cb7d81fff2d99f0d8813a13",
           "ISOLATE_AND_STAGE:file:AGENTS.md": "046775d3bf62ad8b82f105223c355a9c04ecea02c531c24815452d583986a604",
           "ISOLATE_AND_STAGE:file:CENTRAL/AI_RUNTIME_LEVELS.json": "be58026ace5d8c16286ad8951725e7037ea2b538875bbc23fbd3d32c063e1ee3",
@@ -3774,7 +3809,7 @@
           "ISOLATE_AND_STAGE:file:DATA/PROJECT_DATA_TRUST_POLICY.md": "7473f35e928216440975303f6ec43195d287d07cdb338cc9af2c23a1e246faab",
           "ISOLATE_AND_STAGE:file:README.md": "94710d6475e3fdc0fe585a59e3a76800685640c8f641b8a5c2cc739d9316b720",
           "ISOLATE_AND_STAGE:file:SKILLS/execution-planner/SKILL.md": "65b43d7fc2cfd4b49ab679d3279366e0cf0499d6ab38b7883d0a92142bf21db3",
-          "ISOLATE_AND_STAGE:file:tests/test_dispatch.py": "da00f9e969334df315dea5b0568b8e64bfff48378ab2a417aa68676d0aa929e0",
+          "ISOLATE_AND_STAGE:file:tests/test_dispatch.py": "b396b0e91c35c1fff0beaab13ffa37d29ab29ac45684329ff32e800c86eb41e9",
           "ISOLATE_AND_STAGE:file:tests/test_dispatch_002_authority.py": "58817d82bf1b4b9620f6900ee09888ee11643641c70e7e0dfb2004e67cb09ac9",
           "ISOLATE_AND_STAGE:file:tests/test_dispatch_jev.py": "988e2d2a242dc86dc847959eed1190ac33e7fd247f7d8b2f66a458b774dabc07",
           "ISOLATE_AND_STAGE:file:tests/test_dispatch_transaction.py": "9db2a8f69570abf4520669a049bfd5413af36976bee4b1336c56d19490f27e4f",
@@ -3786,17 +3821,17 @@
           "ISOLATE_AND_STAGE:file:tests/test_roadmap_v4.py": "20d46d07d8ff2d811ac7b046e240f93c8642032b0efe6e3e0396db3868f1d783",
           "ISOLATE_AND_STAGE:file:tests/test_routing_plan.py": "c26a830f2239271e4fdec8e4a9379a98b3dac1404a2d6250a45ad5ff112d8dab",
           "ISOLATE_AND_STAGE:file:tools/README.md": "943cb529178e60aa9aee697472e9246e397269be9dc1c2b67c63fa4d6af15fa0",
-          "ISOLATE_AND_STAGE:file:tools/ack_dispatch.ps1": "acf8603842480b0bfa535fde351449c4cae9fbc9403e58c0d4c42406f417eb1c",
+          "ISOLATE_AND_STAGE:file:tools/ack_dispatch.ps1": "ad1f14d61e8447fc6798909ad6e61be3826768dd90b0317de54b7ffedf177445",
           "ISOLATE_AND_STAGE:file:tools/dispatch.py": "566b06b7b1bcfba512647d5be280dda18c3bc56c707f8a3decb2a87909ece1f9",
           "ISOLATE_AND_STAGE:file:tools/dispatch_002_authority.py": "f72ac3cc98bc02e577653f74149135916c9f2253b8ea0bca203a524e26828e69",
           "ISOLATE_AND_STAGE:file:tools/dispatch_jev.py": "d8d2b1c3f2ce9f6bbb61b62156614a55203453e1f53d55890a762dd16a6a9f14",
           "ISOLATE_AND_STAGE:file:tools/dispatch_legacy_cutover.py": "84ba6c97b4aadf54ede18f073a7740f923f546170bb67fba48917a2b230ec5be",
           "ISOLATE_AND_STAGE:file:tools/dispatch_transaction.py": "2dffacf20a651ea47753b5d458a31325a1a59e2e4eb17e863520ca761ac3bc23",
-          "ISOLATE_AND_STAGE:file:tools/do_job_preflight.ps1": "f1a5b9d03a2fea6e2f77e244eb45fdde2ef9cdcea98a152251e2259982b795c6",
-          "ISOLATE_AND_STAGE:file:tools/finalize_dispatch.ps1": "a58f7dd9ece90ea3e936ae3d2b938d26b8300b86fbb46aab9572fdd93214e25f",
+          "ISOLATE_AND_STAGE:file:tools/do_job_preflight.ps1": "f802c24630958c1d8c26666522ff217a28f8bf03ea409358d9de3d3438a3b992",
+          "ISOLATE_AND_STAGE:file:tools/finalize_dispatch.ps1": "627ab73f8e99542f37a1b1ac849ab72ba39cb8fc6f20ef3bf99fd6840fb52d8f",
           "ISOLATE_AND_STAGE:file:tools/gpt_dispatch_write_scope.ps1": "a7a271d338accc84af0d192f8db1e4011f17a4f1e084a20b5618e17f5dbdaca8",
           "ISOLATE_AND_STAGE:file:tools/run_dispatch_checks.py": "53e59bd89b0f64c9cdb11bb68a2f75f90cf6e115943a30cac11376650584e1af",
-          "ISOLATE_AND_STAGE:file:tools/set_executor_status.ps1": "c946eec78a526406927b1edfb377789b6f90ca8346e5299f3ea943b995014248",
+          "ISOLATE_AND_STAGE:file:tools/set_executor_status.ps1": "38c7821aa1ef5bc7f52240314c5d1be7c8ed39c5ff3a0ca3d0e5935a286a884c",
           "ISOLATE_AND_STAGE:file:tools/validate_dispatch_content.ps1": "fa57109c51a778819da49f8a4d0a7e558db1b9f2e8d7ca382c87d615936c4064",
           "ISOLATE_AND_STAGE:file:tools/validate_terminal_current_status.ps1": "a0c397fe56bf996838d6925c1ed3effeea29513797b38f032ab4aa801ad1ba00",
           "ISOLATE_AND_STAGE:file:tools/validate_terminal_evidence.ps1": "37e637b3ba716f6c0f6feba6e800b36c780fd334feaafea814031f752d127f38",
@@ -3808,19 +3843,19 @@
           "RESULTS/GOV-003-FULL-CUTOVER-RESTART-20261107/ISOLATION.json"
         ],
         "skill": null,
-        "plan_version": 6,
+        "plan_version": 8,
         "material_effects": {
-          "RESULTS/GOV-003-FULL-CUTOVER-RESTART-20261107.md": "80902426dd1b2c27bbd7c45e3ae219dc72a7c51bb7438e7bd7b524ad6e50865d",
-          "RESULTS/GOV-003-FULL-CUTOVER-RESTART-20261107/ISOLATION.json": "f4f4a93bf77614dcfbb88242ac100e10bce72d3224c888d1df07a24a48e4cbc8"
+          "RESULTS/GOV-003-FULL-CUTOVER-RESTART-20261107.md": "32dc160f945396bf85b383b7bc87a05a21d09bc257ce18ac62d2ec87bfe08cc4",
+          "RESULTS/GOV-003-FULL-CUTOVER-RESTART-20261107/ISOLATION.json": "f4c6c83aab48d9666a3e1a0768283e76e666aaf666615794f23778635728d4a9"
         },
         "material_text_identities": {
           "RESULTS/GOV-003-FULL-CUTOVER-RESTART-20261107.md": {
             "hash_mode": "UTF8_LF",
-            "sha256": "80902426dd1b2c27bbd7c45e3ae219dc72a7c51bb7438e7bd7b524ad6e50865d"
+            "sha256": "32dc160f945396bf85b383b7bc87a05a21d09bc257ce18ac62d2ec87bfe08cc4"
           },
           "RESULTS/GOV-003-FULL-CUTOVER-RESTART-20261107/ISOLATION.json": {
             "hash_mode": "UTF8_LF",
-            "sha256": "f4f4a93bf77614dcfbb88242ac100e10bce72d3224c888d1df07a24a48e4cbc8"
+            "sha256": "f4c6c83aab48d9666a3e1a0768283e76e666aaf666615794f23778635728d4a9"
           }
         },
         "native_runtime": {
@@ -3835,7 +3870,7 @@
         "escalation_reason": "CONTINUING_WRITER_CONFIGURED_PROFILE"
       },
       "TERMINAL_REVIEW": {
-        "state": "DONE",
+        "state": "INVALIDATED",
         "outputs": {
           "result": {
             "status": "PASS",
@@ -4212,7 +4247,7 @@
         }
       },
       "TERMINAL": {
-        "state": "DONE",
+        "state": "WAIT_INPUT",
         "outputs": {
           "result": {
             "status": "PASS",
@@ -4575,6 +4610,58 @@
         "consumed_inputs": {
           "TERMINAL_REVIEW": "3fef6aebaedce9bccff9892291c0f916e451e19a4eb5fdb9e51b742be7557533"
         }
+      },
+      {
+        "unit_id": "ISOLATE_AND_STAGE",
+        "plan_version": 8,
+        "output_fingerprint": "98ed11edf8276788b91ae1a95b50a2d8a739a9dd92cd238b5d3daba9ecaa9377",
+        "consumed_inputs": {}
+      },
+      {
+        "unit_id": "PACKAGE_STAGE_ONE_TWO",
+        "plan_version": 8,
+        "output_fingerprint": "68d384e3e0ace1c2ba02042ce03a131ddbd875ede4271655440479bfd9978370",
+        "consumed_inputs": {
+          "ISOLATE_AND_STAGE": "98ed11edf8276788b91ae1a95b50a2d8a739a9dd92cd238b5d3daba9ecaa9377",
+          "ISOLATE_AND_STAGE:file:.github/workflows/governance.yml": "6212cfe82da8a7324e9c35add86ff656a204556a9cb7d81fff2d99f0d8813a13",
+          "ISOLATE_AND_STAGE:file:AGENTS.md": "046775d3bf62ad8b82f105223c355a9c04ecea02c531c24815452d583986a604",
+          "ISOLATE_AND_STAGE:file:CENTRAL/AI_RUNTIME_LEVELS.json": "be58026ace5d8c16286ad8951725e7037ea2b538875bbc23fbd3d32c063e1ee3",
+          "ISOLATE_AND_STAGE:file:CENTRAL/CODEX_INPUT.md": "b4297290ec633cd539d6c909da703aff760c71d0dad27dc3dd96e71c15bf8c5a",
+          "ISOLATE_AND_STAGE:file:CENTRAL/CODEX_JOB_STATE.md": "61a1f200faf187fc1ebe175406cb910aa978c80861e8d5243cd0b1d8fc28ce67",
+          "ISOLATE_AND_STAGE:file:CENTRAL/DISPATCH_CONTRACT.md": "d36f309fc89e8be43b4d0a64bc75569e586ca3669a080e911537611367ea525f",
+          "ISOLATE_AND_STAGE:file:CENTRAL/SKILL_ROUTING_POLICY.json": "0638ddb0a4435f0d48337e19bb1ce8a9f67f349cd4c636efad86d9ad18f440e8",
+          "ISOLATE_AND_STAGE:file:CENTRAL/WORKSPACE_POLICY.md": "66bd557571474c96453fc8915547503ca5aaad6eacc813e1bc94fae85f3b4782",
+          "ISOLATE_AND_STAGE:file:DATA/PROJECT_DATA_TRUST_POLICY.md": "7473f35e928216440975303f6ec43195d287d07cdb338cc9af2c23a1e246faab",
+          "ISOLATE_AND_STAGE:file:README.md": "94710d6475e3fdc0fe585a59e3a76800685640c8f641b8a5c2cc739d9316b720",
+          "ISOLATE_AND_STAGE:file:SKILLS/execution-planner/SKILL.md": "65b43d7fc2cfd4b49ab679d3279366e0cf0499d6ab38b7883d0a92142bf21db3",
+          "ISOLATE_AND_STAGE:file:tests/test_dispatch.py": "b396b0e91c35c1fff0beaab13ffa37d29ab29ac45684329ff32e800c86eb41e9",
+          "ISOLATE_AND_STAGE:file:tests/test_dispatch_002_authority.py": "58817d82bf1b4b9620f6900ee09888ee11643641c70e7e0dfb2004e67cb09ac9",
+          "ISOLATE_AND_STAGE:file:tests/test_dispatch_jev.py": "988e2d2a242dc86dc847959eed1190ac33e7fd247f7d8b2f66a458b774dabc07",
+          "ISOLATE_AND_STAGE:file:tests/test_dispatch_transaction.py": "9db2a8f69570abf4520669a049bfd5413af36976bee4b1336c56d19490f27e4f",
+          "ISOLATE_AND_STAGE:file:tests/test_govauto2_continuation.py": "526a26beb74554f5392b47b5954d33ec480bd09fd713e35c727dc265c08bb6b4",
+          "ISOLATE_AND_STAGE:file:tests/test_governance_cutover.py": "7e5cbc2c989a0e038f45580988a2ee39dd3a5e3dc26d89b61028e52c6774a6ac",
+          "ISOLATE_AND_STAGE:file:tests/test_job_scoped_controller.py": "a898823dd80ea6751805eb239781bd0dc513599896fc44be5aade139d797fefb",
+          "ISOLATE_AND_STAGE:file:tests/test_native_receipts.py": "7ee5616af6e8aadb53f13da10b8216132accf400f2e5041422ed77caf2fe2d0c",
+          "ISOLATE_AND_STAGE:file:tests/test_project_data_policy_alignment.py": "dcc73122351a8f95115378de4400d312abd40752c7b250faafb7e687ac3419a5",
+          "ISOLATE_AND_STAGE:file:tests/test_roadmap_v4.py": "20d46d07d8ff2d811ac7b046e240f93c8642032b0efe6e3e0396db3868f1d783",
+          "ISOLATE_AND_STAGE:file:tests/test_routing_plan.py": "c26a830f2239271e4fdec8e4a9379a98b3dac1404a2d6250a45ad5ff112d8dab",
+          "ISOLATE_AND_STAGE:file:tools/README.md": "943cb529178e60aa9aee697472e9246e397269be9dc1c2b67c63fa4d6af15fa0",
+          "ISOLATE_AND_STAGE:file:tools/ack_dispatch.ps1": "ad1f14d61e8447fc6798909ad6e61be3826768dd90b0317de54b7ffedf177445",
+          "ISOLATE_AND_STAGE:file:tools/dispatch.py": "566b06b7b1bcfba512647d5be280dda18c3bc56c707f8a3decb2a87909ece1f9",
+          "ISOLATE_AND_STAGE:file:tools/dispatch_002_authority.py": "f72ac3cc98bc02e577653f74149135916c9f2253b8ea0bca203a524e26828e69",
+          "ISOLATE_AND_STAGE:file:tools/dispatch_jev.py": "d8d2b1c3f2ce9f6bbb61b62156614a55203453e1f53d55890a762dd16a6a9f14",
+          "ISOLATE_AND_STAGE:file:tools/dispatch_legacy_cutover.py": "84ba6c97b4aadf54ede18f073a7740f923f546170bb67fba48917a2b230ec5be",
+          "ISOLATE_AND_STAGE:file:tools/dispatch_transaction.py": "2dffacf20a651ea47753b5d458a31325a1a59e2e4eb17e863520ca761ac3bc23",
+          "ISOLATE_AND_STAGE:file:tools/do_job_preflight.ps1": "f802c24630958c1d8c26666522ff217a28f8bf03ea409358d9de3d3438a3b992",
+          "ISOLATE_AND_STAGE:file:tools/finalize_dispatch.ps1": "627ab73f8e99542f37a1b1ac849ab72ba39cb8fc6f20ef3bf99fd6840fb52d8f",
+          "ISOLATE_AND_STAGE:file:tools/gpt_dispatch_write_scope.ps1": "a7a271d338accc84af0d192f8db1e4011f17a4f1e084a20b5618e17f5dbdaca8",
+          "ISOLATE_AND_STAGE:file:tools/run_dispatch_checks.py": "53e59bd89b0f64c9cdb11bb68a2f75f90cf6e115943a30cac11376650584e1af",
+          "ISOLATE_AND_STAGE:file:tools/set_executor_status.ps1": "38c7821aa1ef5bc7f52240314c5d1be7c8ed39c5ff3a0ca3d0e5935a286a884c",
+          "ISOLATE_AND_STAGE:file:tools/validate_dispatch_content.ps1": "fa57109c51a778819da49f8a4d0a7e558db1b9f2e8d7ca382c87d615936c4064",
+          "ISOLATE_AND_STAGE:file:tools/validate_terminal_current_status.ps1": "a0c397fe56bf996838d6925c1ed3effeea29513797b38f032ab4aa801ad1ba00",
+          "ISOLATE_AND_STAGE:file:tools/validate_terminal_evidence.ps1": "37e637b3ba716f6c0f6feba6e800b36c780fd334feaafea814031f752d127f38",
+          "ISOLATE_AND_STAGE:file:tools/verify_dispatch_package.py": "c2b6b5b8d83b6d677405db208805dc80c2f2e79bb0c29cebadaaa39935c4684d"
+        }
       }
     ],
     "reads": {},
@@ -4720,5 +4807,5 @@
       "TERMINAL"
     ]
   ],
-  "plan_sha256": "2bdacd6d89ff5f734611172fc2f04fa754eac6f5375915b1a80729d34a16f81a"
+  "plan_sha256": "dea2ec78bd9bfaca67f16392fb1cd21c814a0e243ef1105fcc33ff9277c3a18c"
 }
