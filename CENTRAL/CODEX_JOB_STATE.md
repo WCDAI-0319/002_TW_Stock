@@ -34,3 +34,7 @@ executor_status: ACTIVE
 executor_note: RUNNING lock acquired; executor continues in the current control flow
 running_main_base: 0032025b5e511073c1b74c1c039797368af56f42
 running_input_blob: 9d49012924b0bbc3f0afe1634f5a22ad669eb1ef
+execution_plan_path: TEMPORARY/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/execution-plan.json
+execution_plan_blob: 921502eb4b9dc13f558ec0395b13554398f5a250
+execution_plan_version: 1
+execution_plan_sha256: 2d47bebf496dfe942eac3a3e84db2fc91d0a6c3ec099ebd8a77e376522ec9757

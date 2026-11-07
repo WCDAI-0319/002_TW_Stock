@@ -1,0 +1,3107 @@
+{
+  "schema_version": 1,
+  "binding": {
+    "task_id": "JOB5-GIM-ARCHITECTURE-RESEARCH-20261107",
+    "task_class": "research_data",
+    "authority_mode": "GOVERNANCE_TRANSITION",
+    "base_commit": "0032025b5e511073c1b74c1c039797368af56f42",
+    "input_blob": "9d49012924b0bbc3f0afe1634f5a22ad669eb1ef",
+    "intent_sha256": "59e2399306388fe1f756074f27d5d6bc44deb1c0a7a0a7f87263e72abdaa7dfa",
+    "compiler_sha256": "979667109bb3a80d8fecac50a6d52d808376847bdf44ee01044e1bf501aa5f01",
+    "policy_sha256": "560f285cadec99a5ec440ee50c44c16cdf11ef9f64fbc50e7f0913055b5faa93",
+    "mainline_job": "JOB5",
+    "executor_thread_id": "01a12e71-e966-7071-8736-c33ea5c6da38",
+    "target_repo": "WCDAI-0319/002_TW_Stock",
+    "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+    "configured_profile": "SOL_XHIGH"
+  },
+  "goal": "Perform segment B of pinned PR #2 under the V4 Job5 envelope: formally transition Job4.5 to Job5, carry out the matched GIM architecture study and close the research or reach the next actually evidenced reserved decision.",
+  "priorities": [
+    "Lock the V4 comparison before outcomes, audit the exact 002 source clock and verify the V5, held250 and 0050 controls on one continuous 2017\u20132025 NT$1m account with 35 bps per side.",
+    "Keep the same G and source inputs across the predeclared 2\u00d72 of winner drift and weak-capital recycling, then compare at least one materially distinct 002 architecture grounded in 002 evidence and prior-result deduplication.",
+    "Use pre-session observed prices and state, integer round and odd lots, T+2 settlement, G-first real ticket accounting and match actual observed market bars only after the plan. Price-touch, volume and odd-lot assumptions are explicitly modeled.",
+    "Run bounded ticket-limit studies only from observed fillable mandatory overflow; evaluate 2019 only as an architecture diagnostic. Reuse any still-valid exact evidence and isolate lawful exploratory units from missing source dependencies."
+  ],
+  "hard_boundaries": [
+    "Keep 2026 outcomes sealed, the existing adopted V5 and archived Job0\u20134.5 results immutable, the original thread as sole canonical Writer, and every G, long-only, no-leverage and evidence guard.",
+    "Use only 002 research inputs and code. The two 003 report pointers in PR #2 authorize governance and mechanism inspiration without any transfer of numerical results, data, model, code or receipts.",
+    "No paid sources, source-state promotions, live execution, Freeze, champion adoption, full 2019 repair, unbound Job transitions, policy rewrite or permanent controls change.",
+    "If existing terminal verification needs compatibility to recognize independently evidenced V4 Job5 completion, make only the exact necessary validator and test change, with existing Job4.5 verification and all CI gates preserved."
+  ],
+  "authority_envelope": {
+    "paths": [
+      "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+      "CENTRAL/MAINLINE_AUTHORIZATION.json",
+      "CENTRAL/CURRENT_STATUS.md",
+      "CODE/job5/**",
+      "tests/test_job5_*.py",
+      "tools/validate_terminal_current_status.ps1",
+      "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107.md",
+      "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107.json",
+      "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/**"
+    ],
+    "actions": [
+      "DATA_READINESS"
+    ]
+  },
+  "reserved_decisions": [
+    "G hard-limit relaxation or proven unresolved material economic/defense trade-off",
+    "Formal model adoption, Freeze or live trading",
+    "2026 outcomes opening",
+    "Any Job6 transition",
+    "New paid or credential access",
+    "Historical rewrite or deletion of unique evidence"
+  ],
+  "dynamic_branches": {},
+  "compiler_trace": [
+    "LOAD_INTENT_AND_PIN_BASE",
+    "VERIFY_AUTHORITY_AND_RESERVED_BOUNDARIES",
+    "INVENTORY_MINIMUM_CONTEXT",
+    "CLASSIFY_READ_VALIDATE_MUTATE_RESERVED",
+    "RESOLVE_OWNER_CLASSES",
+    "DIVIDE_WORK_UNITS_AND_DEPENDENCIES",
+    "RESOLVE_REQUIRED_SKILLS",
+    "RESOLVE_ROLLBACK_BACKUP_REQUIREMENT",
+    "RESOLVE_RUNTIME_AND_AGENT_REUSE",
+    "BUILD_ARTIFACT_AND_DATA_UNIQUENESS_MAP",
+    "BUILD_CHECK_VALIDATION_INVALIDATION_GRAPH",
+    "BUILD_TERMINAL_PLAN",
+    "JEV_OPTIMIZE",
+    "DETERMINISTIC_VERIFY_OPTIMIZED_PLAN",
+    "FREEZE_PIN_PLAN_VERSION"
+  ],
+  "execution_pipeline": [
+    "EXECUTE_UNITS",
+    "DELTA_REPLAN",
+    "TERMINAL_VERIFY",
+    "CI_ACK"
+  ],
+  "version": 1,
+  "amendments": [],
+  "units": [
+    {
+      "unit_id": "PROTOCOL",
+      "goal": "Predeclare V4 benchmark, market and account assumptions, source admission and causal comparison before outcome evaluation",
+      "task_type": "research_data",
+      "reads": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+        "DATA/PROJECT_DATA_TRUST_POLICY.md",
+        "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+        "DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/research/SKILL.md",
+        "SKILLS/data/SKILL.md",
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "MODEL/LATEST_MODEL.md",
+        "CODE/job5/execution.py",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "CODE/research/job4_capital_routing.py",
+        "CODE/research/job4_capital_auction.py",
+        "CODE/research/job4_concentration.py",
+        "CODE/research/job45_held_routine_batch.py",
+        "CODE/research/job4_opportunity_book.py",
+        "tools/job_controller.py",
+        "tools/validate_terminal_current_status.ps1",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-definition.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/protocol.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "DATA_READINESS"
+      ],
+      "inputs": {},
+      "outputs": [
+        "evidence"
+      ],
+      "side_effects": [
+        "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/protocol.json"
+      ],
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/data/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "PROTOCOL",
+        "parent_task_id": "JOB5-GIM-ARCHITECTURE-RESEARCH-20261107",
+        "goal": "Predeclare V4 benchmark, market and account assumptions, source admission and causal comparison before outcome evaluation",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a12e71-e966-7071-8736-c33ea5c6da38",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/protocol.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6.1 Sol / Max",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "PROTOCOL",
+            "goal": "Predeclare V4 benchmark, market and account assumptions, source admission and causal comparison before outcome evaluation",
+            "task_type": "pit_semantics",
+            "dependencies": [],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "2be3fab2788c7c480033e3bb9bed5aef55ce8eb7f557d3aad7c9eff79140f519"
+          },
+          "input_fingerprint": "2be3fab2788c7c480033e3bb9bed5aef55ce8eb7f557d3aad7c9eff79140f519",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "README.md",
+          "AGENTS.md",
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/AI_RUNTIME_LEVELS.json",
+          "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+          "DATA/PROJECT_DATA_TRUST_POLICY.md",
+          "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+          "DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv",
+          "SKILLS/execution-planner/SKILL.md",
+          "SKILLS/research/SKILL.md",
+          "SKILLS/data/SKILL.md",
+          "SKILLS/workspace-hygiene/SKILL.md",
+          "SKILLS/rule_audit/SKILL.md",
+          "MODEL/LATEST_MODEL.md",
+          "CODE/job5/execution.py",
+          "CODE/research/job4_rotation_replay.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_metrics.py",
+          "CODE/research/job4_capital_routing.py",
+          "CODE/research/job4_capital_auction.py",
+          "CODE/research/job4_concentration.py",
+          "CODE/research/job45_held_routine_batch.py",
+          "CODE/research/job4_opportunity_book.py",
+          "tools/job_controller.py",
+          "tools/validate_terminal_current_status.ps1",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-definition.json"
+        ],
+        "shared_state": [
+          "canonical-repo"
+        ],
+        "lineage": "JOB5-GIM-ARCHITECTURE-RESEARCH-20261107",
+        "domain": "job5_gim",
+        "routing_mode": "COORDINATOR"
+      }
+    },
+    {
+      "unit_id": "ENGINE",
+      "goal": "Implement and verify the prospective causal target and integer ticket/cash replay on the exact inherited 002 controls",
+      "task_type": "code_workflow",
+      "reads": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+        "DATA/PROJECT_DATA_TRUST_POLICY.md",
+        "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+        "DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/research/SKILL.md",
+        "SKILLS/data/SKILL.md",
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "MODEL/LATEST_MODEL.md",
+        "CODE/job5/execution.py",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "CODE/research/job4_capital_routing.py",
+        "CODE/research/job4_capital_auction.py",
+        "CODE/research/job4_concentration.py",
+        "CODE/research/job45_held_routine_batch.py",
+        "CODE/research/job4_opportunity_book.py",
+        "tools/job_controller.py",
+        "tools/validate_terminal_current_status.ps1",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-definition.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "CODE/job5/allocation.py",
+        "CODE/job5/replay.py",
+        "CODE/job5/sources.py",
+        "CODE/job5/research.py",
+        "tests/test_job5_replay.py",
+        "tests/test_job5_architecture.py"
+      ],
+      "reserved": [],
+      "actions": [],
+      "inputs": {
+        "prior": {
+          "unit": "PROTOCOL",
+          "projection": [
+            "evidence"
+          ]
+        }
+      },
+      "outputs": [
+        "evidence"
+      ],
+      "side_effects": [
+        "CODE/job5/allocation.py",
+        "CODE/job5/replay.py",
+        "CODE/job5/sources.py",
+        "CODE/job5/research.py",
+        "tests/test_job5_replay.py",
+        "tests/test_job5_architecture.py"
+      ],
+      "skills": [],
+      "runtime": {
+        "work_unit_id": "ENGINE",
+        "parent_task_id": "JOB5-GIM-ARCHITECTURE-RESEARCH-20261107",
+        "goal": "Implement and verify the prospective causal target and integer ticket/cash replay on the exact inherited 002 controls",
+        "task_type": "implementation",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "PROTOCOL"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "high",
+        "minimum_model_floor": "SOL_HIGH",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:implementation"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_3",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / High",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_HIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "high",
+          "display": "GPT-6.1 Sol / High",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_3",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_HIGH",
+        "effective_profile": "SOL_HIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:implementation; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a12e71-e966-7071-8736-c33ea5c6da38",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CODE/job5/allocation.py",
+          "CODE/job5/replay.py",
+          "CODE/job5/sources.py",
+          "CODE/job5/research.py",
+          "tests/test_job5_replay.py",
+          "tests/test_job5_architecture.py"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_3": "GPT-6.1 Sol / High",
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6.1 Sol / Max",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "ENGINE",
+            "goal": "Implement and verify the prospective causal target and integer ticket/cash replay on the exact inherited 002 controls",
+            "task_type": "implementation",
+            "dependencies": [
+              "PROTOCOL"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "90a87725d93fc6df59f3520461ba90eb50c53b63c4242c1c33f448f8cc2b4c22"
+          },
+          "input_fingerprint": "90a87725d93fc6df59f3520461ba90eb50c53b63c4242c1c33f448f8cc2b4c22",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_HIGH",
+            "floor_reasons": [
+              "task_type:implementation"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "README.md",
+          "AGENTS.md",
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/AI_RUNTIME_LEVELS.json",
+          "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+          "DATA/PROJECT_DATA_TRUST_POLICY.md",
+          "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+          "DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv",
+          "SKILLS/execution-planner/SKILL.md",
+          "SKILLS/research/SKILL.md",
+          "SKILLS/data/SKILL.md",
+          "SKILLS/workspace-hygiene/SKILL.md",
+          "SKILLS/rule_audit/SKILL.md",
+          "MODEL/LATEST_MODEL.md",
+          "CODE/job5/execution.py",
+          "CODE/research/job4_rotation_replay.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_metrics.py",
+          "CODE/research/job4_capital_routing.py",
+          "CODE/research/job4_capital_auction.py",
+          "CODE/research/job4_concentration.py",
+          "CODE/research/job45_held_routine_batch.py",
+          "CODE/research/job4_opportunity_book.py",
+          "tools/job_controller.py",
+          "tools/validate_terminal_current_status.ps1",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-definition.json"
+        ],
+        "shared_state": [
+          "canonical-repo"
+        ],
+        "lineage": "JOB5-GIM-ARCHITECTURE-RESEARCH-20261107",
+        "domain": "job5_gim",
+        "routing_mode": "COORDINATOR"
+      }
+    },
+    {
+      "unit_id": "CONTROLS",
+      "goal": "Run the continuous 35 bps V5, held250 and paired 0050 controls and establish observed G/ticket feasibility",
+      "task_type": "research",
+      "reads": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+        "DATA/PROJECT_DATA_TRUST_POLICY.md",
+        "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+        "DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/research/SKILL.md",
+        "SKILLS/data/SKILL.md",
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "MODEL/LATEST_MODEL.md",
+        "CODE/job5/execution.py",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "CODE/research/job4_capital_routing.py",
+        "CODE/research/job4_capital_auction.py",
+        "CODE/research/job4_concentration.py",
+        "CODE/research/job45_held_routine_batch.py",
+        "CODE/research/job4_opportunity_book.py",
+        "tools/job_controller.py",
+        "tools/validate_terminal_current_status.ps1",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-definition.json"
+      ],
+      "validates": [],
+      "mutates": [],
+      "reserved": [],
+      "actions": [],
+      "inputs": {
+        "prior": {
+          "unit": "ENGINE",
+          "projection": [
+            "evidence"
+          ]
+        }
+      },
+      "outputs": [
+        "evidence"
+      ],
+      "side_effects": [],
+      "skills": [
+        "SKILLS/research/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "CONTROLS",
+        "parent_task_id": "JOB5-GIM-ARCHITECTURE-RESEARCH-20261107",
+        "goal": "Run the continuous 35 bps V5, held250 and paired 0050 controls and establish observed G/ticket feasibility",
+        "task_type": "ordinary_research",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "ENGINE"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "high",
+        "minimum_model_floor": "SOL_HIGH",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:ordinary_research"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_3",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / High",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_HIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "high",
+          "display": "GPT-6.1 Sol / High",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_3",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_HIGH",
+        "effective_profile": "SOL_HIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:ordinary_research; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a12e71-e966-7071-8736-c33ea5c6da38",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_3": "GPT-6.1 Sol / High",
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6.1 Sol / Max",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "CONTROLS",
+            "goal": "Run the continuous 35 bps V5, held250 and paired 0050 controls and establish observed G/ticket feasibility",
+            "task_type": "ordinary_research",
+            "dependencies": [
+              "ENGINE"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "a524ecac94b0c0ad787d7aae63e69a5f77125937f8e62527c2e892bed8e6a5fa"
+          },
+          "input_fingerprint": "a524ecac94b0c0ad787d7aae63e69a5f77125937f8e62527c2e892bed8e6a5fa",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_HIGH",
+            "floor_reasons": [
+              "task_type:ordinary_research"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "README.md",
+          "AGENTS.md",
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/AI_RUNTIME_LEVELS.json",
+          "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+          "DATA/PROJECT_DATA_TRUST_POLICY.md",
+          "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+          "DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv",
+          "SKILLS/execution-planner/SKILL.md",
+          "SKILLS/research/SKILL.md",
+          "SKILLS/data/SKILL.md",
+          "SKILLS/workspace-hygiene/SKILL.md",
+          "SKILLS/rule_audit/SKILL.md",
+          "MODEL/LATEST_MODEL.md",
+          "CODE/job5/execution.py",
+          "CODE/research/job4_rotation_replay.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_metrics.py",
+          "CODE/research/job4_capital_routing.py",
+          "CODE/research/job4_capital_auction.py",
+          "CODE/research/job4_concentration.py",
+          "CODE/research/job45_held_routine_batch.py",
+          "CODE/research/job4_opportunity_book.py",
+          "tools/job_controller.py",
+          "tools/validate_terminal_current_status.ps1",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-definition.json"
+        ],
+        "shared_state": [
+          "canonical-repo"
+        ],
+        "lineage": "JOB5-GIM-ARCHITECTURE-RESEARCH-20261107",
+        "domain": "job5_gim",
+        "routing_mode": "COORDINATOR"
+      }
+    },
+    {
+      "unit_id": "EXPERIMENTS",
+      "goal": "Run fixed-G factorial and independent 002 architecture experiments with matched counterfactuals and bounded sensitivities",
+      "task_type": "research",
+      "reads": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+        "DATA/PROJECT_DATA_TRUST_POLICY.md",
+        "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+        "DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/research/SKILL.md",
+        "SKILLS/data/SKILL.md",
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "MODEL/LATEST_MODEL.md",
+        "CODE/job5/execution.py",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "CODE/research/job4_capital_routing.py",
+        "CODE/research/job4_capital_auction.py",
+        "CODE/research/job4_concentration.py",
+        "CODE/research/job45_held_routine_batch.py",
+        "CODE/research/job4_opportunity_book.py",
+        "tools/job_controller.py",
+        "tools/validate_terminal_current_status.ps1",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-definition.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/observations.json.gz",
+        "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/evaluation.json"
+      ],
+      "reserved": [],
+      "actions": [],
+      "inputs": {
+        "prior": {
+          "unit": "CONTROLS",
+          "projection": [
+            "evidence"
+          ]
+        }
+      },
+      "outputs": [
+        "evidence"
+      ],
+      "side_effects": [
+        "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/observations.json.gz",
+        "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/evaluation.json"
+      ],
+      "skills": [
+        "SKILLS/research/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "EXPERIMENTS",
+        "parent_task_id": "JOB5-GIM-ARCHITECTURE-RESEARCH-20261107",
+        "goal": "Run fixed-G factorial and independent 002 architecture experiments with matched counterfactuals and bounded sensitivities",
+        "task_type": "ordinary_research",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "CONTROLS"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "high",
+        "minimum_model_floor": "SOL_HIGH",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:ordinary_research"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_3",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / High",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_HIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "high",
+          "display": "GPT-6.1 Sol / High",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_3",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_HIGH",
+        "effective_profile": "SOL_HIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:ordinary_research; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a12e71-e966-7071-8736-c33ea5c6da38",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/observations.json.gz",
+          "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/evaluation.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_3": "GPT-6.1 Sol / High",
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6.1 Sol / Max",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "EXPERIMENTS",
+            "goal": "Run fixed-G factorial and independent 002 architecture experiments with matched counterfactuals and bounded sensitivities",
+            "task_type": "ordinary_research",
+            "dependencies": [
+              "CONTROLS"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "5c0f16c0ec7fd4887903252c2c6f9d123cac5e6bb66e59e9b0b258baba5ce0a4"
+          },
+          "input_fingerprint": "5c0f16c0ec7fd4887903252c2c6f9d123cac5e6bb66e59e9b0b258baba5ce0a4",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_HIGH",
+            "floor_reasons": [
+              "task_type:ordinary_research"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "README.md",
+          "AGENTS.md",
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/AI_RUNTIME_LEVELS.json",
+          "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+          "DATA/PROJECT_DATA_TRUST_POLICY.md",
+          "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+          "DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv",
+          "SKILLS/execution-planner/SKILL.md",
+          "SKILLS/research/SKILL.md",
+          "SKILLS/data/SKILL.md",
+          "SKILLS/workspace-hygiene/SKILL.md",
+          "SKILLS/rule_audit/SKILL.md",
+          "MODEL/LATEST_MODEL.md",
+          "CODE/job5/execution.py",
+          "CODE/research/job4_rotation_replay.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_metrics.py",
+          "CODE/research/job4_capital_routing.py",
+          "CODE/research/job4_capital_auction.py",
+          "CODE/research/job4_concentration.py",
+          "CODE/research/job45_held_routine_batch.py",
+          "CODE/research/job4_opportunity_book.py",
+          "tools/job_controller.py",
+          "tools/validate_terminal_current_status.ps1",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-definition.json"
+        ],
+        "shared_state": [
+          "canonical-repo"
+        ],
+        "lineage": "JOB5-GIM-ARCHITECTURE-RESEARCH-20261107",
+        "domain": "job5_gim",
+        "routing_mode": "COORDINATOR"
+      }
+    },
+    {
+      "unit_id": "REVIEW",
+      "goal": "Perform a read-only independent review of the scientific attribution, source pins and terminal evidence",
+      "task_type": "architecture_review",
+      "reads": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+        "DATA/PROJECT_DATA_TRUST_POLICY.md",
+        "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+        "DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/research/SKILL.md",
+        "SKILLS/data/SKILL.md",
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "MODEL/LATEST_MODEL.md",
+        "CODE/job5/execution.py",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "CODE/research/job4_capital_routing.py",
+        "CODE/research/job4_capital_auction.py",
+        "CODE/research/job4_concentration.py",
+        "CODE/research/job45_held_routine_batch.py",
+        "CODE/research/job4_opportunity_book.py",
+        "tools/job_controller.py",
+        "tools/validate_terminal_current_status.ps1",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-definition.json"
+      ],
+      "validates": [],
+      "mutates": [],
+      "reserved": [],
+      "actions": [],
+      "inputs": {
+        "prior": {
+          "unit": "EXPERIMENTS",
+          "projection": [
+            "evidence"
+          ]
+        }
+      },
+      "outputs": [
+        "evidence"
+      ],
+      "side_effects": [],
+      "skills": [],
+      "runtime": {
+        "work_unit_id": "REVIEW",
+        "parent_task_id": "JOB5-GIM-ARCHITECTURE-RESEARCH-20261107",
+        "goal": "Perform a read-only independent review of the scientific attribution, source pins and terminal evidence",
+        "task_type": "architecture",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "EXPERIMENTS"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:architecture"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "tools/.runtime/codex/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/review-baton.json",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:architecture; DETERMINISTIC_FLOOR_FALLBACK",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "tools/.runtime/codex/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/review-baton.json",
+        "new_agent_reason_if_any": "independent_review",
+        "continuing_owner": false,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6.1 Sol / Max",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "REVIEW",
+            "goal": "Perform a read-only independent review of the scientific attribution, source pins and terminal evidence",
+            "task_type": "architecture",
+            "dependencies": [
+              "EXPERIMENTS"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "c46c5fb2a079ad5e070c0482a36f15eb99d293fa8011cbdeabc4987b57ce0fac"
+          },
+          "input_fingerprint": "c46c5fb2a079ad5e070c0482a36f15eb99d293fa8011cbdeabc4987b57ce0fac",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:architecture"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "README.md",
+          "AGENTS.md",
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/AI_RUNTIME_LEVELS.json",
+          "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+          "DATA/PROJECT_DATA_TRUST_POLICY.md",
+          "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+          "DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv",
+          "SKILLS/execution-planner/SKILL.md",
+          "SKILLS/research/SKILL.md",
+          "SKILLS/data/SKILL.md",
+          "SKILLS/workspace-hygiene/SKILL.md",
+          "SKILLS/rule_audit/SKILL.md",
+          "MODEL/LATEST_MODEL.md",
+          "CODE/job5/execution.py",
+          "CODE/research/job4_rotation_replay.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_metrics.py",
+          "CODE/research/job4_capital_routing.py",
+          "CODE/research/job4_capital_auction.py",
+          "CODE/research/job4_concentration.py",
+          "CODE/research/job45_held_routine_batch.py",
+          "CODE/research/job4_opportunity_book.py",
+          "tools/job_controller.py",
+          "tools/validate_terminal_current_status.ps1",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-definition.json"
+        ],
+        "shared_state": [],
+        "lineage": "JOB5-GIM-ARCHITECTURE-RESEARCH-20261107",
+        "domain": "job5_independent_research_review",
+        "routing_mode": "CHILD"
+      }
+    },
+    {
+      "unit_id": "TERMINAL",
+      "goal": "Validate the exact Job5 completion or reserved decision and package real CI/ACK/retirement evidence",
+      "task_type": "governance_repair",
+      "reads": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+        "DATA/PROJECT_DATA_TRUST_POLICY.md",
+        "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+        "DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/research/SKILL.md",
+        "SKILLS/data/SKILL.md",
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "MODEL/LATEST_MODEL.md",
+        "CODE/job5/execution.py",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "CODE/research/job4_capital_routing.py",
+        "CODE/research/job4_capital_auction.py",
+        "CODE/research/job4_concentration.py",
+        "CODE/research/job45_held_routine_batch.py",
+        "CODE/research/job4_opportunity_book.py",
+        "tools/job_controller.py",
+        "tools/validate_terminal_current_status.ps1",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-definition.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/CURRENT_STATUS.md",
+        "tools/validate_terminal_current_status.ps1",
+        "tests/test_job5_terminal.py",
+        "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107.json",
+        "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107.md"
+      ],
+      "reserved": [],
+      "actions": [],
+      "inputs": {
+        "prior": {
+          "unit": "REVIEW",
+          "projection": [
+            "evidence"
+          ]
+        }
+      },
+      "outputs": [
+        "evidence"
+      ],
+      "side_effects": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/CURRENT_STATUS.md",
+        "tools/validate_terminal_current_status.ps1",
+        "tests/test_job5_terminal.py",
+        "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107.json",
+        "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107.md"
+      ],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "TERMINAL",
+        "parent_task_id": "JOB5-GIM-ARCHITECTURE-RESEARCH-20261107",
+        "goal": "Validate the exact Job5 completion or reserved decision and package real CI/ACK/retirement evidence",
+        "task_type": "governance_repair",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "REVIEW"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:governance_repair"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:governance_repair; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a12e71-e966-7071-8736-c33ea5c6da38",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/CURRENT_STATUS.md",
+          "tools/validate_terminal_current_status.ps1",
+          "tests/test_job5_terminal.py",
+          "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107.json",
+          "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107.md"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6.1 Sol / Max",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "TERMINAL",
+            "goal": "Validate the exact Job5 completion or reserved decision and package real CI/ACK/retirement evidence",
+            "task_type": "governance_repair",
+            "dependencies": [
+              "REVIEW"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "3f002c8d97f911aa0243cf2c4940e5e0c5caa781364c6fe7f8d5ae46beef969b"
+          },
+          "input_fingerprint": "3f002c8d97f911aa0243cf2c4940e5e0c5caa781364c6fe7f8d5ae46beef969b",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:governance_repair"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "README.md",
+          "AGENTS.md",
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/AI_RUNTIME_LEVELS.json",
+          "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+          "DATA/PROJECT_DATA_TRUST_POLICY.md",
+          "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+          "DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv",
+          "SKILLS/execution-planner/SKILL.md",
+          "SKILLS/research/SKILL.md",
+          "SKILLS/data/SKILL.md",
+          "SKILLS/workspace-hygiene/SKILL.md",
+          "SKILLS/rule_audit/SKILL.md",
+          "MODEL/LATEST_MODEL.md",
+          "CODE/job5/execution.py",
+          "CODE/research/job4_rotation_replay.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_metrics.py",
+          "CODE/research/job4_capital_routing.py",
+          "CODE/research/job4_capital_auction.py",
+          "CODE/research/job4_concentration.py",
+          "CODE/research/job45_held_routine_batch.py",
+          "CODE/research/job4_opportunity_book.py",
+          "tools/job_controller.py",
+          "tools/validate_terminal_current_status.ps1",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-definition.json"
+        ],
+        "shared_state": [
+          "canonical-repo"
+        ],
+        "lineage": "JOB5-GIM-ARCHITECTURE-RESEARCH-20261107",
+        "domain": "job5_gim",
+        "routing_mode": "COORDINATOR"
+      }
+    }
+  ],
+  "units_by_id": {
+    "PROTOCOL": {
+      "unit_id": "PROTOCOL",
+      "goal": "Predeclare V4 benchmark, market and account assumptions, source admission and causal comparison before outcome evaluation",
+      "task_type": "research_data",
+      "reads": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+        "DATA/PROJECT_DATA_TRUST_POLICY.md",
+        "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+        "DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/research/SKILL.md",
+        "SKILLS/data/SKILL.md",
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "MODEL/LATEST_MODEL.md",
+        "CODE/job5/execution.py",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "CODE/research/job4_capital_routing.py",
+        "CODE/research/job4_capital_auction.py",
+        "CODE/research/job4_concentration.py",
+        "CODE/research/job45_held_routine_batch.py",
+        "CODE/research/job4_opportunity_book.py",
+        "tools/job_controller.py",
+        "tools/validate_terminal_current_status.ps1",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-definition.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/protocol.json"
+      ],
+      "reserved": [],
+      "actions": [
+        "DATA_READINESS"
+      ],
+      "inputs": {},
+      "outputs": [
+        "evidence"
+      ],
+      "side_effects": [
+        "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/protocol.json"
+      ],
+      "skills": [
+        "SKILLS/research/SKILL.md",
+        "SKILLS/data/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "PROTOCOL",
+        "parent_task_id": "JOB5-GIM-ARCHITECTURE-RESEARCH-20261107",
+        "goal": "Predeclare V4 benchmark, market and account assumptions, source admission and causal comparison before outcome evaluation",
+        "task_type": "pit_semantics",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:pit_semantics"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:pit_semantics; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a12e71-e966-7071-8736-c33ea5c6da38",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/protocol.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6.1 Sol / Max",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "PROTOCOL",
+            "goal": "Predeclare V4 benchmark, market and account assumptions, source admission and causal comparison before outcome evaluation",
+            "task_type": "pit_semantics",
+            "dependencies": [],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "2be3fab2788c7c480033e3bb9bed5aef55ce8eb7f557d3aad7c9eff79140f519"
+          },
+          "input_fingerprint": "2be3fab2788c7c480033e3bb9bed5aef55ce8eb7f557d3aad7c9eff79140f519",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:pit_semantics"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "README.md",
+          "AGENTS.md",
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/AI_RUNTIME_LEVELS.json",
+          "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+          "DATA/PROJECT_DATA_TRUST_POLICY.md",
+          "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+          "DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv",
+          "SKILLS/execution-planner/SKILL.md",
+          "SKILLS/research/SKILL.md",
+          "SKILLS/data/SKILL.md",
+          "SKILLS/workspace-hygiene/SKILL.md",
+          "SKILLS/rule_audit/SKILL.md",
+          "MODEL/LATEST_MODEL.md",
+          "CODE/job5/execution.py",
+          "CODE/research/job4_rotation_replay.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_metrics.py",
+          "CODE/research/job4_capital_routing.py",
+          "CODE/research/job4_capital_auction.py",
+          "CODE/research/job4_concentration.py",
+          "CODE/research/job45_held_routine_batch.py",
+          "CODE/research/job4_opportunity_book.py",
+          "tools/job_controller.py",
+          "tools/validate_terminal_current_status.ps1",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-definition.json"
+        ],
+        "shared_state": [
+          "canonical-repo"
+        ],
+        "lineage": "JOB5-GIM-ARCHITECTURE-RESEARCH-20261107",
+        "domain": "job5_gim",
+        "routing_mode": "COORDINATOR"
+      }
+    },
+    "ENGINE": {
+      "unit_id": "ENGINE",
+      "goal": "Implement and verify the prospective causal target and integer ticket/cash replay on the exact inherited 002 controls",
+      "task_type": "code_workflow",
+      "reads": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+        "DATA/PROJECT_DATA_TRUST_POLICY.md",
+        "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+        "DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/research/SKILL.md",
+        "SKILLS/data/SKILL.md",
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "MODEL/LATEST_MODEL.md",
+        "CODE/job5/execution.py",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "CODE/research/job4_capital_routing.py",
+        "CODE/research/job4_capital_auction.py",
+        "CODE/research/job4_concentration.py",
+        "CODE/research/job45_held_routine_batch.py",
+        "CODE/research/job4_opportunity_book.py",
+        "tools/job_controller.py",
+        "tools/validate_terminal_current_status.ps1",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-definition.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "CODE/job5/allocation.py",
+        "CODE/job5/replay.py",
+        "CODE/job5/sources.py",
+        "CODE/job5/research.py",
+        "tests/test_job5_replay.py",
+        "tests/test_job5_architecture.py"
+      ],
+      "reserved": [],
+      "actions": [],
+      "inputs": {
+        "prior": {
+          "unit": "PROTOCOL",
+          "projection": [
+            "evidence"
+          ]
+        }
+      },
+      "outputs": [
+        "evidence"
+      ],
+      "side_effects": [
+        "CODE/job5/allocation.py",
+        "CODE/job5/replay.py",
+        "CODE/job5/sources.py",
+        "CODE/job5/research.py",
+        "tests/test_job5_replay.py",
+        "tests/test_job5_architecture.py"
+      ],
+      "skills": [],
+      "runtime": {
+        "work_unit_id": "ENGINE",
+        "parent_task_id": "JOB5-GIM-ARCHITECTURE-RESEARCH-20261107",
+        "goal": "Implement and verify the prospective causal target and integer ticket/cash replay on the exact inherited 002 controls",
+        "task_type": "implementation",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "PROTOCOL"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "high",
+        "minimum_model_floor": "SOL_HIGH",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:implementation"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_3",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / High",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_HIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "high",
+          "display": "GPT-6.1 Sol / High",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_3",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_HIGH",
+        "effective_profile": "SOL_HIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:implementation; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a12e71-e966-7071-8736-c33ea5c6da38",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CODE/job5/allocation.py",
+          "CODE/job5/replay.py",
+          "CODE/job5/sources.py",
+          "CODE/job5/research.py",
+          "tests/test_job5_replay.py",
+          "tests/test_job5_architecture.py"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_3": "GPT-6.1 Sol / High",
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6.1 Sol / Max",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "ENGINE",
+            "goal": "Implement and verify the prospective causal target and integer ticket/cash replay on the exact inherited 002 controls",
+            "task_type": "implementation",
+            "dependencies": [
+              "PROTOCOL"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "90a87725d93fc6df59f3520461ba90eb50c53b63c4242c1c33f448f8cc2b4c22"
+          },
+          "input_fingerprint": "90a87725d93fc6df59f3520461ba90eb50c53b63c4242c1c33f448f8cc2b4c22",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_HIGH",
+            "floor_reasons": [
+              "task_type:implementation"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "README.md",
+          "AGENTS.md",
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/AI_RUNTIME_LEVELS.json",
+          "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+          "DATA/PROJECT_DATA_TRUST_POLICY.md",
+          "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+          "DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv",
+          "SKILLS/execution-planner/SKILL.md",
+          "SKILLS/research/SKILL.md",
+          "SKILLS/data/SKILL.md",
+          "SKILLS/workspace-hygiene/SKILL.md",
+          "SKILLS/rule_audit/SKILL.md",
+          "MODEL/LATEST_MODEL.md",
+          "CODE/job5/execution.py",
+          "CODE/research/job4_rotation_replay.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_metrics.py",
+          "CODE/research/job4_capital_routing.py",
+          "CODE/research/job4_capital_auction.py",
+          "CODE/research/job4_concentration.py",
+          "CODE/research/job45_held_routine_batch.py",
+          "CODE/research/job4_opportunity_book.py",
+          "tools/job_controller.py",
+          "tools/validate_terminal_current_status.ps1",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-definition.json"
+        ],
+        "shared_state": [
+          "canonical-repo"
+        ],
+        "lineage": "JOB5-GIM-ARCHITECTURE-RESEARCH-20261107",
+        "domain": "job5_gim",
+        "routing_mode": "COORDINATOR"
+      }
+    },
+    "CONTROLS": {
+      "unit_id": "CONTROLS",
+      "goal": "Run the continuous 35 bps V5, held250 and paired 0050 controls and establish observed G/ticket feasibility",
+      "task_type": "research",
+      "reads": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+        "DATA/PROJECT_DATA_TRUST_POLICY.md",
+        "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+        "DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/research/SKILL.md",
+        "SKILLS/data/SKILL.md",
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "MODEL/LATEST_MODEL.md",
+        "CODE/job5/execution.py",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "CODE/research/job4_capital_routing.py",
+        "CODE/research/job4_capital_auction.py",
+        "CODE/research/job4_concentration.py",
+        "CODE/research/job45_held_routine_batch.py",
+        "CODE/research/job4_opportunity_book.py",
+        "tools/job_controller.py",
+        "tools/validate_terminal_current_status.ps1",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-definition.json"
+      ],
+      "validates": [],
+      "mutates": [],
+      "reserved": [],
+      "actions": [],
+      "inputs": {
+        "prior": {
+          "unit": "ENGINE",
+          "projection": [
+            "evidence"
+          ]
+        }
+      },
+      "outputs": [
+        "evidence"
+      ],
+      "side_effects": [],
+      "skills": [
+        "SKILLS/research/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "CONTROLS",
+        "parent_task_id": "JOB5-GIM-ARCHITECTURE-RESEARCH-20261107",
+        "goal": "Run the continuous 35 bps V5, held250 and paired 0050 controls and establish observed G/ticket feasibility",
+        "task_type": "ordinary_research",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "ENGINE"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "high",
+        "minimum_model_floor": "SOL_HIGH",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:ordinary_research"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_3",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / High",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_HIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "high",
+          "display": "GPT-6.1 Sol / High",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_3",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_HIGH",
+        "effective_profile": "SOL_HIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:ordinary_research; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a12e71-e966-7071-8736-c33ea5c6da38",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_3": "GPT-6.1 Sol / High",
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6.1 Sol / Max",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "CONTROLS",
+            "goal": "Run the continuous 35 bps V5, held250 and paired 0050 controls and establish observed G/ticket feasibility",
+            "task_type": "ordinary_research",
+            "dependencies": [
+              "ENGINE"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "a524ecac94b0c0ad787d7aae63e69a5f77125937f8e62527c2e892bed8e6a5fa"
+          },
+          "input_fingerprint": "a524ecac94b0c0ad787d7aae63e69a5f77125937f8e62527c2e892bed8e6a5fa",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_HIGH",
+            "floor_reasons": [
+              "task_type:ordinary_research"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "README.md",
+          "AGENTS.md",
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/AI_RUNTIME_LEVELS.json",
+          "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+          "DATA/PROJECT_DATA_TRUST_POLICY.md",
+          "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+          "DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv",
+          "SKILLS/execution-planner/SKILL.md",
+          "SKILLS/research/SKILL.md",
+          "SKILLS/data/SKILL.md",
+          "SKILLS/workspace-hygiene/SKILL.md",
+          "SKILLS/rule_audit/SKILL.md",
+          "MODEL/LATEST_MODEL.md",
+          "CODE/job5/execution.py",
+          "CODE/research/job4_rotation_replay.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_metrics.py",
+          "CODE/research/job4_capital_routing.py",
+          "CODE/research/job4_capital_auction.py",
+          "CODE/research/job4_concentration.py",
+          "CODE/research/job45_held_routine_batch.py",
+          "CODE/research/job4_opportunity_book.py",
+          "tools/job_controller.py",
+          "tools/validate_terminal_current_status.ps1",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-definition.json"
+        ],
+        "shared_state": [
+          "canonical-repo"
+        ],
+        "lineage": "JOB5-GIM-ARCHITECTURE-RESEARCH-20261107",
+        "domain": "job5_gim",
+        "routing_mode": "COORDINATOR"
+      }
+    },
+    "EXPERIMENTS": {
+      "unit_id": "EXPERIMENTS",
+      "goal": "Run fixed-G factorial and independent 002 architecture experiments with matched counterfactuals and bounded sensitivities",
+      "task_type": "research",
+      "reads": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+        "DATA/PROJECT_DATA_TRUST_POLICY.md",
+        "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+        "DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/research/SKILL.md",
+        "SKILLS/data/SKILL.md",
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "MODEL/LATEST_MODEL.md",
+        "CODE/job5/execution.py",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "CODE/research/job4_capital_routing.py",
+        "CODE/research/job4_capital_auction.py",
+        "CODE/research/job4_concentration.py",
+        "CODE/research/job45_held_routine_batch.py",
+        "CODE/research/job4_opportunity_book.py",
+        "tools/job_controller.py",
+        "tools/validate_terminal_current_status.ps1",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-definition.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/observations.json.gz",
+        "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/evaluation.json"
+      ],
+      "reserved": [],
+      "actions": [],
+      "inputs": {
+        "prior": {
+          "unit": "CONTROLS",
+          "projection": [
+            "evidence"
+          ]
+        }
+      },
+      "outputs": [
+        "evidence"
+      ],
+      "side_effects": [
+        "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/observations.json.gz",
+        "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/evaluation.json"
+      ],
+      "skills": [
+        "SKILLS/research/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "EXPERIMENTS",
+        "parent_task_id": "JOB5-GIM-ARCHITECTURE-RESEARCH-20261107",
+        "goal": "Run fixed-G factorial and independent 002 architecture experiments with matched counterfactuals and bounded sensitivities",
+        "task_type": "ordinary_research",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "CONTROLS"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "high",
+        "minimum_model_floor": "SOL_HIGH",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:ordinary_research"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_3",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / High",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_HIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "high",
+          "display": "GPT-6.1 Sol / High",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_3",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_HIGH",
+        "effective_profile": "SOL_HIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:ordinary_research; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a12e71-e966-7071-8736-c33ea5c6da38",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/observations.json.gz",
+          "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/evaluation.json"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_3": "GPT-6.1 Sol / High",
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6.1 Sol / Max",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "EXPERIMENTS",
+            "goal": "Run fixed-G factorial and independent 002 architecture experiments with matched counterfactuals and bounded sensitivities",
+            "task_type": "ordinary_research",
+            "dependencies": [
+              "CONTROLS"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "5c0f16c0ec7fd4887903252c2c6f9d123cac5e6bb66e59e9b0b258baba5ce0a4"
+          },
+          "input_fingerprint": "5c0f16c0ec7fd4887903252c2c6f9d123cac5e6bb66e59e9b0b258baba5ce0a4",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_HIGH",
+            "floor_reasons": [
+              "task_type:ordinary_research"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "README.md",
+          "AGENTS.md",
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/AI_RUNTIME_LEVELS.json",
+          "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+          "DATA/PROJECT_DATA_TRUST_POLICY.md",
+          "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+          "DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv",
+          "SKILLS/execution-planner/SKILL.md",
+          "SKILLS/research/SKILL.md",
+          "SKILLS/data/SKILL.md",
+          "SKILLS/workspace-hygiene/SKILL.md",
+          "SKILLS/rule_audit/SKILL.md",
+          "MODEL/LATEST_MODEL.md",
+          "CODE/job5/execution.py",
+          "CODE/research/job4_rotation_replay.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_metrics.py",
+          "CODE/research/job4_capital_routing.py",
+          "CODE/research/job4_capital_auction.py",
+          "CODE/research/job4_concentration.py",
+          "CODE/research/job45_held_routine_batch.py",
+          "CODE/research/job4_opportunity_book.py",
+          "tools/job_controller.py",
+          "tools/validate_terminal_current_status.ps1",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-definition.json"
+        ],
+        "shared_state": [
+          "canonical-repo"
+        ],
+        "lineage": "JOB5-GIM-ARCHITECTURE-RESEARCH-20261107",
+        "domain": "job5_gim",
+        "routing_mode": "COORDINATOR"
+      }
+    },
+    "REVIEW": {
+      "unit_id": "REVIEW",
+      "goal": "Perform a read-only independent review of the scientific attribution, source pins and terminal evidence",
+      "task_type": "architecture_review",
+      "reads": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+        "DATA/PROJECT_DATA_TRUST_POLICY.md",
+        "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+        "DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/research/SKILL.md",
+        "SKILLS/data/SKILL.md",
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "MODEL/LATEST_MODEL.md",
+        "CODE/job5/execution.py",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "CODE/research/job4_capital_routing.py",
+        "CODE/research/job4_capital_auction.py",
+        "CODE/research/job4_concentration.py",
+        "CODE/research/job45_held_routine_batch.py",
+        "CODE/research/job4_opportunity_book.py",
+        "tools/job_controller.py",
+        "tools/validate_terminal_current_status.ps1",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-definition.json"
+      ],
+      "validates": [],
+      "mutates": [],
+      "reserved": [],
+      "actions": [],
+      "inputs": {
+        "prior": {
+          "unit": "EXPERIMENTS",
+          "projection": [
+            "evidence"
+          ]
+        }
+      },
+      "outputs": [
+        "evidence"
+      ],
+      "side_effects": [],
+      "skills": [],
+      "runtime": {
+        "work_unit_id": "REVIEW",
+        "parent_task_id": "JOB5-GIM-ARCHITECTURE-RESEARCH-20261107",
+        "goal": "Perform a read-only independent review of the scientific attribution, source pins and terminal evidence",
+        "task_type": "architecture",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "EXPERIMENTS"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:architecture"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "tools/.runtime/codex/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/review-baton.json",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:architecture; DETERMINISTIC_FLOOR_FALLBACK",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "tools/.runtime/codex/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/review-baton.json",
+        "new_agent_reason_if_any": "independent_review",
+        "continuing_owner": false,
+        "parallel_with": [],
+        "scope_paths": [],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6.1 Sol / Max",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "REVIEW",
+            "goal": "Perform a read-only independent review of the scientific attribution, source pins and terminal evidence",
+            "task_type": "architecture",
+            "dependencies": [
+              "EXPERIMENTS"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "c46c5fb2a079ad5e070c0482a36f15eb99d293fa8011cbdeabc4987b57ce0fac"
+          },
+          "input_fingerprint": "c46c5fb2a079ad5e070c0482a36f15eb99d293fa8011cbdeabc4987b57ce0fac",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:architecture"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "README.md",
+          "AGENTS.md",
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/AI_RUNTIME_LEVELS.json",
+          "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+          "DATA/PROJECT_DATA_TRUST_POLICY.md",
+          "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+          "DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv",
+          "SKILLS/execution-planner/SKILL.md",
+          "SKILLS/research/SKILL.md",
+          "SKILLS/data/SKILL.md",
+          "SKILLS/workspace-hygiene/SKILL.md",
+          "SKILLS/rule_audit/SKILL.md",
+          "MODEL/LATEST_MODEL.md",
+          "CODE/job5/execution.py",
+          "CODE/research/job4_rotation_replay.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_metrics.py",
+          "CODE/research/job4_capital_routing.py",
+          "CODE/research/job4_capital_auction.py",
+          "CODE/research/job4_concentration.py",
+          "CODE/research/job45_held_routine_batch.py",
+          "CODE/research/job4_opportunity_book.py",
+          "tools/job_controller.py",
+          "tools/validate_terminal_current_status.ps1",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-definition.json"
+        ],
+        "shared_state": [],
+        "lineage": "JOB5-GIM-ARCHITECTURE-RESEARCH-20261107",
+        "domain": "job5_independent_research_review",
+        "routing_mode": "CHILD"
+      }
+    },
+    "TERMINAL": {
+      "unit_id": "TERMINAL",
+      "goal": "Validate the exact Job5 completion or reserved decision and package real CI/ACK/retirement evidence",
+      "task_type": "governance_repair",
+      "reads": [
+        "README.md",
+        "AGENTS.md",
+        "CENTRAL/CURRENT_STATUS.md",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        "CENTRAL/DISPATCH_CONTRACT.md",
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+        "DATA/PROJECT_DATA_TRUST_POLICY.md",
+        "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+        "DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv",
+        "SKILLS/execution-planner/SKILL.md",
+        "SKILLS/research/SKILL.md",
+        "SKILLS/data/SKILL.md",
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md",
+        "MODEL/LATEST_MODEL.md",
+        "CODE/job5/execution.py",
+        "CODE/research/job4_rotation_replay.py",
+        "CODE/research/job4_rotation_exit_clock.py",
+        "CODE/research/job4_rotation_metrics.py",
+        "CODE/research/job4_capital_routing.py",
+        "CODE/research/job4_capital_auction.py",
+        "CODE/research/job4_concentration.py",
+        "CODE/research/job45_held_routine_batch.py",
+        "CODE/research/job4_opportunity_book.py",
+        "tools/job_controller.py",
+        "tools/validate_terminal_current_status.ps1",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+        "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+        "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-definition.json"
+      ],
+      "validates": [],
+      "mutates": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/CURRENT_STATUS.md",
+        "tools/validate_terminal_current_status.ps1",
+        "tests/test_job5_terminal.py",
+        "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107.json",
+        "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107.md"
+      ],
+      "reserved": [],
+      "actions": [],
+      "inputs": {
+        "prior": {
+          "unit": "REVIEW",
+          "projection": [
+            "evidence"
+          ]
+        }
+      },
+      "outputs": [
+        "evidence"
+      ],
+      "side_effects": [
+        "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+        "CENTRAL/MAINLINE_AUTHORIZATION.json",
+        "CENTRAL/CURRENT_STATUS.md",
+        "tools/validate_terminal_current_status.ps1",
+        "tests/test_job5_terminal.py",
+        "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107.json",
+        "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107.md"
+      ],
+      "skills": [
+        "SKILLS/workspace-hygiene/SKILL.md",
+        "SKILLS/rule_audit/SKILL.md"
+      ],
+      "runtime": {
+        "work_unit_id": "TERMINAL",
+        "parent_task_id": "JOB5-GIM-ARCHITECTURE-RESEARCH-20261107",
+        "goal": "Validate the exact Job5 completion or reserved decision and package real CI/ACK/retirement evidence",
+        "task_type": "governance_repair",
+        "complexity": "bounded",
+        "semantic_ambiguity": false,
+        "interaction_depth": 1,
+        "governance_risk": false,
+        "evidence_conflict": false,
+        "dependencies": [
+          "REVIEW"
+        ],
+        "recommended_model_class": "gpt-6.1-sol",
+        "recommended_reasoning": "xhigh",
+        "minimum_model_floor": "SOL_XHIGH",
+        "downgrade_allowed": false,
+        "semantic_floor_satisfied": true,
+        "escalation_triggers": [
+          "task_type:governance_repair"
+        ],
+        "jev_confidence_or_uncertainty": null,
+        "deterministic_override": "DETERMINISTIC_FLOOR_FALLBACK",
+        "effective_model_and_reasoning": {
+          "model": null,
+          "reasoning": null,
+          "verified": false
+        },
+        "recommended_level": "LEVEL_4",
+        "recommendation_is_permission_gate": false,
+        "recommended_runtime_display": "GPT-6.1 Sol / XHigh",
+        "resolved_recommended_runtime": {
+          "profile": "SOL_XHIGH",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "effective_level": "LEVEL_4",
+        "actual_runtime_receipt": {
+          "runtime": {
+            "model": null,
+            "reasoning": null,
+            "verified": false
+          },
+          "handle": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "reused": false
+        },
+        "retry_disposition": null,
+        "requested_profile": "SOL_XHIGH",
+        "effective_profile": "SOL_XHIGH",
+        "manual_escalation_recommended": null,
+        "manual_escalation_reason": null,
+        "manual_authorization_present": false,
+        "manual_authorization_scope": null,
+        "manual_runtime_unavailable_verified": false,
+        "routing_reason": "task_type:governance_repair; DETERMINISTIC_FLOOR_FALLBACK; CONTINUING_OWNER",
+        "reused_agent_or_thread": false,
+        "reuse_handle_or_baton_pointer": "01a12e71-e966-7071-8736-c33ea5c6da38",
+        "new_agent_reason_if_any": null,
+        "continuing_owner": true,
+        "parallel_with": [],
+        "scope_paths": [
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/CURRENT_STATUS.md",
+          "tools/validate_terminal_current_status.ps1",
+          "tests/test_job5_terminal.py",
+          "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107.json",
+          "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107.md"
+        ],
+        "jev_checkpoint": {
+          "checkpoint": "NEXT_RUNTIME_RECOMMENDATION",
+          "decision_class": "runtime_model_recommendation",
+          "risk_level": "LOW",
+          "jev_invoked": false,
+          "input_scope": {
+            "question": "Which lawful runtime profile is appropriate for this work unit?",
+            "choices": {
+              "LEVEL_4": "GPT-6.1 Sol / XHigh",
+              "LEVEL_5": "GPT-6.1 Sol / Max",
+              "RECOMMEND_ASTRA_XHIGH": "Recommend ASTRA_XHIGH; keep automatic floor pending exact user command.",
+              "RECOMMEND_ASTRA_MAX": "Recommend ASTRA_MAX; keep automatic floor pending exact user command.",
+              "RECOMMEND_PRO": "Recommend PRO; keep automatic floor pending exact user command.",
+              "NEED_MORE_EVIDENCE": "Keep the deterministic floor and request corroboration."
+            },
+            "work_unit_id": "TERMINAL",
+            "goal": "Validate the exact Job5 completion or reserved decision and package real CI/ACK/retirement evidence",
+            "task_type": "governance_repair",
+            "dependencies": [
+              "REVIEW"
+            ],
+            "escalation_triggers": []
+          },
+          "input_evidence_hashes_or_compact_fingerprint": {
+            "sha256": "3f002c8d97f911aa0243cf2c4940e5e0c5caa781364c6fe7f8d5ae46beef969b"
+          },
+          "input_fingerprint": "3f002c8d97f911aa0243cf2c4940e5e0c5caa781364c6fe7f8d5ae46beef969b",
+          "result": null,
+          "confidence_or_uncertainty": null,
+          "deterministic_facts": {
+            "minimum_model_floor": "SOL_XHIGH",
+            "floor_reasons": [
+              "task_type:governance_repair"
+            ],
+            "user_runtime_override": null
+          },
+          "advisory_effect": "NONE",
+          "override_or_fallback": "DETERMINISTIC_FALLBACK",
+          "material_effect": false,
+          "skip_reason": "deterministic_unique_answer",
+          "state": "SKIPPED"
+        },
+        "read_paths": [
+          "README.md",
+          "AGENTS.md",
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/SPEC.md",
+          "CENTRAL/ROADMAP.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "CENTRAL/SKILL_ROUTING_POLICY.json",
+          "CENTRAL/AI_RUNTIME_LEVELS.json",
+          "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+          "DATA/PROJECT_DATA_TRUST_POLICY.md",
+          "DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv",
+          "DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv",
+          "SKILLS/execution-planner/SKILL.md",
+          "SKILLS/research/SKILL.md",
+          "SKILLS/data/SKILL.md",
+          "SKILLS/workspace-hygiene/SKILL.md",
+          "SKILLS/rule_audit/SKILL.md",
+          "MODEL/LATEST_MODEL.md",
+          "CODE/job5/execution.py",
+          "CODE/research/job4_rotation_replay.py",
+          "CODE/research/job4_rotation_exit_clock.py",
+          "CODE/research/job4_rotation_metrics.py",
+          "CODE/research/job4_capital_routing.py",
+          "CODE/research/job4_capital_auction.py",
+          "CODE/research/job4_concentration.py",
+          "CODE/research/job45_held_routine_batch.py",
+          "CODE/research/job4_opportunity_book.py",
+          "tools/job_controller.py",
+          "tools/validate_terminal_current_status.ps1",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json",
+          "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json",
+          "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-definition.json"
+        ],
+        "shared_state": [
+          "canonical-repo"
+        ],
+        "lineage": "JOB5-GIM-ARCHITECTURE-RESEARCH-20261107",
+        "domain": "job5_gim",
+        "routing_mode": "COORDINATOR"
+      }
+    }
+  },
+  "order": [
+    "PROTOCOL",
+    "ENGINE",
+    "CONTROLS",
+    "EXPERIMENTS",
+    "REVIEW",
+    "TERMINAL"
+  ],
+  "scope_paths": [
+    "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+    "CENTRAL/CURRENT_STATUS.md",
+    "CENTRAL/MAINLINE_AUTHORIZATION.json",
+    "CODE/job5/allocation.py",
+    "CODE/job5/replay.py",
+    "CODE/job5/research.py",
+    "CODE/job5/sources.py",
+    "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107.json",
+    "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107.md",
+    "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/evaluation.json",
+    "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/observations.json.gz",
+    "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/protocol.json",
+    "tests/test_job5_architecture.py",
+    "tests/test_job5_replay.py",
+    "tests/test_job5_terminal.py",
+    "tools/validate_terminal_current_status.ps1"
+  ],
+  "owner_classes": {
+    "CENTRAL/ACTIVE_JOB_CONTRACT.json": "LIFECYCLE_STATE",
+    "CENTRAL/CURRENT_STATUS.md": "LIFECYCLE_STATE",
+    "CENTRAL/MAINLINE_AUTHORIZATION.json": "LIFECYCLE_STATE",
+    "CODE/job5/allocation.py": "IMPLEMENTATION",
+    "CODE/job5/replay.py": "IMPLEMENTATION",
+    "CODE/job5/research.py": "IMPLEMENTATION",
+    "CODE/job5/sources.py": "IMPLEMENTATION",
+    "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107.json": "EVIDENCE",
+    "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107.md": "EVIDENCE",
+    "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/evaluation.json": "EVIDENCE",
+    "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/observations.json.gz": "EVIDENCE",
+    "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/protocol.json": "EVIDENCE",
+    "tests/test_job5_architecture.py": "IMPLEMENTATION",
+    "tests/test_job5_replay.py": "IMPLEMENTATION",
+    "tests/test_job5_terminal.py": "IMPLEMENTATION",
+    "tools/validate_terminal_current_status.ps1": "GOVERNANCE_POLICY_ENFORCEMENT"
+  },
+  "skills": [
+    "SKILLS/execution-planner/SKILL.md",
+    "SKILLS/research/SKILL.md",
+    "SKILLS/data/SKILL.md",
+    "SKILLS/workspace-hygiene/SKILL.md",
+    "SKILLS/rule_audit/SKILL.md"
+  ],
+  "rollback": {
+    "mode": "PINNED_GIT",
+    "base_commit": "0032025b5e511073c1b74c1c039797368af56f42",
+    "physical_copy_required": false
+  },
+  "artifact_map": {
+    "job5-protocol": {
+      "identity": "job5-protocol",
+      "path": "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/protocol.json",
+      "fingerprint": "1e37c5aaf6ece32b9c9e3022216ca0f7b717f8c3ecbe6e12f70b3ce4d1674767"
+    },
+    "job5-observations": {
+      "identity": "job5-observations",
+      "path": "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/observations.json.gz",
+      "fingerprint": "1e37c5aaf6ece32b9c9e3022216ca0f7b717f8c3ecbe6e12f70b3ce4d1674767"
+    },
+    "job5-evaluation": {
+      "identity": "job5-evaluation",
+      "path": "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/evaluation.json",
+      "fingerprint": "1e37c5aaf6ece32b9c9e3022216ca0f7b717f8c3ecbe6e12f70b3ce4d1674767"
+    },
+    "task-machine": {
+      "identity": "task-machine",
+      "path": "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107.json",
+      "fingerprint": "1e37c5aaf6ece32b9c9e3022216ca0f7b717f8c3ecbe6e12f70b3ce4d1674767"
+    },
+    "task-human": {
+      "identity": "task-human",
+      "path": "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107.md",
+      "fingerprint": "1e37c5aaf6ece32b9c9e3022216ca0f7b717f8c3ecbe6e12f70b3ce4d1674767"
+    }
+  },
+  "checks": [
+    {
+      "key": "SKILLS/research/SKILL.md:research_conclusions",
+      "skill": "SKILLS/research/SKILL.md",
+      "id": "research_conclusions",
+      "sources": [
+        "tools/research_conclusion_regression_audit.py"
+      ],
+      "inputs": [],
+      "argv": [
+        "python",
+        "tools/research_conclusion_regression_audit.py",
+        "--repo",
+        "{repo}"
+      ],
+      "fingerprint": "71e8259c042997bf23ce1176164e81106e195c0bf0252eda19c39a181de7d0e3",
+      "unknown_inputs_fresh_required": true
+    },
+    {
+      "key": "SKILLS/workspace-hygiene/SKILL.md:workspace_diff",
+      "skill": "SKILLS/workspace-hygiene/SKILL.md",
+      "id": "workspace_diff",
+      "sources": [],
+      "inputs": [],
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "fingerprint": "984c144c17733f44c0862f50d4483bf7213f34885fa25bed92eee7f6fbebad8c",
+      "unknown_inputs_fresh_required": true
+    },
+    {
+      "key": "SKILLS/rule_audit/SKILL.md:workflow_projection",
+      "skill": "SKILLS/rule_audit/SKILL.md",
+      "id": "workflow_projection",
+      "sources": [
+        "tools/workflow_policy_projection.py"
+      ],
+      "inputs": [
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "tools/workflow_policy_projection.py",
+        "tools/runtime_levels.py"
+      ],
+      "argv": [
+        "python",
+        "tools/workflow_policy_projection.py",
+        "--repo",
+        "{repo}"
+      ],
+      "fingerprint": "f695a7b7afe63291540e94d6fe5b1f6751dbaec660c2f6578c21bf6657719f50",
+      "unknown_inputs_fresh_required": false
+    },
+    {
+      "key": "SKILLS/rule_audit/SKILL.md:responsibility_audit",
+      "skill": "SKILLS/rule_audit/SKILL.md",
+      "id": "responsibility_audit",
+      "sources": [
+        "tools/gov_ai_routing_audit.py"
+      ],
+      "inputs": [
+        "tools/**",
+        "tests/**",
+        "SKILLS/**",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        ".github/workflows/**",
+        "README.md",
+        "AGENTS.md"
+      ],
+      "argv": [
+        "python",
+        "tools/gov_ai_routing_audit.py",
+        "--repo",
+        "{repo}"
+      ],
+      "fingerprint": "027ad90a27e4b68e3ef244c61c36515cc345d4887af30bff9b455164b6d071c5",
+      "unknown_inputs_fresh_required": false
+    },
+    {
+      "key": "SKILLS/rule_audit/SKILL.md:responsibility_regressions",
+      "skill": "SKILLS/rule_audit/SKILL.md",
+      "id": "responsibility_regressions",
+      "sources": [
+        "tests/test_lean_validation.py",
+        "tests/test_workflow_policy_projection.py",
+        "tests/test_skill_router_architecture_review.py",
+        "tests/test_skill_routing_minimality.py",
+        "tests/test_workflow_skill_integration_v2.py"
+      ],
+      "inputs": [
+        "tools/**",
+        "tests/**",
+        "SKILLS/**",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        ".github/workflows/**",
+        "README.md",
+        "AGENTS.md"
+      ],
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "tests.test_lean_validation",
+        "tests.test_workflow_policy_projection",
+        "tests.test_skill_router_architecture_review",
+        "tests.test_skill_routing_minimality",
+        "tests.test_workflow_skill_integration_v2"
+      ],
+      "fingerprint": "3c168f946d3b733a23ff60336c1b536cd4a44112291386ce10e2213078d6fd2d",
+      "unknown_inputs_fresh_required": false
+    },
+    {
+      "key": "SKILLS/rule_audit/SKILL.md:governance_full_regressions",
+      "skill": "SKILLS/rule_audit/SKILL.md",
+      "id": "governance_full_regressions",
+      "sources": [
+        "tests/test_preflight_governance_transition.py",
+        "tests/test_preflight_governance_reopen.py",
+        "tests/test_execution_recovery_guards.py",
+        "tests/test_host_execution_evidence.py",
+        "tests/test_relocation_validation.py",
+        "tests/test_preflight_owned_interruption.py",
+        "tests/test_governance_reconcile.py",
+        "tests/test_jev_checkpoints.py",
+        "tests/test_jev_adapter.py",
+        "tests/test_jev_delegation.py",
+        "tests/test_gov_ai_routing_dot.py",
+        "tests/test_bounded_retry_routing.py",
+        "tests/test_work_unit_router.py",
+        "tests/test_governance_contract_audit.py",
+        "tests/test_govauto2_continuation.py",
+        "tests/test_job_scoped_controller.py",
+        "tests/test_job2_autonomy_contract.py",
+        "tests/test_governance_simplification.py"
+      ],
+      "inputs": [
+        "tools/**",
+        "tests/**",
+        "SKILLS/**",
+        "CENTRAL/WORKSPACE_POLICY.md",
+        "CENTRAL/SKILL_ROUTING_POLICY.json",
+        "CENTRAL/AI_RUNTIME_LEVELS.json",
+        "CENTRAL/SPEC.md",
+        "CENTRAL/ROADMAP.md",
+        ".github/workflows/**",
+        "README.md",
+        "AGENTS.md"
+      ],
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "tests.test_preflight_governance_transition",
+        "tests.test_preflight_governance_reopen",
+        "tests.test_execution_recovery_guards",
+        "tests.test_host_execution_evidence",
+        "tests.test_relocation_validation",
+        "tests.test_preflight_owned_interruption",
+        "tests.test_governance_reconcile",
+        "tests.test_jev_checkpoints",
+        "tests.test_jev_adapter",
+        "tests.test_jev_delegation",
+        "tests.test_gov_ai_routing_dot",
+        "tests.test_bounded_retry_routing",
+        "tests.test_work_unit_router",
+        "tests.test_governance_contract_audit",
+        "tests.test_govauto2_continuation",
+        "tests.test_job_scoped_controller",
+        "tests.test_job2_autonomy_contract",
+        "tests.test_governance_simplification"
+      ],
+      "fingerprint": "7d5a8d069706371f57c4e0ee660dee0cabea60bfde1066975962f53348c3194d",
+      "unknown_inputs_fresh_required": false
+    }
+  ],
+  "terminal_plan": {
+    "mode": "VERIFY_ONLY",
+    "acceptance": [
+      "Publish the exact Job4.5 to Job5 transition under the original user ingress and native writer. Revalidate the sealed window, fixed G, prospective 35 bps and common economic and execution definitions before outcomes.",
+      "Deliver actual matched V5, held250 and 0050 control evidence, 2\u00d72 cells and interaction, and the independent 002 architecture result or evidence-bound rejection. Record source, date and limitation for each blocked or exploratory conclusion.",
+      "Report strict yearly benchmark wins and spreads, same-chain terminal wealth and CAGR, drawdown, G retreat and recovery, concentration and outlier dependence, turnover, costs, cash/settlement and tickets, fill, volume and capacity sensitivities, relevant negative findings, and concrete architecture recommendation.",
+      "Separate research completion, historical target satisfaction and formally verified investment claims. Use exact-main CI PASS, matching COMPLETE ACK and retirement when eligible. Stop at an evidenced material defense or hard-rule decision, otherwise only after the Job5 result is accepted and Job6 transition is the next reserved decision."
+    ],
+    "required_predicates": [
+      "SKILLS/research/SKILL.md:research_conclusions",
+      "SKILLS/workspace-hygiene/SKILL.md:workspace_diff",
+      "SKILLS/rule_audit/SKILL.md:workflow_projection",
+      "SKILLS/rule_audit/SKILL.md:responsibility_audit",
+      "SKILLS/rule_audit/SKILL.md:responsibility_regressions",
+      "SKILLS/rule_audit/SKILL.md:governance_full_regressions"
+    ],
+    "fresh_or_reuse": "Only exact PASS fingerprint; changed or unknown input requires fresh",
+    "ci_ack": "existing exact-SHA governance.yml / matching control-plane ACK"
+  },
+  "jev": {
+    "checkpoint": "MULTI_PATH_NEXT_ACTION",
+    "decision_class": "lawful_next_action_ranking",
+    "risk_level": "LOW",
+    "jev_invoked": false,
+    "input_scope": {
+      "question": "Which already legal task ordering minimizes repeated context and checks?",
+      "choices": {
+        "CANONICAL": "Legal order PROTOCOL,ENGINE,CONTROLS,EXPERIMENTS,REVIEW,TERMINAL"
+      }
+    },
+    "input_evidence_hashes_or_compact_fingerprint": {
+      "sha256": "652e6ee33085c23c4c663ed3f777efb5fdd0f462bd21a4efdb368d9ab7cf6831"
+    },
+    "input_fingerprint": "652e6ee33085c23c4c663ed3f777efb5fdd0f462bd21a4efdb368d9ab7cf6831",
+    "result": null,
+    "confidence_or_uncertainty": null,
+    "deterministic_facts": {
+      "legal_alternative_hashes": {
+        "CANONICAL": "e8df9d1006f07f793da517b15e09d151c5eebed4fb336527ed00e1c89cb1d025"
+      },
+      "authority_change_permitted": false
+    },
+    "advisory_effect": "NONE",
+    "override_or_fallback": "DETERMINISTIC_FALLBACK",
+    "material_effect": false,
+    "skip_reason": "deterministic_unique_answer",
+    "state": "SKIPPED"
+  },
+  "ledger": {
+    "units": {},
+    "executions": [],
+    "reads": {},
+    "artifacts": {},
+    "derivations": {},
+    "checks": {},
+    "retry_binding": null
+  },
+  "routing_facts": {
+    "PROTOCOL": {
+      "mode": "COORDINATOR",
+      "lineage": "JOB5-GIM-ARCHITECTURE-RESEARCH-20261107",
+      "domain": "job5_gim",
+      "handles": [],
+      "shared_state": [
+        "canonical-repo"
+      ]
+    },
+    "ENGINE": {
+      "mode": "COORDINATOR",
+      "lineage": "JOB5-GIM-ARCHITECTURE-RESEARCH-20261107",
+      "domain": "job5_gim",
+      "handles": [],
+      "shared_state": [
+        "canonical-repo"
+      ]
+    },
+    "CONTROLS": {
+      "mode": "COORDINATOR",
+      "lineage": "JOB5-GIM-ARCHITECTURE-RESEARCH-20261107",
+      "domain": "job5_gim",
+      "handles": [],
+      "shared_state": [
+        "canonical-repo"
+      ]
+    },
+    "EXPERIMENTS": {
+      "mode": "COORDINATOR",
+      "lineage": "JOB5-GIM-ARCHITECTURE-RESEARCH-20261107",
+      "domain": "job5_gim",
+      "handles": [],
+      "shared_state": [
+        "canonical-repo"
+      ]
+    },
+    "REVIEW": {
+      "mode": "CHILD",
+      "lineage": "JOB5-GIM-ARCHITECTURE-RESEARCH-20261107",
+      "domain": "job5_independent_research_review",
+      "handles": [],
+      "shared_state": [],
+      "new_agent_reason": "independent_review",
+      "baton_pointer": "tools/.runtime/codex/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/review-baton.json"
+    },
+    "TERMINAL": {
+      "mode": "COORDINATOR",
+      "lineage": "JOB5-GIM-ARCHITECTURE-RESEARCH-20261107",
+      "domain": "job5_gim",
+      "handles": [],
+      "shared_state": [
+        "canonical-repo"
+      ]
+    }
+  },
+  "execution_waves": [
+    [
+      "PROTOCOL"
+    ],
+    [
+      "ENGINE"
+    ],
+    [
+      "CONTROLS"
+    ],
+    [
+      "EXPERIMENTS"
+    ],
+    [
+      "REVIEW"
+    ],
+    [
+      "TERMINAL"
+    ]
+  ],
+  "plan_sha256": "2d47bebf496dfe942eac3a3e84db2fc91d0a6c3ec099ebd8a77e376522ec9757"
+}
