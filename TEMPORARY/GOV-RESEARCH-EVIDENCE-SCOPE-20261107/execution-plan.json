@@ -2053,7 +2053,7 @@
         "outputs": {
           "evidence": {
             "source_git_blobs": {
-              "DATA/PROJECT_DATA_TRUST_POLICY.md": "383498df9b9e422c0c9d305cc02c0316bc2ded8c",
+              "DATA/PROJECT_DATA_TRUST_POLICY.md": "010a67247500a58c2eaf7bd732c65c6f6b969763",
               "CENTRAL/WORKSPACE_POLICY.md": "6798065828bb8c302e939fffb686ebe313d76855",
               "SKILLS/execution-planner/SKILL.md": "32efb740bcbd29cf37b96db647f5acedec7d29f3",
               "README.md": "f9c19bdc53a2b906bc3fc2ef32e80a2993ff0345"
@@ -2078,10 +2078,19 @@
               "illegal_lookahead_or_unknown_availability": "BLOCK_DEPENDENT_COMPARISON",
               "formal_g_or_2026_relaxation": "REJECT",
               "paper_fill": "MODELED_ASSUMPTION_ONLY"
+            },
+            "review_repair": {
+              "findings": [
+                "REVIEW-01",
+                "REVIEW-02"
+              ],
+              "path": "DATA/PROJECT_DATA_TRUST_POLICY.md",
+              "before": "383498df9b9e422c0c9d305cc02c0316bc2ded8c",
+              "after": "010a67247500a58c2eaf7bd732c65c6f6b969763"
             }
           }
         },
-        "output_fingerprint": "aa96109664fba8daba2a9c307d355a15c945e18757eb0066554919a836a0bad7",
+        "output_fingerprint": "8b2c52cda16a462b0aa82a4c1a7efc0577511e382b74f98b001ebb4617c024cf",
         "consumed_inputs": {
           "prior": "467d957547839f5af3504b3e43913dab41c9b0f3cd49fb4c94b59c121aaa7373"
         },
@@ -2093,9 +2102,9 @@
           "README.md"
         ],
         "skill": null,
-        "plan_version": 1,
+        "plan_version": 3,
         "material_effects": {
-          "DATA/PROJECT_DATA_TRUST_POLICY.md": "25e79545a3cbb4b52e5c9edee5881fe6f96aecff06ae7926cb822129573c6e48",
+          "DATA/PROJECT_DATA_TRUST_POLICY.md": "7ab6eae2f86944b8a70addc18cef629e9817d504b2b06beede52bf300c1d6812",
           "CENTRAL/WORKSPACE_POLICY.md": "6f46edb8e4ae09788284912e4e58f6650ec1f36e73b916de2cf2de873893c78e",
           "SKILLS/execution-planner/SKILL.md": "c6bc87b1a6ca800405709c1f142a827cdfc9c46a65a6925e64641219eb1ad105",
           "README.md": "11ff6e965df6cbdb17d53d545145dde9cd1dbefcb5d228f67730072fbd53f268"
@@ -2103,7 +2112,7 @@
         "material_text_identities": {
           "DATA/PROJECT_DATA_TRUST_POLICY.md": {
             "hash_mode": "UTF8_LF",
-            "sha256": "5e2da9058a5e701e4e02670cc8cb8917dd16d5eba23a2b8f7ba0719221ef2a9c"
+            "sha256": "a58268bd47c1cf3524be1a9759cc1780ded45f5dda792d84198511fb7a2621b2"
           },
           "CENTRAL/WORKSPACE_POLICY.md": {
             "hash_mode": "UTF8_LF",
@@ -2129,7 +2138,7 @@
         }
       },
       "REVIEW": {
-        "state": "DONE",
+        "state": "INVALIDATED",
         "outputs": {
           "evidence": {
             "status": "LOCAL_REPAIR",
@@ -2233,6 +2242,14 @@
           "prior:file:CENTRAL/WORKSPACE_POLICY.md": "6f46edb8e4ae09788284912e4e58f6650ec1f36e73b916de2cf2de873893c78e",
           "prior:file:SKILLS/execution-planner/SKILL.md": "c6bc87b1a6ca800405709c1f142a827cdfc9c46a65a6925e64641219eb1ad105",
           "prior:file:README.md": "11ff6e965df6cbdb17d53d545145dde9cd1dbefcb5d228f67730072fbd53f268"
+        }
+      },
+      {
+        "unit_id": "IMPLEMENT",
+        "plan_version": 3,
+        "output_fingerprint": "8b2c52cda16a462b0aa82a4c1a7efc0577511e382b74f98b001ebb4617c024cf",
+        "consumed_inputs": {
+          "prior": "467d957547839f5af3504b3e43913dab41c9b0f3cd49fb4c94b59c121aaa7373"
         }
       }
     ],
