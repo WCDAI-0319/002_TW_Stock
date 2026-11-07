@@ -36,6 +36,6 @@ executor_note: RUNNING lock acquired; executor continues in the current control 
 running_main_base: 4f1fe185c0b55dce34a6c72427300877b1bc80d0
 running_input_blob: 8d4a259cd0efdc61b7f0744cc57a735403e59cd8
 execution_plan_path: TEMPORARY/GOV-003-FULL-CUTOVER-RESTART-20261107/execution-plan.json
-execution_plan_blob: 074a19672e06b1716a36be4503be5cebc245abfa
-execution_plan_version: 3
-execution_plan_sha256: 5191cb5852e8fd19646f624ed309978dbdefe842418eec256f9adc09d8112606
+execution_plan_blob: 3e3c16bd7608390009fd77d0d61b6c041e6ebbfd
+execution_plan_version: 4
+execution_plan_sha256: 4fb079c851525503947aaf6fedd60f8ef95ab814fecb95c80986f4c5a8603d25
