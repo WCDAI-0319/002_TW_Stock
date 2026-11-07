@@ -35,3 +35,7 @@ executor_status: ACTIVE
 executor_note: RUNNING lock acquired; executor continues in the current control flow
 running_main_base: 63b5447e44466e5fb1625797b6ae737044018586
 running_input_blob: 4999fb19b7df55c8b51b3685fd822a79d7bb0b51
+execution_plan_path: TEMPORARY/GOV-RESEARCH-EVIDENCE-SCOPE-20261107/execution-plan.json
+execution_plan_blob: 1f66199564178fe37a980585bcd3c240f7e5803c
+execution_plan_version: 1
+execution_plan_sha256: 3f5774884256104d238452922363cf2a5a6f51511f126039b7b4fd86409c25ff
