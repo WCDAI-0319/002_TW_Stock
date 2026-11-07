@@ -2225,7 +2225,7 @@
         }
       },
       "TERMINAL": {
-        "state": "INVALIDATED",
+        "state": "DONE",
         "outputs": {
           "evidence": {
             "task_id": "GOV-RESEARCH-EVIDENCE-SCOPE-20261107",
@@ -2233,13 +2233,13 @@
             "manifest_substance": {
               "hash_mode": "TASK_MANIFEST_V1",
               "task_id": "GOV-RESEARCH-EVIDENCE-SCOPE-20261107",
-              "sha256": "abc55f1dfd16b8a97e47d73f745e99d677a7a4b4aeaa103c64e220f3ccd83fcd"
+              "sha256": "c55804f1ea09d7fcd83eda7f7613cfd4dd7c59805714cd422fdee1405d17ef55"
             },
             "review": "PASS; Total Unresolved=0",
             "checks": {
               "workspace_diff": {
                 "exit_code": 0,
-                "output_sha256": "c8861dfd7ec6a80a9e6502ce2175d1035e798805c5ce9cf3f6d4805486f2f196"
+                "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
               },
               "workflow_projection": {
                 "exit_code": 0,
@@ -2261,9 +2261,9 @@
             "external_ci_ack_retirement": "REQUIRED_NEXT; not certified by source ledger"
           }
         },
-        "output_fingerprint": "8e424cb17d51395ac0a93adbfd62106e3e8e1d92f4a9adee019ffda0dd31e5f8",
+        "output_fingerprint": "2b3c1394f2391b5bff74ffdc1c062b860a84a13a9345b24e6ecb9d1e50ee53ae",
         "consumed_inputs": {
-          "prior": "0910d62506d0e590362c8ba6224794ffcc40a1956b733ded4cf00e50f88ce2f9"
+          "prior": "84ac65bad7bacbe1edae242e85e2410c82619058b0fc727308adad9e7d866065"
         },
         "runtime_profile": "SOL_XHIGH",
         "mutations": [
@@ -2274,19 +2274,19 @@
           "RESULTS/GOV-RESEARCH-EVIDENCE-SCOPE-20261107.md"
         ],
         "skill": null,
-        "plan_version": 4,
+        "plan_version": 5,
         "material_effects": {
-          "CENTRAL/ACTIVE_JOB_CONTRACT.json": "899b801bd6b0b54557c860f89e47bf65db147568bdf69a6a4fdecdfa4b8210f3",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json": "c6435fd0904c6507e864d3c9148fefda4315d5b37f17b7107b92a69631c52acc",
           "CENTRAL/MAINLINE_AUTHORIZATION.json": "18ce1cbfb69f03e1ab813ca0f2972c55991a831cf0a610cf584e1c8357fb4c98",
           "CENTRAL/CURRENT_STATUS.md": "9b32570f34add348439184f27ab3c0954dc685559a96e682da7bacfae7c43283",
-          "RESULTS/GOV-RESEARCH-EVIDENCE-SCOPE-20261107.json": "03c0b2565deefc93df85cc2342e183dc4c67a9df39ce7c55747b090aec0f9934",
-          "RESULTS/GOV-RESEARCH-EVIDENCE-SCOPE-20261107.md": "663276580c3cc7b05eb345cf7bad2eed70b79646bd36704aec045478a15c842a"
+          "RESULTS/GOV-RESEARCH-EVIDENCE-SCOPE-20261107.json": "3cba80dc4d256f9bd4b6b44aba46c3dc1787dccc78073105ed0aa2c99d8ec6a2",
+          "RESULTS/GOV-RESEARCH-EVIDENCE-SCOPE-20261107.md": "1f6c78a3790465e54b5850192117b32db5608be4829415d026ab7ce0fc40f728"
         },
         "material_text_identities": {
           "CENTRAL/ACTIVE_JOB_CONTRACT.json": {
             "hash_mode": "TASK_POINTER_V1",
             "task_id": "GOV-RESEARCH-EVIDENCE-SCOPE-20261107",
-            "sha256": "7fe659f9b44104eaa717123915ae5e4f75be25e7a3f25c41614c4b03c1bdb44e"
+            "sha256": "df65edb86e680bf807085a80f50f0887b336bd7ec565ccc336314582bfd491c4"
           },
           "CENTRAL/MAINLINE_AUTHORIZATION.json": {
             "hash_mode": "UTF8_LF",
@@ -2299,11 +2299,11 @@
           "RESULTS/GOV-RESEARCH-EVIDENCE-SCOPE-20261107.json": {
             "hash_mode": "TASK_MANIFEST_V1",
             "task_id": "GOV-RESEARCH-EVIDENCE-SCOPE-20261107",
-            "sha256": "abc55f1dfd16b8a97e47d73f745e99d677a7a4b4aeaa103c64e220f3ccd83fcd"
+            "sha256": "c55804f1ea09d7fcd83eda7f7613cfd4dd7c59805714cd422fdee1405d17ef55"
           },
           "RESULTS/GOV-RESEARCH-EVIDENCE-SCOPE-20261107.md": {
             "hash_mode": "UTF8_LF",
-            "sha256": "39858bd8db3120199894b1fd1b389d4c231fc0d1210df5c292efaeed62ae05ea"
+            "sha256": "ea117f110e9e32a0cb34140d6dbd5e0c06411f752fc6ada735343e4c6bffed91"
           }
         },
         "native_runtime": {
@@ -2390,6 +2390,14 @@
           "prior:file:CENTRAL/WORKSPACE_POLICY.md": "6f46edb8e4ae09788284912e4e58f6650ec1f36e73b916de2cf2de873893c78e",
           "prior:file:SKILLS/execution-planner/SKILL.md": "c6bc87b1a6ca800405709c1f142a827cdfc9c46a65a6925e64641219eb1ad105",
           "prior:file:README.md": "11ff6e965df6cbdb17d53d545145dde9cd1dbefcb5d228f67730072fbd53f268"
+        }
+      },
+      {
+        "unit_id": "TERMINAL",
+        "plan_version": 5,
+        "output_fingerprint": "2b3c1394f2391b5bff74ffdc1c062b860a84a13a9345b24e6ecb9d1e50ee53ae",
+        "consumed_inputs": {
+          "prior": "84ac65bad7bacbe1edae242e85e2410c82619058b0fc727308adad9e7d866065"
         }
       }
     ],
