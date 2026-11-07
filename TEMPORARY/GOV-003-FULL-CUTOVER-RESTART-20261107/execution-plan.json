@@ -89,7 +89,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 6,
+  "version": 7,
   "amendments": [
     {
       "version": 2,
@@ -151,6 +151,16 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "ISOLATE_AND_STAGE"
+    },
+    {
+      "version": 7,
+      "parent_plan_sha256": "4b614fed9f909b13b779815cd8e1d27a49849ee2b812b04c8a733cb462eff896",
+      "kind": "LOCAL_RETRY",
+      "reason": "Complete the bounded terminal packaging inventory for the existing staged handoff gate. The 37 staged paths are already verified against the plan.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "TERMINAL"
     }
   ],
   "units": [
@@ -4208,10 +4218,11 @@
             "status": "PASS",
             "package": "LEGACY_STAGE_TERMINAL_READY",
             "old_exact_source_ci_ack_retirement": "PUBLISH_GATE",
-            "overall_activation": "PENDING_PRODUCTION_SMOKE"
+            "overall_activation": "PENDING_PRODUCTION_SMOKE",
+            "exact_stage_inventory_paths": 37
           }
         },
-        "output_fingerprint": "6a285895e50f9c53256fdb38598e86a199d6ddf0dfe82ebcb64c1cb08c11a5d1",
+        "output_fingerprint": "d342afb14cb1a40c6f475dc204beb022399a617ce3dc22e040280ff68014dd0c",
         "consumed_inputs": {
           "TERMINAL_REVIEW": "3fef6aebaedce9bccff9892291c0f916e451e19a4eb5fdb9e51b742be7557533"
         },
@@ -4224,19 +4235,19 @@
           "RESULTS/GOV-003-FULL-CUTOVER-RESTART-20261107.json"
         ],
         "skill": null,
-        "plan_version": 6,
+        "plan_version": 7,
         "material_effects": {
-          "CENTRAL/ACTIVE_JOB_CONTRACT.json": "b77fda8751406b54eca54db9775ce02b8a025ba9f8beb3881dbcc06ebd2b595a",
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json": "9f0094dfd67b1467f2b7376e70a19da9d347f34f48699c28c2af83070658da25",
           "CENTRAL/ARCHITECTURE_REVIEW_STATE.json": "1c6e0e9e7d3c7583f930881badc1bd1583e7ae08afc226f9779b72e17ed9cd31",
           "CENTRAL/CURRENT_STATUS.md": "b38b40deac55b657344be87be80fdd3ba43ad56f25b9208d5aae220c98890a2e",
           "CENTRAL/MAINLINE_AUTHORIZATION.json": "d6bafdf1130951fd082825f54cf5a4bcd8d96d7d6dbf16d7c18f4fa4a88fc9e4",
-          "RESULTS/GOV-003-FULL-CUTOVER-RESTART-20261107.json": "4f58420dc0ee04c732af713140a5f95984c94376a312af4011dea422f7a755bb"
+          "RESULTS/GOV-003-FULL-CUTOVER-RESTART-20261107.json": "7904f2c17e00111c1180b3c8ddf9c7d6ee6b81454eeed596c40b184219eb6f0b"
         },
         "material_text_identities": {
           "CENTRAL/ACTIVE_JOB_CONTRACT.json": {
             "hash_mode": "TASK_POINTER_V1",
             "task_id": "GOV-003-FULL-CUTOVER-RESTART-20261107",
-            "sha256": "82614d58b0a5990e62286eaf2c0841b5fddc6b51d4076a6eaaedbac1ca43bc07"
+            "sha256": "2fc747ad0b260e349b405c194a04197f6c99d1e209cfc61b7ed28f0f3595cb01"
           },
           "CENTRAL/ARCHITECTURE_REVIEW_STATE.json": {
             "hash_mode": "UTF8_LF",
@@ -4253,7 +4264,7 @@
           "RESULTS/GOV-003-FULL-CUTOVER-RESTART-20261107.json": {
             "hash_mode": "TASK_MANIFEST_V1",
             "task_id": "GOV-003-FULL-CUTOVER-RESTART-20261107",
-            "sha256": "a528e14cca39001f57c38f6f694e42024ab46a432e0778bb51e4e43550d3fff0"
+            "sha256": "a57c8bbcc56e2284f6c5b22361492e94dce7717014768c475db6042f7ac4879f"
           }
         },
         "native_runtime": {
@@ -4556,6 +4567,14 @@
         "consumed_inputs": {
           "TERMINAL_REVIEW": "3fef6aebaedce9bccff9892291c0f916e451e19a4eb5fdb9e51b742be7557533"
         }
+      },
+      {
+        "unit_id": "TERMINAL",
+        "plan_version": 7,
+        "output_fingerprint": "d342afb14cb1a40c6f475dc204beb022399a617ce3dc22e040280ff68014dd0c",
+        "consumed_inputs": {
+          "TERMINAL_REVIEW": "3fef6aebaedce9bccff9892291c0f916e451e19a4eb5fdb9e51b742be7557533"
+        }
       }
     ],
     "reads": {},
@@ -4701,5 +4720,5 @@
       "TERMINAL"
     ]
   ],
-  "plan_sha256": "4b614fed9f909b13b779815cd8e1d27a49849ee2b812b04c8a733cb462eff896"
+  "plan_sha256": "2bdacd6d89ff5f734611172fc2f04fa754eac6f5375915b1a80729d34a16f81a"
 }
