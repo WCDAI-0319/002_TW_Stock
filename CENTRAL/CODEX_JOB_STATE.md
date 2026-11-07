@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: INTERRUPTED
-executor_note: PLAN_ACCOUNTING publication MISS_MODEL: native original turn SOL_HIGH matches verified ENGINE, CONTROLS and EXPERIMENTS; dispatcher publication requires SOL_XHIGH. Reuse 49 local verified replays. Research checkpoint SHA256 e97ddc1558dcc92fabfe185326a44f975b54a263b3557c13a3fac62ddc5e03ee.
+executor_status: ACTIVE
+executor_note: executor resumed and continues in the current control flow
 executor_checkpoint: 0032025b5e511073c1b74c1c039797368af56f42
 task_id: JOB5-GIM-ARCHITECTURE-RESEARCH-20261107
 task_class: research_data
