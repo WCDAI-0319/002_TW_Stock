@@ -72,8 +72,22 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 1,
-  "amendments": [],
+  "version": 2,
+  "amendments": [
+    {
+      "version": 2,
+      "parent_plan_sha256": "3f5774884256104d238452922363cf2a5a6f51511f126039b7b4fd86409c25ff",
+      "kind": "ROUTING_FACTS",
+      "reason": "Bind the actual direct child from the native index and verified SOL_XHIGH journal metadata",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "REVIEW",
+        "TERMINAL"
+      ],
+      "subject_unit_id": null
+    }
+  ],
   "units": [
     {
       "unit_id": "DIAGNOSE",
@@ -622,9 +636,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "8c7a6a75ef204876d9b9da1eaa446ac7003bf51a45ff32ca185cfe1326674a47"
+            "sha256": "8c3ced7882f77bcba4d3b1144b0048eb8ce6723188a9882cf438d4c9aeb6fe08"
           },
-          "input_fingerprint": "8c7a6a75ef204876d9b9da1eaa446ac7003bf51a45ff32ca185cfe1326674a47",
+          "input_fingerprint": "8c3ced7882f77bcba4d3b1144b0048eb8ce6723188a9882cf438d4c9aeb6fe08",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -673,7 +687,8 @@
         "shared_state": [],
         "lineage": "GOV-RESEARCH-EVIDENCE-SCOPE-20261107",
         "domain": "source_evidence_review",
-        "routing_mode": "CHILD"
+        "routing_mode": "CHILD",
+        "activated_thread_id": "01a1b41f-6564-72f2-81d4-bcc4c308d755"
       }
     },
     {
@@ -837,9 +852,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "b2970800df878834134d55bf19e8659d0cb423d43d3942a83c795df999d9c6dc"
+            "sha256": "d54cdd77f634e421a93aef054d397af8b94b02f2d04c64af81a376d754592531"
           },
-          "input_fingerprint": "b2970800df878834134d55bf19e8659d0cb423d43d3942a83c795df999d9c6dc",
+          "input_fingerprint": "d54cdd77f634e421a93aef054d397af8b94b02f2d04c64af81a376d754592531",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -1442,9 +1457,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "8c7a6a75ef204876d9b9da1eaa446ac7003bf51a45ff32ca185cfe1326674a47"
+            "sha256": "8c3ced7882f77bcba4d3b1144b0048eb8ce6723188a9882cf438d4c9aeb6fe08"
           },
-          "input_fingerprint": "8c7a6a75ef204876d9b9da1eaa446ac7003bf51a45ff32ca185cfe1326674a47",
+          "input_fingerprint": "8c3ced7882f77bcba4d3b1144b0048eb8ce6723188a9882cf438d4c9aeb6fe08",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -1493,7 +1508,8 @@
         "shared_state": [],
         "lineage": "GOV-RESEARCH-EVIDENCE-SCOPE-20261107",
         "domain": "source_evidence_review",
-        "routing_mode": "CHILD"
+        "routing_mode": "CHILD",
+        "activated_thread_id": "01a1b41f-6564-72f2-81d4-bcc4c308d755"
       }
     },
     "TERMINAL": {
@@ -1657,9 +1673,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "b2970800df878834134d55bf19e8659d0cb423d43d3942a83c795df999d9c6dc"
+            "sha256": "d54cdd77f634e421a93aef054d397af8b94b02f2d04c64af81a376d754592531"
           },
-          "input_fingerprint": "b2970800df878834134d55bf19e8659d0cb423d43d3942a83c795df999d9c6dc",
+          "input_fingerprint": "d54cdd77f634e421a93aef054d397af8b94b02f2d04c64af81a376d754592531",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -2151,7 +2167,8 @@
       "handles": [],
       "shared_state": [],
       "new_agent_reason": "independent_review",
-      "baton_pointer": "tools/.runtime/codex/GOV-RESEARCH-EVIDENCE-SCOPE-20261107/review-baton.json"
+      "baton_pointer": "tools/.runtime/codex/GOV-RESEARCH-EVIDENCE-SCOPE-20261107/review-baton.json",
+      "activated_thread_id": "01a1b41f-6564-72f2-81d4-bcc4c308d755"
     },
     "TERMINAL": {
       "mode": "COORDINATOR",
@@ -2177,5 +2194,5 @@
       "TERMINAL"
     ]
   ],
-  "plan_sha256": "3f5774884256104d238452922363cf2a5a6f51511f126039b7b4fd86409c25ff"
+  "plan_sha256": "48b9a984a21bba94ba94ccebe98beb3cba6dd590acb5e17152c0b73c9e7c8809"
 }
