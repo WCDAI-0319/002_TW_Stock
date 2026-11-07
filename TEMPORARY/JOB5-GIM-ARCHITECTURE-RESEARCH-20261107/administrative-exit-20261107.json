@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "kind": "DIRECT_USER_AUTHORIZED_MANUAL_ADMINISTRATIVE_CANCELLATION",
+  "task_id": "JOB5-GIM-ARCHITECTURE-RESEARCH-20261107",
+  "title": "Job 5 未結案，行政退場",
+  "disposition": "CANCELLED_NOT_FORMAL_TERMINAL",
+  "release_scope": "GPT_DISPATCH_CONTROL_PLANE_ONLY",
+  "prepared_at_utc": "2026-11-07T11:15:34.705446+00:00",
+  "authority": {
+    "source": "DIRECT_USER_MESSAGE_TO_ORIGINAL_002_COORDINATOR",
+    "precedent": "b655e1e4b6a2774b128a781ff47b60b2a90aec47",
+    "native_coordinator_turn": "01a1b5b4-f3ec-7bb3-a09e-477426d17b06",
+    "verbatim_user_message": "我授權原 002 Coordinator 對 Job 5 做一次性行政退場。沿用已逐檔驗證的 49 組回測與審查封存，重核原執行者已停寫、Dispatch 仍是 a5587ef879bffe502297ee58abfc5eb208819dff，再以「Job 5 未結案，行政退場」留下交接紀錄並釋放原鎖。禁止偽造 ACK、強推或重跑回測。完成後讀回遠端確認釋鎖。若工具仍拒絕，回報確切拒絕條件及解除它所需的最小改動。"
+  },
+  "identity": {
+    "target_repo": "WCDAI-0319/002_TW_Stock",
+    "original_dispatch_head": "a5587ef879bffe502297ee58abfc5eb208819dff",
+    "original_lock_commit": "991c725ddd5d3cf5e3e6ffa839dac41ca18307a1",
+    "original_task_input_blob": "9d49012924b0bbc3f0afe1634f5a22ad669eb1ef",
+    "cancelled_input_blob": "6c6fc9379db4e9022cfe72e389eb757b92999ac8",
+    "original_main_base": "0032025b5e511073c1b74c1c039797368af56f42",
+    "original_executor_thread_id": "01a12e71-e966-7071-8736-c33ea5c6da38",
+    "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock",
+    "original_plan_path": "TEMPORARY/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/execution-plan.json",
+    "original_plan_blob": "17c2d1334620e7dbd0dbd2e85c66cc3e4450b4c0",
+    "original_plan_sha256": "3822f099813c5159b3bf7815d7d6dd0c1d9caca350e3d0d90b52b5bf39be4cf9"
+  },
+  "stopped_writer": {
+    "last_durable_activity": "INTERRUPTED",
+    "task_processes_observed": 0,
+    "role_for_this_transaction": "COORDINATOR_CONTROL_ONLY",
+    "verification_scope": "Original native thread, local task processes and exact remote control"
+  },
+  "archive": {
+    "filename": "JOB5-GIM-ARCHITECTURE-RESEARCH-20261107-unfinished-a5587ef8.zip",
+    "sha256": "701c7f5282247d481e60e51f26b4f3ab89aecca1548fc82af4434f69a7b44e81",
+    "per_file_readback_verified": true,
+    "replay_accounts": 49,
+    "sessions_per_account": 2194,
+    "independent_review": "PASS"
+  },
+  "research_disposition": {
+    "job_complete": false,
+    "exact_v5_held250_controls": "UNADMITTED",
+    "uses_2026_outcomes": false,
+    "no_replay_performed": true
+  },
+  "verification": {
+    "local_mandatory_regression": "FAIL_OLD_JEV_TEST_JOB_SCOPE",
+    "exact_main_terminal_ci": "NOT_RUN_FOR_THIS_EXIT",
+    "formal_terminal_ack": "NOT_ISSUED",
+    "remote_release_readback_required": true
+  },
+  "handoff": {
+    "active_running_fields_retired": true,
+    "original_plan_transport_retained_as_historical": true,
+    "main_modified": false,
+    "new_ready_published": false,
+    "requires_fresh_authorized_dispatch": true
+  }
+}

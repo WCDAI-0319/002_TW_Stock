@@ -1,7 +1,16 @@
-status: RUNNING
-executor_status: INTERRUPTED
-executor_note: Mandatory regression failure: tests/test_jev_checkpoints.py asserts JOB4/JOB4_5 and rejects the authorized JOB5 transition. Exact one-file test compatibility is outside published scope; awaits a lawful bounded repair grant. Checkpoint SHA256 29bd54f4a1875e183ce41a242fda4b8e3efc4b448368b73bdfb8df2150d90bfa.
-executor_checkpoint: 0032025b5e511073c1b74c1c039797368af56f42
+status: CANCELLED
+administrative_disposition: USER_CANCELLED_UNFINISHED_NOT_FORMAL_TERMINAL
+administrative_note: Job 5 未結案，行政退場
+administrative_audit_path: TEMPORARY/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/administrative-exit-20261107.json
+administrative_prior_dispatch_head: a5587ef879bffe502297ee58abfc5eb208819dff
+administrative_original_lock_commit: 991c725ddd5d3cf5e3e6ffa839dac41ca18307a1
+administrative_prior_input_blob: 9d49012924b0bbc3f0afe1634f5a22ad669eb1ef
+administrative_exact_main_head: 0032025b5e511073c1b74c1c039797368af56f42
+administrative_prior_plan_reference: a5587ef879bffe502297ee58abfc5eb208819dff:TEMPORARY/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/execution-plan.json
+administrative_prior_plan_blob: 17c2d1334620e7dbd0dbd2e85c66cc3e4450b4c0
+administrative_terminal_ack: NOT_ISSUED
+administrative_rearm_requires_fresh_READY: true
+input_hash_or_blob: 6c6fc9379db4e9022cfe72e389eb757b92999ac8
 task_id: JOB5-GIM-ARCHITECTURE-RESEARCH-20261107
 task_class: research_data
 target_repo: WCDAI-0319/002_TW_Stock
@@ -28,14 +37,7 @@ executor_thread_id: 01a12e71-e966-7071-8736-c33ea5c6da38
 execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
 read_paths: CENTRAL/DISPATCH_CONTRACT.md, CENTRAL/ROADMAP.md, CENTRAL/SPEC.md, CENTRAL/MAINLINE_AUTHORIZATION.json, CENTRAL/ACTIVE_JOB_CONTRACT.json, DATA/PROJECT_DATA_TRUST_POLICY.md, CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json, MODEL/LATEST_MODEL.md, CODE/research/job4_rotation_replay.py, CODE/research/job4_rotation_exit_clock.py, CODE/research/job4_rotation_metrics.py, CODE/research/job45_held_routine_batch.py
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 9d49012924b0bbc3f0afe1634f5a22ad669eb1ef
 skill_route_class: research_data
 resolved_skill_chain: SKILLS/execution-planner/SKILL.md
 architecture_review_triggers: calendar_age,roadmap_phase
 execution_scope: ROADMAP_JOB
-running_main_base: 0032025b5e511073c1b74c1c039797368af56f42
-running_input_blob: 9d49012924b0bbc3f0afe1634f5a22ad669eb1ef
-execution_plan_path: TEMPORARY/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/execution-plan.json
-execution_plan_blob: 17c2d1334620e7dbd0dbd2e85c66cc3e4450b4c0
-execution_plan_version: 2
-execution_plan_sha256: 3822f099813c5159b3bf7815d7d6dd0c1d9caca350e3d0d90b52b5bf39be4cf9

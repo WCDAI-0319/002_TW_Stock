@@ -1,4 +1,4 @@
-status: READY
+status: CANCELLED
 task_id: JOB5-GIM-ARCHITECTURE-RESEARCH-20261107
 task_class: research_data
 target_repo: WCDAI-0319/002_TW_Stock
