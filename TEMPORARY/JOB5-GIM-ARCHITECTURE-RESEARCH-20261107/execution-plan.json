@@ -3058,6 +3058,428 @@
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\13\\rollout-2026-10-13T02-33-03-01a12e71-e966-7071-8736-c33ea5c6da38_01a13163-c2f6-7530-a2e5-787824f916a6.jsonl",
           "writer_ownership_certified": false
         }
+      },
+      "ENGINE": {
+        "state": "DONE",
+        "outputs": {
+          "evidence": {
+            "qualification": "INDEPENDENT_EXPLORATORY_ONLY",
+            "tests": {
+              "count": 14,
+              "exit_code": 0,
+              "sha256": "4c36b42d0c0aac9cb059f13f02b307b6ea5e30373f1e16b77ebbe954a54cc573"
+            },
+            "sources": {
+              "CODE/job5/allocation.py": "001b25aceb2292354c6d25fe7ac1546f9754c0fa98d5c442c0f528a5b2e651ff",
+              "CODE/job5/replay.py": "4fbe4a8c7026c0baf4fa7abcf865743e2bdee6460b45612fe6e21834aa61e042",
+              "CODE/job5/sources.py": "bc1575dd341187de049d5f31cca91d29a2ecc2ee633fd73b94a8fab527036d50",
+              "CODE/job5/research.py": "441043a6a8318e83c8db671d6e72a567a87947a381a55a350a092f4a1c2374dd",
+              "tests/test_job5_replay.py": "741f15d6cb246be1b384a450b6aa40e35c9282a152dcd73cf4487d91dbe40ac8",
+              "tests/test_job5_architecture.py": "03d63a5cfcd1284ca28c7386518ecc8274241e55e9d26c2112cd6d5d0b90ad29",
+              "CODE/job5/execution.py": "b822f0f51d233f3970abf084fe268ef8a66a4017781910dbb7782bda56242199",
+              "tests/test_job5_execution.py": "967f9eaf28601b4835a2e5b7431a3729316b0e3c270792f47c428673a75c785f"
+            },
+            "source_admission_sha256": "d99f9fada1e62f346b41647614196c28e004d6e4f90517b1501909fe7f897be4",
+            "source_admission": {
+              "status": "EXACT_V5_MAIN_COHORT_UNADMITTED",
+              "evidence": "Book generator joins MAIN flags from candidate_trades signal date/code/tier membership. Column projection does not establish that the trade-derived cohort was complete at signal time.",
+              "observed_key_counts": {
+                "both": 382094,
+                "left_only": 109574,
+                "right_only": 0
+              },
+              "key_comparison_qualification": "The memberships have different historical scopes, so this is a coverage comparison, not an isolated estimate of outcome leakage or a proof of key equivalence.",
+              "missing_evidence": "Complete emission-time V5 MAIN cohort with original Select075 inputs and causally reproducible native lifecycle for uncensored as well as realized signals.",
+              "independent_source": [
+                {
+                  "path": "DATA/derived/job1_final/job80r_final_research_contract_20260915/unique_signal_registry.csv.gz",
+                  "sha256": "a61d572b3f6d051c080c3c01dce99d08ae95e83f37024f0ec82cbca05450a1db",
+                  "git_blob": "47135914b5b888648850028f75fe7a41308c47ae"
+                },
+                {
+                  "path": "CODE/job1/run_job80r_final_contract.py",
+                  "sha256": "943262b0ee83ae17906534c2015ab5ea4184d783189595d22f9dfc3bff4d37a5",
+                  "git_blob": "34311c42f334e201b7740efce652675b5ef05959"
+                },
+                {
+                  "path": "CODE/research/job4_opportunity_book.py",
+                  "sha256": "42acb8cf6bd6ab08361ce21d8e1b03cbdf0e3555578df398e44a322ff06ae7ec",
+                  "git_blob": "59faa6b6c5d3f45ecbd885d11e3f774c40736097"
+                }
+              ],
+              "uses_2026_outcomes": false,
+              "independent_unit": {
+                "scope": "Exploratory controls and 2x2 on a separate, predeclared causal 002 cohort. The direct selector membership excludes trade rows. Keep the prospective V5-style weighting and hybrid routing, without claiming the archived carrier.",
+                "admission": "Use contemporaneously CA-admissible frozen selector memberships and prior observed full-market ret20 percentile >= 0.75; choose strongest tier priority on overlap.",
+                "exit": "Common prior-close trend loss/CA-quarantine exit, with fixed G retreat first; this is a diagnostic lifecycle. Preserve missing prices as unsubmitted. No exit schedules from candidate_trades.",
+                "held250": "Apply original held routine gate to the independent common parent; refer to this as a transfer diagnostic rather than held250 parity.",
+                "benchmark": "Match the common date range, initial TWD and fee, using the first post-start fixed 0050 order and canonical total-return holding index. Dividend reinvestment is a benchmark index assumption."
+              }
+            },
+            "test_observation": "Exact unchanged local PASS reused; current original Sol High records the verified engine.",
+            "actual_outcome_evaluation_occurred": false
+          }
+        },
+        "output_fingerprint": "e54b039491d9c0062c5c85566f1c218f21a771e2d1d559b3d77ec7403cfef421",
+        "consumed_inputs": {
+          "prior": "73ccdd2db8da8c0fb5e0ce8a1a33dd4e61c14e896bd8c2c1b9aaa91f07a1de0f"
+        },
+        "runtime_profile": "SOL_HIGH",
+        "mutations": [
+          "CODE/job5/allocation.py",
+          "CODE/job5/replay.py",
+          "CODE/job5/sources.py",
+          "CODE/job5/research.py",
+          "tests/test_job5_replay.py",
+          "tests/test_job5_architecture.py"
+        ],
+        "skill": null,
+        "plan_version": 1,
+        "material_effects": {
+          "CODE/job5/allocation.py": "001b25aceb2292354c6d25fe7ac1546f9754c0fa98d5c442c0f528a5b2e651ff",
+          "CODE/job5/replay.py": "4fbe4a8c7026c0baf4fa7abcf865743e2bdee6460b45612fe6e21834aa61e042",
+          "CODE/job5/sources.py": "bc1575dd341187de049d5f31cca91d29a2ecc2ee633fd73b94a8fab527036d50",
+          "CODE/job5/research.py": "441043a6a8318e83c8db671d6e72a567a87947a381a55a350a092f4a1c2374dd",
+          "tests/test_job5_replay.py": "741f15d6cb246be1b384a450b6aa40e35c9282a152dcd73cf4487d91dbe40ac8",
+          "tests/test_job5_architecture.py": "03d63a5cfcd1284ca28c7386518ecc8274241e55e9d26c2112cd6d5d0b90ad29"
+        },
+        "material_text_identities": {
+          "CODE/job5/allocation.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "001b25aceb2292354c6d25fe7ac1546f9754c0fa98d5c442c0f528a5b2e651ff"
+          },
+          "CODE/job5/replay.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "4fbe4a8c7026c0baf4fa7abcf865743e2bdee6460b45612fe6e21834aa61e042"
+          },
+          "CODE/job5/sources.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "bc1575dd341187de049d5f31cca91d29a2ecc2ee633fd73b94a8fab527036d50"
+          },
+          "CODE/job5/research.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "441043a6a8318e83c8db671d6e72a567a87947a381a55a350a092f4a1c2374dd"
+          },
+          "tests/test_job5_replay.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "741f15d6cb246be1b384a450b6aa40e35c9282a152dcd73cf4487d91dbe40ac8"
+          },
+          "tests/test_job5_architecture.py": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "03d63a5cfcd1284ca28c7386518ecc8274241e55e9d26c2112cd6d5d0b90ad29"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "high",
+          "thread_id": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "turn_id": "01a1b53b-c1f8-7bc1-8cc3-1822141b252d",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\13\\rollout-2026-10-13T02-33-03-01a12e71-e966-7071-8736-c33ea5c6da38_01a13163-c2f6-7530-a2e5-787824f916a6.jsonl",
+          "writer_ownership_certified": false
+        }
+      },
+      "CONTROLS": {
+        "state": "DONE",
+        "outputs": {
+          "evidence": {
+            "qualification": "INDEPENDENT_SIGNAL_COHORT_DIAGNOSTIC",
+            "source_bound_actual_replay": {
+              "result": "PASS",
+              "phase": "controls",
+              "accounts": 10,
+              "sessions": 2194,
+              "summary_sha256": "606d28d65290cabbf9c17cdc51bd4fb34722af372c690713b5323a0fefc40bed",
+              "ledger_sha256": "10da25f83b15f18fe595799b2b93501fdd2c164d1b8b658b6bf1edcf572c82ed",
+              "verification": "Rebuilt integer holdings, signed T+2 obligations, reserve, fees, ticket counts and cash from submitted fills independently of Wallet.",
+              "uses_2026_outcomes": false
+            },
+            "supported_initial_limits": [
+              15,
+              26,
+              27
+            ],
+            "benchmark": {
+              "annual": {
+                "2017": 0.15408300527031216,
+                "2018": -0.045845408388859865,
+                "2019": 0.30915325199508215,
+                "2020": 0.29242218663643116,
+                "2021": 0.20963425386115064,
+                "2022": -0.20532573393411913,
+                "2023": 0.2609083951134503,
+                "2024": 0.46830130488815036,
+                "2025": 0.3590386041796769
+              },
+              "factor": 4.506344860662461,
+              "cagr": 0.18208078614141532,
+              "mdd": -0.3269602972075044,
+              "drawdown_peak": "2022-01-17",
+              "drawdown_trough": "2022-10-25",
+              "drawdown_recovery": "2024-02-15"
+            },
+            "primary": {
+              "SIGNAL_CLOCK_CONTROL/primary": {
+                "annual": {
+                  "2017": -0.455531926202,
+                  "2018": -0.9958619011932445,
+                  "2019": -0.9096572462365884,
+                  "2020": -0.2824186396923426,
+                  "2021": -0.19244072233077192,
+                  "2022": 0.0,
+                  "2023": -0.03640268306436656,
+                  "2024": 0.0,
+                  "2025": -0.055840543619102734
+                },
+                "factor": 0.000107313186,
+                "cagr": -0.637789150940865,
+                "mdd": -0.999905129584,
+                "drawdown_peak": "2017-01-03",
+                "drawdown_trough": "2025-12-04",
+                "drawdown_recovery": null,
+                "strict_wins": 1,
+                "annual_spreads": {
+                  "2017": -0.6096149314723122,
+                  "2018": -0.9500164928043846,
+                  "2019": -1.2188104982316705,
+                  "2020": -0.5748408263287738,
+                  "2021": -0.40207497619192256,
+                  "2022": 0.20532573393411913,
+                  "2023": -0.2973110781778169,
+                  "2024": -0.46830130488815036,
+                  "2025": -0.41487914779877966
+                },
+                "historical_numeric_target": false,
+                "top1_weight": 0.9998821488134292,
+                "top3_weight": 0.9998821488134292,
+                "max_holdings": 42,
+                "max_effective_holdings": 41.1036850613031,
+                "strongest_year": "2022",
+                "factor_without_strongest_year": 0.000107313186,
+                "largest_contributor": [
+                  "8093",
+                  72441.982279,
+                  0.5223026247403887
+                ],
+                "fees": 61102.596814,
+                "turnover_twd": 17457884.804,
+                "turnover_over_mean_nav": 151.76414861306853,
+                "ticket_counts": {
+                  "FULL": 4122,
+                  "TICKET_TARGET": 1618,
+                  "UNKNOWN_BAR": 33
+                },
+                "max_submitted_tickets": 27,
+                "required_g_tickets": 189,
+                "submitted_g_tickets": 189,
+                "g_tickets_unsubmitted": 0,
+                "g_tickets_market_unfilled": 1,
+                "g_tickets_partial": 0,
+                "g_tickets_full": 188,
+                "g_retreat_days": 28,
+                "g_fillable_overflow_days": 4,
+                "g_over_cap_by_state": {
+                  "YELLOW": 4,
+                  "ORANGE": 1
+                },
+                "g_max_over_cap": 0.021873012159560723,
+                "stale_mark_days": 60,
+                "corporate_action_quarantine_held_days": 14,
+                "minimum_settled_cash": 1.6574085,
+                "ledger_status": "RECONCILED_EACH_DAY",
+                "qualification": "PIT_PROXY_RESEARCH_ONLY__V5_STYLE_NON_EQUIVALENT_COHORT_AND_LIFECYCLE"
+              },
+              "SIGNAL_CLOCK_HELD250/primary": {
+                "annual": {
+                  "2017": -0.45371224380749997,
+                  "2018": -0.9956227254274076,
+                  "2019": -0.9126879731776035,
+                  "2020": -0.2887928899284441,
+                  "2021": -0.19748114322311416,
+                  "2022": 0.0,
+                  "2023": -0.03603254123810884,
+                  "2024": 0.0,
+                  "2025": -0.06864732776015015
+                },
+                "factor": 0.00010698606150000001,
+                "cagr": -0.6379119989280835,
+                "mdd": -0.9999054567085,
+                "drawdown_peak": "2017-01-03",
+                "drawdown_trough": "2025-12-04",
+                "drawdown_recovery": null,
+                "strict_wins": 1,
+                "annual_spreads": {
+                  "2017": -0.6077952490778121,
+                  "2018": -0.9497773170385477,
+                  "2019": -1.2218412251726858,
+                  "2020": -0.5812150765648753,
+                  "2021": -0.4071153970842648,
+                  "2022": 0.20532573393411913,
+                  "2023": -0.29694093635155916,
+                  "2024": -0.46830130488815036,
+                  "2025": -0.42768593193982707
+                },
+                "historical_numeric_target": false,
+                "top1_weight": 0.9999633279328887,
+                "top3_weight": 0.9999633279328887,
+                "max_holdings": 42,
+                "max_effective_holdings": 41.112073804060365,
+                "strongest_year": "2022",
+                "factor_without_strongest_year": 0.00010698606150000001,
+                "largest_contributor": [
+                  "8093",
+                  78837.289758,
+                  0.4876831817138594
+                ],
+                "fees": 62949.2129385,
+                "turnover_twd": 17985489.411,
+                "turnover_over_mean_nav": 154.81518698759365,
+                "ticket_counts": {
+                  "FULL": 4123,
+                  "TICKET_TARGET": 1591,
+                  "UNKNOWN_BAR": 31
+                },
+                "max_submitted_tickets": 26,
+                "required_g_tickets": 178,
+                "submitted_g_tickets": 178,
+                "g_tickets_unsubmitted": 0,
+                "g_tickets_market_unfilled": 1,
+                "g_tickets_partial": 0,
+                "g_tickets_full": 177,
+                "g_retreat_days": 28,
+                "g_fillable_overflow_days": 4,
+                "g_over_cap_by_state": {
+                  "YELLOW": 4,
+                  "ORANGE": 2
+                },
+                "g_max_over_cap": 0.021989472926868814,
+                "stale_mark_days": 60,
+                "corporate_action_quarantine_held_days": 14,
+                "minimum_settled_cash": 1.330284,
+                "ledger_status": "RECONCILED_EACH_DAY",
+                "qualification": "PIT_PROXY_RESEARCH_ONLY__V5_STYLE_NON_EQUIVALENT_COHORT_AND_LIFECYCLE"
+              }
+            },
+            "claim_limits": "Original V5 and held250 historical trade-derived cohort is unadmitted. Independent method and benchmark fill proxy only."
+          }
+        },
+        "output_fingerprint": "e1b5c52c11762c54659225f952dc8cb7b0b432603c49ccfd3d95e27fda956550",
+        "consumed_inputs": {
+          "prior": "e54b039491d9c0062c5c85566f1c218f21a771e2d1d559b3d77ec7403cfef421"
+        },
+        "runtime_profile": "SOL_HIGH",
+        "mutations": [],
+        "skill": null,
+        "plan_version": 1,
+        "material_effects": {},
+        "material_text_identities": {},
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "high",
+          "thread_id": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "turn_id": "01a1b53b-c1f8-7bc1-8cc3-1822141b252d",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\13\\rollout-2026-10-13T02-33-03-01a12e71-e966-7071-8736-c33ea5c6da38_01a13163-c2f6-7530-a2e5-787824f916a6.jsonl",
+          "writer_ownership_certified": false
+        }
+      },
+      "EXPERIMENTS": {
+        "state": "DONE",
+        "outputs": {
+          "evidence": {
+            "qualification": "EXPLORATORY_RESULTS__EXACT_V5_CONTROLS_UNADMITTED",
+            "verified_replay": {
+              "controls": {
+                "result": "PASS",
+                "phase": "controls",
+                "accounts": 10,
+                "sessions": 2194,
+                "summary_sha256": "606d28d65290cabbf9c17cdc51bd4fb34722af372c690713b5323a0fefc40bed",
+                "ledger_sha256": "10da25f83b15f18fe595799b2b93501fdd2c164d1b8b658b6bf1edcf572c82ed",
+                "verification": "Rebuilt integer holdings, signed T+2 obligations, reserve, fees, ticket counts and cash from submitted fills independently of Wallet.",
+                "uses_2026_outcomes": false
+              },
+              "experiments": {
+                "result": "PASS",
+                "phase": "experiments",
+                "accounts": 25,
+                "sessions": 2194,
+                "summary_sha256": "1718e113ad5901babbf0ee6b081d0f0604bb518d1269177c295dc034fbeb0336",
+                "ledger_sha256": "56d79c6e1169a70b5610864239a9b2e68d6db200f0ef8cbd963cf4e2bf8af5ee",
+                "verification": "Rebuilt integer holdings, signed T+2 obligations, reserve, fees, ticket counts and cash from submitted fills independently of Wallet.",
+                "uses_2026_outcomes": false
+              },
+              "tickets-27": {
+                "result": "PASS",
+                "phase": "tickets-27",
+                "accounts": 7,
+                "sessions": 2194,
+                "summary_sha256": "3c3d58ad245da329cead97e03825a9acbd34a9a104ca80136e0ee9f76d8fc221",
+                "ledger_sha256": "1e452a7189f44ad685db0ab59ce7a2e682fdce99b499af90fbab91eb38d3d64b",
+                "verification": "Rebuilt integer holdings, signed T+2 obligations, reserve, fees, ticket counts and cash from submitted fills independently of Wallet.",
+                "uses_2026_outcomes": false
+              },
+              "tickets-31": {
+                "result": "PASS",
+                "phase": "tickets-31",
+                "accounts": 7,
+                "sessions": 2194,
+                "summary_sha256": "bb178c809f31c2701d014107c5979fc553ea8b5d2cf246c1f4b08913ecdd01a5",
+                "ledger_sha256": "21899a2a4d01aab9c678e6ac15a852168ae26c1bbe2db1bcdf848c8a410b9a22",
+                "verification": "Rebuilt integer holdings, signed T+2 obligations, reserve, fees, ticket counts and cash from submitted fills independently of Wallet.",
+                "uses_2026_outcomes": false
+              }
+            },
+            "evaluation_sha256": "57d424dd3ea731ade24492bd86b429157ed273f30f38e6af28b13bb0edcaf9b3",
+            "observations_sha256": "5dc1cf3aa71c49be48173643da70d615d6e3191a410f1741374f557849c1b492",
+            "primary_ranking": [
+              "DRIFT_RECYCLE",
+              "RECYCLE",
+              "SIGNAL_CLOCK_CONTROL",
+              "VALUE_QUEUE",
+              "SIGNAL_CLOCK_HELD250",
+              "HELD250_DRIFT",
+              "DRIFT"
+            ],
+            "exact_control_gap": "Complete emission-time V5 MAIN cohort with original Select075 inputs and causally reproducible native lifecycle for uncensored as well as realized signals.",
+            "actual_full_window_accounts": 49,
+            "uses_2026_outcomes": false,
+            "ticket_alternatives": [
+              "27",
+              "31"
+            ]
+          }
+        },
+        "output_fingerprint": "e24dbce9e10ba2b4fe7604e5d1dace15cb11f69be03061061fae7d3202d97945",
+        "consumed_inputs": {
+          "prior": "e1b5c52c11762c54659225f952dc8cb7b0b432603c49ccfd3d95e27fda956550"
+        },
+        "runtime_profile": "SOL_HIGH",
+        "mutations": [
+          "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/observations.json.gz",
+          "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/evaluation.json"
+        ],
+        "skill": null,
+        "plan_version": 1,
+        "material_effects": {
+          "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/observations.json.gz": "5dc1cf3aa71c49be48173643da70d615d6e3191a410f1741374f557849c1b492",
+          "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/evaluation.json": "57d424dd3ea731ade24492bd86b429157ed273f30f38e6af28b13bb0edcaf9b3"
+        },
+        "material_text_identities": {
+          "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/evaluation.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "57d424dd3ea731ade24492bd86b429157ed273f30f38e6af28b13bb0edcaf9b3"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "high",
+          "thread_id": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "turn_id": "01a1b53b-c1f8-7bc1-8cc3-1822141b252d",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\13\\rollout-2026-10-13T02-33-03-01a12e71-e966-7071-8736-c33ea5c6da38_01a13163-c2f6-7530-a2e5-787824f916a6.jsonl",
+          "writer_ownership_certified": false
+        }
       }
     },
     "executions": [
@@ -3066,6 +3488,30 @@
         "plan_version": 1,
         "output_fingerprint": "73ccdd2db8da8c0fb5e0ce8a1a33dd4e61c14e896bd8c2c1b9aaa91f07a1de0f",
         "consumed_inputs": {}
+      },
+      {
+        "unit_id": "ENGINE",
+        "plan_version": 1,
+        "output_fingerprint": "e54b039491d9c0062c5c85566f1c218f21a771e2d1d559b3d77ec7403cfef421",
+        "consumed_inputs": {
+          "prior": "73ccdd2db8da8c0fb5e0ce8a1a33dd4e61c14e896bd8c2c1b9aaa91f07a1de0f"
+        }
+      },
+      {
+        "unit_id": "CONTROLS",
+        "plan_version": 1,
+        "output_fingerprint": "e1b5c52c11762c54659225f952dc8cb7b0b432603c49ccfd3d95e27fda956550",
+        "consumed_inputs": {
+          "prior": "e54b039491d9c0062c5c85566f1c218f21a771e2d1d559b3d77ec7403cfef421"
+        }
+      },
+      {
+        "unit_id": "EXPERIMENTS",
+        "plan_version": 1,
+        "output_fingerprint": "e24dbce9e10ba2b4fe7604e5d1dace15cb11f69be03061061fae7d3202d97945",
+        "consumed_inputs": {
+          "prior": "e1b5c52c11762c54659225f952dc8cb7b0b432603c49ccfd3d95e27fda956550"
+        }
       }
     ],
     "reads": {},
