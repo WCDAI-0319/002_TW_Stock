@@ -39,3 +39,8 @@ execution_plan_path: TEMPORARY/GOV-003-FULL-CUTOVER-20261107/execution-plan.json
 execution_plan_blob: 24636d3f3b53ad9fdaef7254eb9d6d5112b2109e
 execution_plan_version: 3
 execution_plan_sha256: 836229b9841a0ed8d31da744a742aff6442b6e628feeb7c4dee403ca2d2989f0
+bounded_repair_grant: DATA/Download/GOV-003-FULL-CUTOVER-20261107/cutover-legacy-stage-authorization.json
+bounded_repair_grant_blob: 36e0297926fa12a920729f9c651b0ee7c9917106
+bounded_repair_original_authorization_blob: 36e0297926fa12a920729f9c651b0ee7c9917106
+bounded_repair_authorization_id: GOV003_CUTOVER_LEGACY_STAGE_20261107
+bounded_repair_grant_consumed: false
