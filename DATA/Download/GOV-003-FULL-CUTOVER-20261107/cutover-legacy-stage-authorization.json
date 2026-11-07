@@ -83,5 +83,20 @@
     "accepted_plan_version": 3,
     "required_post_retirement_task": "GOV-003-CUTOVER-SMOKE-20261107",
     "cutover_status": "ACTIVATION_PENDING"
+  },
+  "consumption": {
+    "count": 1,
+    "original_authorization_blob": "36e0297926fa12a920729f9c651b0ee7c9917106",
+    "main_checkpoint": "4284aab3ec5c46ad2588e0b7bb299bd4e9b115d0",
+    "changed_main_paths": [
+      "tools/execution_planner.py"
+    ],
+    "expected_dispatch_head": "02779a63b735361729412b2e56e6ed7e71ca7ddc",
+    "source_before_git_blobs": {
+      "tools/execution_planner.py": "7acdc57cd221b79fd9e711e82953a3e6a9e1a5d2"
+    },
+    "source_after_git_blobs": {
+      "tools/execution_planner.py": "74ba9dfff7c37f5dd8debff0d006a5933b2b16b2"
+    }
   }
 }
