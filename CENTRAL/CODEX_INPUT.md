@@ -1,20 +1,19 @@
-status: COMPLETE
-task_id: GOV-RUNTIME-LEVELS-TERRA-20261105
+status: READY
+task_id: GOV-RESEARCH-EVIDENCE-SCOPE-20261107
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 19bda18984a89c0d16be5480037327a97960fb40
-dispatch_parent_commit: 2c6c8854ea14d0f1a0aa796a446c44d222b4f79a
+dispatch_base_commit: 63b5447e44466e5fb1625797b6ae737044018586
+dispatch_parent_commit: ab62ce476a6efd712a5863609d26c95557917f24
 mainline_job: JOB4_5
 reopen_job: JOB4_5
 reopen_from_job: JOB4_5
 authority_mode: GOVERNANCE_REOPEN
 job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
-execution_scope: ROADMAP_JOB
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: TERRA1105
-ingress: DATA/Download/GOV-RUNTIME-LEVELS-TERRA-20261105.md
+terminal_status_sync_token: EVID1107
+ingress: DATA/Download/GOV-RESEARCH-EVIDENCE-SCOPE-20261107.md
 intent_schema: EXECUTION_INTENT_V1
 recommended_level: LEVEL_4
 recommended_runtime_display: GPT-6.1 Sol / XHigh
@@ -24,11 +23,14 @@ runtime_model: gpt-6.1-sol
 runtime_reasoning_effort: xhigh
 executor_thread_id: 01a12e71-e966-7071-8736-c33ea5c6da38
 execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock
-read_paths: README.md, AGENTS.md, CENTRAL/CURRENT_STATUS.md, CENTRAL/DISPATCH_CONTRACT.md, CENTRAL/WORKSPACE_POLICY.md, CENTRAL/MAINLINE_AUTHORIZATION.json, CENTRAL/ACTIVE_JOB_CONTRACT.json, CENTRAL/AI_RUNTIME_LEVELS.json, CENTRAL/SKILL_ROUTING_POLICY.json, CENTRAL/WORKSPACE_POLICY.md, tools/runtime_levels.py, tools/workflow_policy_projection.py, tools/work_unit_router.py, tools/gov_ai_routing_audit.py, tools/governance_contract_audit.py, tests/test_runtime_levels.py, tests/test_work_unit_router.py, tests/test_workflow_policy_projection.py, tests/test_execution_planner.py, tests/test_bounded_retry_routing.py, tests/test_gov_ai_routing_dot.py, tests/test_governance_simplification.py, tests/test_job45_governance_integration.py, tests/test_multiagent_conformance.py
+execution_scope: ROADMAP_JOB
+read_paths: CENTRAL/DISPATCH_CONTRACT.md, CENTRAL/MAINLINE_AUTHORIZATION.json, CENTRAL/ACTIVE_JOB_CONTRACT.json, CENTRAL/AI_RUNTIME_LEVELS.json, CENTRAL/SKILL_ROUTING_POLICY.json, AGENTS.md, README.md, CENTRAL/WORKSPACE_POLICY.md, DATA/PROJECT_DATA_TRUST_POLICY.md, SKILLS/execution-planner/SKILL.md
 input_path: CENTRAL/CODEX_INPUT.md
 
-# 002 runtime-level alignment
+# PR #1 bounded governance implementation
+
+Pinned draft: https://github.com/WCDAI-0319/002_TW_Stock/pull/1 at 6c6b749a0c06dd9730db220d759e5f230d489b9b. Current explicit user command authorizes preparation and execution; the PR itself is not an admission receipt.
 
 ```execution-intent
-{"goal":"Align only 002 current runtime levels, parser, routing projection and related checks to the user-authorized six-level contract after verified normal closure of GOV-DISPATCH-LEAN-20261021.","priorities":["L1 Luna medium; L2 gpt-6.1-terra medium; L3 gpt-6.1-sol high; L4 gpt-6.1-sol xhigh; L5 gpt-6.1-sol max; L6 gpt-6-astra xhigh sealed and nonautomatic with exact explicit approval required.","Keep one canonical mapping, synchronize parser and generated policy projection; test both positive current profiles and fail-closed sealed/unauthorized aliases.","Retain sole writer, existing normal exact-SHA CI/ACK/CAS/transport retirement; reuse valid evidence and run affected governance tests."],"hard_boundaries":["Do not alter frozen historical task records, research models, science, source/PIT/raw data, sealed2026, Job5-8, Freeze or production.","Do not modify 003_AI_Stock or OpenClaw P2. Do not enable/invoke L6, paid model probes, credentials or permissions.","No CI waiver, history rewrite, force push, foreign lock release, second canonical writer or standing approval service."],"acceptance":["Current parser and projection agree on all six levels; automatic routing is limited to L1-L5 and L6 remains sealed.","Native original writer remains Sol/XHigh; synthetic tests and metadata establish mapping consistency without paid capability probes.","Negative tests reject mapping/projection drift and absent/foreign explicit sealed-runtime approval; unchanged historical evidence remains immutable.","Publish one truthful report and exact-source receipts; finish normal pushed-main governance CI PASS, matching COMPLETE ACK, retirement and own-lock release."],"reserved_decisions":["L6 activation or actual paid probes; any credential/permission change.","Any research/model/data/2026/Job/production change, force push, history rewrite, unique evidence deletion or foreign writer/lock action."],"authority_envelope":{"paths":["CENTRAL/AI_RUNTIME_LEVELS.json","CENTRAL/SKILL_ROUTING_POLICY.json","CENTRAL/WORKSPACE_POLICY.md","tools/runtime_levels.py","tools/workflow_policy_projection.py","tools/work_unit_router.py","tools/gov_ai_routing_audit.py","tools/governance_contract_audit.py","tests/test_runtime_levels.py","tests/test_work_unit_router.py","tests/test_workflow_policy_projection.py","tests/test_execution_planner.py","tests/test_bounded_retry_routing.py","tests/test_gov_ai_routing_dot.py","tests/test_governance_simplification.py","tests/test_job45_governance_integration.py","tests/test_multiagent_conformance.py","CENTRAL/ACTIVE_JOB_CONTRACT.json","CENTRAL/MAINLINE_AUTHORIZATION.json","CENTRAL/CURRENT_STATUS.md","RESULTS/GOV-RUNTIME-LEVELS-TERRA-20261105.json","RESULTS/GOV-RUNTIME-LEVELS-TERRA-20261105.md"],"actions":["GOVERNANCE_SEMANTICS"]},"dynamic_branches":{}}
+{"goal": "Implement only the bounded PR #1 governance clarification for evidence use and scope-limited blocking, simplifying duplicate text under the sole DATA trust owner.", "priorities": ["Use the pinned PR as a draft: distinguish independent lawful research proxies from prohibited same-source relabeling; preserve formal reconstruction, G and Module gates.", "DATA policy owns evidence decisions. Other four document owners contain only necessary links or distinct procedures, including consumer/time/materiality and independent authorized continuation.", "Reuse valid immutable receipts. Verify A-H and six cross-checks from the pinned PR using existing affected tests; retain one original Writer and normal exact-source CI/ACK/retirement."], "hard_boundaries": ["Only the five named governance documents and normal task lifecycle/status/results may change. No tool, test, CI/workflow or formal gate modification; evidence of required expansion returns to Coordinator.", "No research execution, strategy/model/G/I/M/69-sensor/G-seven-pool/Module/Job2 Freeze/Job4.5 scientific change; no verdict upgrade, 2026 unseal, Job5/6, actual trade, paid access or permission changes.", "No 003/004 market data, models, results, cost assumptions or agent receipts transfer; no direct PR merge, old task rewriting, force push, new controller/gate or second Writer."], "acceptance": ["Source and scope pins match PR #1 head; necessary edits preserve the WORKSPACE machine projection exactly and keep the DATA trust policy as sole evidence-use owner.", "Positive and negative cases distinguish independent lawful proxy exploration, same prohibited source renamed proxy, illegal/look-ahead/unknown availability, preserved formal G and 2026 gates. Missing values remain NA/UNKNOWN.", "Existing affected dispatch/reopen, trust/G, runtime/Agent, lightweight model and knowledge ownership checks are observed or reused with exact validity; synthetic and native execution evidence remain separate.", "Report A-H dispositions, actual changed paths, source/rollback pins and actual tests. Complete normal exact-main successful CI, matching COMPLETE ACK, plan retirement and release of the own lock."], "reserved_decisions": ["Any change outside the five documents plus ordinary lifecycle/result files; any tool, test or formal gate change.", "Any research/model/data materialization, cross-Job, 2026, paid/credential/trade, force/history/unique-evidence or foreign lock/writer action."], "authority_envelope": {"paths": ["AGENTS.md", "README.md", "CENTRAL/WORKSPACE_POLICY.md", "DATA/PROJECT_DATA_TRUST_POLICY.md", "SKILLS/execution-planner/SKILL.md", "CENTRAL/ACTIVE_JOB_CONTRACT.json", "CENTRAL/MAINLINE_AUTHORIZATION.json", "CENTRAL/CURRENT_STATUS.md", "RESULTS/GOV-RESEARCH-EVIDENCE-SCOPE-20261107.json", "RESULTS/GOV-RESEARCH-EVIDENCE-SCOPE-20261107.md"], "actions": ["GOVERNANCE_SEMANTICS", "DATA_SEMANTIC_CHANGE"]}, "dynamic_branches": {}}
 ```
