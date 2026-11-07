@@ -83,7 +83,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 6,
+  "version": 7,
   "amendments": [
     {
       "version": 2,
@@ -143,6 +143,16 @@
         "REVIEW"
       ],
       "subject_unit_id": null
+    },
+    {
+      "version": 7,
+      "parent_plan_sha256": "62bf3dcc9b7a4025ce8d4d3974436a2547020ee3e4f508cf206a0649dbab5eae",
+      "kind": "LOCAL_RETRY",
+      "reason": "Repair native findings under exact existing scope: CAP_STUDY_ADMISSION, RESERVED_COMPLETION_TRADEOFF",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "IMPLEMENT"
     }
   ],
   "units": [
@@ -2253,7 +2263,7 @@
         }
       },
       "REVIEW": {
-        "state": "INVALIDATED",
+        "state": "DONE",
         "outputs": {
           "evidence": {
             "status": "LOCAL_REPAIR",
@@ -2276,125 +2286,77 @@
               },
               "tools/job_controller.py": {
                 "hash_mode": "UTF8_LF",
-                "sha256": "a428c5dae81f924cf90d145a6ca80c351f82d254ecc3655592495dd5f3fd80db"
+                "sha256": "680e3df987e27bd9021bc91aa2b6d99ba0d41e9d60b1ea8f1f9ccab4099f3bb3"
               },
               "CODE/job5/execution.py": {
                 "hash_mode": "UTF8_LF",
-                "sha256": "c998594bb295fd2defb664c3832b84a8d53534bd4d9f14b1ad8806bde40ce50f"
+                "sha256": "b2f8c245ed0566a7c77ee20e1f3fc02370f5fbc8b40438316038eb5bb93e0757"
               },
               "tests/test_roadmap_v4.py": {
                 "hash_mode": "UTF8_LF",
-                "sha256": "4e7eafe9d43545cd7b99ed65a23b4735fb4cee91bff4e32984c691c37a6591a0"
+                "sha256": "168b003e2901d2186774fea1ff8482e96817ff4a420168b4be4bb0d587c702c3"
               },
               "tests/test_job5_execution.py": {
                 "hash_mode": "UTF8_LF",
-                "sha256": "bb69a8798d2b7ddc073bd9cd70e091ce26119875b7ed72c613a866bb8c387d00"
+                "sha256": "1b3e35a6b7eba42e50e1e2747e3f4f93ae3a18c335d12bcd5acacec3430d652b"
               },
               "tests/test_govauto2_continuation.py": {
                 "hash_mode": "UTF8_LF",
-                "sha256": "0182aac85889a6cac567015f2330ec12c2e314eac77f2dc75a2433c337068089"
+                "sha256": "5b98d88556ea763b2d5ffb811db89027551fdb276b6dcc81626124d544cfe975"
               },
               "RESULTS/GOV-ROADMAP-V4-RETARGET-20261107.md": {
                 "hash_mode": "UTF8_LF",
-                "sha256": "44da015715c6525a774ed994deac83a072ef1efd57fa19308c454974b503ff8e"
+                "sha256": "97d651fddc2ecab28afe742c07a7bdfd5a360c1c90a65e9b185bfbc6658aefaf"
               }
             },
-            "unresolved_findings": [
-              "JOB9_OPENING_STATE",
-              "RESERVED_COMPLETION_TRADEOFF",
-              "G_RETREAT_BUY_RISK",
-              "CAP_STUDY_ADMISSION",
-              "JOB7_FLOOR_EQUALITY"
-            ],
+            "unresolved_findings": 2,
             "findings": [
               {
-                "id": "JOB9_OPENING_STATE",
+                "id": "CAP_STUDY_ADMISSION",
                 "locations": [
-                  "tools/job_controller.py:704",
-                  "tools/job_controller.py:745",
-                  "tools/job_controller.py:774",
-                  "tools/job_authority.py:129",
-                  "tools/execution_planner.py:106",
-                  "tests/test_roadmap_v4.py:38"
+                  "CODE/job5/execution.py:48",
+                  "CODE/job5/execution.py:59",
+                  "CODE/job5/execution.py:120",
+                  "tests/test_job5_execution.py:82"
                 ],
-                "issue": "The supervisor grants START_READY for Job9 outcomes with the two authorization flags while the canonical outcome state can still be false in both owners, as in the new test. It can also return JOB_COMPLETE for sealed Job9 when the request flag is absent and generic completion booleans are supplied. Schema 3 preflight audits canonical authority before lock publication, and the existing intent bootstrap rejects every true outcome request.",
-                "repair": "Make supervisor outcome eligibility require coherent canonical open state and the applicable separate opening authority. Require authorized paired OOS evidence for Job9 completion and report its strict-win outcome separately. If actual opening intake remains deferred, keep it fail-closed and describe that limit. Cover sealed completion and inconsistent owner states without accessing 2026 outcomes."
+                "issue": "The alternative-cap gate now validates baseline plan and fill inputs. The required-but-unsubmittable branch still requires a positive limit even when the market block is a missing price. The halt test supplies a valid price, so it leaves the missing-price case open.",
+                "repair": "Allow an absent limit for a blocked order, require a positive limit on submitted orders, and defer blocked buys before computing their cost. Cover a required NO_PRICE exit that counts as required and unsubmitted, with no cap trigger."
               },
               {
                 "id": "RESERVED_COMPLETION_TRADEOFF",
                 "locations": [
-                  "tools/job_controller.py:631",
-                  "tools/job_controller.py:764",
-                  "CENTRAL/SPEC.md:75",
-                  "CENTRAL/WORKSPACE_POLICY.md:839"
+                  "tools/job_controller.py:741",
+                  "tools/job_controller.py:774",
+                  "tools/job_controller.py:800"
                 ],
-                "issue": "The prospective comparison branch returns JOB_COMPLETE before the existing unresolved trade-off gate. Job5 can close with jackpot_dependence true, verified exhaustion, and otherwise complete proof. The research-versus-historical split should allow an ordinary metric miss while retaining the reserved decision for an unresolved material trade-off.",
-                "repair": "Track historical metric misses separately from unresolved material risk. Preserve the reserved user gate for a known unresolved material jackpot or other protected trade-off before returning JOB_COMPLETE. Retain the test that ordinary historical underperformance can close valid Job5 research."
-              },
-              {
-                "id": "G_RETREAT_BUY_RISK",
-                "locations": [
-                  "CODE/job5/execution.py:102",
-                  "CODE/job5/execution.py:109",
-                  "CENTRAL/ROADMAP.md:121"
-                ],
-                "issue": "One forced SELL and one funded discretionary BUY both submit whenever there is a spare ticket slot. If the SELL gets zero fill and the BUY fills, cash reservation alone can still allow exposure to increase during required retreat. The adapter has no G headroom input or guard.",
-                "repair": "Fail closed on risk-increasing buys during mandatory retreat unless the planner has independently validated G headroom assuming zero fills for outstanding sells. Retain G ticket priority and full purchase reservation. Cover a fully funded buy with an unfilled forced sell."
-              },
-              {
-                "id": "CAP_STUDY_ADMISSION",
-                "locations": [
-                  "CODE/job5/execution.py:95",
-                  "CODE/job5/execution.py:124",
-                  "CODE/job5/execution.py:161",
-                  "CENTRAL/SPEC.md:103"
-                ],
-                "issue": "A caller can select an arbitrary ticket limit or unlimited mode before any observed bottleneck. The study helper also accepts unvalidated dictionaries. For example, a matching reference limit of 15 and overflow index 0 produce a proposed limit of 1. The observation conflates partial required fills with fully unfilled required orders and does not preserve a required-but-unsubmittable market case.",
-                "repair": "Make cap alternatives consume a validated study derived from target-plan forced-ticket observations. Derive eligibility from submitted forced tickets with observed positive fills beyond the target, reject malformed evidence and unsupported limits, and retain required, submitted, partial, filled, and known market-unsubmittable states separately. Cover a mixed case without market data."
-              },
-              {
-                "id": "JOB7_FLOOR_EQUALITY",
-                "locations": [
-                  "tools/job_authority.py:74",
-                  "tools/job_authority.py:79",
-                  "tools/job_controller.py:755",
-                  "tests/test_govauto2_continuation.py:149"
-                ],
-                "issue": "Nine annual strategy returns of 0.65 can compound to a derived CAGR of 0.6499999999999999. The exact float less-than check then routes the inclusive 65% boundary to USER_GATE.",
-                "repair": "Compare verified terminal growth against the compounded floor with explicit numerical precision or a narrowly bounded numerical tolerance. Cover equality and a materially below-floor matched series through the Job7 objective-completion branch."
+                "issue": "The Job5 objective-completion branch now sends jackpot and unresolved material risk to the user. The same unresolved_material_tradeoff evidence yields BLOCKED_EXHAUSTED when verified serious-path exhaustion is reported without an objective-satisfied claim.",
+                "repair": "Apply the prospective unresolved-material-tradeoff user gate after common exhaustion proof and lawful-path checks for both routes. Keep ordinary historical target misses eligible for research completion."
               }
             ],
-            "summary": "All ten bindings matched, including the future report from baton text. The proposal copy matched the pinned PR blob. Canonical heading adjacency yields Job4.5 through Job9 and rejects skips in the existing transition guards. The old exact-base terminal validator is unchanged, and the Job8 supervisor request creates no live grant. The proposed report correctly separates Stage A from Stage B and formal closure. Its bounded-study claim needs to match the repaired admission guard before publication.",
-            "declined_items": [
-              "Workspace, index, and ref writes",
-              "Test execution",
-              "Remote calls and terminal verification",
-              "Financial data access and Stage B replay",
-              "Subagent delegation and model research"
-            ]
+            "summary": "All ten bindings matched, including the report text, and the proposal copy matched the pinned Git blob. The Job9 seal, G retreat buy exclusion, and Job7 equality repairs passed read-only review. The report should describe strict outperformance as the OOS acceptance criterion because a verified losing pair is still a result. Tests were not run."
           }
         },
-        "output_fingerprint": "b803f1d20bab7139f3709d69e89e837481ceaecea1c6f3ea0ab1c9f531e3b38c",
+        "output_fingerprint": "a31faa064451881e2dd1f2484b93d94075bc03ff03e66ac8740bd476eb10bc9e",
         "consumed_inputs": {
-          "prior": "e1e6983732de97b1f3cf3dd1c9429da0b779e9f01d739d20871c5dc0ed3a81a1",
+          "prior": "430abc6166198a20bd776ff3ea766bf260153402bced77ca4ba9689d76cf52e0",
           "prior:file:CENTRAL/SPEC.md": "9d1552484604680a45548ba3717b3f2f8aad4c5e1a17a14ae42a56f031d9213a",
           "prior:file:CENTRAL/ROADMAP.md": "c7785798a90015d9f661bab0d079bae0eb5c4667ac2ac2ee94bf562e91e835b5",
           "prior:file:CENTRAL/WORKSPACE_POLICY.md": "db41a0ad1c1b501b2756d9ebdeb5382e28ed6d0cf5f36f4d3c74efed0a256bd6",
           "prior:file:tools/job_authority.py": "97b3ccf10cc15af88e781b33917c48428cc021c7b47f911930fef48b20f1944f",
-          "prior:file:tools/job_controller.py": "81635d67dcbdb11df24da023bc98af76cdf9581b3a97144b05e8881790d39101",
-          "prior:file:tests/test_govauto2_continuation.py": "0182aac85889a6cac567015f2330ec12c2e314eac77f2dc75a2433c337068089"
+          "prior:file:tools/job_controller.py": "2c1a8ccc10ee6de6e3af0646f7d83e310d5df107b95f5703ae3ae185600455fb",
+          "prior:file:tests/test_govauto2_continuation.py": "5b98d88556ea763b2d5ffb811db89027551fdb276b6dcc81626124d544cfe975"
         },
         "runtime_profile": "SOL_XHIGH",
         "mutations": [],
         "skill": null,
-        "plan_version": 3,
+        "plan_version": 6,
         "material_effects": {},
         "material_text_identities": {},
         "native_runtime": {
           "model": "gpt-6.1-sol",
           "reasoning": "xhigh",
           "thread_id": "01a1b4c4-8eda-7843-a11a-5d9bb6d95690",
-          "turn_id": "01a1b4c4-8f9e-7c73-b9cf-6e59beb3390a",
+          "turn_id": "01a1b4cd-655a-70e2-86e6-0a9e249a55b5",
           "source": "NATIVE_TURN_CONTEXT",
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\11\\07\\rollout-2026-11-07T14-49-03-01a1b4c4-8eda-7843-a11a-5d9bb6d95690.jsonl",
           "writer_ownership_certified": false,
@@ -2440,6 +2402,20 @@
         "output_fingerprint": "430abc6166198a20bd776ff3ea766bf260153402bced77ca4ba9689d76cf52e0",
         "consumed_inputs": {
           "prior": "e7928dfdea8729756e40473a22414e49a27a176f96758da91baed097b86c8723"
+        }
+      },
+      {
+        "unit_id": "REVIEW",
+        "plan_version": 6,
+        "output_fingerprint": "a31faa064451881e2dd1f2484b93d94075bc03ff03e66ac8740bd476eb10bc9e",
+        "consumed_inputs": {
+          "prior": "430abc6166198a20bd776ff3ea766bf260153402bced77ca4ba9689d76cf52e0",
+          "prior:file:CENTRAL/SPEC.md": "9d1552484604680a45548ba3717b3f2f8aad4c5e1a17a14ae42a56f031d9213a",
+          "prior:file:CENTRAL/ROADMAP.md": "c7785798a90015d9f661bab0d079bae0eb5c4667ac2ac2ee94bf562e91e835b5",
+          "prior:file:CENTRAL/WORKSPACE_POLICY.md": "db41a0ad1c1b501b2756d9ebdeb5382e28ed6d0cf5f36f4d3c74efed0a256bd6",
+          "prior:file:tools/job_authority.py": "97b3ccf10cc15af88e781b33917c48428cc021c7b47f911930fef48b20f1944f",
+          "prior:file:tools/job_controller.py": "2c1a8ccc10ee6de6e3af0646f7d83e310d5df107b95f5703ae3ae185600455fb",
+          "prior:file:tests/test_govauto2_continuation.py": "5b98d88556ea763b2d5ffb811db89027551fdb276b6dcc81626124d544cfe975"
         }
       }
     ],
@@ -2511,5 +2487,5 @@
       "TERMINAL"
     ]
   ],
-  "plan_sha256": "62bf3dcc9b7a4025ce8d4d3974436a2547020ee3e4f508cf206a0649dbab5eae"
+  "plan_sha256": "5d93f6bae136ccddbe5883bbb3c3ee15d0a31714855b739dd2e8f5ec0317a464"
 }
