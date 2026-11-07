@@ -186,24 +186,6 @@ if ($currentBranch -cne $Branch) { Stop-Preflight "branch mismatch: expected $Br
 if ([string]::IsNullOrWhiteSpace($BeforeHead)) { $BeforeHead = (Invoke-CheckedGit rev-parse HEAD).Trim() }
 Invoke-CheckedGit fetch origin $DispatchBranch
 if ($LASTEXITCODE -ne 0) { Stop-Preflight "git fetch dispatch branch failed" }
-
-# The main-only pair owns all future acquisition. Legacy historical fixtures do not acquire a live lock.
-$nativeControlPattern = '^(status: CUTOVER_STAGED$|input_blob_sha:|writer_thread_id:)'
-function Test-NativeMainState {
-    (Test-Path -LiteralPath $StatePath -PathType Leaf) -and
-        (Select-String -LiteralPath $StatePath -Pattern $nativeControlPattern -Quiet)
-}
-if (-not $TestMode -and (Test-NativeMainState)) {
-    Stop-Preflight 'MAIN_ONLY_DISPATCH_REQUIRED'
-}
-if (-not $TestMode) {
-    Invoke-CheckedGit fetch origin $Branch
-    if (@(Invoke-CheckedGit ls-tree "origin/$Branch" -- $StatePath).Count -and
-        (Invoke-CheckedGit show "origin/$Branch`:$StatePath" | Select-String -Pattern $nativeControlPattern -Quiet)) {
-        Stop-Preflight 'MAIN_ONLY_DISPATCH_REQUIRED'
-    }
-}
-
 $dispatchHead = (Invoke-CheckedGit rev-parse "origin/$DispatchBranch").Trim()
 $remoteInboxBlob = (Invoke-CheckedGit rev-parse "origin/$DispatchBranch`:$InboxPath").Trim()
 $remoteStateBlob = (Invoke-CheckedGit rev-parse "origin/$DispatchBranch`:$StatePath").Trim()
@@ -261,9 +243,6 @@ if (-not $SkipPull) {
     try { Invoke-CheckedGit pull --ff-only origin $Branch } catch { Stop-Preflight "git pull --ff-only failed: $($_.Exception.Message)" }
 }
 $afterHead = (Invoke-CheckedGit rev-parse HEAD).Trim()
-if (-not $TestMode -and (Test-NativeMainState)) {
-    Stop-Preflight 'MAIN_ONLY_DISPATCH_REQUIRED'
-}
 try {
     $authorization = Get-Content -LiteralPath $authorizationPath -Raw | ConvertFrom-Json
 } catch {

@@ -1,46 +1,5 @@
 # Dispatch Construction Contract
 
-## Main-only dispatch for new tasks
-
-The Coordinator observes main and both control blobs with transaction status.
-Publish one fixed INPUT and initial STATE with the original Writer UUID and
-absolute checkout. The prior TASK and terminal STATE must agree about the stop
-and, for COMPLETE, the source SHA. Missing admission, unknown, running,
-interrupted or pending state bars replacement. A published task ID cannot be
-reissued, including case variants. Read back an unknown push before any action.
-
-The bound Writer syncs the exact main SHA and uses transaction admit. The tool
-checks the native thread, active desktop invocation, journal runtime and literal checkout, then publishes
-RUNNING and updates the same TASK in one transaction. Do substantive work
-after durable remote readback. Continue, source, and terminal publication use
-the original Writer and immutable INPUT. Interrupt and pending retain the
-same binding and record the reason.
-
-Each child receives exact scope, dependencies and acceptance. Resolve the
-accepted batch mapping once and preserve the main Agent's configuration.
-Delegate for safe parallel work or different required configuration. Keep the
-actual host call and final event distinct from the packet and requested runtime.
-Record consumed events in TASK. Retain UNKNOWN and BLOCKED_NATIVE. L6 stays
-sealed. Jev skips a unique eligible route.
-
-Reserve an applicable causal attempt with reserve-retry, then settle-retry on
-the same task, step and cause. Three total attempts include the first. UNKNOWN,
-denial, success and unresolved reservations prevent replay. An unknown control
-publication has no replay authority.
-
-Publish the checked source once within the exact allowed scope. COMPLETE requires
-successful governance CI for its source SHA and a real Writer stop reference.
-The verified source must still match the current result tree. For cancellation,
-the direct Writer-thread user event must be cancel TASK_ID INPUT_BLOB. The
-transaction binds that event hash and the live Writer stop reference. It leaves unfinished research at its prior state.
-STATE and TASK each record terminal status and stop evidence. 002's SPEC,
-ROADMAP and authorization owners govern Job transitions and reserved decisions.
-
-During migration the CUTOVER_STAGED marker bars native publication until the
-original legacy task's COMPLETE, exact CI, ACK lineage and retirement verify.
-The old procedure below applies to that acquired task and historical verification.
-After the first native publication, normal dispatch reads main and its TASK.
-
 Owner: `CENTRAL/DISPATCH_CONTRACT.md`
 
 Read this exact pointer whenever creating, modifying, repairing, resuming or
