@@ -85,7 +85,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 2,
+  "version": 3,
   "amendments": [
     {
       "version": 2,
@@ -103,6 +103,18 @@
         "TERMINAL"
       ],
       "subject_unit_id": null
+    },
+    {
+      "version": 3,
+      "parent_plan_sha256": "54a1c2ddf9aced9028df7814c4006f3c2d96f4b1e79a62ba28e5b339faabe666",
+      "kind": "SELECTIVE_INVALIDATION",
+      "reason": "Isolated candidate diff check found a trailing empty line in the staged cutover marker. Added a nonsemantic Markdown heading, retaining identical control header; fixed isolated candidate verifies 101 tests and exact Git revert.",
+      "invalidated": [
+        "OWNER_AND_CI"
+      ],
+      "invalidated_checks": [],
+      "added": [],
+      "subject_unit_id": "NATIVE_CORE"
     }
   ],
   "units": [
@@ -4257,7 +4269,7 @@
           "CENTRAL/CODEX_JOB_STATE.md"
         ],
         "skill": null,
-        "plan_version": 2,
+        "plan_version": 3,
         "material_effects": {
           "tools/dispatch.py": "d4954d7c1dd7bf05bc978febdd08ee5aab2759236edce1bdb4c0d620f846e8f6",
           "tools/dispatch_transaction.py": "2d208864e487b10096610b30d4d185c0191ba47fd7cf362806aac3aa966a53ab",
@@ -4266,7 +4278,7 @@
           "CENTRAL/AI_RUNTIME_LEVELS.json": "37763473dc386b745f4254923444fdea17377ee5c51e85b121e4dcbb132b65ce",
           "CENTRAL/SKILL_ROUTING_POLICY.json": "8ce4f8aeab18a6d176404793ac16ba60bd4fd71c9594e2c6762e2a33a52bc27d",
           "CENTRAL/CODEX_INPUT.md": "a99732ef9cbec0bd4d1133f7aadf9ac0890f49d689c4921344b5af09cf6fb7c1",
-          "CENTRAL/CODEX_JOB_STATE.md": "fc444a157134268a92e41c433075b554645e4d0b72d3553ff1884f6e7b630ead"
+          "CENTRAL/CODEX_JOB_STATE.md": "0debca2efb55eac6c1e656b9ba1ccfe67561bc2d56f846eb88cbfa1c18e0322c"
         },
         "material_text_identities": {
           "tools/dispatch.py": {
@@ -4299,7 +4311,7 @@
           },
           "CENTRAL/CODEX_JOB_STATE.md": {
             "hash_mode": "UTF8_LF",
-            "sha256": "fc444a157134268a92e41c433075b554645e4d0b72d3553ff1884f6e7b630ead"
+            "sha256": "0debca2efb55eac6c1e656b9ba1ccfe67561bc2d56f846eb88cbfa1c18e0322c"
           }
         },
         "native_runtime": {
@@ -4339,7 +4351,7 @@
           "NATIVE_CORE:file:CENTRAL/AI_RUNTIME_LEVELS.json": "37763473dc386b745f4254923444fdea17377ee5c51e85b121e4dcbb132b65ce",
           "NATIVE_CORE:file:CENTRAL/SKILL_ROUTING_POLICY.json": "8ce4f8aeab18a6d176404793ac16ba60bd4fd71c9594e2c6762e2a33a52bc27d",
           "NATIVE_CORE:file:CENTRAL/CODEX_INPUT.md": "a99732ef9cbec0bd4d1133f7aadf9ac0890f49d689c4921344b5af09cf6fb7c1",
-          "NATIVE_CORE:file:CENTRAL/CODEX_JOB_STATE.md": "fc444a157134268a92e41c433075b554645e4d0b72d3553ff1884f6e7b630ead"
+          "NATIVE_CORE:file:CENTRAL/CODEX_JOB_STATE.md": "0debca2efb55eac6c1e656b9ba1ccfe67561bc2d56f846eb88cbfa1c18e0322c"
         },
         "runtime_profile": "SOL_XHIGH",
         "mutations": [
@@ -4368,7 +4380,7 @@
           "tests/test_project_data_policy_alignment.py"
         ],
         "skill": null,
-        "plan_version": 2,
+        "plan_version": 3,
         "material_effects": {
           "tools/do_job_preflight.ps1": "350be84938b1db3fa53834ff16bbf7891b06d9811d19ded797d03a318ff04f5e",
           "tools/set_executor_status.ps1": "9006bc6c3b0c1d10490cd762928bc804dba6170f034be910b449f728f5812ae4",
@@ -4575,6 +4587,60 @@
           "writer_ownership_certified": false
         },
         "escalation_reason": "CONTINUING_WRITER_CONFIGURED_PROFILE"
+      },
+      "VERIFY_CUTOVER": {
+        "state": "DONE",
+        "outputs": {
+          "cutover_evidence": {
+            "local_candidate": "c25131facef3777ece5e9374f0d0c27bb95b2fc4",
+            "isolated_revert": "c409e0823d7b8e9379ff1e63f2e5ce076ad1c247",
+            "exact_tree_revert": true,
+            "candidate_check_tests": 101,
+            "actual_child": {
+              "call_id": "call_fbeb871b25b54d94ba5d76ee4b7dd7d4",
+              "thread": "01a1b5fc-a04a-7500-8565-d04f48b41705",
+              "turn": "01a1b5fc-a114-79a3-9a37-d77b08fe3813",
+              "runtime": {
+                "model": "gpt-6-luna",
+                "reasoning": "medium"
+              },
+              "event_sha256": "e7fcf60cf37d56d2e2035fafff2d2570907f43633f9b52b3492add1133a581de",
+              "duplicate_rejected": true
+            },
+            "public_report": "RESULTS/GOV-003-FULL-CUTOVER-20261107/REPORT.md",
+            "report_sha256": "a4d368d54ca65dd89b7801be09d9320d60c99906d95b2327b27c9a1a9d2118c6",
+            "production_native_smoke": "NOT_ADMITTED",
+            "cutover_gate": "LEGACY_EXACT_RETIREMENT_REQUIRED",
+            "legacy_ack": "NOT_ISSUED",
+            "exact_candidate_ci": "NOT_RUN"
+          }
+        },
+        "output_fingerprint": "89a78a28e1fe043d9658e95b8a859a49d5d6be90969d0959b0acd9532fd8cca7",
+        "consumed_inputs": {
+          "ENTRY_POLICY": "bd4c8885fab278622d43ee375b64f3cfbc6e480a93fb971d1131456a0925549e",
+          "ENTRY_POLICY:file:AGENTS.md": "1f7adae23cb532e4190eb78b0889c8f6a8e42a4f704ce35a7c09cc5b04eb6486",
+          "ENTRY_POLICY:file:README.md": "ac7d19b6ac66117d1dacb9e98de097c41ea0a5d1c72ee555a72015fab0e2f245",
+          "ENTRY_POLICY:file:CENTRAL/DISPATCH_CONTRACT.md": "5f8d279eac53cc4eb59080f63942d6ee36f34dc936485675bbea809abc4d7871",
+          "ENTRY_POLICY:file:CENTRAL/WORKSPACE_POLICY.md": "5112918ebaafdad465b96fcceb0af860e3c895f328fe4a99d939266328246588",
+          "ENTRY_POLICY:file:DATA/PROJECT_DATA_TRUST_POLICY.md": "cb42de758ec753bd371340f1be32b25664bce7b95198d048efd6381dc5682d18",
+          "ENTRY_POLICY:file:SKILLS/execution-planner/SKILL.md": "1629b1d914426febd9b3b38d05630a81b12f2ebabbab3ba3b50352b9e12f7d9f",
+          "ENTRY_POLICY:file:tools/README.md": "b9421962a6f6c9845e03331b48f4efabed836058571d978be644fffc28f937fa"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [],
+        "skill": null,
+        "plan_version": 3,
+        "material_effects": {},
+        "material_text_identities": {},
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a1b5d3-f1d0-7ca3-b783-211ef8016b86",
+          "turn_id": "01a1b5eb-7c79-7dc2-bec0-f02f6c27b6e2",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\11\\07\\rollout-2026-11-07T19-45-28-01a1b5d3-f1d0-7ca3-b783-211ef8016b86.jsonl",
+          "writer_ownership_certified": false
+        }
       }
     },
     "executions": [
@@ -4622,10 +4688,55 @@
         "consumed_inputs": {
           "OWNER_AND_CI": "f4d05341c3e24aeda339c0af87059f4125c121348edf32e23e4f40d4d9b613b9"
         }
+      },
+      {
+        "unit_id": "NATIVE_CORE",
+        "plan_version": 3,
+        "output_fingerprint": "8961b5167b39a688663470b6593816a3f06365f34721fa0a6c664c4950634963",
+        "consumed_inputs": {
+          "SOURCE_MAP": "ea692990e16ec4884ffd650486eba5edd400532d1628b988e1523d5bc9f89b5c",
+          "LEGACY_GATES": "9e5a3a19fdfc608c1cbd58b9a4282e9f2e76dd94187462c9ff10f60833644755"
+        }
+      },
+      {
+        "unit_id": "OWNER_AND_CI",
+        "plan_version": 3,
+        "output_fingerprint": "f4d05341c3e24aeda339c0af87059f4125c121348edf32e23e4f40d4d9b613b9",
+        "consumed_inputs": {
+          "NATIVE_CORE": "8961b5167b39a688663470b6593816a3f06365f34721fa0a6c664c4950634963",
+          "NATIVE_CORE:file:tools/dispatch.py": "d4954d7c1dd7bf05bc978febdd08ee5aab2759236edce1bdb4c0d620f846e8f6",
+          "NATIVE_CORE:file:tools/dispatch_transaction.py": "2d208864e487b10096610b30d4d185c0191ba47fd7cf362806aac3aa966a53ab",
+          "NATIVE_CORE:file:tools/dispatch_002_authority.py": "41bcca3844528b4115ad78db8e20e691bfacd4d56fe0922b455f7907c9a5fcef",
+          "NATIVE_CORE:file:tools/dispatch_jev.py": "c4ab1959f7638ff0f53e2f93f76e0f5460610733fa00b9656a550b4235e9dd96",
+          "NATIVE_CORE:file:CENTRAL/AI_RUNTIME_LEVELS.json": "37763473dc386b745f4254923444fdea17377ee5c51e85b121e4dcbb132b65ce",
+          "NATIVE_CORE:file:CENTRAL/SKILL_ROUTING_POLICY.json": "8ce4f8aeab18a6d176404793ac16ba60bd4fd71c9594e2c6762e2a33a52bc27d",
+          "NATIVE_CORE:file:CENTRAL/CODEX_INPUT.md": "a99732ef9cbec0bd4d1133f7aadf9ac0890f49d689c4921344b5af09cf6fb7c1",
+          "NATIVE_CORE:file:CENTRAL/CODEX_JOB_STATE.md": "0debca2efb55eac6c1e656b9ba1ccfe67561bc2d56f846eb88cbfa1c18e0322c"
+        }
+      },
+      {
+        "unit_id": "VERIFY_CUTOVER",
+        "plan_version": 3,
+        "output_fingerprint": "89a78a28e1fe043d9658e95b8a859a49d5d6be90969d0959b0acd9532fd8cca7",
+        "consumed_inputs": {
+          "ENTRY_POLICY": "bd4c8885fab278622d43ee375b64f3cfbc6e480a93fb971d1131456a0925549e",
+          "ENTRY_POLICY:file:AGENTS.md": "1f7adae23cb532e4190eb78b0889c8f6a8e42a4f704ce35a7c09cc5b04eb6486",
+          "ENTRY_POLICY:file:README.md": "ac7d19b6ac66117d1dacb9e98de097c41ea0a5d1c72ee555a72015fab0e2f245",
+          "ENTRY_POLICY:file:CENTRAL/DISPATCH_CONTRACT.md": "5f8d279eac53cc4eb59080f63942d6ee36f34dc936485675bbea809abc4d7871",
+          "ENTRY_POLICY:file:CENTRAL/WORKSPACE_POLICY.md": "5112918ebaafdad465b96fcceb0af860e3c895f328fe4a99d939266328246588",
+          "ENTRY_POLICY:file:DATA/PROJECT_DATA_TRUST_POLICY.md": "cb42de758ec753bd371340f1be32b25664bce7b95198d048efd6381dc5682d18",
+          "ENTRY_POLICY:file:SKILLS/execution-planner/SKILL.md": "1629b1d914426febd9b3b38d05630a81b12f2ebabbab3ba3b50352b9e12f7d9f",
+          "ENTRY_POLICY:file:tools/README.md": "b9421962a6f6c9845e03331b48f4efabed836058571d978be644fffc28f937fa"
+        }
       }
     ],
     "reads": {},
-    "artifacts": {},
+    "artifacts": {
+      "cutover_report": {
+        "path": "RESULTS/GOV-003-FULL-CUTOVER-20261107/REPORT.md",
+        "fingerprint": "a86c60e5645878f374ebc3ec72e53f1d6acc03da2fa01783067dad57124b43b5"
+      }
+    },
     "derivations": {},
     "checks": {},
     "retry_binding": null
@@ -4709,5 +4820,5 @@
       "TERMINAL"
     ]
   ],
-  "plan_sha256": "54a1c2ddf9aced9028df7814c4006f3c2d96f4b1e79a62ba28e5b339faabe666"
+  "plan_sha256": "836229b9841a0ed8d31da744a742aff6442b6e628feeb7c4dee403ca2d2989f0"
 }
