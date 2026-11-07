@@ -36,6 +36,6 @@ execution_scope: ROADMAP_JOB
 running_main_base: 0032025b5e511073c1b74c1c039797368af56f42
 running_input_blob: 9d49012924b0bbc3f0afe1634f5a22ad669eb1ef
 execution_plan_path: TEMPORARY/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/execution-plan.json
-execution_plan_blob: ca6b5d88eda7b6ba3b7afbf583f44b371545c777
+execution_plan_blob: 17c2d1334620e7dbd0dbd2e85c66cc3e4450b4c0
 execution_plan_version: 2
 execution_plan_sha256: 3822f099813c5159b3bf7815d7d6dd0c1d9caca350e3d0d90b52b5bf39be4cf9

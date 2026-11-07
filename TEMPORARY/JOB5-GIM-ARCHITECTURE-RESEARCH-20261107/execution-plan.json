@@ -3496,6 +3496,82 @@
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\13\\rollout-2026-10-13T02-33-03-01a12e71-e966-7071-8736-c33ea5c6da38_01a13163-c2f6-7530-a2e5-787824f916a6.jsonl",
           "writer_ownership_certified": false
         }
+      },
+      "REVIEW": {
+        "state": "DONE",
+        "outputs": {
+          "evidence": {
+            "status": "PASS",
+            "unresolved_findings": 0,
+            "findings": [],
+            "source_bindings": {
+              "CODE/job5/allocation.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "001b25aceb2292354c6d25fe7ac1546f9754c0fa98d5c442c0f528a5b2e651ff"
+              },
+              "CODE/job5/replay.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "4fbe4a8c7026c0baf4fa7abcf865743e2bdee6460b45612fe6e21834aa61e042"
+              },
+              "CODE/job5/research.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "441043a6a8318e83c8db671d6e72a567a87947a381a55a350a092f4a1c2374dd"
+              },
+              "CODE/job5/sources.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "bc1575dd341187de049d5f31cca91d29a2ecc2ee633fd73b94a8fab527036d50"
+              },
+              "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107.md": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "4f99c5be5ad7e305e6321f5d28b15e613ddf14eaebdaba327350cd4643686904"
+              },
+              "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/evaluation.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "57d424dd3ea731ade24492bd86b429157ed273f30f38e6af28b13bb0edcaf9b3"
+              },
+              "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/observations.json.gz": {
+                "hash_mode": "RAW_BYTES",
+                "sha256": "5dc1cf3aa71c49be48173643da70d615d6e3191a410f1741374f557849c1b492"
+              },
+              "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/protocol.json": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "c3fe7846963cf2bb024605fb9f7ea02bb2d6f4797126ba8e3cf6758ab7c15a17"
+              },
+              "tests/test_job5_architecture.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "03d63a5cfcd1284ca28c7386518ecc8274241e55e9d26c2112cd6d5d0b90ad29"
+              },
+              "tests/test_job5_replay.py": {
+                "hash_mode": "UTF8_LF",
+                "sha256": "741f15d6cb246be1b384a450b6aa40e35c9282a152dcd73cf4487d91dbe40ac8"
+              }
+            },
+            "summary": "All ten round-two bindings matched. The archived generator derives MAIN membership and Select075 inputs from a trade carrier, and independent reconciliation confirmed 382,094 shared keys, 109,574 selector-only keys, and zero carrier-only keys. That evidence leaves exact emission-time V5 and held250 controls BLOCKED. The 49 exploratory ledgers each contain the same 2,194 sessions and match the four verification receipts. The revised report accurately discloses the primary losses, the fixed 0050 comparator, residual G exposure, and 44/48-ticket observations. No research replay, 2026 access, or dispatch operation was performed."
+          }
+        },
+        "output_fingerprint": "428101b30d26b5ae8a2dfaf85ff60e4f7444c52f8db00d1dfae41d7e6513d543",
+        "consumed_inputs": {
+          "prior": "e24dbce9e10ba2b4fe7604e5d1dace15cb11f69be03061061fae7d3202d97945"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [],
+        "skill": null,
+        "plan_version": 2,
+        "material_effects": {},
+        "material_text_identities": {},
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a1b4c4-8eda-7843-a11a-5d9bb6d95690",
+          "turn_id": "01a1b554-9bff-7241-9704-7d7bc03e6f65",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\11\\07\\rollout-2026-11-07T14-49-03-01a1b4c4-8eda-7843-a11a-5d9bb6d95690.jsonl",
+          "writer_ownership_certified": false,
+          "parent_thread_id": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "agent_path": "/root/roadmap_v4_review",
+          "unit_id": "REVIEW",
+          "unit_scope_sha256": "5a5380cd5dac1fe89f38253a053c8ac38939431e34f6e63bccf6b14ae2bb267f"
+        }
       }
     },
     "executions": [
@@ -3527,6 +3603,14 @@
         "output_fingerprint": "e24dbce9e10ba2b4fe7604e5d1dace15cb11f69be03061061fae7d3202d97945",
         "consumed_inputs": {
           "prior": "e1b5c52c11762c54659225f952dc8cb7b0b432603c49ccfd3d95e27fda956550"
+        }
+      },
+      {
+        "unit_id": "REVIEW",
+        "plan_version": 2,
+        "output_fingerprint": "428101b30d26b5ae8a2dfaf85ff60e4f7444c52f8db00d1dfae41d7e6513d543",
+        "consumed_inputs": {
+          "prior": "e24dbce9e10ba2b4fe7604e5d1dace15cb11f69be03061061fae7d3202d97945"
         }
       }
     ],
