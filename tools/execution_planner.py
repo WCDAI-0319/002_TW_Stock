@@ -1318,6 +1318,11 @@ class ExecutionLedger:
 
 
 def verify_terminal(plan, facts):
+    """Verify all original terminal predicates under the ordinary contract."""
+    return _verify_terminal_requirements(plan, facts, plan["terminal_plan"]["acceptance"])
+
+
+def _verify_terminal_requirements(plan, facts, acceptance):
     """Verify the ledger and exact delta without running, redesigning or replanning."""
     verify_plan(plan)
     if facts.get('extra_units') or facts.get('extra_skills'): raise PlanError('undeclared unit or Skill')
@@ -1350,7 +1355,7 @@ def verify_terminal(plan, facts):
         last = next(e for e in reversed(plan['ledger']['executions']) if e['unit_id'] == name)
         if last['output_fingerprint'] != record['output_fingerprint'] or last['consumed_inputs'] != record['consumed_inputs']:
             raise PlanError('terminal unit output differs from execution ledger')
-    if any(facts.get('acceptance', {}).get(a) is not True for a in plan['terminal_plan']['acceptance']):
+    if any(facts.get('acceptance', {}).get(a) is not True for a in acceptance):
         raise PlanError('required acceptance missing/failed')
     receipts = facts.get('check_receipts', {})
     for check in plan['checks']:
@@ -6668,7 +6673,29 @@ def verify_package(root, manifest, *, metadata=None, verify_checks=True, return_
             receipts[check['key']] = {'state': 'PASS', 'fingerprint': check['fingerprint']}
     facts = {'changed_paths': [p for p in changed if p not in repair_paths], 'implicit_lifecycle_paths': implicit,
              'acceptance': manifest.get('plan_acceptance', {}), 'check_receipts': receipts}
-    result = verify_terminal(plan, facts)
+    if 'cutover_legacy_stage' in manifest:
+        from tools.dispatch_legacy_cutover import CUTOVER_GRANT, CUTOVER_PHASE, LEGACY_VERIFIER, legacy_stage_projection
+        if (repair_paths != {LEGACY_VERIFIER} or not metadata.get('bounded_repair_grant_publication_commit')
+                or metadata.get('bounded_repair_grant') != CUTOVER_GRANT):
+            raise PlanError('CUTOVER_COORDINATOR_REPAIR_GRANT_REQUIRED')
+        pub = metadata['bounded_repair_grant_publication_commit']
+        grant = json.loads(_exact_object(root, pub, metadata['bounded_repair_grant']))
+        phase = legacy_stage_projection(plan, manifest, verified_paths=repair_paths, grant=grant)
+        anchor = CUTOVER_PHASE['accepted_plan_commit']
+        relative = 'TEMPORARY/' + plan['binding']['task_id'] + '/execution-plan.json'
+        frozen = json.loads(_exact_object(root, anchor, relative))
+        if (_git(root, 'rev-parse', anchor + ':' + relative) != CUTOVER_PHASE['accepted_plan_blob']
+                or frozen['version'] != CUTOVER_PHASE['accepted_plan_version']):
+            raise PlanError('CUTOVER_FROZEN_PLAN_IDENTITY_MISMATCH')
+        validate_plan_transition(frozen, plan)
+        for unit in ('VERIFY_CUTOVER', 'OWNER_AND_CI'):
+            if plan['ledger']['units'][unit]['outputs'] != frozen['ledger']['units'][unit]['outputs']:
+                raise PlanError('CUTOVER_REUSED_EVIDENCE_CHANGED')
+        result = _verify_terminal_requirements(plan, facts, phase['immediate'])
+        result.update(mode='LEGACY_CLOSURE_ONLY', cutover_status=phase['cutover_status'],
+                      deferred_acceptance=phase['deferred'])
+    else:
+        result = verify_terminal(plan, facts)
     return (result, compiled) if return_compiled_metadata else result
 
 
