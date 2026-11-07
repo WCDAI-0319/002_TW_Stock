@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "kind": "DIRECT_USER_AUTHORIZED_MANUAL_ADMINISTRATIVE_CANCELLATION",
+  "task_id": "GOV-003-FULL-CUTOVER-20261107",
+  "title": "003 治理移植未完成，行政退場",
+  "disposition": "CANCELLED_NOT_FORMAL_TERMINAL",
+  "release_scope": "GPT_DISPATCH_CONTROL_PLANE_ONLY",
+  "prepared_at_utc": "2026-11-07T14:01:16.696096+00:00",
+  "authority": {
+    "source": "DIRECT_USER_MESSAGE_TO_ORIGINAL_002_COORDINATOR",
+    "coordinator_thread_id": "01a12e71-e966-7071-8736-c33ea5c6da38",
+    "precedent": "0bcedf18cbbac8a3a63e439da11b9b9b322d27a7",
+    "verbatim_user_message": "授權 GOV-003-FULL-CUTOVER-20261107 以未完成狀態行政退場。沿用已驗證的 Downloads 封存，確認原 Writer 停寫並讀回遠端已釋鎖。接著用 git revert 4284aab3 撤回本單的提交，推送後驗證 main 內容與 0032025b 一致。保留兩包封存，回報新的 main 與 Dispatch SHA。"
+  },
+  "identity": {
+    "target_repo": "WCDAI-0319/002_TW_Stock",
+    "original_dispatch_head": "28d507d5282215c46f87d7f56f6b457c428a9019",
+    "original_lock_commit": "348a9587866ac30d04fa9f197e663bd4284cc2de",
+    "original_task_input_blob": "38d50ba79b678411062a43d9424f2dfb0a2ca477",
+    "cancelled_input_blob": "6961f1f425661c6be245f02682b9f7ae14c6dcdf",
+    "original_main_base": "0032025b5e511073c1b74c1c039797368af56f42",
+    "main_at_exit": "4284aab3ec5c46ad2588e0b7bb299bd4e9b115d0",
+    "original_executor_thread_id": "01a1b5d3-f1d0-7ca3-b783-211ef8016b86",
+    "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock_002_Gov",
+    "original_plan_path": "TEMPORARY/GOV-003-FULL-CUTOVER-20261107/execution-plan.json",
+    "original_plan_blob": "1009c03c59febf3f9d89eed280489e5981f63d5a",
+    "original_plan_sha256": "fc78f317079889716e93c55d5973c9d30adeddf4c59152d0e655824397e18f9a",
+    "consumed_grant_path": "DATA/Download/GOV-003-FULL-CUTOVER-20261107/cutover-legacy-stage-authorization.json",
+    "consumed_grant_blob": "b790c53c8a002148d2052b08acada83a4394fb9d"
+  },
+  "stopped_writer": {
+    "last_durable_activity": "PENDING",
+    "native_thread_status": "idle",
+    "native_last_turn_status": "completed",
+    "native_last_turn_id": "01a1b61b-e280-7e72-bc82-b81492552b5d",
+    "task_processes_observed": 0
+  },
+  "archives": [
+    {
+      "path": "C:/Users/User/Downloads/TW_Stock-archives-20261107-215220/GOV-003-FULL-CUTOVER-20261107-working-snapshot.zip",
+      "sha256": "5f4a521aa4a1cc4a12d30e4acfe0dd187329c493be6a4128aa46fc91e7ab93bb",
+      "prior_per_file_readback_verified": true
+    },
+    {
+      "path": "C:/Users/User/Downloads/TW_Stock-archives-20261107-215220/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107-unfinished-a5587ef8.zip",
+      "sha256": "701c7f5282247d481e60e51f26b4f3ab89aecca1548fc82af4434f69a7b44e81",
+      "prior_per_file_readback_verified": true
+    }
+  ],
+  "verification": {
+    "formal_terminal_ack": "NOT_ISSUED",
+    "formal_cutover_ci": "NOT_RUN",
+    "remote_release_readback_required": true
+  },
+  "handoff": {
+    "active_running_fields_retired": true,
+    "original_plan_and_consumed_grant_retained_as_historical": true,
+    "requires_fresh_authorized_dispatch": true,
+    "main_rollback": {
+      "operation": "git revert",
+      "target": "4284aab3ec5c46ad2588e0b7bb299bd4e9b115d0",
+      "expected_tree": "673f35a5be08342d22800d04afca946009b12210",
+      "status_at_exit": "PENDING_REMOTE_RELEASE_READBACK"
+    }
+  }
+}

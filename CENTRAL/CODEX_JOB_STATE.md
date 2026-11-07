@@ -1,6 +1,18 @@
-status: RUNNING
-executor_status: PENDING
-executor_note: CUTOVER_TERMINAL_REVIEW_ADMISSION_REQUIRED: focused independent review differs from sealed native unit result. Real 34-source recheck PASS after scoped stale-smoke-CI fix, but v3 had no terminal read-only review unit, 20 paths outside LEGACY_GATES, and no configured existing Jev adviser. Need Coordinator to provide a verifier-admissible exact source-bound review without altering original accepted evidence. Grant consumed once; preserve source-only main checkpoint 4284aab3 and plan v4.
+status: CANCELLED
+administrative_disposition: USER_CANCELLED_UNFINISHED_NOT_FORMAL_TERMINAL
+administrative_note: 003 治理移植未完成，行政退場
+administrative_audit_path: TEMPORARY/GOV-003-FULL-CUTOVER-20261107/administrative-exit-20261107.json
+administrative_prior_dispatch_head: 28d507d5282215c46f87d7f56f6b457c428a9019
+administrative_original_lock_commit: 348a9587866ac30d04fa9f197e663bd4284cc2de
+administrative_prior_input_blob: 38d50ba79b678411062a43d9424f2dfb0a2ca477
+administrative_exact_main_head: 4284aab3ec5c46ad2588e0b7bb299bd4e9b115d0
+administrative_prior_plan_reference: 28d507d5282215c46f87d7f56f6b457c428a9019:TEMPORARY/GOV-003-FULL-CUTOVER-20261107/execution-plan.json
+administrative_prior_plan_blob: 1009c03c59febf3f9d89eed280489e5981f63d5a
+administrative_consumed_grant_reference: 28d507d5282215c46f87d7f56f6b457c428a9019:DATA/Download/GOV-003-FULL-CUTOVER-20261107/cutover-legacy-stage-authorization.json
+administrative_consumed_grant_blob: b790c53c8a002148d2052b08acada83a4394fb9d
+administrative_terminal_ack: NOT_ISSUED
+administrative_rearm_requires_fresh_READY: true
+input_hash_or_blob: 6961f1f425661c6be245f02682b9f7ae14c6dcdf
 task_id: GOV-003-FULL-CUTOVER-20261107
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
@@ -27,21 +39,8 @@ executor_thread_id: 01a1b5d3-f1d0-7ca3-b783-211ef8016b86
 execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock_002_Gov
 read_paths: AGENTS.md, README.md, CENTRAL/DISPATCH_CONTRACT.md, CENTRAL/WORKSPACE_POLICY.md, CENTRAL/MAINLINE_AUTHORIZATION.json, CENTRAL/ACTIVE_JOB_CONTRACT.json, CENTRAL/AI_RUNTIME_LEVELS.json, CENTRAL/SKILL_ROUTING_POLICY.json, CENTRAL/SPEC.md, CENTRAL/ROADMAP.md, DATA/PROJECT_DATA_TRUST_POLICY.md
 input_path: CENTRAL/CODEX_INPUT.md
-input_hash_or_blob: 38d50ba79b678411062a43d9424f2dfb0a2ca477
 skill_route_class: governance_repair
 resolved_skill_chain: SKILLS/execution-planner/SKILL.md
 architecture_review_triggers: calendar_age
 governance_stage_bundle: workspace-hygiene>rule_audit>rule_audit>workspace-hygiene
 execution_scope: ROADMAP_JOB
-running_main_base: 0032025b5e511073c1b74c1c039797368af56f42
-running_input_blob: 38d50ba79b678411062a43d9424f2dfb0a2ca477
-bounded_repair_grant: DATA/Download/GOV-003-FULL-CUTOVER-20261107/cutover-legacy-stage-authorization.json
-bounded_repair_grant_blob: b790c53c8a002148d2052b08acada83a4394fb9d
-bounded_repair_original_authorization_blob: 36e0297926fa12a920729f9c651b0ee7c9917106
-bounded_repair_authorization_id: GOV003_CUTOVER_LEGACY_STAGE_20261107
-bounded_repair_grant_consumed: true
-bounded_repair_grant_publication_commit: f6fa6d72f8960a13eae3f2b345a1b20cc30cc60b
-execution_plan_path: TEMPORARY/GOV-003-FULL-CUTOVER-20261107/execution-plan.json
-execution_plan_blob: 1009c03c59febf3f9d89eed280489e5981f63d5a
-execution_plan_version: 4
-execution_plan_sha256: fc78f317079889716e93c55d5973c9d30adeddf4c59152d0e655824397e18f9a

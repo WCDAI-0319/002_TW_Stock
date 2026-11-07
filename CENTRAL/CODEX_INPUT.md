@@ -1,4 +1,4 @@
-status: READY
+status: CANCELLED
 task_id: GOV-003-FULL-CUTOVER-20261107
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
