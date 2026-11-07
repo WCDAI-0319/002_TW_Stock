@@ -1,5 +1,17 @@
 # TW Stock
 
+## Active recovery after the cutover
+
+Read README, CENTRAL/CURRENT_STATUS, main's CENTRAL/CODEX_INPUT and
+CENTRAL/CODEX_JOB_STATE, then RESULTS/<task_id>/TASK.md. Read the exact owner
+or evidence needed. Run tools/dispatch.py transaction status for the current
+main SHA and both control blobs. Use transaction admit for the native Writer
+entry once the task is published and the checkout is synced.
+The old gpt-dispatch instructions below cover the bound cutover and history.
+Job, SPEC, ROADMAP, PIT, G defense and model authority remain with the 002
+owners. Job 5's administrative cancellation and unfinished research are
+recorded in its original control-branch history.
+
 ## Start Here
 
 Read order for normal recovery:

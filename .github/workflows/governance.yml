@@ -1,10 +1,52 @@
 name: governance
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'README.md'
+      - 'CENTRAL/CODEX_INPUT.md'
+      - 'CENTRAL/CODEX_JOB_STATE.md'
+      - 'RESULTS/**/TASK.md'
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: '1'
+concurrency:
+  group: "${{ github.workflow }}-${{ github.ref }}"
+  cancel-in-progress: true
 jobs:
-  checks:
+  dispatch_mode:
     runs-on: windows-latest
+    outputs:
+      mode: ${{ steps.mode.outputs.value }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: mode
+        shell: pwsh
+        run: |
+          $mode = 'legacy'
+          $file = 'CENTRAL/CODEX_JOB_STATE.md'
+          if (Test-Path -LiteralPath $file) {
+            $mode = if (Select-String -LiteralPath $file -Pattern '^status: CUTOVER_STAGED$' -Quiet) { 'cutover' } else { 'native' }
+          }
+          "value=$mode" >> $env:GITHUB_OUTPUT
+  checks:
+    needs: dispatch_mode
+    if: needs.dispatch_mode.outputs.mode != 'native'
+    runs-on: windows-latest
+    steps:
+      # The one-time cutover uses the complete checkout variant of the legacy
+      # verifier. Its sealed external context is evidence, never tracked source.
+      - uses: actions/checkout@v4
+        if: needs.dispatch_mode.outputs.mode == 'cutover'
+        with:
+          fetch-depth: 2
+      - uses: actions/checkout@v4
+        if: needs.dispatch_mode.outputs.mode == 'legacy'
         with:
           fetch-depth: 2
           sparse-checkout-cone-mode: false
@@ -98,3 +140,17 @@ jobs:
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
       - run: git diff --check
+
+  native_source:
+    needs: dispatch_mode
+    if: needs.dispatch_mode.outputs.mode != 'legacy'
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -B tools/run_dispatch_checks.py --repo .

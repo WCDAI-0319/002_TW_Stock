@@ -1,13 +1,13 @@
 # Current Status
 
-Task: GOV-ROADMAP-V4-RETARGET-20261107
+Task: GOV-003-FULL-CUTOVER-RESTART-20261107
 Task Status: COMPLETE
 Job: JOB4_5
 Job Complete: true
-terminal_status_sync_token: ROADMAPV41107
+terminal_status_sync_token: GOV003R21107
 
-PR #2 Roadmap V4 migration is packaged. Job4.5 research closure remains inherited. The separately bound Job5 transition follows verified migration closure.
+治理切換候選完成隔離驗證與獨立終態審查。Job4.5 的既有研究終態保持有效，Job 5 維持行政退場及研究未結案。整體切換驗收為 ACTIVATION_PENDING。
 
 ## Next Gate
 
-ROADMAPV41107: verify this terminal main SHA's successful governance CI, matching COMPLETE ACK and transport retirement, then enter the authorized Job5 transition.
+GOV003R21107: verify this exact source's governance CI, matching legacy COMPLETE ACK and transport retirement. Then run the authorized GOV-003-CUTOVER-SMOKE-RESTART-20261107 through the new main-only entry.

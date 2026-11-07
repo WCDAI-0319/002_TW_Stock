@@ -1,5 +1,20 @@
 # Workspace Policy
 
+## Active main-only lifecycle
+
+For new tasks the main control pair and the same TASK own dispatch, continuity
+and stop evidence. CENTRAL/DISPATCH_CONTRACT.md specifies the transaction
+sequence. The execution-planner Skill owns the execution procedure.
+Check scope, dependencies and shared state before native dispatch. Reuse an
+eligible saved Agent first. Keep requested and observed configuration distinct.
+The original Writer integrates and publishes. Use materiality, affected checks,
+exact-source CI, existing research owners and Git-based recovery.
+
+The historical policy and machine projection below apply to the exact-base
+cutover and historical verification. The original governance.yml checks and
+ACK retirement close the acquired cutover only. The main-only workflow selects
+checks from the source delta.
+
 ## Read Minimization
 
 README owns minimal recovery. Keep recovery task-scoped and RESULTS/HISTORY cold

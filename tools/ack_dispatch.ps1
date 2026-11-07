@@ -9,6 +9,15 @@ param(
 
 if (-not $RepoPath) { $RepoPath = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path }
 Set-Location -LiteralPath $RepoPath
+
+$nativeMainState = Join-Path $RepoPath 'CENTRAL/CODEX_JOB_STATE.md'
+if (Test-Path -LiteralPath $nativeMainState -PathType Leaf) {
+    if ($TaskId -cne 'GOV-003-FULL-CUTOVER-RESTART-20261107' -or
+        -not (Select-String -LiteralPath $nativeMainState -SimpleMatch 'status: CUTOVER_STAGED' -Quiet)) {
+        throw 'MAIN_ONLY_DISPATCH_REQUIRED'
+    }
+}
+
 . (Join-Path $PSScriptRoot 'exact_git_push.ps1')
 $branch = "gpt-dispatch"
 function Resolve-PythonExecutable {

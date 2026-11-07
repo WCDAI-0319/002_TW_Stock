@@ -64,5 +64,89 @@
       "automatic": false,
       "host_mode": "pro"
     }
+  },
+  "native_dispatch": {
+    "governance_impacts": {
+      "format": "L1",
+      "local": "L2",
+      "boundary": "L3",
+      "complex_debug": "L4",
+      "design": "L5",
+      "cross_layer": "L6"
+    },
+    "fix_priorities": [
+      "必修",
+      "順手修",
+      "暫不修"
+    ],
+    "rule": "Each explicit work class maps to one profile; task kind selects Skills only. User-approved current mapping: L1 Luna medium, L2 Terra medium, L3 Sol high, L4 Sol xhigh, L5 Sol max. L4/L5 need specific reasons. L6 Astra xhigh stays sealed pending concrete scope and direct user approval. SOL_MAX is eligible only through L5; other legacy/Pro profiles retain model/effort meanings and remain nonautomatic. Accepted runtime snapshots resume unchanged; the current mapping applies only to newly resolved work. Runtime eligibility and advertised host availability are not execution or observed configuration evidence.",
+    "work_classes": {
+      "L1": {
+        "description": "Explicit extraction, location, formatting or literal comparison; no new logic judgment"
+      },
+      "L2": {
+        "description": "Approved bounded implementation, tests and fixed-method analysis; accounting/PIT/backtest integration remains L3"
+      },
+      "L3": {
+        "description": "Accounting, PIT, execution, settlement, buying power, important implementation or authority boundaries"
+      },
+      "L4": {
+        "description": "Located complex technical debugging after ordinary methods proved insufficient",
+        "reason_required": true
+      },
+      "L5": {
+        "description": "Unclear direction, new design, conflicting evidence or major tradeoffs",
+        "reason_required": true
+      },
+      "L6": {
+        "description": "Hardest cross-layer problem; concrete Codex recommendation and direct user scope approval required",
+        "reason_required": true
+      }
+    },
+    "legacy_profiles": {
+      "LUNA_LOW": {
+        "model": "gpt-6-luna",
+        "reasoning": "low",
+        "automatic": false,
+        "legacy": true
+      },
+      "ASTRA_HIGH": {
+        "model": "gpt-6-astra",
+        "reasoning": "high",
+        "automatic": false,
+        "legacy": true
+      },
+      "ASTRA_MAX": {
+        "model": "gpt-6-astra",
+        "reasoning": "max",
+        "automatic": false,
+        "legacy": true
+      },
+      "PRO": {
+        "model": null,
+        "reasoning": null,
+        "automatic": false,
+        "host_capability_check_required": true,
+        "legacy": true
+      },
+      "LUNA_HIGH": {
+        "model": "gpt-6-luna",
+        "reasoning": "high",
+        "automatic": false,
+        "legacy": true
+      },
+      "SOL_MEDIUM": {
+        "model": "gpt-6.1-sol",
+        "reasoning": "medium",
+        "automatic": false,
+        "legacy": true
+      },
+      "ASTRA_MEDIUM": {
+        "model": "gpt-6-astra",
+        "reasoning": "medium",
+        "automatic": false,
+        "legacy": true
+      }
+    }
   }
 }

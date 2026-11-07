@@ -5,6 +5,21 @@ description: Compile and execute one task from a thin intent under an acquired R
 
 # Execution Planner
 
+## Main-only tasks
+
+Read the fixed INPUT, STATE and same TASK. Publish the bound native admission
+before substantial work. Record task scope, dependencies, reused evidence,
+acceptance and the runtime snapshot in TASK. Split at checkable boundaries.
+For safe parallel units or different required configuration, prepare the scoped
+packet from the actual host schema, call the host once and validate the final
+event. Keep requested and observed runtime distinct. Retain UNKNOWN when the
+host withholds evidence. Settle a causal attempt before retry and keep the
+three total attempt limit. Verify source scope and exact source CI before
+recording stop evidence and matching terminal state.
+
+The original legacy migration and historical verification retain the procedure
+below. The current migration consumes its original published plan ledger.
+
 ## Entry and authority
 
 WORKSPACE_POLICY selects this orchestration procedure after acquisition; it does
