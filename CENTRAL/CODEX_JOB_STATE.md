@@ -1,6 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: executor resumed and continues in the current control flow
+executor_status: INTERRUPTED
+executor_note: Mandatory regression failure: tests/test_jev_checkpoints.py asserts JOB4/JOB4_5 and rejects the authorized JOB5 transition. Exact one-file test compatibility is outside published scope; awaits a lawful bounded repair grant. Checkpoint SHA256 29bd54f4a1875e183ce41a242fda4b8e3efc4b448368b73bdfb8df2150d90bfa.
 executor_checkpoint: 0032025b5e511073c1b74c1c039797368af56f42
 task_id: JOB5-GIM-ARCHITECTURE-RESEARCH-20261107
 task_class: research_data
