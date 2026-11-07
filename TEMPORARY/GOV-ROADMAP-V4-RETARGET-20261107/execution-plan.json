@@ -83,7 +83,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 2,
+  "version": 3,
   "amendments": [
     {
       "version": 2,
@@ -95,6 +95,19 @@
         "SKILLS/rule_audit/SKILL.md:governance_full_regressions"
       ],
       "added": [],
+      "subject_unit_id": null
+    },
+    {
+      "version": 3,
+      "parent_plan_sha256": "f47e3c37eeb2b9da6fd4395a75382e17cbb36dc037fcf0a5ce405600cb2b1ffc",
+      "kind": "ROUTING_FACTS",
+      "reason": "Bind direct readonly child on the verified native XHigh journal",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "REVIEW",
+        "TERMINAL"
+      ],
       "subject_unit_id": null
     }
   ],
@@ -649,9 +662,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "5ceedc0c29237d5137006bca88c800ae26bc1f21aa817ed56cc8b7f1598bfcc7"
+            "sha256": "c161b4099329d98fb738bb4c6dafdcd37df6ecc3b0ba2e399c437e6c83049d93"
           },
-          "input_fingerprint": "5ceedc0c29237d5137006bca88c800ae26bc1f21aa817ed56cc8b7f1598bfcc7",
+          "input_fingerprint": "c161b4099329d98fb738bb4c6dafdcd37df6ecc3b0ba2e399c437e6c83049d93",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -698,7 +711,8 @@
         "shared_state": [],
         "lineage": "GOV-ROADMAP-V4-RETARGET-20261107",
         "domain": "roadmap_review",
-        "routing_mode": "CHILD"
+        "routing_mode": "CHILD",
+        "activated_thread_id": "01a1b4c4-8eda-7843-a11a-5d9bb6d95690"
       }
     },
     {
@@ -860,9 +874,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "677fc63ecd0f854fa6436609a6e781f47a2152faec0b4c64c0189611ff97cd9c"
+            "sha256": "5327b65433ade4d5d7c237f166bee38a7b16a4c9dc42d778f2e48d7393e9f909"
           },
-          "input_fingerprint": "677fc63ecd0f854fa6436609a6e781f47a2152faec0b4c64c0189611ff97cd9c",
+          "input_fingerprint": "5327b65433ade4d5d7c237f166bee38a7b16a4c9dc42d778f2e48d7393e9f909",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -1466,9 +1480,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "5ceedc0c29237d5137006bca88c800ae26bc1f21aa817ed56cc8b7f1598bfcc7"
+            "sha256": "c161b4099329d98fb738bb4c6dafdcd37df6ecc3b0ba2e399c437e6c83049d93"
           },
-          "input_fingerprint": "5ceedc0c29237d5137006bca88c800ae26bc1f21aa817ed56cc8b7f1598bfcc7",
+          "input_fingerprint": "c161b4099329d98fb738bb4c6dafdcd37df6ecc3b0ba2e399c437e6c83049d93",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -1515,7 +1529,8 @@
         "shared_state": [],
         "lineage": "GOV-ROADMAP-V4-RETARGET-20261107",
         "domain": "roadmap_review",
-        "routing_mode": "CHILD"
+        "routing_mode": "CHILD",
+        "activated_thread_id": "01a1b4c4-8eda-7843-a11a-5d9bb6d95690"
       }
     },
     "TERMINAL": {
@@ -1677,9 +1692,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "677fc63ecd0f854fa6436609a6e781f47a2152faec0b4c64c0189611ff97cd9c"
+            "sha256": "5327b65433ade4d5d7c237f166bee38a7b16a4c9dc42d778f2e48d7393e9f909"
           },
-          "input_fingerprint": "677fc63ecd0f854fa6436609a6e781f47a2152faec0b4c64c0189611ff97cd9c",
+          "input_fingerprint": "5327b65433ade4d5d7c237f166bee38a7b16a4c9dc42d778f2e48d7393e9f909",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -2234,7 +2249,8 @@
       "handles": [],
       "shared_state": [],
       "new_agent_reason": "independent_review",
-      "baton_pointer": "tools/.runtime/codex/GOV-ROADMAP-V4-RETARGET-20261107/review-baton.json"
+      "baton_pointer": "tools/.runtime/codex/GOV-ROADMAP-V4-RETARGET-20261107/review-baton.json",
+      "activated_thread_id": "01a1b4c4-8eda-7843-a11a-5d9bb6d95690"
     },
     "TERMINAL": {
       "mode": "COORDINATOR",
@@ -2260,5 +2276,5 @@
       "TERMINAL"
     ]
   ],
-  "plan_sha256": "f47e3c37eeb2b9da6fd4395a75382e17cbb36dc037fcf0a5ce405600cb2b1ffc"
+  "plan_sha256": "fad325c049166a8084affb1c36c01bda4f440b762adf4bcb0962ddb9de533533"
 }
