@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 from pathlib import Path
 import re
 
@@ -34,6 +35,62 @@ def preserved_terminal_contract(root: Path, pointer: dict) -> dict:
     if hashlib.sha256(raw).hexdigest()!=reference['sha256']:
         raise ValueError('legacy terminal evidence hash mismatch')
     return json.loads(raw)
+
+
+def opening_2026_authorized(spec, job, authorization, *, separate=True):
+    opening_job = spec.get('2026_open_job', 'JOB6')
+    return (job == opening_job
+            and job not in spec.get('2026_sealed_jobs', ())
+            and authorization.get(job.lower() + '_authorized') is True
+            and (not separate or authorization.get(job.lower() + '_open_user_authorized') is True))
+
+
+def active_holdings_ceiling(spec, job):
+    historical = ('JOB4', 'JOB4_5', 'JOB5', 'JOB6')
+    if job in spec.get('holdings_limit_jobs', historical):
+        return spec['maximum_active_holdings']
+    return None
+
+
+def prospective_research_policy(spec, job):
+    policy = spec.get('roadmap_v4_research')
+    return policy if policy is not None and job in policy['jobs'] else None
+
+
+def evaluate_matched_history(spec, annual):
+    """Evaluate strict annual wins on a previously verified continuous matched pair."""
+    policy = spec['roadmap_v4_research']
+    years = [str(year) for year in spec['evaluation_years']]
+    if not isinstance(annual, dict) or set(annual) != set(years):
+        raise ValueError('exact matched annual comparison is required')
+    pairs = []
+    for year in years:
+        pair = annual[year]
+        if (not isinstance(pair, (list, tuple)) or len(pair) != 2
+                or any(isinstance(v, bool) or not isinstance(v, (int, float))
+                       or not math.isfinite(v) or v <= -1 for v in pair)):
+            raise ValueError('invalid matched annual return for ' + year)
+        pairs.append(pair)
+    terminal = math.prod(1 + strategy for strategy, _ in pairs)
+    benchmark = math.prod(1 + comparison for _, comparison in pairs)
+    if not math.isfinite(terminal) or not math.isfinite(benchmark) or min(terminal, benchmark) <= 0:
+        raise ValueError('invalid matched continuous wealth')
+    wins = sum(strategy > comparison for strategy, comparison in pairs)
+    cagr = terminal ** (1 / len(years)) - 1
+    benchmark_cagr = benchmark ** (1 / len(years)) - 1
+    aggregate = terminal > benchmark and cagr > benchmark_cagr
+    return {
+        'strict_wins': wins,
+        'annual_differences': {year: strategy - comparison for year, (strategy, comparison) in zip(years, pairs)},
+        'terminal_multiple': terminal,
+        'benchmark_terminal_multiple': benchmark,
+        'same_chain_cagr': cagr,
+        'benchmark_cagr': benchmark_cagr,
+        'aggregate_beats_benchmark': aggregate,
+        'historical_pass': aggregate and terminal >= policy['historical_min_terminal_multiple']
+                           and wins == policy['historical_required_strict_wins'],
+        'rank_key': (wins, terminal, cagr),
+    }
 
 
 def load_effective_authority(root: Path) -> dict:
@@ -70,7 +127,10 @@ def load_effective_authority(root: Path) -> dict:
     if job not in roadmap.get('jobs',{}):
         raise ValueError('active Job missing from canonical ROADMAP contract')
     if pointer.get('uses_2026_outcomes') is not False or authorization.get('uses_2026_outcomes') is not False:
-        if job!='JOB6' or authorization.get('job6_authorized') is not True:
+        separate = spec.get('2026_separate_open_authority_required') is True
+        if (not opening_2026_authorized(spec, job, authorization, separate=separate)
+                or separate and (pointer.get('uses_2026_outcomes') is not True
+                                 or authorization.get('uses_2026_outcomes') is not True)):
             raise ValueError('2026 authorization mismatch or sealed Job')
     key=job.lower()+'_authorized'
     if authorization.get(key) is not True:

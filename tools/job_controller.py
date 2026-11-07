@@ -693,15 +693,30 @@ def resolve_supervisor_action(state: Mapping[str, Any], authority: Mapping[str, 
         return result('USER_GATE','NONAUTOMATIC_RUNTIME')
     if evidence.get('requested_job',job)!=job:
         return result('USER_GATE','CROSS_JOB_TRANSITION')
-    if evidence.get('request_2026_outcomes') and not (
-        job=='JOB6' and authority['authorization'].get('job6_authorized') is True
-        and authority['authorization'].get('job6_open_user_authorized') is True):
+    try:
+        from tools.job_authority import (active_holdings_ceiling, evaluate_matched_history,
+                                         opening_2026_authorized, prospective_research_policy)
+    except ModuleNotFoundError:
+        from job_authority import (active_holdings_ceiling, evaluate_matched_history,
+                                   opening_2026_authorized, prospective_research_policy)
+    spec = authority['spec']
+    prospective = prospective_research_policy(spec, job)
+    opening_allowed = opening_2026_authorized(spec, job, authority['authorization'])
+    if spec.get('2026_separate_open_authority_required'):
+        opening_allowed = opening_allowed and all(
+            owner.get('mainline_job') == job and owner.get('uses_2026_outcomes') is True
+            for owner in (authority['pointer'], authority['authorization'])
+        )
+    if evidence.get('request_2026_outcomes') and not opening_allowed:
         return result('USER_GATE','SEALED_2026_OR_OPENING_AUTHORITY_REQUIRED')
+    if evidence.get('request_live_execution') and prospective is not None:
+        return result('USER_GATE','SEPARATE_LIVE_EXECUTION_AUTHORITY_REQUIRED')
     holdings=evidence.get('active_holdings')
-    if holdings is not None and job in {'JOB4','JOB4_5','JOB5','JOB6'}:
+    ceiling = active_holdings_ceiling(spec, job)
+    if holdings is not None and (ceiling is not None or prospective is not None):
         if isinstance(holdings,bool) or not isinstance(holdings,int) or holdings<0:
             return result('REJECT_CONFLICT','INVALID_ACTIVE_HOLDINGS')
-        if holdings>authority['spec']['maximum_active_holdings']:
+        if ceiling is not None and holdings > ceiling:
             return result('REJECT_CONFLICT','HOLDINGS_HARD_CEILING')
     g=evidence.get('g_change_disposition')
     if g:
@@ -731,15 +746,49 @@ def resolve_supervisor_action(state: Mapping[str, Any], authority: Mapping[str, 
             return result('REJECT_CONFLICT','EXHAUSTION_OR_COMPLETION_UNPROVEN')
         if lawful_next_actions(state, authority, evidence.get('next_actions', []), evidence.get('seen_fingerprints', [])):
             return result('REJECT_CONFLICT','MATERIAL_LAWFUL_PATH_REMAINS')
-        floor=authority['job_rules'].get('completion_cagr_floor')
-        if floor is not None:
-            cagr=evidence.get('same_chain_cagr')
-            if isinstance(cagr,bool) or not isinstance(cagr,(int,float)) or not math.isfinite(cagr):
-                return result('REJECT_CONFLICT','MATCHED_SAME_CHAIN_CAGR_MISSING')
-            if cagr<floor:return result('USER_GATE','JOB_COMPLETION_CAGR_FLOOR_UNMET')
-        if evidence.get('job_objective_satisfied'):
+        if prospective is not None and (evidence.get('jackpot_dependence') or evidence.get('unresolved_material_tradeoff')):
+            return disposition('USER_GATE','FINALIZATION_DEFICIT_AFTER_EXHAUSTION')
+        rules = authority['job_rules']
+        comparison = None
+        if prospective is not None and job != spec['2026_open_job'] and evidence.get('job_objective_satisfied'):
             if evidence.get('full_period_evaluation_verified') is not True:
                 return result('REJECT_CONFLICT','COMPLETION_EVALUATION_NOT_VERIFIED')
+            try:
+                comparison = evaluate_matched_history(spec, evidence.get('matched_annual_returns'))
+            except (ValueError, TypeError, OverflowError):
+                return result('REJECT_CONFLICT','MATCHED_ANNUAL_HISTORY_MISSING_OR_INVALID')
+            candidate_only = candidate_only or not comparison['historical_pass']
+        floor=rules.get('completion_cagr_floor')
+        if floor is not None:
+            cagr=comparison['same_chain_cagr'] if comparison is not None else evidence.get('same_chain_cagr')
+            if isinstance(cagr,bool) or not isinstance(cagr,(int,float)) or not math.isfinite(cagr):
+                return result('REJECT_CONFLICT','MATCHED_SAME_CHAIN_CAGR_MISSING')
+            at_boundary = comparison is not None and math.isclose(cagr, floor, rel_tol=1e-12, abs_tol=1e-15)
+            if cagr < floor and not at_boundary:
+                return result('USER_GATE','JOB_COMPLETION_CAGR_FLOOR_UNMET')
+        if evidence.get('job_objective_satisfied'):
+            if prospective is not None and job == spec['2026_open_job'] and not opening_allowed:
+                return result('USER_GATE','SEALED_2026_OR_OPENING_AUTHORITY_REQUIRED')
+            if evidence.get('full_period_evaluation_verified') is not True:
+                return result('REJECT_CONFLICT','COMPLETION_EVALUATION_NOT_VERIFIED')
+            if rules.get('requires_architecture_comparison') and evidence.get('architecture_comparison_verified') is not True:
+                return result('REJECT_CONFLICT','ARCHITECTURE_COMPARISON_NOT_VERIFIED')
+            if prospective is not None and job == spec['2026_open_job']:
+                pair = evidence.get('oos_pair_returns')
+                if (evidence.get('oos_pair_verified') is not True or not isinstance(pair, (list, tuple)) or len(pair) != 2
+                        or any(isinstance(x, bool) or not isinstance(x, (int, float))
+                               or not math.isfinite(x) or x < -1 for x in pair)):
+                    return result('REJECT_CONFLICT','MATCHED_OOS_EVIDENCE_MISSING_OR_INVALID')
+                strategy, benchmark = pair
+                oos = {'strategy_return': strategy, 'benchmark_return': benchmark,
+                       'excess': strategy - benchmark, 'strict_win': strategy > benchmark}
+                if not oos['strict_win']:
+                    return disposition('USER_GATE','OOS_MATCHED_BENCHMARK_UNMET', oos_comparison=oos)
+                return disposition('JOB_COMPLETE','JOB_OBJECTIVE_SATISFIED', oos_comparison=oos)
+            if comparison is not None:
+                if rules.get('completion_requires_aggregate_benchmark') and not comparison['aggregate_beats_benchmark']:
+                    return disposition('USER_GATE','FINAL_AGGREGATE_BENCHMARK_FLOOR_UNMET', historical_comparison=comparison)
+                return disposition('JOB_COMPLETE','JOB_OBJECTIVE_SATISFIED', historical_comparison=comparison)
             if job in {'JOB4','JOB4_5','JOB5'}:
                 wealth=evidence.get('same_chain_terminal_wealth')
                 if isinstance(wealth,bool) or not isinstance(wealth,(int,float)) or not math.isfinite(wealth) or wealth<=0:

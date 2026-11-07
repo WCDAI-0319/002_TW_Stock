@@ -4,7 +4,7 @@ Status: ACTIVE
 
 ## Mainline Rule
 
-Run Two mainline consists of Jobs 0–6. Job 4.5 is a bounded substage between Job 4 and Job 5. No parallel core-model jobs are allowed unless explicitly approved.
+Roadmap V4 orders the Run Two mainline from Job 0 through Job 9. Job 4.5 is a bounded substage between Job 4 and Job 5. No parallel core-model jobs are allowed unless explicitly approved.
 
 Every cross-job transition requires a coordinator/review package and explicit user decision. The coordinator may recommend but may not substitute for user approval.
 
@@ -116,19 +116,37 @@ Daily action count has no fixed hard cap and no permanent Action10 gate. Lower b
 
 Search may include lawful model/module/interaction/architecture changes relevant to this Job. It is not restricted to the old fixed-architecture list. Global hard constraints and the SPEC G-defense gate remain binding. Complete only after material paths and required comparison/robustness evidence are addressed and Jev review finds no high-value material path. Completion does not authorize Freeze, production or Job5.
 
-## Job 5 - Recursive Optimization
+## Job 5 - GIM Architecture Research
 
-Start at the best integrated research model and maximize SAME_CHAIN_CAGR and FINAL_RETURN / TERMINAL_WEALTH. Use nearby/local optimization first; permit architecture changes when evidence/Jev identifies a credible material improvement path.
+Keep the adopted V5 research control and Job4.5 held250 comparison identities. Build the same-policy control first with 002 data and the prospective SPEC benchmark, execution, cost and ticket contract. Hold incumbent G constant for initial comparisons. G owns total deployment, retreat and recovery. I grades information quality at decision time. M ranks opportunities and funding priority. All sleeves and ETF parking share the G envelope.
 
-CURRENT_BEST -> lawful hypothesis/mutation -> evaluate -> evidence-dominant better or structurally superior research center -> repeat. Job5 is not parameter-only and does not freeze Job4.5 architecture. Reaching 50% does not force a stop while high-value lawful paths remain.
+### J5.0 - Lock evaluation and rebuild the controls
 
-Normal completion requires `CAGR >=50%`, required robustness/finalization checks and evidence plus Jev review finding no remaining high-value material lawful path. Exhaustion below 50% requires USER_DECISION_REQUIRED. SPEC benchmark/annual/jackpot Finalization gates still apply. 2026 remains sealed.
+Pin the historical and prospective OOS pairing before outcome evaluation. Replay V5, held250 and matched 0050 under the common 2017–2025 assumptions. Preserve G defense, the real-ticket ledger, capacity sensitivity, buying power and required exits. Study a higher ticket limit only on measured fillable G exit conflicts and apply the chosen policy to all primary candidates. Attribute selection, fills, funded weights, exits and cash routing. Leave full 2019 repair to Job6.
 
-## Job 6 - 2026 Sealed OOS Check
+### J5.1 - Mechanism and architecture comparisons
 
-Only after explicit user transition/opening authority, open the approved 2026 interval once for OOS/forward evaluation of the pre-2026 finalized model. Evaluate interval return/CAGR where meaningful, matched 0050, MDD, utilization, concentration, execution, G/crash/recovery and failure attribution.
+Under fixed 002 signals, G, exits and accounting, compare baseline, winner-weight drift, weak-position recycling and their 2×2 interaction. Quantify interaction on matched measures, using log wealth for compounding. Add fast/slow routing and net-of-cost switching only when the measured decision difference warrants it. Reuse 003 mechanism ideas and negative cases as research references. Construct and test an independently justified 002 design, such as a common held/new opportunity pool driven by G budget and I×M net of turnover and liquidity cost. Check prior research for equivalence first. Use bounded ablations when changing multiple decision layers.
 
-Do not refit Jobs1-5 after seeing 2026. Poor OOS results produce future hypotheses and require a new user-authorized research cycle with a newly protected holdout. Never retroactively repair the tested model using 2026.
+### J5.2 - Architecture conclusion
+
+Report the control, 003-inspired contrasts and a materially different 002 design or its evidenced rejection. Separate mechanism contribution from risk and execution optimism. Compare annual wins, compound wealth, G defense, concentration, robustness, actual tickets and fill/capacity sensitivity. Recommend retaining, extending or replacing the architecture at research level. Historical acceptance is evaluated from the first formal comparison but is separate from completion of the architecture research. Material defense trade-offs and adoption remain user decisions.
+
+## Job 6 - 2019 Attribution, Cross-Year Repair and New Alpha
+
+Explain the 2019 benchmark deficit with full paired attribution, repair cross-year weaknesses and search new alpha under the approved architecture and common SPEC evaluation. Reuse Job5 comparisons and negative findings. Keep year labels out of executable rules and require cross-year evidence.
+
+## Job 7 - Recursive Optimization
+
+Optimize the approved integrated chain for same-chain CAGR and terminal wealth under the common SPEC contract. Work from the best defensible research center, validate nearby changes and investigate architecture where evidence warrants it. The research completion floor is 65% CAGR, with robustness and review of remaining lawful paths. Historical acceptance and Final/Freeze retain their separate gates.
+
+## Job 8 - BSL Integration and Shadow/Paper Validation
+
+Connect the approved Job7 result to BSL data, signals, monitoring and shadow/paper validation. Preserve strategy and benchmark evaluation conventions. Live or broker order authority requires a separate user decision.
+
+## Job 9 - Sealed 2026 OOS
+
+Use separate explicit user opening authority for the approved interval and perform the locked OOS comparison of BSL and eligible architecture candidates once. Report the primary fresh-cash pair separately from the carried account. Apply the SPEC OOS and historical gates separately. Architecture exploration ends before this holdout. Do not refit on exposed results.
 
 ## Search And Job Gate Standard
 
@@ -177,25 +195,56 @@ This block owns prospective Job rules. Historical evidence remains under its ori
       "cross_job_transition_requires_user": true
     },
     "JOB5": {
-      "objective": "RECURSIVE_SAME_CHAIN_OPTIMIZATION",
+      "objective": "GIM_ARCHITECTURE_RESEARCH",
       "pooling_allowed": true,
-      "completion_cagr_floor": 0.5,
-      "local_first": true,
+      "completion_cagr_floor": null,
+      "search_authority": "LAWFUL_RELEVANT_ACTIVE_JOB",
+      "architecture_change_allowed": true,
+      "completion_requires_coverage_and_jev": true,
+      "cross_job_transition_requires_user": true,
+      "requires_architecture_comparison": true
+    },
+    "JOB6": {
+      "objective": "ATTRIBUTION_REPAIR_AND_ALPHA",
+      "pooling_allowed": true,
+      "completion_cagr_floor": null,
       "search_authority": "LAWFUL_RELEVANT_ACTIVE_JOB",
       "architecture_change_allowed": true,
       "completion_requires_coverage_and_jev": true,
       "cross_job_transition_requires_user": true
     },
-    "JOB6": {
-      "objective": "SEALED_OOS_CHECK",
+    "JOB7": {
+      "objective": "RECURSIVE_SAME_CHAIN_OPTIMIZATION",
+      "pooling_allowed": true,
+      "completion_cagr_floor": 0.65,
+      "search_authority": "LAWFUL_RELEVANT_ACTIVE_JOB",
+      "architecture_change_allowed": true,
+      "completion_requires_coverage_and_jev": true,
+      "cross_job_transition_requires_user": true,
+      "local_first": true,
+      "completion_requires_aggregate_benchmark": true
+    },
+    "JOB8": {
+      "objective": "BSL_SHADOW_PAPER_INTEGRATION",
       "pooling_allowed": true,
       "completion_cagr_floor": null,
-      "explicit_open_authority_required": true,
       "search_authority": "LAWFUL_RELEVANT_ACTIVE_JOB",
       "architecture_change_allowed": false,
       "completion_requires_coverage_and_jev": true,
-      "cross_job_transition_requires_user": true
+      "cross_job_transition_requires_user": true,
+      "separate_live_authority_required": true
+    },
+    "JOB9": {
+      "objective": "SEALED_OOS_CHECK",
+      "pooling_allowed": true,
+      "completion_cagr_floor": null,
+      "search_authority": "LAWFUL_RELEVANT_ACTIVE_JOB",
+      "architecture_change_allowed": false,
+      "completion_requires_coverage_and_jev": true,
+      "cross_job_transition_requires_user": true,
+      "explicit_open_authority_required": true
     }
-  }
+  },
+  "roadmap_version": 4
 }
 ```

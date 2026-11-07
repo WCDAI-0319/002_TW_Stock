@@ -146,8 +146,10 @@ class ContinuationTests(unittest.TestCase):
                 self.assertEqual(action,self.decide(evidence={**proof,'g_change_disposition':disposition})['action'])
         self.assertEqual('REJECT_CONFLICT',self.decide(evidence={'g_change_disposition':'G_DEFENSE_EQUIVALENT_OR_BETTER'})['action'])
 
-    def test_job4_and_job5_exhaustion_never_lowers_stage_floor(self):
-        for job,cagr in [('JOB4',.299),('JOB5',.499)]:
+    def test_job4_and_recursive_job_exhaustion_never_lowers_stage_floor(self):
+        recursive = 'JOB7' if self.authority['roadmap'].get('roadmap_version') == 4 else 'JOB5'
+        floor = self.authority['roadmap']['jobs'][recursive]['completion_cagr_floor']
+        for job,cagr in [('JOB4',.299),(recursive,floor-.001)]:
             with self.subTest(job=job):
                 authority=copy.deepcopy(self.authority);authority['job']=job
                 authority['job_rules']=authority['roadmap']['jobs'][job]
@@ -209,12 +211,15 @@ class ContinuationTests(unittest.TestCase):
                 state={**self.state,name:'c'*40}
                 self.assertEqual('REJECT_CONFLICT',self.decide(state=state)['action'])
 
-    def test_job6_explicit_open_authority_never_allows_backward_refit(self):
-        authority=copy.deepcopy(self.authority);authority['job']='JOB6'
-        authority['job_rules']=authority['roadmap']['jobs']['JOB6']
-        self.state['mainline_job']='JOB6'
+    def test_explicit_open_authority_never_allows_backward_refit(self):
+        authority=copy.deepcopy(self.authority);job=authority['spec']['2026_open_job'];authority['job']=job
+        authority['job_rules']=authority['roadmap']['jobs'][job]
+        self.state['mainline_job']=job
         self.assertEqual('USER_GATE',self.decide(authority=authority,evidence={'request_2026_outcomes':True})['action'])
-        authority['authorization'].update(job6_authorized=True,job6_open_user_authorized=True)
+        authority['authorization'].update({job.lower()+'_authorized':True,job.lower()+'_open_user_authorized':True})
+        if authority['spec'].get('2026_separate_open_authority_required'):
+            for owner in ('authorization', 'pointer'):
+                authority[owner].update(mainline_job=job, uses_2026_outcomes=True)
         self.assertEqual('START_READY',self.decide(authority=authority,evidence={'request_2026_outcomes':True})['action'])
         self.assertEqual('REJECT_CONFLICT',self.decide(authority=authority,evidence={'backward_refit':True})['action'])
 
@@ -237,8 +242,11 @@ class ContinuationTests(unittest.TestCase):
         self.assertEqual('REJECT_CONFLICT', self.terminal(next_actions=[action])['action'])
 
     def test_completion_requires_matched_aggregate_and_same_chain_evidence(self):
-        authority=copy.deepcopy(self.authority); authority['job']='JOB5'
-        authority['job_rules']=authority['roadmap']['jobs']['JOB5']
+        authority=copy.deepcopy(self.authority)
+        # Exercise the legacy contract even on a current V4 checkout.
+        authority['spec'].pop('roadmap_v4_research',None)
+        authority['job']='JOB5'
+        authority['job_rules']={'completion_cagr_floor':.5}
         self.state.update(mainline_job='JOB5',status='COMPLETE')
         proof={'job_objective_satisfied':True,'exhaustion_evidence_verified':True,
                'jev_completion_review':{'verified':True,'no_material_path':True},

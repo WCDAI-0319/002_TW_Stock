@@ -62,15 +62,15 @@ Measure recovery delay, missed upside, and false restart cost.
 
 ## Performance Targets And Finalization
 
-Final expected target is `CAGR >= 50%`. Approximately `85% CAGR` is a non-binding research opportunity/reference ceiling, not a fitting target or acceptance gate. ROADMAP owns Job-specific stage floors.
+Earlier Job evidence retains the original 50% expected Final CAGR target and its original evaluation contracts. The 85% CAGR reference remains non-binding. ROADMAP owns Job-specific research floors.
 
-A Final/Freeze-eligible model must beat matched `0050 Total Return` on overall same-chain CAGR and overall Final Return / Terminal Wealth. Every evaluated calendar year should also not underperform 0050. Aggregate advantage with any annual deficit is Candidate-only: continue lawful research in the active Job and do not Final/Freeze.
+A Final/Freeze-eligible model must beat matched `0050 Total Return` on overall same-chain CAGR and overall Final Return / Terminal Wealth. Earlier Job evidence retains the annual non-underperformance rule. From Job5 apply the strict annual and terminal-multiple rules below. Aggregate advantage with any annual deficit is Candidate-only. Continue lawful research in the active Job and keep Final/Freeze reserved.
 
 If serious lawful repair/search paths are exhausted while annual deficits remain, return `USER_DECISION_REQUIRED`. Report exact losing years/deficits, aggregate advantage, attempted paths, remaining trade-offs and Jev review. Only the user may accept the unresolved annual trade-off. Year identity, hindsight labels and year-specific executable branches remain prohibited.
 
 ## Holdings And Concentration
 
-From Job4 onward, simultaneous active holdings have a hard ceiling of `<=15`; no minimum holding count is imposed. Daily action count has no fixed hard cap. Historical Action10 results remain immutable incumbent evidence, not a prospective governance constraint.
+The historical Job4 and Job4.5 active holdings ceiling is 15. From Job5 onward, holdings have no fixed count ceiling or floor. Report effective holdings and concentration with actual executed risk. Historical Action10 and legacy 5, 10 and 25 bps results retain their original evidence identities.
 
 Finalization/conclusion robustness must report Top1/Top3 P&L contribution, largest-contributor removal, strongest-year dependence, effective holdings, persistent capital dependence on few identities, and cross-year identity/jackpot dependence. Extreme few-stock jackpot or one-year dependence is Candidate-only. Exhausted repair with a material unresolved trade-off requires `USER_DECISION_REQUIRED`; no fixed minimum breadth substitutes for these diagnostics.
 
@@ -90,7 +90,18 @@ The sealed forward check period is:
 
 `2026-01-01` through `2026-09-01`
 
-Throughout Jobs 0-5, 2026 must not be used for fitting, validation, strategy selection, candidate ranking, outcome-informed rule design, or tuning. Technical checks that do not expose strategy outcome are allowed. Job6 alone normally opens the user-approved 2026 interval once, with explicit transition/user authority; backward refitting is prohibited.
+Jobs 0 through 8 keep 2026 outcomes sealed. Before any unseal, Job5 fixes the paired strategy and 0050 evaluation interval, initial cash, calendar, execution policy and costs. Use a fresh cash account for the primary paired comparison and report the carried account separately. Job9 alone may run the approved OOS interval once after a separate explicit user opening decision. The strategy must strictly beat the paired 0050 result. Report the cutoff, returns and excess independently of historical acceptance. Backward refitting after exposure is prohibited.
+
+## Roadmap V4 Comparison and Execution
+
+From Job5 onward, use one 2017–2025 continuous account with NT$1,000,000 starting capital, matched 0050 Total Return, the same timestamps and comparable execution and accounting. Charge 35 bps of executed notional on each side as the total modeled friction. Separate capacity and price impact. Yearly resets are diagnostics only.
+
+Report terminal multiple, CAGR, every annual difference and strict win count. Rank comparable candidates first by strict annual wins, then by same-chain terminal wealth and CAGR. Historical acceptance requires at least 70 times initial capital, strict wins in all nine years, and aggregate CAGR and terminal wealth above the matched benchmark. A candidate below those targets remains research evidence. Historical acceptance, Job research completion, Final or Freeze eligibility, and Job9 OOS are separate decisions. The existing robustness, G, PIT and user gates apply.
+
+Plan orders once before the session. Reserve confirmed buying power at the planned price and fee. Same-session unfilled sale proceeds cannot fund purchases. Model T+2 using the trading calendar and disclose uncertainty about broker-specific timing. Retain a settled-cash sensitivity. Use integer shares, separate round and odd lots, and compare the OHLC and OLHC fill assumptions and volume sensitivity. Keep unfilled and partial orders. Simulated fills do not certify queue priority, capacity or real execution.
+
+Start with a 15-ticket daily research target for total submitted buys and sells. Count ETF, round and odd lots and submitted unfilled tickets. Compute required G exits before allocating discretionary tickets. Required exits keep priority even beyond the starting target. Report required, submitted and filled tickets, residual exposure, and market-unfillable orders separately. A fillable required G ticket lost under the target triggers paired research of the starting target, the smallest supported higher limit, nearby supported limits and, when needed, a G-first unlimited diagnostic. Preserve matched G, costs, fill and cash assumptions. Among feasible alternatives rank by the historical comparison rule. Market unfillability alone does not justify more tickets.
+
 
 ## Benchmark Contract
 
@@ -151,9 +162,12 @@ This block is owned by SPEC and is consumed by composed-authority tooling; it is
     "JOB3",
     "JOB4",
     "JOB4_5",
-    "JOB5"
+    "JOB5",
+    "JOB6",
+    "JOB7",
+    "JOB8"
   ],
-  "2026_open_job": "JOB6",
+  "2026_open_job": "JOB9",
   "backward_refit_allowed": false,
   "final_requires_aggregate_benchmark_advantage": true,
   "annual_deficit_disposition": "CANDIDATE_CONTINUE_OR_USER_IF_EXHAUSTED",
@@ -182,6 +196,31 @@ This block is owned by SPEC and is consumed by composed-authority tooling; it is
     "cross_year_jackpot"
   ],
   "reserved_authority": "USER",
-  "leverage_allowed": false
+  "leverage_allowed": false,
+  "holdings_limit_jobs": [
+    "JOB4",
+    "JOB4_5"
+  ],
+  "2026_separate_open_authority_required": true,
+  "roadmap_v4_research": {
+    "jobs": [
+      "JOB5",
+      "JOB6",
+      "JOB7",
+      "JOB8",
+      "JOB9"
+    ],
+    "initial_cash_twd": 1000000,
+    "friction_bps_per_side": 35,
+    "daily_ticket_target": 15,
+    "settlement_sessions": 2,
+    "historical_min_terminal_multiple": 70,
+    "historical_required_strict_wins": 9,
+    "rank_order": [
+      "STRICT_ANNUAL_WINS",
+      "SAME_CHAIN_TERMINAL_WEALTH",
+      "SAME_CHAIN_CAGR"
+    ]
+  }
 }
 ```
