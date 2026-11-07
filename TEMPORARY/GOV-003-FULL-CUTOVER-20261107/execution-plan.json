@@ -4498,6 +4498,83 @@
           "writer_ownership_certified": false
         },
         "escalation_reason": "CONTINUING_WRITER_CONFIGURED_PROFILE"
+      },
+      "ENTRY_POLICY": {
+        "state": "DONE",
+        "outputs": {
+          "owner_mapping": {
+            "dispatch": "Main-only INPUT/STATE plus TASK after exact legacy retirement",
+            "mapping": "Pinned 003 governance behavior with 002 same-job/2026/PIT/research ownership retained",
+            "legacy": "Original bound cutover exact base and historical readback only",
+            "policy_audit": "PASS",
+            "legacy_machine_projection": "PASS"
+          }
+        },
+        "output_fingerprint": "bd4c8885fab278622d43ee375b64f3cfbc6e480a93fb971d1131456a0925549e",
+        "consumed_inputs": {
+          "OWNER_AND_CI": "f4d05341c3e24aeda339c0af87059f4125c121348edf32e23e4f40d4d9b613b9"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "AGENTS.md",
+          "README.md",
+          "CENTRAL/DISPATCH_CONTRACT.md",
+          "CENTRAL/WORKSPACE_POLICY.md",
+          "DATA/PROJECT_DATA_TRUST_POLICY.md",
+          "SKILLS/execution-planner/SKILL.md",
+          "tools/README.md"
+        ],
+        "skill": null,
+        "plan_version": 2,
+        "material_effects": {
+          "AGENTS.md": "1f7adae23cb532e4190eb78b0889c8f6a8e42a4f704ce35a7c09cc5b04eb6486",
+          "README.md": "ac7d19b6ac66117d1dacb9e98de097c41ea0a5d1c72ee555a72015fab0e2f245",
+          "CENTRAL/DISPATCH_CONTRACT.md": "5f8d279eac53cc4eb59080f63942d6ee36f34dc936485675bbea809abc4d7871",
+          "CENTRAL/WORKSPACE_POLICY.md": "5112918ebaafdad465b96fcceb0af860e3c895f328fe4a99d939266328246588",
+          "DATA/PROJECT_DATA_TRUST_POLICY.md": "cb42de758ec753bd371340f1be32b25664bce7b95198d048efd6381dc5682d18",
+          "SKILLS/execution-planner/SKILL.md": "1629b1d914426febd9b3b38d05630a81b12f2ebabbab3ba3b50352b9e12f7d9f",
+          "tools/README.md": "b9421962a6f6c9845e03331b48f4efabed836058571d978be644fffc28f937fa"
+        },
+        "material_text_identities": {
+          "AGENTS.md": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "f417f2bf74fdfb428f1714f8f1754d8eb7946e28b09c1551a5fc1231d1d39a42"
+          },
+          "README.md": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "94710d6475e3fdc0fe585a59e3a76800685640c8f641b8a5c2cc739d9316b720"
+          },
+          "CENTRAL/DISPATCH_CONTRACT.md": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "037663dfec9aa248158dab1d9832b359cfe7271e60688535c04643d7ff50c017"
+          },
+          "CENTRAL/WORKSPACE_POLICY.md": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "66bd557571474c96453fc8915547503ca5aaad6eacc813e1bc94fae85f3b4782"
+          },
+          "DATA/PROJECT_DATA_TRUST_POLICY.md": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "7473f35e928216440975303f6ec43195d287d07cdb338cc9af2c23a1e246faab"
+          },
+          "SKILLS/execution-planner/SKILL.md": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "4f46541444c7988adbb55d469f7e12bed148e52a7fedcddf0345be07a183458d"
+          },
+          "tools/README.md": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "943cb529178e60aa9aee697472e9246e397269be9dc1c2b67c63fa4d6af15fa0"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a1b5d3-f1d0-7ca3-b783-211ef8016b86",
+          "turn_id": "01a1b5eb-7c79-7dc2-bec0-f02f6c27b6e2",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\11\\07\\rollout-2026-11-07T19-45-28-01a1b5d3-f1d0-7ca3-b783-211ef8016b86.jsonl",
+          "writer_ownership_certified": false
+        },
+        "escalation_reason": "CONTINUING_WRITER_CONFIGURED_PROFILE"
       }
     },
     "executions": [
@@ -4536,6 +4613,14 @@
           "NATIVE_CORE:file:CENTRAL/SKILL_ROUTING_POLICY.json": "8ce4f8aeab18a6d176404793ac16ba60bd4fd71c9594e2c6762e2a33a52bc27d",
           "NATIVE_CORE:file:CENTRAL/CODEX_INPUT.md": "a99732ef9cbec0bd4d1133f7aadf9ac0890f49d689c4921344b5af09cf6fb7c1",
           "NATIVE_CORE:file:CENTRAL/CODEX_JOB_STATE.md": "fc444a157134268a92e41c433075b554645e4d0b72d3553ff1884f6e7b630ead"
+        }
+      },
+      {
+        "unit_id": "ENTRY_POLICY",
+        "plan_version": 2,
+        "output_fingerprint": "bd4c8885fab278622d43ee375b64f3cfbc6e480a93fb971d1131456a0925549e",
+        "consumed_inputs": {
+          "OWNER_AND_CI": "f4d05341c3e24aeda339c0af87059f4125c121348edf32e23e4f40d4d9b613b9"
         }
       }
     ],
