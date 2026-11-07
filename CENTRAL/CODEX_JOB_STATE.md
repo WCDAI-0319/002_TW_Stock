@@ -1,7 +1,6 @@
 status: RUNNING
-executor_status: ACTIVE
-executor_note: executor resumed and continues in the current control flow
-executor_checkpoint: 0032025b5e511073c1b74c1c039797368af56f42
+executor_status: PENDING
+executor_note: CUTOVER_TERMINAL_REVIEW_ADMISSION_REQUIRED: focused independent review differs from sealed native unit result. Real 34-source recheck PASS after scoped stale-smoke-CI fix, but v3 had no terminal read-only review unit, 20 paths outside LEGACY_GATES, and no configured existing Jev adviser. Need Coordinator to provide a verifier-admissible exact source-bound review without altering original accepted evidence. Grant consumed once; preserve source-only main checkpoint 4284aab3 and plan v4.
 task_id: GOV-003-FULL-CUTOVER-20261107
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
