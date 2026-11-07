@@ -2089,8 +2089,8 @@
             "terminal_report_dependency_snapshot": {
               "path": "RESULTS/GOV-RESEARCH-EVIDENCE-SCOPE-20261107.md",
               "hash_mode": "UTF8_LF",
-              "sha256": "39858bd8db3120199894b1fd1b389d4c231fc0d1210df5c292efaeed62ae05ea",
-              "text": "# Research evidence use and scoped blocking\n\nTask GOV-RESEARCH-EVIDENCE-SCOPE-20261107 implements the bounded governance clarification from PR #1, source `6c6b749a0c06dd9730db220d759e5f230d489b9b`.\n\nThe data trust policy owns exploratory, formal, and paper or LIVE evidence use. An independent, lawful, reproducible proxy may support an authorized exploratory Candidate. The original source restrictions still govern a prohibited source under any label. Record source gaps at the affected consumer, time and materiality. Independent work may continue inside the same authority. Unknown inputs stay NA or UNKNOWN.\n\nThe four document edits keep the machine workflow projection, existing formal PIT and G decisions, Job2 Freeze, Job4.5 science and 2026 seal intact. README points to the DATA owner, WORKSPACE_POLICY owns continuation, and the Planner describes the affected-unit procedure. AGENTS already directs recovery through README and WORKSPACE_POLICY.\n\n| Area | Disposition |\n| --- | --- |\n| A ownership | Simplified under the DATA policy, with role-specific pointers. |\n| B dispatch | Kept the native READY, lock, CAS, CI and ACK procedure. |\n| C runtime and Agent | Kept native identity verification and the original Writer. |\n| D PIT | Clarified proxy provenance, blocked same-source relabeling and retained formal gates. |\n| E Candidate and Module | Kept evidence lineage and formal adoption gates. |\n| F validation | Kept selected checks and terminal verification. |\n| G knowledge and rollback | Kept Registry ownership and exact Git rollback. Unrelated cleanup deferred. |\n| H autonomy | Clarified dependent blockers and independent authorized continuation. |\n\nThe machine manifest records the exact file identities, focused case decisions, actual test receipts, original Task/Input/Base/Lock, and final ledger. The external exact-main CI, matching ACK and retirement records govern formal closure. No real research run, source certification, or live execution was performed.\n"
+              "sha256": "ea117f110e9e32a0cb34140d6dbd5e0c06411f752fc6ada735343e4c6bffed91",
+              "text": "# Research evidence use and scoped blocking\n\nTask: GOV-RESEARCH-EVIDENCE-SCOPE-20261107\nStatus: COMPLETE\nterminal_status_sync_token: EVID1107\njev_checkpoint_manifest: RESULTS/GOV-RESEARCH-EVIDENCE-SCOPE-20261107.json\n\nTask GOV-RESEARCH-EVIDENCE-SCOPE-20261107 implements the bounded governance clarification from PR #1, source `6c6b749a0c06dd9730db220d759e5f230d489b9b`.\n\nThe data trust policy owns exploratory, formal, and paper or LIVE evidence use. An independent, lawful, reproducible proxy may support an authorized exploratory Candidate. The original source restrictions still govern a prohibited source under any label. Record source gaps at the affected consumer, time and materiality. Independent work may continue inside the same authority. Unknown inputs stay NA or UNKNOWN.\n\nThe four document edits keep the machine workflow projection, existing formal PIT and G decisions, Job2 Freeze, Job4.5 science and 2026 seal intact. README points to the DATA owner, WORKSPACE_POLICY owns continuation, and the Planner describes the affected-unit procedure. AGENTS already directs recovery through README and WORKSPACE_POLICY.\n\n| Area | Disposition |\n| --- | --- |\n| A ownership | Simplified under the DATA policy, with role-specific pointers. |\n| B dispatch | Kept the native READY, lock, CAS, CI and ACK procedure. |\n| C runtime and Agent | Kept native identity verification and the original Writer. |\n| D PIT | Clarified proxy provenance, blocked same-source relabeling and retained formal gates. |\n| E Candidate and Module | Kept evidence lineage and formal adoption gates. |\n| F validation | Kept selected checks and terminal verification. |\n| G knowledge and rollback | Kept Registry ownership and exact Git rollback. Unrelated cleanup deferred. |\n| H autonomy | Clarified dependent blockers and independent authorized continuation. |\n\nThe machine manifest records the exact file identities, focused case decisions, actual test receipts, original Task/Input/Base/Lock, and final ledger. The external exact-main CI, matching ACK and retirement records govern formal closure. No real research run, source certification, or live execution was performed.\n"
             },
             "projection_block_identical": true,
             "pr_source_head": "6c6b749a0c06dd9730db220d759e5f230d489b9b",
@@ -2109,10 +2109,15 @@
               "path": "DATA/PROJECT_DATA_TRUST_POLICY.md",
               "before": "383498df9b9e422c0c9d305cc02c0316bc2ded8c",
               "after": "010a67247500a58c2eaf7bd732c65c6f6b969763"
+            },
+            "report_format_repair": {
+              "before_sha256": "39858bd8db3120199894b1fd1b389d4c231fc0d1210df5c292efaeed62ae05ea",
+              "after_sha256": "ea117f110e9e32a0cb34140d6dbd5e0c06411f752fc6ada735343e4c6bffed91",
+              "reason": "NOT_TERMINAL:evidence_invalid; required literal terminal headers"
             }
           }
         },
-        "output_fingerprint": "8b2c52cda16a462b0aa82a4c1a7efc0577511e382b74f98b001ebb4617c024cf",
+        "output_fingerprint": "9b8be11608b052ebea7b28188d388c5a538371a4a8c1413577513beb1b0bffc6",
         "consumed_inputs": {
           "prior": "467d957547839f5af3504b3e43913dab41c9b0f3cd49fb4c94b59c121aaa7373"
         },
@@ -2124,7 +2129,7 @@
           "README.md"
         ],
         "skill": null,
-        "plan_version": 3,
+        "plan_version": 5,
         "material_effects": {
           "DATA/PROJECT_DATA_TRUST_POLICY.md": "7ab6eae2f86944b8a70addc18cef629e9817d504b2b06beede52bf300c1d6812",
           "CENTRAL/WORKSPACE_POLICY.md": "6f46edb8e4ae09788284912e4e58f6650ec1f36e73b916de2cf2de873893c78e",
@@ -2160,7 +2165,7 @@
         }
       },
       "REVIEW": {
-        "state": "DONE",
+        "state": "INVALIDATED",
         "outputs": {
           "evidence": {
             "status": "PASS",
@@ -2221,7 +2226,7 @@
         }
       },
       "TERMINAL": {
-        "state": "DONE",
+        "state": "WAIT_INPUT",
         "outputs": {
           "evidence": {
             "task_id": "GOV-RESEARCH-EVIDENCE-SCOPE-20261107",
@@ -2366,6 +2371,14 @@
         "output_fingerprint": "8e424cb17d51395ac0a93adbfd62106e3e8e1d92f4a9adee019ffda0dd31e5f8",
         "consumed_inputs": {
           "prior": "0910d62506d0e590362c8ba6224794ffcc40a1956b733ded4cf00e50f88ce2f9"
+        }
+      },
+      {
+        "unit_id": "IMPLEMENT",
+        "plan_version": 5,
+        "output_fingerprint": "9b8be11608b052ebea7b28188d388c5a538371a4a8c1413577513beb1b0bffc6",
+        "consumed_inputs": {
+          "prior": "467d957547839f5af3504b3e43913dab41c9b0f3cd49fb4c94b59c121aaa7373"
         }
       }
     ],
