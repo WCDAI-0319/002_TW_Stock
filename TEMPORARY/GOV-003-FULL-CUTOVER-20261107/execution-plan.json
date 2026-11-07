@@ -85,8 +85,26 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 1,
-  "amendments": [],
+  "version": 2,
+  "amendments": [
+    {
+      "version": 2,
+      "parent_plan_sha256": "2bab3d059c3fdbe2d34e810a416ce6ff0e5657c224ba17274ecbe7caf67e4b66",
+      "kind": "ROUTING_FACTS",
+      "reason": "Native spawn responses for /root/source_map and /root/legacy_gates matched direct-parent native journal headers, checkout and requested runtime.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "ENTRY_POLICY",
+        "LEGACY_GATES",
+        "NATIVE_CORE",
+        "OWNER_AND_CI",
+        "SOURCE_MAP",
+        "TERMINAL"
+      ],
+      "subject_unit_id": null
+    }
+  ],
   "units": [
     {
       "unit_id": "SOURCE_MAP",
@@ -206,9 +224,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "d3e7847bc8d1aabf62f5c6b1fe0b4fd456f9a280b482d1bc597a23a5b3a52b91"
+            "sha256": "c63660bea3c54039a8f91a1f037b2293ef96dcdee5ecf4d38130668ebb0a6e50"
           },
-          "input_fingerprint": "d3e7847bc8d1aabf62f5c6b1fe0b4fd456f9a280b482d1bc597a23a5b3a52b91",
+          "input_fingerprint": "c63660bea3c54039a8f91a1f037b2293ef96dcdee5ecf4d38130668ebb0a6e50",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -246,7 +264,8 @@
         "shared_state": [],
         "lineage": "GOV-003-FULL-CUTOVER-20261107",
         "domain": "pinned_003_dispatch_source",
-        "routing_mode": "CHILD"
+        "routing_mode": "CHILD",
+        "activated_thread_id": "01a1b5dc-c8ac-7a92-9b22-83d907363ee7"
       }
     },
     {
@@ -398,9 +417,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "6a7b3a4b99149449d9553861badd700d616a605afb2fc2ffe642709816e9e17a"
+            "sha256": "db419b4473f3e56d3ce4c75bd407f899650b98b83ff2accc63503331e85ff264"
           },
-          "input_fingerprint": "6a7b3a4b99149449d9553861badd700d616a605afb2fc2ffe642709816e9e17a",
+          "input_fingerprint": "db419b4473f3e56d3ce4c75bd407f899650b98b83ff2accc63503331e85ff264",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -465,7 +484,8 @@
         "shared_state": [],
         "lineage": "GOV-003-FULL-CUTOVER-20261107",
         "domain": "002_protected_legacy_closure",
-        "routing_mode": "CHILD"
+        "routing_mode": "CHILD",
+        "activated_thread_id": "01a1b5dc-ea4d-72e2-9665-288340aa7873"
       }
     },
     {
@@ -680,9 +700,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "e3b5eb0c8abb2219e207fc740701c649791cb9e2671c41b500f1eae7abfaeea1"
+            "sha256": "3610c2513135fd97aa6ca447d7d00fdddfe6974dbb5ae12857215759efbca3e1"
           },
-          "input_fingerprint": "e3b5eb0c8abb2219e207fc740701c649791cb9e2671c41b500f1eae7abfaeea1",
+          "input_fingerprint": "3610c2513135fd97aa6ca447d7d00fdddfe6974dbb5ae12857215759efbca3e1",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -1020,9 +1040,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "100884329b6e4fab76dbc4885bb723d998803a68d20c2086bac7762d6a4b2df9"
+            "sha256": "26637b29a5ad3c19fa9278dc43681e3fdd3214342507fda88d74fe927d71847c"
           },
-          "input_fingerprint": "100884329b6e4fab76dbc4885bb723d998803a68d20c2086bac7762d6a4b2df9",
+          "input_fingerprint": "26637b29a5ad3c19fa9278dc43681e3fdd3214342507fda88d74fe927d71847c",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -1290,9 +1310,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "14a8ff9cce73fb79f29d76020058ab786f01257b4209f0b0fdc17c89c62a4ce1"
+            "sha256": "7cf63b8105a45cb4b66cd0bc7f63cc100a215b0f2585f8c1790a2c042821bf0f"
           },
-          "input_fingerprint": "14a8ff9cce73fb79f29d76020058ab786f01257b4209f0b0fdc17c89c62a4ce1",
+          "input_fingerprint": "7cf63b8105a45cb4b66cd0bc7f63cc100a215b0f2585f8c1790a2c042821bf0f",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -1835,9 +1855,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "1fbb5f1b948235a65ebfb9528a51e75afedad00d932d07c6f88069c17f9ca271"
+            "sha256": "bb7676d768b4213f31818c5a98044cb6f2b5aacf2a45f7c6708aa89cb40cfd4c"
           },
-          "input_fingerprint": "1fbb5f1b948235a65ebfb9528a51e75afedad00d932d07c6f88069c17f9ca271",
+          "input_fingerprint": "bb7676d768b4213f31818c5a98044cb6f2b5aacf2a45f7c6708aa89cb40cfd4c",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -2056,9 +2076,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "d3e7847bc8d1aabf62f5c6b1fe0b4fd456f9a280b482d1bc597a23a5b3a52b91"
+            "sha256": "c63660bea3c54039a8f91a1f037b2293ef96dcdee5ecf4d38130668ebb0a6e50"
           },
-          "input_fingerprint": "d3e7847bc8d1aabf62f5c6b1fe0b4fd456f9a280b482d1bc597a23a5b3a52b91",
+          "input_fingerprint": "c63660bea3c54039a8f91a1f037b2293ef96dcdee5ecf4d38130668ebb0a6e50",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -2096,7 +2116,8 @@
         "shared_state": [],
         "lineage": "GOV-003-FULL-CUTOVER-20261107",
         "domain": "pinned_003_dispatch_source",
-        "routing_mode": "CHILD"
+        "routing_mode": "CHILD",
+        "activated_thread_id": "01a1b5dc-c8ac-7a92-9b22-83d907363ee7"
       }
     },
     "LEGACY_GATES": {
@@ -2248,9 +2269,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "6a7b3a4b99149449d9553861badd700d616a605afb2fc2ffe642709816e9e17a"
+            "sha256": "db419b4473f3e56d3ce4c75bd407f899650b98b83ff2accc63503331e85ff264"
           },
-          "input_fingerprint": "6a7b3a4b99149449d9553861badd700d616a605afb2fc2ffe642709816e9e17a",
+          "input_fingerprint": "db419b4473f3e56d3ce4c75bd407f899650b98b83ff2accc63503331e85ff264",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -2315,7 +2336,8 @@
         "shared_state": [],
         "lineage": "GOV-003-FULL-CUTOVER-20261107",
         "domain": "002_protected_legacy_closure",
-        "routing_mode": "CHILD"
+        "routing_mode": "CHILD",
+        "activated_thread_id": "01a1b5dc-ea4d-72e2-9665-288340aa7873"
       }
     },
     "NATIVE_CORE": {
@@ -2530,9 +2552,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "e3b5eb0c8abb2219e207fc740701c649791cb9e2671c41b500f1eae7abfaeea1"
+            "sha256": "3610c2513135fd97aa6ca447d7d00fdddfe6974dbb5ae12857215759efbca3e1"
           },
-          "input_fingerprint": "e3b5eb0c8abb2219e207fc740701c649791cb9e2671c41b500f1eae7abfaeea1",
+          "input_fingerprint": "3610c2513135fd97aa6ca447d7d00fdddfe6974dbb5ae12857215759efbca3e1",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -2870,9 +2892,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "100884329b6e4fab76dbc4885bb723d998803a68d20c2086bac7762d6a4b2df9"
+            "sha256": "26637b29a5ad3c19fa9278dc43681e3fdd3214342507fda88d74fe927d71847c"
           },
-          "input_fingerprint": "100884329b6e4fab76dbc4885bb723d998803a68d20c2086bac7762d6a4b2df9",
+          "input_fingerprint": "26637b29a5ad3c19fa9278dc43681e3fdd3214342507fda88d74fe927d71847c",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -3140,9 +3162,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "14a8ff9cce73fb79f29d76020058ab786f01257b4209f0b0fdc17c89c62a4ce1"
+            "sha256": "7cf63b8105a45cb4b66cd0bc7f63cc100a215b0f2585f8c1790a2c042821bf0f"
           },
-          "input_fingerprint": "14a8ff9cce73fb79f29d76020058ab786f01257b4209f0b0fdc17c89c62a4ce1",
+          "input_fingerprint": "7cf63b8105a45cb4b66cd0bc7f63cc100a215b0f2585f8c1790a2c042821bf0f",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -3685,9 +3707,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "1fbb5f1b948235a65ebfb9528a51e75afedad00d932d07c6f88069c17f9ca271"
+            "sha256": "bb7676d768b4213f31818c5a98044cb6f2b5aacf2a45f7c6708aa89cb40cfd4c"
           },
-          "input_fingerprint": "1fbb5f1b948235a65ebfb9528a51e75afedad00d932d07c6f88069c17f9ca271",
+          "input_fingerprint": "bb7676d768b4213f31818c5a98044cb6f2b5aacf2a45f7c6708aa89cb40cfd4c",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -4147,7 +4169,8 @@
       "handles": [],
       "shared_state": [],
       "new_agent_reason": "independent_domain",
-      "baton_pointer": "TEMPORARY/GOV-003-FULL-CUTOVER-20261107/execution-plan.json#SOURCE_MAP"
+      "baton_pointer": "TEMPORARY/GOV-003-FULL-CUTOVER-20261107/execution-plan.json#SOURCE_MAP",
+      "activated_thread_id": "01a1b5dc-c8ac-7a92-9b22-83d907363ee7"
     },
     "LEGACY_GATES": {
       "mode": "CHILD",
@@ -4156,7 +4179,8 @@
       "handles": [],
       "shared_state": [],
       "new_agent_reason": "independent_domain",
-      "baton_pointer": "TEMPORARY/GOV-003-FULL-CUTOVER-20261107/execution-plan.json#LEGACY_GATES"
+      "baton_pointer": "TEMPORARY/GOV-003-FULL-CUTOVER-20261107/execution-plan.json#LEGACY_GATES",
+      "activated_thread_id": "01a1b5dc-ea4d-72e2-9665-288340aa7873"
     },
     "NATIVE_CORE": {
       "mode": "COORDINATOR",
@@ -4216,5 +4240,5 @@
       "TERMINAL"
     ]
   ],
-  "plan_sha256": "2bab3d059c3fdbe2d34e810a416ce6ff0e5657c224ba17274ecbe7caf67e4b66"
+  "plan_sha256": "54a1c2ddf9aced9028df7814c4006f3c2d96f4b1e79a62ba28e5b339faabe666"
 }
