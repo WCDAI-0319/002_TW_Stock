@@ -83,7 +83,7 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 4,
+  "version": 5,
   "amendments": [
     {
       "version": 2,
@@ -119,6 +119,18 @@
       "invalidated_checks": [],
       "added": [],
       "subject_unit_id": "IMPLEMENT"
+    },
+    {
+      "version": 5,
+      "parent_plan_sha256": "89bf1fbe6d77c0ee192ac29f84b68bb734fb152faec1694326611fc09475ecbb",
+      "kind": "CHECKER_OR_POLICY_INVALIDATION",
+      "reason": "Exact updated prospective continuation regression source after the review repair",
+      "invalidated": [],
+      "invalidated_checks": [
+        "SKILLS/rule_audit/SKILL.md:governance_full_regressions"
+      ],
+      "added": [],
+      "subject_unit_id": null
     }
   ],
   "units": [
@@ -1981,7 +1993,7 @@
         "tests.test_job2_autonomy_contract",
         "tests.test_governance_simplification"
       ],
-      "fingerprint": "629c7cef6632e319e705ed8914ffdaed2645e425b7be45db5a62ec71c89e6d78",
+      "fingerprint": "7d5a8d069706371f57c4e0ee660dee0cabea60bfde1066975962f53348c3194d",
       "unknown_inputs_fresh_required": false
     }
   ],
@@ -2084,11 +2096,11 @@
               "CENTRAL/ROADMAP.md": "87c8deee76f5f1308227948193254cf3322f8f8f",
               "CENTRAL/WORKSPACE_POLICY.md": "b14a9c24380bf4df233a94f86b2e561aabd1d45a",
               "tools/job_authority.py": "3f8dd1a69d71d3644c4a46286910d994e7ef4d65",
-              "tools/job_controller.py": "aa12076f10944764995e161c7965d4edb99c83d6",
-              "CODE/job5/execution.py": "37e6c9c6b6ce89a2209b3c30b6db6bdc2a747b1a",
-              "tests/test_roadmap_v4.py": "3d13dd4d5649bcd83ccacde76e55bbaa959ea65c",
-              "tests/test_job5_execution.py": "c51a685a6581175f61114f58ad9f41b068e3b0dc",
-              "tests/test_govauto2_continuation.py": "e982f4a46d624f4bdc652f2b7f702db44880cc55"
+              "tools/job_controller.py": "bbdcaf6775cce55c2e46c999c0da25910e019be9",
+              "CODE/job5/execution.py": "e959791a257ffcac06d34e34cfd51d27ca6a1d95",
+              "tests/test_roadmap_v4.py": "5ddca6b42ca5e6af4ff5423ba74d0b98ccbb285c",
+              "tests/test_job5_execution.py": "75fc61487a5316344d68de76c36c86788aee96be",
+              "tests/test_govauto2_continuation.py": "c096a79cc6166e15bbaf223858b9b000330e93df"
             },
             "before_git_blobs": {
               "CENTRAL/SPEC.md": "8eacc462fb41efb45e67c0a59efc6b413a8c92ef",
@@ -2104,8 +2116,8 @@
             "terminal_report_dependency_snapshot": {
               "path": "RESULTS/GOV-ROADMAP-V4-RETARGET-20261107.md",
               "hash_mode": "UTF8_LF",
-              "sha256": "44da015715c6525a774ed994deac83a072ef1efd57fa19308c454974b503ff8e",
-              "text": "# 002 Roadmap V4 migration\n\nTask: GOV-ROADMAP-V4-RETARGET-20261107\nStatus: COMPLETE\nterminal_status_sync_token: ROADMAPV41107\njev_checkpoint_manifest: RESULTS/GOV-ROADMAP-V4-RETARGET-20261107.json\n\nThis task implements the prospective Roadmap and SPEC migration from PR #2 head `07dda53b34eb86bda9231a5cd9c848ae244b3765`. The inherited Job4.5 research terminal is preserved with 42 accepted units and its original provenance limits. The next task is the separately published Job4.5 to Job5 transition under the same user authorization.\n\nThe Roadmap now assigns architecture research to Job5, 2019 attribution and new alpha to Job6, recursive optimization to Job7, BSL shadow and paper to Job8, and independently authorized 2026 OOS to Job9. The 65% recursive floor belongs to Job7. The SPEC owns the matched continuous 2017\u20132025 evaluation, the 70x and nine strict annual-win targets, and the 35 bps per side prospective research policy.\n\nThe prospective ticket planner admits required G sells before discretionary orders, splits round and odd lots, preserves explicit unfilled observations and reserves purchases against confirmed buying power. A fillable required ticket beyond the target produces bounded study limits. An unfilled required ticket alone does not. The comparison reports research completion separately from historical acceptance. Simulation, including the future Job5 matched account, still requires valid source and actual market/fill evidence for each observed research outcome.\n\nThe machine manifest records affected tests, exact source bytes, active authority and task evidence. Final exact-main CI, matching ACK and retired transport are separate durable records. This migration has no scientific replay or candidate adoption.\n"
+              "sha256": "97d651fddc2ecab28afe742c07a7bdfd5a360c1c90a65e9b185bfbc6658aefaf",
+              "text": "# 002 Roadmap V4 migration\n\nTask: GOV-ROADMAP-V4-RETARGET-20261107\nStatus: COMPLETE\nterminal_status_sync_token: ROADMAPV41107\njev_checkpoint_manifest: RESULTS/GOV-ROADMAP-V4-RETARGET-20261107.json\n\nThis task implements the prospective Roadmap and SPEC migration from PR #2 head `07dda53b34eb86bda9231a5cd9c848ae244b3765`. The inherited Job4.5 research terminal is preserved with 42 accepted units and its original provenance limits. The next task is the separately published Job4.5 to Job5 transition under the same user authorization.\n\nThe Roadmap now assigns architecture research to Job5, 2019 attribution and new alpha to Job6, recursive optimization to Job7, BSL shadow and paper to Job8, and independently authorized 2026 OOS to Job9. The 65% recursive floor belongs to Job7. The SPEC owns the matched continuous 2017\u20132025 evaluation, the 70x and nine strict annual-win targets, and the 35 bps per side prospective research policy.\n\nThe prospective ticket planner admits required G sells before discretionary orders, splits round and odd lots, preserves explicit unfilled observations and reserves purchases against confirmed buying power. A fillable required ticket beyond the target produces bounded study limits. An unfilled required ticket alone does not. The comparison reports research completion separately from historical acceptance. Simulation, including the future Job5 matched account, still requires valid source and actual market/fill evidence for each observed research outcome.\n\nJob9 outcome admission and completion require coherent canonical open state plus separate user authority. The OOS result requires a verified matched pair and strict outperformance. Actual opening remains subject to the reserved Job9 workflow. The current migration keeps that transport sealed. Material unresolved risk still requires a user decision. During required G retreat, discretionary buys wait and alternate ticket limits require baseline plan and fill evidence.\n\nThe machine manifest records affected tests, exact source bytes, active authority and task evidence. Final exact-main CI, matching ACK and retired transport are separate durable records. This migration has no scientific replay or candidate adoption.\n"
             },
             "focused_tests": {
               "argv": [
@@ -2113,27 +2125,45 @@
                 "-m",
                 "unittest",
                 "tests.test_roadmap_v4",
-                "tests.test_job5_execution"
+                "tests.test_job5_execution",
+                "tests.test_govauto2_continuation",
+                "tests.test_job_scoped_controller"
               ],
               "exit_code": 0,
-              "elapsed_seconds": 0.24,
-              "output_sha256": "9a6fe6d48bdf1316b9b324cf3e0d2b707f88d03039b94712187ad14908bbb62a",
+              "test_count": 66,
+              "output_sha256": "8a6c766f7503d349820db4949f4c237cfc3871804512ac8558be1003370d71a9",
               "source_hashes": {
                 "CENTRAL/SPEC.md": "f9796b20310b8b0f14b850116734027d1704b0197ddd7ff506fd5a3733bd729e",
                 "CENTRAL/ROADMAP.md": "bb68e083f8169c587e28645900e2cc9859f541aff027608a413ce6ac5fd9e18d",
                 "CENTRAL/WORKSPACE_POLICY.md": "6b0675a4701dac7524457379f9260c947d8b8761f805ede4c019b6d3c6e6cf29",
                 "tools/job_authority.py": "bea1d4ebb174dce7874645b66d8f7cd22fe207859761b03ccd871c579443eda3",
-                "tools/job_controller.py": "a428c5dae81f924cf90d145a6ca80c351f82d254ecc3655592495dd5f3fd80db",
-                "CODE/job5/execution.py": "c998594bb295fd2defb664c3832b84a8d53534bd4d9f14b1ad8806bde40ce50f",
-                "tests/test_roadmap_v4.py": "4e7eafe9d43545cd7b99ed65a23b4735fb4cee91bff4e32984c691c37a6591a0",
-                "tests/test_job5_execution.py": "bb69a8798d2b7ddc073bd9cd70e091ce26119875b7ed72c613a866bb8c387d00",
-                "tests/test_govauto2_continuation.py": "0182aac85889a6cac567015f2330ec12c2e314eac77f2dc75a2433c337068089"
+                "tools/job_controller.py": "680e3df987e27bd9021bc91aa2b6d99ba0d41e9d60b1ea8f1f9ccab4099f3bb3",
+                "CODE/job5/execution.py": "b2f8c245ed0566a7c77ee20e1f3fc02370f5fbc8b40438316038eb5bb93e0757",
+                "tests/test_roadmap_v4.py": "168b003e2901d2186774fea1ff8482e96817ff4a420168b4be4bb0d587c702c3",
+                "tests/test_job5_execution.py": "1b3e35a6b7eba42e50e1e2747e3f4f93ae3a18c335d12bcd5acacec3430d652b",
+                "tests/test_govauto2_continuation.py": "5b98d88556ea763b2d5ffb811db89027551fdb276b6dcc81626124d544cfe975"
               }
             },
-            "workflow_projection_unchanged": true
+            "workflow_projection_unchanged": true,
+            "review_repairs": {
+              "findings": [
+                "JOB9_OPENING_STATE",
+                "RESERVED_COMPLETION_TRADEOFF",
+                "G_RETREAT_BUY_RISK",
+                "CAP_STUDY_ADMISSION",
+                "JOB7_FLOOR_EQUALITY"
+              ],
+              "changed_paths": [
+                "tools/job_controller.py",
+                "CODE/job5/execution.py",
+                "tests/test_roadmap_v4.py",
+                "tests/test_job5_execution.py",
+                "tests/test_govauto2_continuation.py"
+              ]
+            }
           }
         },
-        "output_fingerprint": "e1e6983732de97b1f3cf3dd1c9429da0b779e9f01d739d20871c5dc0ed3a81a1",
+        "output_fingerprint": "430abc6166198a20bd776ff3ea766bf260153402bced77ca4ba9689d76cf52e0",
         "consumed_inputs": {
           "prior": "e7928dfdea8729756e40473a22414e49a27a176f96758da91baed097b86c8723"
         },
@@ -2150,17 +2180,17 @@
           "tests/test_govauto2_continuation.py"
         ],
         "skill": null,
-        "plan_version": 2,
+        "plan_version": 4,
         "material_effects": {
           "CENTRAL/SPEC.md": "9d1552484604680a45548ba3717b3f2f8aad4c5e1a17a14ae42a56f031d9213a",
           "CENTRAL/ROADMAP.md": "c7785798a90015d9f661bab0d079bae0eb5c4667ac2ac2ee94bf562e91e835b5",
           "CENTRAL/WORKSPACE_POLICY.md": "db41a0ad1c1b501b2756d9ebdeb5382e28ed6d0cf5f36f4d3c74efed0a256bd6",
           "tools/job_authority.py": "97b3ccf10cc15af88e781b33917c48428cc021c7b47f911930fef48b20f1944f",
-          "tools/job_controller.py": "81635d67dcbdb11df24da023bc98af76cdf9581b3a97144b05e8881790d39101",
-          "CODE/job5/execution.py": "c998594bb295fd2defb664c3832b84a8d53534bd4d9f14b1ad8806bde40ce50f",
-          "tests/test_roadmap_v4.py": "4e7eafe9d43545cd7b99ed65a23b4735fb4cee91bff4e32984c691c37a6591a0",
-          "tests/test_job5_execution.py": "bb69a8798d2b7ddc073bd9cd70e091ce26119875b7ed72c613a866bb8c387d00",
-          "tests/test_govauto2_continuation.py": "0182aac85889a6cac567015f2330ec12c2e314eac77f2dc75a2433c337068089"
+          "tools/job_controller.py": "2c1a8ccc10ee6de6e3af0646f7d83e310d5df107b95f5703ae3ae185600455fb",
+          "CODE/job5/execution.py": "b2f8c245ed0566a7c77ee20e1f3fc02370f5fbc8b40438316038eb5bb93e0757",
+          "tests/test_roadmap_v4.py": "168b003e2901d2186774fea1ff8482e96817ff4a420168b4be4bb0d587c702c3",
+          "tests/test_job5_execution.py": "1b3e35a6b7eba42e50e1e2747e3f4f93ae3a18c335d12bcd5acacec3430d652b",
+          "tests/test_govauto2_continuation.py": "5b98d88556ea763b2d5ffb811db89027551fdb276b6dcc81626124d544cfe975"
         },
         "material_text_identities": {
           "CENTRAL/SPEC.md": {
@@ -2181,23 +2211,23 @@
           },
           "tools/job_controller.py": {
             "hash_mode": "UTF8_LF",
-            "sha256": "a428c5dae81f924cf90d145a6ca80c351f82d254ecc3655592495dd5f3fd80db"
+            "sha256": "680e3df987e27bd9021bc91aa2b6d99ba0d41e9d60b1ea8f1f9ccab4099f3bb3"
           },
           "CODE/job5/execution.py": {
             "hash_mode": "UTF8_LF",
-            "sha256": "c998594bb295fd2defb664c3832b84a8d53534bd4d9f14b1ad8806bde40ce50f"
+            "sha256": "b2f8c245ed0566a7c77ee20e1f3fc02370f5fbc8b40438316038eb5bb93e0757"
           },
           "tests/test_roadmap_v4.py": {
             "hash_mode": "UTF8_LF",
-            "sha256": "4e7eafe9d43545cd7b99ed65a23b4735fb4cee91bff4e32984c691c37a6591a0"
+            "sha256": "168b003e2901d2186774fea1ff8482e96817ff4a420168b4be4bb0d587c702c3"
           },
           "tests/test_job5_execution.py": {
             "hash_mode": "UTF8_LF",
-            "sha256": "bb69a8798d2b7ddc073bd9cd70e091ce26119875b7ed72c613a866bb8c387d00"
+            "sha256": "1b3e35a6b7eba42e50e1e2747e3f4f93ae3a18c335d12bcd5acacec3430d652b"
           },
           "tests/test_govauto2_continuation.py": {
             "hash_mode": "UTF8_LF",
-            "sha256": "0182aac85889a6cac567015f2330ec12c2e314eac77f2dc75a2433c337068089"
+            "sha256": "5b98d88556ea763b2d5ffb811db89027551fdb276b6dcc81626124d544cfe975"
           }
         },
         "native_runtime": {
@@ -2211,7 +2241,7 @@
         }
       },
       "REVIEW": {
-        "state": "DONE",
+        "state": "INVALIDATED",
         "outputs": {
           "evidence": {
             "status": "LOCAL_REPAIR",
@@ -2391,6 +2421,14 @@
           "prior:file:tools/job_controller.py": "81635d67dcbdb11df24da023bc98af76cdf9581b3a97144b05e8881790d39101",
           "prior:file:tests/test_govauto2_continuation.py": "0182aac85889a6cac567015f2330ec12c2e314eac77f2dc75a2433c337068089"
         }
+      },
+      {
+        "unit_id": "IMPLEMENT",
+        "plan_version": 4,
+        "output_fingerprint": "430abc6166198a20bd776ff3ea766bf260153402bced77ca4ba9689d76cf52e0",
+        "consumed_inputs": {
+          "prior": "e7928dfdea8729756e40473a22414e49a27a176f96758da91baed097b86c8723"
+        }
       }
     ],
     "reads": {},
@@ -2452,5 +2490,5 @@
       "TERMINAL"
     ]
   ],
-  "plan_sha256": "89bf1fbe6d77c0ee192ac29f84b68bb734fb152faec1694326611fc09475ecbb"
+  "plan_sha256": "e9a2f4f9b673f36f1aed5a9bf050d3bb2504172d2f717a605a368f967a2057c7"
 }
