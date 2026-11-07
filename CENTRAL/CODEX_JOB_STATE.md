@@ -1,24 +1,10 @@
-status: CANCELLED
-administrative_disposition: USER_CANCELLED_UNFINISHED_NOT_FORMAL_TERMINAL
-administrative_note: 003 治理移植未完成，行政退場
-administrative_audit_path: TEMPORARY/GOV-003-FULL-CUTOVER-20261107/administrative-exit-20261107.json
-administrative_prior_dispatch_head: 28d507d5282215c46f87d7f56f6b457c428a9019
-administrative_original_lock_commit: 348a9587866ac30d04fa9f197e663bd4284cc2de
-administrative_prior_input_blob: 38d50ba79b678411062a43d9424f2dfb0a2ca477
-administrative_exact_main_head: 4284aab3ec5c46ad2588e0b7bb299bd4e9b115d0
-administrative_prior_plan_reference: 28d507d5282215c46f87d7f56f6b457c428a9019:TEMPORARY/GOV-003-FULL-CUTOVER-20261107/execution-plan.json
-administrative_prior_plan_blob: 1009c03c59febf3f9d89eed280489e5981f63d5a
-administrative_consumed_grant_reference: 28d507d5282215c46f87d7f56f6b457c428a9019:DATA/Download/GOV-003-FULL-CUTOVER-20261107/cutover-legacy-stage-authorization.json
-administrative_consumed_grant_blob: b790c53c8a002148d2052b08acada83a4394fb9d
-administrative_terminal_ack: NOT_ISSUED
-administrative_rearm_requires_fresh_READY: true
-input_hash_or_blob: 6961f1f425661c6be245f02682b9f7ae14c6dcdf
-task_id: GOV-003-FULL-CUTOVER-20261107
+status: READY
+task_id: GOV-003-FULL-CUTOVER-RESTART-20261107
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
 target_branch: main
-dispatch_base_commit: 0032025b5e511073c1b74c1c039797368af56f42
-dispatch_parent_commit: 0bcedf18cbbac8a3a63e439da11b9b9b322d27a7
+dispatch_base_commit: 4f1fe185c0b55dce34a6c72427300877b1bc80d0
+dispatch_parent_commit: 62ccdea2ba77a905ebbd4ac19e4151117f4d1569
 mainline_job: JOB4_5
 reopen_job: JOB4_5
 reopen_from_job: JOB4_5
@@ -26,8 +12,8 @@ authority_mode: GOVERNANCE_REOPEN
 job_contract: CENTRAL/ACTIVE_JOB_CONTRACT.json
 uses_2026_outcomes: false
 terminal_status_sync_required: true
-terminal_status_sync_token: GOV0031107
-ingress: DATA/Download/GOV-003-FULL-CUTOVER-20261107.md
+terminal_status_sync_token: GOV003R21107
+ingress: DATA/Download/GOV-003-FULL-CUTOVER-RESTART-20261107.md
 intent_schema: EXECUTION_INTENT_V1
 recommended_level: LEVEL_4
 recommended_runtime_display: GPT-6.1 Sol / XHigh
@@ -37,10 +23,7 @@ runtime_model: gpt-6.1-sol
 runtime_reasoning_effort: xhigh
 executor_thread_id: 01a1b5d3-f1d0-7ca3-b783-211ef8016b86
 execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock_002_Gov
+execution_scope: ROADMAP_JOB
 read_paths: AGENTS.md, README.md, CENTRAL/DISPATCH_CONTRACT.md, CENTRAL/WORKSPACE_POLICY.md, CENTRAL/MAINLINE_AUTHORIZATION.json, CENTRAL/ACTIVE_JOB_CONTRACT.json, CENTRAL/AI_RUNTIME_LEVELS.json, CENTRAL/SKILL_ROUTING_POLICY.json, CENTRAL/SPEC.md, CENTRAL/ROADMAP.md, DATA/PROJECT_DATA_TRUST_POLICY.md
 input_path: CENTRAL/CODEX_INPUT.md
-skill_route_class: governance_repair
-resolved_skill_chain: SKILLS/execution-planner/SKILL.md
-architecture_review_triggers: calendar_age
-governance_stage_bundle: workspace-hygiene>rule_audit>rule_audit>workspace-hygiene
-execution_scope: ROADMAP_JOB
+input_hash_or_blob: 8d4a259cd0efdc61b7f0744cc57a735403e59cd8
