@@ -3019,8 +3019,55 @@
     "state": "SKIPPED"
   },
   "ledger": {
-    "units": {},
-    "executions": [],
+    "units": {
+      "PROTOCOL": {
+        "state": "DONE",
+        "outputs": {
+          "evidence": {
+            "protocol": "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/protocol.json",
+            "sha256": "c3fe7846963cf2bb024605fb9f7ea02bb2d6f4797126ba8e3cf6758ab7c15a17",
+            "source_files_verified": 18,
+            "proof": "all bound raw SHA256 match original 002 manifests",
+            "uses_2026_outcomes": false,
+            "outcomes_run": 0
+          }
+        },
+        "output_fingerprint": "73ccdd2db8da8c0fb5e0ce8a1a33dd4e61c14e896bd8c2c1b9aaa91f07a1de0f",
+        "consumed_inputs": {},
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/protocol.json"
+        ],
+        "skill": null,
+        "plan_version": 1,
+        "material_effects": {
+          "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/protocol.json": "c3fe7846963cf2bb024605fb9f7ea02bb2d6f4797126ba8e3cf6758ab7c15a17"
+        },
+        "material_text_identities": {
+          "RESULTS/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/protocol.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "c3fe7846963cf2bb024605fb9f7ea02bb2d6f4797126ba8e3cf6758ab7c15a17"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a12e71-e966-7071-8736-c33ea5c6da38",
+          "turn_id": "01a1b4b7-c712-7c52-a843-3caf5f5bd00f",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\10\\13\\rollout-2026-10-13T02-33-03-01a12e71-e966-7071-8736-c33ea5c6da38_01a13163-c2f6-7530-a2e5-787824f916a6.jsonl",
+          "writer_ownership_certified": false
+        }
+      }
+    },
+    "executions": [
+      {
+        "unit_id": "PROTOCOL",
+        "plan_version": 1,
+        "output_fingerprint": "73ccdd2db8da8c0fb5e0ce8a1a33dd4e61c14e896bd8c2c1b9aaa91f07a1de0f",
+        "consumed_inputs": {}
+      }
+    ],
     "reads": {},
     "artifacts": {},
     "derivations": {},
