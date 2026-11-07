@@ -15,23 +15,23 @@
     "execution_checkout": "C:/Users/User/Desktop/OPEN_AI/TW_Stock_002_Gov",
     "configured_profile": "SOL_XHIGH"
   },
-  "goal": "在已驗證回復的 002 主線完整移植固定 003 的實際治理流程。先採用已通過同一 Windows 主機探針的 003 原生回執規則，再依隔離驗證、舊入口退役、正式新入口試跑的順序完成上線。",
+  "goal": "\u5728\u5df2\u9a57\u8b49\u56de\u5fa9\u7684 002 \u4e3b\u7dda\u5b8c\u6574\u79fb\u690d\u56fa\u5b9a 003 \u7684\u5be6\u969b\u6cbb\u7406\u6d41\u7a0b\u3002\u5148\u63a1\u7528\u5df2\u901a\u904e\u540c\u4e00 Windows \u4e3b\u6a5f\u63a2\u91dd\u7684 003 \u539f\u751f\u56de\u57f7\u898f\u5247\uff0c\u518d\u4f9d\u9694\u96e2\u9a57\u8b49\u3001\u820a\u5165\u53e3\u9000\u5f79\u3001\u6b63\u5f0f\u65b0\u5165\u53e3\u8a66\u8dd1\u7684\u9806\u5e8f\u5b8c\u6210\u4e0a\u7dda\u3002",
   "priorities": [
-    "以 003 commit 4925370d81b2a6f3b76d720f12fc0801a9aaa663 為唯讀實作基準。工單 PR #3 commit 0c2e4356d9185bcf15c1e5ccb0b966c89452faa7、blob 83c8844e9b39d90a47e7b45326973b16756593cf 提供完整範圍；切換順序以本單為準。",
-    "完整移植固定 INPUT、同 TASK、單 Writer、原生受理與分流、有限重試、取消與停寫、精確成果 SHA CI、材料性範圍驗證。停用新任務使用的舊獨立 dispatch、鎖、ACK、watcher 與重複台帳；必要 002 研究判定保留在各自 owner。",
-    "以已通過精確 SHA CI 的前次候選 687eee1770724a6b9702ca582662952d2b52d54e 與封存成果為比對來源。依實際基線及來源雜湊重用可用部分，更新本次任務、舊端終態與正式試跑身分。",
-    "先讀已實跑的 003 同主機唯讀探針，路徑 tools/.runtime/codex/gov003-native-20261108-probe.json，SHA-256 6e222e1a32f1299b2c43ff95474cd8b3ba366465e2695adb83e8dc692958922e。候選用 003 4925370 的規則核對當回合保存的精確派工參數、真實工具回傳與完成事件。只移除 002 額外要求從加密桌面日誌讀回明文參數的檢查，保留原生宿主身分、實際工具回傳、完成事件、任務及來源綁定、去重與精確 SHA CI。隔離測試驗證錯配與重複回執會被拒絕。",
-    "第一階段只在乾淨隔離工作目錄建候選，驗證單次啟用、切換順序、回復及新流程完整隔離試跑。既有治理封存僅供候選來源和證據比對，按實際基線及來源雜湊核可重用差異，舊已消費 Grant／鎖／回執不能作新授權或新驗收。",
-    "首次封存執行計畫前，明列一個獨立原生唯讀終態審查單元，範圍含候選全部成果、測試、治理工具與必要權威輸入。舊盤點審查不能代替。等最終變更清單與雜湊固定後才執行，實際來源集合與單元宣告、PASS 輸出及宿主回執一一對齊。變更後只重審受影響部分並重建有效的完整終態證據；不把 Jev 憑證作前置。",
-    "第二階段完成受限舊單收尾並讀回退役，保留精確成果 SHA CI 與舊終態依賴，驗證結果如實記錄。舊單終態只採第一階段隔離試跑與本階段證據，絕不依賴第三階段的實地試跑。啟用前不得有雙 Writer 或同時可發布的新舊入口。停用新任務的舊入口，舊紀錄依原 SHA 唯讀可查。",
-    "舊單 ACK 和退役讀回後，以新主線流程完成已授權的 GOV-003-CUTOVER-SMOKE-NATIVE-20261108。這是整體移植的最終驗收，無研究資料。實走發布、原生受理與分流、成果 SHA 的 CI 和完成；競爭發布拒絕、續作、取消與停止後接新案用隔離場景驗證。一個任務只留下自身真實終態。第三階段未通過，整體移植維持未完成，依已驗證 Git 回復路徑處置。"
+    "\u4ee5 003 commit 4925370d81b2a6f3b76d720f12fc0801a9aaa663 \u70ba\u552f\u8b80\u5be6\u4f5c\u57fa\u6e96\u3002\u5de5\u55ae PR #3 commit 0c2e4356d9185bcf15c1e5ccb0b966c89452faa7\u3001blob 83c8844e9b39d90a47e7b45326973b16756593cf \u63d0\u4f9b\u5b8c\u6574\u7bc4\u570d\uff1b\u5207\u63db\u9806\u5e8f\u4ee5\u672c\u55ae\u70ba\u6e96\u3002",
+    "\u5b8c\u6574\u79fb\u690d\u56fa\u5b9a INPUT\u3001\u540c TASK\u3001\u55ae Writer\u3001\u539f\u751f\u53d7\u7406\u8207\u5206\u6d41\u3001\u6709\u9650\u91cd\u8a66\u3001\u53d6\u6d88\u8207\u505c\u5beb\u3001\u7cbe\u78ba\u6210\u679c SHA CI\u3001\u6750\u6599\u6027\u7bc4\u570d\u9a57\u8b49\u3002\u505c\u7528\u65b0\u4efb\u52d9\u4f7f\u7528\u7684\u820a\u7368\u7acb dispatch\u3001\u9396\u3001ACK\u3001watcher \u8207\u91cd\u8907\u53f0\u5e33\uff1b\u5fc5\u8981 002 \u7814\u7a76\u5224\u5b9a\u4fdd\u7559\u5728\u5404\u81ea owner\u3002",
+    "\u4ee5\u5df2\u901a\u904e\u7cbe\u78ba SHA CI \u7684\u524d\u6b21\u5019\u9078 687eee1770724a6b9702ca582662952d2b52d54e \u8207\u5c01\u5b58\u6210\u679c\u70ba\u6bd4\u5c0d\u4f86\u6e90\u3002\u4f9d\u5be6\u969b\u57fa\u7dda\u53ca\u4f86\u6e90\u96dc\u6e4a\u91cd\u7528\u53ef\u7528\u90e8\u5206\uff0c\u66f4\u65b0\u672c\u6b21\u4efb\u52d9\u3001\u820a\u7aef\u7d42\u614b\u8207\u6b63\u5f0f\u8a66\u8dd1\u8eab\u5206\u3002",
+    "\u5148\u8b80\u5df2\u5be6\u8dd1\u7684 003 \u540c\u4e3b\u6a5f\u552f\u8b80\u63a2\u91dd\uff0c\u8def\u5f91 tools/.runtime/codex/gov003-native-20261108-probe.json\uff0cSHA-256 6e222e1a32f1299b2c43ff95474cd8b3ba366465e2695adb83e8dc692958922e\u3002\u5019\u9078\u7528 003 4925370 \u7684\u898f\u5247\u6838\u5c0d\u7576\u56de\u5408\u4fdd\u5b58\u7684\u7cbe\u78ba\u6d3e\u5de5\u53c3\u6578\u3001\u771f\u5be6\u5de5\u5177\u56de\u50b3\u8207\u5b8c\u6210\u4e8b\u4ef6\u3002\u53ea\u79fb\u9664 002 \u984d\u5916\u8981\u6c42\u5f9e\u52a0\u5bc6\u684c\u9762\u65e5\u8a8c\u8b80\u56de\u660e\u6587\u53c3\u6578\u7684\u6aa2\u67e5\uff0c\u4fdd\u7559\u539f\u751f\u5bbf\u4e3b\u8eab\u5206\u3001\u5be6\u969b\u5de5\u5177\u56de\u50b3\u3001\u5b8c\u6210\u4e8b\u4ef6\u3001\u4efb\u52d9\u53ca\u4f86\u6e90\u7d81\u5b9a\u3001\u53bb\u91cd\u8207\u7cbe\u78ba SHA CI\u3002\u9694\u96e2\u6e2c\u8a66\u9a57\u8b49\u932f\u914d\u8207\u91cd\u8907\u56de\u57f7\u6703\u88ab\u62d2\u7d55\u3002",
+    "\u7b2c\u4e00\u968e\u6bb5\u53ea\u5728\u4e7e\u6de8\u9694\u96e2\u5de5\u4f5c\u76ee\u9304\u5efa\u5019\u9078\uff0c\u9a57\u8b49\u55ae\u6b21\u555f\u7528\u3001\u5207\u63db\u9806\u5e8f\u3001\u56de\u5fa9\u53ca\u65b0\u6d41\u7a0b\u5b8c\u6574\u9694\u96e2\u8a66\u8dd1\u3002\u65e2\u6709\u6cbb\u7406\u5c01\u5b58\u50c5\u4f9b\u5019\u9078\u4f86\u6e90\u548c\u8b49\u64da\u6bd4\u5c0d\uff0c\u6309\u5be6\u969b\u57fa\u7dda\u53ca\u4f86\u6e90\u96dc\u6e4a\u6838\u53ef\u91cd\u7528\u5dee\u7570\uff0c\u820a\u5df2\u6d88\u8cbb Grant\uff0f\u9396\uff0f\u56de\u57f7\u4e0d\u80fd\u4f5c\u65b0\u6388\u6b0a\u6216\u65b0\u9a57\u6536\u3002",
+    "\u9996\u6b21\u5c01\u5b58\u57f7\u884c\u8a08\u756b\u524d\uff0c\u660e\u5217\u4e00\u500b\u7368\u7acb\u539f\u751f\u552f\u8b80\u7d42\u614b\u5be9\u67e5\u55ae\u5143\uff0c\u7bc4\u570d\u542b\u5019\u9078\u5168\u90e8\u6210\u679c\u3001\u6e2c\u8a66\u3001\u6cbb\u7406\u5de5\u5177\u8207\u5fc5\u8981\u6b0a\u5a01\u8f38\u5165\u3002\u820a\u76e4\u9ede\u5be9\u67e5\u4e0d\u80fd\u4ee3\u66ff\u3002\u7b49\u6700\u7d42\u8b8a\u66f4\u6e05\u55ae\u8207\u96dc\u6e4a\u56fa\u5b9a\u5f8c\u624d\u57f7\u884c\uff0c\u5be6\u969b\u4f86\u6e90\u96c6\u5408\u8207\u55ae\u5143\u5ba3\u544a\u3001PASS \u8f38\u51fa\u53ca\u5bbf\u4e3b\u56de\u57f7\u4e00\u4e00\u5c0d\u9f4a\u3002\u8b8a\u66f4\u5f8c\u53ea\u91cd\u5be9\u53d7\u5f71\u97ff\u90e8\u5206\u4e26\u91cd\u5efa\u6709\u6548\u7684\u5b8c\u6574\u7d42\u614b\u8b49\u64da\uff1b\u4e0d\u628a Jev \u6191\u8b49\u4f5c\u524d\u7f6e\u3002",
+    "\u7b2c\u4e8c\u968e\u6bb5\u5b8c\u6210\u53d7\u9650\u820a\u55ae\u6536\u5c3e\u4e26\u8b80\u56de\u9000\u5f79\uff0c\u4fdd\u7559\u7cbe\u78ba\u6210\u679c SHA CI \u8207\u820a\u7d42\u614b\u4f9d\u8cf4\uff0c\u9a57\u8b49\u7d50\u679c\u5982\u5be6\u8a18\u9304\u3002\u820a\u55ae\u7d42\u614b\u53ea\u63a1\u7b2c\u4e00\u968e\u6bb5\u9694\u96e2\u8a66\u8dd1\u8207\u672c\u968e\u6bb5\u8b49\u64da\uff0c\u7d55\u4e0d\u4f9d\u8cf4\u7b2c\u4e09\u968e\u6bb5\u7684\u5be6\u5730\u8a66\u8dd1\u3002\u555f\u7528\u524d\u4e0d\u5f97\u6709\u96d9 Writer \u6216\u540c\u6642\u53ef\u767c\u5e03\u7684\u65b0\u820a\u5165\u53e3\u3002\u505c\u7528\u65b0\u4efb\u52d9\u7684\u820a\u5165\u53e3\uff0c\u820a\u7d00\u9304\u4f9d\u539f SHA \u552f\u8b80\u53ef\u67e5\u3002",
+    "\u820a\u55ae ACK \u548c\u9000\u5f79\u8b80\u56de\u5f8c\uff0c\u4ee5\u65b0\u4e3b\u7dda\u6d41\u7a0b\u5b8c\u6210\u5df2\u6388\u6b0a\u7684 GOV-003-CUTOVER-SMOKE-NATIVE-20261108\u3002\u9019\u662f\u6574\u9ad4\u79fb\u690d\u7684\u6700\u7d42\u9a57\u6536\uff0c\u7121\u7814\u7a76\u8cc7\u6599\u3002\u5be6\u8d70\u767c\u5e03\u3001\u539f\u751f\u53d7\u7406\u8207\u5206\u6d41\u3001\u6210\u679c SHA \u7684 CI \u548c\u5b8c\u6210\uff1b\u7af6\u722d\u767c\u5e03\u62d2\u7d55\u3001\u7e8c\u4f5c\u3001\u53d6\u6d88\u8207\u505c\u6b62\u5f8c\u63a5\u65b0\u6848\u7528\u9694\u96e2\u5834\u666f\u9a57\u8b49\u3002\u4e00\u500b\u4efb\u52d9\u53ea\u7559\u4e0b\u81ea\u8eab\u771f\u5be6\u7d42\u614b\u3002\u7b2c\u4e09\u968e\u6bb5\u672a\u901a\u904e\uff0c\u6574\u9ad4\u79fb\u690d\u7dad\u6301\u672a\u5b8c\u6210\uff0c\u4f9d\u5df2\u9a57\u8b49 Git \u56de\u5fa9\u8def\u5f91\u8655\u7f6e\u3002"
   ],
   "hard_boundaries": [
-    "只寫 002。保留 002 的 SPEC、ROADMAP、GIM、G 防守、PIT、成本與帳務、正式模型、2026 封存及 Job 授權。禁止匯入 003 的研究資料、策略、模型、結果、憑證及帳號授權。",
-    "Job 5 保留 CANCELLED 行政退場及研究未結案，保存原遠端交接、歷史、49 組封存與草稿，不重跑回測。",
-    "不得強推、刪唯一證據、偽造 ACK、發布假原生回執、同範圍雙寫、啟動 Job 5／6 或升 Champion／Freeze／LIVE。",
-    "改動僅限治理來源、程式、驗證、CI、測試與工單結果。資料治理文件只對齊工作流與三級證據用途，原判定及研究資料維持原身分。",
-    "階段一／二完成只代表切換與舊流程收尾。整體完成需階段三正式實證。分開記錄兩種狀態，不新增永久雙流程、維護台帳或額外例行審批。上次治理單的 CANCELLED、revert 和兩份 Downloads 封存照原記錄保存。"
+    "\u53ea\u5beb 002\u3002\u4fdd\u7559 002 \u7684 SPEC\u3001ROADMAP\u3001GIM\u3001G \u9632\u5b88\u3001PIT\u3001\u6210\u672c\u8207\u5e33\u52d9\u3001\u6b63\u5f0f\u6a21\u578b\u30012026 \u5c01\u5b58\u53ca Job \u6388\u6b0a\u3002\u7981\u6b62\u532f\u5165 003 \u7684\u7814\u7a76\u8cc7\u6599\u3001\u7b56\u7565\u3001\u6a21\u578b\u3001\u7d50\u679c\u3001\u6191\u8b49\u53ca\u5e33\u865f\u6388\u6b0a\u3002",
+    "Job 5 \u4fdd\u7559 CANCELLED \u884c\u653f\u9000\u5834\u53ca\u7814\u7a76\u672a\u7d50\u6848\uff0c\u4fdd\u5b58\u539f\u9060\u7aef\u4ea4\u63a5\u3001\u6b77\u53f2\u300149 \u7d44\u5c01\u5b58\u8207\u8349\u7a3f\uff0c\u4e0d\u91cd\u8dd1\u56de\u6e2c\u3002",
+    "\u4e0d\u5f97\u5f37\u63a8\u3001\u522a\u552f\u4e00\u8b49\u64da\u3001\u507d\u9020 ACK\u3001\u767c\u5e03\u5047\u539f\u751f\u56de\u57f7\u3001\u540c\u7bc4\u570d\u96d9\u5beb\u3001\u555f\u52d5 Job 5\uff0f6 \u6216\u5347 Champion\uff0fFreeze\uff0fLIVE\u3002",
+    "\u6539\u52d5\u50c5\u9650\u6cbb\u7406\u4f86\u6e90\u3001\u7a0b\u5f0f\u3001\u9a57\u8b49\u3001CI\u3001\u6e2c\u8a66\u8207\u5de5\u55ae\u7d50\u679c\u3002\u8cc7\u6599\u6cbb\u7406\u6587\u4ef6\u53ea\u5c0d\u9f4a\u5de5\u4f5c\u6d41\u8207\u4e09\u7d1a\u8b49\u64da\u7528\u9014\uff0c\u539f\u5224\u5b9a\u53ca\u7814\u7a76\u8cc7\u6599\u7dad\u6301\u539f\u8eab\u5206\u3002",
+    "\u968e\u6bb5\u4e00\uff0f\u4e8c\u5b8c\u6210\u53ea\u4ee3\u8868\u5207\u63db\u8207\u820a\u6d41\u7a0b\u6536\u5c3e\u3002\u6574\u9ad4\u5b8c\u6210\u9700\u968e\u6bb5\u4e09\u6b63\u5f0f\u5be6\u8b49\u3002\u5206\u958b\u8a18\u9304\u5169\u7a2e\u72c0\u614b\uff0c\u4e0d\u65b0\u589e\u6c38\u4e45\u96d9\u6d41\u7a0b\u3001\u7dad\u8b77\u53f0\u5e33\u6216\u984d\u5916\u4f8b\u884c\u5be9\u6279\u3002\u4e0a\u6b21\u6cbb\u7406\u55ae\u7684 CANCELLED\u3001revert \u548c\u5169\u4efd Downloads \u5c01\u5b58\u7167\u539f\u8a18\u9304\u4fdd\u5b58\u3002"
   ],
   "authority_envelope": {
     "paths": [
@@ -63,9 +63,9 @@
     ]
   },
   "reserved_decisions": [
-    "研究重啟、跨 Job、2026 開封、正式模型升級或實盤",
-    "新付費來源、憑證、帳號權限、L6 及唯一證據刪除",
-    "若原機、必要 CI 或宿主實證不可得，僅記實況及精確缺口，不以合成證據代替"
+    "\u7814\u7a76\u91cd\u555f\u3001\u8de8 Job\u30012026 \u958b\u5c01\u3001\u6b63\u5f0f\u6a21\u578b\u5347\u7d1a\u6216\u5be6\u76e4",
+    "\u65b0\u4ed8\u8cbb\u4f86\u6e90\u3001\u6191\u8b49\u3001\u5e33\u865f\u6b0a\u9650\u3001L6 \u53ca\u552f\u4e00\u8b49\u64da\u522a\u9664",
+    "\u82e5\u539f\u6a5f\u3001\u5fc5\u8981 CI \u6216\u5bbf\u4e3b\u5be6\u8b49\u4e0d\u53ef\u5f97\uff0c\u50c5\u8a18\u5be6\u6cc1\u53ca\u7cbe\u78ba\u7f3a\u53e3\uff0c\u4e0d\u4ee5\u5408\u6210\u8b49\u64da\u4ee3\u66ff"
   ],
   "dynamic_branches": {},
   "compiler_trace": [
@@ -91,8 +91,22 @@
     "TERMINAL_VERIFY",
     "CI_ACK"
   ],
-  "version": 1,
-  "amendments": [],
+  "version": 2,
+  "amendments": [
+    {
+      "version": 2,
+      "parent_plan_sha256": "ebeb62978c8a3eb6708b1582a88337124e4d0a123017600df6be03f7b07f49d5",
+      "kind": "ROUTING_FACTS",
+      "reason": "Bind the exact independent native review thread returned by the host.",
+      "invalidated": [],
+      "invalidated_checks": [],
+      "added": [
+        "TERMINAL",
+        "TERMINAL_REVIEW"
+      ],
+      "subject_unit_id": null
+    }
+  ],
   "units": [
     {
       "unit_id": "ISOLATE_AND_STAGE",
@@ -1086,9 +1100,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "3068186469f2ab13f9648501ff221b54743f4a14cc63b2943b6649431725e429"
+            "sha256": "575a6e340740c5b9ed9f3d47565a7a5a8888b734bc6ec7c536e383317403e4ba"
           },
-          "input_fingerprint": "3068186469f2ab13f9648501ff221b54743f4a14cc63b2943b6649431725e429",
+          "input_fingerprint": "575a6e340740c5b9ed9f3d47565a7a5a8888b734bc6ec7c536e383317403e4ba",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -1216,7 +1230,8 @@
         "shared_state": [],
         "lineage": "GOV-003-FULL-CUTOVER-NATIVE-20261108",
         "domain": "terminal_review",
-        "routing_mode": "CHILD"
+        "routing_mode": "CHILD",
+        "activated_thread_id": "01a1b858-d461-77f2-8ddd-d920d6f1f7c6"
       }
     },
     {
@@ -1461,9 +1476,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "fe447a1e68f6b52995a11b0fa687e24369abde55012b96fb38e9c4d63b6ed17a"
+            "sha256": "7be7612e787126d7f19b5f7244004a27eb4948183acb8100723945019931c741"
           },
-          "input_fingerprint": "fe447a1e68f6b52995a11b0fa687e24369abde55012b96fb38e9c4d63b6ed17a",
+          "input_fingerprint": "7be7612e787126d7f19b5f7244004a27eb4948183acb8100723945019931c741",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -2590,9 +2605,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "3068186469f2ab13f9648501ff221b54743f4a14cc63b2943b6649431725e429"
+            "sha256": "575a6e340740c5b9ed9f3d47565a7a5a8888b734bc6ec7c536e383317403e4ba"
           },
-          "input_fingerprint": "3068186469f2ab13f9648501ff221b54743f4a14cc63b2943b6649431725e429",
+          "input_fingerprint": "575a6e340740c5b9ed9f3d47565a7a5a8888b734bc6ec7c536e383317403e4ba",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -2720,7 +2735,8 @@
         "shared_state": [],
         "lineage": "GOV-003-FULL-CUTOVER-NATIVE-20261108",
         "domain": "terminal_review",
-        "routing_mode": "CHILD"
+        "routing_mode": "CHILD",
+        "activated_thread_id": "01a1b858-d461-77f2-8ddd-d920d6f1f7c6"
       }
     },
     "TERMINAL": {
@@ -2965,9 +2981,9 @@
             "escalation_triggers": []
           },
           "input_evidence_hashes_or_compact_fingerprint": {
-            "sha256": "fe447a1e68f6b52995a11b0fa687e24369abde55012b96fb38e9c4d63b6ed17a"
+            "sha256": "7be7612e787126d7f19b5f7244004a27eb4948183acb8100723945019931c741"
           },
-          "input_fingerprint": "fe447a1e68f6b52995a11b0fa687e24369abde55012b96fb38e9c4d63b6ed17a",
+          "input_fingerprint": "7be7612e787126d7f19b5f7244004a27eb4948183acb8100723945019931c741",
           "result": null,
           "confidence_or_uncertainty": null,
           "deterministic_facts": {
@@ -3379,10 +3395,10 @@
   "terminal_plan": {
     "mode": "VERIFY_ONLY",
     "acceptance": [
-      "階段一、二的舊單收尾證據：來源／入口／退役映射，候選隔離試跑、精確 Git 回復測試、G／PIT／Job／2026 回歸，獨立原生終態審查覆蓋所有受影響來源，來源雜湊、實際原生回執及計畫入帳一致。此階段以隔離資料和隔離 ref，正式試跑不在此階段。",
-      "舊入口退出前核原單成果 SHA 的 CI；退役及啟用按已驗證順序切換，同時只有一條活躍發布線。禁止把新流程正式試跑列為舊單 ACK 的前置。保留歷史與 Job 5 封存，研究仍未結案。",
-      "提交新入口正式試跑的操作與驗收清單，綁定本單和受控試跑 ID。此項交付是清單與可實作的切換順序；不要求舊單終態時已有第三階段實跑回執。",
-      "正式切換前的隔離驗收確認 003 同回合保存參數與真實宿主工具回傳、唯讀子任務完成事件可採納，錯配和重複均拒絕，002 的明文桌面日誌參數前置已移除。正式試跑的回執仍在舊入口退役後另取。"
+      "\u968e\u6bb5\u4e00\u3001\u4e8c\u7684\u820a\u55ae\u6536\u5c3e\u8b49\u64da\uff1a\u4f86\u6e90\uff0f\u5165\u53e3\uff0f\u9000\u5f79\u6620\u5c04\uff0c\u5019\u9078\u9694\u96e2\u8a66\u8dd1\u3001\u7cbe\u78ba Git \u56de\u5fa9\u6e2c\u8a66\u3001G\uff0fPIT\uff0fJob\uff0f2026 \u56de\u6b78\uff0c\u7368\u7acb\u539f\u751f\u7d42\u614b\u5be9\u67e5\u8986\u84cb\u6240\u6709\u53d7\u5f71\u97ff\u4f86\u6e90\uff0c\u4f86\u6e90\u96dc\u6e4a\u3001\u5be6\u969b\u539f\u751f\u56de\u57f7\u53ca\u8a08\u756b\u5165\u5e33\u4e00\u81f4\u3002\u6b64\u968e\u6bb5\u4ee5\u9694\u96e2\u8cc7\u6599\u548c\u9694\u96e2 ref\uff0c\u6b63\u5f0f\u8a66\u8dd1\u4e0d\u5728\u6b64\u968e\u6bb5\u3002",
+      "\u820a\u5165\u53e3\u9000\u51fa\u524d\u6838\u539f\u55ae\u6210\u679c SHA \u7684 CI\uff1b\u9000\u5f79\u53ca\u555f\u7528\u6309\u5df2\u9a57\u8b49\u9806\u5e8f\u5207\u63db\uff0c\u540c\u6642\u53ea\u6709\u4e00\u689d\u6d3b\u8e8d\u767c\u5e03\u7dda\u3002\u7981\u6b62\u628a\u65b0\u6d41\u7a0b\u6b63\u5f0f\u8a66\u8dd1\u5217\u70ba\u820a\u55ae ACK \u7684\u524d\u7f6e\u3002\u4fdd\u7559\u6b77\u53f2\u8207 Job 5 \u5c01\u5b58\uff0c\u7814\u7a76\u4ecd\u672a\u7d50\u6848\u3002",
+      "\u63d0\u4ea4\u65b0\u5165\u53e3\u6b63\u5f0f\u8a66\u8dd1\u7684\u64cd\u4f5c\u8207\u9a57\u6536\u6e05\u55ae\uff0c\u7d81\u5b9a\u672c\u55ae\u548c\u53d7\u63a7\u8a66\u8dd1 ID\u3002\u6b64\u9805\u4ea4\u4ed8\u662f\u6e05\u55ae\u8207\u53ef\u5be6\u4f5c\u7684\u5207\u63db\u9806\u5e8f\uff1b\u4e0d\u8981\u6c42\u820a\u55ae\u7d42\u614b\u6642\u5df2\u6709\u7b2c\u4e09\u968e\u6bb5\u5be6\u8dd1\u56de\u57f7\u3002",
+      "\u6b63\u5f0f\u5207\u63db\u524d\u7684\u9694\u96e2\u9a57\u6536\u78ba\u8a8d 003 \u540c\u56de\u5408\u4fdd\u5b58\u53c3\u6578\u8207\u771f\u5be6\u5bbf\u4e3b\u5de5\u5177\u56de\u50b3\u3001\u552f\u8b80\u5b50\u4efb\u52d9\u5b8c\u6210\u4e8b\u4ef6\u53ef\u63a1\u7d0d\uff0c\u932f\u914d\u548c\u91cd\u8907\u5747\u62d2\u7d55\uff0c002 \u7684\u660e\u6587\u684c\u9762\u65e5\u8a8c\u53c3\u6578\u524d\u7f6e\u5df2\u79fb\u9664\u3002\u6b63\u5f0f\u8a66\u8dd1\u7684\u56de\u57f7\u4ecd\u5728\u820a\u5165\u53e3\u9000\u5f79\u5f8c\u53e6\u53d6\u3002"
     ],
     "required_predicates": [
       "SKILLS/workspace-hygiene/SKILL.md:workspace_diff",
@@ -3873,7 +3889,8 @@
       "handles": [],
       "shared_state": [],
       "new_agent_reason": "independent_review",
-      "baton_pointer": "TEMPORARY/GOV-003-FULL-CUTOVER-NATIVE-20261108/execution-plan.json#TERMINAL_REVIEW"
+      "baton_pointer": "TEMPORARY/GOV-003-FULL-CUTOVER-NATIVE-20261108/execution-plan.json#TERMINAL_REVIEW",
+      "activated_thread_id": "01a1b858-d461-77f2-8ddd-d920d6f1f7c6"
     },
     "TERMINAL": {
       "mode": "COORDINATOR",
@@ -3899,5 +3916,5 @@
       "TERMINAL"
     ]
   ],
-  "plan_sha256": "ebeb62978c8a3eb6708b1582a88337124e4d0a123017600df6be03f7b07f49d5"
+  "plan_sha256": "6e27289679ab69045d9986785301c3f4d65433bc163643e16bc46c2abfc15c67"
 }
