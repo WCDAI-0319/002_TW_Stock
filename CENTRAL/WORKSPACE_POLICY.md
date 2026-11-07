@@ -750,6 +750,8 @@ Do not use the inbox as canonical storage and do not archive new consumed transp
 
 ## Research Autonomy
 
+Apply the [project data trust policy](../DATA/PROJECT_DATA_TRUST_POLICY.md) to determine the admissible use of a source. Record a source gap against the affected unit and its dependent claims, and continue independent work within the existing authorization. Use the current task lifecycle, selected checks and exact-main CI and ACK for terminal publication.
+
 Durable research knowledge is owned by `CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json`. Keep only conclusions that constrain future research, with scope, KNOWN/SUPPORTED/FALSIFIED/OPEN status, exact evidence/hashes, remaining uncertainty, rejected repairs and allowed reopen conditions. New research must inherit applicable conclusions before experimenting. A conclusion change or revival of a rejected path requires a named allowed condition and new contrary or compatibility-reconciliation evidence; preserve the prior measured result. Unknown transferability is not permission to relabel an established scoped finding as unknown. `tools/research_conclusion_regression_audit.py` checks the current registry against the previous revision and typed terminal inheritance/path claims. Research contracts point to `terminal_manifest`; the selected Research Skill owns this audit and its completion receipt. Generic lifecycle/CI enforce that receipt. Human reports must agree with the typed claims; independent semantic review checks prose, which a deterministic schema checker cannot interpret universally.
 
 Strategy-content research is autonomous within constraints. Agents may propose hypotheses, formulas, module challengers, interaction tests, and repair strategies.

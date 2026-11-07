@@ -33,6 +33,7 @@ unless a task explicitly requires a cited legacy artifact.
 - `MODEL/ARCHITECTURE.md` owns active model architecture, functional Module boundaries, interactions, and Architecture Version.
 - `MODEL/LATEST_MODEL.md` is the sole current Module Version composition owner.
 - `DATA/DATA_CATALOG.md` and `DATA/SOURCE_MANIFEST.md` own data provenance and source inventory.
+- `DATA/PROJECT_DATA_TRUST_POLICY.md` owns which source evidence is admissible for exploratory, formal and paper or LIVE use.
 - Managed Module Version snapshots declare their data requirements through `MODULE_VERSION.json` `reference_dependencies`; DATA catalog, source manifest, and trust policy own the underlying facts.
 
 ## Folder Map

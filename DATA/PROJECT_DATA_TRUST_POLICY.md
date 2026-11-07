@@ -51,6 +51,20 @@ Decision-time construction must not use future labels/outcomes, future returns, 
 
 2026 strategy outcomes remain sealed. This audit may inspect source availability, schema, raw snapshots, retrieval/publication timestamps, and provenance only; it must not inspect or use 2026 strategy outcomes, trades, hit labels, MFE/MAE, PnL/NAV, or performance. `LIVE_FORWARD_CAPABILITY` is distinct from `2026_HOLDOUT_PIT_COVERAGE`; a source captured today cannot certify an earlier 2026 interval.
 
+## Evidence Use and Scope of Blocking
+
+These uses describe what an authorized activity can claim. The existing source states and SPEC validation stages still govern their respective decisions.
+
+| Use | Evidence required |
+| --- | --- |
+| Exploratory Candidate | An independent free and lawful proxy with identifiable provenance, conservative decision-time availability and reproducible construction may screen a hypothesis as `PIT_PROXY_RESEARCH_ONLY`. Record dates, the affected consumer and metrics, assumptions and known bias. Isolate synthetic corporate actions in sensitivity scenarios. The `FORWARD_ONLY_SHADOW` and `HISTORICAL_FAIL` restrictions apply to the source itself, including any relabeling of it as a proxy. |
+| Formal adoption or Freeze | Apply the existing forward and historical reconstruction rules, stricter Module and formal G requirements, ledger and cost validation, and separate user decisions. Retain `HISTORICAL_VERIFIED_RECONSTRUCTION` for evidence admitted under that disposition. A proxy or unresolved material source gap blocks the dependent formal claim. |
+| Paper or LIVE execution | Record the paper fill, cash, buying-power and settlement assumptions. LIVE requires independent broker execution evidence and the applicable trading authorization. A simulated touch or open price establishes only the modeled fill assumption. |
+
+Identify the consumer, decision time, dates and eligible universe before choosing what to repair. Prioritize gaps by exposure, possible changes to selection, and effects on NAV, benchmark comparison, drawdown or G/crash defense. An unheld security can still affect selection. Keep unknown inputs as `NA` or `UNKNOWN`. Do not substitute zero or silently exclude an eligible security or required sensor. Label the affected metric `UNVERIFIED` when a sensitivity bound is supportable. Missing, unauthorized, forward-looking or materially erroneous inputs block the comparisons that need them. A required input whose decision-time availability cannot be established also blocks its dependent comparison. Independent units may continue within the same authorization.
+
+Apply these rules prospectively. Existing source verdicts, formal G readiness, Job2 Freeze and the 2026 seal retain their current authority. Use only documented governance lessons from 003 and 004. Their research inputs, results and receipts remain in their respective projects. Apply the existing WORKSPACE_POLICY boundary for Run One evidence and verified references.
+
 ## Required Records
 
 `DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv` owns dependency role/lineage/verdict records. `DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv` owns source evidence and exact blockers. Derived audit matrices are evidence, not parallel policy. Every G69 sensor is explicit even when it is not a direct current F1 input.

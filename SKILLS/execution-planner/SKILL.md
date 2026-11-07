@@ -85,6 +85,8 @@ Rule for reference/replacement semantics. Unknown/failed prior results are not r
 
 ## Delta replanning and validation
 
+For a source gap, record the affected consumer, decision time, source identity and material effect. Use the [data trust policy](../../DATA/PROJECT_DATA_TRUST_POLICY.md) to decide admissible evidence, then replan only the dependent units. Preserve prior negative findings and reusable receipts for independent units.
+
 The original user grant, input and authority base remain immutable. Current plan
 versions describe execution; old versions are exact Git evidence, never a second
 live authority. Initial publication must not consume a prior completed Task's
