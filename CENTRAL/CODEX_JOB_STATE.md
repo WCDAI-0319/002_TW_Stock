@@ -1,4 +1,7 @@
 status: RUNNING
+executor_status: INTERRUPTED
+executor_note: ENGINE runtime mismatch: frozen plan SOL_HIGH, original native turn SOL_XHIGH; ledger rejected invocation. Resume on original thread with native Sol High. Working-tree checkpoint SHA256 80fcab98412b27dd80c8d054449e87b8a3e16dd8ae8319b2497b87c15c3782af. No historical controls executed.
+executor_checkpoint: 0032025b5e511073c1b74c1c039797368af56f42
 task_id: JOB5-GIM-ARCHITECTURE-RESEARCH-20261107
 task_class: research_data
 target_repo: WCDAI-0319/002_TW_Stock
@@ -30,8 +33,6 @@ skill_route_class: research_data
 resolved_skill_chain: SKILLS/execution-planner/SKILL.md
 architecture_review_triggers: calendar_age,roadmap_phase
 execution_scope: ROADMAP_JOB
-executor_status: ACTIVE
-executor_note: RUNNING lock acquired; executor continues in the current control flow
 running_main_base: 0032025b5e511073c1b74c1c039797368af56f42
 running_input_blob: 9d49012924b0bbc3f0afe1634f5a22ad669eb1ef
 execution_plan_path: TEMPORARY/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107/execution-plan.json
