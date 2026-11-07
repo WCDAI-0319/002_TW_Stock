@@ -1,4 +1,4 @@
-status: READY
+status: COMPLETE
 task_id: GOV-RESEARCH-EVIDENCE-SCOPE-20261107
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock

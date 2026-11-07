@@ -1,4 +1,4 @@
-status: RUNNING
+status: COMPLETE
 task_id: GOV-RESEARCH-EVIDENCE-SCOPE-20261107
 task_class: governance_repair
 target_repo: WCDAI-0319/002_TW_Stock
@@ -31,10 +31,6 @@ resolved_skill_chain: SKILLS/execution-planner/SKILL.md
 architecture_review_triggers: calendar_age
 governance_stage_bundle: workspace-hygiene>rule_audit>rule_audit>workspace-hygiene
 execution_scope: ROADMAP_JOB
-executor_status: ACTIVE
-executor_note: RUNNING lock acquired; executor continues in the current control flow
-running_main_base: 63b5447e44466e5fb1625797b6ae737044018586
-running_input_blob: 4999fb19b7df55c8b51b3685fd822a79d7bb0b51
 execution_plan_path: TEMPORARY/GOV-RESEARCH-EVIDENCE-SCOPE-20261107/execution-plan.json
 execution_plan_blob: ff4569969c521d976f8bab7e96cadd0ea4382547
 execution_plan_version: 5
