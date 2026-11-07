@@ -2165,7 +2165,7 @@
         }
       },
       "REVIEW": {
-        "state": "INVALIDATED",
+        "state": "DONE",
         "outputs": {
           "evidence": {
             "status": "PASS",
@@ -2188,18 +2188,17 @@
               },
               "RESULTS/GOV-RESEARCH-EVIDENCE-SCOPE-20261107.md": {
                 "hash_mode": "UTF8_LF",
-                "sha256": "39858bd8db3120199894b1fd1b389d4c231fc0d1210df5c292efaeed62ae05ea"
+                "sha256": "ea117f110e9e32a0cb34140d6dbd5e0c06411f752fc6ada735343e4c6bffed91"
               }
             },
             "unresolved_findings": 0,
             "findings": [],
-            "summary": "REVIEW-01 is resolved. Required inputs with unestablished decision-time availability block dependent comparisons, and unknowns remain explicit without zero substitution or silent exclusion. REVIEW-02 is resolved. The 003/004 transfer boundary permits documented governance lessons and preserves the separately governed Run One evidence boundary. All five UTF8_LF hashes were independently recomputed, including the proposed report snapshot. Reversing only the two repairs reproduced the prior DATA hash exactly.",
-            "declined_items": []
+            "summary": "The proposed report adds exactly the Task, Status, EVID1107 sync token and Jev manifest headers plus one blank separator. All other report bytes match round 2. The four policy source hashes match round 2 and all five recomputed hashes match the round 3 baton. The on-disk report still matches the earlier sealed candidate."
           }
         },
-        "output_fingerprint": "0910d62506d0e590362c8ba6224794ffcc40a1956b733ded4cf00e50f88ce2f9",
+        "output_fingerprint": "84ac65bad7bacbe1edae242e85e2410c82619058b0fc727308adad9e7d866065",
         "consumed_inputs": {
-          "prior": "8b2c52cda16a462b0aa82a4c1a7efc0577511e382b74f98b001ebb4617c024cf",
+          "prior": "9b8be11608b052ebea7b28188d388c5a538371a4a8c1413577513beb1b0bffc6",
           "prior:file:DATA/PROJECT_DATA_TRUST_POLICY.md": "7ab6eae2f86944b8a70addc18cef629e9817d504b2b06beede52bf300c1d6812",
           "prior:file:CENTRAL/WORKSPACE_POLICY.md": "6f46edb8e4ae09788284912e4e58f6650ec1f36e73b916de2cf2de873893c78e",
           "prior:file:SKILLS/execution-planner/SKILL.md": "c6bc87b1a6ca800405709c1f142a827cdfc9c46a65a6925e64641219eb1ad105",
@@ -2208,14 +2207,14 @@
         "runtime_profile": "SOL_XHIGH",
         "mutations": [],
         "skill": null,
-        "plan_version": 4,
+        "plan_version": 5,
         "material_effects": {},
         "material_text_identities": {},
         "native_runtime": {
           "model": "gpt-6.1-sol",
           "reasoning": "xhigh",
           "thread_id": "01a1b41f-6564-72f2-81d4-bcc4c308d755",
-          "turn_id": "01a1b425-7f9f-78b0-802b-f4c607d8f038",
+          "turn_id": "01a1b46c-0f75-73c1-8066-101c6bfdda93",
           "source": "NATIVE_TURN_CONTEXT",
           "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\11\\07\\rollout-2026-11-07T11-48-39-01a1b41f-6564-72f2-81d4-bcc4c308d755.jsonl",
           "writer_ownership_certified": false,
@@ -2226,7 +2225,7 @@
         }
       },
       "TERMINAL": {
-        "state": "WAIT_INPUT",
+        "state": "INVALIDATED",
         "outputs": {
           "evidence": {
             "task_id": "GOV-RESEARCH-EVIDENCE-SCOPE-20261107",
@@ -2379,6 +2378,18 @@
         "output_fingerprint": "9b8be11608b052ebea7b28188d388c5a538371a4a8c1413577513beb1b0bffc6",
         "consumed_inputs": {
           "prior": "467d957547839f5af3504b3e43913dab41c9b0f3cd49fb4c94b59c121aaa7373"
+        }
+      },
+      {
+        "unit_id": "REVIEW",
+        "plan_version": 5,
+        "output_fingerprint": "84ac65bad7bacbe1edae242e85e2410c82619058b0fc727308adad9e7d866065",
+        "consumed_inputs": {
+          "prior": "9b8be11608b052ebea7b28188d388c5a538371a4a8c1413577513beb1b0bffc6",
+          "prior:file:DATA/PROJECT_DATA_TRUST_POLICY.md": "7ab6eae2f86944b8a70addc18cef629e9817d504b2b06beede52bf300c1d6812",
+          "prior:file:CENTRAL/WORKSPACE_POLICY.md": "6f46edb8e4ae09788284912e4e58f6650ec1f36e73b916de2cf2de873893c78e",
+          "prior:file:SKILLS/execution-planner/SKILL.md": "c6bc87b1a6ca800405709c1f142a827cdfc9c46a65a6925e64641219eb1ad105",
+          "prior:file:README.md": "11ff6e965df6cbdb17d53d545145dde9cd1dbefcb5d228f67730072fbd53f268"
         }
       }
     ],
