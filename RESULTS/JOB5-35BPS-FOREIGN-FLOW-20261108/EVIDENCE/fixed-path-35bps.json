@@ -1,0 +1,131 @@
+{
+  "status": "FIXED_PATH_DIAGNOSTIC_ONLY",
+  "uses_2026_outcomes": false,
+  "fee_bps_each_side": 35,
+  "input_sha256": {
+    "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/daily.csv.gz": "df72279e15fa5ecaf04ca735cfbb74c8ff4e110d7ad8658fdc0a8726ae1cb2dd",
+    "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/actions.csv.gz": "f32ee0340c048fcc635af3d5f3f55ca780b2dacf2436deac37dcad680149204a",
+    "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/daily.csv.gz": "ba7afca111164b22e3034926f36779d38f4025d2bbf43012d4fddd0ad026afcd",
+    "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/actions.csv.gz": "41a369ac9e1fc9da46df03884ba22eeacb4eba22348404b3ce550022df0610cc",
+    "DATA/derived/job3_revision/0050_total_return_20260921/0050_total_return_daily_2017_2025.csv": "df6dc66a60ffb3e5dea39a921f197ce712455daca88565e05835c3de71a0f954",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-definition.json": "1a6a458abee2592fd2790c26dadf64b71ca287ff7f47be28fee089f8ad42cee0"
+  },
+  "fixed_paths": {
+    "V5": {
+      "start": "2017-01-03",
+      "end": "2025-12-31",
+      "sessions": 2194,
+      "factor": 54.696684658323164,
+      "cagr": 0.5599359904747605,
+      "mdd": -0.4760592800722684,
+      "annual": {
+        "2017": 0.31366422994498855,
+        "2018": 0.10014218215376425,
+        "2019": 0.0978347779966644,
+        "2020": 3.4947477604783366,
+        "2021": 1.0494966790059448,
+        "2022": -0.15892009651428418,
+        "2023": 0.6570629388152123,
+        "2024": 0.48724810336429747,
+        "2025": 0.805421455820958
+      },
+      "strict_wins_vs_diagnostic_0050": 8,
+      "fees_35": 26057799.431378156,
+      "turnover_twd": 7445085551.8223295,
+      "saved_fill_rows": 22305,
+      "first_cash_deficit_fill_date": "2017-03-14",
+      "first_deficit_day_end_cash_35": -2497.5024975026026,
+      "first_deficit_day_end_cash_10": 0.0,
+      "first_deficit_intraday_cash_35": -2497.5024975026026,
+      "negative_day_end_cash_sessions": 1250,
+      "min_cash_35": -18612713.879556276
+    },
+    "held250": {
+      "start": "2017-01-03",
+      "end": "2025-12-31",
+      "sessions": 2194,
+      "factor": 55.69845180998486,
+      "cagr": 0.5630849059318133,
+      "mdd": -0.473628786213545,
+      "annual": {
+        "2017": 0.31345979745075847,
+        "2018": 0.11033619586423593,
+        "2019": 0.09996212873922272,
+        "2020": 3.4748434797019128,
+        "2021": 1.0518730580593028,
+        "2022": -0.15566974735875538,
+        "2023": 0.6694337454097579,
+        "2024": 0.48582474943931775,
+        "2025": 0.8055796197653295
+      },
+      "strict_wins_vs_diagnostic_0050": 8,
+      "fees_35": 26240402.491739593,
+      "turnover_twd": 7497257854.782741,
+      "saved_fill_rows": 21668,
+      "first_cash_deficit_fill_date": "2017-03-14",
+      "first_deficit_day_end_cash_35": -2497.5024975026026,
+      "first_deficit_day_end_cash_10": 0.0,
+      "first_deficit_intraday_cash_35": -2497.5024975026026,
+      "negative_day_end_cash_sessions": 1231,
+      "min_cash_35": -18743144.63695723
+    }
+  },
+  "benchmark": {
+    "start": "2017-01-03",
+    "end": "2025-12-31",
+    "sessions": 2194,
+    "factor": 4.506344860662459,
+    "cagr": 0.1820807861414151,
+    "mdd": -0.3269602972075044,
+    "annual": {
+      "2017": 0.15408300527031216,
+      "2018": -0.04584540838886009,
+      "2019": 0.30915325199508215,
+      "2020": 0.29242218663643116,
+      "2021": 0.20963425386115064,
+      "2022": -0.20532573393411901,
+      "2023": 0.2609083951134501,
+      "2024": 0.4683013048881506,
+      "2025": 0.3590386041796769
+    },
+    "entry_fee_35": 3189.812185,
+    "shares": 12599,
+    "purchase_notional": 911374.9099999999,
+    "basis": "saved modeled purchase and gross total-return index"
+  },
+  "prefix_before_first_cash_deficit": {
+    "V5": {
+      "start": "2017-01-03",
+      "end": "2017-03-13",
+      "sessions": 43,
+      "factor": 1.0,
+      "cagr": null,
+      "mdd": 0.0,
+      "annual": {
+        "2017": 0.0
+      }
+    },
+    "held250": {
+      "start": "2017-01-03",
+      "end": "2017-03-13",
+      "sessions": 43,
+      "factor": 1.0,
+      "cagr": null,
+      "mdd": 0.0,
+      "annual": {
+        "2017": 0.0
+      }
+    },
+    "0050": {
+      "start": "2017-01-03",
+      "end": "2017-03-13",
+      "sessions": 43,
+      "factor": 1.02050496248399,
+      "cagr": null,
+      "mdd": -0.023595400902219454,
+      "annual": {
+        "2017": 0.02050496248398992
+      }
+    }
+  }
+}

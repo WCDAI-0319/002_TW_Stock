@@ -1,0 +1,75 @@
+{
+  "uses_2026_outcomes": false,
+  "status": "PAIRED_REPLAY_NOT_RUN",
+  "G_ledger": {
+    "sessions": 2194,
+    "states": {
+      "NA": 23,
+      "YELLOW": 1046,
+      "GREEN": 642,
+      "ORANGE": 364,
+      "RED": 119
+    },
+    "cap_decreases": 279,
+    "cap_increases": 286,
+    "recovery_wave_1_true": 0,
+    "recovery_wave_2_true": 0
+  },
+  "P3_8": {
+    "materialized_observations": 0,
+    "certification": [
+      {
+        "final_certification_status": "PIT_AMBER_EXPLICIT_GAP",
+        "materialized_l1_panel": "",
+        "materialized_l2_feature": "",
+        "valid_from_available_at": "",
+        "valid_to_available_at": "",
+        "gap_classification": "ACQUISITION_OR_MATERIALIZATION_GAP"
+      }
+    ]
+  },
+  "saved_fill_timing": {
+    "V5": {
+      "rows": 22305,
+      "saved_model_fill_session_lag": {
+        "1": 22305
+      },
+      "missing_or_outside_calendar": 0,
+      "reason_counts": {
+        "NEW_ENTRY": 2242,
+        "RANK_DEMOTION_REDUCE": 4456,
+        "ADD": 7934,
+        "G_REDUCTION": 6060,
+        "EXIT": 325,
+        "REPLACEMENT": 1288
+      },
+      "order_submission_timestamp_evidence": null
+    },
+    "held250": {
+      "rows": 21668,
+      "saved_model_fill_session_lag": {
+        "1": 21668
+      },
+      "missing_or_outside_calendar": 0,
+      "reason_counts": {
+        "NEW_ENTRY": 2242,
+        "RANK_DEMOTION_REDUCE": 4351,
+        "ADD": 7574,
+        "G_REDUCTION": 5866,
+        "EXIT": 321,
+        "REPLACEMENT": 1314
+      },
+      "order_submission_timestamp_evidence": null
+    }
+  },
+  "missing": [
+    "historical validated source capture and decision availability",
+    "same-scope denominator",
+    "causal and fundable 35 bps incumbent replay"
+  ],
+  "input_sha256": {
+    "DATA/derived/job4_corrective_gcond_jev_20260927/g_closure/FALSE_BRAKE_YELLOW75/daily_g_ledger.csv": "b213db4f31236204e252a3cab1f45b525f587df0d7ad122dea23178422fc3c10",
+    "DATA/derived/job2_block_e/allocation_candidates_20260921_v3/light_switch_015_replay/sensor_risk_observations.csv": "0078e78471ec68f2883f04b79badb5ef4f9bd0fe157152a5d30b240b3d8bbaad",
+    "DATA/derived/job2_block_e/allocation_candidates_20260921_v3/light_switch_015_replay/sensor_source_certification_matrix.csv": "ccdb1254b7c9f2552755b407d9f628bee27adfad583199699a83ba98ecf99247"
+  }
+}
