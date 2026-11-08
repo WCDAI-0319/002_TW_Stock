@@ -1,0 +1,3576 @@
+{
+  "cash_supplement_sha256": "9674b9efcf62f02c2ca608c4048358773683385f9c686ee629475f0a2fc56caa",
+  "common_extension_sessions": 237,
+  "in_batch_opening_sha256": "e786f553387eff6f41ace60a7affdb905d5b6dc9c405f7f2c477d1857b76b387",
+  "policy_sha256": "37383de56769109f33ae789e6696e3de9bff0faeedba8f730ff229c0788d230a",
+  "preserved_sessions": 166,
+  "scenarios": {
+    "delay_one_optional_session": {
+      "confirmed_preopen": {
+        "cash_rights": [
+          {
+            "amount": "3615.00",
+            "date": "2017-09-12",
+            "kind": "DIVIDEND_PAYMENT",
+            "observed_on": "2017-09-12",
+            "symbol": "6116"
+          },
+          {
+            "amount": "2173.00",
+            "date": "2018-07-12",
+            "kind": "EX_DATE_RECEIVABLE",
+            "payment_date": "2018-08-10",
+            "shares": 410,
+            "symbol": "3026"
+          },
+          {
+            "amount": "2308.2549",
+            "date": "2018-07-26",
+            "kind": "EX_DATE_RECEIVABLE",
+            "payment_date": "2018-08-30",
+            "shares": 287,
+            "symbol": "4137"
+          },
+          {
+            "amount": "2976",
+            "date": "2018-07-31",
+            "kind": "EX_DATE_RECEIVABLE",
+            "payment_date": "2018-08-22",
+            "shares": 3968,
+            "symbol": "2633"
+          },
+          {
+            "amount": "3432.00",
+            "date": "2018-08-03",
+            "kind": "EX_DATE_RECEIVABLE",
+            "payment_date": "2018-08-31",
+            "shares": 6864,
+            "symbol": "1103"
+          },
+          {
+            "amount": "2173.00",
+            "date": "2018-08-10",
+            "kind": "DIVIDEND_PAYMENT",
+            "observed_on": "2018-08-10",
+            "symbol": "3026"
+          },
+          {
+            "amount": "2976",
+            "date": "2018-08-22",
+            "kind": "DIVIDEND_PAYMENT",
+            "observed_on": "2018-08-22",
+            "symbol": "2633"
+          }
+        ],
+        "deliveries": [
+          {
+            "buying_power": "0",
+            "code": "4976",
+            "credit_date": "2017-09-06",
+            "date": "2017-09-07",
+            "event": "PASSIVE_EXIT_ONLY",
+            "kind": "PAID_CERTIFICATE",
+            "mark": "4689.0",
+            "shares": 90,
+            "source": "TDCC_PUBLIC_BOOK_ENTRY_DATE",
+            "timing": "MODELED_AFTER_CLOSE"
+          },
+          {
+            "code": "4976",
+            "date": "2017-09-08",
+            "due": "2017-09-12",
+            "event": "PASSIVE_SALE_FILL",
+            "residual": 0,
+            "shares": 90
+          },
+          {
+            "buying_power": "0",
+            "code": "2049",
+            "credit_date": "2017-09-20",
+            "event": "CREDITED_TO_CUSTODY",
+            "kind": "STOCK_DIVIDEND",
+            "mark": "1440.0",
+            "shares": 5,
+            "source": "TDCC_PUBLIC_BOOK_ENTRY_DATE",
+            "timing": "MODELED_AFTER_CLOSE"
+          },
+          {
+            "buying_power": "0",
+            "code": "2049",
+            "credit_date": "2017-09-20",
+            "date": "2017-09-21",
+            "event": "PASSIVE_EXIT_ONLY",
+            "kind": "STOCK_DIVIDEND",
+            "mark": "1440.0",
+            "shares": 5,
+            "source": "TDCC_PUBLIC_BOOK_ENTRY_DATE",
+            "timing": "MODELED_AFTER_CLOSE"
+          },
+          {
+            "code": "2049",
+            "date": "2017-09-22",
+            "due": "2017-09-26",
+            "event": "PASSIVE_SALE_FILL",
+            "residual": 0,
+            "shares": 5
+          }
+        ],
+        "first": {
+          "G_cap": 1.0,
+          "G_stock_residual": "0",
+          "allocation_cap": 0.995935455969569,
+          "bank": "273892.51341603",
+          "bank_preopen": "174146.11686603",
+          "cash_2049_receivable": "0",
+          "confirmed_preopen_buying_power": "211964.03786603",
+          "credited_not_yet_orderable": [
+            "4976"
+          ],
+          "custody": {
+            "4976": {
+              "buying_power": "0",
+              "code": "4976",
+              "credit_date": "2017-09-06",
+              "kind": "PAID_CERTIFICATE",
+              "mark": "4333.50",
+              "shares": 90,
+              "source": "TDCC_PUBLIC_BOOK_ENTRY_DATE",
+              "timing": "MODELED_AFTER_CLOSE"
+            }
+          },
+          "date": "2017-09-07",
+          "decision_date": "2017-09-06",
+          "dividend_receivable": "3615.00",
+          "due": "2017-09-11",
+          "economic_cash": "238551.92896603",
+          "economic_names": 16,
+          "economic_stock_fraction": "0.7968738525556567662374261098",
+          "effective_holdings": "13.22628027007422084871137683",
+          "fees": "60.7089",
+          "holdings": {
+            "1597": 977,
+            "2603": 3583,
+            "3071": 4234,
+            "3288": 4000,
+            "3294": 3101,
+            "3323": 2021,
+            "3520": 1014,
+            "3629": 1599,
+            "3689": 1460,
+            "4154": 1000,
+            "4502": 611,
+            "4721": 577,
+            "5278": 680,
+            "5340": 3853,
+            "5475": 6011
+          },
+          "marked_holdings": "914516.90",
+          "nav": "1153068.82896603",
+          "ordinary_names": 15,
+          "pending_2049_fraction_cash_proxy": "2.20",
+          "pending_2049_mark": "1352.5",
+          "pending_2049_shares": 5,
+          "reserved_buying_power": "0",
+          "rights_4976_mark": "4333.50",
+          "rights_4976_paid": true,
+          "rights_4976_whole": 90,
+          "routing_phase": "TRUE_MAIN_EMPTY_ACTIVATION",
+          "stale_held_marks": {},
+          "stock_fraction": 0.7931156207041498,
+          "subscription_asset": "4333.50",
+          "subscription_paid": true,
+          "subscription_whole_shares": 90,
+          "ticket_checks": {
+            "cap_research_required": false,
+            "fillable_g_tickets_beyond_target": [],
+            "fully_filled_g_tickets": 0,
+            "fully_filled_tickets": 5,
+            "market_unfilled_g_tickets": 0,
+            "partial_tickets": 1,
+            "partially_filled_g_tickets": 0,
+            "reference_ticket_limit": 15,
+            "required_g_tickets": 0,
+            "submitted_g_tickets": 0,
+            "submitted_tickets": 9,
+            "unfilled_tickets": 3,
+            "unsubmitted_g_tickets": 0
+          },
+          "top1_stock_weight": "0.09229315239999895521621365132",
+          "top3_stock_weight": "0.2691628582846565665096298593",
+          "trade_payable": "71725.76460",
+          "trade_receivable": "27081.98015"
+        },
+        "first_tickets": [
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": null,
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_DELAY_SENSITIVITY",
+            "shares": 90,
+            "side": "SELL",
+            "status": "DEFERRED",
+            "symbol": "4976"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "4.87",
+            "lot": "ROUND",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 14000,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "2342"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "4.87",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 371,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "2342"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "23.95",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 49,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "2603"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "20.55",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 151,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "3071"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "58.50",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 10,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "3689"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "139.00",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 25,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "4502"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "56.50",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 913,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "5278"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "11.20",
+            "lot": "ROUND",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 3000,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "5340"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "11.20",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 862,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "5340"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "11.20",
+            "lot": "ROUND",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 1000,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "5475"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "11.20",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 896,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "5475"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "29.75",
+            "lot": "ROUND",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 2000,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "8924"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "29.75",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 406,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "8924"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "8.77",
+            "lot": "ROUND",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 8000,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "8935"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "8.77",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 3,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "8935"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": null,
+            "fees": "0",
+            "filled": 0,
+            "forced": false,
+            "intent_reason": "EXIT",
+            "limit": "3.24",
+            "lot": "ROUND",
+            "lot_size": 1000,
+            "lots": [],
+            "price": null,
+            "prior_close": 3.6,
+            "reason": "VOLUME_CAP",
+            "shares": 4000,
+            "side": "SELL",
+            "status": "UNFILLED",
+            "submitted_priority": 0,
+            "symbol": "3288"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": null,
+            "fees": "0",
+            "filled": 0,
+            "forced": false,
+            "intent_reason": "EXIT",
+            "limit": "16.05",
+            "lot": "ROUND",
+            "lot_size": 1000,
+            "lots": [],
+            "price": null,
+            "prior_close": 17.8,
+            "reason": "VOLUME_CAP",
+            "shares": 1000,
+            "side": "SELL",
+            "status": "UNFILLED",
+            "submitted_priority": 1,
+            "symbol": "3629"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": null,
+            "fees": "0",
+            "filled": 0,
+            "forced": false,
+            "intent_reason": "EXIT",
+            "limit": "27.25",
+            "lot": "ROUND",
+            "lot_size": 1000,
+            "lots": [],
+            "price": null,
+            "prior_close": 30.25,
+            "reason": "VOLUME_CAP",
+            "shares": 1000,
+            "side": "SELL",
+            "status": "UNFILLED",
+            "submitted_priority": 3,
+            "symbol": "4154"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": "2017-09-11",
+            "fees": "3.2025",
+            "filled": 50,
+            "forced": false,
+            "intent_reason": "EXIT",
+            "limit": "16.05",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "lots": [
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3629::2017-08-18::569",
+                4
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3629::2017-08-16::557",
+                8
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3629::2017-08-15::549",
+                6
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3629::2017-08-24::597",
+                16
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3629::2017-08-17::565",
+                1
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3629::2017-08-21::576",
+                3
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3629::2017-08-22::583",
+                11
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3629::2017-08-23::591",
+                1
+              ]
+            ],
+            "price": "18.3",
+            "prior_close": 17.8,
+            "reason": "VOLUME_CAP",
+            "shares": 649,
+            "side": "SELL",
+            "status": "PARTIAL",
+            "submitted_priority": 2,
+            "symbol": "3629"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": "2017-09-11",
+            "fees": "7.2912",
+            "filled": 24,
+            "forced": false,
+            "intent_reason": "RANK_DEMOTION_REDUCE",
+            "limit": "75.20",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "lots": [
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-28::1597::2017-08-29::605",
+                18
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-28::1597::2017-08-30::609",
+                6
+              ]
+            ],
+            "price": "86.8",
+            "prior_close": 83.5,
+            "reason": "FILLED",
+            "shares": 24,
+            "side": "SELL",
+            "status": "FILLED",
+            "submitted_priority": 4,
+            "symbol": "1597"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": "2017-09-11",
+            "fees": "2.6187",
+            "filled": 29,
+            "forced": false,
+            "intent_reason": "RANK_DEMOTION_REDUCE",
+            "limit": "23.65",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "lots": [
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-21::3294::2017-08-22::581",
+                6
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-21::3294::2017-09-01::619",
+                1
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-21::3294::2017-08-30::612",
+                3
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-21::3294::2017-08-23::589",
+                5
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-21::3294::2017-08-22::578",
+                14
+              ]
+            ],
+            "price": "25.8",
+            "prior_close": 26.25,
+            "reason": "FILLED",
+            "shares": 29,
+            "side": "SELL",
+            "status": "FILLED",
+            "submitted_priority": 5,
+            "symbol": "3294"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": "2017-09-11",
+            "fees": "10.934",
+            "filled": 80,
+            "forced": false,
+            "intent_reason": "RANK_DEMOTION_REDUCE",
+            "limit": "33.75",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "lots": [
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3323::2017-08-25::600",
+                4
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3323::2017-08-15::545",
+                23
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3323::2017-09-06::628",
+                2
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3323::2017-08-23::590",
+                4
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3323::2017-08-22::582",
+                9
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3323::2017-08-16::556",
+                19
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3323::2017-08-15::548",
+                16
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3323::2017-08-30::613",
+                3
+              ]
+            ],
+            "price": "39.05",
+            "prior_close": 37.5,
+            "reason": "FILLED",
+            "shares": 80,
+            "side": "SELL",
+            "status": "FILLED",
+            "submitted_priority": 6,
+            "symbol": "3323"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": "2017-09-11",
+            "fees": "9.135",
+            "filled": 36,
+            "forced": false,
+            "intent_reason": "RANK_DEMOTION_REDUCE",
+            "limit": "64.00",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "lots": [
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-29::3520::2017-09-01::620",
+                2
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-29::3520::2017-08-31::617",
+                5
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-29::3520::2017-08-30::614",
+                29
+              ]
+            ],
+            "price": "72.5",
+            "prior_close": 71.1,
+            "reason": "FILLED",
+            "shares": 36,
+            "side": "SELL",
+            "status": "FILLED",
+            "submitted_priority": 7,
+            "symbol": "3520"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": "2017-09-11",
+            "fees": "27.5275",
+            "filled": 55,
+            "forced": false,
+            "intent_reason": "RANK_DEMOTION_REDUCE",
+            "limit": "130.00",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "lots": [
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::4721::2017-08-28::602",
+                2
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::4721::2017-08-16::560",
+                14
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::4721::2017-08-23::593",
+                7
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::4721::2017-08-15::552",
+                32
+              ]
+            ],
+            "price": "143.0",
+            "prior_close": 144.0,
+            "reason": "FILLED",
+            "shares": 55,
+            "side": "SELL",
+            "status": "FILLED",
+            "submitted_priority": 8,
+            "symbol": "4721"
+          }
+        ],
+        "gap": {
+          "buying_power": "UNKNOWN_AFTER_BOUNDARY",
+          "custody": {},
+          "date": "2018-08-24",
+          "field": "HELD_CORPORATE_ACTION_TERMS:2027",
+          "holdings": {
+            "1447": 10309,
+            "2027": 1984,
+            "2547": 6463,
+            "2617": 4489,
+            "3219": 2000,
+            "3288": 11000,
+            "3629": 1000,
+            "3630": 773,
+            "4432": 2525,
+            "4953": 1223,
+            "4994": 1830,
+            "6021": 7403,
+            "8415": 2308
+          }
+        },
+        "last": {
+          "G_cap": 0.8,
+          "G_stock_residual": "0",
+          "allocation_cap": 0.8,
+          "bank": "412753.24672103",
+          "bank_preopen": "748476.49984103",
+          "cash_2049_receivable": "0",
+          "confirmed_preopen_buying_power": "419431.24438103",
+          "credited_not_yet_orderable": [],
+          "custody": {},
+          "date": "2018-08-23",
+          "decision_date": "2018-08-22",
+          "dividend_receivable": "5740.2549",
+          "due": "2018-08-27",
+          "economic_cash": "576301.51411103",
+          "economic_names": 13,
+          "economic_stock_fraction": "0.6331186131522922980916315236",
+          "effective_holdings": "11.80445018217967688826627372",
+          "fees": "530.80517",
+          "holdings": {
+            "1447": 10309,
+            "2027": 1984,
+            "2547": 6463,
+            "2617": 4489,
+            "3219": 2000,
+            "3288": 11000,
+            "3629": 1000,
+            "3630": 773,
+            "4432": 2525,
+            "4953": 1223,
+            "4994": 1830,
+            "6021": 7403,
+            "8415": 2308
+          },
+          "marked_holdings": "994510.02",
+          "nav": "1570811.53411103",
+          "ordinary_names": 13,
+          "pending_2049_fraction_cash_proxy": "2.20",
+          "pending_2049_mark": "0",
+          "pending_2049_shares": 0,
+          "reserved_buying_power": "80530.875",
+          "rights_4976_mark": "0",
+          "rights_4976_paid": true,
+          "rights_4976_whole": 90,
+          "routing_phase": "MAIN_HYBRID",
+          "stale_held_marks": {
+            "3288": "2018-08-21"
+          },
+          "stock_fraction": 0.6331186131522923,
+          "subscription_asset": "0",
+          "subscription_paid": true,
+          "subscription_whole_shares": 90,
+          "ticket_checks": {
+            "cap_research_required": false,
+            "fillable_g_tickets_beyond_target": [],
+            "fully_filled_g_tickets": 0,
+            "fully_filled_tickets": 12,
+            "market_unfilled_g_tickets": 0,
+            "partial_tickets": 0,
+            "partially_filled_g_tickets": 0,
+            "reference_ticket_limit": 15,
+            "required_g_tickets": 0,
+            "submitted_g_tickets": 0,
+            "submitted_tickets": 15,
+            "unfilled_tickets": 3,
+            "unsubmitted_g_tickets": 0
+          },
+          "top1_stock_weight": "0.09795215537395993255050361383",
+          "top3_stock_weight": "0.2911351762951568853976956411",
+          "trade_payable": "56643.19974",
+          "trade_receivable": "214449.012230"
+        },
+        "ledger_sha256": "dc739f6659b851821ad8a55e5981f9ecf10214ea5b0d4a859fb8b31ef4c41304",
+        "matched": {
+          "0050_cagr": null,
+          "0050_mdd": -0.0875426012352285,
+          "0050_terminal_multiple": 1.2631189112685777,
+          "annual_or_partial": {
+            "2017": {
+              "0050_return": 0.17969462381478274,
+              "complete_year": true,
+              "return": 0.26854829661102997,
+              "through": "2017-12-29"
+            },
+            "2018": {
+              "0050_return": 0.07071684974203363,
+              "complete_year": false,
+              "return": 0.2382749149618557,
+              "through": "2018-08-23"
+            }
+          },
+          "cagr": null,
+          "days": 403,
+          "first": "2017-01-03",
+          "last": "2018-08-23",
+          "mdd": -0.17916027734646833,
+          "terminal_multiple": 1.57081153411103,
+          "terminal_wealth": 1570811.53411103
+        },
+        "pending_trade": {
+          "2018-08-24": [
+            "63321.197400",
+            "56643.19974"
+          ],
+          "2018-08-27": [
+            "151127.81483",
+            "0"
+          ]
+        },
+        "preserved_inputs_sha256": {
+          "DATA/local/job5-v5-35bps-t2-preopen-four-rights/confirmed_preopen.json": "f8d6dcc41bb2f6deb2b5472cebbfff257c3db5d4bb87128042fb12e97066a26d",
+          "DATA/local/job5-v5-t2-2049-final/confirmed_preopen-extension.json": "5061c518fa513b1076348ac4fe9a22200bb131a2c4d2a14e444309fbf081587f",
+          "DATA/local/job5-v5-t2-4976-rights-final/confirmed_preopen-extension.json": "80185cbef682bec5b387186abc08a7f8a543212bc88a86c8c54fe7e1c343dcfd",
+          "DATA/local/job5-v5-t2-common-ledger-final/confirmed_preopen-extension.json": "87165434d7998901b62735f0289a12da5d7febd893e80e738fe17d6d21b3a4d4",
+          "DATA/local/job5-v5-t2-passive-delivery/delay_one_optional_session-confirmed_preopen.json": "81359e3bd4227bace8762e3cbb573e34a271ddde137f955568ea3e925030bd7f"
+        },
+        "sessions": 237,
+        "supported": {
+          "0050_cagr": null,
+          "0050_mdd": -0.0875426012352285,
+          "0050_terminal_multiple": 1.2631189112685777,
+          "annual_or_partial": {
+            "2017": {
+              "0050_return": 0.17969462381478274,
+              "complete_year": true,
+              "return": 0.26854829661102997,
+              "through": "2017-12-29"
+            },
+            "2018": {
+              "0050_return": 0.07071684974203363,
+              "complete_year": false,
+              "return": 0.2382749149618557,
+              "through": "2018-08-23"
+            }
+          },
+          "cagr": null,
+          "days": 403,
+          "first": "2017-01-03",
+          "last": "2018-08-23",
+          "mdd": -0.17916027734646833,
+          "terminal_multiple": 1.57081153411103,
+          "terminal_wealth": 1570811.53411103
+        },
+        "ticket_counts": {
+          "DEFERRED": 1067,
+          "FILLED": 1931,
+          "PARTIAL": 153,
+          "UNFILLED": 946
+        }
+      },
+      "settled_cash": {
+        "cash_rights": [
+          {
+            "amount": "2897.50",
+            "date": "2017-09-12",
+            "kind": "DIVIDEND_PAYMENT",
+            "observed_on": "2017-09-12",
+            "symbol": "6116"
+          },
+          {
+            "amount": "2406.20",
+            "date": "2018-07-12",
+            "kind": "EX_DATE_RECEIVABLE",
+            "payment_date": "2018-08-10",
+            "shares": 454,
+            "symbol": "3026"
+          },
+          {
+            "amount": "2268.0414",
+            "date": "2018-07-26",
+            "kind": "EX_DATE_RECEIVABLE",
+            "payment_date": "2018-08-30",
+            "shares": 282,
+            "symbol": "4137"
+          },
+          {
+            "amount": "3575.50",
+            "date": "2018-08-03",
+            "kind": "EX_DATE_RECEIVABLE",
+            "payment_date": "2018-08-31",
+            "shares": 7151,
+            "symbol": "1103"
+          },
+          {
+            "amount": "2406.20",
+            "date": "2018-08-10",
+            "kind": "DIVIDEND_PAYMENT",
+            "observed_on": "2018-08-10",
+            "symbol": "3026"
+          }
+        ],
+        "deliveries": [
+          {
+            "buying_power": "0",
+            "code": "4976",
+            "credit_date": "2017-09-06",
+            "date": "2017-09-07",
+            "event": "PASSIVE_EXIT_ONLY",
+            "kind": "PAID_CERTIFICATE",
+            "mark": "6512.5",
+            "shares": 125,
+            "source": "TDCC_PUBLIC_BOOK_ENTRY_DATE",
+            "timing": "MODELED_AFTER_CLOSE"
+          },
+          {
+            "code": "4976",
+            "date": "2017-09-08",
+            "due": "2017-09-12",
+            "event": "PASSIVE_SALE_FILL",
+            "residual": 0,
+            "shares": 125
+          },
+          {
+            "buying_power": "0",
+            "code": "2049",
+            "credit_date": "2017-09-20",
+            "event": "CREDITED_TO_CUSTODY",
+            "kind": "STOCK_DIVIDEND",
+            "mark": "1440.0",
+            "shares": 5,
+            "source": "TDCC_PUBLIC_BOOK_ENTRY_DATE",
+            "timing": "MODELED_AFTER_CLOSE"
+          },
+          {
+            "buying_power": "0",
+            "code": "2049",
+            "credit_date": "2017-09-20",
+            "date": "2017-09-21",
+            "event": "ORDER_ELIGIBLE_PREOPEN",
+            "kind": "STOCK_DIVIDEND",
+            "mark": "1440.0",
+            "nav_after": "1224310.36999609",
+            "nav_before": "1224310.36999609",
+            "shares": 5,
+            "source": "TDCC_PUBLIC_BOOK_ENTRY_DATE",
+            "timing": "MODELED_AFTER_CLOSE"
+          }
+        ],
+        "first": {
+          "G_cap": 1.0,
+          "G_stock_residual": "0",
+          "allocation_cap": 0.9944076924374277,
+          "bank": "395348.91702109",
+          "bank_preopen": "292841.77972109",
+          "cash_2049_receivable": "0",
+          "confirmed_preopen_buying_power": "211342.17599609",
+          "credited_not_yet_orderable": [
+            "4976"
+          ],
+          "custody": {
+            "4976": {
+              "buying_power": "0",
+              "code": "4976",
+              "credit_date": "2017-09-06",
+              "kind": "PAID_CERTIFICATE",
+              "mark": "6018.75",
+              "shares": 125,
+              "source": "TDCC_PUBLIC_BOOK_ENTRY_DATE",
+              "timing": "MODELED_AFTER_CLOSE"
+            }
+          },
+          "date": "2017-09-07",
+          "decision_date": "2017-09-06",
+          "dividend_receivable": "2897.50",
+          "due": "2017-09-11",
+          "economic_cash": "360444.90319609",
+          "economic_names": 16,
+          "economic_stock_fraction": "0.6950875499396557339186902421",
+          "effective_holdings": "11.30174547839317034896917131",
+          "fees": "51.4836",
+          "holdings": {
+            "1597": 992,
+            "2610": 6230,
+            "2640": 1099,
+            "3288": 2000,
+            "3294": 3149,
+            "3323": 2052,
+            "3629": 1546,
+            "3684": 1000,
+            "3689": 1476,
+            "4154": 1000,
+            "4502": 620,
+            "4721": 586,
+            "5278": 1078,
+            "5475": 6,
+            "8935": 4
+          },
+          "marked_holdings": "801941.72",
+          "nav": "1162386.62319609",
+          "ordinary_names": 15,
+          "pending_2049_fraction_cash_proxy": "0.80",
+          "pending_2049_mark": "1352.5",
+          "pending_2049_shares": 5,
+          "reserved_buying_power": "0",
+          "rights_4976_mark": "6018.75",
+          "rights_4976_paid": true,
+          "rights_4976_whole": 125,
+          "routing_phase": "TRUE_MAIN_EMPTY_ACTIVATION",
+          "stale_held_marks": {},
+          "stock_fraction": 0.6899096255899666,
+          "subscription_asset": "6018.75",
+          "subscription_paid": true,
+          "subscription_whole_shares": 125,
+          "ticket_checks": {
+            "cap_research_required": false,
+            "fillable_g_tickets_beyond_target": [],
+            "fully_filled_g_tickets": 0,
+            "fully_filled_tickets": 4,
+            "market_unfilled_g_tickets": 0,
+            "partial_tickets": 1,
+            "partially_filled_g_tickets": 0,
+            "reference_ticket_limit": 15,
+            "required_g_tickets": 0,
+            "submitted_g_tickets": 0,
+            "submitted_tickets": 9,
+            "unfilled_tickets": 4,
+            "unsubmitted_g_tickets": 0
+          },
+          "top1_stock_weight": "0.1065715504621160488210518517",
+          "top3_stock_weight": "0.3108416925397352669988916661",
+          "trade_payable": "69067.242225",
+          "trade_receivable": "23893.67840"
+        },
+        "first_tickets": [
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": null,
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_DELAY_SENSITIVITY",
+            "shares": 125,
+            "side": "SELL",
+            "status": "DEFERRED",
+            "symbol": "4976"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "4.87",
+            "lot": "ROUND",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 14000,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "2342"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "4.87",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 591,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "2342"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "13.80",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 226,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "2610"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "78.60",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 9,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "2640"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "20.55",
+            "lot": "ROUND",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 3000,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "3071"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "20.55",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 501,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "3071"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "58.50",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 16,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "3689"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "139.00",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 26,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "4502"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "133.00",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 529,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "4739"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "56.50",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 539,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "5278"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "11.20",
+            "lot": "ROUND",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 8000,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "5475"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "11.20",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 22,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "5475"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "29.75",
+            "lot": "ROUND",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 2000,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "8924"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "29.75",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 443,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "8924"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "8.77",
+            "lot": "ROUND",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 10000,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "8935"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "8.77",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 336,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "8935"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": null,
+            "fees": "0",
+            "filled": 0,
+            "forced": false,
+            "intent_reason": "EXIT",
+            "limit": "3.24",
+            "lot": "ROUND",
+            "lot_size": 1000,
+            "lots": [],
+            "price": null,
+            "prior_close": 3.6,
+            "reason": "VOLUME_CAP",
+            "shares": 2000,
+            "side": "SELL",
+            "status": "UNFILLED",
+            "submitted_priority": 0,
+            "symbol": "3288"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": null,
+            "fees": "0",
+            "filled": 0,
+            "forced": false,
+            "intent_reason": "EXIT",
+            "limit": "16.05",
+            "lot": "ROUND",
+            "lot_size": 1000,
+            "lots": [],
+            "price": null,
+            "prior_close": 17.8,
+            "reason": "VOLUME_CAP",
+            "shares": 1000,
+            "side": "SELL",
+            "status": "UNFILLED",
+            "submitted_priority": 1,
+            "symbol": "3629"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": null,
+            "fees": "0",
+            "filled": 0,
+            "forced": false,
+            "intent_reason": "EXIT",
+            "limit": "38.45",
+            "lot": "ROUND",
+            "lot_size": 1000,
+            "lots": [],
+            "price": null,
+            "prior_close": 42.7,
+            "reason": "VOLUME_CAP",
+            "shares": 1000,
+            "side": "SELL",
+            "status": "UNFILLED",
+            "submitted_priority": 3,
+            "symbol": "3684"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": null,
+            "fees": "0",
+            "filled": 0,
+            "forced": false,
+            "intent_reason": "EXIT",
+            "limit": "27.25",
+            "lot": "ROUND",
+            "lot_size": 1000,
+            "lots": [],
+            "price": null,
+            "prior_close": 30.25,
+            "reason": "VOLUME_CAP",
+            "shares": 1000,
+            "side": "SELL",
+            "status": "UNFILLED",
+            "submitted_priority": 4,
+            "symbol": "4154"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": "2017-09-11",
+            "fees": "3.2025",
+            "filled": 50,
+            "forced": false,
+            "intent_reason": "EXIT",
+            "limit": "16.05",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "lots": [
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3629::2017-08-15::551",
+                6
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3629::2017-08-21::574",
+                1
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3629::2017-08-17::564",
+                3
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3629::2017-08-23::590",
+                1
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3629::2017-08-24::592",
+                16
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3629::2017-08-22::581",
+                11
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3629::2017-08-16::557",
+                8
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3629::2017-08-18::570",
+                4
+              ]
+            ],
+            "price": "18.3",
+            "prior_close": 17.8,
+            "reason": "VOLUME_CAP",
+            "shares": 596,
+            "side": "SELL",
+            "status": "PARTIAL",
+            "submitted_priority": 2,
+            "symbol": "3629"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": "2017-09-11",
+            "fees": "7.2912",
+            "filled": 24,
+            "forced": false,
+            "intent_reason": "RANK_DEMOTION_REDUCE",
+            "limit": "75.20",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "lots": [
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-28::1597::2017-08-29::603",
+                17
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-28::1597::2017-08-30::607",
+                7
+              ]
+            ],
+            "price": "86.8",
+            "prior_close": 83.5,
+            "reason": "FILLED",
+            "shares": 24,
+            "side": "SELL",
+            "status": "FILLED",
+            "submitted_priority": 5,
+            "symbol": "1597"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": "2017-09-11",
+            "fees": "2.5284",
+            "filled": 28,
+            "forced": false,
+            "intent_reason": "RANK_DEMOTION_REDUCE",
+            "limit": "23.65",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "lots": [
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-21::3294::2017-09-01::613",
+                3
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-21::3294::2017-08-23::586",
+                14
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-21::3294::2017-08-22::579",
+                6
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-21::3294::2017-08-23::588",
+                5
+              ]
+            ],
+            "price": "25.8",
+            "prior_close": 26.25,
+            "reason": "FILLED",
+            "shares": 28,
+            "side": "SELL",
+            "status": "FILLED",
+            "submitted_priority": 6,
+            "symbol": "3294"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": "2017-09-11",
+            "fees": "10.934",
+            "filled": 80,
+            "forced": false,
+            "intent_reason": "RANK_DEMOTION_REDUCE",
+            "limit": "33.75",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "lots": [
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-11::3323::2017-08-15::549",
+                23
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-11::3323::2017-08-14::547",
+                23
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-11::3323::2017-08-22::580",
+                9
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-11::3323::2017-08-23::589",
+                5
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-11::3323::2017-08-29::604",
+                3
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-11::3323::2017-09-06::621",
+                1
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-11::3323::2017-08-15::550",
+                3
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-11::3323::2017-08-16::556",
+                9
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-11::3323::2017-08-25::597",
+                4
+              ]
+            ],
+            "price": "39.05",
+            "prior_close": 37.5,
+            "reason": "FILLED",
+            "shares": 80,
+            "side": "SELL",
+            "status": "FILLED",
+            "submitted_priority": 7,
+            "symbol": "3323"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": "2017-09-11",
+            "fees": "27.5275",
+            "filled": 55,
+            "forced": false,
+            "intent_reason": "RANK_DEMOTION_REDUCE",
+            "limit": "130.00",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "lots": [
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::4721::2017-08-22::585",
+                5
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::4721::2017-08-25::600",
+                5
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::4721::2017-08-16::560",
+                19
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::4721::2017-08-15::554",
+                26
+              ]
+            ],
+            "price": "143.0",
+            "prior_close": 144.0,
+            "reason": "FILLED",
+            "shares": 55,
+            "side": "SELL",
+            "status": "FILLED",
+            "submitted_priority": 8,
+            "symbol": "4721"
+          }
+        ],
+        "gap": {
+          "buying_power": "UNKNOWN_AFTER_BOUNDARY",
+          "custody": {},
+          "date": "2018-08-24",
+          "field": "HELD_CORPORATE_ACTION_TERMS:2027",
+          "holdings": {
+            "1413": 405,
+            "1418": 1000,
+            "1447": 434,
+            "2027": 2050,
+            "2547": 6679,
+            "2617": 4578,
+            "3162": 1450,
+            "3219": 2000,
+            "3288": 10000,
+            "3629": 1000,
+            "4953": 1040,
+            "4994": 452,
+            "6021": 7642,
+            "6542": 254
+          }
+        },
+        "last": {
+          "G_cap": 0.8,
+          "G_stock_residual": "0",
+          "allocation_cap": 0.8,
+          "bank": "633634.68554609",
+          "bank_preopen": "702909.11879609",
+          "cash_2049_receivable": "0",
+          "confirmed_preopen_buying_power": "598246.77824609",
+          "credited_not_yet_orderable": [],
+          "custody": {},
+          "date": "2018-08-23",
+          "decision_date": "2018-08-22",
+          "dividend_receivable": "5843.5414",
+          "due": "2018-08-27",
+          "economic_cash": "815413.95549609",
+          "economic_names": 14,
+          "economic_stock_fraction": "0.4547321826596613666654971712",
+          "effective_holdings": "9.150408834024458666330021167",
+          "fees": "388.551975",
+          "holdings": {
+            "1413": 405,
+            "1418": 1000,
+            "1447": 434,
+            "2027": 2050,
+            "2547": 6679,
+            "2617": 4578,
+            "3162": 1450,
+            "3219": 2000,
+            "3288": 10000,
+            "3629": 1000,
+            "4953": 1040,
+            "4994": 452,
+            "6021": 7642,
+            "6542": 254
+          },
+          "marked_holdings": "680023.57",
+          "nav": "1495437.52549609",
+          "ordinary_names": 14,
+          "pending_2049_fraction_cash_proxy": "0.80",
+          "pending_2049_mark": "0",
+          "pending_2049_shares": 0,
+          "reserved_buying_power": "220129.716825",
+          "rights_4976_mark": "0",
+          "rights_4976_paid": true,
+          "rights_4976_whole": 125,
+          "routing_phase": "MAIN_HYBRID",
+          "stale_held_marks": {
+            "1418": "2018-08-21",
+            "3288": "2018-08-21"
+          },
+          "stock_fraction": 0.45473218265966137,
+          "subscription_asset": "0",
+          "subscription_paid": true,
+          "subscription_whole_shares": 125,
+          "ticket_checks": {
+            "cap_research_required": false,
+            "fillable_g_tickets_beyond_target": [],
+            "fully_filled_g_tickets": 0,
+            "fully_filled_tickets": 8,
+            "market_unfilled_g_tickets": 0,
+            "partial_tickets": 1,
+            "partially_filled_g_tickets": 0,
+            "reference_ticket_limit": 15,
+            "required_g_tickets": 0,
+            "submitted_g_tickets": 0,
+            "submitted_tickets": 15,
+            "unfilled_tickets": 6,
+            "unsubmitted_g_tickets": 0
+          },
+          "top1_stock_weight": "0.1480169282955883426217123621",
+          "top3_stock_weight": "0.4325860352163969845927546306",
+          "trade_payable": "9870.797295",
+          "trade_receivable": "185805.725845"
+        },
+        "ledger_sha256": "8b6f16c4758477abbbb3084511d238ce516973a69dafacd3a409460d5fe64325",
+        "matched": {
+          "0050_cagr": null,
+          "0050_mdd": -0.0875426012352285,
+          "0050_terminal_multiple": 1.2631189112685777,
+          "annual_or_partial": {
+            "2017": {
+              "0050_return": 0.17969462381478274,
+              "complete_year": true,
+              "return": 0.22291844279608997,
+              "through": "2017-12-29"
+            },
+            "2018": {
+              "0050_return": 0.07071684974203363,
+              "complete_year": false,
+              "return": 0.22284321927217854,
+              "through": "2018-08-23"
+            }
+          },
+          "cagr": null,
+          "days": 403,
+          "first": "2017-01-03",
+          "last": "2018-08-23",
+          "mdd": -0.13562301662336607,
+          "terminal_multiple": 1.49543752549609,
+          "terminal_wealth": 1495437.52549609
+        },
+        "pending_trade": {
+          "2018-08-24": [
+            "84981.370525",
+            "0"
+          ],
+          "2018-08-27": [
+            "100824.35532",
+            "9870.797295"
+          ]
+        },
+        "preserved_inputs_sha256": {
+          "DATA/local/job5-v5-35bps-t2-preopen-four-rights/settled_cash.json": "0385d2430ff78d16adc076fc4c2b423bc7620b765f99bf80609dfc6713c175e1",
+          "DATA/local/job5-v5-t2-2049-final/settled_cash-extension.json": "3b1022974b58e8b7b48b5bcaae8a79ce99bb138b54be5a2f4374c57fefa96891",
+          "DATA/local/job5-v5-t2-4976-rights-final/settled_cash-extension.json": "7f9d6922173d67d4ba819f3199d61345886a840782e60fedf4d508ea1ce3c8d3",
+          "DATA/local/job5-v5-t2-common-ledger-final/settled_cash-extension.json": "b45ff3dc01835a249e2146b04b4ab6d447eb3f2dfb1d8716db841c3fa630509a",
+          "DATA/local/job5-v5-t2-passive-delivery/delay_one_optional_session-settled_cash.json": "0f8db5115908d583bb05b7388aa43bfb714648d7baa1a892e7e5acc25ea85a0d"
+        },
+        "sessions": 237,
+        "supported": {
+          "0050_cagr": null,
+          "0050_mdd": -0.0875426012352285,
+          "0050_terminal_multiple": 1.2631189112685777,
+          "annual_or_partial": {
+            "2017": {
+              "0050_return": 0.17969462381478274,
+              "complete_year": true,
+              "return": 0.22291844279608997,
+              "through": "2017-12-29"
+            },
+            "2018": {
+              "0050_return": 0.07071684974203363,
+              "complete_year": false,
+              "return": 0.22284321927217854,
+              "through": "2018-08-23"
+            }
+          },
+          "cagr": null,
+          "days": 403,
+          "first": "2017-01-03",
+          "last": "2018-08-23",
+          "mdd": -0.13562301662336607,
+          "terminal_multiple": 1.49543752549609,
+          "terminal_wealth": 1495437.52549609
+        },
+        "ticket_counts": {
+          "DEFERRED": 1027,
+          "FILLED": 1752,
+          "PARTIAL": 157,
+          "UNFILLED": 1146
+        }
+      }
+    },
+    "first_eligible": {
+      "confirmed_preopen": {
+        "cash_rights": [
+          {
+            "amount": "3615.00",
+            "date": "2017-09-12",
+            "kind": "DIVIDEND_PAYMENT",
+            "observed_on": "2017-09-12",
+            "symbol": "6116"
+          },
+          {
+            "amount": "2461.0662",
+            "date": "2018-07-26",
+            "kind": "EX_DATE_RECEIVABLE",
+            "payment_date": "2018-08-30",
+            "shares": 306,
+            "symbol": "4137"
+          },
+          {
+            "amount": "3356",
+            "date": "2018-07-31",
+            "kind": "EX_DATE_RECEIVABLE",
+            "payment_date": "2018-08-22",
+            "shares": 4475,
+            "symbol": "2633"
+          },
+          {
+            "amount": "3913.00",
+            "date": "2018-08-03",
+            "kind": "EX_DATE_RECEIVABLE",
+            "payment_date": "2018-08-31",
+            "shares": 7826,
+            "symbol": "1103"
+          },
+          {
+            "amount": "3356",
+            "date": "2018-08-22",
+            "kind": "DIVIDEND_PAYMENT",
+            "observed_on": "2018-08-22",
+            "symbol": "2633"
+          }
+        ],
+        "deliveries": [
+          {
+            "buying_power": "0",
+            "code": "4976",
+            "credit_date": "2017-09-06",
+            "date": "2017-09-07",
+            "event": "PASSIVE_EXIT_ONLY",
+            "kind": "PAID_CERTIFICATE",
+            "mark": "4689.0",
+            "shares": 90,
+            "source": "TDCC_PUBLIC_BOOK_ENTRY_DATE",
+            "timing": "MODELED_AFTER_CLOSE"
+          },
+          {
+            "code": "4976",
+            "date": "2017-09-07",
+            "due": "2017-09-11",
+            "event": "PASSIVE_SALE_FILL",
+            "residual": 0,
+            "shares": 90
+          },
+          {
+            "buying_power": "0",
+            "code": "2049",
+            "credit_date": "2017-09-20",
+            "event": "CREDITED_TO_CUSTODY",
+            "kind": "STOCK_DIVIDEND",
+            "mark": "1440.0",
+            "shares": 5,
+            "source": "TDCC_PUBLIC_BOOK_ENTRY_DATE",
+            "timing": "MODELED_AFTER_CLOSE"
+          },
+          {
+            "buying_power": "0",
+            "code": "2049",
+            "credit_date": "2017-09-20",
+            "date": "2017-09-21",
+            "event": "PASSIVE_EXIT_ONLY",
+            "kind": "STOCK_DIVIDEND",
+            "mark": "1440.0",
+            "shares": 5,
+            "source": "TDCC_PUBLIC_BOOK_ENTRY_DATE",
+            "timing": "MODELED_AFTER_CLOSE"
+          },
+          {
+            "code": "2049",
+            "date": "2017-09-21",
+            "due": "2017-09-25",
+            "event": "PASSIVE_SALE_FILL",
+            "residual": 0,
+            "shares": 5
+          }
+        ],
+        "first": {
+          "G_cap": 1.0,
+          "G_stock_residual": "0",
+          "allocation_cap": 0.995935455969569,
+          "bank": "273892.51341603",
+          "bank_preopen": "174146.11686603",
+          "cash_2049_receivable": "0",
+          "confirmed_preopen_buying_power": "211964.03786603",
+          "credited_not_yet_orderable": [],
+          "custody": {},
+          "date": "2017-09-07",
+          "decision_date": "2017-09-06",
+          "dividend_receivable": "3615.00",
+          "due": "2017-09-11",
+          "economic_cash": "238536.76171603",
+          "economic_names": 15,
+          "economic_stock_fraction": "0.7931260533347354352060197711",
+          "effective_holdings": "13.10567392042472055949831310",
+          "fees": "75.87615",
+          "holdings": {
+            "1597": 977,
+            "2603": 3583,
+            "3071": 4234,
+            "3288": 4000,
+            "3294": 3101,
+            "3323": 2021,
+            "3520": 1014,
+            "3629": 1599,
+            "3689": 1460,
+            "4154": 1000,
+            "4502": 611,
+            "4721": 577,
+            "5278": 680,
+            "5340": 3853,
+            "5475": 6011
+          },
+          "marked_holdings": "914516.90",
+          "nav": "1153053.66171603",
+          "ordinary_names": 15,
+          "pending_2049_fraction_cash_proxy": "2.20",
+          "pending_2049_mark": "1352.5",
+          "pending_2049_shares": 5,
+          "reserved_buying_power": "0",
+          "rights_4976_mark": "0",
+          "rights_4976_paid": true,
+          "rights_4976_whole": 90,
+          "routing_phase": "TRUE_MAIN_EMPTY_ACTIVATION",
+          "stale_held_marks": {},
+          "stock_fraction": 0.7931260533347354,
+          "subscription_asset": "0",
+          "subscription_paid": true,
+          "subscription_whole_shares": 90,
+          "ticket_checks": {
+            "cap_research_required": false,
+            "fillable_g_tickets_beyond_target": [],
+            "fully_filled_g_tickets": 0,
+            "fully_filled_tickets": 6,
+            "market_unfilled_g_tickets": 0,
+            "partial_tickets": 1,
+            "partially_filled_g_tickets": 0,
+            "reference_ticket_limit": 15,
+            "required_g_tickets": 0,
+            "submitted_g_tickets": 0,
+            "submitted_tickets": 10,
+            "unfilled_tickets": 3,
+            "unsubmitted_g_tickets": 0
+          },
+          "top1_stock_weight": "0.09273048972632435770186423017",
+          "top3_stock_weight": "0.2704383046393128437538989165",
+          "trade_payable": "71725.76460",
+          "trade_receivable": "31400.31290"
+        },
+        "first_tickets": [
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "4.87",
+            "lot": "ROUND",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 14000,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "2342"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "4.87",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 371,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "2342"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "23.95",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 49,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "2603"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "20.55",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 151,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "3071"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "58.50",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 10,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "3689"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "139.00",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 25,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "4502"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "56.50",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 913,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "5278"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "11.20",
+            "lot": "ROUND",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 3000,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "5340"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "11.20",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 862,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "5340"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "11.20",
+            "lot": "ROUND",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 1000,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "5475"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "11.20",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 896,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "5475"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "29.75",
+            "lot": "ROUND",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 2000,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "8924"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "29.75",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 406,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "8924"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "8.77",
+            "lot": "ROUND",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 8000,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "8935"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "8.77",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 3,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "8935"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": null,
+            "fees": "0",
+            "filled": 0,
+            "forced": false,
+            "intent_reason": "EXIT",
+            "limit": "3.24",
+            "lot": "ROUND",
+            "lot_size": 1000,
+            "lots": [],
+            "price": null,
+            "prior_close": 3.6,
+            "reason": "VOLUME_CAP",
+            "shares": 4000,
+            "side": "SELL",
+            "status": "UNFILLED",
+            "submitted_priority": 0,
+            "symbol": "3288"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": null,
+            "fees": "0",
+            "filled": 0,
+            "forced": false,
+            "intent_reason": "EXIT",
+            "limit": "16.05",
+            "lot": "ROUND",
+            "lot_size": 1000,
+            "lots": [],
+            "price": null,
+            "prior_close": 17.8,
+            "reason": "VOLUME_CAP",
+            "shares": 1000,
+            "side": "SELL",
+            "status": "UNFILLED",
+            "submitted_priority": 1,
+            "symbol": "3629"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": null,
+            "fees": "0",
+            "filled": 0,
+            "forced": false,
+            "intent_reason": "EXIT",
+            "limit": "27.25",
+            "lot": "ROUND",
+            "lot_size": 1000,
+            "lots": [],
+            "price": null,
+            "prior_close": 30.25,
+            "reason": "VOLUME_CAP",
+            "shares": 1000,
+            "side": "SELL",
+            "status": "UNFILLED",
+            "submitted_priority": 3,
+            "symbol": "4154"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": "2017-09-11",
+            "fees": "3.2025",
+            "filled": 50,
+            "forced": false,
+            "intent_reason": "EXIT",
+            "limit": "16.05",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "lots": [
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3629::2017-08-18::569",
+                4
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3629::2017-08-16::557",
+                8
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3629::2017-08-15::549",
+                6
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3629::2017-08-24::597",
+                16
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3629::2017-08-17::565",
+                1
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3629::2017-08-21::576",
+                3
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3629::2017-08-22::583",
+                11
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3629::2017-08-23::591",
+                1
+              ]
+            ],
+            "price": "18.3",
+            "prior_close": 17.8,
+            "reason": "VOLUME_CAP",
+            "shares": 649,
+            "side": "SELL",
+            "status": "PARTIAL",
+            "submitted_priority": 2,
+            "symbol": "3629"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": "2017-09-11",
+            "fees": "7.2912",
+            "filled": 24,
+            "forced": false,
+            "intent_reason": "RANK_DEMOTION_REDUCE",
+            "limit": "75.20",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "lots": [
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-28::1597::2017-08-29::605",
+                18
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-28::1597::2017-08-30::609",
+                6
+              ]
+            ],
+            "price": "86.8",
+            "prior_close": 83.5,
+            "reason": "FILLED",
+            "shares": 24,
+            "side": "SELL",
+            "status": "FILLED",
+            "submitted_priority": 4,
+            "symbol": "1597"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": "2017-09-11",
+            "fees": "2.6187",
+            "filled": 29,
+            "forced": false,
+            "intent_reason": "RANK_DEMOTION_REDUCE",
+            "limit": "23.65",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "lots": [
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-21::3294::2017-08-22::581",
+                6
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-21::3294::2017-09-01::619",
+                1
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-21::3294::2017-08-30::612",
+                3
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-21::3294::2017-08-23::589",
+                5
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-21::3294::2017-08-22::578",
+                14
+              ]
+            ],
+            "price": "25.8",
+            "prior_close": 26.25,
+            "reason": "FILLED",
+            "shares": 29,
+            "side": "SELL",
+            "status": "FILLED",
+            "submitted_priority": 5,
+            "symbol": "3294"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": "2017-09-11",
+            "fees": "10.934",
+            "filled": 80,
+            "forced": false,
+            "intent_reason": "RANK_DEMOTION_REDUCE",
+            "limit": "33.75",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "lots": [
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3323::2017-08-25::600",
+                4
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3323::2017-08-15::545",
+                23
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3323::2017-09-06::628",
+                2
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3323::2017-08-23::590",
+                4
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3323::2017-08-22::582",
+                9
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3323::2017-08-16::556",
+                19
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3323::2017-08-15::548",
+                16
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3323::2017-08-30::613",
+                3
+              ]
+            ],
+            "price": "39.05",
+            "prior_close": 37.5,
+            "reason": "FILLED",
+            "shares": 80,
+            "side": "SELL",
+            "status": "FILLED",
+            "submitted_priority": 6,
+            "symbol": "3323"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": "2017-09-11",
+            "fees": "9.135",
+            "filled": 36,
+            "forced": false,
+            "intent_reason": "RANK_DEMOTION_REDUCE",
+            "limit": "64.00",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "lots": [
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-29::3520::2017-09-01::620",
+                2
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-29::3520::2017-08-31::617",
+                5
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-29::3520::2017-08-30::614",
+                29
+              ]
+            ],
+            "price": "72.5",
+            "prior_close": 71.1,
+            "reason": "FILLED",
+            "shares": 36,
+            "side": "SELL",
+            "status": "FILLED",
+            "submitted_priority": 7,
+            "symbol": "3520"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": "2017-09-11",
+            "fees": "27.5275",
+            "filled": 55,
+            "forced": false,
+            "intent_reason": "RANK_DEMOTION_REDUCE",
+            "limit": "130.00",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "lots": [
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::4721::2017-08-28::602",
+                2
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::4721::2017-08-16::560",
+                14
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::4721::2017-08-23::593",
+                7
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::4721::2017-08-15::552",
+                32
+              ]
+            ],
+            "price": "143.0",
+            "prior_close": 144.0,
+            "reason": "FILLED",
+            "shares": 55,
+            "side": "SELL",
+            "status": "FILLED",
+            "submitted_priority": 8,
+            "symbol": "4721"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": "2017-09-11",
+            "fees": "15.16725",
+            "filled": 90,
+            "forced": false,
+            "intent_reason": "PASSIVE_CUSTODY_EXIT",
+            "limit": "46.90",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "lots": [
+              [
+                "CORPORATE_ACTION::PAID_CERTIFICATE::2017-09-06::confirmed_preopen::4976",
+                90
+              ]
+            ],
+            "price": "48.15",
+            "prior_close": 52.1,
+            "reason": "FILLED",
+            "shares": 90,
+            "side": "SELL",
+            "status": "FILLED",
+            "submitted_priority": 9,
+            "symbol": "4976"
+          }
+        ],
+        "gap": {
+          "buying_power": "UNKNOWN_AFTER_BOUNDARY",
+          "custody": {},
+          "date": "2018-08-24",
+          "field": "HELD_CORPORATE_ACTION_TERMS:2027",
+          "holdings": {
+            "1413": 855,
+            "1418": 1000,
+            "1447": 11539,
+            "2027": 2221,
+            "2547": 7235,
+            "2617": 5024,
+            "3219": 2000,
+            "3288": 12000,
+            "3629": 1000,
+            "3630": 877,
+            "4432": 2826,
+            "4953": 1165,
+            "4994": 1889,
+            "6021": 8560
+          }
+        },
+        "last": {
+          "G_cap": 0.8,
+          "G_stock_residual": "0",
+          "allocation_cap": 0.8,
+          "bank": "533139.53352103",
+          "bank_preopen": "775969.24177603",
+          "cash_2049_receivable": "0",
+          "confirmed_preopen_buying_power": "485193.01613603",
+          "credited_not_yet_orderable": [],
+          "custody": {},
+          "date": "2018-08-23",
+          "decision_date": "2018-08-22",
+          "dividend_receivable": "6374.0662",
+          "due": "2018-08-27",
+          "economic_cash": "625469.68787103",
+          "economic_names": 14,
+          "economic_stock_fraction": "0.6193180210560686382650261508",
+          "effective_holdings": "11.13680073180115740834859765",
+          "fees": "557.084465",
+          "holdings": {
+            "1413": 855,
+            "1418": 1000,
+            "1447": 11539,
+            "2027": 2221,
+            "2547": 7235,
+            "2617": 5024,
+            "3219": 2000,
+            "3288": 12000,
+            "3629": 1000,
+            "3630": 877,
+            "4432": 2826,
+            "4953": 1165,
+            "4994": 1889,
+            "6021": 8560
+          },
+          "marked_holdings": "1017554.47",
+          "nav": "1643024.15787103",
+          "ordinary_names": 14,
+          "pending_2049_fraction_cash_proxy": "2.20",
+          "pending_2049_mark": "0",
+          "pending_2049_shares": 0,
+          "reserved_buying_power": "94301.654625",
+          "rights_4976_mark": "0",
+          "rights_4976_paid": true,
+          "rights_4976_whole": 90,
+          "routing_phase": "MAIN_HYBRID",
+          "stale_held_marks": {
+            "1418": "2018-08-21",
+            "3288": "2018-08-21"
+          },
+          "stock_fraction": 0.6193180210560686,
+          "subscription_asset": "0",
+          "subscription_paid": true,
+          "subscription_whole_shares": 90,
+          "ticket_checks": {
+            "cap_research_required": false,
+            "fillable_g_tickets_beyond_target": [],
+            "fully_filled_g_tickets": 0,
+            "fully_filled_tickets": 12,
+            "market_unfilled_g_tickets": 0,
+            "partial_tickets": 0,
+            "partially_filled_g_tickets": 0,
+            "reference_ticket_limit": 15,
+            "required_g_tickets": 0,
+            "submitted_g_tickets": 0,
+            "submitted_tickets": 15,
+            "unfilled_tickets": 3,
+            "unsubmitted_g_tickets": 0
+          },
+          "top1_stock_weight": "0.1071697911169315584648751039",
+          "top3_stock_weight": "0.3185080598191465858333854108",
+          "trade_payable": "131155.051635",
+          "trade_receivable": "217108.939785"
+        },
+        "ledger_sha256": "80874c6a43d65c4e1ebb4d05c63a1eb262a380a9a704e87a7734876ac6c0ddaf",
+        "matched": {
+          "0050_cagr": null,
+          "0050_mdd": -0.0875426012352285,
+          "0050_terminal_multiple": 1.2631189112685777,
+          "annual_or_partial": {
+            "2017": {
+              "0050_return": 0.17969462381478274,
+              "complete_year": true,
+              "return": 0.32194385105602996,
+              "through": "2017-12-29"
+            },
+            "2018": {
+              "0050_return": 0.07071684974203363,
+              "complete_year": false,
+              "return": 0.2428849807489979,
+              "through": "2018-08-23"
+            }
+          },
+          "cagr": null,
+          "days": 403,
+          "first": "2017-01-03",
+          "last": "2018-08-23",
+          "mdd": -0.16293969349520243,
+          "terminal_multiple": 1.64302415787103,
+          "terminal_wealth": 1643024.15787103
+        },
+        "pending_trade": {
+          "2018-08-24": [
+            "70810.542625",
+            "118757.06001"
+          ],
+          "2018-08-27": [
+            "146298.397160",
+            "12397.991625"
+          ]
+        },
+        "preserved_inputs_sha256": {
+          "DATA/local/job5-v5-35bps-t2-preopen-four-rights/confirmed_preopen.json": "f8d6dcc41bb2f6deb2b5472cebbfff257c3db5d4bb87128042fb12e97066a26d",
+          "DATA/local/job5-v5-t2-2049-final/confirmed_preopen-extension.json": "5061c518fa513b1076348ac4fe9a22200bb131a2c4d2a14e444309fbf081587f",
+          "DATA/local/job5-v5-t2-4976-rights-final/confirmed_preopen-extension.json": "80185cbef682bec5b387186abc08a7f8a543212bc88a86c8c54fe7e1c343dcfd",
+          "DATA/local/job5-v5-t2-common-ledger-final/confirmed_preopen-extension.json": "87165434d7998901b62735f0289a12da5d7febd893e80e738fe17d6d21b3a4d4",
+          "DATA/local/job5-v5-t2-passive-delivery/first_eligible-confirmed_preopen.json": "36836a7b27a8f6aa4bfc57ce6e78d4912d103601b2f5224cad5fb0cf71b0fc47"
+        },
+        "sessions": 237,
+        "supported": {
+          "0050_cagr": null,
+          "0050_mdd": -0.0875426012352285,
+          "0050_terminal_multiple": 1.2631189112685777,
+          "annual_or_partial": {
+            "2017": {
+              "0050_return": 0.17969462381478274,
+              "complete_year": true,
+              "return": 0.32194385105602996,
+              "through": "2017-12-29"
+            },
+            "2018": {
+              "0050_return": 0.07071684974203363,
+              "complete_year": false,
+              "return": 0.2428849807489979,
+              "through": "2018-08-23"
+            }
+          },
+          "cagr": null,
+          "days": 403,
+          "first": "2017-01-03",
+          "last": "2018-08-23",
+          "mdd": -0.16293969349520243,
+          "terminal_multiple": 1.64302415787103,
+          "terminal_wealth": 1643024.15787103
+        },
+        "ticket_counts": {
+          "DEFERRED": 1186,
+          "FILLED": 1956,
+          "PARTIAL": 140,
+          "UNFILLED": 1041
+        }
+      },
+      "settled_cash": {
+        "cash_rights": [
+          {
+            "amount": "2897.50",
+            "date": "2017-09-12",
+            "kind": "DIVIDEND_PAYMENT",
+            "observed_on": "2017-09-12",
+            "symbol": "6116"
+          },
+          {
+            "amount": "2115.2301",
+            "date": "2018-07-26",
+            "kind": "EX_DATE_RECEIVABLE",
+            "payment_date": "2018-08-30",
+            "shares": 263,
+            "symbol": "4137"
+          },
+          {
+            "amount": "3367.00",
+            "date": "2018-08-03",
+            "kind": "EX_DATE_RECEIVABLE",
+            "payment_date": "2018-08-31",
+            "shares": 6734,
+            "symbol": "1103"
+          }
+        ],
+        "deliveries": [
+          {
+            "buying_power": "0",
+            "code": "4976",
+            "credit_date": "2017-09-06",
+            "date": "2017-09-07",
+            "event": "PASSIVE_EXIT_ONLY",
+            "kind": "PAID_CERTIFICATE",
+            "mark": "6512.5",
+            "shares": 125,
+            "source": "TDCC_PUBLIC_BOOK_ENTRY_DATE",
+            "timing": "MODELED_AFTER_CLOSE"
+          },
+          {
+            "code": "4976",
+            "date": "2017-09-07",
+            "due": "2017-09-11",
+            "event": "PASSIVE_SALE_FILL",
+            "residual": 0,
+            "shares": 125
+          },
+          {
+            "buying_power": "0",
+            "code": "2049",
+            "credit_date": "2017-09-20",
+            "event": "CREDITED_TO_CUSTODY",
+            "kind": "STOCK_DIVIDEND",
+            "mark": "1440.0",
+            "shares": 5,
+            "source": "TDCC_PUBLIC_BOOK_ENTRY_DATE",
+            "timing": "MODELED_AFTER_CLOSE"
+          },
+          {
+            "buying_power": "0",
+            "code": "2049",
+            "credit_date": "2017-09-20",
+            "date": "2017-09-21",
+            "event": "ORDER_ELIGIBLE_PREOPEN",
+            "kind": "STOCK_DIVIDEND",
+            "mark": "1440.0",
+            "nav_after": "1198564.65664609",
+            "nav_before": "1198564.65664609",
+            "shares": 5,
+            "source": "TDCC_PUBLIC_BOOK_ENTRY_DATE",
+            "timing": "MODELED_AFTER_CLOSE"
+          }
+        ],
+        "first": {
+          "G_cap": 1.0,
+          "G_stock_residual": "0",
+          "allocation_cap": 0.9944076924374277,
+          "bank": "395348.91702109",
+          "bank_preopen": "292841.77972109",
+          "cash_2049_receivable": "0",
+          "confirmed_preopen_buying_power": "211342.17599609",
+          "credited_not_yet_orderable": [],
+          "custody": {},
+          "date": "2017-09-07",
+          "decision_date": "2017-09-06",
+          "dividend_receivable": "2897.50",
+          "due": "2017-09-11",
+          "economic_cash": "360423.83757109",
+          "economic_names": 15,
+          "economic_stock_fraction": "0.6899221288660331247460536572",
+          "effective_holdings": "11.14097934024587726556154224",
+          "fees": "72.549225",
+          "holdings": {
+            "1597": 992,
+            "2610": 6230,
+            "2640": 1099,
+            "3288": 2000,
+            "3294": 3149,
+            "3323": 2052,
+            "3629": 1546,
+            "3684": 1000,
+            "3689": 1476,
+            "4154": 1000,
+            "4502": 620,
+            "4721": 586,
+            "5278": 1078,
+            "5475": 6,
+            "8935": 4
+          },
+          "marked_holdings": "801941.72",
+          "nav": "1162365.55757109",
+          "ordinary_names": 15,
+          "pending_2049_fraction_cash_proxy": "0.80",
+          "pending_2049_mark": "1352.5",
+          "pending_2049_shares": 5,
+          "reserved_buying_power": "0",
+          "rights_4976_mark": "0",
+          "rights_4976_paid": true,
+          "rights_4976_whole": 125,
+          "routing_phase": "TRUE_MAIN_EMPTY_ACTIVATION",
+          "stale_held_marks": {},
+          "stock_fraction": 0.6899221288660331,
+          "subscription_asset": "0",
+          "subscription_paid": true,
+          "subscription_whole_shares": 125,
+          "ticket_checks": {
+            "cap_research_required": false,
+            "fillable_g_tickets_beyond_target": [],
+            "fully_filled_g_tickets": 0,
+            "fully_filled_tickets": 5,
+            "market_unfilled_g_tickets": 0,
+            "partial_tickets": 1,
+            "partially_filled_g_tickets": 0,
+            "reference_ticket_limit": 15,
+            "required_g_tickets": 0,
+            "submitted_g_tickets": 0,
+            "submitted_tickets": 10,
+            "unfilled_tickets": 4,
+            "unsubmitted_g_tickets": 0
+          },
+          "top1_stock_weight": "0.1073713935222125617806740370",
+          "top3_stock_weight": "0.3131746282011615507421162725",
+          "trade_payable": "69067.242225",
+          "trade_receivable": "29891.362775"
+        },
+        "first_tickets": [
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "4.87",
+            "lot": "ROUND",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 14000,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "2342"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "4.87",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 591,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "2342"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "13.80",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 226,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "2610"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "78.60",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 9,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "2640"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "20.55",
+            "lot": "ROUND",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 3000,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "3071"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "20.55",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 501,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "3071"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "58.50",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 16,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "3689"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "139.00",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 26,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "4502"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "133.00",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 529,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "4739"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "56.50",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 539,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "5278"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "11.20",
+            "lot": "ROUND",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 8000,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "5475"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "11.20",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 22,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "5475"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "29.75",
+            "lot": "ROUND",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 2000,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "8924"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "29.75",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 443,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "8924"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "8.77",
+            "lot": "ROUND",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 10000,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "8935"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "filled": 0,
+            "forced": false,
+            "limit": "8.77",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "reason": "PASSIVE_OVERFLOW_NEW_BUYS_DEFERRED",
+            "shares": 336,
+            "side": "BUY",
+            "status": "DEFERRED",
+            "symbol": "8935"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": null,
+            "fees": "0",
+            "filled": 0,
+            "forced": false,
+            "intent_reason": "EXIT",
+            "limit": "3.24",
+            "lot": "ROUND",
+            "lot_size": 1000,
+            "lots": [],
+            "price": null,
+            "prior_close": 3.6,
+            "reason": "VOLUME_CAP",
+            "shares": 2000,
+            "side": "SELL",
+            "status": "UNFILLED",
+            "submitted_priority": 0,
+            "symbol": "3288"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": null,
+            "fees": "0",
+            "filled": 0,
+            "forced": false,
+            "intent_reason": "EXIT",
+            "limit": "16.05",
+            "lot": "ROUND",
+            "lot_size": 1000,
+            "lots": [],
+            "price": null,
+            "prior_close": 17.8,
+            "reason": "VOLUME_CAP",
+            "shares": 1000,
+            "side": "SELL",
+            "status": "UNFILLED",
+            "submitted_priority": 1,
+            "symbol": "3629"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": null,
+            "fees": "0",
+            "filled": 0,
+            "forced": false,
+            "intent_reason": "EXIT",
+            "limit": "38.45",
+            "lot": "ROUND",
+            "lot_size": 1000,
+            "lots": [],
+            "price": null,
+            "prior_close": 42.7,
+            "reason": "VOLUME_CAP",
+            "shares": 1000,
+            "side": "SELL",
+            "status": "UNFILLED",
+            "submitted_priority": 3,
+            "symbol": "3684"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": null,
+            "fees": "0",
+            "filled": 0,
+            "forced": false,
+            "intent_reason": "EXIT",
+            "limit": "27.25",
+            "lot": "ROUND",
+            "lot_size": 1000,
+            "lots": [],
+            "price": null,
+            "prior_close": 30.25,
+            "reason": "VOLUME_CAP",
+            "shares": 1000,
+            "side": "SELL",
+            "status": "UNFILLED",
+            "submitted_priority": 4,
+            "symbol": "4154"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": "2017-09-11",
+            "fees": "3.2025",
+            "filled": 50,
+            "forced": false,
+            "intent_reason": "EXIT",
+            "limit": "16.05",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "lots": [
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3629::2017-08-15::551",
+                6
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3629::2017-08-21::574",
+                1
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3629::2017-08-17::564",
+                3
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3629::2017-08-23::590",
+                1
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3629::2017-08-24::592",
+                16
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3629::2017-08-22::581",
+                11
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3629::2017-08-16::557",
+                8
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::3629::2017-08-18::570",
+                4
+              ]
+            ],
+            "price": "18.3",
+            "prior_close": 17.8,
+            "reason": "VOLUME_CAP",
+            "shares": 596,
+            "side": "SELL",
+            "status": "PARTIAL",
+            "submitted_priority": 2,
+            "symbol": "3629"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": "2017-09-11",
+            "fees": "7.2912",
+            "filled": 24,
+            "forced": false,
+            "intent_reason": "RANK_DEMOTION_REDUCE",
+            "limit": "75.20",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "lots": [
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-28::1597::2017-08-29::603",
+                17
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-28::1597::2017-08-30::607",
+                7
+              ]
+            ],
+            "price": "86.8",
+            "prior_close": 83.5,
+            "reason": "FILLED",
+            "shares": 24,
+            "side": "SELL",
+            "status": "FILLED",
+            "submitted_priority": 5,
+            "symbol": "1597"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": "2017-09-11",
+            "fees": "2.5284",
+            "filled": 28,
+            "forced": false,
+            "intent_reason": "RANK_DEMOTION_REDUCE",
+            "limit": "23.65",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "lots": [
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-21::3294::2017-09-01::613",
+                3
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-21::3294::2017-08-23::586",
+                14
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-21::3294::2017-08-22::579",
+                6
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-21::3294::2017-08-23::588",
+                5
+              ]
+            ],
+            "price": "25.8",
+            "prior_close": 26.25,
+            "reason": "FILLED",
+            "shares": 28,
+            "side": "SELL",
+            "status": "FILLED",
+            "submitted_priority": 6,
+            "symbol": "3294"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": "2017-09-11",
+            "fees": "10.934",
+            "filled": 80,
+            "forced": false,
+            "intent_reason": "RANK_DEMOTION_REDUCE",
+            "limit": "33.75",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "lots": [
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-11::3323::2017-08-15::549",
+                23
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-11::3323::2017-08-14::547",
+                23
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-11::3323::2017-08-22::580",
+                9
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-11::3323::2017-08-23::589",
+                5
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-11::3323::2017-08-29::604",
+                3
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-11::3323::2017-09-06::621",
+                1
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-11::3323::2017-08-15::550",
+                3
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-11::3323::2017-08-16::556",
+                9
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-11::3323::2017-08-25::597",
+                4
+              ]
+            ],
+            "price": "39.05",
+            "prior_close": 37.5,
+            "reason": "FILLED",
+            "shares": 80,
+            "side": "SELL",
+            "status": "FILLED",
+            "submitted_priority": 7,
+            "symbol": "3323"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": "2017-09-11",
+            "fees": "27.5275",
+            "filled": 55,
+            "forced": false,
+            "intent_reason": "RANK_DEMOTION_REDUCE",
+            "limit": "130.00",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "lots": [
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::4721::2017-08-22::585",
+                5
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::4721::2017-08-25::600",
+                5
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::4721::2017-08-16::560",
+                19
+              ],
+              [
+                "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-08-14::4721::2017-08-15::554",
+                26
+              ]
+            ],
+            "price": "143.0",
+            "prior_close": 144.0,
+            "reason": "FILLED",
+            "shares": 55,
+            "side": "SELL",
+            "status": "FILLED",
+            "submitted_priority": 8,
+            "symbol": "4721"
+          },
+          {
+            "date": "2017-09-07",
+            "decision_date": "2017-09-06",
+            "due": "2017-09-11",
+            "fees": "21.065625",
+            "filled": 125,
+            "forced": false,
+            "intent_reason": "PASSIVE_CUSTODY_EXIT",
+            "limit": "46.90",
+            "lot": "ODD",
+            "lot_size": 1000,
+            "lots": [
+              [
+                "CORPORATE_ACTION::PAID_CERTIFICATE::2017-09-06::settled_cash::4976",
+                125
+              ]
+            ],
+            "price": "48.15",
+            "prior_close": 52.1,
+            "reason": "FILLED",
+            "shares": 125,
+            "side": "SELL",
+            "status": "FILLED",
+            "submitted_priority": 9,
+            "symbol": "4976"
+          }
+        ],
+        "gap": {
+          "buying_power": "UNKNOWN_AFTER_BOUNDARY",
+          "custody": {},
+          "date": "2018-08-24",
+          "field": "HELD_CORPORATE_ACTION_TERMS:2027",
+          "holdings": {
+            "1413": 971,
+            "1418": 1000,
+            "1447": 9798,
+            "2027": 1885,
+            "2547": 6143,
+            "2617": 4266,
+            "3219": 2000,
+            "3288": 9000,
+            "3629": 1000,
+            "3630": 831,
+            "4432": 1632,
+            "4953": 910,
+            "6021": 6688,
+            "8415": 2085
+          }
+        },
+        "last": {
+          "G_cap": 0.8,
+          "G_stock_residual": "0",
+          "allocation_cap": 0.8,
+          "bank": "493311.43591109",
+          "bank_preopen": "725894.98913609",
+          "cash_2049_receivable": "0",
+          "confirmed_preopen_buying_power": "418035.05750609",
+          "credited_not_yet_orderable": [],
+          "custody": {},
+          "date": "2018-08-23",
+          "decision_date": "2018-08-22",
+          "dividend_receivable": "5482.2301",
+          "due": "2018-08-27",
+          "economic_cash": "562483.11424109",
+          "economic_names": 14,
+          "economic_stock_fraction": "0.5946908655694883324331468290",
+          "effective_holdings": "11.43698202236439677079010285",
+          "fees": "407.944565",
+          "holdings": {
+            "1413": 971,
+            "1418": 1000,
+            "1447": 9798,
+            "2027": 1885,
+            "2547": 6143,
+            "2617": 4266,
+            "3219": 2000,
+            "3288": 9000,
+            "3629": 1000,
+            "3630": 831,
+            "4432": 1632,
+            "4953": 910,
+            "6021": 6688,
+            "8415": 2085
+          },
+          "marked_holdings": "825304.79",
+          "nav": "1387787.90424109",
+          "ordinary_names": 14,
+          "pending_2049_fraction_cash_proxy": "0.80",
+          "pending_2049_mark": "0",
+          "pending_2049_shares": 0,
+          "reserved_buying_power": "85271.760225",
+          "rights_4976_mark": "0",
+          "rights_4976_paid": true,
+          "rights_4976_whole": 125,
+          "routing_phase": "MAIN_HYBRID",
+          "stale_held_marks": {
+            "1418": "2018-08-21",
+            "3288": "2018-08-21"
+          },
+          "stock_fraction": 0.5946908655694884,
+          "subscription_asset": "0",
+          "subscription_paid": true,
+          "subscription_whole_shares": 125,
+          "ticket_checks": {
+            "cap_research_required": false,
+            "fillable_g_tickets_beyond_target": [],
+            "fully_filled_g_tickets": 0,
+            "fully_filled_tickets": 12,
+            "market_unfilled_g_tickets": 0,
+            "partial_tickets": 0,
+            "partially_filled_g_tickets": 0,
+            "reference_ticket_limit": 15,
+            "required_g_tickets": 0,
+            "submitted_g_tickets": 0,
+            "submitted_tickets": 15,
+            "unfilled_tickets": 3,
+            "unsubmitted_g_tickets": 0
+          },
+          "top1_stock_weight": "0.1121446296222272016620671740",
+          "top3_stock_weight": "0.3320347141084689451517662948",
+          "trade_payable": "94015.787580",
+          "trade_receivable": "157704.43581"
+        },
+        "ledger_sha256": "f4aacf3600681ffa76faf5adee77b936bce0276189575ce59a2966fd63a0dc3c",
+        "matched": {
+          "0050_cagr": null,
+          "0050_mdd": -0.0875426012352285,
+          "0050_terminal_multiple": 1.2631189112685777,
+          "annual_or_partial": {
+            "2017": {
+              "0050_return": 0.17969462381478274,
+              "complete_year": true,
+              "return": 0.19048394271609004,
+              "through": "2017-12-29"
+            },
+            "2018": {
+              "0050_return": 0.07071684974203363,
+              "complete_year": false,
+              "return": 0.16573424843921103,
+              "through": "2018-08-23"
+            }
+          },
+          "cagr": null,
+          "days": 403,
+          "first": "2017-01-03",
+          "last": "2018-08-23",
+          "mdd": -0.1645595569371634,
+          "terminal_multiple": 1.3877879042410899,
+          "terminal_wealth": 1387787.90424109
+        },
+        "pending_trade": {
+          "2018-08-24": [
+            "60165.48120",
+            "75276.378405"
+          ],
+          "2018-08-27": [
+            "97538.95461",
+            "18739.409175"
+          ]
+        },
+        "preserved_inputs_sha256": {
+          "DATA/local/job5-v5-35bps-t2-preopen-four-rights/settled_cash.json": "0385d2430ff78d16adc076fc4c2b423bc7620b765f99bf80609dfc6713c175e1",
+          "DATA/local/job5-v5-t2-2049-final/settled_cash-extension.json": "3b1022974b58e8b7b48b5bcaae8a79ce99bb138b54be5a2f4374c57fefa96891",
+          "DATA/local/job5-v5-t2-4976-rights-final/settled_cash-extension.json": "7f9d6922173d67d4ba819f3199d61345886a840782e60fedf4d508ea1ce3c8d3",
+          "DATA/local/job5-v5-t2-common-ledger-final/settled_cash-extension.json": "b45ff3dc01835a249e2146b04b4ab6d447eb3f2dfb1d8716db841c3fa630509a",
+          "DATA/local/job5-v5-t2-passive-delivery/first_eligible-settled_cash.json": "1862118cf339a2dc27d7c25057d961c2649f22729433d315ea12528c79dcffc2"
+        },
+        "sessions": 237,
+        "supported": {
+          "0050_cagr": null,
+          "0050_mdd": -0.0875426012352285,
+          "0050_terminal_multiple": 1.2631189112685777,
+          "annual_or_partial": {
+            "2017": {
+              "0050_return": 0.17969462381478274,
+              "complete_year": true,
+              "return": 0.19048394271609004,
+              "through": "2017-12-29"
+            },
+            "2018": {
+              "0050_return": 0.07071684974203363,
+              "complete_year": false,
+              "return": 0.16573424843921103,
+              "through": "2018-08-23"
+            }
+          },
+          "cagr": null,
+          "days": 403,
+          "first": "2017-01-03",
+          "last": "2018-08-23",
+          "mdd": -0.1645595569371634,
+          "terminal_multiple": 1.3877879042410899,
+          "terminal_wealth": 1387787.90424109
+        },
+        "ticket_counts": {
+          "DEFERRED": 925,
+          "FILLED": 1775,
+          "PARTIAL": 146,
+          "UNFILLED": 1138
+        }
+      }
+    }
+  },
+  "source_commit": "03bddbcbd16e9400da565124c2f4fc971f3b386e",
+  "uses_2026_outcomes": false
+}

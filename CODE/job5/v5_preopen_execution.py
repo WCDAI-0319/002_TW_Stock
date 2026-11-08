@@ -233,6 +233,15 @@ class PreopenBook:
         facts = f[["code", "M_ret20", "i_revenue_confirmed", "final_rank", "main_entry_eligible"]].copy()
         return result, accepted, choices, facts
 
+    def allocation_cap(self, cap):
+        return cap
+
+    def additional_sells(self, signal, day, fresh, excess, g_cap):
+        return ()
+
+    def buy_block_reason(self, code):
+        return None
+
     def preopen(self, frame, signal, day):
         """Build frozen intents using only the preceding frame and actual settled state."""
         before_open = (pd.Timestamp(day) - pd.Timedelta(days=1)).date().isoformat()
@@ -241,7 +250,8 @@ class PreopenBook:
         prior_bank += sum((amount for (due, _), amount in self.dividends.items() if due <= before_open), ZERO)
         due = self.calendar[bisect_right(self.calendar, day) + 1]
         power = buying_power(prior_bank, prior_pending, due, settled=self.name == "settled_cash")
-        cap = float(frame.G_deployable_cap.iloc[0])
+        g_cap = float(frame.G_deployable_cap.iloc[0])
+        cap = self.allocation_cap(g_cap)
         self.wallet["cash"] = float(self.economic())
         released = self.released_lots(day)
         fresh = {code: self.marks[code] for code, flag in zip(frame.code, frame.observed_tradability_proxy, strict=True)
@@ -301,11 +311,18 @@ class PreopenBook:
                                 LOT, forced=forced, preopen_block_reason=None if code in fresh else "STALE_PRIOR_CLOSE"))
         if excess > 1e-5 and not any(order.forced and order.preopen_block_reason for order in orders):
             self.intent_changes.append({"date": day, "reason": "INTEGER_G_RESIDUAL", "marked_excess": excess})
+        for order in self.additional_sells(signal, day, fresh, excess, g_cap):
+            orders.append(order)
+            reasons[order.symbol] = "PASSIVE_CUSTODY_EXIT"
         for code in sorted(buys, key=lambda k: (PRIORITY.get(reasons[k], 5), k)):
             requested = buys[code]
             if not requested:
                 continue
             limit = limit_at_close(fresh[code], "BUY")
+            blocked = self.buy_block_reason(code)
+            if blocked:
+                orders.append(Order(code, "BUY", requested, limit, LOT, preopen_block_reason=blocked))
+                continue
             current = plan_tickets(self.policy, orders, power)
             affordable = int((power - current.reserved_buying_power) // (limit + self.policy.fee(limit)))
             count = requested if current.required_g_tickets else min(requested, affordable)
@@ -315,7 +332,7 @@ class PreopenBook:
             if count:
                 orders.append(Order(code, "BUY", count, limit, LOT))
         plan = plan_tickets(self.policy, orders, power)
-        return dict(signal=signal, day=day, due=due, power=power, cap=cap, plan=plan,
+        return dict(signal=signal, day=day, due=due, power=power, cap=g_cap, allocation_cap=cap, plan=plan,
                     accepted=accepted, released=released, choices=choices, facts=facts, reasons=reasons,
                     pools=pools, promotion_codes=routed["promotion_codes"], routing=routed["routing_phase"],
                     bank_before=prior_bank, before_open=before_open, prior_marks={order.symbol: fresh[order.symbol] for order in orders
@@ -390,7 +407,7 @@ class PreopenBook:
         if abs(self.economic() - economic - net_fill) > TOL:
             raise ValueError(f"cash and T+2 trade reconciliation failed on {day}")
         checks = observe_tickets(plan, filled)
-        self.previous_facts, self.previous_cap = ready["facts"], ready["cap"]
+        self.previous_facts, self.previous_cap = ready["facts"], ready.get("allocation_cap", ready["cap"])
         return total_fee, checks
 
     def close(self, ready, frame, fees, checks, cash_actions):
@@ -404,6 +421,8 @@ class PreopenBook:
             if not shares:
                 continue
             amount = shares * money(action["gross_cash_per_share"])
+            if action.get("floor_to_whole_ntd"):
+                amount = Decimal(int(amount))
             if (pay, code) in self.dividends:
                 raise ValueError("duplicate dividend entitlement")
             self.dividends[pay, code] = amount

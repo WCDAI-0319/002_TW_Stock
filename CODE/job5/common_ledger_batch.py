@@ -33,8 +33,8 @@ FIRST = "2017-09-06"
 STOP = "4976_CERTIFICATE_CREDIT_AND_EXECUTABLE_PATH_UNKNOWN"
 
 
-def restore(book, checkpoint, receipt):
-    require(checkpoint["last_close"] == OPENING and checkpoint["next_execution"] == FIRST, "SAVED_CURSOR_MISMATCH")
+def restore(book, checkpoint, receipt, *, cursor=(OPENING, FIRST)):
+    require((checkpoint["last_close"], checkpoint["next_execution"]) == cursor, "SAVED_CURSOR_MISMATCH")
     book.bank = Decimal(checkpoint["bank"])
     book.wallet = checkpoint["wallet"]
     book.pending = {d: tuple(map(Decimal, pair)) for d, pair in checkpoint["pending_trade"].items()}
