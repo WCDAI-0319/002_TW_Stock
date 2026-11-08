@@ -1,0 +1,421 @@
+{
+  "status": "NO_ADMISSIBLE_THREE_WAY_PAIRED_REPLAY",
+  "uses_2026_outcomes": false,
+  "full_account_replays_run": 0,
+  "scope": {
+    "start": "2018-01-01",
+    "first_session": "2018-01-02",
+    "end": "2025-12-31",
+    "sessions": 1948,
+    "warmup_2017_sessions": 246,
+    "initial_twd": 1000000,
+    "fee_bps_each_side": 35,
+    "start_holdings": 0
+  },
+  "benchmark_carry_sessions_verified": [
+    "2025-06-11",
+    "2025-06-12",
+    "2025-06-13",
+    "2025-06-16",
+    "2025-06-17"
+  ],
+  "previous_source_commit": "fe5a923855200e209245f45b37f84ff8f66db360",
+  "previous_evidence_sha256": {
+    "0050-2018-cash-benchmark.json": "ee5c401958d085e691df2efd9ab42b85726998d051a741e83c518c9c7fe192ea",
+    "2018-comparison-admission.json": "955f82048bc1b2c21d5671841b638467ae143f6eebc320bf355e52afaa9e1317",
+    "original-source-archive-recovery.json": "c8ca903df26d180df79d3d50e80e727f4d776bdbb686a70aa6bfb16c781ae0be",
+    "2018-native-reconstruction-gate.json": "8021a9e2b6081f399d6b30e1bdbb5fd3772c6de8198882e42d9b7f9c2dc14b84",
+    "twse-0050-odd-2018-01-02.json": "2adce427532dd2b9141ca3176d745efddcdee6a2a280f1ac6021b22dd0775814"
+  },
+  "dispositions": {
+    "0050": "DIRECT_REUSE_STANDALONE_IF_ACCOUNTING_AND_EXECUTION_UNCHANGED",
+    "002_original_V5_held250": "BLOCKED_ORIGINAL_SIGNAL_AND_PIT_VERSION",
+    "002_prelabel_Monster50_Rapid20": "RESEARCH_CANDIDATE_DIAGNOSTICS_ONLY",
+    "003_formal": "FROZEN_INPUTS_VERIFIED_COMMON_EXECUTION_NOT_ADMITTED",
+    "003_160x": "SEPARATE_RESEARCH_NO_EQUIVALENT_COMPLETE_ACCOUNT"
+  },
+  "002": {
+    "original_rows_reused": 496969,
+    "opening": {
+      "decision_date": "2017-12-29",
+      "first_execution_session": "2018-01-02",
+      "saved_book_source_cutoff": [
+        "DATE_CLOSE"
+      ],
+      "saved_book_rows": 1619,
+      "saved_main_rows": 0,
+      "observed_main_zero_certified": false,
+      "g_state": [
+        "YELLOW"
+      ],
+      "g_cap": 0.8,
+      "saved_activation_eligible_rows": 0,
+      "decision_independent_no_trade_prefix_sessions": 0,
+      "static_activation_flag_is_placeholder": true,
+      "decision_time_activation_candidates_before_score": 179,
+      "decision_time_activation_candidates_score_above_cash": 179,
+      "with_following_open_quote_proxy": 178,
+      "book_ca_quarantine_rows": 24
+    },
+    "january_saved_exit_witness": {
+      "rows": 23,
+      "extends_base_exit": 8,
+      "book_causal_release": "source session close, first subsequent observed open",
+      "scope": "only saved base exits, no new lifecycle construction",
+      "market_archive_sha256": "1711dff8eed15fcc9493343d7cd0792ac856a3065d235746943bb57f020079ca",
+      "same_date_2018_bars_only": 20,
+      "same_date_with_2017_warmup": 23,
+      "mismatches_with_2017_warmup": []
+    },
+    "candidate_inventory": {
+      "M50 B_PARENT_REFERENCE": {
+        "keys": 491169,
+        "sessions_with_rows": 1882,
+        "first_signal_row": "2018-04-17",
+        "last_signal_row": "2025-12-31",
+        "calendar_sessions_without_rows": 66,
+        "sessions_with_rows_by_year": {
+          "2018": 181,
+          "2019": 242,
+          "2020": 245,
+          "2021": 244,
+          "2022": 246,
+          "2023": 239,
+          "2024": 242,
+          "2025": 243
+        }
+      },
+      "M50 B_SOFT_W0.5_S3.50": {
+        "keys": 144841,
+        "sessions_with_rows": 1881,
+        "first_signal_row": "2018-04-17",
+        "last_signal_row": "2025-12-31",
+        "calendar_sessions_without_rows": 67,
+        "sessions_with_rows_by_year": {
+          "2018": 181,
+          "2019": 242,
+          "2020": 244,
+          "2021": 244,
+          "2022": 246,
+          "2023": 239,
+          "2024": 242,
+          "2025": 243
+        }
+      },
+      "Rapid20 D93_8_PARENT_UNCAPPED": {
+        "keys": 1650,
+        "sessions_with_rows": 876,
+        "first_signal_row": "2018-01-09",
+        "last_signal_row": "2025-12-31",
+        "calendar_sessions_without_rows": 1072,
+        "sessions_with_rows_by_year": {
+          "2018": 131,
+          "2019": 49,
+          "2020": 180,
+          "2021": 185,
+          "2022": 79,
+          "2023": 50,
+          "2024": 111,
+          "2025": 91
+        }
+      },
+      "Rapid20 REFINE_W_V2.100_R0.750_D36_ON": {
+        "keys": 133,
+        "sessions_with_rows": 115,
+        "first_signal_row": "2018-01-18",
+        "last_signal_row": "2025-11-13",
+        "calendar_sessions_without_rows": 1833,
+        "sessions_with_rows_by_year": {
+          "2018": 24,
+          "2019": 6,
+          "2020": 39,
+          "2021": 19,
+          "2022": 3,
+          "2023": 6,
+          "2024": 10,
+          "2025": 8
+        }
+      }
+    },
+    "opening_classification": {
+      "Monster50": "WARMUP_INSUFFICIENT",
+      "Rapid20": "UNPROVEN_EVALUATED_ZERO",
+      "V5_MAIN": "ORIGINAL_SIGNAL_MISSING",
+      "first_available_ranking_vintage": "PIT_VERSION_UNKNOWN"
+    },
+    "m50_prior_valid_sessions_required": 252,
+    "rapid20_9958_case": {
+      "signal_date": "2018-01-09",
+      "training_end": "2017-12-31",
+      "membership_reproduced_from_saved_features": true,
+      "below_frozen_ret60_rejected": true,
+      "features": {
+        "ret60": 1.47682119205298,
+        "ret10": 0.9632545931758528,
+        "vol20": 0.0492624846921049,
+        "vol5_20": 2.161769045433606,
+        "rs20": 1.3420878371798617
+      },
+      "thresholds": {
+        "ret60": 0.36477905511856096,
+        "ret10": 0.11320757865905762,
+        "vol20": 0.048567749653011555,
+        "vol5_20": 2.0386333107948307,
+        "rs20": 0.37784796357154893
+      },
+      "limitations": "Validity inferred for one retained row from nonmissing features and stored CA status; no proof of coverage, raw vintage or original MAIN.",
+      "historical_G_on_signal_date": {
+        "g_state": "GREEN",
+        "current_cap": 1.0,
+        "global_pit_source_ready": true
+      }
+    },
+    "synthetic_g_priority_case": {
+      "confirmed_low_twd": 10000,
+      "confirmed_high_twd": 11000,
+      "no_g_low_deferred": "CONFIRMED_BUYING_POWER",
+      "no_g_high_reserves_twd": "10035",
+      "with_g_submitted_lots": [
+        "ROUND",
+        "ODD"
+      ],
+      "with_g_buy_deferred": "G_EXIT_PRIORITY",
+      "observed_round_shares": 1000,
+      "observed_odd_shares": 0,
+      "observed_unfilled_g_tickets": 1
+    }
+  },
+  "003": {
+    "pinned_commit": "909e1fab1cdbbdf92f1eddb65a7c78a3ef873487",
+    "git_blobs": {
+      "MODEL/LATEST_MODEL.md": "860cab3ac97f8ea4ea37549d7c8fdd5e46fca7ae",
+      "MODEL/c1_execution_activation_20261014/strategies.json": "da245f0d8a297bc529efa01cccb2ea8da08da492",
+      "HISTORY/code_snapshots/c1_execution_activation_20261014/evaluate_frozen.py": "9f2229a6ef0ad1d39239a161308757bdf7d3ee69",
+      "HISTORY/code_snapshots/c1_execution_activation_20261014/engine_activation.py": "03777584fc4180f6f01c1cc7fd4e77405a42d3ac",
+      "HISTORY/code_snapshots/c1_execution_activation_20261014/run_study.py": "18d45e641fb0681482f51d76948aa3d741f007f1"
+    },
+    "formal_profiles": {
+      "preopen": {
+        "id": "ad99c4ef23a208ee6813ae63",
+        "profile": "preopen",
+        "variant": "maximum",
+        "historical_fee_bps": 10,
+        "path": "OHLC",
+        "max_orders": 15,
+        "risk": {},
+        "policy": {
+          "exit_first": true,
+          "exit_band": 1.0,
+          "stable_gate": 0.03,
+          "parking_max": 0.2,
+          "parking_buffer": 0.02,
+          "parking_buy_band": 1.0
+        }
+      },
+      "settled": {
+        "id": "9323baeb047083cb08208fca",
+        "profile": "settled",
+        "variant": "maximum",
+        "historical_fee_bps": 10,
+        "path": "OHLC",
+        "max_orders": 15,
+        "risk": {},
+        "policy": {
+          "exit_first": true,
+          "exit_band": 0.99
+        }
+      },
+      "preopen_risk": {
+        "id": "0afc7877bebe9c24d97c6eac",
+        "profile": "preopen",
+        "variant": "risk_reference",
+        "historical_fee_bps": 10,
+        "path": "OHLC",
+        "max_orders": 15,
+        "risk": {
+          "name": "price_light",
+          "cut": 0.75,
+          "severe_cut": 0.5,
+          "confirmation": 2,
+          "reentry_step": 0.25
+        },
+        "policy": {
+          "exit_first": true,
+          "exit_band": 1.0,
+          "stable_gate": 0.03,
+          "parking_max": 0.2,
+          "parking_buffer": 0.02,
+          "parking_buy_band": 1.0
+        }
+      },
+      "settled_risk": {
+        "id": "f5c4eeeca9dffab0507c56f7",
+        "profile": "settled",
+        "variant": "risk_reference",
+        "historical_fee_bps": 10,
+        "path": "OHLC",
+        "max_orders": 15,
+        "risk": {
+          "name": "price_light",
+          "cut": 0.75,
+          "severe_cut": 0.5,
+          "confirmation": 2,
+          "reentry_step": 0.25
+        },
+        "policy": {
+          "exit_first": true,
+          "exit_band": 0.99
+        }
+      }
+    },
+    "freeze_sha256": "111f2af6655e42cf9ce07f5cd6cce7af57bd55a9c84c42423ced70d56d5f94eb",
+    "historical_inputs_sha256": {
+      "c1_corrected_20261013/INPUT_IDENTITY.json": "756470d53984d852eaadcab641be5d4ee47f0fe935f0cb0b07b8ef617b84502e",
+      "cache/history_ca_aligned.npz": "fd13ecfe169ed981d644279511af6ceeaeb6e7c88f2046b505579553f9d903a1",
+      "c1_independent_cash/targets/9fddf7e790061db08105be87e8a26a8fabc77e748920786e88a5ccf059b7ba30.npz": "04c7227b327096ad73eb9e70eb0e321b91f4e1f6e42490cdd787d63195fe35c7",
+      "c1_risk_2341_20261014/historical_features.npz": "9320bb1f91a7edddaa4941c14288dada4c356e3d6b2ece4811386cf048c8eb59",
+      "c1_risk_2341_20261014/FEATURE_CACHE.json": "96b25040a527faba594637c0c56b1c7d7207df46d7daf25b3bf62bdba3eb79be",
+      "c1_corrected_20261013/CALENDAR.json": "5cd197edaeaaa230af356a2cd93a5ba1f561cbcec90bfbc23dba83286e9ecb9f"
+    },
+    "target_array_sha256": "547ef0cdbcdf6b26ce8c565bef84ca6444d0d5ad6c147122825980c6e836c59e",
+    "target_array_shape": [
+      2194,
+      2040
+    ],
+    "target_archive_keys": [
+      "targets"
+    ],
+    "verified_risk_feature_arrays": 12,
+    "first_session_previous_anchor": "2017-12-29",
+    "target_anchor_nonzero_weights": 6,
+    "calendar_2017_2025_sessions_match_002": 2194,
+    "due_date_comparison_sessions": 1946,
+    "due_date_differences": [
+      {
+        "trade_date": "2018-02-09",
+        "trade_sessions_plus_2": "2018-02-21",
+        "003_settlement_plus_2": "2018-02-13"
+      },
+      {
+        "trade_date": "2018-02-12",
+        "trade_sessions_plus_2": "2018-02-22",
+        "003_settlement_plus_2": "2018-02-14"
+      },
+      {
+        "trade_date": "2019-01-29",
+        "trade_sessions_plus_2": "2019-02-11",
+        "003_settlement_plus_2": "2019-01-31"
+      },
+      {
+        "trade_date": "2019-01-30",
+        "trade_sessions_plus_2": "2019-02-12",
+        "003_settlement_plus_2": "2019-02-01"
+      },
+      {
+        "trade_date": "2020-01-17",
+        "trade_sessions_plus_2": "2020-01-30",
+        "003_settlement_plus_2": "2020-01-21"
+      },
+      {
+        "trade_date": "2020-01-20",
+        "trade_sessions_plus_2": "2020-01-31",
+        "003_settlement_plus_2": "2020-01-22"
+      },
+      {
+        "trade_date": "2021-02-04",
+        "trade_sessions_plus_2": "2021-02-17",
+        "003_settlement_plus_2": "2021-02-08"
+      },
+      {
+        "trade_date": "2021-02-05",
+        "trade_sessions_plus_2": "2021-02-18",
+        "003_settlement_plus_2": "2021-02-09"
+      },
+      {
+        "trade_date": "2022-01-25",
+        "trade_sessions_plus_2": "2022-02-07",
+        "003_settlement_plus_2": "2022-01-27"
+      },
+      {
+        "trade_date": "2022-01-26",
+        "trade_sessions_plus_2": "2022-02-08",
+        "003_settlement_plus_2": "2022-01-28"
+      },
+      {
+        "trade_date": "2023-01-16",
+        "trade_sessions_plus_2": "2023-01-30",
+        "003_settlement_plus_2": "2023-01-18"
+      },
+      {
+        "trade_date": "2023-01-17",
+        "trade_sessions_plus_2": "2023-01-31",
+        "003_settlement_plus_2": "2023-01-19"
+      },
+      {
+        "trade_date": "2024-02-02",
+        "trade_sessions_plus_2": "2024-02-15",
+        "003_settlement_plus_2": "2024-02-06"
+      },
+      {
+        "trade_date": "2024-02-05",
+        "trade_sessions_plus_2": "2024-02-16",
+        "003_settlement_plus_2": "2024-02-07"
+      },
+      {
+        "trade_date": "2025-01-21",
+        "trade_sessions_plus_2": "2025-02-03",
+        "003_settlement_plus_2": "2025-01-23"
+      },
+      {
+        "trade_date": "2025-01-22",
+        "trade_sessions_plus_2": "2025-02-04",
+        "003_settlement_plus_2": "2025-01-24"
+      }
+    ],
+    "funding_counterexample": {
+      "cost_twd": 10035,
+      "cash_twd": 10000,
+      "prior_confirmed_receivable_twd": 1000,
+      "due_date": "2018-01-04",
+      "net": {
+        "available": 11000.0,
+        "admits": true
+      },
+      "settled": {
+        "available": 10000.0,
+        "admits": false
+      }
+    }
+  },
+  "odd_lot_diagnostic": {
+    "session": "2018-01-02",
+    "ticker": "0050",
+    "shares": 29,
+    "official_odd_reference": 82.7,
+    "round_close_proxy": 82.6,
+    "illustrative_limit": 82.65,
+    "cash_delta_including_fee_twd_if_both_fill": 2.91015,
+    "interpretation": "Odd reference above illustrative limit while close proxy is below it. The saved benchmark actually uses a different limit."
+  },
+  "002_input_sha256": {
+    "RESULTS/JOB5-35BPS-FOREIGN-FLOW-20261108/EVIDENCE/2018-comparison-admission.json": "955f82048bc1b2c21d5671841b638467ae143f6eebc320bf355e52afaa9e1317",
+    "DATA/derived/rapid20_job1/job77r_select_entry_20260915/yearly/parent_2018.csv.gz": "e203053fd358caeef7d78afe17c89a9195932a08cc69ad2a816ae8c587a72589",
+    "DATA/derived/tw_g_job1/historical_daily_foundation_twg3_20260913/daily_g_ledger_2017_2025.csv": "b9d751e6f9c9b7fe3ff168f5d9bc242cafd8058f90c22792eeb4492499bc4121",
+    "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/daily.csv.gz": "df72279e15fa5ecaf04ca735cfbb74c8ff4e110d7ad8658fdc0a8726ae1cb2dd",
+    "DATA/derived/job3_revision/0050_total_return_20260921/0050_total_return_daily_2017_2025.csv": "df6dc66a60ffb3e5dea39a921f197ce712455daca88565e05835c3de71a0f954",
+    "CODE/rapid20/pit_sources.py": "c5c721d8d5d761a5b61534a17dd2b16cc9d108ff9f2d550f6a5bb9b47710b5ed",
+    "CODE/rapid20/run_job77r_year.py": "2e8431ac0830b6f57f7a156b8983e1655cb4b5dde628627f492a6b4a52c0c863",
+    "CODE/rapid20/run_job77r_select_entry.py": "c17c98484f7dd0016a8fe2669c5c8849b13aaf89176d2d400bfbee4ea94aec95",
+    "CODE/monster50/run_job76r_d20_refinement.py": "16944e806c664f1df2bae43363d1c9af9a3dc149ca5dd36250534f467deebd0b",
+    "CODE/monster50/research_challenger_generator.py": "cd80d148ee7253460e686e7391df5fbd5b3eea45110681faa5598900ba06025c",
+    "CODE/job5/execution.py": "b822f0f51d233f3970abf084fe268ef8a66a4017781910dbb7782bda56242199"
+  },
+  "checks": {
+    "targeted_unittest_modules": [
+      "tests.test_job5_execution",
+      "tests.test_job4_rotation_exit_clock",
+      "tests.test_job4_rotation_benchmark"
+    ],
+    "tests_passed": 21
+  }
+}
