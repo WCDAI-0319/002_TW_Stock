@@ -1,14 +1,15 @@
-task_id: GOV-JOB5-CI-CONTRACT-REGRESSION-20261108
+task_id: JOB5-2018-35BPS-COMPARISON-READINESS-20261108
 mainline_job: JOB5
-task_kind: governance
+task_kind: research
 uses_2026_outcomes: false
 work_class: L3
-user_authority: direct-user-issue4-single-test-governance-repair-20261108
-scope_paths: tests/test_job_scoped_controller.py
+user_authority: direct-user-2018-start-2017-warmup-comparison-continuation-20261108
+scope_paths: RESULTS/JOB5-2018-35BPS-COMPARISON-READINESS-20261108/REPORT.md, RESULTS/JOB5-2018-35BPS-COMPARISON-READINESS-20261108/EVIDENCE
 
-# Job 5 組合授權回歸修復
+# Job 5｜002／0050／003 同口徑可執行性
 
-- 對應 Issue #4。原 Writer C_TWStock_13 依正式入口同步、受理及交付。此為必修治理回歸，關係正式 CI 可用性。採用候選 225bbd7f086f9dbd0bdce53f1d80bac9f2710f32 的單檔差異，沿用現有主 Agent 配置，單線處理。
-- 改驗現行組合 Job 授權、內部續作、單一 Writer、無背景控制器，以及 Task 完成與 Job 完成的區分。保留原 ROADMAP_JOB／TASK 行為測試及停寫、精確 CI 閘門。execution_scope 與 INPUT scope_paths 語義不同。
-- 驗收只允許 tests/test_job_scoped_controller.py 的成果差異及本單既有 TASK 記錄。以 source 發布，讀回正式成果 SHA 的 Windows governance native_source PASS 與實際選測命令。確認 tests.test_job_scoped_controller 實際執行，並以同 SHA 的具名詳細測試回執確認原失敗案例 JobScopedControllerTests.test_active_authorities_define_job_scoped_continuation_without_a_daemon 執行通過、未跳過。於本 TASK 記錄命令、結果與 CI 連結，沿 complete 與真實停寫回執收尾。
-- 前一研究工單 JOB5-35BPS-FOREIGN-FLOW-20261108 已在 948a25bbf25d19e5ae65bcf17b79dc7be6aa9e8c 完成缺口交付。保留 fe5a923855200e209245f45b37f84ff8f66db360 及原 TASK。2017-12-29 MAIN、排名歷史首次可用時間仍缺，原策略空倉帳未驗收，新研究身分待決策。維持研究、模型、資料、既有驗收規則與 2026 封存。
+- 原 Writer C_TWStock_13 依正式入口同步、受理、交付。2017 只暖機，2018-01-01 為已定起算日，第一共同交易日 2018-01-02，主比較至 2025-12-31。共同日曆及 100 萬元、單邊 35 bps。採既有研究比較設計的現金空倉主帳，2017 只可帶入因果特徵狀態，沒有舊持倉、應收應付或交易盈虧。此設計來自 002 SPEC 的 fresh-cash 主比較與 535d706e 的前單補充，日期指示本身不等於起始持倉指示。帶倉若可核只另列敏感度，不能剪接 NAV 冒充空倉。2017 起算只在現成可驗來源、三方同口徑且低成本時附可行性，不擋主研究，八年結果不當作九年驗收。2026 封存。
+- 復用前單 JOB5-35BPS-FOREIGN-FLOW-20261108 的 1,948 日與 0050 現金股息帳、原來源復原、前單標籤前候選檢查。0050 等價時直接引用，保留模型化成交／容量限制，指數理論再投入另列。對三方做可比性矩陣：本金／日曆／進場時點、整零股與部分成交、盤前買力／交割、股息／權益、期末標記。缺口有材料性時報差額或不可比，不調策略規則配合結果。
+- 002 原 V5／held250 只接受能驗的原始身分證據。既已找回的 496,969 列排序與基礎 Exit 見證直接沿用。2017-12-29 原 MAIN 發出／抑制／明示零訊號與排名歷史可用版本缺口仍在，無新原始證據就維持未驗收，不重搜既有封存。將暖機不足、已評估零訊號、原始訊號缺列、PIT 時點或版本未知分開。可就既有標籤前 Monster50／Rapid20 做研究候選的可行性與最小案例核對，檢查欄位／門檻與資訊可用時點、因果 Exit、G 優先和買力／交割，另標候選身分。不得採納新候選、代填原 MAIN、以全市場排名或後見標籤代原 V5。
+- 003 唯讀固定查核基準 909e1fab1cdbbdf92f1eddb65a7c78a3ef873487 的 MODEL/LATEST_MODEL.md 正式目前策略及其版本參數，正式策略的不同資金／風控 profile 明示，另列已選 160x 研究規格，不用其代替正式策略。核可復用的同起點完整帳，或列出不改策略下可用的原始決策與重播入口、缺的帳務／時間輸入。不可等價重播時明列 002／003 交割等模型差異，不裁切既有 NAV 當正式空倉帳。只讀 003 歷史段，不改其 repo。
+- 交付 REPORT 與可機讀 EVIDENCE，逐方標可直接復用／可進入回測／具體受阻、來源 hash、共同口徑及材料性。此單做到可否啟動配對回測的決策點，可做小樣本診斷，保持原研究和正式策略身分，不先跑全期新候選或外資配對。僅將會改變比較結論且現有證據與規則無法裁定的分歧交回，不重問起算日。依既有 source、精確 SHA CI、complete 及停寫回執交付。
