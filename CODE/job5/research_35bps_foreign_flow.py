@@ -1,6 +1,7 @@
-"""Read saved Job 4/4.5 fills and reprice fees without generating new orders."""
+"""Reprice saved Job 4/4.5 fills and model a separate 2018 0050 benchmark."""
 
 import argparse
+from decimal import Decimal
 import hashlib
 import json
 from pathlib import Path
@@ -9,7 +10,9 @@ import zipfile
 import numpy as np
 import pandas as pd
 
+from CODE.job5.execution import ExecutionPolicy, Order, observe_tickets, plan_tickets
 from CODE.research.job4_rotation_benchmark import align_benchmark
+from tools.job_authority import markdown_contract
 
 
 INITIAL = 1_000_000.0
@@ -18,6 +21,7 @@ BOOK = "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band"
 HELD = "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10"
 BENCH = "DATA/derived/job3_revision/0050_total_return_20260921/0050_total_return_daily_2017_2025.csv"
 BENCH_DEF = "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-definition.json"
+ODD_0050 = "RESULTS/JOB5-35BPS-FOREIGN-FLOW-20261108/EVIDENCE/twse-0050-odd-2018-01-02.json"
 CELLS = {
     "V5": (BOOK, "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3"),
     "held250": (HELD, "JOB45_FIXED_V5::HELD_ROUTINE_GROSS_DELTA_250::V1"),
@@ -68,7 +72,7 @@ def fixed_path(daily, actions):
     return d
 
 
-def metrics(nav):
+def metrics(nav, annualize_years=9):
     nav = nav.astype(float)
     years = pd.to_datetime(nav.index).year
     ends = nav.groupby(years).last()
@@ -77,7 +81,7 @@ def metrics(nav):
     return {
         "start": nav.index[0], "end": nav.index[-1], "sessions": len(nav),
         "factor": factor,
-        "cagr": factor ** (1 / len(ends)) - 1 if len(ends) == 9 and factor > 0 else None,
+        "cagr": factor ** (1 / len(ends)) - 1 if len(ends) == annualize_years and factor > 0 else None,
         "mdd": float((nav / nav.cummax() - 1).min()),
         "annual": {str(y): float(value) for y, value in annual.items()},
     }
@@ -116,6 +120,116 @@ def benchmark(root, dates, archive):
     return nav, stats | {"entry_fee_35": purchase["fees"], "shares": purchase["shares"],
                          "purchase_notional": notional,
                          "basis": "saved modeled purchase and gross total-return index"}
+
+
+def benchmark_2018(root):
+    """Model a fresh buy-and-hold with separate round and after-hours odd fills."""
+    index_path = root / BENCH
+    index = pd.read_csv(index_path, dtype={"close": str})
+    source_dir = index_path.parent
+    first_quote = source_dir / "official_raw/stock_day/0050_201801.json"
+    dividends_path = source_dir / "0050_distribution_twt49u_reconciliation.csv"
+    definition = json.loads((root / BENCH_DEF).read_bytes())
+    if sha256(index_path) != definition["canonical_source"]["sha256"]:
+        raise ValueError("benchmark index identity mismatch")
+    spec_path = root / "CENTRAL/SPEC.md"
+    policy = ExecutionPolicy.from_spec(markdown_contract(spec_path, "project-governance"), "JOB5")
+    daily_path = root / BOOK / "daily.csv.gz"
+    daily = pd.read_csv(daily_path, usecols=["date", "cost_bps", "cell"])
+    calendar = daily.loc[daily.cell.eq(CELLS["V5"][1]) & daily.cost_bps.eq(10), "date"]
+    dates = pd.Index(calendar[calendar.ge("2018-01-01")])
+    carry = pd.DataFrame({"date": definition["allowed_carry_dates"],
+                          "source_quote_date": definition["source_quote_date"]})
+    period = index[index.date.ge("2018-01-01")]
+    marks = align_benchmark(period, dates, carry)
+    if len(dates) != 1948 or (dates[0], dates[-1]) != ("2018-01-02", "2025-12-31"):
+        raise ValueError("unexpected common calendar")
+
+    initial = Decimal(str(INITIAL))
+    price_tick = Decimal("0.05")
+    prior_close = Decimal(index.set_index("date").at["2017-12-29", "close"])
+    limit = (prior_close * Decimal("1.10") // price_tick) * price_tick
+    qty = int(initial // (limit + policy.fee(limit)))
+    plan = plan_tickets(policy, [Order("0050", "BUY", qty, limit, 1000)], initial)
+    odd = json.loads((root / ODD_0050).read_bytes())
+    if odd["date"] != dates[0] or odd["row"][0] != "0050" or odd["fields"][5] != "成交價":
+        raise ValueError("unexpected benchmark odd-lot observation")
+    opening = json.loads(first_quote.read_bytes())["data"][0]
+    if opening[0] != "107/01/02" or plan.deferred:
+        raise ValueError("unexpected benchmark opening or reserved buying power")
+    prices = {"ROUND": Decimal(opening[3]), "ODD": Decimal(odd["row"][5])}
+    volume = {"ROUND_DAILY_PROXY": int(opening[1].replace(",", "")),
+              "ODD": int(odd["row"][2].replace(",", ""))}
+    shares_by_ticket = {}
+    fills = []
+    for number, ticket in enumerate(plan.tickets):
+        price = prices[ticket.lot]
+        observed_volume = volume["ROUND_DAILY_PROXY" if ticket.lot == "ROUND" else "ODD"]
+        capacity = observed_volume // 100
+        capacity = capacity // 1000 * 1000 if ticket.lot == "ROUND" else capacity
+        shares = min(ticket.shares, capacity) if price <= ticket.limit else 0
+        notional = shares * price
+        shares_by_ticket[number] = shares
+        fills.append({"lot": ticket.lot, "submitted": ticket.shares, "shares": shares,
+                      "daily_volume_or_proxy": observed_volume, "price": str(price),
+                      "notional": str(notional), "fee": str(policy.fee(notional))})
+    observe_tickets(plan, shares_by_ticket)
+    shares = sum(shares_by_ticket.values())
+    payable = sum((Decimal(f["notional"]) + Decimal(f["fee"]) for f in fills), Decimal(0))
+    if shares <= 0 or not (0 < payable <= plan.reserved_buying_power <= initial):
+        raise ValueError("benchmark fill exceeds reserved funds or no shares filled")
+    settlement = dates[policy.settlement_sessions]
+    cash = initial
+    receivable = Decimal(0)
+    nav = {}
+    cash_dividends = []
+    payments = {}
+    distribution = pd.read_csv(dividends_path, dtype=str).set_index("ex_date")
+    quotes = period.set_index("date")
+    if (not distribution.index.is_unique
+            or set(distribution.index[distribution.index >= dates[0]]) != set(quotes.index[quotes.cash_dividend.gt(0)])):
+        raise ValueError("0050 dividend calendar mismatch")
+    split_dates = []
+    for mark in marks.itertuples():
+        day = mark.date.strftime("%Y-%m-%d")
+        quoted_day = mark.source_quote_date.strftime("%Y-%m-%d")
+        close = Decimal(quotes.at[quoted_day, "close"])
+        if day == settlement:
+            cash -= payable
+        if not mark.is_suspension_carry and quotes.at[day, "split_ratio"] != 1:
+            shares *= int(quotes.at[day, "split_ratio"])
+            split_dates.append(day)
+        if day in distribution.index:
+            row = distribution.loc[day]
+            amount = shares * Decimal(row.cash_dividend)
+            require_close(float(row.cash_dividend), quotes.at[day, "cash_dividend"], "0050 dividend")
+            if row.payment_date not in dates or row.payment_date <= day:
+                raise ValueError("invalid 0050 payment session")
+            receivable += amount
+            payments[row.payment_date] = payments.get(row.payment_date, Decimal(0)) + amount
+            cash_dividends.append({"ex_date": day, "payment_date": row.payment_date, "cash_twd": str(amount)})
+        paid = payments.get(day, Decimal(0))
+        receivable -= paid
+        cash += paid
+        liability = payable if day < settlement else Decimal(0)
+        nav[day] = float(cash + receivable + shares * close - liability)
+    values = marks.set_index(dates).total_return_index
+    initial_mark = sum(shares_by_ticket.values()) * Decimal(quotes.at[dates[0], "close"])
+    gross_index_nav = float(initial - payable) + float(initial_mark) * values / values.iloc[0]
+    paths = [spec_path, daily_path, index_path, root / BENCH_DEF, dividends_path, first_quote, root / ODD_0050]
+    return {
+        "status": "STANDALONE_BENCHMARK_MODEL_ONLY", "uses_2026_outcomes": False,
+        "initial_twd": int(initial), "start_holdings": 0, "first_session": dates[0],
+        "settlement_session": settlement, "fee_bps_each_side": policy.friction_bps_per_side,
+        "purchase_limit": str(limit), "buying_power_reserved": str(plan.reserved_buying_power),
+        "participation_fraction": 0.01, "fills": fills, "total_purchase_payable": str(payable),
+        "cash_dividends": cash_dividends, "split_sessions": split_dates,
+        "suspension_carry_sessions": definition["allowed_carry_dates"],
+        "cash_dividend_account": metrics(pd.Series(nav), annualize_years=8) | {
+            "shares_at_end": shares, "cash_at_end": str(cash), "receivables_at_end": str(receivable)},
+        "gross_index_reinvestment_diagnostic": metrics(gross_index_nav, annualize_years=8),
+        "input_sha256": {p.relative_to(root).as_posix(): sha256(p) for p in paths},
+    }
 
 
 def calculate(root, archive):
@@ -165,6 +279,9 @@ def calculate(root, archive):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=Path.cwd())
-    parser.add_argument("--archive", type=Path, required=True)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--archive", type=Path)
+    mode.add_argument("--benchmark-2018", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(calculate(args.repo, args.archive), indent=2, allow_nan=False))
+    output = benchmark_2018(args.repo) if args.benchmark_2018 else calculate(args.repo, args.archive)
+    print(json.dumps(output, indent=2, allow_nan=False))

@@ -1,0 +1,173 @@
+{
+  "status": "STANDALONE_BENCHMARK_MODEL_ONLY",
+  "uses_2026_outcomes": false,
+  "initial_twd": 1000000,
+  "start_holdings": 0,
+  "first_session": "2018-01-02",
+  "settlement_session": "2018-01-04",
+  "fee_bps_each_side": 35,
+  "purchase_limit": "90.35",
+  "buying_power_reserved": "999957.795525",
+  "participation_fraction": 0.01,
+  "fills": [
+    {
+      "lot": "ROUND",
+      "submitted": 11000,
+      "shares": 11000,
+      "daily_volume_or_proxy": 3613199,
+      "price": "82.15",
+      "notional": "903650.00",
+      "fee": "3162.775"
+    },
+    {
+      "lot": "ODD",
+      "submitted": 29,
+      "shares": 29,
+      "daily_volume_or_proxy": 11199,
+      "price": "82.70",
+      "notional": "2398.30",
+      "fee": "8.39405"
+    }
+  ],
+  "total_purchase_payable": "909219.46905",
+  "cash_dividends": [
+    {
+      "ex_date": "2018-01-29",
+      "payment_date": "2018-03-13",
+      "cash_twd": "24263.8"
+    },
+    {
+      "ex_date": "2018-07-23",
+      "payment_date": "2018-08-27",
+      "cash_twd": "7720.3"
+    },
+    {
+      "ex_date": "2019-01-22",
+      "payment_date": "2019-03-08",
+      "cash_twd": "25366.7"
+    },
+    {
+      "ex_date": "2019-07-19",
+      "payment_date": "2019-08-22",
+      "cash_twd": "7720.3"
+    },
+    {
+      "ex_date": "2020-01-31",
+      "payment_date": "2020-03-06",
+      "cash_twd": "31984.1"
+    },
+    {
+      "ex_date": "2020-07-21",
+      "payment_date": "2020-08-24",
+      "cash_twd": "7720.3"
+    },
+    {
+      "ex_date": "2021-01-22",
+      "payment_date": "2021-03-09",
+      "cash_twd": "33638.45"
+    },
+    {
+      "ex_date": "2021-07-21",
+      "payment_date": "2021-08-24",
+      "cash_twd": "3860.15"
+    },
+    {
+      "ex_date": "2022-01-21",
+      "payment_date": "2022-03-04",
+      "cash_twd": "35292.8"
+    },
+    {
+      "ex_date": "2022-07-18",
+      "payment_date": "2022-08-19",
+      "cash_twd": "19852.2"
+    },
+    {
+      "ex_date": "2023-01-30",
+      "payment_date": "2023-03-07",
+      "cash_twd": "28675.4"
+    },
+    {
+      "ex_date": "2023-07-18",
+      "payment_date": "2023-08-11",
+      "cash_twd": "20955.1"
+    },
+    {
+      "ex_date": "2024-01-17",
+      "payment_date": "2024-02-21",
+      "cash_twd": "33087.0"
+    },
+    {
+      "ex_date": "2024-07-16",
+      "payment_date": "2024-08-09",
+      "cash_twd": "11029.0"
+    },
+    {
+      "ex_date": "2025-01-17",
+      "payment_date": "2025-02-20",
+      "cash_twd": "29778.3"
+    },
+    {
+      "ex_date": "2025-07-21",
+      "payment_date": "2025-08-08",
+      "cash_twd": "15881.76"
+    }
+  ],
+  "split_sessions": [
+    "2025-06-18"
+  ],
+  "suspension_carry_sessions": [
+    "2025-06-11",
+    "2025-06-12",
+    "2025-06-13",
+    "2025-06-16",
+    "2025-06-17"
+  ],
+  "cash_dividend_account": {
+    "start": "2018-01-02",
+    "end": "2025-12-31",
+    "sessions": 1948,
+    "factor": 3.3216157909499997,
+    "cagr": 0.16189979360355777,
+    "mdd": -0.29053132070146626,
+    "annual": {
+      "2018": -0.04454586905000002,
+      "2019": 0.28223128799692376,
+      "2020": 0.26017032953056485,
+      "2021": 0.19038287795385056,
+      "2022": -0.18183883121004274,
+      "2023": 0.21821877297983816,
+      "2024": 0.38716030608772956,
+      "2025": 0.30727350268231035
+    },
+    "shares_at_end": 44116,
+    "cash_at_end": "427606.19095",
+    "receivables_at_end": "0.00"
+  },
+  "gross_index_reinvestment_diagnostic": {
+    "start": "2018-01-02",
+    "end": "2025-12-31",
+    "sessions": 1948,
+    "factor": 3.8389633938123575,
+    "cagr": 0.18311441651757066,
+    "mdd": -0.32397790991971454,
+    "annual": {
+      "2018": -0.048045338320945596,
+      "2019": 0.3031953124272717,
+      "2020": 0.28809781424750747,
+      "2021": 0.20722753052401144,
+      "2022": -0.20337311194758378,
+      "2023": 0.25779375491894885,
+      "2024": 0.46385667334262304,
+      "2025": 0.3567107649309984
+    }
+  },
+  "input_sha256": {
+    "CENTRAL/SPEC.md": "9d1552484604680a45548ba3717b3f2f8aad4c5e1a17a14ae42a56f031d9213a",
+    "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/daily.csv.gz": "df72279e15fa5ecaf04ca735cfbb74c8ff4e110d7ad8658fdc0a8726ae1cb2dd",
+    "DATA/derived/job3_revision/0050_total_return_20260921/0050_total_return_daily_2017_2025.csv": "df6dc66a60ffb3e5dea39a921f197ce712455daca88565e05835c3de71a0f954",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-definition.json": "1a6a458abee2592fd2790c26dadf64b71ca287ff7f47be28fee089f8ad42cee0",
+    "DATA/derived/job3_revision/0050_total_return_20260921/0050_distribution_twt49u_reconciliation.csv": "87f5d9c13c4a02bfa00809023ad29f12bedbcefcda2c8a208074bf2fec94e7b1",
+    "DATA/derived/job3_revision/0050_total_return_20260921/official_raw/stock_day/0050_201801.json": "21543abe71337bd589e549eceb159c6a0083adfc32feb38301c35c6850427676",
+    "RESULTS/JOB5-35BPS-FOREIGN-FLOW-20261108/EVIDENCE/twse-0050-odd-2018-01-02.json": "2adce427532dd2b9141ca3176d745efddcdee6a2a280f1ac6021b22dd0775814"
+  }
+}
