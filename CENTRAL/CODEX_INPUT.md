@@ -1,11 +1,13 @@
-task_id: JOB5-CAUSAL-BASELINE-VALIDATION-20261108
+task_id: JOB5-35BPS-FOREIGN-FLOW-20261108
 mainline_job: JOB5
 task_kind: research
 uses_2026_outcomes: false
 work_class: L3
-user_authority: exact-native-job5-transition-required
-scope_paths: RESULTS/JOB5-CAUSAL-BASELINE-VALIDATION-20261108/REPORT.md, RESULTS/JOB5-CAUSAL-BASELINE-VALIDATION-20261108/EVIDENCE
+user_authority: direct-user-priority-35bps-and-foreign-flow-20261108
+scope_paths: RESULTS/JOB5-35BPS-FOREIGN-FLOW-20261108/REPORT.md, RESULTS/JOB5-35BPS-FOREIGN-FLOW-20261108/EVIDENCE, CODE/job5/research_35bps_foreign_flow.py
 
-# Job 5 替代基線因果驗證
+# Job 5 先驗 35 bps，再驗外資退場與復倉
 
-沿用 JOB5-CONTROL-EVIDENCE-RECOVERY-20261108 的盤點與封存探索證據。以新的研究身分，先驗 Monster50／Rapid20 在標籤與截尾之前的完整決策母體、2017–2025 覆蓋、原輸入可用時間、當時可知的公司行動與因果 Exit。停用事後公司行動 censor flag 作入場或 tier。既有 V5／held250 保留原身分。若缺證據，交最小缺口與可行修復後停止。若通過，釘住資料及重播規格、同口徑 0050 與 35 bps，交付是否可啟動正式回測的判定。正式回測、基線採納及開啟 2026 均不在此單。
+1. 優先交現行架構在共同口徑的績效。所有新的研究比較、排序和選優固定 SPEC 單邊 35 bps，10 bps 只引用既有歷史證據。先讀前單替代基線驗證與封存。固定原 G、選股、退出和資金規則，使用同一期間、NT$100 萬、T+2、成交、買力、零股、G 必要退出和期末標記比較策略與 0050，報 CAGR、期末倍數、最大回撤、逐年勝負、換手與費用。保留 V5／held250 原身分。若完整 2017–2025 仍缺合法決策輸入，交能驗證的最長共同比較期間，明示暖機、缺失及研究診斷身分，不得用 2018 起資料冒充九年。若只能用保存委託或成交重估成本，分開標為固定路徑診斷，指出買力或成交因成本改變時的限制。不得把舊 10 bps 績效外推成 35 bps，也不得沿用事後 CA 入場旗標。已有同口徑結果只做獨立核對，缺關鍵資料先完成其他可驗部分。
+2. 再驗外資的時效。先列出現行 GIM 的撤出／復倉觸發、訊號到下單／成交的時間，核對現有 P3.8 外資現貨流是否實際使用及其資料時效。以正式公布且決策時已可見的外資買賣超定義顯著流出／回流，事前固定門檻與最早可交易時段。以相同 35 bps 配對比較原 GIM、外資輔助撤出、外資輔助提早復倉及兩者同時，選股等其餘規則固定。把「可更早，外資訊號確認後不應再等一個可交易時段」當待驗假說，量化訊號、下單與成交各自的延遲及衝突。G 硬曝險上限、必要退場優先及確認買力仍有效；受限制或無法成交的個案另列。特別檢查假回流、過早退場、換手、最大回撤、下跌防護及反彈參與。缺可信可用時點則交來源缺口與可驗設計，勿回填。按 SPEC 的 G 防禦驗收回報。
+3. 先交 35 bps 可驗數字和證據等級，再交外資候選與對照結論。做到能決定現行架構是否值得續研、外資訊號是否值得列為候選，或明列哪個缺口阻擋。研究採用另決，2026 封存。沿 source、CI 和 complete 交付。
