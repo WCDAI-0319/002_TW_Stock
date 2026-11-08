@@ -143,11 +143,19 @@ All presently authorized paths are either exhausted or need unavailable external
             self.assertIn('NOT_TERMINAL:roadmap_job_blocker_evidence_incomplete',result.stdout+result.stderr)
 
     def test_active_authorities_define_job_scoped_continuation_without_a_daemon(self):
-        contract = json.loads((ROOT / "CENTRAL" / "ACTIVE_JOB_CONTRACT.json").read_text(encoding="utf-8"))
-        policy = (ROOT / "CENTRAL" / "WORKSPACE_POLICY.md").read_text(encoding="utf-8")
+        from tools.job_authority import load_effective_authority
+        from tools.workflow_policy_projection import canonical_contract
 
-        self.assertEqual(3, contract['schema_version'])
-        self.assertEqual('ROADMAP_JOB', contract['current_task']['execution_scope'])
+        authority = load_effective_authority(ROOT)
+        policy_path = ROOT / "CENTRAL" / "WORKSPACE_POLICY.md"
+        policy = policy_path.read_text(encoding="utf-8")
+        projection, _ = canonical_contract(policy)
+        continuation = projection["continuation"]
+
+        self.assertEqual(3, authority["pointer"]["schema_version"])
+        self.assertEqual("COMPOSED_CANONICAL", continuation["authority"])
+        self.assertIs(continuation["task_complete_is_job_complete"], False)
+        self.assertEqual("CODEX_SINGLE_WRITER", continuation["canonical_executor"])
         self.assertIn("Internal `COMPLETE` and `BLOCKED_PATH`", policy)
         self.assertIn("No daemon, watcher, background service", policy)
 
