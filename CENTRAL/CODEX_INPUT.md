@@ -1,15 +1,15 @@
-task_id: GOV-002-003-DESKTOP-SMOKE-20261108
+task_id: JOB5-CONTROL-EVIDENCE-RECOVERY-20261108
 mainline_job: JOB4_5
-task_kind: governance
+task_kind: organize
 uses_2026_outcomes: false
 work_class: L3
-user_authority: direct-user-request-20261108-desktop-acceptance-after-github-alignment
-scope_paths: RESULTS/GOV-002-003-DESKTOP-SMOKE-20261108/REPORT.md
+user_authority: direct-user-request-20261108-normal-dispatch-to-next-decision
+scope_paths: RESULTS/JOB5-CONTROL-EVIDENCE-RECOVERY-20261108/REPORT.md, RESULTS/JOB5-CONTROL-EVIDENCE-RECOVERY-20261108/EVIDENCE
 
-# 桌面 do job 正式驗收
+# 原始控制組證據復原
 
-沿 README → CURRENT_STATUS → 固定 INPUT／STATE／同 TASK，從乾淨的 002 checkout 同步遠端 main 後執行。保留桌面目前的主模型及推理配置，不要求使用者切換。用新入口受理並讀回 RUNNING。記錄原主配置、工作分類對應的模型、受理是否成功及是否曾換模型；未知值保留 UNKNOWN。主模型若恰好等於工單的配置，照實記錄，模型不符的拒絕回歸由本次治理提交的隔離測試覆蓋。
+目的：完成 Job 5 正式研究前的資料可用性判定。沿現行正常派工入口接手並讀回 RUNNING。復用已驗證的 Downloads 封存 49 組及其獨立審查。封存檔位於 C:/Users/User/Downloads/TW_Stock-archives-20261107-215220/JOB5-GIM-ARCHITECTURE-RESEARCH-20261107-unfinished-a5587ef8.zip，SHA-256 為 701c7f5282247d481e60e51f26b4f3ab89aecca1548fc82af4434f69a7b44e81。
 
-沿 003 的正式 Planner，把一個只讀、可核對的 L1 子工作交給真實宿主。例如請它讀一個 002 公開治理檔並回傳指定欄位。依目前宿主 schema 建同 TASK 的 packet，實際呼叫一次；核真實 tool 回傳與完成事件，核對內容後寫採納結果。必要回執由宿主實際結果取得，缺證據記 UNKNOWN，缺功能記 BLOCKED_NATIVE 並照實交代。禁止憑空填原生成功，也禁止為測試更換主模型或啟用付費功能。
+唯讀盤點 repo Git 歷史、既有資料及原研究封存，恢復 V5／held250 決策時的 MAIN 完整母體、Select075 的原輸入與可用時間、已發出／抑制／截尾訊號。以實際來源定位、版本或雜湊、期間覆蓋及因果時序驗證；後見交易名單不得當作完整母體。盤點同口徑 0050、零股、買力及 G 必要退場的資料缺口。
 
-只寫本工單的 REPORT 與既有 TASK 紀錄，走正式 source、精確 SHA CI 及 COMPLETE。結果須明列同步、受理、主配置是否保持、原生分流、回收和結案。驗收只涵蓋桌面入口；總管入口需另走正式路徑。Job 5 不啟用、不還原草稿、不跑回測。
+交付可重建、部分可重建或不可重建的判定。可重建時交可直接沿用的來源及三個公平對照的執行清單；不足時交確切缺口、已查位置及是否有可重現替代基線。這就是停點。本單只整理證據，不啟用 Job 5、不重跑回測、不修改模型或開啟 2026。只寫宣告的報告及必要證據，沿 source、CI 及 complete 回傳結果。
