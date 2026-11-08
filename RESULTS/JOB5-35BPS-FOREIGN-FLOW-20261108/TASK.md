@@ -24,3 +24,11 @@ activity_reason: Original Writer continues to the original-rule 2018 empty-accou
 | 0050 空倉起跑 | 原 Writer，兩種票、確認買力、現金帳與指數 | 兩票及 T+2、16 筆股息、一拆四與期末市值可重現。現金股息帳與指數再投入分別呈現。[0050 證據](EVIDENCE/0050-2018-cash-benchmark.json) |
 | 003 與外資可比性 | 原 Writer，003 固定提交唯讀，沿用外資缺口 | 003 正式版與 160 研究版分列，均無本次同口徑全期結果。保留外資四組設計與時點缺口。[三方核對](EVIDENCE/2018-comparison-admission.json) |
 
+原 Writer 於 `26fffc09` 再接續同一 INPUT，完成原規則能否空倉重建的判定。
+
+| 步驟 | 依賴與範圍 | 執行與結果 |
+| --- | --- | --- |
+| 002 首日及原規則 | 原 Writer，保存決策表、Job79R、上游排名和原市場檔 | 原載體 496,969 列與上游一致，證實事後篩選會影響原 MAIN 覆蓋。首日 G 允許曝險且備援有候選，缺 MAIN 發出證明使原路徑在 2018-01-02 前即無法驗收。2017 暖機使 2018 年 1 月保存出場延伸 23/23 重現。[重建核對](EVIDENCE/2018-native-reconstruction-gate.json) |
+| 獨立證據 | 原 Writer，0050 既有結果、003 唯讀、證交所歷史金額 | 0050 沿用。003 遠端版本相同，未有匹配帳。外資成交額三日雙來源相符，歷史首個有效版本仍缺。[外資樣本](EVIDENCE/foreign-flow-turnover-samples.json) |
+| 治理 | 固定 INPUT、原驗收流程 | 兩次實作 CI 均因同一既有 `execution_scope` 缺欄失敗。本次僅提交來源核對與研究紀錄，成果仍依正式流程驗證。 |
+

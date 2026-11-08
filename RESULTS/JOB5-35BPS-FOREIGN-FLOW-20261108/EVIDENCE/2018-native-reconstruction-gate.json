@@ -1,0 +1,127 @@
+{
+  "status": "ORIGINAL_RULE_EMPTY_START_BLOCKED",
+  "strategy_account_run": false,
+  "uses_2026_outcomes": false,
+  "source_sha256": {
+    "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+    "DATA/derived/job4_final_integrated_20260926/wave2_finalist_exit10.csv.gz": "67dd3565b57218c67c3529ee3189e019296238c649fec98e319035e1e52e34ac",
+    "DATA/derived/job4_capital_rotation_20261002/book_2017.csv.gz": "4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118",
+    "DATA/derived/job4_capital_rotation_20261002/book_2018.csv.gz": "f1ca2ff372b1966d48604b913ef7474c50957bd9df890c4acce7349c625e8d5d",
+    "DATA/derived/rapid20_job1/job77r_select_entry_20260915/selector_labeled_streams.csv.gz": "ff06caeafc2457581b968510b51b21f6abba752859cc3fa119120c02765ef3a3",
+    "CODE/job1/run_job79r_profit_hold_exit.py": "47c1440f77ddecb0454b2f4061527857b9082f4dcc068b54553859c4ab933a71",
+    "CODE/job1/run_job78r_tier_contract.py": "d22a6ff808df5e450ac734924be02a365b565ecdca1100e5f79200564862d865",
+    "CODE/research/run_job4_im_addreduce_lifecycle.py": "955540a5ba35270372256e388c12b07ea0cc3a5d1047120504908cc58bf7c613",
+    "DATA/raw/monster50_pit/TWSE/ex_right/2018/TWSE_2018-2018_source_manifest.json": "b2d81588a08ea7af432b5082a12cc35039a37a633ac4eedd0d593dcc32d21b40",
+    "DATA/derived/monster50_job1/job76r_d20_inspired_refinement_20260915/candidate_streams.csv.zip": "fde597282146fd7afcb86821bd8d241c0e77393f433c8e83ab55d8cbf5183453",
+    "DATA/derived/monster50_job1/job76r_d20_inspired_refinement_20260915/selected_labels.csv.zip": "8bd3ce769a50f084f93c946a7929042f36cffa683f4c1dc208c5797484e07bd5",
+    "DATA/derived/monster50_job1/ca_accounting_closure_20260910/event_terms_affected_paths_2017_2025.csv": "39f022bd800f79f7bac49d8854f82f7e3f9b1695094321520429d663dcddfecf"
+  },
+  "parent_parity": {
+    "unique_full_identity_matches": 496969,
+    "rank_and_ret20_absolute_tolerance": 1e-12,
+    "exit_changed_vs_parent_final": 123036,
+    "exit_changed_vs_native_base": 41233,
+    "base_exit_matches_parent_base": 496969,
+    "upstream_pointer_counts": {
+      "DATA/derived/job1_profit_hold_exit/job79r_two_lane_20260915/independent_trade_ledger.csv.gz": 496969
+    }
+  },
+  "inherited_clock_labels": {
+    "decision_date": {
+      "missing": 0,
+      "date_after_signal": 0
+    },
+    "prior_closed_loss_available_at": {
+      "missing": 0,
+      "date_after_signal": 0
+    },
+    "liquidity_available_at": {
+      "missing": 0,
+      "date_after_signal": 0
+    },
+    "state_available_at": {
+      "missing": 0,
+      "date_after_signal": 0
+    },
+    "revenue_available_at": {
+      "missing": 12294,
+      "date_after_signal": 0
+    },
+    "decision_equals_signal_rows": 496969,
+    "liquidity_labels": {
+      "SIGNAL_DATE_CLOSE__TRAILING_OBSERVED_POSITIVE_VOLUME_SESSIONS_ONLY": 496969
+    }
+  },
+  "2018_book": {
+    "distinct_native_keys": 27695,
+    "native_keys_absent_from_book": 2,
+    "native_keys_with_observed_ca_quarantine": 0,
+    "keys_with_both_ranks": 27693,
+    "ranks_differ": 27647,
+    "select075_threshold_flips": 15649,
+    "select075_pass_native_only": 0,
+    "select075_pass_book_only": 15649,
+    "first_saved_carrier_signal": "2018-01-09",
+    "first_saved_book_main_admission_signal": "2018-01-09",
+    "first_g_zero_decision_date": null
+  },
+  "opening_gate": {
+    "decision_date": "2017-12-29",
+    "first_execution_session": "2018-01-02",
+    "saved_book_source_cutoff": [
+      "DATE_CLOSE"
+    ],
+    "saved_book_rows": 1619,
+    "saved_main_rows": 0,
+    "observed_main_zero_certified": false,
+    "g_state": [
+      "YELLOW"
+    ],
+    "g_cap": 0.8,
+    "saved_activation_eligible_rows": 0,
+    "decision_independent_no_trade_prefix_sessions": 0,
+    "static_activation_flag_is_placeholder": true,
+    "decision_time_activation_candidates_before_score": 179,
+    "decision_time_activation_candidates_score_above_cash": 179,
+    "with_following_open_quote_proxy": 178,
+    "book_ca_quarantine_rows": 24
+  },
+  "january_retained_exit_rule_validation": {
+    "rows": 23,
+    "extends_base_exit": 8,
+    "book_causal_release": "source session close, first subsequent observed open",
+    "scope": "only saved base exits, no new lifecycle construction",
+    "market_archive_sha256": "1711dff8eed15fcc9493343d7cd0792ac856a3065d235746943bb57f020079ca",
+    "same_date_2018_bars_only": 20,
+    "same_date_with_2017_warmup": 23,
+    "mismatches_with_2017_warmup": []
+  },
+  "rapid20_upstream_2018_selector_label_gate": {
+    "D93_8_PARENT_UNCAPPED": {
+      "keys": 288,
+      "ca_admissible_false": 2
+    },
+    "REFINE_S_R0.450_V2.500_D36_ON": {
+      "keys": 125,
+      "ca_admissible_false": 2
+    },
+    "REFINE_W_V2.100_R0.750_D36_ON": {
+      "keys": 30,
+      "ca_admissible_false": 0
+    }
+  },
+  "monster50_upstream_2018_post_label_gate": {
+    "B_PARENT_REFERENCE": {
+      "prelabel_keys": 39120,
+      "keys_with_label_path": 39064,
+      "excluded_by_future_ca_crossing": 48,
+      "distinct_excluded_dates": 39
+    },
+    "B_SOFT_W0.5_S3.50": {
+      "prelabel_keys": 8492,
+      "keys_with_label_path": 8486,
+      "excluded_by_future_ca_crossing": 19,
+      "distinct_excluded_dates": 15
+    }
+  }
+}
