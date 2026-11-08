@@ -1,5 +1,13 @@
 # Project Data Trust Policy
 
+## Evidence use in main-only dispatch
+
+Record the material effect on the decision before adding source work. Keep
+exploratory evidence, formal evidence and evidence required for paper or LIVE
+use distinct in the same TASK. A missing source holds the affected comparison
+or formal conclusion. Independent authorized work can continue. Apply the 002
+PIT, G and 2026 predicates below at their existing owner boundaries.
+
 Status: `ACTIVE`
 
 ## Purpose

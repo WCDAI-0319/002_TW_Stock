@@ -1,5 +1,17 @@
 # Agent Operating Contract
 
+## Dispatch mode
+
+For checkouts with the main-only control pair, recover README → CURRENT_STATUS →
+the main INPUT and STATE → the same TASK. CENTRAL/DISPATCH_CONTRACT.md owns
+conditional publication, native admission, continuation and closure. The
+published INPUT, Writer and TASK remain bound. The Writer reads back durable
+RUNNING before work and keeps material writes on main.
+
+The original GOV-003-FULL-CUTOVER-NATIVE-20261108 lock follows its exact-base legacy
+procedure until verified CI, ACK and transport retirement. The remainder of
+this file retains that procedure and historical verification.
+
 ## Authority Precedence
 
 1. Current explicit user instruction

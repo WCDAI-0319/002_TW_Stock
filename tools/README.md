@@ -1,5 +1,19 @@
 # Local Tools
 
+## Main-only dispatch commands
+
+Run python -B tools/dispatch.py transaction status, then sync to the observed
+main SHA as needed. Mutations take expect-main, expect-input and expect-state.
+The Coordinator uses publish with the fixed input and intended Writer and
+checkout. The original native Writer uses admit, continue, source, complete or
+cancel. Source is a clean local commit whose sole parent is exact remote main.
+Completion takes the source SHA and real stop reference. Cancellation takes the
+user authority and stop references. Read back the transaction before work.
+
+The legacy acquisition rejects new tasks once the main pair is present.
+The finalizer and ACK helpers apply only to the bound cutover while its main
+marker is CUTOVER_STAGED. Historical verification retains exact Git sources.
+
 This folder contains repository/local operational tooling only. Model and research runners live with their branch modules under `CODE/monster50/` and `CODE/rapid20/`.
 
 ## Operations

@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "task_id": "GOV-003-FULL-CUTOVER-NATIVE-20261108",
+  "base_commit": "ccecaa26e2404ec3515a766a215cb7323f896947",
+  "authorized_input_blob": "6883c0c53b93952ac4cfd4de2a4a4d892df5f29e",
+  "original_lock_commit": "fd54d89745cc1ae17e2516691872c0f82a7c32cf",
+  "work_order_commit": "0c2e4356d9185bcf15c1e5ccb0b966c89452faa7",
+  "work_order_blob": "83c8844e9b39d90a47e7b45326973b16756593cf",
+  "upstream_commit": "4925370d81b2a6f3b76d720f12fc0801a9aaa663",
+  "upstream_source_blobs": {
+    ".github/workflows/checks.yml": {
+      "git_blob": "0e0aaf21856e5df21916fd2dd764400434e5324e",
+      "sha256": "10366f7751f212bb09d0abf0736f5a09f159f679c5c87fedc91ea1a721da168d"
+    },
+    "AGENTS.md": {
+      "git_blob": "8cf5abc75a51e18a5cf30b97e4b97d80bfd79d6c",
+      "sha256": "1b3144eba2e6a69ff2e637c502ffded0e5f13abbbfadf3c42a1231998a3f5080"
+    },
+    "CENTRAL/AI_RUNTIME_LEVELS.json": {
+      "git_blob": "37eb5975ec1f5b4172a030087b6d2d45a36f8c88",
+      "sha256": "15e8e12da3a5ab315f4693c0893efb4f6efde1de16e24f0e3157283d6faf720f"
+    },
+    "CENTRAL/DISPATCH_CONTRACT.md": {
+      "git_blob": "53b428b78ef1505c79431026e7c2bfac1c1da00d",
+      "sha256": "13c581f48de55291bbf68099d87d7505a620fd5cf223a1669ba17fa5c70f0093"
+    },
+    "CENTRAL/SKILL_ROUTING_POLICY.json": {
+      "git_blob": "bc532426cd89d8ad9d49ede38062131fdcac2d5f",
+      "sha256": "b8ca1a336fdb03b8259a8c9f0099cce915c863ef2447ca15fc14cac0130afca3"
+    },
+    "CENTRAL/WORKSPACE_POLICY.md": {
+      "git_blob": "0311bc6a54a2e8b9abb45c1fb9ab273f44714e8d",
+      "sha256": "3ddf18c697149d90e894ff306909038ff0e3dfa4435d37d0aac69201d503c3f6"
+    },
+    "DATA/PROJECT_DATA_TRUST_POLICY.md": {
+      "git_blob": "941f1dd7df4ede7390b425b6c7defa8a7e93fdc6",
+      "sha256": "b2add044ada85af5cacd840b31e315adf6ac0c4ac9abb112d0dbdc0d0f820923"
+    },
+    "README.md": {
+      "git_blob": "59fc94869fdcc75a2fa7e3fbffd4a859323bac39",
+      "sha256": "79b71d951e28b00dac06c8c67675e1514530de41f2ce00fb019db283f9d71a47"
+    },
+    "SKILLS/execution-planner/SKILL.md": {
+      "git_blob": "ac7b5f09b55120275f8a0536a8e0ef65d8d147c0",
+      "sha256": "ea8ddc80a5158c5c3b284f211bfdafa41e481c630854fb1519c8ce45f760f0f0"
+    },
+    "tests/test_dispatch.py": {
+      "git_blob": "94876ef951091ae6f0ca5940b400dfc04240611c",
+      "sha256": "6dc266086a4f33738928c7649c004070805be4b2b9cfd4570074c3e240d6cc6f"
+    },
+    "tests/test_jev_auto.py": {
+      "git_blob": "413b43664d2e159f4388063071e6168de3d7491f",
+      "sha256": "988e2d2a242dc86dc847959eed1190ac33e7fd247f7d8b2f66a458b774dabc07"
+    },
+    "tests/test_native_receipts.py": {
+      "git_blob": "e91f99deec1b90ab5b11f7716e8d21ed57a084ea",
+      "sha256": "f0059f424b9d9b0a4b3dbf6767aa7318bc7d520810a6689221e352b700fa2304"
+    },
+    "tests/test_routing_plan.py": {
+      "git_blob": "1550076d3d7ba5856c44883ae3ed9ff395ccff72",
+      "sha256": "b1cacd1eb2c1aa8cbb97c1e328565891bff4edf6171a3d43d046ac54b5ff48c1"
+    },
+    "tools/dispatch.py": {
+      "git_blob": "05537cb3111efc73031d68ad8cd0a79a2daf499e",
+      "sha256": "7ac949ce9619777db28e17c0db320dd02bac230d513dcb03c2633147f2824e06"
+    },
+    "tools/jev_adapter.py": {
+      "git_blob": "2b808ea98db1aa8449c0a7f77fa10c6f4271127f",
+      "sha256": "12f4c98fd7c5c0d63319f758e54486d79f750ca036d82ec054f466f8482a8a13"
+    },
+    "tools/jev_credentials.py": {
+      "git_blob": "a4cd53e08e7625cfc2acff7f440f04e3f8f4d5eb",
+      "sha256": "1f205337dd61777def0b53660ff7c7cabefde809b3f51898bdd3901911dd8ef7"
+    },
+    "tools/verify_package.py": {
+      "git_blob": "1f108c53ed44ab7e5dfccdf5194d1917bfa85d2d",
+      "sha256": "6b32c4bc784dabfdb69187ba04e1f27c9d6bf5f273c7db1e1ddecf882398d604"
+    }
+  },
+  "prior_candidate_ci_pass": "687eee1770724a6b9702ca582662952d2b52d54e",
+  "prior_candidate_source_blobs": {
+    ".github/workflows/governance.yml": "7004cb470485101da3444bbe709a9d69a97052f4",
+    "AGENTS.md": "e726271a30097cc48cb83a3a00a50118ca7b1ce1",
+    "CENTRAL/AI_RUNTIME_LEVELS.json": "5fd3a3cf7b8fdd03d2ceb67db47c1320f54cff3b",
+    "CENTRAL/CODEX_INPUT.md": "b63c46d1da1f35d0d41c11f27379eb2bc73c409f",
+    "CENTRAL/CODEX_JOB_STATE.md": "a82703a00d730240c853fbeb3a16e168a481487a",
+    "CENTRAL/DISPATCH_CONTRACT.md": "4d47b9895361feefeb7857ca6df807955604355c",
+    "CENTRAL/SKILL_ROUTING_POLICY.json": "987eecb66bf64fc72086991b8b98460811749977",
+    "CENTRAL/WORKSPACE_POLICY.md": "2f68f791a55010cfd72b13d5766d46d14038ebc9",
+    "DATA/PROJECT_DATA_TRUST_POLICY.md": "ff5cdfbe62e2aa7772d4b6a39eae7dcfb162d513",
+    "README.md": "8ba901371b31e078aca971a21c79f5c7ed1803f2",
+    "SKILLS/execution-planner/SKILL.md": "03fd5b0dcaf57f99fd105210f6f808fee8e768cf",
+    "tests/test_dispatch.py": "d7ddf5383d5f7bb4c68723863844cc01caa578a2",
+    "tests/test_dispatch_002_authority.py": "a9ddfa38c48634064a23627e8c6e81ddbd0ce5fc",
+    "tests/test_dispatch_jev.py": "413b43664d2e159f4388063071e6168de3d7491f",
+    "tests/test_dispatch_transaction.py": "70003cddaab6db64140635e9d599d387e212a386",
+    "tests/test_governance_cutover.py": "9b26c73dce71de2764931288b70b09a0d6ed0c99",
+    "tests/test_native_receipts.py": "37b8ae2b921a4352607d44b5d01f667aed92770f",
+    "tests/test_routing_plan.py": "d58a02415cf4de7e62a1a4040a5b5ab7af981032",
+    "tools/README.md": "b9bce18edcd02d20b91a1b0c8aa4f28f177768ef",
+    "tools/ack_dispatch.ps1": "8c0dc02b7190bc7e4a449413962e284f562f93a6",
+    "tools/dispatch.py": "3734ec6bd7a7e1ee93e1c9cf608689c9975a9bb8",
+    "tools/dispatch_002_authority.py": "514f28b11190236b926cdfa841d6e4acaa187f84",
+    "tools/dispatch_jev.py": "4a1ad5a2041981d2d2d89cbac397ac43c9d44799",
+    "tools/dispatch_legacy_cutover.py": "f7f87ec59dc2bbeab7d4413945ada8daafdd8051",
+    "tools/dispatch_transaction.py": "025dc33922d3ff3f265c17790ad8254b70306a8c",
+    "tools/do_job_preflight.ps1": "bb4006d022c9469f5ed24c6e360b2f1465a3c83d",
+    "tools/finalize_dispatch.ps1": "f4fa3759a1a3936a31dea79ed7f4150a8d61d261",
+    "tools/run_dispatch_checks.py": "06ca36dbead9ac20285bfcb9c9cd1e235fa284a6",
+    "tools/set_executor_status.ps1": "2a16a7c365c7ef94de7fd47c3e0eb5c3060f4ce7",
+    "tools/verify_dispatch_package.py": "e16e421645082e4e8623d1cfbda11e0260d2f81c"
+  },
+  "candidate_commit_local": "9e8afaa0f3684f4b38021d4ede95b6c48f2153c8",
+  "candidate_tree": "165612c6c1c3610a5ebf5e042d571a2f3fc992fe",
+  "candidate_source_blobs": {
+    ".github/workflows/governance.yml": "7004cb470485101da3444bbe709a9d69a97052f4",
+    "AGENTS.md": "b33070742f294d2e00bff1902599f5ce5d1e954b",
+    "CENTRAL/AI_RUNTIME_LEVELS.json": "5fd3a3cf7b8fdd03d2ceb67db47c1320f54cff3b",
+    "CENTRAL/CODEX_INPUT.md": "fce498e8c66a4fcea232d19f5f521b3b488bb5de",
+    "CENTRAL/CODEX_JOB_STATE.md": "fe55aef8ee172255d03b720975b32e53a7c3392f",
+    "CENTRAL/DISPATCH_CONTRACT.md": "4d47b9895361feefeb7857ca6df807955604355c",
+    "CENTRAL/SKILL_ROUTING_POLICY.json": "987eecb66bf64fc72086991b8b98460811749977",
+    "CENTRAL/WORKSPACE_POLICY.md": "2f68f791a55010cfd72b13d5766d46d14038ebc9",
+    "DATA/PROJECT_DATA_TRUST_POLICY.md": "ff5cdfbe62e2aa7772d4b6a39eae7dcfb162d513",
+    "README.md": "8ba901371b31e078aca971a21c79f5c7ed1803f2",
+    "SKILLS/execution-planner/SKILL.md": "03fd5b0dcaf57f99fd105210f6f808fee8e768cf",
+    "tests/test_dispatch.py": "d7ddf5383d5f7bb4c68723863844cc01caa578a2",
+    "tests/test_dispatch_002_authority.py": "a9ddfa38c48634064a23627e8c6e81ddbd0ce5fc",
+    "tests/test_dispatch_jev.py": "413b43664d2e159f4388063071e6168de3d7491f",
+    "tests/test_dispatch_transaction.py": "70003cddaab6db64140635e9d599d387e212a386",
+    "tests/test_governance_cutover.py": "59379d6850726bbde6628eb1216e51c482f7ea5d",
+    "tests/test_native_receipts.py": "37b8ae2b921a4352607d44b5d01f667aed92770f",
+    "tests/test_routing_plan.py": "d58a02415cf4de7e62a1a4040a5b5ab7af981032",
+    "tools/README.md": "b9bce18edcd02d20b91a1b0c8aa4f28f177768ef",
+    "tools/ack_dispatch.ps1": "9992c93fd4e22d04e6273d297b7f1f5115ebf27c",
+    "tools/dispatch.py": "3734ec6bd7a7e1ee93e1c9cf608689c9975a9bb8",
+    "tools/dispatch_002_authority.py": "514f28b11190236b926cdfa841d6e4acaa187f84",
+    "tools/dispatch_jev.py": "4a1ad5a2041981d2d2d89cbac397ac43c9d44799",
+    "tools/dispatch_legacy_cutover.py": "3e46b2aa124e44e66bf440ab9761818dcd7915d6",
+    "tools/dispatch_transaction.py": "025dc33922d3ff3f265c17790ad8254b70306a8c",
+    "tools/do_job_preflight.ps1": "bb4006d022c9469f5ed24c6e360b2f1465a3c83d",
+    "tools/finalize_dispatch.ps1": "7867be4e9f4f7fe468a6704563d6cab0f162d7d8",
+    "tools/run_dispatch_checks.py": "06ca36dbead9ac20285bfcb9c9cd1e235fa284a6",
+    "tools/set_executor_status.ps1": "9296e63a2be0d12ff845998ceeee0b6c9b8e6023",
+    "tools/verify_dispatch_package.py": "e16e421645082e4e8623d1cfbda11e0260d2f81c"
+  },
+  "revert_commit_local": "f4466ae07a273203698a6c61255c89c916427685",
+  "revert_tree": "673f35a5be08342d22800d04afca946009b12210",
+  "exact_git_revert": true,
+  "isolated_tests": {
+    "universal": {
+      "tests": 58,
+      "status": "PASS",
+      "log_sha256": "0603b3bee84930cac3a99220d8e59cce9d660dcbdb586222d755324f7dbb48f8"
+    },
+    "native": {
+      "tests": 106,
+      "status": "PASS",
+      "log_sha256": "4b24d2dfe9e02840274fb36e7726736ab759d0fe8c23cf957ae1fddb9b3d2b87"
+    },
+    "domain": {
+      "tests": 26,
+      "status": "PASS",
+      "log_sha256": "5c74923dbb70bfe9ae4898ac4a260a7427a17cb0b0bb44d6d6ad261739854d2f"
+    }
+  },
+  "same_host_probe_revalidated_by_candidate": {
+    "status": "PASS",
+    "original_probe_sha256": "6e222e1a32f1299b2c43ff95474cd8b3ba366465e2695adb83e8dc692958922e",
+    "pinned_003_source": "4925370d81b2a6f3b76d720f12fc0801a9aaa663",
+    "parent_thread": "01a12e71-e966-7071-8736-c33ea5c6da38",
+    "parent_turn": "01a1b846-0aac-7203-9cb4-b4d8901e9272",
+    "preparation_call_id": "call_d77281dd59c14d83987b08b803446807",
+    "host_call_id": "call_a24039a885a44ed09ddad97e7958ef12",
+    "child_thread": "01a1b848-b639-71c0-ae41-73a7a3daf928",
+    "child_turn": "01a1b848-b737-7243-b3a1-eb4289771268",
+    "observed_model": "gpt-6-luna",
+    "observed_effort": "medium",
+    "recomputed_prepared_call_sha256": "0103d570ed3adff5ed15f591abbb7018a9a1c8d1840c95ccf14492cfe00dfd6b",
+    "candidate_completion_sha256": "33bcebd66392d0d7842efeea2c23613557b8cbe209be38f9241018edee7c7c94",
+    "negative_rejections": [
+      "NATIVE_COMPLETION_DUPLICATE",
+      "NATIVE_RESPONSE_IDENTITY_MISMATCH",
+      "NATIVE_CALL_RECEIPT_MISMATCH",
+      "NATIVE_COMPLETION_EVIDENCE_REQUIRED"
+    ]
+  },
+  "job5_archive_readback": {
+    "status": "PASS",
+    "sha256": "701c7f5282247d481e60e51f26b4f3ab89aecca1548fc82af4434f69a7b44e81",
+    "archived_replays": 49,
+    "metadata_git_commit": "0bcedf18cbbac8a3a63e439da11b9b9b322d27a7",
+    "archive_filename": "JOB5-GIM-ARCHITECTURE-RESEARCH-20261107-unfinished-a5587ef8.zip"
+  },
+  "job5_research_complete": false,
+  "cutover_smoke_task_id": "GOV-003-CUTOVER-SMOKE-NATIVE-20261108",
+  "production_acceptance_at_stage_one": "PENDING",
+  "independent_review_correction": {
+    "previous_candidate": "ddd85158e8ea3175e7eb83db7f37202bb22ede2e",
+    "previous_revert": "a19c8ca3589f0133eaf40ddbad59e02b06b5d4d9",
+    "affected_source_paths": [
+      "tests/test_governance_cutover.py",
+      "tools/dispatch_legacy_cutover.py"
+    ],
+    "negative_ack_fixtures": [
+      "INPUT_STILL_READY",
+      "COMPLETE_INPUT_BODY_CHANGED"
+    ],
+    "valid_ack_delta": [
+      "CENTRAL/CODEX_INPUT.md",
+      "CENTRAL/CODEX_JOB_STATE.md",
+      "DATA/Download/GOV-003-FULL-CUTOVER-NATIVE-20261108.md"
+    ],
+    "reused_isolated_checks": [
+      "universal",
+      "domain"
+    ]
+  }
+}

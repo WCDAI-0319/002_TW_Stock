@@ -7,6 +7,16 @@ param(
 
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 Set-Location -LiteralPath $root
+
+$nativeMainState = Join-Path $root 'CENTRAL/CODEX_JOB_STATE.md'
+if ((Test-Path -LiteralPath $nativeMainState -PathType Leaf) -and
+    (Select-String -LiteralPath $nativeMainState -Pattern '^(status: CUTOVER_STAGED$|input_blob_sha:|writer_thread_id:)' -Quiet)) {
+    if ($TaskId -cne 'GOV-003-FULL-CUTOVER-NATIVE-20261108' -or
+        -not (Select-String -LiteralPath $nativeMainState -Pattern '^status: CUTOVER_STAGED$' -Quiet)) {
+        throw 'MAIN_ONLY_DISPATCH_REQUIRED'
+    }
+}
+
 . (Join-Path $PSScriptRoot 'exact_git_push.ps1')
 
 function Get-DispatchValue([string[]]$Lines, [string]$Name) {

@@ -883,7 +883,7 @@
       ]
     },
     "runtime_mapping_source": "CENTRAL/AI_RUNTIME_LEVELS.json",
-    "runtime_mapping_sha256": "93a3ddc7fc853167be5691ff4c809c24b60a32383a54c5c7e9607f52b0b6f6f6"
+    "runtime_mapping_sha256": "c94b469bb89443baba5777f30a33d251fd6c7b824bdf319a473d33a7df504635"
   },
   "governance_skill_bundles": {
     "governance_audit": [
@@ -1162,5 +1162,91 @@
       }
     ],
     "reuse": "Exact task/input/base/status, Skill semantics, check/command/source and relevant input fingerprint; unknown inputs require fresh execution."
+  },
+  "native_dispatch": {
+    "tasks": {
+      "organize": {
+        "skills": [
+          "cleanup"
+        ]
+      },
+      "data_check": {
+        "skills": [
+          "data"
+        ]
+      },
+      "research": {
+        "skills": [
+          "research"
+        ]
+      },
+      "optimize": {
+        "skills": [
+          "research",
+          "optimize",
+          "performance"
+        ]
+      },
+      "code": {
+        "skills": [
+          "execution-planner",
+          "validation"
+        ]
+      },
+      "validate": {
+        "skills": [
+          "rule_audit",
+          "validation",
+          "performance"
+        ]
+      },
+      "release": {
+        "skills": [
+          "release"
+        ]
+      },
+      "cleanup": {
+        "skills": [
+          "cleanup"
+        ]
+      },
+      "governance": {
+        "skills": [
+          "execution-planner",
+          "workspace-hygiene",
+          "rule_audit"
+        ]
+      },
+      "profit_sum": {
+        "skills": [
+          "profit_sum"
+        ]
+      }
+    },
+    "procedure_only_skills": [
+      "backup"
+    ],
+    "jev": {
+      "role": "optional_advisory",
+      "model": "jev-1.13.0",
+      "triggers": [
+        "explicit_request",
+        "uncertain_runtime_choice",
+        "material_interface_or_accounting_change"
+      ],
+      "max_attempts": 1,
+      "timeout_seconds": 15,
+      "max_payload_bytes": 24000,
+      "fallback": "keep_deterministic_route",
+      "may_change_authority": false,
+      "may_enable_manual_profiles": false,
+      "sources": [
+        "https://docs.typesafe.ai/api",
+        "https://docs.typesafe.ai/primitives/choice",
+        "https://docs.typesafe.ai/models"
+      ],
+      "verified_on": "2026-10-14"
+    },
+    "classification": "Required explicit work_class selects its single runtime in AI_RUNTIME_LEVELS; kind selects only Skills. Unknown/conflicting class fails closed."
   }
 }
