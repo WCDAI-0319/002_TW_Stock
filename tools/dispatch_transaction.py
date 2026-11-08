@@ -19,7 +19,7 @@ OID = re.compile(r"[0-9a-f]{40}\Z")
 UUID = re.compile(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\Z")
 LIVE = {"PUBLISHED", "RUNNING", "INTERRUPTED", "PENDING"}
 STOPPED = {"COMPLETE", "CANCELLED"}
-IDENTITY = ("task_id", "input_blob_sha", "writer_thread_id", "execution_checkout", "base_commit")
+IDENTITY = ("task_id", "input_blob_sha", "writer_thread_id", "base_commit")
 
 
 def task_record(task_id):
@@ -78,13 +78,15 @@ class Control:
     task_body: bytes = b""
 
     @classmethod
-    def publish(cls, input_bytes, *, writer, checkout, base):
+    def publish(cls, input_bytes, *, writer, base, checkout=None):
         task_id = read_header(input_bytes).get("task_id")
         task_record(task_id)
-        if not UUID.fullmatch(writer or "") or not checkout or not OID.fullmatch(base or ""):
+        if not UUID.fullmatch(writer or "") or not OID.fullmatch(base or ""):
             raise ValueError("PUBLICATION_BINDING_REQUIRED")
         identity = dict(task_id=task_id, input_blob_sha=blob_id(input_bytes),
-                        writer_thread_id=writer, execution_checkout=checkout, base_commit=base)
+                        writer_thread_id=writer, base_commit=base)
+        if checkout:
+            identity["execution_checkout"] = checkout
         common = dict(identity, status="PUBLISHED", writer_stopped="false",
                       native_codex_started="false")
         return cls(input_bytes, common, dict(common))
@@ -94,6 +96,7 @@ class Control:
         state, task = read_header(state_bytes), read_header(task_bytes)
         if (read_header(input_bytes).get("task_id") != state.get("task_id")
                 or state.get("input_blob_sha") != blob_id(input_bytes)
+                or state.get("execution_checkout") != task.get("execution_checkout")
                 or any(not state.get(key) or state[key] != task.get(key)
                        for key in (*IDENTITY, "status", "native_codex_started", "writer_stopped"))):
             raise ValueError("CONTROL_IDENTITY_MISMATCH")
@@ -103,7 +106,8 @@ class Control:
                 or not OID.fullmatch(state["base_commit"])
                 or state["writer_stopped"] != ("true" if status in STOPPED else "false")
                 or state["native_codex_started"] != ("false" if status == "PUBLISHED" else "true")
-                or (status != "PUBLISHED" and (not task.get("accepted_at") or not task.get("native_turn_id")))
+                or (status != "PUBLISHED" and not task.get("accepted_at"))
+                or (status != "PUBLISHED" and state.get("execution_checkout") and not task.get("native_turn_id"))
                 or (status in STOPPED and (not task.get("stop_evidence") or
                                           task["stop_evidence"] != state.get("stop_evidence")))
                 or (status == "CANCELLED" and (not task.get("cancellation_authority") or
@@ -116,7 +120,8 @@ class Control:
         return cls(input_bytes, state, task, _body(task_bytes))
 
     def _writer(self, thread, checkout):
-        if (thread, checkout) != (self.state["writer_thread_id"], self.state["execution_checkout"]):
+        if thread != self.state["writer_thread_id"] or (
+                self.state.get("execution_checkout") and checkout != self.state["execution_checkout"]):
             raise ValueError("WRITER_IDENTITY_MISMATCH")
 
     def _update(self, status, *, common=None, task_only=None, task_body=None):
@@ -126,14 +131,16 @@ class Control:
         return Control(self.input_bytes, state, task,
                        self.task_body if task_body is None else task_body)
 
-    def admit(self, thread, checkout, native_turn_id):
+    def admit(self, thread, checkout, native_turn_id=None):
         self._writer(thread, checkout)
         if self.state["status"] != "PUBLISHED":
             raise ValueError("NOT_PUBLISHED")
-        if not native_turn_id:
+        if self.state.get("execution_checkout") and not native_turn_id:
             raise ValueError("NATIVE_TURN_REQUIRED")
-        return self._update("RUNNING", common={"native_codex_started": "true"},
-                            task_only={"accepted_at": _now(), "native_turn_id": native_turn_id})
+        receipt = {"accepted_at": _now()}
+        if native_turn_id:
+            receipt["native_turn_id"] = native_turn_id
+        return self._update("RUNNING", common={"native_codex_started": "true"}, task_only=receipt)
 
     def activity(self, status, thread, checkout, reason):
         self._writer(thread, checkout)

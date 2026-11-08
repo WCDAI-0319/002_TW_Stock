@@ -52,31 +52,16 @@ SKIPPED checklist is required. Scientific readiness and release proof remain
 owned by their selected Skills. Historical checkpoint schemas retain their rules.
 Next-runtime recommendations remain advisory, not current host capabilities.
 
-AI_RUNTIME_LEVELS solely owns LEVEL_1 through LEVEL_6 mappings; only LEVEL_1 through LEVEL_5 are automatic. LEVEL_6 remains sealed and nonautomatic.
-Unsealing LEVEL_6 requires explicit `unseal: true` approval bound to the exact parent-task AND work-unit; no actor,
-Jev recommendation or alias activates it. Explicit selected dispatch LEVEL is a
-configuration contract: fresh native model/effort mismatch is MISS_MODEL before
-RUNNING with zero retry consumption. Recheck every entry. Correct native runtime
-clears mismatch; route labels never prove availability or writer ownership.
-Execution Planner/runtime library own per-unit routing and recommendation HOW.
-Native runtime recovery uses the read-only native thread index to select its
-current journal, including continuation pages. An available index with a missing,
-ambiguous, foreign or malformed binding fails closed; it cannot fall back to a
-stale filename. Only hosts without that index may use a unique legacy journal.
-The acquired model is the task's configured parent/ceiling, not a forced child
-profile. Mechanical metadata uses LEVEL_1; fixed replay LEVEL_2; bounded semantic
-research LEVEL_3; architecture, governance meaning and terminal integration
-LEVEL_4; LEVEL_5 remains the automatic maximum. Exact native child parentage and
-model/effort prove a read-only child's invocation; they never transfer the main
-writer. Record recommendation, actual invocation, escalation cause and available
-duration/tokens separately; unavailable cost is null. Unjustified all-XHigh work
-fails routing audit; immutable historical parent overrides remain evidence.
+The active main-only entry follows CENTRAL/DISPATCH_CONTRACT.md for routing.
+AI_RUNTIME_LEVELS owns the single mapping. The parent Agent keeps its existing
+default or explicitly assigned configuration. A work class directs the work
+unit and is not a Writer admission requirement. L1–L5 remain automatic when
+eligible; L6 requires exact explicit user scope approval and stays sealed by
+default. Keep requested and observed configurations separate. A child never
+inherits Writer authority from a routing recommendation.
 
-Actual protected semantic owners and PIT/causal/cross-module risks retain their
-capability floor even when a unit declares a cheaper work kind. A below-floor
-preference may be recorded as unverified advice; native activation must meet the
-floor. The continuing canonical writer records its configured actual profile
-separately from a lower recommended floor; a routing label cannot lower it.
+For the retired executor and frozen receipts, read the historical version at
+`c844c9acf75af55798b3a3138d73467b7ed69e20`.
 
 ### Bounded Automatic Retry
 

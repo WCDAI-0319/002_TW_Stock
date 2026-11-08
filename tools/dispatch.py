@@ -522,8 +522,9 @@ def integrate_subtask(packet, receipt, *, native_call=None, consumed_events=()):
                     or not isinstance(evidence_ref, str) or not evidence_ref.strip()):
                 raise ValueError('NATIVE_COMPLETION_EVIDENCE_REQUIRED')
             identity = {key: event[key] for key in ('type', 'sender', 'payload')}
-            event_digest = _digest(dict(task_id=packet['task_id'], event=identity))
-            if event_digest in consumed_events:
+            legacy_digest = _digest(dict(task_id=packet['task_id'], event=identity))
+            event_digest = _digest(dict(event=identity, evidence_ref=evidence_ref))
+            if event_digest in consumed_events or legacy_digest in consumed_events:
                 raise ValueError('NATIVE_COMPLETION_DUPLICATE')
             completion_verified = True
         admitted = (bool(response) or completion_verified) and receipt.get('status') in ['accepted', 'running', 'completed']

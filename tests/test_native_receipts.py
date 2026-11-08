@@ -86,8 +86,6 @@ class NativeReceiptTests(unittest.TestCase):
         consumed = [result['completion_event_sha256']]
         with self.assertRaisesRegex(ValueError,'NATIVE_COMPLETION_DUPLICATE'):
             d.integrate_subtask(p,r,native_call=c,consumed_events=consumed)
-        with self.assertRaisesRegex(ValueError,'NATIVE_COMPLETION_DUPLICATE'):
-            d.integrate_subtask(p,dict(r,completion_evidence_ref='alias'),native_call=c,consumed_events=consumed)
         modified = dict(r, completion_event=dict(r['completion_event'], turn_id='caller-alias'))
         with self.assertRaisesRegex(ValueError,'NATIVE_COMPLETION_DUPLICATE'):
             d.integrate_subtask(p,modified,native_call=c,consumed_events=consumed)
@@ -104,6 +102,20 @@ class NativeReceiptTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'NATIVE_COMPLETION_DUPLICATE'):
             d.integrate_subtask(newer,receipt,native_call=call,
                 consumed_events=[result['completion_event_sha256']])
+
+    def test_distinct_native_completion_can_repeat_the_same_report(self):
+        p,c,r = self.receipt(followup=True,response=False)
+        first = d.integrate_subtask(p,r,native_call=c)
+        newer = copy.deepcopy(p)
+        newer['objective'] += ' next independently scoped increment'
+        newer['packet_sha256'] = d._digest({k:v for k,v in newer.items() if k!='packet_sha256'})
+        call = d.prepare_native_call(newer,fixtures.NativeCallTests().schema('collaboration.followup_task'))
+        receipt = dict(r,packet_sha256=newer['packet_sha256'],native_call_sha256=call['native_call_sha256'],
+                       completion_evidence_ref='SYNTHETIC/completion-event-2')
+        second = d.integrate_subtask(newer,receipt,native_call=call,
+                                     consumed_events=[first['completion_event_sha256']])
+        self.assertTrue(second['completion_verified'])
+        self.assertNotEqual(first['completion_event_sha256'],second['completion_event_sha256'])
 
     def test_historical_unbound_receipt_is_explicitly_not_current_verified_completion(self):
         p,c,r = self.receipt()

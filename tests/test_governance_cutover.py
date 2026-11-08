@@ -200,6 +200,67 @@ class CutoverTransport(unittest.TestCase):
         self.assertEqual(self.git.read(next_head).state["task_id"], "GOV-NATIVE-NEXT")
         self.assertEqual(self.git.read(head).state["status"], "CANCELLED")
 
+    def test_ordinary_writer_lifecycle_uses_current_thread_without_desktop_attestation(self):
+        report = "RESULTS/GOV-PORTABLE/REPORT.md"
+        prior = self.published().admit(WRITER, self.work.as_posix(), "prior-turn")
+        prior = prior.close("COMPLETE", WRITER, self.work.as_posix(), stop="prior stop",
+                            source=self.base, ci={"sha": self.base, "status": "PASS", "run_id": 1})
+        head = self.git.publish_control(self.base, prior, "prior completion")
+        command(self.work, "merge", "--ff-only", head)
+        request = self.work.parent / "portable-input.md"
+        request.write_bytes(render_header({"task_id": "GOV-PORTABLE", "work_class": "L4"}))
+
+        def call(action, **fields):
+            expected_input, expected_state = self.git.pair(head)
+            args = dict(repo=self.work, action=action, expect_main=head, expect_input=expected_input,
+                        expect_state=expected_state, input=request, writer=WRITER, checkout=None,
+                        source=None, stop=None, authority=None)
+            args.update(fields)
+            return cutover.transact(SimpleNamespace(**args), ci_check=ci)["main"]
+
+        ci = Mock(return_value={"status": "PASS", "sha": None, "run_id": 2})
+        with patch.object(cutover, "authorize_input", return_value=[report]), \
+             patch.object(cutover, "verify_native_writer", side_effect=AssertionError("desktop gate used")), \
+             patch.object(cutover, "verify_native_invocation", side_effect=AssertionError("desktop gate used")):
+            head = call("publish")
+            command(self.work, "merge", "--ff-only", head)
+            self.assertNotIn("execution_checkout", self.git.read(head).state)
+            with patch.dict(os.environ, CODEX_THREAD_ID="foreign-writer"):
+                with self.assertRaisesRegex(ValueError, "WRITER_IDENTITY_MISMATCH"):
+                    call("admit")
+            with patch.dict(os.environ, CODEX_THREAD_ID=WRITER):
+                head = call("admit")
+                command(self.work, "merge", "--ff-only", head)
+                self.assertEqual(self.git.read(head).state["status"], "RUNNING")
+                head = call("interrupt", reason="fixture handoff")
+                command(self.work, "merge", "--ff-only", head)
+                head = call("continue", reason="fixture resume")
+                command(self.work, "merge", "--ff-only", head)
+                (self.work / report).write_text("Reviewed fixture result.\n", encoding="utf-8")
+                command(self.work, "add", report)
+                command(self.work, "commit", "-m", "fixture result")
+                head = call("source")
+                source = head
+                ci.return_value["sha"] = source
+                head = call("complete", source=source, stop="writer receipt from fixture")
+                self.assertEqual(self.git.read(head).state["completion_sha"], source)
+                self.assertTrue(self.git.read(head).can_replace("GOV-SUCCESSOR"))
+
+    def test_direct_governance_ci_keeps_terminal_control_and_research_immutable(self):
+        from tools.verify_dispatch_package import verify
+
+        prior = self.published().admit(WRITER, self.work.as_posix(), "prior-turn")
+        prior = prior.close("COMPLETE", WRITER, self.work.as_posix(), stop="prior stop",
+                            source=self.base, ci={"sha": self.base, "status": "PASS", "run_id": 1})
+        closed = self.git.publish_control(self.base, prior, "prior completion")
+        candidate = self.git.make_commit(closed, {"tools/dispatch.py": b"# fixture\n"}, "maintenance")
+        command(self.work, "merge", "--ff-only", candidate)
+        self.assertEqual(verify(self.work)["mode"], "DIRECT_GOVERNANCE")
+        outside = self.git.make_commit(candidate, {"CODE/strategy.py": b"# unauthorized\n"}, "research")
+        command(self.work, "merge", "--ff-only", outside)
+        with self.assertRaisesRegex(ValueError, "DIRECT_GOVERNANCE_SCOPE"):
+            verify(self.work)
+
     def test_pre_push_hook_rejection_leaves_main_at_expected_parent(self):
         hook = self.work/".git/hooks/pre-push"
         hook.write_text("#!/bin/sh\nexit 13\n", encoding="utf-8", newline="\n")
@@ -300,6 +361,7 @@ class CutoverTransport(unittest.TestCase):
                 cutover.transact(args)
             request.write_bytes(render_header(fields))
             result = cutover.transact(args)
+            self.assertNotIn("execution_checkout", self.git.read(result["main"]).state)
             with self.assertRaisesRegex(ValueError, "STALE_MAIN"):
                 cutover.transact(args)
         successor = result["main"]

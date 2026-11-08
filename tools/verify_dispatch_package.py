@@ -7,11 +7,20 @@ from pathlib import Path
 try:
     from tools.dispatch_002_authority import authorize_input, assert_result_scope
     from tools.dispatch_legacy_cutover import CUTOVER, CUTOVER_INPUT, CUTOVER_LOCK
-    from tools.dispatch_transaction import GitDispatch, INPUT_PATH, STATE_PATH, blob_id, read_header, task_record
+    from tools.dispatch_transaction import GitDispatch, INPUT_PATH, STATE_PATH, STOPPED, blob_id, read_header, task_record
 except ModuleNotFoundError:
     from dispatch_002_authority import authorize_input, assert_result_scope
     from dispatch_legacy_cutover import CUTOVER, CUTOVER_INPUT, CUTOVER_LOCK
-    from dispatch_transaction import GitDispatch, INPUT_PATH, STATE_PATH, blob_id, read_header, task_record
+    from dispatch_transaction import GitDispatch, INPUT_PATH, STATE_PATH, STOPPED, blob_id, read_header, task_record
+
+
+DIRECT_GOVERNANCE_PATHS = {
+    "AGENTS.md", "README.md", "CENTRAL/DISPATCH_CONTRACT.md", "CENTRAL/WORKSPACE_POLICY.md",
+    "SKILLS/execution-planner/SKILL.md", "tools/README.md", "tools/dispatch.py",
+    "tools/dispatch_legacy_cutover.py", "tools/dispatch_transaction.py",
+    "tools/verify_dispatch_package.py", "tests/test_governance_cutover.py",
+    "tests/test_native_receipts.py",
+}
 
 
 def verify(repo):
@@ -29,16 +38,22 @@ def verify(repo):
     previous = read_header(git.file(parent, STATE_PATH))
     if previous.get("task_id") != control.state["task_id"]:
         raise ValueError("CI_SOURCE_TASK_CHANGED")
-    if control.state["status"] != "RUNNING" or git.pair(sha) != git.pair(parent):
-        raise ValueError("CI_SOURCE_REQUIRES_FIXED_RUNNING_INPUT")
+    if git.pair(sha) != git.pair(parent):
+        raise ValueError("CI_SOURCE_REQUIRES_FIXED_INPUT")
     prior = git.read(parent)
-    if prior.task != control.task:
-        raise ValueError("CI_TASK_HEADER_CHANGED")
-    scope = authorize_input(git.root, read_header(control.input_bytes))
     paths = git.git("diff-tree", "--no-commit-id", "--no-renames", "--name-only", "-r", "-z",
                     parent, sha).decode("utf-8").rstrip("\0").split("\0")
     if paths == [""]:
         raise ValueError("CI_SOURCE_EMPTY")
+    if control.state["status"] in STOPPED:
+        if prior != control or set(paths) - DIRECT_GOVERNANCE_PATHS:
+            raise ValueError("DIRECT_GOVERNANCE_SCOPE")
+        return {"sha": sha, "status": "PASS", "mode": "DIRECT_GOVERNANCE", "paths": paths}
+    if control.state["status"] != "RUNNING":
+        raise ValueError("CI_SOURCE_REQUIRES_FIXED_RUNNING_INPUT")
+    if prior.task != control.task:
+        raise ValueError("CI_TASK_HEADER_CHANGED")
+    scope = authorize_input(git.root, read_header(control.input_bytes))
     path = task_record(control.state["task_id"])
     assert_result_scope(scope, [name for name in paths if name != path])
     return {"sha": sha, "status": "PASS", "mode": "NATIVE_SOURCE", "paths": paths}

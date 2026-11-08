@@ -315,9 +315,12 @@ def transact(args, *, ci_check=exact_ci):
             _predecessor(git, main, current, ci_check=ci_check)
         if git.task_already_exists(main, task_id):
             raise ValueError("TASK_ID_ALREADY_USED")
-        if not Path(args.checkout).is_absolute() or Path(args.checkout).as_posix() != args.checkout:
+        if ((args.checkout or args.action == "transition")
+                and (not args.checkout or not Path(args.checkout).is_absolute()
+                     or Path(args.checkout).as_posix() != args.checkout)):
             raise ValueError("EXACT_CHECKOUT_REQUIRED")
-        next_control = Control.publish(raw, writer=args.writer, checkout=args.checkout, base=main)
+        checkout = args.checkout if not isinstance(current, Control) else None
+        next_control = Control.publish(raw, writer=args.writer, checkout=checkout, base=main)
         if args.action == "transition":
             if current.state["status"] != "COMPLETE":
                 raise ValueError("JOB_TRANSITION_REQUIRES_COMPLETED_PREDECESSOR")
@@ -342,15 +345,21 @@ def transact(args, *, ci_check=exact_ci):
         fields = read_header(current.input_bytes)
         scopes = authorize_input(git.root, fields)
         writer = os.environ.get("CODEX_THREAD_ID")
-        checkout, native = verify_native_writer(git.root, current, fields, thread=writer)
-        proof = verify_native_invocation(native, args, task_id)
+        checkout = git.root.as_posix()
+        current._writer(writer, checkout)
+        native = None
+        if current.state.get("execution_checkout"):
+            checkout, native = verify_native_writer(git.root, current, fields, thread=writer)
+            proof = verify_native_invocation(native, args, task_id)
         if args.action == "native-probe":
+            if native is None:
+                return {"status": "WRITER_MATCH", "task_id": task_id, "main": main, "writer": writer}
             return {"status": "NATIVE_PROBE_PASS", "task_id": task_id, "main": main,
                     "input_blob": args.expect_input, "state_blob": args.expect_state,
                     "writer": writer, "turn": native["turn_id"],
                     "invocation": args.native_invocation, **proof}
         if args.action == "admit":
-            next_control = current.admit(writer, checkout, native["turn_id"])
+            next_control = current.admit(writer, checkout, native["turn_id"] if native else None)
         elif args.action in {"interrupt", "pending", "continue"}:
             status = {"interrupt": "INTERRUPTED", "pending": "PENDING", "continue": "RUNNING"}[args.action]
             next_control = current.activity(status, writer, checkout, args.reason)
@@ -378,7 +387,7 @@ def transact(args, *, ci_check=exact_ci):
             return {"status": "SOURCE_PUBLISHED", "main": candidate, "task_id": task_id}
         else:
             reject_credentials([args.stop, args.authority])
-            if args.stop != f"native-writer-turn/{native['turn_id']}":
+            if native and args.stop != f"native-writer-turn/{native['turn_id']}":
                 raise ValueError('EXACT_NATIVE_WRITER_STOP_REQUIRED')
             if args.action == "complete":
                 if task_id == CUTOVER_SMOKE and args.source != main:
@@ -398,7 +407,8 @@ def transact(args, *, ci_check=exact_ci):
                 next_control = current.close("COMPLETE", writer, checkout, stop=args.stop,
                                              source=args.source, ci=ci)
             else:
-                verify_cancellation_authority(native, task_id, current.state['input_blob_sha'], args.authority)
+                verify_cancellation_authority(native or native_runtime(writer, git.root), task_id,
+                                              current.state['input_blob_sha'], args.authority)
                 next_control = current.close("CANCELLED", writer, checkout, stop=args.stop,
                                              cancellation_authority=args.authority)
     commit = git.publish_control(main, next_control, f"dispatch {args.action} {task_id} [skip ci]",
@@ -419,7 +429,7 @@ def main(argv=None):
     parser.add_argument("--input", type=Path)
     args = parser.parse_args(argv)
     try:
-        if args.action in {"publish", "transition"} and (not args.input or not args.writer or not args.checkout):
+        if args.action in {"publish", "transition"} and (not args.input or not args.writer):
             raise ValueError("PUBLICATION_INPUT_AND_WRITER_REQUIRED")
         print(json.dumps(transact(args), ensure_ascii=True))
         return 0
