@@ -2,11 +2,11 @@ task_id: JOB5-35BPS-FOREIGN-FLOW-20261108
 input_blob_sha: 85b04c7b31bdd42f60a788d1ed51949aa0f65298
 writer_thread_id: 01a1b917-f969-71b0-b767-72d2cc294418
 base_commit: 23ae7cab7d218966d76aa5e694f18e5de6a7a3eb
-status: RUNNING
+status: INTERRUPTED
 writer_stopped: false
 native_codex_started: true
 accepted_at: 2026-11-08T12:58:32+00:00
-activity_reason: Original Writer continuation for 2018-2025 matched 35 bps validation; 2017 warm-up only; original INPUT fixed.
+activity_reason: 2018 evidence published at dbd3d362b302aa3ae8578744ffd713e240e932a4. Exact governance CI 42488090207 failed on existing current_task.execution_scope mismatch outside fixed INPUT scope. Standalone 0050 reproduced; paired 002 and 003 strategy and foreign-flow runs remain blocked by the evidence gaps in REPORT.
 
 ## 執行紀錄
 
