@@ -1,7 +1,9 @@
-status: CUTOVER_STAGED
-task_id: GOV-003-FULL-CUTOVER-NATIVE-20261108
-input_blob_sha: fce498e8c66a4fcea232d19f5f521b3b488bb5de
-legacy_lock: fd54d89745cc1ae17e2516691872c0f82a7c32cf
-legacy_input_blob: 6883c0c53b93952ac4cfd4de2a4a4d892df5f29e
+task_id: GOV-003-CUTOVER-SMOKE-NATIVE-20261108
+input_blob_sha: 8d07983e6419877968592b4ffec27e5e7f8bdc2b
+writer_thread_id: 01a1b5d3-f1d0-7ca3-b783-211ef8016b86
+execution_checkout: C:/Users/User/Desktop/OPEN_AI/TW_Stock_002_Gov
+base_commit: fd0d0ca790970e19971db59a5d4cb40acc7ba952
+status: PUBLISHED
+writer_stopped: false
+native_codex_started: false
 
-# One-time cutover anchor
