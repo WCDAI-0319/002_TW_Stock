@@ -28,6 +28,8 @@ from tools.job_authority import markdown_contract
 ANCHOR = "2017-12-29"
 SIGNAL_END = "2018-01-12"
 END = "2018-02-21"
+EXTENSION_END = "2018-03-30"
+PILOT_EVIDENCE = Path("RESULTS/JOB5-2018-35BPS-COMMON-LEDGER-PILOT-20261109/EVIDENCE")
 CAPACITY = 0.01
 PREP = "RESULTS/JOB5-2018-35BPS-REPLAY-PREP-20261108/EVIDENCE/replay-prep.json"
 EARLY_ARCHIVE = "01_Raw_Market_2017_2021.zip"
@@ -66,7 +68,7 @@ def build_calendar(dates, evidence):
     return calendar
 
 
-def load_inputs(repo, root, prep):
+def load_inputs(repo, root, prep, end=END):
     binding = prep["target_binding"]
     bound = repo / "DATA/local/job5-replay-prep/003-targets-bound.npz"
     require(sha256(bound) == binding["bound_file_sha256"], "PREP target copy differs")
@@ -75,7 +77,7 @@ def load_inputs(repo, root, prep):
     with np.load(bound, allow_pickle=False) as z:
         dates = z["dates"].tolist()
         codes = z["codes"]
-        left, right = dates.index(ANCHOR), dates.index(END) + 1
+        left, right = dates.index(ANCHOR), dates.index(end) + 1
         weights = z["targets"][left:right]
     with np.load(panel_path, allow_pickle=False) as z:
         require(z["dates"].tolist() == dates and np.array_equal(z["codes"], codes), "PREP-bound axes differ")
@@ -103,7 +105,7 @@ def load_inputs(repo, root, prep):
 
 def build_bars(market, days, codes):
     columns = ["open", "high", "low", "close", "volume"]
-    frame = market.loc[market.date.between(ANCHOR, END) & market.code.isin(codes), ["date", "code", *columns]]
+    frame = market.loc[market.date.between(days[0], days[-1]) & market.code.isin(codes), ["date", "code", *columns]]
     require(not frame.duplicated(["date", "code"]).any(), "duplicated common-market quote")
     axes = pd.MultiIndex.from_product([days, codes], names=["date", "code"])
     values = frame.set_index(["date", "code"]).reindex(axes)[columns].to_numpy(float)
@@ -357,7 +359,7 @@ class Radar:
         for i in held:
             code = ledger.codes[i]
             qty = int(ledger.qty[i])
-            mark = ledger.marks[i]
+            mark = float(ledger.marks[i])
             g_exit = excess > 1e-6
             due = self.lots[code]["release"] is not None
             if not due and not g_exit:
@@ -371,15 +373,25 @@ class Radar:
                                 preopen_block_reason=None if valid else "STALE_PRIOR_MARK"))
         available = min(float(confirmed), max(0., room - ledger.marked()))
         picks = self.signals.get(signal, ())
+        unavailable = []
         for code in picks:
+            if code not in ledger.index:
+                unavailable.append({"symbol": code, "status": "OUTSIDE_VERIFIED_EXECUTION_AXIS"})
+                continue
             i = ledger.index[code]
-            if ledger.qty[i] or not safe_mark(ledger, i, signal):
+            if ledger.qty[i]:
+                continue
+            if not safe_mark(ledger, i, signal):
+                unavailable.append({"symbol": code, "status": "NO_OBSERVED_SIGNAL_CLOSE"})
                 continue
             limit = money(ledger.engine.round_price(ledger.marks[i] * 1.10, "BUY", code))
             shares = int(money(available / len(picks)) // (limit + ledger.policy.fee(limit)))
             if shares:
                 orders.append(Order(code, "BUY", shares, limit, 1000))
-        return orders, {"state": g["G_state"], "effective_cap": cap, "source_day": signal}
+        state = {"state": g["G_state"], "effective_cap": cap, "source_day": signal}
+        if unavailable:
+            state["unavailable_signal_keys"] = unavailable
+        return orders, state
 
     def observe_close(self, ledger, day, bar, trades):
         for code in list(self.lots):
@@ -404,7 +416,7 @@ class Radar:
                                       "observed_sessions": lot["observed_sessions"]})
 
 
-def profile_orders(ledger, planner, risk, setting, target, step, signal, day, confirmed):
+def profile_orders(ledger, planner, risk, setting, target, step, signal, day, confirmed, signal_end=SIGNAL_END):
     cfg = setting["cfg"]
     if risk is not None:
         target, cfg, _ = risk.decide(step, target, ledger.nav, cfg)
@@ -415,7 +427,7 @@ def profile_orders(ledger, planner, risk, setting, target, step, signal, day, co
     cutoff = []
     for item in raw:
         code, side, i = item["code"], item["side"], item["index"]
-        if side == "BUY" and signal > SIGNAL_END:
+        if side == "BUY" and signal > signal_end:
             cutoff.append({"symbol": code, "shares": int(item["quantity"]), "held_add": bool(ledger.qty[i])})
         elif int(item["quantity"]) > 0:
             valid = safe_mark(ledger, i, signal)
@@ -425,17 +437,17 @@ def profile_orders(ledger, planner, risk, setting, target, step, signal, day, co
     return allowed, cutoff
 
 
-def actual_events(repo, benchmark, actions):
+def actual_events(repo, benchmark, actions, end=END):
     index = pd.read_csv(repo / BENCH, dtype=str).set_index("date")
     dividends = {}
     for event in benchmark["cash_dividends"]:
         day = event["ex_date"]
-        if FIRST <= day <= END:
+        if FIRST <= day <= end:
             dividends[day] = {"per_share": money(index.at[day, "cash_dividend"]),
                               "payment_date": event["payment_date"]}
-    day_groups = actions.loc[actions.event_date.between(FIRST, END)].groupby("event_date")
+    day_groups = actions.loc[actions.event_date.between(FIRST, end)].groupby("event_date")
     event_codes = {day: set(frame.code) for day, frame in day_groups}
-    require(index.loc[FIRST:END, "split_ratio"].astype(float).eq(1).all(),
+    require(index.loc[FIRST:end, "split_ratio"].astype(float).eq(1).all(),
             "unexpected 0050 split requires an explicit ledger event")
     return index, dividends, event_codes
 
@@ -456,7 +468,8 @@ def benchmark_fills(ledger, day, signal, benchmark, plan):
 
 
 def replay(name, inputs, policy, raw, prep, events, g, benchmark, setting=None,
-           capacity=CAPACITY, path="OHLC", settled_sensitivity=False, odd_proxy=False):
+           capacity=CAPACITY, path="OHLC", settled_sensitivity=False, odd_proxy=False,
+           signal_end=SIGNAL_END):
     days, codes, weights, actions, native_bars, _, _, features, calendar, offset, engine, execution = inputs
     index, dividends, event_codes = events
     ledger = Ledger(name, engine, calendar, codes, policy)
@@ -466,7 +479,7 @@ def replay(name, inputs, policy, raw, prep, events, g, benchmark, setting=None,
     if name == "Rapid20":
         signals = {}
         for key in prep["002_research_candidate"]["candidate_keys"]:
-            require(FIRST <= key["signal_date"] <= SIGNAL_END, "Rapid20 signal out of scope")
+            require(FIRST <= key["signal_date"] <= signal_end, "Rapid20 signal out of scope")
             signals.setdefault(key["signal_date"], []).append(key["code"])
         radar = Radar(signals, g)
     elif setting is not None:
@@ -501,7 +514,7 @@ def replay(name, inputs, policy, raw, prep, events, g, benchmark, setting=None,
             orders, state = radar.orders(ledger, signal, confirmed)
         elif planner is not None:
             orders, cutoff = profile_orders(ledger, planner, risk, setting, weights[k - 1], k,
-                                             signal, day, float(confirmed))
+                                             signal, day, float(confirmed), signal_end)
         plan = plan_tickets(policy, orders, confirmed)
         require(plan.reserved_buying_power <= confirmed, "reserved more than preopen confirmed buying power")
         factor = actions[k]
@@ -540,10 +553,18 @@ def replay(name, inputs, policy, raw, prep, events, g, benchmark, setting=None,
                                 ticket_checks=execution_check,
                                 deferred=[asdict(ticket) | {"reason": reason} for ticket, reason in plan.deferred])
     if name == "0050":
-        expected = next(x for x in benchmark["cash_dividends"] if x["ex_date"] == "2018-01-29")
-        require(len(ledger.rights) == 1 and ledger.rights[0]["payment_date"] == expected["payment_date"],
+        ex = [row for row in ledger.rights if row["event"] == "EX_DATE_RECEIVABLE"]
+        paid = [row for row in ledger.rights if row["event"] == "DIVIDEND_PAYMENT"]
+        expected = [row for row in benchmark["cash_dividends"] if FIRST <= row["ex_date"] <= days[-1]]
+        require([(row["date"], row["payment_date"], money(row["amount"])) for row in ex] ==
+                [(row["ex_date"], row["payment_date"], money(row["cash_twd"])) for row in expected],
                 "benchmark slice dividend identity changed")
-        near(ledger.daily[-1]["dividend_receivable"], float(expected["cash_twd"]), "benchmark dividend was lost")
+        near(sum(row["amount"] for row in paid),
+             sum(float(row["cash_twd"]) for row in expected if row["payment_date"] <= days[-1]),
+             "benchmark dividend payment differs")
+        near(ledger.daily[-1]["dividend_receivable"],
+             sum(float(row["cash_twd"]) for row in expected if row["payment_date"] > days[-1]),
+             "benchmark dividend receivable differs")
     return {"funding": funding, "original_funding": native_funding, "capacity": capacity, "path": path,
             "first_0050_odd_price": "ROUND_CLOSE_PROXY" if odd_proxy else "OFFICIAL_ODD",
             "daily": ledger.daily, "tickets": ledger.tickets, "settlements": ledger.settlements,
@@ -673,13 +694,13 @@ def quote_parity(inputs, raw, run):
             "raw_native_volume_equal": matching_volume, "raw_unobserved": unobserved}
 
 
-def run_accounts(inputs, policy, raw, prep, events, g, benchmark):
+def run_accounts(inputs, policy, raw, prep, events, g, benchmark, signal_end=SIGNAL_END):
     profiles = {name: profile["settings"] for name, profile in inputs[6].items()}
     branches = {"0050": None, "Rapid20": None} | profiles
     account_results, sensitivity, variants = {}, {}, {}
     for name, setting in branches.items():
         args = (name, inputs, policy, raw, prep, events, g, benchmark, setting)
-        primary = replay(*args)
+        primary = replay(*args, signal_end=signal_end)
         reconcile_export(primary, policy)
         account_results[name] = primary
         if name == "0050":
@@ -692,7 +713,7 @@ def run_accounts(inputs, policy, raw, prep, events, g, benchmark):
         sensitivity[name] = {}
         variants[name] = {}
         for dimension, settings in dimensions.items():
-            variant = replay(*args, **settings)
+            variant = replay(*args, signal_end=signal_end, **settings)
             reconcile_export(variant, policy)
             small = summarize(variant)
             sensitivity[name][dimension] = {"terminal_nav_proxy_delta": small["nav_proxy"] - base["nav_proxy"],
@@ -704,15 +725,191 @@ def run_accounts(inputs, policy, raw, prep, events, g, benchmark):
     return account_results, sensitivity, variants
 
 
+def normalized_hash(path):
+    return digest(path.read_bytes().replace(b"\r\n", b"\n"))
+
+
+def read_pilot(repo):
+    folder = repo / PILOT_EVIDENCE
+    summary_path = folder / "pilot-summary.json"
+    require(normalized_hash(summary_path) ==
+            "d61fc77563fe1bc23f1f88c6317999fed9cfa4298fce8a65d6cfff9646485afd", "PILOT summary differs")
+    summary = read(summary_path)
+    paths = {name: folder / name for name in ("primary-ledgers.json", "rapid-coverage.json")}
+    variants_path = repo / "DATA/local/job5-common-ledger-pilot/sensitivity-ledgers.json"
+    if variants_path.exists():
+        paths["sensitivity-ledgers.json"] = variants_path
+    for name, path in paths.items():
+        require(normalized_hash(path) == summary["ledger_outputs_sha256"][name], f"PILOT evidence differs: {name}")
+    primary = read(paths["primary-ledgers.json"])
+    require(sum(len(run["tickets"]) for run in primary.values()) == 493 and
+            sum(len(run["daily"]) for run in primary.values()) == 186, "PILOT ledger anchors differ")
+    return summary, primary, read(paths["rapid-coverage.json"]), variants_path
+
+
+def extend_signals(repo, prep, summary, coverage, dates):
+    parent_path = repo / RAPID / "parent_2018.csv.gz"
+    require(sha256(parent_path) == summary["inputs_sha256"][parent_path.relative_to(repo).as_posix()],
+            "PILOT parent source changed")
+    dates_expected = [day for day in dates if SIGNAL_END < day <= END]
+    selected = [row for row in coverage if SIGNAL_END < row["date"] <= END]
+    require([row["date"] for row in selected] == dates_expected and len(selected) == 22,
+            "extension dates differ from the audited denominator")
+    parents = pd.read_csv(parent_path, usecols=["date", "code", "training_end"], dtype=str)
+    parents = parents.loc[parents.date.isin(dates_expected)].sort_values(["date", "code"])
+    require(not parents.duplicated(["date", "code"]).any() and parents.training_end.lt(parents.date).all(),
+            "candidate keys or information clock changed")
+    counts = parents.date.value_counts().to_dict()
+    require(len(parents) == 34 and all(
+        row["status"] in ("CANDIDATES", "EVALUATED_ZERO_IN_PROXY") and
+        row["candidate_count"] == counts.get(row["date"], 0) for row in selected), "extension parent counts differ")
+    added = parents.rename(columns={"date": "signal_date"}).to_dict("records")
+    source = prep["002_research_candidate"]
+    return prep | {"002_research_candidate": source | {"candidate_keys": source["candidate_keys"] + added}}, added
+
+
+def regression_prefix(original, extended, through):
+    results = {}
+    for name, before in original.items():
+        after = extended[name]
+        counts = {}
+        for key in ("daily", "tickets", "settlements", "rights_and_exit_events", "known_rights_gaps"):
+            def prefix(run):
+                return [row for row in run[key] if row.get("observed_on", row["date"]) <= through]
+
+            left = prefix(before)
+            right = prefix(after)
+            require(json.dumps(left, default=json_value, sort_keys=True) ==
+                    json.dumps(right, default=json_value, sort_keys=True), f"{name}/{key} diverged before extension")
+            counts[key] = len(left)
+        results[name] = counts
+    return results
+
+
+def capacity_attribution(capped, uncapped):
+    """Bridge uncapped minus capped NAV by exact tickets, daily marks and fees."""
+    def keyed(run):
+        result = {(row["date"], row["symbol"], row["side"], row["lot"]): row for row in run["tickets"]}
+        require(len(result) == len(run["tickets"]), "capacity bridge found duplicate ticket keys")
+        return result
+
+    def leg(row):
+        if row is None:
+            return {"filled": 0, "gross": 0, "fee": 0, "reason": "NO_TICKET", "forced": False}
+        return {"filled": row["filled"], "gross": row["filled"] * (row["price"] or 0),
+                "fee": row["fee"], "reason": row["reason"], "forced": row["forced"],
+                "submitted": row["shares"], "price": row["price"], "due": row["due"]}
+
+    left, right = keyed(capped), keyed(uncapped)
+    changes = []
+    for key in sorted(set(left) | set(right)):
+        limited, unlimited = leg(left.get(key)), leg(right.get(key))
+        if limited != unlimited:
+            day, symbol, side, lot = key
+            changes.append({"date": day, "symbol": symbol, "side": side, "lot": lot,
+                            "limited": limited, "unlimited": unlimited})
+    daily, old_stock_delta, old_nav_delta = [], 0., 0.
+    totals = dict(buy_cash=0., G_sell_cash=0., other_sell_cash=0., fees=0., marked_holdings=0., dividend_accrual=0.)
+    ex_dates = [{r["date"]: r["amount"] for r in run["rights_and_exit_events"] if r["event"] == "EX_DATE_RECEIVABLE"}
+                for run in (capped, uncapped)]
+    for limited, unlimited in zip(capped["daily"], uncapped["daily"], strict=True):
+        day = limited["date"]
+        require(unlimited["date"] == day, "capacity dates differ")
+        subtotal = dict.fromkeys(totals, 0.)
+        for ticket in changes:
+            if ticket["date"] != day:
+                continue
+            for label, sign in (("limited", -1), ("unlimited", 1)):
+                row = ticket[label]
+                if ticket["side"] == "BUY":
+                    subtotal["buy_cash"] -= sign * row["gross"]
+                else:
+                    bucket = "G_sell_cash" if row["forced"] else "other_sell_cash"
+                    subtotal[bucket] += sign * row["gross"]
+                subtotal["fees"] -= sign * row["fee"]
+        stock_delta = unlimited["marked_holdings"] - limited["marked_holdings"]
+        subtotal["marked_holdings"] = stock_delta - old_stock_delta
+        subtotal["dividend_accrual"] = ex_dates[1].get(day, 0.) - ex_dates[0].get(day, 0.)
+        nav_delta = unlimited["nav_proxy"] - limited["nav_proxy"]
+        near(sum(subtotal.values()), nav_delta - old_nav_delta, f"{day}: capacity bridge does not close")
+        for key, value in subtotal.items():
+            totals[key] += value
+        daily.append({"date": day, **subtotal, "nav_delta": nav_delta,
+                      "limited_marked_exposure": limited["marked_holdings"],
+                      "unlimited_marked_exposure": unlimited["marked_holdings"],
+                      "required_G_tickets_limited": limited["ticket_checks"]["required_g_tickets"],
+                      "required_G_tickets_unlimited": unlimited["ticket_checks"]["required_g_tickets"],
+                      "limited_holdings": limited["holdings"], "unlimited_holdings": unlimited["holdings"]})
+        old_stock_delta, old_nav_delta = stock_delta, nav_delta
+    near(sum(totals.values()), old_nav_delta, "cumulative capacity bridge does not close")
+    exits = [[row for row in run["rights_and_exit_events"] if row["event"] == "D46_RELEASE_AFTER_CLOSE"]
+             for run in (capped, uncapped)]
+    return {"direction": "UNLIMITED_MINUS_1_PERCENT", "total_nav_delta": old_nav_delta, "components": totals,
+            "daily": daily, "changed_tickets": changes, "exit_events": {"limited": exits[0], "unlimited": exits[1]}}
+
+
+def extension_evidence(inputs, raw, prep, events, g, benchmark, policy, accounts, variants,
+                       pilot_summary, pilot_primary, coverage, old_variants_path):
+    prefix = regression_prefix(pilot_primary, accounts, "2018-01-15")
+    if old_variants_path.exists():
+        pilot_unlimited = read(old_variants_path)["Rapid20"]["unlimited_ticket_quantity"]
+        pilot_unlimited_identity = "EXACT_SAVED_VARIANT_SHA256"
+    else:
+        length = inputs[0].index(END) + 1
+        days, codes, weights, factors, bars, volume, profiles, features, calendar, offset, engine, execution = inputs
+        original = (days[:length], codes, weights[:length], factors[:length], bars[:length], volume[:length],
+                    profiles, {k: v[:length] for k, v in features.items()}, calendar, offset, engine, execution)
+        pilot_unlimited = replay("Rapid20", original, policy, raw[:length], prep, events, g, benchmark, capacity=None)
+        reconcile_export(pilot_unlimited, policy)
+        pilot_unlimited_identity = "REPRODUCED_FROM_PILOT_RULES_AND_MATCHED_TERMINAL"
+    previous = capacity_attribution(pilot_primary["Rapid20"], pilot_unlimited)
+    near(previous["total_nav_delta"], pilot_summary["sensitivity"]["Rapid20"]["unlimited_ticket_quantity"]
+         ["terminal_nav_proxy_delta"], "PILOT capacity sensitivity no longer matches")
+    extended = capacity_attribution(accounts["Rapid20"], variants["Rapid20"]["unlimited_ticket_quantity"])
+    next_window = [row for row in coverage if END < row["date"] <= EXTENSION_END]
+    require([row["date"] for row in next_window] == [day for day in inputs[0] if day > END] and
+            all(row["status"] in ("CANDIDATES", "EVALUATED_ZERO_IN_PROXY") for row in next_window),
+            "next bounded denominator does not match the settlement window")
+    unavailable = [{"signal_date": day["signal_date"], "execution_date": day["date"], **item}
+                   for day in accounts["Rapid20"]["daily"] for item in day["G"].get("unavailable_signal_keys", [])]
+    return {"pilot_regression": {"published_tickets": 493, "published_daily": 186, "through": "2018-01-15",
+                                 "per_account": prefix, "unlimited_variant": pilot_unlimited_identity},
+            "next_bounded_signal_window": [next_window[0]["date"], next_window[-1]["date"]],
+            "next_bounded_days": len(next_window), "next_bounded_candidates": sum(row["candidate_count"] for row in next_window),
+            "first_break": pilot_summary["coverage"]["first_break"],
+            "unavailable_candidate_keys": unavailable,
+            "capacity_attribution": {"pilot": previous, "extension": extended}}
+
+
+def existing_break_alternatives(repo, root, prep):
+    panel_path = root / "cache/history_ca_aligned.npz"
+    with np.load(panel_path, allow_pickle=False) as z:
+        pos = z["dates"].tolist().index("2023-05-25")
+        close, volume = z["close"][pos], z["volume"][pos]
+        observed = np.isfinite(close) & (close > 0) & np.isfinite(volume) & (volume > 0)
+        codes = set(z["codes"][observed])
+    return {"003_readonly_historical_panel": {
+                "sha256": prep["target_binding"]["inputs_sha256"]["cache/history_ca_aligned.npz"],
+                "priced_positive_volume_codes": len(codes), "0050_observed": "0050" in codes, "2330_observed": "2330" in codes,
+                "admission": "NO_COMPLETE_REPLACEMENT"},
+            "002_T86": {"catalog_path": "DATA/derived/job3_t86_rebuild_20260925/historical_capture_manifest.json",
+                        "present": (repo / "DATA/cleaned/job3_t86_rebuild_20260925/2023-05-25_494505e3c2bdf05e.csv.gz").exists(),
+                        "admission": "FOREIGN_FLOW_NOT_OHLCV"},
+            "continuation_requires": "Versioned whole-session stock and benchmark OHLCV with matched universe and causal feature parity."}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--003-root", dest="root003", type=Path, required=True)
     parser.add_argument("--run-one-source", type=Path, required=True)
     parser.add_argument("--repo", type=Path, default=Path.cwd())
+    parser.add_argument("--extension", action="store_true", help="run the authorized window through 2018-03-30")
     args = parser.parse_args()
     repo = args.repo.resolve()
     root = args.root003.resolve()
-    out = (repo / "DATA/local/job5-common-ledger-pilot").resolve()
+    end, signal_end = (EXTENSION_END, END) if args.extension else (END, SIGNAL_END)
+    subdir = "job5-common-ledger-extension" if args.extension else "job5-common-ledger-pilot"
+    out = (repo / "DATA/local" / subdir).resolve()
     require(out.is_relative_to(repo / "DATA/local") and not out.is_relative_to(root), "invalid output scope")
     out.mkdir(parents=True, exist_ok=True)
     prep_path = repo / PREP
@@ -727,28 +924,46 @@ def main():
     archive_hash = {p.name: sha256(p) for p in archives}
     require(archive_hash[EARLY_ARCHIVE] == prep["002_research_candidate"]["input_sha256"]["market_archive"],
             "2017–2021 proxy archive changed")
-    inputs = load_inputs(repo, root, prep)
+    inputs = load_inputs(repo, root, prep, end)
     days, codes = inputs[:2]
-    require(days[0] == ANCHOR and days[1] == FIRST and days[-1] == END, "unexpected pilot dates")
+    require(days[0] == ANCHOR and days[1] == FIRST and days[-1] == end, "unexpected replay dates")
     old = load_nested_yearly_market_csv(archives[0], 2017)
     market = load_nested_yearly_market_csv(archives[0], 2018)
-    raw = build_bars(pd.concat([old.loc[old.date.eq(ANCHOR)], market.loc[market.date.le(END)]], ignore_index=True), days, codes)
+    raw = build_bars(pd.concat([old.loc[old.date.eq(ANCHOR)], market.loc[market.date.le(end)]], ignore_index=True), days, codes)
     g, g_paths = g_by_date(repo, days[:-1])
     official, event_paths = market_actions(repo)
-    events = actual_events(repo, benchmark, official)
+    events = actual_events(repo, benchmark, official, end)
     spec = repo / "CENTRAL/SPEC.md"
     policy = ExecutionPolicy.from_spec(markdown_contract(spec, "project-governance"), "JOB5")
     require((policy.friction_bps_per_side, policy.daily_ticket_target, policy.settlement_sessions) == (35, 15, 2),
             "wrong research policy")
-    accounts, sensitivity, variants = run_accounts(inputs, policy, raw, prep, events, g, benchmark)
+    if args.extension:
+        pilot_summary, pilot_primary, coverage, old_variants_path = read_pilot(repo)
+        replay_prep, added = extend_signals(repo, prep, pilot_summary, coverage, days)
+    else:
+        replay_prep = prep
+    accounts, sensitivity, variants = run_accounts(inputs, policy, raw, replay_prep, events, g, benchmark, signal_end)
     controls = negative_controls(inputs, policy, benchmark)
-    print("Reconciled six primary accounts and one-factor cases; checking annual coverage", flush=True)
-    coverage, coverage_hashes, covered_to = audit_coverage(repo, archives, official, old, market)
-    first_gap = next((row for row in coverage if row["status"] not in ("CANDIDATES", "EVALUATED_ZERO_IN_PROXY")), None)
+    print("Reconciled six primary accounts and one-factor cases", flush=True)
+    if args.extension:
+        extension = extension_evidence(inputs, raw, prep, events, g, benchmark, policy, accounts, variants,
+                                       pilot_summary, pilot_primary, coverage, old_variants_path)
+        coverage_summary = pilot_summary["coverage"] | {"reused_exact_pilot": True}
+        coverage_paths = [repo / PILOT_EVIDENCE / name
+                          for name in ("pilot-summary.json", "primary-ledgers.json", "rapid-coverage.json")]
+        coverage_hashes = {p.relative_to(repo).as_posix(): normalized_hash(p) for p in coverage_paths}
+        parent = RAPID / "parent_2018.csv.gz"
+        coverage_hashes[parent.as_posix()] = sha256(repo / parent)
+    else:
+        coverage, coverage_hashes, covered_to = audit_coverage(repo, archives, official, old, market)
+        first_gap = next((row for row in coverage if row["status"] not in ("CANDIDATES", "EVALUATED_ZERO_IN_PROXY")), None)
+        coverage_summary = {"reconciled_until": covered_to, "first_break": first_gap, "days": len(coverage),
+                            "next_bounded_signal_window": ["2018-01-15", END] if covered_to and covered_to >= END else None,
+                            "2017": "WARMUP_ONLY", "historical_vintage": "UNKNOWN", "annual_source_parity_only": True}
     paths = [prep_path, bench_path, repo / BENCH, spec, *g_paths, *event_paths]
     input_hashes = {p.relative_to(repo).as_posix(): sha256(p) for p in paths} | coverage_hashes
     summary = {"uses_2026_outcomes": False, "full_replay": False, "003_pin": PIN,
-               "scope": {"anchor": ANCHOR, "entry_decisions_through": SIGNAL_END, "mark_through": END,
+               "scope": {"anchor": ANCHOR, "entry_decisions_through": signal_end, "mark_through": end,
                          "starting_cash": INITIAL, "fee_bps": 35, "trading_sessions": len(days) - 1,
                          "post_cutoff": "No new buys or adds; retain held sells and risk/exit clocks. No liquidation."},
                "inputs_sha256": input_hashes, "archives_sha256": archive_hash,
@@ -756,11 +971,16 @@ def main():
                "calendar_sha256": prep["settlement_calendar"]["settlement_dates_sha256"],
                "primary": {name: summarize(run) for name, run in accounts.items()},
                "003_quote_parity": {name: quote_parity(inputs, raw, accounts[name]) for name in inputs[6]},
-               "sensitivity": sensitivity, "controls": controls,
-               "coverage": {"reconciled_until": covered_to, "first_break": first_gap, "days": len(coverage),
-                            "next_bounded_signal_window": ["2018-01-15", END] if covered_to and covered_to >= END else None,
-                            "2017": "WARMUP_ONLY", "historical_vintage": "UNKNOWN", "annual_source_parity_only": True}}
+               "sensitivity": sensitivity, "controls": controls, "coverage": coverage_summary}
     evidence = {"primary-ledgers.json": accounts, "rapid-coverage.json": coverage, "sensitivity-ledgers.json": variants}
+    summary_name = "pilot-summary.json"
+    if args.extension:
+        summary.update({k: v for k, v in extension.items() if k != "capacity_attribution"})
+        summary["added_signal_keys"] = added
+        summary["first_break_existing_alternatives"] = existing_break_alternatives(repo, root, prep)
+        evidence.pop("rapid-coverage.json")
+        evidence["capacity-attribution.json"] = extension["capacity_attribution"]
+        summary_name = "extension-summary.json"
     output_hashes = {}
     for name, body in evidence.items():
         data = json.dumps(body, ensure_ascii=False, indent=2, allow_nan=False, default=json_value) + "\n"
@@ -769,8 +989,8 @@ def main():
         print(name, output_hashes[name])
     summary["ledger_outputs_sha256"] = output_hashes
     data = json.dumps(summary, ensure_ascii=False, indent=2, allow_nan=False, default=json_value) + "\n"
-    (out / "pilot-summary.json").write_text(data, encoding="utf-8", newline="\n")
-    print("pilot-summary.json", digest(data.encode()))
+    (out / summary_name).write_text(data, encoding="utf-8", newline="\n")
+    print(summary_name, digest(data.encode()))
 
 
 if __name__ == "__main__":
