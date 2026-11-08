@@ -333,7 +333,8 @@ def transact(args, *, ci_check=exact_ci):
             verify_native_invocation(native, args, task_id)
             grant = (f"transition JOB4_5 JOB5 {main} {args.expect_input} {args.expect_state} "
                      f"{next_blob} {args.writer} {args.checkout}")
-            verify_exact_user_event(native, grant, args.authority, "EXACT_USER_TRANSITION_REQUIRED")
+            verify_exact_user_event(native, grant, args.authority, "EXACT_USER_TRANSITION_REQUIRED",
+                                    allow_response_item=True)
             owner_files = {path: (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
                            for path, value in projected.items()}
             next_control = next_control._update("PUBLISHED", task_only={

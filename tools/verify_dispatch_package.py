@@ -18,6 +18,7 @@ DIRECT_GOVERNANCE_PATHS = {
     "AGENTS.md", "README.md", "CENTRAL/DISPATCH_CONTRACT.md", "CENTRAL/WORKSPACE_POLICY.md",
     "SKILLS/execution-planner/SKILL.md", "tools/README.md", "tools/dispatch.py",
     "tools/dispatch_legacy_cutover.py", "tools/dispatch_transaction.py",
+    "tools/dispatch_002_authority.py",
     "tools/verify_dispatch_package.py", "tests/test_governance_cutover.py",
     "tests/test_native_receipts.py",
     ".gitattributes", ".gitignore", "CENTRAL/AI_RUNTIME_LEVELS.json",

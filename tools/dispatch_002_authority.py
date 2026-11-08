@@ -245,16 +245,28 @@ def verify_native_invocation(native, args, task_id):
     return {"attestor": attestor, "journal_call_id": next(iter(pending)), "tool_call_id": tool_id}
 
 
-def verify_exact_user_event(native, command, authority, reason):
+def verify_exact_user_event(native, command, authority, reason, *, allow_response_item=False):
     if not re.fullmatch(r'sha256:[0-9a-f]{64}', authority or ''):
         raise ValueError(reason)
     for row in journal_events(native['journal']):
-        p = row['payload']
-        if row['type'] == 'event_msg' and p.get('type') == 'user_message':
-            message = p.get('message','')
-            if (isinstance(message, str) and message.strip() == command
-                    and authority == 'sha256:' + hashlib.sha256(message.encode('utf8')).hexdigest()):
-                return
+        payload = row['payload']
+        if row['type'] == 'event_msg' and payload.get('type') == 'user_message':
+            message = payload.get('message')
+            if not isinstance(message, str) or message.strip() != command:
+                continue
+        elif (allow_response_item and row['type'] == 'response_item'
+              and payload.get('type') == 'message' and payload.get('role') == 'user'):
+            content = payload.get('content')
+            if (not isinstance(content, list) or len(content) != 1
+                    or not isinstance(content[0], dict) or content[0].get('type') != 'input_text'):
+                continue
+            message = content[0].get('text')
+            if message != command:
+                continue
+        else:
+            continue
+        if authority == 'sha256:' + hashlib.sha256(message.encode('utf8')).hexdigest():
+            return
     raise ValueError(reason)
 
 

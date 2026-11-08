@@ -337,9 +337,11 @@ class CutoverTransport(unittest.TestCase):
                  f"{blob_id(request.read_bytes())} {WRITER} {self.work.as_posix()}")
         args.authority = "sha256:" + hashlib.sha256(grant.encode()).hexdigest()
 
-        def user_event(message):
-            journal.write_text(json.dumps({"type": "event_msg", "payload":
-                               {"type": "user_message", "message": message}}) + "\n", encoding="utf-8")
+        def user_event(message, *, role="user", content_type="input_text"):
+            journal.write_text(json.dumps({"type": "response_item", "payload": {
+                "type": "message", "role": role,
+                "content": [{"type": content_type, "text": message}],
+            }}) + "\n", encoding="utf-8")
 
         with patch.object(cutover, "verify_native_invocation"), \
              patch.object(cutover, "native_runtime", return_value=native), \
@@ -360,6 +362,20 @@ class CutoverTransport(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "EXACT_USER_TRANSITION_REQUIRED"):
                 cutover.transact(args)
             request.write_bytes(render_header(fields))
+            for source in ({"role": "assistant"}, {"role": "developer"}, {"content_type": "output_text"}):
+                user_event(grant, **source)
+                with self.assertRaisesRegex(ValueError, "EXACT_USER_TRANSITION_REQUIRED"):
+                    cutover.transact(args)
+            user_event(grant + "\n")
+            with self.assertRaisesRegex(ValueError, "EXACT_USER_TRANSITION_REQUIRED"):
+                cutover.transact(args)
+            self.assertEqual(self.git.remote_main(), head)
+            user_event(grant)
+            expected_authority = args.authority
+            args.authority = "sha256:" + "0" * 64
+            with self.assertRaisesRegex(ValueError, "EXACT_USER_TRANSITION_REQUIRED"):
+                cutover.transact(args)
+            args.authority = expected_authority
             result = cutover.transact(args)
             self.assertNotIn("execution_checkout", self.git.read(result["main"]).state)
             with self.assertRaisesRegex(ValueError, "STALE_MAIN"):
