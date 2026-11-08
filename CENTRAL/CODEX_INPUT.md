@@ -1,17 +1,17 @@
-task_id: JOB5-2018-CA-CONTROL-IDENTITY-20261109
+task_id: JOB5-V5-35BPS-DYNAMIC-REPLAY-20261109
 mainline_job: JOB5
 task_kind: research
 uses_2026_outcomes: false
 work_class: L3
-user_authority: direct-user-same-job-continuation-20261109
-scope_paths: CODE/job5, RESULTS/JOB5-2018-CA-CONTROL-IDENTITY-20261109/REPORT.md, RESULTS/JOB5-2018-CA-CONTROL-IDENTITY-20261109/EVIDENCE
+user_authority: direct-user-20261109-publish-v5-35bps-dynamic-replay
+scope_paths: CODE/job5, RESULTS/JOB5-V5-35BPS-DYNAMIC-REPLAY-20261109/REPORT.md, RESULTS/JOB5-V5-35BPS-DYNAMIC-REPLAY-20261109/EVIDENCE
+expected_deliverable: Original V5 dynamic replay at 35 bps per side using retained Job 4 inputs, with matched performance, trade reconciliation, and T+2 buying-power evidence for each replayable interval.
+roadmap_alignment: J5.0 original V5 control. Recompute funding, orders, fills and positions after the cost change, filling the gap between the fixed-trade repricing and a runnable control. Reuse d4ff669c and its verified T+2 and input-gap evidence.
 
-# J5.0｜2018 持倉權益與控制組身分
+# J5.0 | Original V5 dynamic cost replay
 
-原 C_TWStock_13 單 Writer。依現行 ROADMAP、SPEC、授權及資料信任政策，復用 FY 成果 a3d5b20911f63506a68cddf0b855b0f046779801 與其機讀證據，不重跑已完成的全年窗。2017 暖機、2018 起算；003 以 909e1fab1cdbbdf92f1eddb65a7c78a3ef873487 唯讀；2026 封存；2023-05-25 UNKNOWN 不跨斷點。
+Use the original C_TWStock_13 as sole Writer. Pin JOB4_RESEARCH_BASELINE_V5 (BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3), its original engine, retained input hashes, G, ranking, exits, and allocation. Use the archived Job 4 start and retained continuous 2017-2025 data for the matched historical diagnostic wherever supported. Anchor to the retained 10 bps reference under identical inputs and dates; perform only the parity check needed to make the comparison interpretable. Run the V5 engine at 35 bps per side so orders, quantities, fills, exposures and positions can change. Quantify the actual path difference versus the 10 bps reference; retain the prior fixed-fill repricing only as a separately labeled diagnostic. Keep any unsupported span and its first cause explicit.
 
-先以 2018 共同帳實際持股、首次估值缺口及可能影響額排序公司行動；核 3068 換股及零碎股清償、6155 股息、8261 等四帳已偵測的權益。先檢查既有可信來源與已做查核，再查免費公開原始資料；逐事件記來源、權益種類、條件、每股金額或換股比例、除權息與付款或可用日期、持股與應收應付及可信度。缺項保留 UNKNOWN，不用報酬因子反推現金或虛構資料，不為未持有事件建立全量資料前置。依已可證實條件建立可重播的公司行動帳與必要回歸，連同實際帳上持股、事件時點與買力影響比較；若權益會改變後續交易，從首次影響處重新因果重播，避免僅事後補值。無法核實時明列連續可核截止和受影響範圍，不宣稱正式 NAV 或超額。
+Reuse d4ff669cf4b1d74a0b410e7b16db368c58f1f12d and its machine evidence rather than rerunning the six-account audit or re-searching the known original MAIN and Select075 gap. On replayable intervals integrate the existing SPEC-aligned T+2 funding logic where the original decision inputs can drive it. Use confirmed preopen buying power as the primary T+2 case and settled cash as sensitivity. Reserve fees at order planning, exclude unfilled sales and unconfirmed proceeds, and reconcile the earliest due shortfall before funding later orders. Trace changed buys, rejected or reduced orders, fills, pending settlement and bank cash. Separate a legacy-engine cost result from a T+2 result if they are not equivalent. If a T+2 interval cannot run, name the first affected input or decision and mark the accounting status unverified. Preserve the known formal 2018 fresh-account opening blocker and the 2023-05-25 UNKNOWN on the formal paired data path. The retained-input diagnostic does not certify those gaps, formal historical performance or brokerage timing.
 
-並行於證據整理的獨立工作：復用現有資料核 V5 和 held250 的原始候選、訊號時點、排名、來源身分與重播可行性；可驗部分與缺口逐項分列，不能把 Rapid20 或 003 代理冒稱 V5／held250。相依部分順序進行，禁止重複計算及多 Writer。2019 新訊號或全期延伸不在本單，亦不進入 Job6、採納、Freeze、production 或打開 2026。
-
-交 REPORT 與機讀證據：事件來源和核對、受影響持股與估值材料性、可用時點及未知、控制組身分矩陣、受影響回歸與重跑命令及雜湊、下一可驗收工作。0050 2018 −4.4546% 保留原研究口徑；五帳缺口未閉合前為代理估值。原生精確 SHA CI 與停寫回執沿正式流程結案。舊 Planner 額外檢查 performance skill 缺 procedure block，與正式 CI 分開陳述；僅當實際使用路徑受阻才在原範圍診斷，不憑此重跑正式 CI 或改寫歷史。
+Deliver REPORT and machine evidence with reproducible invocation and input/output identities, date coverage, terminal multiple, CAGR, MDD, annual paired 0050 comparison on the same interval and documented benchmark basis, and a T+2 reconciliation for the intervals actually run. Report unsupported metrics or periods explicitly; no estimated trades or invented ranks. V5 is primary; held250 only if available as a low-cost matched reference and not on the critical path. Keep Rapid20/003 auxiliary and retain the 003 read-only and 2026 seal. No new architecture, model adoption, Freeze, production, or Job transition. Record the observed J5.0 milestone and the short Roadmap wording for later authorized owner maintenance; CENTRAL/ROADMAP.md is outside this task's write scope.
