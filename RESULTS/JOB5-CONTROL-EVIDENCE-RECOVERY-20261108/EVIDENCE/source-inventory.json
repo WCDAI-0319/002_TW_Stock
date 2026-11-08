@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "task_id": "JOB5-CONTROL-EVIDENCE-RECOVERY-20261108",
+  "inspection_head": "c07a54655c423736434fe6ea9e457e448181f0c1",
+  "input_blob": "29c9a18066112c11254074aa819f467ed8404167",
+  "result": "PARTIALLY_RECONSTRUCTABLE_EXACT_CONTROLS_UNADMITTED",
+  "uses_2026_outcomes": false,
+  "backtest_replayed": false,
+  "archive": {
+    "name": "JOB5-GIM-ARCHITECTURE-RESEARCH-20261107-unfinished-a5587ef8.zip",
+    "sha256": "701c7f5282247d481e60e51f26b4f3ab89aecca1548fc82af4434f69a7b44e81",
+    "accounts": 49,
+    "sessions_per_account": 2194,
+    "historical_independent_review": "PASS",
+    "administrative_exit_commit": "0bcedf18",
+    "exact_reuse": "original diagnostic evidence only"
+  },
+  "sources": {
+    "carrier": {
+      "path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz",
+      "working_file_sha256": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+      "git_blob": null
+    },
+    "carrier_manifest": {
+      "path": "DATA/derived/job4_im_addreduce_lifecycle_20260926/runtime_artifact_manifest.csv",
+      "working_file_sha256": "f84e3c906cdf674cfdf59fb79f8b4c838d06e3b75a26471c7ba7601ef710117f",
+      "git_blob": "b25d3192edd525aea72e4f5e80e224eb460e44f6"
+    },
+    "carrier_generator": {
+      "path": "CODE/research/run_job4_im_addreduce_lifecycle.py",
+      "working_file_sha256": "955540a5ba35270372256e388c12b07ea0cc3a5d1047120504908cc58bf7c613",
+      "git_blob": "932b9154f8fc31b9cfd8695f3b88d2d7e4f3a686"
+    },
+    "book_generator": {
+      "path": "CODE/research/job4_opportunity_book.py",
+      "working_file_sha256": "42acb8cf6bd6ab08361ce21d8e1b03cbdf0e3555578df398e44a322ff06ae7ec",
+      "git_blob": "59faa6b6c5d3f45ecbd885d11e3f774c40736097"
+    },
+    "book_receipt": {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-opportunity-book.json",
+      "working_file_sha256": "a697dcc11cf32bf397061c9ba996b6df5459da32b2c9b050ee23150068f626c3",
+      "git_blob": "9a4884126bcdb690192180b4261f5bdd153de754"
+    },
+    "exit_clock": {
+      "path": "CODE/research/job4_rotation_exit_clock.py",
+      "working_file_sha256": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e",
+      "git_blob": "c2dbe1a264501ed1778dfb799e5acb54fdaf2baf"
+    },
+    "held250_definition": {
+      "path": "RESULTS/JOB4-JOB45-CLOSURE-EXECUTION-EFFICIENCY-20261005/r5-held-cost-definition.json",
+      "working_file_sha256": "361f27dba637229f0ede2a3a9b036531c2990a563569b2ae8d5e9e37f51a08e8",
+      "git_blob": "d884c1e7580877213c69d5612cdba788e7898003"
+    },
+    "job1_registry": {
+      "path": "DATA/derived/job1_final/job80r_final_research_contract_20260915/unique_signal_registry.csv.gz",
+      "working_file_sha256": "a61d572b3f6d051c080c3c01dce99d08ae95e83f37024f0ec82cbca05450a1db",
+      "git_blob": "47135914b5b888648850028f75fe7a41308c47ae"
+    },
+    "job1_registry_builder": {
+      "path": "CODE/job1/job80r_final_contract.py",
+      "working_file_sha256": "199dd11909d2625c1a2fc224c873a53e06e596c93587548ef45429823faf064a",
+      "git_blob": "401ae187ce838d99b0fd2b9e7bcb5ce9a3bb012e"
+    },
+    "job1_registry_runner": {
+      "path": "CODE/job1/run_job80r_final_contract.py",
+      "working_file_sha256": "943262b0ee83ae17906534c2015ab5ea4184d783189595d22f9dfc3bff4d37a5",
+      "git_blob": "34311c42f334e201b7740efce652675b5ef05959"
+    },
+    "job1_tier_input": {
+      "path": "CODE/job1/run_job78r_tier_contract.py",
+      "working_file_sha256": "d22a6ff808df5e450ac734924be02a365b565ecdca1100e5f79200564862d865",
+      "git_blob": "9ede6b50fb2e8e8dfcd301dd437cb07d5289681b"
+    },
+    "ca_censor_predicate": {
+      "path": "CODE/monster50/d31_d36_research_protocol.py",
+      "working_file_sha256": "f3594dd1aba20406c4f7c266d9f3f90ff2c9efb99073f91a49041c3cc634e892",
+      "git_blob": "1c5dd05a15af93f5c14160cbcc05f18c94f75175"
+    },
+    "ignition_cache": {
+      "path": "DATA/derived/job4_v3_capital_priority_coverage_20260928/signal_time_ignition_metadata_pit.csv.gz",
+      "working_file_sha256": "c8bc435f3d6e6d15776ae3355769c6ed6f2fefe9f2be8e017ec54777ed9833f3",
+      "git_blob": "07aa6f59ea2d32c6b1fdf79288e1728fdd2ab90f"
+    },
+    "ignition_builder": {
+      "path": "CODE/research/run_job4_capital_priority.py",
+      "working_file_sha256": "557447ae79b808719aabc905d989d2c0529a49aa64d8fc585c594823e0c6b537",
+      "git_blob": "1eb103b1827c5e5dfc01b94898535def30277f50"
+    },
+    "monster50_candidates": {
+      "path": "DATA/derived/monster50_job1/job76r_d20_inspired_refinement_20260915/candidate_streams.csv.zip",
+      "working_file_sha256": "fde597282146fd7afcb86821bd8d241c0e77393f433c8e83ab55d8cbf5183453",
+      "git_blob": "4a28c59fb2649826c87ee54836625bbcb244c66b"
+    },
+    "rapid20_labeled_selector": {
+      "path": "DATA/derived/rapid20_job1/job77r_select_entry_20260915/selector_labeled_streams.csv.gz",
+      "working_file_sha256": "ff06caeafc2457581b968510b51b21f6abba752859cc3fa119120c02765ef3a3",
+      "git_blob": "1fa745afde6fa3f9b6f16483686cf915d354370f"
+    },
+    "g_diagnostic": {
+      "path": "DATA/derived/job4_corrective_gcond_jev_20260927/g_closure/FALSE_BRAKE_YELLOW75/daily_g_ledger.csv",
+      "working_file_sha256": "b213db4f31236204e252a3cab1f45b525f587df0d7ad122dea23178422fc3c10",
+      "git_blob": "c4cb9616df463bb9dc7e019e6d6ca66259571dfa"
+    },
+    "benchmark_index": {
+      "path": "DATA/derived/job3_revision/0050_total_return_20260921/0050_total_return_daily_2017_2025.csv",
+      "working_file_sha256": "df6dc66a60ffb3e5dea39a921f197ce712455daca88565e05835c3de71a0f954",
+      "git_blob": "74a225c1c23d19f8f4a477b67227f8aaa63b37f1"
+    },
+    "benchmark_manifest": {
+      "path": "DATA/derived/job3_revision/0050_total_return_20260921/0050_total_return_manifest.json",
+      "working_file_sha256": "44261e54a7655a79de412dcad0c522bd59a83d25e2e83d17306f9ed10cba647c",
+      "git_blob": "4ae3aea5db38146cd3715d60d353bd4215a7d30e"
+    },
+    "benchmark_definition": {
+      "path": "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-definition.json",
+      "working_file_sha256": "1a6a458abee2592fd2790c26dadf64b71ca287ff7f47be28fee089f8ad42cee0",
+      "git_blob": "4afe81cda25d32c96d940bd99a99328f528be027"
+    }
+  },
+  "carrier_clock": {
+    "rows_with_signal_before_entry_no_later_than_exit": 496969,
+    "interpretation": "date ordering only"
+  },
+  "date_code_key_reconciliation": {
+    "carrier": 382094,
+    "job1_registry": 491668,
+    "intersection": 382094,
+    "registry_only": 109574,
+    "carrier_only": 0,
+    "columns": [
+      "year",
+      "carrier",
+      "job1_registry"
+    ],
+    "by_year": [
+      [
+        2017,
+        0,
+        0
+      ],
+      [
+        2018,
+        27695,
+        39309
+      ],
+      [
+        2019,
+        57084,
+        71781
+      ],
+      [
+        2020,
+        42315,
+        56133
+      ],
+      [
+        2021,
+        44962,
+        57594
+      ],
+      [
+        2022,
+        49451,
+        63310
+      ],
+      [
+        2023,
+        53892,
+        69634
+      ],
+      [
+        2024,
+        57319,
+        69705
+      ],
+      [
+        2025,
+        49376,
+        64202
+      ]
+    ],
+    "interpretation": "coverage only; distinct source scopes"
+  },
+  "registry_censor": {
+    "monster50_lane_date_code_all_false": 7146,
+    "rapid20_lane_date_code_all_false": 16,
+    "distinct_date_code_without_true_in_any_lane": 7139,
+    "archive_consumer": "working-draft/CODE/job5/sources.py:39-56",
+    "identified_censor_basis": "post-entry path through evaluation horizon for Monster50",
+    "portfolio_materiality": "UNKNOWN",
+    "eligible_as_decision_baseline": false
+  }
+}
