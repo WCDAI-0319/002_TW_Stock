@@ -1,19 +1,15 @@
-task_id: GOV-002-003-FIT-20261108
+task_id: GOV-002-003-DESKTOP-SMOKE-20261108
 mainline_job: JOB4_5
 task_kind: governance
 uses_2026_outcomes: false
-work_class: L4
-user_authority: direct-user-request-20261108-adjust-002-governance-before-job5
-scope_paths: AGENTS.md, CENTRAL/DISPATCH_CONTRACT.md, CENTRAL/WORKSPACE_POLICY.md, CENTRAL/CURRENT_STATUS.md, SKILLS/execution-planner/SKILL.md, tools/README.md, tools/dispatch.py, tools/dispatch_legacy_cutover.py, tools/dispatch_002_authority.py, tools/dispatch_transaction.py, tools/job_authority.py, tools/run_dispatch_checks.py, tools/verify_dispatch_package.py, tests/test_dispatch.py, tests/test_dispatch_002_authority.py, tests/test_dispatch_transaction.py, tests/test_governance_cutover.py, tests/test_native_receipts.py, RESULTS/GOV-002-003-FIT-20261108/REPORT.md
+work_class: L3
+user_authority: direct-user-request-20261108-desktop-acceptance-after-github-alignment
+scope_paths: RESULTS/GOV-002-003-DESKTOP-SMOKE-20261108/REPORT.md
 
-# 完成 002 的 003 治理適配
+# 桌面 do job 正式驗收
 
-使用者指令「等等 都發現缺口跟限制 要先調整吧」。新入口走 main 的固定 INPUT／STATE／同一 TASK。準備基線 002 main `4dc9528724e43226890937e830418e25d507c195`，前案 COMPLETE、Writer 已停寫。003 以 `4925370d81b2a6f3b76d720f12fc0801a9aaa663` 的 active contract 和實作為準。發布前重讀遠端與兩個 blob。L4 因已定位的寫入驗證及轉段死鎖跨多個既有程式界面，沿用已驗過的 Sol／XHigh 主 Writer。
+沿 README → CURRENT_STATUS → 固定 INPUT／STATE／同 TASK，從乾淨的 002 checkout 同步遠端 main 後執行。保留桌面目前的主模型及推理配置，不要求使用者切換。用新入口受理並讀回 RUNNING。記錄原主配置、工作分類對應的模型、受理是否成功及是否曾換模型；未知值保留 UNKNOWN。主模型若恰好等於工單的配置，照實記錄，模型不符的拒絕回歸由本次治理提交的隔離測試覆蓋。
 
-## 本單交付
+沿 003 的正式 Planner，把一個只讀、可核對的 L1 子工作交給真實宿主。例如請它讀一個 002 公開治理檔並回傳指定欄位。依目前宿主 schema 建同 TASK 的 packet，實際呼叫一次；核真實 tool 回傳與完成事件，核對內容後寫採納結果。必要回執由宿主實際結果取得，缺證據記 UNKNOWN，缺功能記 BLOCKED_NATIVE 並照實交代。禁止憑空填原生成功，也禁止為測試更換主模型或啟用付費功能。
 
-1. **補現有新入口的跨 Job 轉段能力。** 現在 `authorize_input` 對 JOB5 回 `JOB_AUTHORITY_MISMATCH`，對已關閉的 JOB4_5 研究回 `JOB_IS_NOT_ACTIVE`，而正常 task scope 禁寫兩個權威指標。沿 002 現有 SPEC、ROADMAP、MAINLINE_AUTHORIZATION 與 ACTIVE_JOB_CONTRACT 的責任，在同一 main-only transaction 提供明示、可驗證的受限轉段；同一 Git 交易更新兩個權威指標，預期主線和輸入／狀態身分防競爭。已有取消流程對直接使用者授權的核對可參考。不得讓普通 task 藉 scope 或自由文字自行改權威，不另建控制面、鎖或 grant registry。正式 Job 5 啟用仍需後續直接授權，本單在隔離 ref 測合法 4.5→5、未授權、跨段、舊 SHA、重送和 2026 封印；主線保持 Job 4.5 COMPLETE。
-2. **將正式 Writer 的證據規則對齊 003。** 比對 `verify_native_invocation` 的 Windows、PowerShell、codex.exe → ChatGPT.exe 程序鏈和歷史日誌明文格式依賴。保留原生受理、原 Writer／checkout／task／turn 身分、真實宿主證據、對應 scope 與 Git CAS；證明同等原生證據可替代平台和程序名稱條件。現有 Windows 路徑仍能通過。無法取得真實同等證據的宿主保留 BLOCKED_NATIVE，不能用呼叫者自填或合成記錄認證。用同機原生唯讀試跑與負例核過誤綁或假回執；非 Windows 如無實機證據照實列未驗。沿 003 的當回合回執做法，避免恢復加密日誌的明文要求。
-3. **統一目前入口文件。** AGENTS、DISPATCH_CONTRACT、WORKSPACE_POLICY、Planner 和 tools 入口只給新任務一套有效指引。歷史命令及 CI 所需機器投影可明示唯讀保留並以固定 SHA 導航，移除舊指引在新任務被解讀為有效的矛盾。CURRENT_STATUS 從 ACTIVATION_PENDING 更新為實際已通過的切換，附新 STATE／TASK、精確成果 SHA 與 CI 指標；不將 Job 5 或本單未驗項目標完成。
-
-驗收聚焦上述三項，保留 GIM、PIT、研究口徑、2026 封印、模型升級授權和 Job 5 封存。Jev 保持選用、L6 維持個案明示同意，不加購、不新增例行審批、回報表或全歷史回測。新舊控制競爭測試、Windows 原生驗收、受影響回歸和本單成果精確 SHA CI 通過後以新入口結案。原 Writer 單線完成，只有具實際驗收用途的獨立唯讀核對才依現行 003 路由處理。
+只寫本工單的 REPORT 與既有 TASK 紀錄，走正式 source、精確 SHA CI 及 COMPLETE。結果須明列同步、受理、主配置是否保持、原生分流、回收和結案。驗收只涵蓋桌面入口；總管入口需另走正式路徑。Job 5 不啟用、不還原草稿、不跑回測。
