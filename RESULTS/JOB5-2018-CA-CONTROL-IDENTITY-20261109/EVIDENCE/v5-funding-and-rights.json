@@ -1,0 +1,849 @@
+{
+  "uses_2026_outcomes": false,
+  "opening": {
+    "status": "BLOCKED_FIRST_ORIGINAL_DECISION",
+    "identities": {
+      "V5": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+      "held250": "JOB45_FIXED_V5::HELD_ROUTINE_GROSS_DELTA_250::V1"
+    },
+    "held250_definition_sha256": "4476971f3dcc7caff16480881946c63a35d21d5824ee8e56ca3321540dcf6e02",
+    "opening_book_sha256": "4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118",
+    "opening_gate": {
+      "decision_date": "2017-12-29",
+      "first_execution_session": "2018-01-02",
+      "saved_book_source_cutoff": [
+        "DATE_CLOSE"
+      ],
+      "saved_book_rows": 1619,
+      "saved_main_rows": 0,
+      "observed_main_zero_certified": false,
+      "g_state": [
+        "YELLOW"
+      ],
+      "g_cap": 0.8,
+      "saved_activation_eligible_rows": 0,
+      "decision_independent_no_trade_prefix_sessions": 0,
+      "static_activation_flag_is_placeholder": true,
+      "decision_time_activation_candidates_before_score": 179,
+      "decision_time_activation_candidates_score_above_cash": 179,
+      "with_following_open_quote_proxy": 178,
+      "book_ca_quarantine_rows": 24
+    },
+    "saved_rank_identity_rows": 496969,
+    "saved_rank_opening_clock": "UNKNOWN",
+    "saved_exit_validation": {
+      "rows": 23,
+      "extends_base_exit": 8,
+      "book_causal_release": "source session close, first subsequent observed open",
+      "scope": "only saved base exits, no new lifecycle construction",
+      "market_archive_sha256": "1711dff8eed15fcc9493343d7cd0792ac856a3065d235746943bb57f020079ca",
+      "same_date_2018_bars_only": 20,
+      "same_date_with_2017_warmup": 23,
+      "mismatches_with_2017_warmup": []
+    },
+    "fixed_fill_diagnostic_sha256": "b46778f533ea816a007380b021fa57e6c64132ea9f8ae0f52335204ac75e4ae3",
+    "fixed_fill_diagnostic_reused": true,
+    "native_decision_status": "NO_EMITTED_SUPPRESSED_OR_EXPLICIT_ZERO_RECORD_LOCATED",
+    "last_verified_state": {
+      "date": "2017-12-29",
+      "bank": 1000000,
+      "holdings": 0,
+      "receivable": 0,
+      "payable": 0,
+      "executed_sessions": 0
+    },
+    "native_35bps_replayed": false,
+    "unblocked_by": [
+      "original MAIN emitted/suppressed/explicit-zero record before the first open",
+      "complete original Select075 population, availability and version",
+      "matching causal base Exit inputs for newly admitted positions"
+    ]
+  },
+  "funding_scope": "FY preserved operational proxy, not native V5 or broker intraday certification",
+  "calendar_sha256": "96e36dd56fda4946d6d34ec885e691295b4f374848827afb847735d98e12f37a",
+  "FY_primary_sha256": "7c0c2a567dc46157141721bcaf5ca686b92922a4c3fffaeafea2a1f0fbccc778",
+  "funding_cases": {
+    "no_confirmed_receivable": {
+      "available": "10000",
+      "reserved": "0",
+      "deferrals": [
+        "CONFIRMED_BUYING_POWER"
+      ]
+    },
+    "same_due_prior_confirmed": {
+      "available": "11000",
+      "reserved": "10035",
+      "deferrals": []
+    },
+    "settled_cash_sensitivity": {
+      "available": "10000",
+      "reserved": "0",
+      "deferrals": [
+        "CONFIRMED_BUYING_POWER"
+      ]
+    },
+    "later_credit_excluded": {
+      "available": "10000",
+      "reserved": "0",
+      "deferrals": [
+        "CONFIRMED_BUYING_POWER"
+      ]
+    },
+    "earlier_deficit_even_if_later_credit_covers_it": {
+      "available": "0",
+      "reserved": "0",
+      "deferrals": [
+        "CONFIRMED_BUYING_POWER"
+      ]
+    },
+    "earlier_obligation_paid_first": {
+      "available": "11000",
+      "reserved": "10035",
+      "deferrals": []
+    }
+  },
+  "saved_FY_accounts": {
+    "0050": {
+      "days": 271,
+      "tickets": 2,
+      "filled_tickets": 2,
+      "funding": "preopen",
+      "bank_end": "122764.63095",
+      "trade_buckets_end": 0
+    },
+    "Rapid20": {
+      "days": 271,
+      "tickets": 1165,
+      "filled_tickets": 378,
+      "funding": "preopen",
+      "bank_end": "988519.136325",
+      "trade_buckets_end": 0
+    },
+    "preopen": {
+      "days": 271,
+      "tickets": 2004,
+      "filled_tickets": 1099,
+      "funding": "preopen",
+      "bank_end": "909120.359480",
+      "trade_buckets_end": 0
+    },
+    "settled": {
+      "days": 271,
+      "tickets": 2114,
+      "filled_tickets": 987,
+      "funding": "settled",
+      "bank_end": "1072496.709600",
+      "trade_buckets_end": 0
+    },
+    "preopen_risk": {
+      "days": 271,
+      "tickets": 1824,
+      "filled_tickets": 999,
+      "funding": "preopen",
+      "bank_end": "999191.618445",
+      "trade_buckets_end": 0
+    },
+    "settled_risk": {
+      "days": 271,
+      "tickets": 1995,
+      "filled_tickets": 936,
+      "funding": "settled",
+      "bank_end": "1117145.991205",
+      "trade_buckets_end": 0
+    }
+  },
+  "held_rights": {
+    "terms_sha256": "4ab1e6d474489afdbc2de508c0aae27b7a55c6dd9077dc98ece49e7d29e307a8",
+    "twse_2018_sha256": "98d890357e6ea792536e873ca7ec1b5916b95a7e036428a932aa7675d70e3a2c",
+    "FY_checkpoint_sha256": "72e94f9e3e9492ecab6501b812ad088d2a79845d7229f7fb75baf78e3e55576d",
+    "profiles": {
+      "0050": {
+        "last_continuous_pre_gap_mark": "2019-02-13",
+        "held_rights": [],
+        "share_conversions": []
+      },
+      "Rapid20": {
+        "last_continuous_pre_gap_mark": "2018-06-06",
+        "held_rights": [
+          {
+            "date": "2018-07-04",
+            "symbol": "6155",
+            "old_shares": 174,
+            "twse_reference": {
+              "previous_close": "44.10",
+              "event_reference": "43.65"
+            },
+            "cash_source_lead": {
+              "ex_date": "2018-07-04",
+              "gross_cash_per_share": "0.45",
+              "payment_date_lead": "2018-07-31",
+              "kind": "CASH_DIVIDEND_LEAD",
+              "source": "https://superpy.kgieworld.com.tw/kgipythonapi/stockInfo/finance/exDividend?stockCode=6155"
+            },
+            "illustrative_gross_amount": "78.30",
+            "official_payment_availability": null,
+            "booked_amount": null,
+            "funding_observation": {
+              "first_session_after_reported_payment": "2018-08-01",
+              "base_confirmed_power": 740392.1149150003,
+              "base_reserved": 0.0,
+              "illustrative_gross_credit_if_confirmed": "78.30"
+            }
+          }
+        ],
+        "share_conversions": [
+          {
+            "notice": {
+              "type": "SHARE_CONVERSION",
+              "old_trading_stops": "2018-06-07",
+              "conversion_date": "2018-06-13",
+              "certificate_credit_and_listed": "2018-06-13",
+              "ordinary_share_listing": "2018-08-23",
+              "successor_company_code": "2456",
+              "shares_per_old_share": "0.73",
+              "fractional_cash_amount": null,
+              "fractional_cash_available_date": null,
+              "certificate_market_code": null,
+              "ordinary_close_2018_06_13": "181.50",
+              "ordinary_close_date_source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20180613&type=ALL&response=json",
+              "official_delisting_source": "https://www.taifex.com.tw/chinese/11/attach/%E4%B8%8A%E6%AB%83%E5%85%AC%E5%8F%B8%E7%B5%82%E6%AD%A2%E4%B8%8A%E6%AB%83%E7%9B%B8%E9%97%9C%E8%B3%87%E8%A8%8A%281%29.pdf",
+              "terms_sources": [
+                {
+                  "origin": "TPEx delisting notice reproduced by MoneyDJ",
+                  "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=15e49c41-3184-4516-abf9-3cec8cb79039"
+                },
+                {
+                  "origin": "Chilisin MOPS notice reproduced by MoneyDJ",
+                  "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=dfb4229f-ff21-42ee-a1d6-d45baf6cb40f"
+                },
+                {
+                  "origin": "Chilisin ordinary share listing notice reproduced by MoneyDJ",
+                  "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=b267c371-50e6-4ffe-9230-99cf1403f7df"
+                }
+              ],
+              "additional_observed_event": "2456 TWSE TWT49U ordinary-share event on 2018-07-05. Certificate eligibility and treatment must be verified independently."
+            },
+            "old_shares": 276,
+            "old_mark": 121.0,
+            "old_mark_placeholder_value": "33396.0",
+            "gross_entitlement_units": "201.48",
+            "whole_units_before_fractional_treatment": 201,
+            "fractional_units": "0.48",
+            "first_unresolved_date": "2018-06-07",
+            "valuation_and_order_replay": "BLOCKED_CERTIFICATE_PRICE_ID_AND_FRACTIONAL_SETTLEMENT"
+          }
+        ]
+      },
+      "preopen": {
+        "last_continuous_pre_gap_mark": "2018-06-25",
+        "held_rights": [
+          {
+            "date": "2018-06-26",
+            "symbol": "8261",
+            "old_shares": 3788,
+            "twse_reference": {
+              "previous_close": "46.75",
+              "event_reference": "46.30"
+            },
+            "cash_source_lead": {
+              "ex_date": "2018-06-26",
+              "gross_cash_per_share": "0.45",
+              "payment_date_lead": "2018-07-16",
+              "kind": "CASH_DIVIDEND_LEAD",
+              "source": "https://superpy.kgieworld.com.tw/kgipythonapi/stockInfo/finance/exDividend?stockCode=8261"
+            },
+            "illustrative_gross_amount": "1704.60",
+            "official_payment_availability": null,
+            "booked_amount": null,
+            "funding_observation": {
+              "first_session_after_reported_payment": "2018-07-17",
+              "base_confirmed_power": 207064.4444500003,
+              "base_reserved": 206703.388575,
+              "illustrative_gross_credit_if_confirmed": "1704.60"
+            }
+          },
+          {
+            "date": "2018-07-04",
+            "symbol": "6155",
+            "old_shares": 11555,
+            "twse_reference": {
+              "previous_close": "44.10",
+              "event_reference": "43.65"
+            },
+            "cash_source_lead": {
+              "ex_date": "2018-07-04",
+              "gross_cash_per_share": "0.45",
+              "payment_date_lead": "2018-07-31",
+              "kind": "CASH_DIVIDEND_LEAD",
+              "source": "https://superpy.kgieworld.com.tw/kgipythonapi/stockInfo/finance/exDividend?stockCode=6155"
+            },
+            "illustrative_gross_amount": "5199.75",
+            "official_payment_availability": null,
+            "booked_amount": null,
+            "funding_observation": {
+              "first_session_after_reported_payment": "2018-08-01",
+              "base_confirmed_power": 246047.7550250003,
+              "base_reserved": 232229.5686,
+              "illustrative_gross_credit_if_confirmed": "5199.75"
+            }
+          },
+          {
+            "date": "2018-07-12",
+            "symbol": "3026",
+            "old_shares": 785,
+            "twse_reference": {
+              "previous_close": "243.00",
+              "event_reference": "237.70"
+            },
+            "cash_source_lead": {
+              "ex_date": "2018-07-12",
+              "gross_cash_per_share": "5.30",
+              "payment_date_lead": "2018-08-10",
+              "kind": "CASH_DIVIDEND_AND_CAPITAL_SURPLUS_LEAD",
+              "source": "https://superpy.kgieworld.com.tw/kgipythonapi/stockInfo/finance/exDividend?stockCode=3026"
+            },
+            "illustrative_gross_amount": "4160.50",
+            "official_payment_availability": null,
+            "booked_amount": null,
+            "funding_observation": {
+              "first_session_after_reported_payment": "2018-08-13",
+              "base_confirmed_power": 119464.79087500038,
+              "base_reserved": 119162.965725,
+              "illustrative_gross_credit_if_confirmed": "4160.50"
+            }
+          },
+          {
+            "date": "2018-07-26",
+            "symbol": "3583",
+            "old_shares": 565,
+            "twse_reference": {
+              "previous_close": "84.00",
+              "event_reference": "82.00"
+            },
+            "cash_source_lead": null,
+            "illustrative_gross_amount": null,
+            "official_payment_availability": null,
+            "booked_amount": null,
+            "funding_observation": null
+          },
+          {
+            "date": "2018-08-10",
+            "symbol": "2439",
+            "old_shares": 1748,
+            "twse_reference": {
+              "previous_close": "173.50",
+              "event_reference": "157.67"
+            },
+            "cash_source_lead": null,
+            "illustrative_gross_amount": null,
+            "official_payment_availability": null,
+            "booked_amount": null,
+            "funding_observation": null
+          },
+          {
+            "date": "2018-08-24",
+            "symbol": "2027",
+            "old_shares": 5867,
+            "twse_reference": {
+              "previous_close": "49.10",
+              "event_reference": "45.54"
+            },
+            "cash_source_lead": {
+              "ex_date": "2018-08-24",
+              "gross_cash_per_share": "0.80",
+              "payment_date_lead": null,
+              "kind": "CASH_COMPONENT_LEAD_OTHER_TERMS_UNKNOWN",
+              "source": "https://www.cnyes.com/twstock/dividend.aspx?code=2027"
+            },
+            "illustrative_gross_amount": "4693.60",
+            "official_payment_availability": null,
+            "booked_amount": null,
+            "funding_observation": null
+          },
+          {
+            "date": "2018-09-13",
+            "symbol": "2488",
+            "old_shares": 40,
+            "twse_reference": {
+              "previous_close": "33.55",
+              "event_reference": "31.65"
+            },
+            "cash_source_lead": null,
+            "illustrative_gross_amount": null,
+            "official_payment_availability": null,
+            "booked_amount": null,
+            "funding_observation": null
+          },
+          {
+            "date": "2018-11-28",
+            "symbol": "2913",
+            "old_shares": 3000,
+            "twse_reference": {
+              "previous_close": "17.25",
+              "event_reference": "16.76"
+            },
+            "cash_source_lead": null,
+            "illustrative_gross_amount": null,
+            "official_payment_availability": null,
+            "booked_amount": null,
+            "funding_observation": null
+          }
+        ],
+        "share_conversions": []
+      },
+      "settled": {
+        "last_continuous_pre_gap_mark": "2018-06-25",
+        "held_rights": [
+          {
+            "date": "2018-06-26",
+            "symbol": "8261",
+            "old_shares": 992,
+            "twse_reference": {
+              "previous_close": "46.75",
+              "event_reference": "46.30"
+            },
+            "cash_source_lead": {
+              "ex_date": "2018-06-26",
+              "gross_cash_per_share": "0.45",
+              "payment_date_lead": "2018-07-16",
+              "kind": "CASH_DIVIDEND_LEAD",
+              "source": "https://superpy.kgieworld.com.tw/kgipythonapi/stockInfo/finance/exDividend?stockCode=8261"
+            },
+            "illustrative_gross_amount": "446.40",
+            "official_payment_availability": null,
+            "booked_amount": null,
+            "funding_observation": {
+              "first_session_after_reported_payment": "2018-07-17",
+              "base_confirmed_power": 431123.21890000044,
+              "base_reserved": 430762.560525,
+              "illustrative_gross_credit_if_confirmed": "446.40"
+            }
+          },
+          {
+            "date": "2018-07-04",
+            "symbol": "6155",
+            "old_shares": 7393,
+            "twse_reference": {
+              "previous_close": "44.10",
+              "event_reference": "43.65"
+            },
+            "cash_source_lead": {
+              "ex_date": "2018-07-04",
+              "gross_cash_per_share": "0.45",
+              "payment_date_lead": "2018-07-31",
+              "kind": "CASH_DIVIDEND_LEAD",
+              "source": "https://superpy.kgieworld.com.tw/kgipythonapi/stockInfo/finance/exDividend?stockCode=6155"
+            },
+            "illustrative_gross_amount": "3326.85",
+            "official_payment_availability": null,
+            "booked_amount": null,
+            "funding_observation": {
+              "first_session_after_reported_payment": "2018-08-01",
+              "base_confirmed_power": 124507.39265000052,
+              "base_reserved": 123993.212625,
+              "illustrative_gross_credit_if_confirmed": "3326.85"
+            }
+          },
+          {
+            "date": "2018-07-12",
+            "symbol": "3026",
+            "old_shares": 688,
+            "twse_reference": {
+              "previous_close": "243.00",
+              "event_reference": "237.70"
+            },
+            "cash_source_lead": {
+              "ex_date": "2018-07-12",
+              "gross_cash_per_share": "5.30",
+              "payment_date_lead": "2018-08-10",
+              "kind": "CASH_DIVIDEND_AND_CAPITAL_SURPLUS_LEAD",
+              "source": "https://superpy.kgieworld.com.tw/kgipythonapi/stockInfo/finance/exDividend?stockCode=3026"
+            },
+            "illustrative_gross_amount": "3646.40",
+            "official_payment_availability": null,
+            "booked_amount": null,
+            "funding_observation": {
+              "first_session_after_reported_payment": "2018-08-13",
+              "base_confirmed_power": 316542.2076000005,
+              "base_reserved": 316110.477825,
+              "illustrative_gross_credit_if_confirmed": "3646.40"
+            }
+          },
+          {
+            "date": "2018-07-26",
+            "symbol": "3583",
+            "old_shares": 916,
+            "twse_reference": {
+              "previous_close": "84.00",
+              "event_reference": "82.00"
+            },
+            "cash_source_lead": null,
+            "illustrative_gross_amount": null,
+            "official_payment_availability": null,
+            "booked_amount": null,
+            "funding_observation": null
+          },
+          {
+            "date": "2018-08-10",
+            "symbol": "2439",
+            "old_shares": 722,
+            "twse_reference": {
+              "previous_close": "173.50",
+              "event_reference": "157.67"
+            },
+            "cash_source_lead": null,
+            "illustrative_gross_amount": null,
+            "official_payment_availability": null,
+            "booked_amount": null,
+            "funding_observation": null
+          },
+          {
+            "date": "2018-08-24",
+            "symbol": "2027",
+            "old_shares": 1368,
+            "twse_reference": {
+              "previous_close": "49.10",
+              "event_reference": "45.54"
+            },
+            "cash_source_lead": {
+              "ex_date": "2018-08-24",
+              "gross_cash_per_share": "0.80",
+              "payment_date_lead": null,
+              "kind": "CASH_COMPONENT_LEAD_OTHER_TERMS_UNKNOWN",
+              "source": "https://www.cnyes.com/twstock/dividend.aspx?code=2027"
+            },
+            "illustrative_gross_amount": "1094.40",
+            "official_payment_availability": null,
+            "booked_amount": null,
+            "funding_observation": null
+          },
+          {
+            "date": "2018-08-29",
+            "symbol": "2509",
+            "old_shares": 71,
+            "twse_reference": {
+              "previous_close": "34.30",
+              "event_reference": "29.73"
+            },
+            "cash_source_lead": {
+              "ex_date": "2018-08-29",
+              "gross_cash_per_share": "0.40",
+              "payment_date_lead": null,
+              "kind": "CASH_AND_STOCK_DIVIDEND_LEAD",
+              "stock_dividend_nominal_twd_per_share_lead": "1.40",
+              "stock_distribution_date_lead": "2018-10-02",
+              "source": "https://goodinfo.tw/tw/StockDividendSchedule.asp?STOCK_ID=2509"
+            },
+            "illustrative_gross_amount": "28.40",
+            "official_payment_availability": null,
+            "booked_amount": null,
+            "funding_observation": null
+          },
+          {
+            "date": "2018-11-28",
+            "symbol": "2913",
+            "old_shares": 2000,
+            "twse_reference": {
+              "previous_close": "17.25",
+              "event_reference": "16.76"
+            },
+            "cash_source_lead": null,
+            "illustrative_gross_amount": null,
+            "official_payment_availability": null,
+            "booked_amount": null,
+            "funding_observation": null
+          }
+        ],
+        "share_conversions": []
+      },
+      "preopen_risk": {
+        "last_continuous_pre_gap_mark": "2018-06-25",
+        "held_rights": [
+          {
+            "date": "2018-06-26",
+            "symbol": "8261",
+            "old_shares": 3351,
+            "twse_reference": {
+              "previous_close": "46.75",
+              "event_reference": "46.30"
+            },
+            "cash_source_lead": {
+              "ex_date": "2018-06-26",
+              "gross_cash_per_share": "0.45",
+              "payment_date_lead": "2018-07-16",
+              "kind": "CASH_DIVIDEND_LEAD",
+              "source": "https://superpy.kgieworld.com.tw/kgipythonapi/stockInfo/finance/exDividend?stockCode=8261"
+            },
+            "illustrative_gross_amount": "1507.95",
+            "official_payment_availability": null,
+            "booked_amount": null,
+            "funding_observation": {
+              "first_session_after_reported_payment": "2018-07-17",
+              "base_confirmed_power": 728113.1918400001,
+              "base_reserved": 327621.77685,
+              "illustrative_gross_credit_if_confirmed": "1507.95"
+            }
+          },
+          {
+            "date": "2018-07-04",
+            "symbol": "6155",
+            "old_shares": 11044,
+            "twse_reference": {
+              "previous_close": "44.10",
+              "event_reference": "43.65"
+            },
+            "cash_source_lead": {
+              "ex_date": "2018-07-04",
+              "gross_cash_per_share": "0.45",
+              "payment_date_lead": "2018-07-31",
+              "kind": "CASH_DIVIDEND_LEAD",
+              "source": "https://superpy.kgieworld.com.tw/kgipythonapi/stockInfo/finance/exDividend?stockCode=6155"
+            },
+            "illustrative_gross_amount": "4969.80",
+            "official_payment_availability": null,
+            "booked_amount": null,
+            "funding_observation": {
+              "first_session_after_reported_payment": "2018-08-01",
+              "base_confirmed_power": 771787.9487650001,
+              "base_reserved": 74558.043,
+              "illustrative_gross_credit_if_confirmed": "4969.80"
+            }
+          },
+          {
+            "date": "2018-07-12",
+            "symbol": "3026",
+            "old_shares": 380,
+            "twse_reference": {
+              "previous_close": "243.00",
+              "event_reference": "237.70"
+            },
+            "cash_source_lead": {
+              "ex_date": "2018-07-12",
+              "gross_cash_per_share": "5.30",
+              "payment_date_lead": "2018-08-10",
+              "kind": "CASH_DIVIDEND_AND_CAPITAL_SURPLUS_LEAD",
+              "source": "https://superpy.kgieworld.com.tw/kgipythonapi/stockInfo/finance/exDividend?stockCode=3026"
+            },
+            "illustrative_gross_amount": "2014.00",
+            "official_payment_availability": null,
+            "booked_amount": null,
+            "funding_observation": {
+              "first_session_after_reported_payment": "2018-08-13",
+              "base_confirmed_power": 641457.1244150002,
+              "base_reserved": 150371.615025,
+              "illustrative_gross_credit_if_confirmed": "2014.00"
+            }
+          },
+          {
+            "date": "2018-07-26",
+            "symbol": "3583",
+            "old_shares": 283,
+            "twse_reference": {
+              "previous_close": "84.00",
+              "event_reference": "82.00"
+            },
+            "cash_source_lead": null,
+            "illustrative_gross_amount": null,
+            "official_payment_availability": null,
+            "booked_amount": null,
+            "funding_observation": null
+          },
+          {
+            "date": "2018-08-10",
+            "symbol": "2439",
+            "old_shares": 1094,
+            "twse_reference": {
+              "previous_close": "173.50",
+              "event_reference": "157.67"
+            },
+            "cash_source_lead": null,
+            "illustrative_gross_amount": null,
+            "official_payment_availability": null,
+            "booked_amount": null,
+            "funding_observation": null
+          },
+          {
+            "date": "2018-08-24",
+            "symbol": "2027",
+            "old_shares": 3201,
+            "twse_reference": {
+              "previous_close": "49.10",
+              "event_reference": "45.54"
+            },
+            "cash_source_lead": {
+              "ex_date": "2018-08-24",
+              "gross_cash_per_share": "0.80",
+              "payment_date_lead": null,
+              "kind": "CASH_COMPONENT_LEAD_OTHER_TERMS_UNKNOWN",
+              "source": "https://www.cnyes.com/twstock/dividend.aspx?code=2027"
+            },
+            "illustrative_gross_amount": "2560.80",
+            "official_payment_availability": null,
+            "booked_amount": null,
+            "funding_observation": null
+          },
+          {
+            "date": "2018-11-28",
+            "symbol": "2913",
+            "old_shares": 2000,
+            "twse_reference": {
+              "previous_close": "17.25",
+              "event_reference": "16.76"
+            },
+            "cash_source_lead": null,
+            "illustrative_gross_amount": null,
+            "official_payment_availability": null,
+            "booked_amount": null,
+            "funding_observation": null
+          }
+        ],
+        "share_conversions": []
+      },
+      "settled_risk": {
+        "last_continuous_pre_gap_mark": "2018-06-25",
+        "held_rights": [
+          {
+            "date": "2018-06-26",
+            "symbol": "8261",
+            "old_shares": 980,
+            "twse_reference": {
+              "previous_close": "46.75",
+              "event_reference": "46.30"
+            },
+            "cash_source_lead": {
+              "ex_date": "2018-06-26",
+              "gross_cash_per_share": "0.45",
+              "payment_date_lead": "2018-07-16",
+              "kind": "CASH_DIVIDEND_LEAD",
+              "source": "https://superpy.kgieworld.com.tw/kgipythonapi/stockInfo/finance/exDividend?stockCode=8261"
+            },
+            "illustrative_gross_amount": "441.00",
+            "official_payment_availability": null,
+            "booked_amount": null,
+            "funding_observation": {
+              "first_session_after_reported_payment": "2018-07-17",
+              "base_confirmed_power": 655068.0896400001,
+              "base_reserved": 349588.2915,
+              "illustrative_gross_credit_if_confirmed": "441.00"
+            }
+          },
+          {
+            "date": "2018-07-04",
+            "symbol": "6155",
+            "old_shares": 7381,
+            "twse_reference": {
+              "previous_close": "44.10",
+              "event_reference": "43.65"
+            },
+            "cash_source_lead": {
+              "ex_date": "2018-07-04",
+              "gross_cash_per_share": "0.45",
+              "payment_date_lead": "2018-07-31",
+              "kind": "CASH_DIVIDEND_LEAD",
+              "source": "https://superpy.kgieworld.com.tw/kgipythonapi/stockInfo/finance/exDividend?stockCode=6155"
+            },
+            "illustrative_gross_amount": "3321.45",
+            "official_payment_availability": null,
+            "booked_amount": null,
+            "funding_observation": {
+              "first_session_after_reported_payment": "2018-08-01",
+              "base_confirmed_power": 770065.4188900001,
+              "base_reserved": 49130.3565,
+              "illustrative_gross_credit_if_confirmed": "3321.45"
+            }
+          },
+          {
+            "date": "2018-07-12",
+            "symbol": "3026",
+            "old_shares": 409,
+            "twse_reference": {
+              "previous_close": "243.00",
+              "event_reference": "237.70"
+            },
+            "cash_source_lead": {
+              "ex_date": "2018-07-12",
+              "gross_cash_per_share": "5.30",
+              "payment_date_lead": "2018-08-10",
+              "kind": "CASH_DIVIDEND_AND_CAPITAL_SURPLUS_LEAD",
+              "source": "https://superpy.kgieworld.com.tw/kgipythonapi/stockInfo/finance/exDividend?stockCode=3026"
+            },
+            "illustrative_gross_amount": "2167.70",
+            "official_payment_availability": null,
+            "booked_amount": null,
+            "funding_observation": {
+              "first_session_after_reported_payment": "2018-08-13",
+              "base_confirmed_power": 468286.49469000014,
+              "base_reserved": 173716.737975,
+              "illustrative_gross_credit_if_confirmed": "2167.70"
+            }
+          },
+          {
+            "date": "2018-07-26",
+            "symbol": "3583",
+            "old_shares": 459,
+            "twse_reference": {
+              "previous_close": "84.00",
+              "event_reference": "82.00"
+            },
+            "cash_source_lead": null,
+            "illustrative_gross_amount": null,
+            "official_payment_availability": null,
+            "booked_amount": null,
+            "funding_observation": null
+          },
+          {
+            "date": "2018-08-10",
+            "symbol": "2439",
+            "old_shares": 1192,
+            "twse_reference": {
+              "previous_close": "173.50",
+              "event_reference": "157.67"
+            },
+            "cash_source_lead": null,
+            "illustrative_gross_amount": null,
+            "official_payment_availability": null,
+            "booked_amount": null,
+            "funding_observation": null
+          },
+          {
+            "date": "2018-08-24",
+            "symbol": "2027",
+            "old_shares": 3325,
+            "twse_reference": {
+              "previous_close": "49.10",
+              "event_reference": "45.54"
+            },
+            "cash_source_lead": {
+              "ex_date": "2018-08-24",
+              "gross_cash_per_share": "0.80",
+              "payment_date_lead": null,
+              "kind": "CASH_COMPONENT_LEAD_OTHER_TERMS_UNKNOWN",
+              "source": "https://www.cnyes.com/twstock/dividend.aspx?code=2027"
+            },
+            "illustrative_gross_amount": "2660.00",
+            "official_payment_availability": null,
+            "booked_amount": null,
+            "funding_observation": null
+          },
+          {
+            "date": "2018-11-28",
+            "symbol": "2913",
+            "old_shares": 3000,
+            "twse_reference": {
+              "previous_close": "17.25",
+              "event_reference": "16.76"
+            },
+            "cash_source_lead": null,
+            "illustrative_gross_amount": null,
+            "official_payment_availability": null,
+            "booked_amount": null,
+            "funding_observation": null
+          }
+        ],
+        "share_conversions": []
+      }
+    },
+    "booked_new_cash": false,
+    "causal_replay": "BLOCKED_PENDING_EXECUTABLE_TERMS_AND_AVAILABILITY"
+  }
+}
