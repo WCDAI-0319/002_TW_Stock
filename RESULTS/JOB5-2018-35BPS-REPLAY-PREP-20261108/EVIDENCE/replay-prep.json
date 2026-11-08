@@ -1,0 +1,560 @@
+{
+  "uses_2026_outcomes": false,
+  "bounded_native_profile_replays": 4,
+  "full_account_replays": 0,
+  "previous_evidence_sha256": "3e97088792e2f2cce5890b0a217449e536af44248232c7de4d6b3af14b1a73e0",
+  "spec_sha256": "9d1552484604680a45548ba3717b3f2f8aad4c5e1a17a14ae42a56f031d9213a",
+  "target_binding": {
+    "pinned_commit": "909e1fab1cdbbdf92f1eddb65a7c78a3ef873487",
+    "generated_input_fingerprint": "681a698ad081da27aefda47a1b4f7af7ac2d8ef131d04fa64400af8ff19f94d5",
+    "pinned_source_manifest_sha256": "6ffdd9c1ebf169a6204d4c67e33b34f2d6a3764c214832af9f3e65b13f03201f",
+    "inputs_sha256": {
+      "c1_independent_cash/INPUT_IDENTITY.json": "e041faf2d34c4065ba025952a5b8a730dcde3bf6c74220cf7352bddb90fcfc33",
+      "c1_corrected_20261013/INPUT_IDENTITY.json": "756470d53984d852eaadcab641be5d4ee47f0fe935f0cb0b07b8ef617b84502e",
+      "c1_independent_cash/history/Cap15/cost_10bps/delivery_fingerprint.json": "9782f3ef19fc8af94edf7e4a161dcb6f1011e9a135da790261085ede0061afa1",
+      "c1_independent_cash/targets/9fddf7e790061db08105be87e8a26a8fabc77e748920786e88a5ccf059b7ba30.json": "dc5877722cc0889b3265abc593cad7c20fed1120d0e3a6d197d234922a6846f3",
+      "c1_independent_cash/targets/9fddf7e790061db08105be87e8a26a8fabc77e748920786e88a5ccf059b7ba30.npz": "04c7227b327096ad73eb9e70eb0e321b91f4e1f6e42490cdd787d63195fe35c7",
+      "cache/history_ca_aligned.npz": "fd13ecfe169ed981d644279511af6ceeaeb6e7c88f2046b505579553f9d903a1",
+      "research_70x/revenue_asof_history.npz": "b20baa0215aca3cf13868050d0db4caee4370b8b52e44b2ef8574e7f5a12519a",
+      "c1_execution_activation_20261014/FREEZE.json": "111f2af6655e42cf9ce07f5cd6cce7af57bd55a9c84c42423ced70d56d5f94eb",
+      "c1_execution_activation_20261014/INPUT_IDENTITY.json": "92f47f1a480f7b9aed0e6b55660369bebf4a70d575f42917ab36da4df1ec1fa6"
+    },
+    "generator_code_sha256": {
+      "c1_independent_cash/engine_cash.py": "cd67411d86b89c0ea3cb75858c21ef6c5aec773041476e1522c559f5f7f29a71",
+      "c1_independent_cash/execution_cash.py": "fdb4d227eb6426f92a4ce609bf83bbbdcccd631fa198991f3c9b5b7ed7ef131d",
+      "c1_independent_cash/signals_cash.py": "4c366818a98cce61b13a524cdf4ed18a2b8ff076c12deff89524f833d3027948",
+      "c1_independent_cash/research_cash.py": "510a1adb92c37bd5ee17df08b81d47a068237a29df0d0faa5d5ed6bfae521076",
+      "src/engine.py": "4025a618119804a852c6910dbb3a6cd8b30c3031b408069012a45a5d71e1b76b",
+      "src/data.py": "4b3e37e1e52cd7998cf9e6996238314cbf5eeb540cdc2855f9c59b1fdcb2686f",
+      "src/signals.py": "6b68e1ad0c6c2ceff8a1166fdd35b747b515db758d13efc1eaca633d873d3b07",
+      "src/run_research.py": "b6c183645b8b4cc3258bfb8be697fc0376db21532cbbeb7efd322b830a6b5e8e",
+      "research_70x/signals70.py": "a56180bb1d1db6c1a1570575b907f30c3c81d5208a877a8bf203fcc81432dca2",
+      "research_70x/signals70_stage2.py": "d329d97c3be3b691955fedcbdde9e49a8ac4433cc2025e8c83f8ceee947e74e7",
+      "research_70x/signals70_stage4.py": "4de5287a4814b02fa617de83ad746410f68ca83a7fd7cece48f5ced54a3602ee",
+      "research_70x/revenue_asof.py": "86fee0dbe60c42bf4de99503212f6464f08506197366626c92d97a23ed5e1b1e"
+    },
+    "target_array_sha256": "547ef0cdbcdf6b26ce8c565bef84ca6444d0d5ad6c147122825980c6e836c59e",
+    "dates_sha256": "e46021de5336c633926adaf8ea1bcd058a0e77d00135b23d3713166bc9a03794",
+    "codes_sha256": "67917d1b55837c899ea8302e35bce852f041c648a5e0ee69fe7f9f8d27930a43",
+    "bound_file_sha256": "5fed707bae84a612f25d35999c2bbc279eb20aade703b6480512478ccb24d4f0",
+    "shape": [
+      2194,
+      2040
+    ],
+    "negative_axis_controls": {
+      "reordered_dates": true,
+      "missing_date": true,
+      "reordered_codes": true,
+      "missing_code": true,
+      "duplicate_code": true,
+      "axis_swap": true
+    }
+  },
+  "settlement_calendar": {
+    "official_settlement_sources": {
+      "2018": {
+        "url": "https://www.tpex.org.tw/storage/en-us/web/bulletin/trading_date/trading_date_107.htm",
+        "sha256": "248aa6271ef92568e5c7c636843f9aba331cbb7d69c8098b4f314a346b98eb4b",
+        "settlement_only": [
+          "2018-02-13",
+          "2018-02-14"
+        ]
+      },
+      "2019": {
+        "url": "https://www.tpex.org.tw/storage/en-us/web/bulletin/trading_date/trading_date_108.htm",
+        "sha256": "f4a4358f68ae0d575156f40ab8d8564d62764377703ba807a0a27af741b589c2",
+        "settlement_only": [
+          "2019-01-31",
+          "2019-02-01"
+        ]
+      },
+      "2020": {
+        "url": "https://www.tpex.org.tw/storage/en-us/web/bulletin/trading_date/trading_date_109.htm",
+        "sha256": "d4f2ec942409811e9efa84e51ba1ea4d7a53a4d2ec4dcd2bd0eacc53cee95878",
+        "settlement_only": [
+          "2020-01-21",
+          "2020-01-22"
+        ]
+      },
+      "2021": {
+        "url": "https://www.twse.com.tw/holidaySchedule/holidaySchedule?response=json&date=20210101",
+        "sha256": "cc048d412679032846398c796975bbbb14339e1ad657efbb4c97c252495cc876",
+        "settlement_only": [
+          "2021-02-08",
+          "2021-02-09"
+        ]
+      },
+      "2022": {
+        "url": "https://www.twse.com.tw/holidaySchedule/holidaySchedule?response=json&date=20220101",
+        "sha256": "c49edf8212319a24ce1a964e4997b86409971c79cc300bb3e614749ccf7bce8d",
+        "settlement_only": [
+          "2022-01-27",
+          "2022-01-28"
+        ]
+      },
+      "2023": {
+        "url": "https://www.twse.com.tw/holidaySchedule/holidaySchedule?response=json&date=20230101",
+        "sha256": "57ac0ea5fdb48cc8dccdc2c691cc3e331f62909d2f63424778aa7a391ca26740",
+        "settlement_only": [
+          "2023-01-18",
+          "2023-01-19"
+        ]
+      },
+      "2024": {
+        "url": "https://www.twse.com.tw/holidaySchedule/holidaySchedule?response=json&date=20240101",
+        "sha256": "af465bb1c10da0e4acfe99f9a6cc0edfdb96fa3f0d89835bed1316670a4de26d",
+        "settlement_only": [
+          "2024-02-06",
+          "2024-02-07"
+        ]
+      },
+      "2025": {
+        "url": "https://www.twse.com.tw/holidaySchedule/holidaySchedule?response=json&date=20250101",
+        "sha256": "5c85396aa2c0bf45add08a257aa6343aac2d48f9d6bb54da17c7f88fefcb71f8",
+        "settlement_only": [
+          "2025-01-23",
+          "2025-01-24"
+        ]
+      }
+    },
+    "differences": [
+      {
+        "trade_date": "2018-02-09",
+        "trade_sessions_plus_2": "2018-02-21",
+        "003_settlement_plus_2": "2018-02-13",
+        "classification": "OFFICIAL_SPRING_FESTIVAL_SETTLEMENT_ONLY",
+        "source_year": "2018"
+      },
+      {
+        "trade_date": "2018-02-12",
+        "trade_sessions_plus_2": "2018-02-22",
+        "003_settlement_plus_2": "2018-02-14",
+        "classification": "OFFICIAL_SPRING_FESTIVAL_SETTLEMENT_ONLY",
+        "source_year": "2018"
+      },
+      {
+        "trade_date": "2019-01-29",
+        "trade_sessions_plus_2": "2019-02-11",
+        "003_settlement_plus_2": "2019-01-31",
+        "classification": "OFFICIAL_SPRING_FESTIVAL_SETTLEMENT_ONLY",
+        "source_year": "2019"
+      },
+      {
+        "trade_date": "2019-01-30",
+        "trade_sessions_plus_2": "2019-02-12",
+        "003_settlement_plus_2": "2019-02-01",
+        "classification": "OFFICIAL_SPRING_FESTIVAL_SETTLEMENT_ONLY",
+        "source_year": "2019"
+      },
+      {
+        "trade_date": "2020-01-17",
+        "trade_sessions_plus_2": "2020-01-30",
+        "003_settlement_plus_2": "2020-01-21",
+        "classification": "OFFICIAL_SPRING_FESTIVAL_SETTLEMENT_ONLY",
+        "source_year": "2020"
+      },
+      {
+        "trade_date": "2020-01-20",
+        "trade_sessions_plus_2": "2020-01-31",
+        "003_settlement_plus_2": "2020-01-22",
+        "classification": "OFFICIAL_SPRING_FESTIVAL_SETTLEMENT_ONLY",
+        "source_year": "2020"
+      },
+      {
+        "trade_date": "2021-02-04",
+        "trade_sessions_plus_2": "2021-02-17",
+        "003_settlement_plus_2": "2021-02-08",
+        "classification": "OFFICIAL_SPRING_FESTIVAL_SETTLEMENT_ONLY",
+        "source_year": "2021"
+      },
+      {
+        "trade_date": "2021-02-05",
+        "trade_sessions_plus_2": "2021-02-18",
+        "003_settlement_plus_2": "2021-02-09",
+        "classification": "OFFICIAL_SPRING_FESTIVAL_SETTLEMENT_ONLY",
+        "source_year": "2021"
+      },
+      {
+        "trade_date": "2022-01-25",
+        "trade_sessions_plus_2": "2022-02-07",
+        "003_settlement_plus_2": "2022-01-27",
+        "classification": "OFFICIAL_SPRING_FESTIVAL_SETTLEMENT_ONLY",
+        "source_year": "2022"
+      },
+      {
+        "trade_date": "2022-01-26",
+        "trade_sessions_plus_2": "2022-02-08",
+        "003_settlement_plus_2": "2022-01-28",
+        "classification": "OFFICIAL_SPRING_FESTIVAL_SETTLEMENT_ONLY",
+        "source_year": "2022"
+      },
+      {
+        "trade_date": "2023-01-16",
+        "trade_sessions_plus_2": "2023-01-30",
+        "003_settlement_plus_2": "2023-01-18",
+        "classification": "OFFICIAL_SPRING_FESTIVAL_SETTLEMENT_ONLY",
+        "source_year": "2023"
+      },
+      {
+        "trade_date": "2023-01-17",
+        "trade_sessions_plus_2": "2023-01-31",
+        "003_settlement_plus_2": "2023-01-19",
+        "classification": "OFFICIAL_SPRING_FESTIVAL_SETTLEMENT_ONLY",
+        "source_year": "2023"
+      },
+      {
+        "trade_date": "2024-02-02",
+        "trade_sessions_plus_2": "2024-02-15",
+        "003_settlement_plus_2": "2024-02-06",
+        "classification": "OFFICIAL_SPRING_FESTIVAL_SETTLEMENT_ONLY",
+        "source_year": "2024"
+      },
+      {
+        "trade_date": "2024-02-05",
+        "trade_sessions_plus_2": "2024-02-16",
+        "003_settlement_plus_2": "2024-02-07",
+        "classification": "OFFICIAL_SPRING_FESTIVAL_SETTLEMENT_ONLY",
+        "source_year": "2024"
+      },
+      {
+        "trade_date": "2025-01-21",
+        "trade_sessions_plus_2": "2025-02-03",
+        "003_settlement_plus_2": "2025-01-23",
+        "classification": "OFFICIAL_SPRING_FESTIVAL_SETTLEMENT_ONLY",
+        "source_year": "2025"
+      },
+      {
+        "trade_date": "2025-01-22",
+        "trade_sessions_plus_2": "2025-02-04",
+        "003_settlement_plus_2": "2025-01-24",
+        "classification": "OFFICIAL_SPRING_FESTIVAL_SETTLEMENT_ONLY",
+        "source_year": "2025"
+      }
+    ],
+    "tail": {
+      "url": "https://www.twse.com.tw/holidaySchedule/holidaySchedule?response=json&date=20260101",
+      "sha256": "7fefe785ea7155a5004a2eb74486ad865ea5c4b5f02ee0cffbbdacb1ca2ea390",
+      "due_dates": {
+        "2025-12-30": "2026-01-02",
+        "2025-12-31": "2026-01-05"
+      },
+      "method": "Published New Year closure and reopening; Jan 5 is next weekday with no published closure."
+    },
+    "historical_sessions": 2194,
+    "evaluation_sessions": 1948,
+    "settlement_dates_sha256": "96e36dd56fda4946d6d34ec885e691295b4f374848827afb847735d98e12f37a",
+    "002_trading_input_sha256": "df72279e15fa5ecaf04ca735cfbb74c8ff4e110d7ad8658fdc0a8726ae1cb2dd",
+    "003_settlement_input_sha256": "5cd197edaeaaa230af356a2cd93a5ba1f561cbcec90bfbc23dba83286e9ecb9f"
+  },
+  "003_first_day": {
+    "anchor": "2017-12-29",
+    "first_trade_session": "2018-01-02",
+    "anchor_target_weights": {
+      "2367": 0.15342231680968288,
+      "3645": 0.28441591757059165,
+      "5521": 0.1675207731915023,
+      "6235": 0.02694666690119968,
+      "6449": 0.11791791283635104,
+      "6552": 0.19977641269067234
+    },
+    "pinned_code_sha256": {
+      "c1_execution_activation_20261014/engine_activation.py": "f8183134af5a772c648a931deb85a4072ec5ecb02b69f290f6e63ac2efc84b71",
+      "c1_execution_activation_20261014/execution_policy.py": "931614cd76d82409b7ba9ebdd72cad3170e25dbef574d58f1f92c47a10e63ee6",
+      "c1_execution_activation_20261014/evaluate_frozen.py": "5aa9f8d357a351cfeec50201af7f61dbe6e73fe63708cdd784ce28aeff834fd8",
+      "c1_independent_cash/contingent_cash.py": "085b677178c1b8fb1567f7d5303ff5233b90bb5f262a2297b9637432db95bbd6",
+      "c1_independent_cash/engine_contingent.py": "a044d5f5e8391364398624ab3d07142c30d957615b7964e79404031e56ad09cf",
+      "c1_independent_cash/engine_cash.py": "cd67411d86b89c0ea3cb75858c21ef6c5aec773041476e1522c559f5f7f29a71",
+      "c1_independent_cash/execution_cash.py": "fdb4d227eb6426f92a4ce609bf83bbbdcccd631fa198991f3c9b5b7ed7ef131d"
+    },
+    "feature_cache_sha256": "9320bb1f91a7edddaa4941c14288dada4c356e3d6b2ece4811386cf048c8eb59",
+    "feature_manifest_sha256": "96b25040a527faba594637c0c56b1c7d7207df46d7daf25b3bf62bdba3eb79be",
+    "pinned_profiles": {
+      "preopen": {
+        "id": "ad99c4ef23a208ee6813ae63",
+        "funding": "preopen",
+        "path": "OHLC",
+        "risk": {},
+        "ticket_cap": 15,
+        "initial_qty_nonzero": 0,
+        "preopen_twd": 1000000.0,
+        "preopen_receivable_twd": 0,
+        "preopen_payable_twd": 0,
+        "first_day_tickets": 13,
+        "first_day_fills": 2,
+        "first_day_fee_twd": 92.8319,
+        "first_day_payable_twd": 26616.2319
+      },
+      "settled": {
+        "id": "9323baeb047083cb08208fca",
+        "funding": "settled",
+        "path": "OHLC",
+        "risk": {},
+        "ticket_cap": 15,
+        "initial_qty_nonzero": 0,
+        "preopen_twd": 1000000.0,
+        "preopen_receivable_twd": 0,
+        "preopen_payable_twd": 0,
+        "first_day_tickets": 12,
+        "first_day_fills": 2,
+        "first_day_fee_twd": 92.4819,
+        "first_day_payable_twd": 26515.8819
+      },
+      "preopen_risk": {
+        "id": "0afc7877bebe9c24d97c6eac",
+        "funding": "preopen",
+        "path": "OHLC",
+        "risk": {
+          "name": "price_light",
+          "cut": 0.75,
+          "severe_cut": 0.5,
+          "confirmation": 2,
+          "reentry_step": 0.25
+        },
+        "ticket_cap": 15,
+        "initial_qty_nonzero": 0,
+        "preopen_twd": 1000000.0,
+        "preopen_receivable_twd": 0,
+        "preopen_payable_twd": 0,
+        "first_day_tickets": 13,
+        "first_day_fills": 2,
+        "first_day_fee_twd": 92.8319,
+        "first_day_payable_twd": 26616.2319
+      },
+      "settled_risk": {
+        "id": "f5c4eeeca9dffab0507c56f7",
+        "funding": "settled",
+        "path": "OHLC",
+        "risk": {
+          "name": "price_light",
+          "cut": 0.75,
+          "severe_cut": 0.5,
+          "confirmation": 2,
+          "reentry_step": 0.25
+        },
+        "ticket_cap": 15,
+        "initial_qty_nonzero": 0,
+        "preopen_twd": 1000000.0,
+        "preopen_receivable_twd": 0,
+        "preopen_payable_twd": 0,
+        "first_day_tickets": 12,
+        "first_day_fills": 2,
+        "first_day_fee_twd": 92.4819,
+        "first_day_payable_twd": 26515.8819
+      }
+    }
+  },
+  "common_cases": {
+    "funding": {
+      "trade_date": "2018-02-09",
+      "nontrade_due": "2018-02-13",
+      "prior_confirmed_receivable_twd": 1000,
+      "buy_with_fee_twd": 10035,
+      "net_before_due": 11000,
+      "settled_before_due": 10000,
+      "cash_after_due": 11000,
+      "unfilled_sale_receivable_twd": 0,
+      "unfilled_g_tickets": 2,
+      "g_buy_deferral": "G_EXIT_PRIORITY"
+    },
+    "terminal_pending_case": {
+      "at": "2025-12-31",
+      "bank_cash": 10000.0,
+      "receivables": 2500.0,
+      "payables": 1000.0,
+      "economic_cash": 11500.0,
+      "no_post_cutoff_market_outcomes": true
+    },
+    "execution": {
+      "research_ticket_target": 15,
+      "board_submitted": 1000,
+      "board_filled": 1000,
+      "odd_submitted": 10,
+      "odd_partial": 3,
+      "both_unfilled_case": true,
+      "003_bounded_path": "OHLC",
+      "alternative_OLHC": "UNRUN_SENSITIVITY",
+      "003_fill_capacity": "whole-ticket proxy without shared participation or partial fills",
+      "odd_first_session_official": "82.70",
+      "003_round_close_proxy": "82.6",
+      "price_test_limit": "82.65",
+      "source_qualifies": false,
+      "proxy_qualifies": true,
+      "29_share_cost_difference_with_fee": "2.910150"
+    },
+    "rights": {
+      "benchmark_sha256": "ee5c401958d085e691df2efd9ab42b85726998d051a741e83c518c9c7fe192ea",
+      "price_series_sha256": "df6dc66a60ffb3e5dea39a921f197ce712455daca88565e05835c3de71a0f954",
+      "first_dividend": {
+        "ex_date": "2018-01-29",
+        "payment_date": "2018-03-13",
+        "cash_twd": "24263.8"
+      },
+      "shares_entitled": 11029,
+      "ex_receivable_twd": "24263.8",
+      "payment_receivable_twd": "0",
+      "cash_increase_twd": "24263.8",
+      "ex_economic_cash_twd": "115044.33095",
+      "paid_economic_cash_twd": "115044.33095",
+      "carry_mark_date": "2025-06-10",
+      "carry_mark": "188.65",
+      "carry_days": [
+        "2025-06-11",
+        "2025-06-12",
+        "2025-06-13",
+        "2025-06-16",
+        "2025-06-17"
+      ],
+      "split_date": "2025-06-18",
+      "split_shares": 44116,
+      "terminal_quote": "65.6",
+      "terminal_nav_twd": "3321615.79095",
+      "terminal_receivable_twd": "0.00"
+    }
+  },
+  "002_research_candidate": {
+    "candidate": "D93_8_PARENT_UNCAPPED",
+    "tier": "RADAR",
+    "evaluation": [
+      {
+        "date": "2018-01-02",
+        "source_rows": 1712,
+        "valid_feature_rows": 1691,
+        "ca_clean_feature_rows": 1656,
+        "candidates": 0,
+        "status": "EVALUATED_ZERO_IN_PROXY"
+      },
+      {
+        "date": "2018-01-03",
+        "source_rows": 1728,
+        "valid_feature_rows": 1707,
+        "ca_clean_feature_rows": 1671,
+        "candidates": 0,
+        "status": "EVALUATED_ZERO_IN_PROXY"
+      },
+      {
+        "date": "2018-01-04",
+        "source_rows": 1726,
+        "valid_feature_rows": 1703,
+        "ca_clean_feature_rows": 1670,
+        "candidates": 0,
+        "status": "EVALUATED_ZERO_IN_PROXY"
+      },
+      {
+        "date": "2018-01-05",
+        "source_rows": 1724,
+        "valid_feature_rows": 1701,
+        "ca_clean_feature_rows": 1669,
+        "candidates": 0,
+        "status": "EVALUATED_ZERO_IN_PROXY"
+      },
+      {
+        "date": "2018-01-08",
+        "source_rows": 1727,
+        "valid_feature_rows": 1704,
+        "ca_clean_feature_rows": 1674,
+        "candidates": 0,
+        "status": "EVALUATED_ZERO_IN_PROXY"
+      },
+      {
+        "date": "2018-01-09",
+        "source_rows": 1731,
+        "valid_feature_rows": 1708,
+        "ca_clean_feature_rows": 1677,
+        "candidates": 1,
+        "status": "CANDIDATES"
+      },
+      {
+        "date": "2018-01-10",
+        "source_rows": 1734,
+        "valid_feature_rows": 1709,
+        "ca_clean_feature_rows": 1677,
+        "candidates": 0,
+        "status": "EVALUATED_ZERO_IN_PROXY"
+      },
+      {
+        "date": "2018-01-11",
+        "source_rows": 1726,
+        "valid_feature_rows": 1701,
+        "ca_clean_feature_rows": 1669,
+        "candidates": 0,
+        "status": "EVALUATED_ZERO_IN_PROXY"
+      },
+      {
+        "date": "2018-01-12",
+        "source_rows": 1726,
+        "valid_feature_rows": 1701,
+        "ca_clean_feature_rows": 1671,
+        "candidates": 1,
+        "status": "CANDIDATES"
+      }
+    ],
+    "candidate_keys": [
+      {
+        "signal_date": "2018-01-09",
+        "code": "9958"
+      },
+      {
+        "signal_date": "2018-01-12",
+        "code": "2429"
+      }
+    ],
+    "saved_membership_match": true,
+    "label_columns_removed_and_shuffled": [
+      "native_label_eligible",
+      "label_hit_30pct_10bd",
+      "first30_session"
+    ],
+    "label_perturbation_invariant": true,
+    "warmup": {
+      "max_rows_per_code": 130,
+      "market_2017_sessions": 246,
+      "monster50_requires_strictly_prior_sessions": 252,
+      "monster50_opening": "WARMUP_INSUFFICIENT"
+    },
+    "exit_witness": {
+      "code": "9958",
+      "signal": "2018-01-09",
+      "entry": "2018-01-10",
+      "computed_source_exit": "2018-02-05",
+      "source_rule": "D46-MAX-T40-20BD",
+      "first_eligible_open": "2018-02-06",
+      "open_after_missing_quote": "2018-02-07",
+      "missing_quote_submitted": false,
+      "unfilled_exit_receivable_twd": 0.0,
+      "G_at_signal_close": {
+        "date": "2018-01-09",
+        "G_state": "GREEN",
+        "G_source_cap": 1.0,
+        "G_deployable_cap": 1.0,
+        "source_cutoff": "DATE_CLOSE"
+      }
+    },
+    "known_scope": {
+      "opening_scanner_days": [
+        "2018-01-02",
+        "2018-01-12"
+      ],
+      "retained_candidate_inventory_end": "2025-12-31",
+      "2017_12_29": "WARMUP_ONLY_NO_2017_RADAR_THRESHOLD",
+      "raw_first_vintage": "UNKNOWN",
+      "full_evaluated_zero_days": "UNKNOWN",
+      "original_MAIN": "ORIGINAL_SIGNAL_MISSING"
+    },
+    "input_sha256": {
+      "market_archive": "1711dff8eed15fcc9493343d7cd0792ac856a3065d235746943bb57f020079ca",
+      "DATA/derived/rapid20_job1/job77r_select_entry_20260915/yearly/parent_2018.csv.gz": "e203053fd358caeef7d78afe17c89a9195932a08cc69ad2a816ae8c587a72589",
+      "DATA/derived/rapid20_job1/job77r_select_entry_20260915/yearly/parent_labels_2018.csv.gz": "6d648cb5ccd0f8f5b259ec21d6eddb4d72f9bf41d49d2d67dd427ee5287a7524",
+      "DATA/derived/job4_capital_rotation_20261002/book_2018.csv.gz": "f1ca2ff372b1966d48604b913ef7474c50957bd9df890c4acce7349c625e8d5d",
+      "DATA/raw/monster50_pit/TWSE/ex_right/2017/TWSE_2017-2017_ex_right_events.csv": "2322db5889f1b179f015be0959075b201e3c7760f441fa7acaccf7b343a725d8",
+      "DATA/raw/monster50_pit/TWSE/ex_right/2018/TWSE_2018-2018_ex_right_events.csv": "fb1b67a246b642912bab09f235b7cf93eb9f8667d0c807f6daddb57107899ed2"
+    }
+  },
+  "disposition": {
+    "0050": "DIRECT_REUSE",
+    "002_original": "BLOCKED_ORIGINAL_SIGNAL_AND_PIT_VERSION",
+    "002_rapid20": "PREFERRED_RESEARCH_CANDIDATE_OPENING_ONLY_VERIFIED",
+    "002_monster50": "WARMUP_COMPARATOR",
+    "003": "BOUND_NATIVE_INPUTS_AND_FIRST_DAY_VERIFIED",
+    "paired": "BOUNDED_RESEARCH_CASES_ONLY_NO_FULL_COMMON_ACCOUNT"
+  }
+}
