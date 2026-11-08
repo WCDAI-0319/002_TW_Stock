@@ -345,12 +345,13 @@ def transact(args, *, ci_check=exact_ci):
         fields = read_header(current.input_bytes)
         scopes = authorize_input(git.root, fields)
         writer = os.environ.get("CODEX_THREAD_ID")
-        checkout = git.root.as_posix()
-        current._writer(writer, checkout)
         native = None
         if current.state.get("execution_checkout"):
             checkout, native = verify_native_writer(git.root, current, fields, thread=writer)
             proof = verify_native_invocation(native, args, task_id)
+        else:
+            checkout = git.root.as_posix()
+            current._writer(writer, checkout)
         if args.action == "native-probe":
             if native is None:
                 return {"status": "WRITER_MATCH", "task_id": task_id, "main": main, "writer": writer}
