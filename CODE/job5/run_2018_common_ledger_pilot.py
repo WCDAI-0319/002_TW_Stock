@@ -29,7 +29,9 @@ ANCHOR = "2017-12-29"
 SIGNAL_END = "2018-01-12"
 END = "2018-02-21"
 EXTENSION_END = "2018-03-30"
+Q1_END = "2018-05-07"
 PILOT_EVIDENCE = Path("RESULTS/JOB5-2018-35BPS-COMMON-LEDGER-PILOT-20261109/EVIDENCE")
+EXTENSION_EVIDENCE = Path("RESULTS/JOB5-2018-35BPS-COMMON-LEDGER-EXTENSION-20261109/EVIDENCE")
 CAPACITY = 0.01
 PREP = "RESULTS/JOB5-2018-35BPS-REPLAY-PREP-20261108/EVIDENCE/replay-prep.json"
 EARLY_ARCHIVE = "01_Raw_Market_2017_2021.zip"
@@ -397,7 +399,7 @@ class Radar:
         for code in list(self.lots):
             if not ledger.qty[ledger.index[code]]:
                 del self.lots[code]
-        for code in {t["symbol"] for t in trades if t["side"] == "BUY" and t["filled"]}:
+        for code in sorted({t["symbol"] for t in trades if t["side"] == "BUY" and t["filled"]}):
             entries = [t for t in trades if t["symbol"] == code and t["side"] == "BUY" and t["filled"]]
             count = sum(t["filled"] for t in entries)
             self.lots[code] = {"entry": day, "price": sum(t["filled"] * t["price"] for t in entries) / count,
@@ -747,25 +749,40 @@ def read_pilot(repo):
     return summary, primary, read(paths["rapid-coverage.json"]), variants_path
 
 
-def extend_signals(repo, prep, summary, coverage, dates):
+def extend_signals(repo, prep, summary, coverage, dates, *, after=SIGNAL_END, through=END, days=22, count=34):
     parent_path = repo / RAPID / "parent_2018.csv.gz"
     require(sha256(parent_path) == summary["inputs_sha256"][parent_path.relative_to(repo).as_posix()],
             "PILOT parent source changed")
-    dates_expected = [day for day in dates if SIGNAL_END < day <= END]
-    selected = [row for row in coverage if SIGNAL_END < row["date"] <= END]
-    require([row["date"] for row in selected] == dates_expected and len(selected) == 22,
+    dates_expected = [day for day in dates if after < day <= through]
+    selected = [row for row in coverage if after < row["date"] <= through]
+    require([row["date"] for row in selected] == dates_expected and len(selected) == days,
             "extension dates differ from the audited denominator")
     parents = pd.read_csv(parent_path, usecols=["date", "code", "training_end"], dtype=str)
     parents = parents.loc[parents.date.isin(dates_expected)].sort_values(["date", "code"])
     require(not parents.duplicated(["date", "code"]).any() and parents.training_end.lt(parents.date).all(),
             "candidate keys or information clock changed")
     counts = parents.date.value_counts().to_dict()
-    require(len(parents) == 34 and all(
+    require(len(parents) == count and all(
         row["status"] in ("CANDIDATES", "EVALUATED_ZERO_IN_PROXY") and
         row["candidate_count"] == counts.get(row["date"], 0) for row in selected), "extension parent counts differ")
     added = parents.rename(columns={"date": "signal_date"}).to_dict("records")
     source = prep["002_research_candidate"]
     return prep | {"002_research_candidate": source | {"candidate_keys": source["candidate_keys"] + added}}, added
+
+
+def read_extension(repo):
+    folder = repo / EXTENSION_EVIDENCE
+    summary_path = folder / "extension-summary.json"
+    require(normalized_hash(summary_path) ==
+            "414a8cbf617bc30f5d7a91287bac04cf5c81275924d544c142a3e4b2404e0627", "extension summary differs")
+    summary = read(summary_path)
+    paths = [folder / name for name in ("primary-ledgers.json", "capacity-attribution.json")]
+    for path in paths:
+        require(normalized_hash(path) == summary["ledger_outputs_sha256"][path.name], f"extension evidence differs: {path.name}")
+    accounts = read(paths[0])
+    require(sum(len(run["tickets"]) for run in accounts.values()) == 1226 and
+            sum(len(run["daily"]) for run in accounts.values()) == 342, "extension ledger anchors differ")
+    return summary, accounts, read(paths[1]), [summary_path, *paths]
 
 
 def regression_prefix(original, extended, through):
@@ -898,17 +915,139 @@ def existing_break_alternatives(repo, root, prep):
             "continuation_requires": "Versioned whole-session stock and benchmark OHLCV with matched universe and causal feature parity."}
 
 
+def signal_execution(run, added, coverage, days, codes, raw):
+    """Account for every new candidate key, including keys with no order."""
+    positions = {code: i for i, code in enumerate(codes)}
+    daily = {row["date"]: row for row in run["daily"]}
+    buys = {}
+    for ticket in run["tickets"]:
+        if ticket["side"] == "BUY":
+            buys.setdefault((ticket["date"], ticket["symbol"]), []).append(ticket)
+    candidates = {}
+    for key in added:
+        candidates.setdefault(key["signal_date"], []).append(key["code"])
+    result = []
+    for row in coverage:
+        signal = row["date"]
+        if not END < signal <= EXTENSION_END:
+            continue
+        offset = days.index(signal)
+        day = days[offset + 1]
+        execution = daily[day]
+        prior = daily[signal]
+        headroom = max(0., prior["nav_proxy"] * execution["G"]["effective_cap"] - prior["marked_holdings"])
+        unavailable = {item["symbol"]: item["status"] for item in execution["G"].get("unavailable_signal_keys", [])}
+        entries = []
+        for code in candidates.get(signal, []):
+            i = positions.get(code)
+            mark = float(raw[offset, i, 3]) if i is not None else None
+            observed = mark is not None and math.isfinite(mark) and mark > 0
+            tickets = buys.get((day, code), [])
+            deferred = [item["reason"] for item in execution["deferred"]
+                        if item["symbol"] == code and item["side"] == "BUY"]
+            held = code in prior["holdings"]
+            filled = sum(ticket["filled"] for ticket in tickets)
+            if code in unavailable:
+                status = unavailable[code]
+            elif tickets:
+                status = "FILLED_OR_PARTIAL" if filled else "SUBMITTED_UNFILLED"
+            elif deferred:
+                status = "DEFERRED"
+            elif held:
+                status = "ALREADY_HELD"
+            else:
+                status = "NO_SIZED_ORDER"
+            entries.append({"symbol": code, "on_axis": i is not None, "signal_close": mark if observed else None,
+                            "status": status, "submitted_tickets": len(tickets), "filled_shares": filled,
+                            "deferred_reasons": deferred})
+        require(len(entries) == row["candidate_count"], "candidate execution denominator differs")
+        result.append({"signal_date": signal, "execution_date": day, "source_status": row["status"],
+                       "source_rows": row["raw_rows"], "candidate_count": len(entries),
+                       "axis_with_close": sum(item["signal_close"] is not None for item in entries),
+                       "submitted_candidates": sum(bool(item["submitted_tickets"]) for item in entries),
+                       "filled_candidates": sum(bool(item["filled_shares"]) for item in entries),
+                       "confirmed_buying_power": execution["confirmed_buying_power"], "G_headroom": headroom,
+                       "candidates": entries})
+    return result
+
+
+def q1_evidence(inputs, raw, added, coverage, accounts, variants, previous, previous_accounts, previous_bridges):
+    prefix = regression_prefix(previous_accounts, accounts, "2018-02-22")
+    capped = accounts["Rapid20"]
+    bridges = {}
+    for name, case in variants.items():
+        limited, unlimited = accounts[name], case["unlimited_ticket_quantity"]
+        bridge = capacity_attribution(limited, unlimited)
+        if bridge["changed_tickets"]:
+            for row, base_day, variant_day in zip(bridge["daily"], limited["daily"], unlimited["daily"], strict=True):
+                for label, ledger in (("limited", base_day), ("unlimited", variant_day)):
+                    row[f"{label}_confirmed_buying_power"] = ledger["confirmed_buying_power"]
+                    row[f"{label}_reserved_buying_power"] = ledger["reserved_buying_power"]
+            bridges[name] = bridge
+        else:
+            bridges[name] = {"direction": bridge["direction"], "total_nav_delta": bridge["total_nav_delta"],
+                             "changed_tickets": []}
+    comparisons = {name: previous_bridges[name]["total_nav_delta"] for name in ("pilot", "extension")}
+    near(comparisons["extension"], previous["sensitivity"]["Rapid20"]["unlimited_ticket_quantity"]
+         ["terminal_nav_proxy_delta"], "previous capacity bridge differs")
+    next_year = [row for row in coverage if EXTENSION_END < row["date"] <= "2018-12-31"]
+    require(next_year and all(row["status"] in ("CANDIDATES", "EVALUATED_ZERO_IN_PROXY") for row in next_year),
+            "remaining 2018 source window is not contiguous")
+    pending = {}
+    unavailable = {}
+    for name, run in accounts.items():
+        last = run["daily"][-1]
+        unsettled = [ticket for ticket in run["tickets"] if ticket["due"] and ticket["due"] > Q1_END]
+        pending[name] = {"as_of": Q1_END, "holdings": last["holdings"], "future_due_tickets": unsettled,
+                         "dividend_receivable": last["dividend_receivable"],
+                         "unpaid_dividends": [row for row in run["rights_and_exit_events"]
+                                              if row["event"] == "EX_DATE_RECEIVABLE" and row["payment_date"] > Q1_END],
+                         "final_deferred_sells": [row for row in last["deferred"] if row["side"] == "SELL"],
+                         "last_day_unfilled_sells": [row for row in run["tickets"]
+                                                    if row["date"] == Q1_END and row["side"] == "SELL"
+                                                    and row["filled"] < row["shares"]],
+                         "known_rights_gaps": run["known_rights_gaps"]}
+        if name == "Rapid20":
+            unavailable = [{"signal_date": day["signal_date"], "execution_date": day["date"], **item}
+                           for day in run["daily"] for item in day["G"].get("unavailable_signal_keys", [])]
+    require(all(item in unavailable for item in previous["unavailable_candidate_keys"]),
+            "previously unadmitted candidate keys changed")
+    days, codes = inputs[:2]
+    execution = signal_execution(capped, added, coverage, days, codes, raw)
+    return {
+        "extension_regression": {"published_tickets": 1226, "published_daily": 342, "through": "2018-02-22",
+                                 "per_account": prefix},
+        "capacity_prior_windows": comparisons,
+        "next_source_window": {"signal_dates": [next_year[0]["date"], next_year[-1]["date"]],
+                               "days": len(next_year), "candidate_keys": sum(row["candidate_count"] for row in next_year),
+                               "source_ceiling": previous["coverage"]["reconciled_until"],
+                               "execution_conditions": ["Pin exit and settlement tail with annual G and OHLCV continuity",
+                                                        "Screen held security rights and outside-axis instruments before valuing",
+                                                        "Reconcile the prefix and keep capacity, path and funding controls"]},
+        "first_break": previous["first_break"],
+        "first_break_existing_alternatives": previous["first_break_existing_alternatives"],
+        "unavailable_candidate_keys": unavailable,
+        "signal_execution": execution, "pending_at_cutoff": pending, "capacity_attribution": bridges,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--003-root", dest="root003", type=Path, required=True)
     parser.add_argument("--run-one-source", type=Path, required=True)
     parser.add_argument("--repo", type=Path, default=Path.cwd())
-    parser.add_argument("--extension", action="store_true", help="run the authorized window through 2018-03-30")
+    window = parser.add_mutually_exclusive_group()
+    window.add_argument("--extension", action="store_true", help="run the authorized window through 2018-03-30")
+    window.add_argument("--q1", action="store_true", help="run first-quarter signals with an exit tail through 2018-05-07")
     args = parser.parse_args()
     repo = args.repo.resolve()
     root = args.root003.resolve()
-    end, signal_end = (EXTENSION_END, END) if args.extension else (END, SIGNAL_END)
-    subdir = "job5-common-ledger-extension" if args.extension else "job5-common-ledger-pilot"
+    if args.q1:
+        end, signal_end, subdir = Q1_END, EXTENSION_END, "job5-common-ledger-q1"
+    elif args.extension:
+        end, signal_end, subdir = EXTENSION_END, END, "job5-common-ledger-extension"
+    else:
+        end, signal_end, subdir = END, SIGNAL_END, "job5-common-ledger-pilot"
     out = (repo / "DATA/local" / subdir).resolve()
     require(out.is_relative_to(repo / "DATA/local") and not out.is_relative_to(root), "invalid output scope")
     out.mkdir(parents=True, exist_ok=True)
@@ -937,23 +1076,33 @@ def main():
     policy = ExecutionPolicy.from_spec(markdown_contract(spec, "project-governance"), "JOB5")
     require((policy.friction_bps_per_side, policy.daily_ticket_target, policy.settlement_sessions) == (35, 15, 2),
             "wrong research policy")
-    if args.extension:
+    if args.extension or args.q1:
         pilot_summary, pilot_primary, coverage, old_variants_path = read_pilot(repo)
         replay_prep, added = extend_signals(repo, prep, pilot_summary, coverage, days)
+        if args.q1:
+            previous, previous_accounts, previous_bridges, previous_paths = read_extension(repo)
+            require(added == previous["added_signal_keys"], "prior extension signal keys changed")
+            replay_prep, added = extend_signals(repo, replay_prep, pilot_summary, coverage, days,
+                                                after=END, through=EXTENSION_END, days=26, count=98)
     else:
         replay_prep = prep
     accounts, sensitivity, variants = run_accounts(inputs, policy, raw, replay_prep, events, g, benchmark, signal_end)
     controls = negative_controls(inputs, policy, benchmark)
     print("Reconciled six primary accounts and one-factor cases", flush=True)
-    if args.extension:
-        extension = extension_evidence(inputs, raw, prep, events, g, benchmark, policy, accounts, variants,
-                                       pilot_summary, pilot_primary, coverage, old_variants_path)
+    if args.extension or args.q1:
         coverage_summary = pilot_summary["coverage"] | {"reused_exact_pilot": True}
         coverage_paths = [repo / PILOT_EVIDENCE / name
                           for name in ("pilot-summary.json", "primary-ledgers.json", "rapid-coverage.json")]
         coverage_hashes = {p.relative_to(repo).as_posix(): normalized_hash(p) for p in coverage_paths}
         parent = RAPID / "parent_2018.csv.gz"
         coverage_hashes[parent.as_posix()] = sha256(repo / parent)
+        if args.q1:
+            extension = q1_evidence(inputs, raw, added, coverage, accounts, variants,
+                                    previous, previous_accounts, previous_bridges)
+            coverage_hashes.update({p.relative_to(repo).as_posix(): normalized_hash(p) for p in previous_paths})
+        else:
+            extension = extension_evidence(inputs, raw, prep, events, g, benchmark, policy, accounts, variants,
+                                           pilot_summary, pilot_primary, coverage, old_variants_path)
     else:
         coverage, coverage_hashes, covered_to = audit_coverage(repo, archives, official, old, market)
         first_gap = next((row for row in coverage if row["status"] not in ("CANDIDATES", "EVALUATED_ZERO_IN_PROXY")), None)
@@ -974,13 +1123,19 @@ def main():
                "sensitivity": sensitivity, "controls": controls, "coverage": coverage_summary}
     evidence = {"primary-ledgers.json": accounts, "rapid-coverage.json": coverage, "sensitivity-ledgers.json": variants}
     summary_name = "pilot-summary.json"
-    if args.extension:
-        summary.update({k: v for k, v in extension.items() if k != "capacity_attribution"})
+    if args.extension or args.q1:
+        separate = {"capacity_attribution", "signal_execution", "pending_at_cutoff"}
+        summary.update({k: v for k, v in extension.items() if k not in separate})
         summary["added_signal_keys"] = added
-        summary["first_break_existing_alternatives"] = existing_break_alternatives(repo, root, prep)
         evidence.pop("rapid-coverage.json")
         evidence["capacity-attribution.json"] = extension["capacity_attribution"]
-        summary_name = "extension-summary.json"
+        if args.q1:
+            evidence["signal-execution.json"] = extension["signal_execution"]
+            evidence["pending-at-cutoff.json"] = extension["pending_at_cutoff"]
+            summary_name = "q1-summary.json"
+        else:
+            summary["first_break_existing_alternatives"] = existing_break_alternatives(repo, root, prep)
+            summary_name = "extension-summary.json"
     output_hashes = {}
     for name, body in evidence.items():
         data = json.dumps(body, ensure_ascii=False, indent=2, allow_nan=False, default=json_value) + "\n"
