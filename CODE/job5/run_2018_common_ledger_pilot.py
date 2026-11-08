@@ -30,8 +30,11 @@ SIGNAL_END = "2018-01-12"
 END = "2018-02-21"
 EXTENSION_END = "2018-03-30"
 Q1_END = "2018-05-07"
+FY_SIGNAL_END = "2018-12-28"
+FY_END = "2019-02-13"
 PILOT_EVIDENCE = Path("RESULTS/JOB5-2018-35BPS-COMMON-LEDGER-PILOT-20261109/EVIDENCE")
 EXTENSION_EVIDENCE = Path("RESULTS/JOB5-2018-35BPS-COMMON-LEDGER-EXTENSION-20261109/EVIDENCE")
+Q1_EVIDENCE = Path("RESULTS/JOB5-2018-35BPS-COMMON-LEDGER-Q1-20261109/EVIDENCE")
 CAPACITY = 0.01
 PREP = "RESULTS/JOB5-2018-35BPS-REPLAY-PREP-20261108/EVIDENCE/replay-prep.json"
 EARLY_ARCHIVE = "01_Raw_Market_2017_2021.zip"
@@ -115,7 +118,8 @@ def build_bars(market, days, codes):
 
 
 def g_by_date(repo, days):
-    paths = [repo / f"DATA/derived/job4_capital_rotation_20261002/book_{year}.csv.gz" for year in (2017, 2018)]
+    years = sorted({day[:4] for day in days})
+    paths = [repo / f"DATA/derived/job4_capital_rotation_20261002/book_{year}.csv.gz" for year in years]
     columns = ["date", "G_state", "G_source_cap", "G_deployable_cap", "G_missing_fail_closed", "source_cutoff"]
     frames = [pd.read_csv(p, usecols=columns, dtype={"G_state": str}).drop_duplicates() for p in paths]
     rows = pd.concat(frames, ignore_index=True).loc[lambda f: f.date.isin(days)]
@@ -785,6 +789,22 @@ def read_extension(repo):
     return summary, accounts, read(paths[1]), [summary_path, *paths]
 
 
+def read_q1(repo):
+    folder = repo / Q1_EVIDENCE
+    summary_path = folder / "q1-summary.json"
+    require(normalized_hash(summary_path) ==
+            "4363d3da228ee83d1004364c9c8b806dfa60e13e372dcb4864289ed783cc20fb", "Q1 summary differs")
+    summary = read(summary_path)
+    paths = [folder / name for name in ("primary-ledgers.json", "capacity-attribution.json",
+                                        "signal-execution.json", "pending-at-cutoff.json")]
+    for path in paths:
+        require(normalized_hash(path) == summary["ledger_outputs_sha256"][path.name], f"Q1 evidence differs: {path.name}")
+    accounts = read(paths[0])
+    require(sum(len(run["tickets"]) for run in accounts.values()) == 2174 and
+            sum(len(run["daily"]) for run in accounts.values()) == 480, "Q1 ledger anchors differ")
+    return summary, accounts, read(paths[1]), [summary_path, *paths]
+
+
 def regression_prefix(original, extended, through):
     results = {}
     for name, before in original.items():
@@ -915,7 +935,7 @@ def existing_break_alternatives(repo, root, prep):
             "continuation_requires": "Versioned whole-session stock and benchmark OHLCV with matched universe and causal feature parity."}
 
 
-def signal_execution(run, added, coverage, days, codes, raw):
+def signal_execution(run, added, coverage, days, codes, raw, *, after=END, through=EXTENSION_END):
     """Account for every new candidate key, including keys with no order."""
     positions = {code: i for i, code in enumerate(codes)}
     daily = {row["date"]: row for row in run["daily"]}
@@ -929,7 +949,7 @@ def signal_execution(run, added, coverage, days, codes, raw):
     result = []
     for row in coverage:
         signal = row["date"]
-        if not END < signal <= EXTENSION_END:
+        if not after < signal <= through:
             continue
         offset = days.index(signal)
         day = days[offset + 1]
@@ -971,9 +991,7 @@ def signal_execution(run, added, coverage, days, codes, raw):
     return result
 
 
-def q1_evidence(inputs, raw, added, coverage, accounts, variants, previous, previous_accounts, previous_bridges):
-    prefix = regression_prefix(previous_accounts, accounts, "2018-02-22")
-    capped = accounts["Rapid20"]
+def capacity_bridges(accounts, variants):
     bridges = {}
     for name, case in variants.items():
         limited, unlimited = accounts[name], case["unlimited_ticket_quantity"]
@@ -987,6 +1005,13 @@ def q1_evidence(inputs, raw, added, coverage, accounts, variants, previous, prev
         else:
             bridges[name] = {"direction": bridge["direction"], "total_nav_delta": bridge["total_nav_delta"],
                              "changed_tickets": []}
+    return bridges
+
+
+def q1_evidence(inputs, raw, added, coverage, accounts, variants, previous, previous_accounts, previous_bridges):
+    prefix = regression_prefix(previous_accounts, accounts, "2018-02-22")
+    capped = accounts["Rapid20"]
+    bridges = capacity_bridges(accounts, variants)
     comparisons = {name: previous_bridges[name]["total_nav_delta"] for name in ("pilot", "extension")}
     near(comparisons["extension"], previous["sensitivity"]["Rapid20"]["unlimited_ticket_quantity"]
          ["terminal_nav_proxy_delta"], "previous capacity bridge differs")
@@ -1031,6 +1056,214 @@ def q1_evidence(inputs, raw, added, coverage, accounts, variants, previous, prev
     }
 
 
+def check_fy_sources(repo, inputs, market, g, events, prep):
+    days, _, _, factors, _, _, _, _, calendar, _, engine, _ = inputs
+    index, dividends, observed_actions = events
+    cross = [day for day in days if day >= FY_SIGNAL_END]
+    require(len(cross) == 25 and cross[:2] == [FY_SIGNAL_END, "2019-01-02"] and cross[-1] == FY_END,
+            "FY trading and settlement boundary differs")
+    require(not any(FY_SIGNAL_END < day <= "2018-12-31" for day in calendar),
+            "year-end requires a nontrading settlement update")
+    require(set(days[1:]) <= set(market.date) and set(days) <= set(index.index),
+            "raw market or 0050 price has a missing common session")
+    counts = market.date.value_counts()
+    book = engine.SettlementBook(INITIAL, calendar)
+    dates = []
+    for day in cross:
+        require(day in g and not g[day]["G_missing_fail_closed"] and
+                math.isfinite(float(g[day]["G_deployable_cap"])), f"cross-year G unavailable on {day}")
+        factor = factors[days.index(day)]
+        require(np.isfinite(factor).all() and np.all(factor > 0), f"action factors unavailable on {day}")
+        dates.append({"date": day, "raw_rows": int(counts[day]), "0050_close": index.at[day, "close"],
+                      "G_state": g[day]["G_state"], "G_cap": g[day]["G_deployable_cap"],
+                      "due_date": book.due_date(day), "TWSE_event_rows": len(observed_actions.get(day, ())),
+                      "003_flagged_action_codes": int(np.count_nonzero(~np.isclose(factor, 1.0, rtol=1e-12, atol=0.)))})
+    special = prep["settlement_calendar"]["official_settlement_sources"]["2019"]
+    require(all(day in calendar and day not in days for day in special["settlement_only"]),
+            "settlement-only sessions differ")
+    require(book.due_date(FY_SIGNAL_END) == "2019-01-03" and book.due_date("2019-01-02") == "2019-01-04",
+            "cross-year T+2 mapping differs")
+    action_sources = {}
+    for year in (2018, 2019):
+        base = repo / f"DATA/raw/monster50_pit/TWSE/ex_right/{year}/TWSE_{year}-{year}"
+        manifest = read(base.with_name(base.name + "_source_manifest.json"))
+        raw = base.with_name(base.name + "_TWT49U.json")
+        require(sha256(raw) == manifest["source_sha256"], f"TWSE action event source changed for {year}")
+        action_sources[str(year)] = {"sha256": manifest["source_sha256"], "url": manifest["source_url"],
+                                     "event_count": manifest["row_count"], "scope": manifest["price_convention"]}
+    return {"trading_days": dates, "settlement_only_source": special, "known_0050_events": dividends,
+            "action_source_versions": action_sources,
+            "non_etf_rights_scope": "TWSE event screen and 003 action flags; no assumed missing cash or units"}
+
+
+def fy_security_transitions(run):
+    """Flag the observed held 3068 transition without booking synthetic units."""
+    last_trading_close = "2018-06-06"
+    conversion = "2018-06-13"
+    rows = {row["date"]: row for row in run["daily"]}
+    holding = rows[last_trading_close]["holdings"].get("3068")
+    if not holding:
+        return []
+    require("3068" in rows[conversion]["holdings"] and holding["mark_date"] == last_trading_close,
+            "3068 transition holding cannot be bridged")
+    require(not any(t["symbol"] == "3068" and t["date"] > last_trading_close and t["filled"]
+                    for t in run["tickets"]), "unverified 3068 fill after its last quote")
+    source_url = ("https://www.taifex.com.tw/chinese/11/attach/"
+                  "%E4%B8%8A%E6%AB%83%E5%85%AC%E5%8F%B8%E7%B5%82%E6%AD%A2%E4%B8%8A%E6%AB%83"
+                  "%E7%9B%B8%E9%97%9C%E8%B3%87%E8%A8%8A%281%29.pdf")
+    return [{"symbol": "3068", "first_missing_mark_date": "2018-06-07", "last_observed_mark_date": last_trading_close,
+             "conversion_and_delisting_date": conversion, "old_shares": holding["shares"],
+             "last_observed_mark": holding["mark"], "status": "UNBOOKED_SHARE_CONVERSION", "amount": None,
+             "source_url": source_url, "source_sha256": "61d34342bc78549168a535a878f15c0469f1531c206548490438c06c1a79836f",
+             "pending": "Book replacement shares and fractional settlement on verified dates; old mark remains a proxy placeholder."}]
+
+
+def ledger_checkpoint(run, cutoff, transitions):
+    rows = [row for row in run["daily"] if row["date"] <= cutoff]
+    last = rows[-1]
+    past_gaps = [item for item in run["known_rights_gaps"] if item["date"] <= cutoff]
+    observed_rights_gap = min((item["date"] for item in past_gaps), default=None)
+    pending_transitions = [item for item in transitions if item["first_missing_mark_date"] <= cutoff]
+    first_gap = min([item["date"] for item in past_gaps] +
+                    [item["first_missing_mark_date"] for item in pending_transitions], default=None)
+    last_rights_accounted = max((row["date"] for row in rows if not first_gap or row["date"] < first_gap), default=None)
+    tickets = [t for t in run["tickets"] if t["date"] <= cutoff]
+    pending = [t for t in tickets if t["due"] and t["due"] > cutoff]
+    require(not any(last["date"] < item["date"] <= cutoff for item in run["settlements"]),
+            "checkpoint needs settlement outside the last market close")
+    for side, field in (("BUY", "trade_payable"), ("SELL", "trade_receivable")):
+        amount = sum(t["price"] * t["filled"] + (t["fee"] if side == "BUY" else -t["fee"])
+                     for t in pending if t["side"] == side)
+        near(amount, last[field], "checkpoint obligations differ")
+    unpaid = [row for row in run["rights_and_exit_events"] if row["event"] == "EX_DATE_RECEIVABLE" and
+              row["date"] <= cutoff < row["payment_date"]]
+    near(sum(row["amount"] for row in unpaid), last["dividend_receivable"], "checkpoint dividend differs")
+    return {"as_of": cutoff, "last_market_date": last["date"], "operational_nav_proxy": last["nav_proxy"],
+            "nav_with_all_detected_rights_resolved": last["nav_proxy"] if not first_gap else None,
+            "first_detected_unresolved_rights": observed_rights_gap, "first_value_gap": first_gap,
+            "last_mark_before_detected_gap": last_rights_accounted, "unbooked_security_transitions": pending_transitions,
+            "bank": last["bank"], "trade_receivable": last["trade_receivable"], "trade_payable": last["trade_payable"],
+            "dividend_receivable": last["dividend_receivable"], "holdings": last["holdings"],
+            "future_due_tickets": pending, "unpaid_dividends": unpaid, "unresolved_rights": past_gaps,
+            "final_deferred_sells": [row for row in last["deferred"] if row["side"] == "SELL"],
+            "final_unfilled_sells": [t for t in tickets if t["date"] == last["date"] and
+                                     t["side"] == "SELL" and t["filled"] < t["shares"]]}
+
+
+def fy_audit(run, transitions):
+    daily = []
+    gaps = [item["date"] for item in run["known_rights_gaps"]]
+    gaps.extend(item["first_missing_mark_date"] for item in transitions)
+    first_gap = min(gaps, default=None)
+    for row in run["daily"]:
+        observed = row["ticket_checks"]
+        deferred = row["deferred"]
+        daily.append({k: row[k] for k in ("date", "signal_date", "nav_proxy", "bank", "trade_receivable",
+                       "trade_payable", "dividend_receivable", "marked_holdings", "confirmed_buying_power",
+                       "reserved_buying_power", "fees")} | {
+                           "tickets": observed["submitted_tickets"], "required_G": observed["required_g_tickets"],
+                           "submitted_G": observed["submitted_g_tickets"], "market_unfilled_G": observed["market_unfilled_g_tickets"],
+                           "fillable_G_beyond_target": observed["fillable_g_tickets_beyond_target"],
+                           "deferred_at_target": sum(t["reason"] == "TICKET_TARGET" for t in deferred),
+                           "forced_deferred_at_target": sum(t["forced"] and t["reason"] == "TICKET_TARGET" for t in deferred),
+                           "valuation_scope": "PROXY_WITH_UNRESOLVED_VALUE" if first_gap and first_gap <= row["date"]
+                           else "PROXY_WITH_NO_DETECTED_UNRESOLVED_VALUE",
+                           "carried_marks": {code: lot for code, lot in row["holdings"].items()
+                                             if lot["mark_date"] < row["date"]}})
+    tickets = run["tickets"]
+    sample = [t for t in tickets if t["date"] >= "2018-12-26" or t["forced"] or t["status"] == "PARTIAL"]
+    return {"daily": daily, "ticket_samples": sample, "rights_and_exit_events": run["rights_and_exit_events"],
+            "required_G_count": sum(row["required_G"] for row in daily),
+            "market_unfilled_G_count": sum(row["market_unfilled_G"] for row in daily),
+            "discretionary_target_deferrals": sum(row["deferred_at_target"] for row in daily),
+            "actual_required_G_blocked_by_target": sum(row["forced_deferred_at_target"] for row in daily),
+            "fillable_G_beyond_target": sum(len(row["fillable_G_beyond_target"]) for row in daily)}
+
+
+def fy_audit_sample(audit, bridges, variants):
+    audit_dates = {"2018-06-07", "2018-06-26", FY_SIGNAL_END, "2019-01-02", "2019-01-03",
+                   "2019-01-30", "2019-02-01", "2019-02-11", FY_END}
+    sample = {}
+    for name, run in audit.items():
+        cases = {}
+        for label, variant in variants.get(name, {}).items():
+            variant_audit = fy_audit(variant, [])
+            cases[label] = {key: value for key, value in variant_audit.items() if isinstance(value, int)}
+        g_tickets = [ticket for ticket in run["ticket_samples"] if ticket["forced"]]
+        tail_buys = [ticket for ticket in run["ticket_samples"]
+                     if ticket["date"] > FY_SIGNAL_END and ticket["side"] == "BUY"]
+        sample[name] = {
+            "primary_counts": {key: value for key, value in run.items() if isinstance(value, int)},
+            "sensitivity_counts": cases,
+            "selected_daily": [row for row in run["daily"] if row["date"] in audit_dates],
+            "required_G_samples": g_tickets[:4] + g_tickets[max(4, len(g_tickets) - 4):],
+            "market_unfilled_G": [ticket for ticket in g_tickets if ticket["filled"] < ticket["shares"]],
+            "prior_year_signal_buy_tickets": tail_buys,
+        }
+        if name in bridges:
+            bridge = bridges[name]
+            sample[name]["capacity"] = {
+                "direction": bridge["direction"], "components": bridge.get("components", {}),
+                "changed_ticket_count": len(bridge["changed_tickets"]),
+                "selected_tickets": bridge["changed_tickets"][:4] + bridge["changed_tickets"][-4:]
+                if len(bridge["changed_tickets"]) > 8 else bridge["changed_tickets"],
+                "selected_daily": [row for row in bridge.get("daily", []) if row["date"] in audit_dates],
+                "2018_year_end_nav_delta": bridge["2018_year_end_nav_delta"],
+                "2019_tail_incremental_nav_delta": bridge["2019_tail_incremental_nav_delta"],
+                "total_nav_delta": bridge["total_nav_delta"],
+            }
+    return sample
+
+
+def fy_evidence(inputs, raw, added, coverage, accounts, variants, q1, q1_accounts, q1_bridges, sources):
+    prefix = regression_prefix(q1_accounts, accounts, "2018-03-31")
+    bridges = capacity_bridges(accounts, variants)
+    prior_bridges = q1["capacity_prior_windows"] | {"q1": q1_bridges["Rapid20"]["total_nav_delta"]}
+    transitions = {name: fy_security_transitions(run) for name, run in accounts.items()}
+    audit = {name: fy_audit(run, transitions[name]) for name, run in accounts.items()}
+    require(not any(run["actual_required_G_blocked_by_target"] for run in audit.values()),
+            "an executable mandatory exit was blocked by the ticket target")
+    require(not any(run["fillable_G_beyond_target"] for run in audit.values()),
+            "required-G overflow must be studied under the SPEC")
+    year_end = "2018-12-31"
+    checkpoints = {}
+    for name, run in accounts.items():
+        closed = ledger_checkpoint(run, year_end, transitions[name])
+        tail = ledger_checkpoint(run, FY_END, transitions[name])
+        tail_tickets = [t for t in run["tickets"] if t["date"] > year_end]
+        checkpoints[name] = {"2018_year_end": closed, "2019_exit_tail_end": tail,
+                             "2018_nav_change_proxy": closed["operational_nav_proxy"] - INITIAL,
+                             "2019_tail_nav_change_proxy": tail["operational_nav_proxy"] - closed["operational_nav_proxy"],
+                             "2019_tail_tickets": len(tail_tickets),
+                             "prior_year_signal_executions": [t for t in tail_tickets if t["side"] == "BUY"]}
+        require(all(t["signal_date"] <= FY_SIGNAL_END for t in checkpoints[name]["prior_year_signal_executions"]),
+                "new signal entered the tail")
+    for bridge in bridges.values():
+        rows = bridge.get("daily", [])
+        year_row = next((row for row in rows if row["date"] == FY_SIGNAL_END), None)
+        bridge["2018_year_end_nav_delta"] = year_row["nav_delta"] if year_row else 0.
+        bridge["2019_tail_incremental_nav_delta"] = bridge["total_nav_delta"] - bridge["2018_year_end_nav_delta"]
+    signal = signal_execution(accounts["Rapid20"], added, coverage, inputs[0], inputs[1], raw,
+                              after=EXTENSION_END, through=FY_SIGNAL_END)
+    unavailable = [{"signal_date": day["signal_date"], "execution_date": day["date"], **item}
+                   for day in accounts["Rapid20"]["daily"] for item in day["G"].get("unavailable_signal_keys", [])]
+    require(all(item in unavailable for item in q1["unavailable_candidate_keys"]), "Q1 exclusions changed")
+    next_rows = [row for row in coverage if year_end < row["date"] <= "2019-12-31"]
+    require(next_rows and all(row["status"] in ("CANDIDATES", "EVALUATED_ZERO_IN_PROXY") for row in next_rows),
+            "2019 source window is not contiguous")
+    return {"q1_regression": {"published_tickets": 2174, "published_daily": 480, "through": "2018-03-31",
+                             "per_account": prefix},
+            "capacity_prior_windows": prior_bridges, "first_break": q1["first_break"],
+            "first_break_existing_alternatives": q1["first_break_existing_alternatives"],
+            "unavailable_candidate_keys": unavailable,
+            "next_source_window": {"signal_dates": [next_rows[0]["date"], next_rows[-1]["date"]],
+                                   "days": len(next_rows), "candidate_keys": sum(row["candidate_count"] for row in next_rows),
+                                   "source_ceiling": q1["coverage"]["reconciled_until"]},
+            "cross_year_sources": sources, "year_end_and_tail": checkpoints, "daily_ticket_audit": audit,
+            "fy_audit_sample": fy_audit_sample(audit, bridges, variants),
+            "signal_execution": signal, "capacity_attribution": bridges}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--003-root", dest="root003", type=Path, required=True)
@@ -1039,10 +1272,13 @@ def main():
     window = parser.add_mutually_exclusive_group()
     window.add_argument("--extension", action="store_true", help="run the authorized window through 2018-03-30")
     window.add_argument("--q1", action="store_true", help="run first-quarter signals with an exit tail through 2018-05-07")
+    window.add_argument("--fy", action="store_true", help="run 2018 signals with an exit tail through 2019-02-13")
     args = parser.parse_args()
     repo = args.repo.resolve()
     root = args.root003.resolve()
-    if args.q1:
+    if args.fy:
+        end, signal_end, subdir = FY_END, FY_SIGNAL_END, "job5-common-ledger-fy"
+    elif args.q1:
         end, signal_end, subdir = Q1_END, EXTENSION_END, "job5-common-ledger-q1"
     elif args.extension:
         end, signal_end, subdir = EXTENSION_END, END, "job5-common-ledger-extension"
@@ -1068,35 +1304,50 @@ def main():
     require(days[0] == ANCHOR and days[1] == FIRST and days[-1] == end, "unexpected replay dates")
     old = load_nested_yearly_market_csv(archives[0], 2017)
     market = load_nested_yearly_market_csv(archives[0], 2018)
+    if args.fy:
+        tail = load_nested_yearly_market_csv(archives[0], 2019)
+        market = pd.concat([market, tail.loc[tail.date.le(end)]], ignore_index=True)
     raw = build_bars(pd.concat([old.loc[old.date.eq(ANCHOR)], market.loc[market.date.le(end)]], ignore_index=True), days, codes)
-    g, g_paths = g_by_date(repo, days[:-1])
+    g, g_paths = g_by_date(repo, days if args.fy else days[:-1])
     official, event_paths = market_actions(repo)
     events = actual_events(repo, benchmark, official, end)
+    if args.fy:
+        cross_year_sources = check_fy_sources(repo, inputs, market, g, events, prep)
+        print("Verified 2018 year-end and 2019 tail inputs", flush=True)
     spec = repo / "CENTRAL/SPEC.md"
     policy = ExecutionPolicy.from_spec(markdown_contract(spec, "project-governance"), "JOB5")
     require((policy.friction_bps_per_side, policy.daily_ticket_target, policy.settlement_sessions) == (35, 15, 2),
             "wrong research policy")
-    if args.extension or args.q1:
+    if args.extension or args.q1 or args.fy:
         pilot_summary, pilot_primary, coverage, old_variants_path = read_pilot(repo)
         replay_prep, added = extend_signals(repo, prep, pilot_summary, coverage, days)
-        if args.q1:
+        if args.q1 or args.fy:
             previous, previous_accounts, previous_bridges, previous_paths = read_extension(repo)
             require(added == previous["added_signal_keys"], "prior extension signal keys changed")
             replay_prep, added = extend_signals(repo, replay_prep, pilot_summary, coverage, days,
                                                 after=END, through=EXTENSION_END, days=26, count=98)
+            if args.fy:
+                q1, q1_accounts, q1_bridges, q1_paths = read_q1(repo)
+                require(added == q1["added_signal_keys"], "Q1 signal keys changed")
+                replay_prep, added = extend_signals(repo, replay_prep, pilot_summary, coverage, days,
+                                                    after=EXTENSION_END, through=FY_SIGNAL_END, days=190, count=154)
     else:
         replay_prep = prep
     accounts, sensitivity, variants = run_accounts(inputs, policy, raw, replay_prep, events, g, benchmark, signal_end)
     controls = negative_controls(inputs, policy, benchmark)
     print("Reconciled six primary accounts and one-factor cases", flush=True)
-    if args.extension or args.q1:
+    if args.extension or args.q1 or args.fy:
         coverage_summary = pilot_summary["coverage"] | {"reused_exact_pilot": True}
         coverage_paths = [repo / PILOT_EVIDENCE / name
                           for name in ("pilot-summary.json", "primary-ledgers.json", "rapid-coverage.json")]
         coverage_hashes = {p.relative_to(repo).as_posix(): normalized_hash(p) for p in coverage_paths}
         parent = RAPID / "parent_2018.csv.gz"
         coverage_hashes[parent.as_posix()] = sha256(repo / parent)
-        if args.q1:
+        if args.fy:
+            extension = fy_evidence(inputs, raw, added, coverage, accounts, variants,
+                                    q1, q1_accounts, q1_bridges, cross_year_sources)
+            coverage_hashes.update({p.relative_to(repo).as_posix(): normalized_hash(p) for p in previous_paths + q1_paths})
+        elif args.q1:
             extension = q1_evidence(inputs, raw, added, coverage, accounts, variants,
                                     previous, previous_accounts, previous_bridges)
             coverage_hashes.update({p.relative_to(repo).as_posix(): normalized_hash(p) for p in previous_paths})
@@ -1123,13 +1374,20 @@ def main():
                "sensitivity": sensitivity, "controls": controls, "coverage": coverage_summary}
     evidence = {"primary-ledgers.json": accounts, "rapid-coverage.json": coverage, "sensitivity-ledgers.json": variants}
     summary_name = "pilot-summary.json"
-    if args.extension or args.q1:
+    if args.extension or args.q1 or args.fy:
         separate = {"capacity_attribution", "signal_execution", "pending_at_cutoff"}
+        if args.fy:
+            separate.update(("cross_year_sources", "year_end_and_tail", "daily_ticket_audit", "fy_audit_sample"))
         summary.update({k: v for k, v in extension.items() if k not in separate})
         summary["added_signal_keys"] = added
         evidence.pop("rapid-coverage.json")
         evidence["capacity-attribution.json"] = extension["capacity_attribution"]
-        if args.q1:
+        if args.fy:
+            for key in ("signal_execution", "cross_year_sources", "year_end_and_tail",
+                        "daily_ticket_audit", "fy_audit_sample"):
+                evidence[f"{key.replace('_', '-')}.json"] = extension[key]
+            summary_name = "fy-summary.json"
+        elif args.q1:
             evidence["signal-execution.json"] = extension["signal_execution"]
             evidence["pending-at-cutoff.json"] = extension["pending_at_cutoff"]
             summary_name = "q1-summary.json"

@@ -1,0 +1,2368 @@
+{
+  "0050": {
+    "2018_year_end": {
+      "as_of": "2018-12-31",
+      "last_market_date": "2018-12-28",
+      "operational_nav_proxy": 955454.1309499998,
+      "nav_with_all_detected_rights_resolved": 955454.1309499998,
+      "first_detected_unresolved_rights": null,
+      "first_value_gap": null,
+      "last_mark_before_detected_gap": "2018-12-28",
+      "unbooked_security_transitions": [],
+      "bank": 122764.63094999982,
+      "trade_receivable": 0.0,
+      "trade_payable": 0.0,
+      "dividend_receivable": 0,
+      "holdings": {
+        "0050": {
+          "shares": 11029,
+          "mark": 75.5,
+          "mark_date": "2018-12-28"
+        }
+      },
+      "future_due_tickets": [],
+      "unpaid_dividends": [],
+      "unresolved_rights": [],
+      "final_deferred_sells": [],
+      "final_unfilled_sells": []
+    },
+    "2019_exit_tail_end": {
+      "as_of": "2019-02-13",
+      "last_market_date": "2019-02-13",
+      "operational_nav_proxy": 980820.8309499999,
+      "nav_with_all_detected_rights_resolved": 980820.8309499999,
+      "first_detected_unresolved_rights": null,
+      "first_value_gap": null,
+      "last_mark_before_detected_gap": "2019-02-13",
+      "unbooked_security_transitions": [],
+      "bank": 122764.63094999982,
+      "trade_receivable": 0.0,
+      "trade_payable": 0.0,
+      "dividend_receivable": 25366.7,
+      "holdings": {
+        "0050": {
+          "shares": 11029,
+          "mark": 75.5,
+          "mark_date": "2019-02-13"
+        }
+      },
+      "future_due_tickets": [],
+      "unpaid_dividends": [
+        {
+          "date": "2019-01-22",
+          "payment_date": "2019-03-08",
+          "symbol": "0050",
+          "shares": 11029,
+          "amount": 25366.7,
+          "event": "EX_DATE_RECEIVABLE"
+        }
+      ],
+      "unresolved_rights": [],
+      "final_deferred_sells": [],
+      "final_unfilled_sells": []
+    },
+    "2018_nav_change_proxy": -44545.86905000021,
+    "2019_tail_nav_change_proxy": 25366.70000000007,
+    "2019_tail_tickets": 0,
+    "prior_year_signal_executions": []
+  },
+  "Rapid20": {
+    "2018_year_end": {
+      "as_of": "2018-12-31",
+      "last_market_date": "2018-12-28",
+      "operational_nav_proxy": 1196171.2673250001,
+      "nav_with_all_detected_rights_resolved": null,
+      "first_detected_unresolved_rights": "2018-07-04",
+      "first_value_gap": "2018-06-07",
+      "last_mark_before_detected_gap": "2018-06-06",
+      "unbooked_security_transitions": [
+        {
+          "symbol": "3068",
+          "first_missing_mark_date": "2018-06-07",
+          "last_observed_mark_date": "2018-06-06",
+          "conversion_and_delisting_date": "2018-06-13",
+          "old_shares": 276,
+          "last_observed_mark": 121.0,
+          "status": "UNBOOKED_SHARE_CONVERSION",
+          "amount": null,
+          "source_url": "https://www.taifex.com.tw/chinese/11/attach/%E4%B8%8A%E6%AB%83%E5%85%AC%E5%8F%B8%E7%B5%82%E6%AD%A2%E4%B8%8A%E6%AB%83%E7%9B%B8%E9%97%9C%E8%B3%87%E8%A8%8A%281%29.pdf",
+          "source_sha256": "61d34342bc78549168a535a878f15c0469f1531c206548490438c06c1a79836f",
+          "pending": "Book replacement shares and fractional settlement on verified dates; old mark remains a proxy placeholder."
+        }
+      ],
+      "bank": 634684.8061750002,
+      "trade_receivable": 324969.71115,
+      "trade_payable": 0.0,
+      "dividend_receivable": 0,
+      "holdings": {
+        "2429": {
+          "shares": 2000,
+          "mark": 11.7,
+          "mark_date": "2018-12-20"
+        },
+        "2702": {
+          "shares": 680,
+          "mark": 23.35,
+          "mark_date": "2018-12-28"
+        },
+        "2736": {
+          "shares": 755,
+          "mark": 17.05,
+          "mark_date": "2018-12-28"
+        },
+        "3068": {
+          "shares": 276,
+          "mark": 121.0,
+          "mark_date": "2018-06-06"
+        },
+        "3288": {
+          "shares": 1000,
+          "mark": 10.15,
+          "mark_date": "2018-12-27"
+        },
+        "6212": {
+          "shares": 3000,
+          "mark": 43.7,
+          "mark_date": "2018-12-27"
+        },
+        "6291": {
+          "shares": 2000,
+          "mark": 4.86,
+          "mark_date": "2018-12-28"
+        }
+      },
+      "future_due_tickets": [
+        {
+          "symbol": "2702",
+          "side": "SELL",
+          "lot": "ROUND",
+          "shares": 14000,
+          "limit": "20.35",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-28",
+          "signal_date": "2018-12-27",
+          "filled": 14000,
+          "price": 22.85,
+          "fee": 1119.65,
+          "due": "2019-01-03",
+          "price_source": "OPEN_AUCTION",
+          "status": "FILLED",
+          "reason": "FILLED"
+        },
+        {
+          "symbol": "2702",
+          "side": "SELL",
+          "lot": "ODD",
+          "shares": 946,
+          "limit": "20.35",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-28",
+          "signal_date": "2018-12-27",
+          "filled": 266,
+          "price": 23.35,
+          "fee": 21.73885,
+          "due": "2019-01-03",
+          "price_source": "ODD_CLOSE_PROXY",
+          "status": "PARTIAL",
+          "reason": "CAPACITY"
+        }
+      ],
+      "unpaid_dividends": [],
+      "unresolved_rights": [
+        {
+          "date": "2018-07-04",
+          "symbol": "6155",
+          "shares": 174,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.0103092783505154,
+          "twse_event_row": true
+        }
+      ],
+      "final_deferred_sells": [
+        {
+          "symbol": "2429",
+          "side": "SELL",
+          "lot": "ROUND",
+          "shares": 2000,
+          "limit": null,
+          "lot_size": 1000,
+          "forced": false,
+          "reason": "STALE_PRIOR_MARK"
+        },
+        {
+          "symbol": "6291",
+          "side": "SELL",
+          "lot": "ROUND",
+          "shares": 2000,
+          "limit": null,
+          "lot_size": 1000,
+          "forced": false,
+          "reason": "STALE_PRIOR_MARK"
+        }
+      ],
+      "final_unfilled_sells": [
+        {
+          "symbol": "2702",
+          "side": "SELL",
+          "lot": "ODD",
+          "shares": 946,
+          "limit": "20.35",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-28",
+          "signal_date": "2018-12-27",
+          "filled": 266,
+          "price": 23.35,
+          "fee": 21.73885,
+          "due": "2019-01-03",
+          "price_source": "ODD_CLOSE_PROXY",
+          "status": "PARTIAL",
+          "reason": "CAPACITY"
+        },
+        {
+          "symbol": "6212",
+          "side": "SELL",
+          "lot": "ROUND",
+          "shares": 3000,
+          "limit": "39.35",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-28",
+          "signal_date": "2018-12-27",
+          "filled": 0,
+          "price": null,
+          "fee": 0.0,
+          "due": null,
+          "price_source": null,
+          "status": "UNFILLED",
+          "reason": "INVALID_BAR"
+        },
+        {
+          "symbol": "3288",
+          "side": "SELL",
+          "lot": "ROUND",
+          "shares": 1000,
+          "limit": "9.14",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-28",
+          "signal_date": "2018-12-27",
+          "filled": 0,
+          "price": null,
+          "fee": 0.0,
+          "due": null,
+          "price_source": null,
+          "status": "UNFILLED",
+          "reason": "INVALID_BAR"
+        }
+      ]
+    },
+    "2019_exit_tail_end": {
+      "as_of": "2019-02-13",
+      "last_market_date": "2019-02-13",
+      "operational_nav_proxy": 1194415.136325,
+      "nav_with_all_detected_rights_resolved": null,
+      "first_detected_unresolved_rights": "2018-07-04",
+      "first_value_gap": "2018-06-07",
+      "last_mark_before_detected_gap": "2018-06-06",
+      "unbooked_security_transitions": [
+        {
+          "symbol": "3068",
+          "first_missing_mark_date": "2018-06-07",
+          "last_observed_mark_date": "2018-06-06",
+          "conversion_and_delisting_date": "2018-06-13",
+          "old_shares": 276,
+          "last_observed_mark": 121.0,
+          "status": "UNBOOKED_SHARE_CONVERSION",
+          "amount": null,
+          "source_url": "https://www.taifex.com.tw/chinese/11/attach/%E4%B8%8A%E6%AB%83%E5%85%AC%E5%8F%B8%E7%B5%82%E6%AD%A2%E4%B8%8A%E6%AB%83%E7%9B%B8%E9%97%9C%E8%B3%87%E8%A8%8A%281%29.pdf",
+          "source_sha256": "61d34342bc78549168a535a878f15c0469f1531c206548490438c06c1a79836f",
+          "pending": "Book replacement shares and fractional settlement on verified dates; old mark remains a proxy placeholder."
+        }
+      ],
+      "bank": 988519.1363250001,
+      "trade_receivable": 0.0,
+      "trade_payable": 0.0,
+      "dividend_receivable": 0,
+      "holdings": {
+        "2429": {
+          "shares": 2000,
+          "mark": 13.55,
+          "mark_date": "2019-02-12"
+        },
+        "3068": {
+          "shares": 276,
+          "mark": 121.0,
+          "mark_date": "2018-06-06"
+        },
+        "3288": {
+          "shares": 1000,
+          "mark": 7.6,
+          "mark_date": "2019-02-11"
+        },
+        "6212": {
+          "shares": 3000,
+          "mark": 41.7,
+          "mark_date": "2019-02-13"
+        },
+        "6291": {
+          "shares": 2000,
+          "mark": 6.35,
+          "mark_date": "2019-02-13"
+        }
+      },
+      "future_due_tickets": [],
+      "unpaid_dividends": [],
+      "unresolved_rights": [
+        {
+          "date": "2018-07-04",
+          "symbol": "6155",
+          "shares": 174,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.0103092783505154,
+          "twse_event_row": true
+        }
+      ],
+      "final_deferred_sells": [
+        {
+          "symbol": "3288",
+          "side": "SELL",
+          "lot": "ROUND",
+          "shares": 1000,
+          "limit": null,
+          "lot_size": 1000,
+          "forced": false,
+          "reason": "STALE_PRIOR_MARK"
+        }
+      ],
+      "final_unfilled_sells": [
+        {
+          "symbol": "6212",
+          "side": "SELL",
+          "lot": "ROUND",
+          "shares": 3000,
+          "limit": "37.5",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2019-02-13",
+          "signal_date": "2019-02-12",
+          "filled": 0,
+          "price": null,
+          "fee": 0.0,
+          "due": null,
+          "price_source": "OPEN_AUCTION",
+          "status": "UNFILLED",
+          "reason": "CAPACITY"
+        },
+        {
+          "symbol": "2429",
+          "side": "SELL",
+          "lot": "ROUND",
+          "shares": 2000,
+          "limit": "12.2",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2019-02-13",
+          "signal_date": "2019-02-12",
+          "filled": 0,
+          "price": null,
+          "fee": 0.0,
+          "due": null,
+          "price_source": null,
+          "status": "UNFILLED",
+          "reason": "INVALID_BAR"
+        },
+        {
+          "symbol": "6291",
+          "side": "SELL",
+          "lot": "ROUND",
+          "shares": 2000,
+          "limit": "5.9",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2019-02-13",
+          "signal_date": "2019-02-12",
+          "filled": 0,
+          "price": null,
+          "fee": 0.0,
+          "due": null,
+          "price_source": "OPEN_AUCTION",
+          "status": "UNFILLED",
+          "reason": "CAPACITY"
+        }
+      ]
+    },
+    "2018_nav_change_proxy": 196171.26732500014,
+    "2019_tail_nav_change_proxy": -1756.1310000000522,
+    "2019_tail_tickets": 65,
+    "prior_year_signal_executions": []
+  },
+  "preopen": {
+    "2018_year_end": {
+      "as_of": "2018-12-31",
+      "last_market_date": "2018-12-28",
+      "operational_nav_proxy": 913327.3360550005,
+      "nav_with_all_detected_rights_resolved": null,
+      "first_detected_unresolved_rights": "2018-06-26",
+      "first_value_gap": "2018-06-26",
+      "last_mark_before_detected_gap": "2018-06-25",
+      "unbooked_security_transitions": [],
+      "bank": 298522.5640300006,
+      "trade_receivable": 293220.972025,
+      "trade_payable": 0.0,
+      "dividend_receivable": 0,
+      "holdings": {
+        "1515": {
+          "shares": 486,
+          "mark": 71.5,
+          "mark_date": "2018-12-28"
+        },
+        "1532": {
+          "shares": 39,
+          "mark": 38.75,
+          "mark_date": "2018-12-28"
+        },
+        "1730": {
+          "shares": 366,
+          "mark": 64.2,
+          "mark_date": "2018-12-28"
+        },
+        "2488": {
+          "shares": 40,
+          "mark": 29.7,
+          "mark_date": "2018-12-28"
+        },
+        "3535": {
+          "shares": 481,
+          "mark": 16.35,
+          "mark_date": "2018-12-28"
+        },
+        "5234": {
+          "shares": 2718,
+          "mark": 93.0,
+          "mark_date": "2018-12-28"
+        }
+      },
+      "future_due_tickets": [
+        {
+          "symbol": "6552",
+          "side": "SELL",
+          "lot": "ODD",
+          "shares": 297,
+          "limit": "99.0",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-27",
+          "signal_date": "2018-12-26",
+          "filled": 297,
+          "price": 102.5,
+          "fee": 106.54875,
+          "due": "2019-01-02",
+          "price_source": "ODD_CLOSE_PROXY",
+          "status": "FILLED",
+          "reason": "FILLED"
+        },
+        {
+          "symbol": "0050",
+          "side": "SELL",
+          "lot": "ODD",
+          "shares": 191,
+          "limit": "73.55",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-27",
+          "signal_date": "2018-12-26",
+          "filled": 191,
+          "price": 75.05,
+          "fee": 50.170925,
+          "due": "2019-01-02",
+          "price_source": "ODD_CLOSE_PROXY",
+          "status": "FILLED",
+          "reason": "FILLED"
+        },
+        {
+          "symbol": "1730",
+          "side": "SELL",
+          "lot": "ODD",
+          "shares": 806,
+          "limit": "61.7",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-27",
+          "signal_date": "2018-12-26",
+          "filled": 806,
+          "price": 62.5,
+          "fee": 176.3125,
+          "due": "2019-01-02",
+          "price_source": "ODD_CLOSE_PROXY",
+          "status": "FILLED",
+          "reason": "FILLED"
+        },
+        {
+          "symbol": "3535",
+          "side": "SELL",
+          "lot": "ROUND",
+          "shares": 7000,
+          "limit": "16.8",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-28",
+          "signal_date": "2018-12-27",
+          "filled": 7000,
+          "price": 16.95,
+          "fee": 415.275,
+          "due": "2019-01-03",
+          "price_source": "OPEN_AUCTION",
+          "status": "FILLED",
+          "reason": "FILLED"
+        },
+        {
+          "symbol": "2444",
+          "side": "SELL",
+          "lot": "ROUND",
+          "shares": 1000,
+          "limit": "21.35",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-28",
+          "signal_date": "2018-12-27",
+          "filled": 1000,
+          "price": 21.5,
+          "fee": 75.25,
+          "due": "2019-01-03",
+          "price_source": "OPEN_AUCTION",
+          "status": "FILLED",
+          "reason": "FILLED"
+        },
+        {
+          "symbol": "2444",
+          "side": "SELL",
+          "lot": "ODD",
+          "shares": 922,
+          "limit": "21.35",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-28",
+          "signal_date": "2018-12-27",
+          "filled": 922,
+          "price": 21.6,
+          "fee": 69.7032,
+          "due": "2019-01-03",
+          "price_source": "ODD_CLOSE_PROXY",
+          "status": "FILLED",
+          "reason": "FILLED"
+        },
+        {
+          "symbol": "1730",
+          "side": "SELL",
+          "lot": "ODD",
+          "shares": 608,
+          "limit": "62.9",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-28",
+          "signal_date": "2018-12-27",
+          "filled": 608,
+          "price": 64.2,
+          "fee": 136.6176,
+          "due": "2019-01-03",
+          "price_source": "ODD_CLOSE_PROXY",
+          "status": "FILLED",
+          "reason": "FILLED"
+        }
+      ],
+      "unpaid_dividends": [],
+      "unresolved_rights": [
+        {
+          "date": "2018-06-26",
+          "symbol": "8261",
+          "shares": 3788,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.0097192224622031,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-07-04",
+          "symbol": "6155",
+          "shares": 11555,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.0103092783505154,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-07-12",
+          "symbol": "3026",
+          "shares": 785,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.022297013041649,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-07-26",
+          "symbol": "3583",
+          "shares": 565,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.024390243902439,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-08-10",
+          "symbol": "2439",
+          "shares": 1748,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.1003995687194774,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-08-24",
+          "symbol": "2027",
+          "shares": 5867,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.0781730346947738,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-09-13",
+          "symbol": "2488",
+          "shares": 40,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.0600315955766193,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-11-28",
+          "symbol": "2913",
+          "shares": 3000,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.029236276849642,
+          "twse_event_row": true
+        }
+      ],
+      "final_deferred_sells": [],
+      "final_unfilled_sells": [
+        {
+          "symbol": "3535",
+          "side": "SELL",
+          "lot": "ODD",
+          "shares": 481,
+          "limit": "16.8",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-28",
+          "signal_date": "2018-12-27",
+          "filled": 0,
+          "price": null,
+          "fee": 0.0,
+          "due": null,
+          "price_source": null,
+          "status": "UNFILLED",
+          "reason": "UNFILLED"
+        },
+        {
+          "symbol": "5234",
+          "side": "SELL",
+          "lot": "ODD",
+          "shares": 724,
+          "limit": "93.5",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-28",
+          "signal_date": "2018-12-27",
+          "filled": 0,
+          "price": null,
+          "fee": 0.0,
+          "due": null,
+          "price_source": null,
+          "status": "UNFILLED",
+          "reason": "UNFILLED"
+        }
+      ]
+    },
+    "2019_exit_tail_end": {
+      "as_of": "2019-02-13",
+      "last_market_date": "2019-02-13",
+      "operational_nav_proxy": 910556.3594800006,
+      "nav_with_all_detected_rights_resolved": null,
+      "first_detected_unresolved_rights": "2018-06-26",
+      "first_value_gap": "2018-06-26",
+      "last_mark_before_detected_gap": "2018-06-25",
+      "unbooked_security_transitions": [],
+      "bank": 909120.3594800006,
+      "trade_receivable": 0.0,
+      "trade_payable": 0.0,
+      "dividend_receivable": 0,
+      "holdings": {
+        "2488": {
+          "shares": 40,
+          "mark": 35.9,
+          "mark_date": "2019-02-13"
+        }
+      },
+      "future_due_tickets": [],
+      "unpaid_dividends": [],
+      "unresolved_rights": [
+        {
+          "date": "2018-06-26",
+          "symbol": "8261",
+          "shares": 3788,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.0097192224622031,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-07-04",
+          "symbol": "6155",
+          "shares": 11555,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.0103092783505154,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-07-12",
+          "symbol": "3026",
+          "shares": 785,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.022297013041649,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-07-26",
+          "symbol": "3583",
+          "shares": 565,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.024390243902439,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-08-10",
+          "symbol": "2439",
+          "shares": 1748,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.1003995687194774,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-08-24",
+          "symbol": "2027",
+          "shares": 5867,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.0781730346947738,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-09-13",
+          "symbol": "2488",
+          "shares": 40,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.0600315955766193,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-11-28",
+          "symbol": "2913",
+          "shares": 3000,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.029236276849642,
+          "twse_event_row": true
+        }
+      ],
+      "final_deferred_sells": [],
+      "final_unfilled_sells": []
+    },
+    "2018_nav_change_proxy": -86672.66394499945,
+    "2019_tail_nav_change_proxy": -2770.9765749999788,
+    "2019_tail_tickets": 26,
+    "prior_year_signal_executions": [
+      {
+        "symbol": "4536",
+        "side": "BUY",
+        "lot": "ROUND",
+        "shares": 2000,
+        "limit": "104.5",
+        "lot_size": 1000,
+        "forced": false,
+        "date": "2019-01-02",
+        "signal_date": "2018-12-28",
+        "filled": 0,
+        "price": null,
+        "fee": 0.0,
+        "due": null,
+        "price_source": null,
+        "status": "UNFILLED",
+        "reason": "UNFILLED"
+      },
+      {
+        "symbol": "4536",
+        "side": "BUY",
+        "lot": "ODD",
+        "shares": 281,
+        "limit": "104.5",
+        "lot_size": 1000,
+        "forced": false,
+        "date": "2019-01-02",
+        "signal_date": "2018-12-28",
+        "filled": 0,
+        "price": null,
+        "fee": 0.0,
+        "due": null,
+        "price_source": null,
+        "status": "UNFILLED",
+        "reason": "UNFILLED"
+      },
+      {
+        "symbol": "1532",
+        "side": "BUY",
+        "lot": "ROUND",
+        "shares": 4000,
+        "limit": "38.35",
+        "lot_size": 1000,
+        "forced": false,
+        "date": "2019-01-02",
+        "signal_date": "2018-12-28",
+        "filled": 4000,
+        "price": 38.35,
+        "fee": 536.9,
+        "due": "2019-01-04",
+        "price_source": "DECLARED_PATH_PROXY",
+        "status": "FILLED",
+        "reason": "FILLED"
+      },
+      {
+        "symbol": "1532",
+        "side": "BUY",
+        "lot": "ODD",
+        "shares": 345,
+        "limit": "38.35",
+        "lot_size": 1000,
+        "forced": false,
+        "date": "2019-01-02",
+        "signal_date": "2018-12-28",
+        "filled": 345,
+        "price": 38.1,
+        "fee": 46.00575,
+        "due": "2019-01-04",
+        "price_source": "ODD_CLOSE_PROXY",
+        "status": "FILLED",
+        "reason": "FILLED"
+      },
+      {
+        "symbol": "4736",
+        "side": "BUY",
+        "lot": "ODD",
+        "shares": 677,
+        "limit": "174.5",
+        "lot_size": 1000,
+        "forced": false,
+        "date": "2019-01-02",
+        "signal_date": "2018-12-28",
+        "filled": 0,
+        "price": null,
+        "fee": 0.0,
+        "due": null,
+        "price_source": null,
+        "status": "UNFILLED",
+        "reason": "UNFILLED"
+      },
+      {
+        "symbol": "1515",
+        "side": "BUY",
+        "lot": "ODD",
+        "shares": 921,
+        "limit": "70.7",
+        "lot_size": 1000,
+        "forced": false,
+        "date": "2019-01-02",
+        "signal_date": "2018-12-28",
+        "filled": 0,
+        "price": null,
+        "fee": 0.0,
+        "due": null,
+        "price_source": null,
+        "status": "UNFILLED",
+        "reason": "UNFILLED"
+      }
+    ]
+  },
+  "settled": {
+    "2018_year_end": {
+      "as_of": "2018-12-31",
+      "last_market_date": "2018-12-28",
+      "operational_nav_proxy": 1077484.0854000002,
+      "nav_with_all_detected_rights_resolved": null,
+      "first_detected_unresolved_rights": "2018-06-26",
+      "first_value_gap": "2018-06-26",
+      "last_mark_before_detected_gap": "2018-06-25",
+      "unbooked_security_transitions": [],
+      "bank": 302382.33820000035,
+      "trade_receivable": 342099.2472,
+      "trade_payable": 0.0,
+      "dividend_receivable": 0,
+      "holdings": {
+        "1310": {
+          "shares": 42,
+          "mark": 22.5,
+          "mark_date": "2018-12-28"
+        },
+        "1515": {
+          "shares": 771,
+          "mark": 71.5,
+          "mark_date": "2018-12-28"
+        },
+        "1532": {
+          "shares": 2000,
+          "mark": 38.75,
+          "mark_date": "2018-12-28"
+        },
+        "1730": {
+          "shares": 431,
+          "mark": 64.2,
+          "mark_date": "2018-12-28"
+        },
+        "2509": {
+          "shares": 71,
+          "mark": 28.4,
+          "mark_date": "2018-12-28"
+        },
+        "3535": {
+          "shares": 964,
+          "mark": 16.35,
+          "mark_date": "2018-12-28"
+        },
+        "5234": {
+          "shares": 2731,
+          "mark": 93.0,
+          "mark_date": "2018-12-28"
+        }
+      },
+      "future_due_tickets": [
+        {
+          "symbol": "6552",
+          "side": "SELL",
+          "lot": "ODD",
+          "shares": 421,
+          "limit": "98.1",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-27",
+          "signal_date": "2018-12-26",
+          "filled": 421,
+          "price": 102.5,
+          "fee": 151.03375,
+          "due": "2019-01-02",
+          "price_source": "ODD_CLOSE_PROXY",
+          "status": "FILLED",
+          "reason": "FILLED"
+        },
+        {
+          "symbol": "1730",
+          "side": "SELL",
+          "lot": "ROUND",
+          "shares": 1000,
+          "limit": "62.3",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-27",
+          "signal_date": "2018-12-26",
+          "filled": 1000,
+          "price": 62.7,
+          "fee": 219.45,
+          "due": "2019-01-02",
+          "price_source": "OPEN_AUCTION",
+          "status": "FILLED",
+          "reason": "FILLED"
+        },
+        {
+          "symbol": "1730",
+          "side": "SELL",
+          "lot": "ODD",
+          "shares": 309,
+          "limit": "62.3",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-27",
+          "signal_date": "2018-12-26",
+          "filled": 309,
+          "price": 62.5,
+          "fee": 67.59375,
+          "due": "2019-01-02",
+          "price_source": "ODD_CLOSE_PROXY",
+          "status": "FILLED",
+          "reason": "FILLED"
+        },
+        {
+          "symbol": "3535",
+          "side": "SELL",
+          "lot": "ROUND",
+          "shares": 7000,
+          "limit": "16.65",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-28",
+          "signal_date": "2018-12-27",
+          "filled": 7000,
+          "price": 16.95,
+          "fee": 415.275,
+          "due": "2019-01-03",
+          "price_source": "OPEN_AUCTION",
+          "status": "FILLED",
+          "reason": "FILLED"
+        },
+        {
+          "symbol": "2444",
+          "side": "SELL",
+          "lot": "ROUND",
+          "shares": 2000,
+          "limit": "21.15",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-28",
+          "signal_date": "2018-12-27",
+          "filled": 2000,
+          "price": 21.5,
+          "fee": 150.5,
+          "due": "2019-01-03",
+          "price_source": "OPEN_AUCTION",
+          "status": "FILLED",
+          "reason": "FILLED"
+        },
+        {
+          "symbol": "2444",
+          "side": "SELL",
+          "lot": "ODD",
+          "shares": 484,
+          "limit": "21.15",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-28",
+          "signal_date": "2018-12-27",
+          "filled": 484,
+          "price": 21.6,
+          "fee": 36.5904,
+          "due": "2019-01-03",
+          "price_source": "ODD_CLOSE_PROXY",
+          "status": "FILLED",
+          "reason": "FILLED"
+        },
+        {
+          "symbol": "1730",
+          "side": "SELL",
+          "lot": "ODD",
+          "shares": 717,
+          "limit": "63.5",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-28",
+          "signal_date": "2018-12-27",
+          "filled": 717,
+          "price": 64.2,
+          "fee": 161.1099,
+          "due": "2019-01-03",
+          "price_source": "ODD_CLOSE_PROXY",
+          "status": "FILLED",
+          "reason": "FILLED"
+        }
+      ],
+      "unpaid_dividends": [],
+      "unresolved_rights": [
+        {
+          "date": "2018-06-26",
+          "symbol": "8261",
+          "shares": 992,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.0097192224622031,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-07-04",
+          "symbol": "6155",
+          "shares": 7393,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.0103092783505154,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-07-12",
+          "symbol": "3026",
+          "shares": 688,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.022297013041649,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-07-26",
+          "symbol": "3583",
+          "shares": 916,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.024390243902439,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-08-10",
+          "symbol": "2439",
+          "shares": 722,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.1003995687194774,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-08-24",
+          "symbol": "2027",
+          "shares": 1368,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.0781730346947738,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-08-29",
+          "symbol": "2509",
+          "shares": 71,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.153716784392869,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-11-28",
+          "symbol": "2913",
+          "shares": 2000,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.029236276849642,
+          "twse_event_row": true
+        }
+      ],
+      "final_deferred_sells": [],
+      "final_unfilled_sells": [
+        {
+          "symbol": "3535",
+          "side": "SELL",
+          "lot": "ODD",
+          "shares": 964,
+          "limit": "16.65",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-28",
+          "signal_date": "2018-12-27",
+          "filled": 0,
+          "price": null,
+          "fee": 0.0,
+          "due": null,
+          "price_source": null,
+          "status": "UNFILLED",
+          "reason": "UNFILLED"
+        },
+        {
+          "symbol": "5234",
+          "side": "SELL",
+          "lot": "ODD",
+          "shares": 381,
+          "limit": "94.4",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-28",
+          "signal_date": "2018-12-27",
+          "filled": 0,
+          "price": null,
+          "fee": 0.0,
+          "due": null,
+          "price_source": null,
+          "status": "UNFILLED",
+          "reason": "UNFILLED"
+        }
+      ]
+    },
+    "2019_exit_tail_end": {
+      "as_of": "2019-02-13",
+      "last_market_date": "2019-02-13",
+      "operational_nav_proxy": 1075523.5096000005,
+      "nav_with_all_detected_rights_resolved": null,
+      "first_detected_unresolved_rights": "2018-06-26",
+      "first_value_gap": "2018-06-26",
+      "last_mark_before_detected_gap": "2018-06-25",
+      "unbooked_security_transitions": [],
+      "bank": 1072496.7096000004,
+      "trade_receivable": 0.0,
+      "trade_payable": 0.0,
+      "dividend_receivable": 0,
+      "holdings": {
+        "1310": {
+          "shares": 42,
+          "mark": 23.55,
+          "mark_date": "2019-02-13"
+        },
+        "2509": {
+          "shares": 71,
+          "mark": 28.7,
+          "mark_date": "2019-02-13"
+        }
+      },
+      "future_due_tickets": [],
+      "unpaid_dividends": [],
+      "unresolved_rights": [
+        {
+          "date": "2018-06-26",
+          "symbol": "8261",
+          "shares": 992,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.0097192224622031,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-07-04",
+          "symbol": "6155",
+          "shares": 7393,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.0103092783505154,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-07-12",
+          "symbol": "3026",
+          "shares": 688,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.022297013041649,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-07-26",
+          "symbol": "3583",
+          "shares": 916,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.024390243902439,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-08-10",
+          "symbol": "2439",
+          "shares": 722,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.1003995687194774,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-08-24",
+          "symbol": "2027",
+          "shares": 1368,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.0781730346947738,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-08-29",
+          "symbol": "2509",
+          "shares": 71,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.153716784392869,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-11-28",
+          "symbol": "2913",
+          "shares": 2000,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.029236276849642,
+          "twse_event_row": true
+        }
+      ],
+      "final_deferred_sells": [],
+      "final_unfilled_sells": []
+    },
+    "2018_nav_change_proxy": 77484.08540000021,
+    "2019_tail_nav_change_proxy": -1960.5757999997586,
+    "2019_tail_tickets": 32,
+    "prior_year_signal_executions": [
+      {
+        "symbol": "4536",
+        "side": "BUY",
+        "lot": "ROUND",
+        "shares": 1000,
+        "limit": "104.0",
+        "lot_size": 1000,
+        "forced": false,
+        "date": "2019-01-02",
+        "signal_date": "2018-12-28",
+        "filled": 0,
+        "price": null,
+        "fee": 0.0,
+        "due": null,
+        "price_source": null,
+        "status": "UNFILLED",
+        "reason": "UNFILLED"
+      },
+      {
+        "symbol": "4536",
+        "side": "BUY",
+        "lot": "ODD",
+        "shares": 341,
+        "limit": "104.0",
+        "lot_size": 1000,
+        "forced": false,
+        "date": "2019-01-02",
+        "signal_date": "2018-12-28",
+        "filled": 0,
+        "price": null,
+        "fee": 0.0,
+        "due": null,
+        "price_source": null,
+        "status": "UNFILLED",
+        "reason": "UNFILLED"
+      },
+      {
+        "symbol": "4736",
+        "side": "BUY",
+        "lot": "ODD",
+        "shares": 398,
+        "limit": "173.5",
+        "lot_size": 1000,
+        "forced": false,
+        "date": "2019-01-02",
+        "signal_date": "2018-12-28",
+        "filled": 0,
+        "price": null,
+        "fee": 0.0,
+        "due": null,
+        "price_source": null,
+        "status": "UNFILLED",
+        "reason": "UNFILLED"
+      },
+      {
+        "symbol": "1532",
+        "side": "BUY",
+        "lot": "ROUND",
+        "shares": 1000,
+        "limit": "38.15",
+        "lot_size": 1000,
+        "forced": false,
+        "date": "2019-01-02",
+        "signal_date": "2018-12-28",
+        "filled": 1000,
+        "price": 38.15,
+        "fee": 133.525,
+        "due": "2019-01-04",
+        "price_source": "DECLARED_PATH_PROXY",
+        "status": "FILLED",
+        "reason": "FILLED"
+      },
+      {
+        "symbol": "1532",
+        "side": "BUY",
+        "lot": "ODD",
+        "shares": 591,
+        "limit": "38.15",
+        "lot_size": 1000,
+        "forced": false,
+        "date": "2019-01-02",
+        "signal_date": "2018-12-28",
+        "filled": 591,
+        "price": 38.1,
+        "fee": 78.80985,
+        "due": "2019-01-04",
+        "price_source": "ODD_CLOSE_PROXY",
+        "status": "FILLED",
+        "reason": "FILLED"
+      },
+      {
+        "symbol": "1515",
+        "side": "BUY",
+        "lot": "ODD",
+        "shares": 444,
+        "limit": "70.4",
+        "lot_size": 1000,
+        "forced": false,
+        "date": "2019-01-02",
+        "signal_date": "2018-12-28",
+        "filled": 0,
+        "price": null,
+        "fee": 0.0,
+        "due": null,
+        "price_source": null,
+        "status": "UNFILLED",
+        "reason": "UNFILLED"
+      }
+    ]
+  },
+  "preopen_risk": {
+    "2018_year_end": {
+      "as_of": "2018-12-31",
+      "last_market_date": "2018-12-28",
+      "operational_nav_proxy": 1003903.2740950002,
+      "nav_with_all_detected_rights_resolved": null,
+      "first_detected_unresolved_rights": "2018-06-26",
+      "first_value_gap": "2018-06-26",
+      "last_mark_before_detected_gap": "2018-06-25",
+      "unbooked_security_transitions": [],
+      "bank": 194998.82917000027,
+      "trade_receivable": 352363.844925,
+      "trade_payable": 0.0,
+      "dividend_receivable": 0,
+      "holdings": {
+        "1515": {
+          "shares": 903,
+          "mark": 71.5,
+          "mark_date": "2018-12-28"
+        },
+        "1532": {
+          "shares": 4226,
+          "mark": 38.75,
+          "mark_date": "2018-12-28"
+        },
+        "1730": {
+          "shares": 301,
+          "mark": 64.2,
+          "mark_date": "2018-12-28"
+        },
+        "2468": {
+          "shares": 91,
+          "mark": 10.85,
+          "mark_date": "2018-12-28"
+        },
+        "3535": {
+          "shares": 663,
+          "mark": 16.35,
+          "mark_date": "2018-12-28"
+        },
+        "5234": {
+          "shares": 2119,
+          "mark": 93.0,
+          "mark_date": "2018-12-28"
+        }
+      },
+      "future_due_tickets": [
+        {
+          "symbol": "6552",
+          "side": "SELL",
+          "lot": "ODD",
+          "shares": 321,
+          "limit": "99.0",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-27",
+          "signal_date": "2018-12-26",
+          "filled": 321,
+          "price": 102.5,
+          "fee": 115.15875,
+          "due": "2019-01-02",
+          "price_source": "ODD_CLOSE_PROXY",
+          "status": "FILLED",
+          "reason": "FILLED"
+        },
+        {
+          "symbol": "1730",
+          "side": "SELL",
+          "lot": "ROUND",
+          "shares": 1000,
+          "limit": "61.7",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-27",
+          "signal_date": "2018-12-26",
+          "filled": 1000,
+          "price": 62.7,
+          "fee": 219.45,
+          "due": "2019-01-02",
+          "price_source": "OPEN_AUCTION",
+          "status": "FILLED",
+          "reason": "FILLED"
+        },
+        {
+          "symbol": "1730",
+          "side": "SELL",
+          "lot": "ODD",
+          "shares": 284,
+          "limit": "61.7",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-27",
+          "signal_date": "2018-12-26",
+          "filled": 284,
+          "price": 62.5,
+          "fee": 62.125,
+          "due": "2019-01-02",
+          "price_source": "ODD_CLOSE_PROXY",
+          "status": "FILLED",
+          "reason": "FILLED"
+        },
+        {
+          "symbol": "5234",
+          "side": "SELL",
+          "lot": "ODD",
+          "shares": 184,
+          "limit": "91.0",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-27",
+          "signal_date": "2018-12-26",
+          "filled": 184,
+          "price": 93.0,
+          "fee": 59.892,
+          "due": "2019-01-02",
+          "price_source": "ODD_CLOSE_PROXY",
+          "status": "FILLED",
+          "reason": "FILLED"
+        },
+        {
+          "symbol": "3535",
+          "side": "SELL",
+          "lot": "ROUND",
+          "shares": 5000,
+          "limit": "16.8",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-28",
+          "signal_date": "2018-12-27",
+          "filled": 5000,
+          "price": 16.95,
+          "fee": 296.625,
+          "due": "2019-01-03",
+          "price_source": "OPEN_AUCTION",
+          "status": "FILLED",
+          "reason": "FILLED"
+        },
+        {
+          "symbol": "2444",
+          "side": "SELL",
+          "lot": "ROUND",
+          "shares": 1000,
+          "limit": "21.35",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-28",
+          "signal_date": "2018-12-27",
+          "filled": 1000,
+          "price": 21.5,
+          "fee": 75.25,
+          "due": "2019-01-03",
+          "price_source": "OPEN_AUCTION",
+          "status": "FILLED",
+          "reason": "FILLED"
+        },
+        {
+          "symbol": "2444",
+          "side": "SELL",
+          "lot": "ODD",
+          "shares": 902,
+          "limit": "21.35",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-28",
+          "signal_date": "2018-12-27",
+          "filled": 902,
+          "price": 21.6,
+          "fee": 68.1912,
+          "due": "2019-01-03",
+          "price_source": "ODD_CLOSE_PROXY",
+          "status": "FILLED",
+          "reason": "FILLED"
+        },
+        {
+          "symbol": "1532",
+          "side": "SELL",
+          "lot": "ROUND",
+          "shares": 1000,
+          "limit": "38.45",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-28",
+          "signal_date": "2018-12-27",
+          "filled": 1000,
+          "price": 38.45,
+          "fee": 134.575,
+          "due": "2019-01-03",
+          "price_source": "DECLARED_PATH_PROXY",
+          "status": "FILLED",
+          "reason": "FILLED"
+        },
+        {
+          "symbol": "1532",
+          "side": "SELL",
+          "lot": "ODD",
+          "shares": 693,
+          "limit": "38.45",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-28",
+          "signal_date": "2018-12-27",
+          "filled": 693,
+          "price": 38.75,
+          "fee": 93.988125,
+          "due": "2019-01-03",
+          "price_source": "ODD_CLOSE_PROXY",
+          "status": "FILLED",
+          "reason": "FILLED"
+        },
+        {
+          "symbol": "1730",
+          "side": "SELL",
+          "lot": "ODD",
+          "shares": 500,
+          "limit": "62.9",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-28",
+          "signal_date": "2018-12-27",
+          "filled": 500,
+          "price": 64.2,
+          "fee": 112.35,
+          "due": "2019-01-03",
+          "price_source": "ODD_CLOSE_PROXY",
+          "status": "FILLED",
+          "reason": "FILLED"
+        }
+      ],
+      "unpaid_dividends": [],
+      "unresolved_rights": [
+        {
+          "date": "2018-06-26",
+          "symbol": "8261",
+          "shares": 3351,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.0097192224622031,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-07-04",
+          "symbol": "6155",
+          "shares": 11044,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.0103092783505154,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-07-12",
+          "symbol": "3026",
+          "shares": 380,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.022297013041649,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-07-26",
+          "symbol": "3583",
+          "shares": 283,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.024390243902439,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-08-10",
+          "symbol": "2439",
+          "shares": 1094,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.1003995687194774,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-08-24",
+          "symbol": "2027",
+          "shares": 3201,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.0781730346947738,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-11-28",
+          "symbol": "2913",
+          "shares": 2000,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.029236276849642,
+          "twse_event_row": true
+        }
+      ],
+      "final_deferred_sells": [],
+      "final_unfilled_sells": [
+        {
+          "symbol": "3535",
+          "side": "SELL",
+          "lot": "ODD",
+          "shares": 663,
+          "limit": "16.8",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-28",
+          "signal_date": "2018-12-27",
+          "filled": 0,
+          "price": null,
+          "fee": 0.0,
+          "due": null,
+          "price_source": null,
+          "status": "UNFILLED",
+          "reason": "UNFILLED"
+        },
+        {
+          "symbol": "5234",
+          "side": "SELL",
+          "lot": "ODD",
+          "shares": 479,
+          "limit": "93.5",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-28",
+          "signal_date": "2018-12-27",
+          "filled": 0,
+          "price": null,
+          "fee": 0.0,
+          "due": null,
+          "price_source": null,
+          "status": "UNFILLED",
+          "reason": "UNFILLED"
+        }
+      ]
+    },
+    "2019_exit_tail_end": {
+      "as_of": "2019-02-13",
+      "last_market_date": "2019-02-13",
+      "operational_nav_proxy": 1000201.7184450001,
+      "nav_with_all_detected_rights_resolved": null,
+      "first_detected_unresolved_rights": "2018-06-26",
+      "first_value_gap": "2018-06-26",
+      "last_mark_before_detected_gap": "2018-06-25",
+      "unbooked_security_transitions": [],
+      "bank": 999191.6184450001,
+      "trade_receivable": 0.0,
+      "trade_payable": 0.0,
+      "dividend_receivable": 0,
+      "holdings": {
+        "2468": {
+          "shares": 91,
+          "mark": 11.1,
+          "mark_date": "2019-02-13"
+        }
+      },
+      "future_due_tickets": [],
+      "unpaid_dividends": [],
+      "unresolved_rights": [
+        {
+          "date": "2018-06-26",
+          "symbol": "8261",
+          "shares": 3351,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.0097192224622031,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-07-04",
+          "symbol": "6155",
+          "shares": 11044,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.0103092783505154,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-07-12",
+          "symbol": "3026",
+          "shares": 380,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.022297013041649,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-07-26",
+          "symbol": "3583",
+          "shares": 283,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.024390243902439,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-08-10",
+          "symbol": "2439",
+          "shares": 1094,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.1003995687194774,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-08-24",
+          "symbol": "2027",
+          "shares": 3201,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.0781730346947738,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-11-28",
+          "symbol": "2913",
+          "shares": 2000,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.029236276849642,
+          "twse_event_row": true
+        }
+      ],
+      "final_deferred_sells": [],
+      "final_unfilled_sells": []
+    },
+    "2018_nav_change_proxy": 3903.2740950002335,
+    "2019_tail_nav_change_proxy": -3701.555650000111,
+    "2019_tail_tickets": 21,
+    "prior_year_signal_executions": [
+      {
+        "symbol": "4536",
+        "side": "BUY",
+        "lot": "ROUND",
+        "shares": 1000,
+        "limit": "104.5",
+        "lot_size": 1000,
+        "forced": false,
+        "date": "2019-01-02",
+        "signal_date": "2018-12-28",
+        "filled": 0,
+        "price": null,
+        "fee": 0.0,
+        "due": null,
+        "price_source": null,
+        "status": "UNFILLED",
+        "reason": "UNFILLED"
+      },
+      {
+        "symbol": "4536",
+        "side": "BUY",
+        "lot": "ODD",
+        "shares": 899,
+        "limit": "104.5",
+        "lot_size": 1000,
+        "forced": false,
+        "date": "2019-01-02",
+        "signal_date": "2018-12-28",
+        "filled": 0,
+        "price": null,
+        "fee": 0.0,
+        "due": null,
+        "price_source": null,
+        "status": "UNFILLED",
+        "reason": "UNFILLED"
+      },
+      {
+        "symbol": "4736",
+        "side": "BUY",
+        "lot": "ODD",
+        "shares": 563,
+        "limit": "174.5",
+        "lot_size": 1000,
+        "forced": false,
+        "date": "2019-01-02",
+        "signal_date": "2018-12-28",
+        "filled": 0,
+        "price": null,
+        "fee": 0.0,
+        "due": null,
+        "price_source": null,
+        "status": "UNFILLED",
+        "reason": "UNFILLED"
+      }
+    ]
+  },
+  "settled_risk": {
+    "2018_year_end": {
+      "as_of": "2018-12-31",
+      "last_market_date": "2018-12-28",
+      "operational_nav_proxy": 1123092.6204050002,
+      "nav_with_all_detected_rights_resolved": null,
+      "first_detected_unresolved_rights": "2018-06-26",
+      "first_value_gap": "2018-06-26",
+      "last_mark_before_detected_gap": "2018-06-25",
+      "unbooked_security_transitions": [],
+      "bank": 259048.38145500014,
+      "trade_receivable": 271407.03895,
+      "trade_payable": 0.0,
+      "dividend_receivable": 0,
+      "holdings": {
+        "1515": {
+          "shares": 1047,
+          "mark": 71.5,
+          "mark_date": "2018-12-28"
+        },
+        "1532": {
+          "shares": 7000,
+          "mark": 38.75,
+          "mark_date": "2018-12-28"
+        },
+        "1730": {
+          "shares": 337,
+          "mark": 64.2,
+          "mark_date": "2018-12-28"
+        },
+        "2468": {
+          "shares": 190,
+          "mark": 10.85,
+          "mark_date": "2018-12-28"
+        },
+        "3535": {
+          "shares": 148,
+          "mark": 16.35,
+          "mark_date": "2018-12-28"
+        },
+        "5234": {
+          "shares": 2370,
+          "mark": 93.0,
+          "mark_date": "2018-12-28"
+        }
+      },
+      "future_due_tickets": [
+        {
+          "symbol": "6552",
+          "side": "SELL",
+          "lot": "ODD",
+          "shares": 355,
+          "limit": "98.1",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-27",
+          "signal_date": "2018-12-26",
+          "filled": 355,
+          "price": 102.5,
+          "fee": 127.35625,
+          "due": "2019-01-02",
+          "price_source": "ODD_CLOSE_PROXY",
+          "status": "FILLED",
+          "reason": "FILLED"
+        },
+        {
+          "symbol": "1730",
+          "side": "SELL",
+          "lot": "ODD",
+          "shares": 730,
+          "limit": "62.3",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-27",
+          "signal_date": "2018-12-26",
+          "filled": 730,
+          "price": 62.5,
+          "fee": 159.6875,
+          "due": "2019-01-02",
+          "price_source": "ODD_CLOSE_PROXY",
+          "status": "FILLED",
+          "reason": "FILLED"
+        },
+        {
+          "symbol": "5234",
+          "side": "SELL",
+          "lot": "ODD",
+          "shares": 184,
+          "limit": "91.9",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-27",
+          "signal_date": "2018-12-26",
+          "filled": 184,
+          "price": 93.0,
+          "fee": 59.892,
+          "due": "2019-01-02",
+          "price_source": "ODD_CLOSE_PROXY",
+          "status": "FILLED",
+          "reason": "FILLED"
+        },
+        {
+          "symbol": "3535",
+          "side": "SELL",
+          "lot": "ROUND",
+          "shares": 6000,
+          "limit": "16.65",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-28",
+          "signal_date": "2018-12-27",
+          "filled": 6000,
+          "price": 16.95,
+          "fee": 355.95,
+          "due": "2019-01-03",
+          "price_source": "OPEN_AUCTION",
+          "status": "FILLED",
+          "reason": "FILLED"
+        },
+        {
+          "symbol": "2444",
+          "side": "SELL",
+          "lot": "ROUND",
+          "shares": 1000,
+          "limit": "21.15",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-28",
+          "signal_date": "2018-12-27",
+          "filled": 1000,
+          "price": 21.5,
+          "fee": 75.25,
+          "due": "2019-01-03",
+          "price_source": "OPEN_AUCTION",
+          "status": "FILLED",
+          "reason": "FILLED"
+        },
+        {
+          "symbol": "2444",
+          "side": "SELL",
+          "lot": "ODD",
+          "shares": 655,
+          "limit": "21.15",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-28",
+          "signal_date": "2018-12-27",
+          "filled": 655,
+          "price": 21.6,
+          "fee": 49.518,
+          "due": "2019-01-03",
+          "price_source": "ODD_CLOSE_PROXY",
+          "status": "FILLED",
+          "reason": "FILLED"
+        },
+        {
+          "symbol": "1730",
+          "side": "SELL",
+          "lot": "ODD",
+          "shares": 559,
+          "limit": "63.5",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-28",
+          "signal_date": "2018-12-27",
+          "filled": 559,
+          "price": 64.2,
+          "fee": 125.6073,
+          "due": "2019-01-03",
+          "price_source": "ODD_CLOSE_PROXY",
+          "status": "FILLED",
+          "reason": "FILLED"
+        }
+      ],
+      "unpaid_dividends": [],
+      "unresolved_rights": [
+        {
+          "date": "2018-06-26",
+          "symbol": "8261",
+          "shares": 980,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.0097192224622031,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-07-04",
+          "symbol": "6155",
+          "shares": 7381,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.0103092783505154,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-07-12",
+          "symbol": "3026",
+          "shares": 409,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.022297013041649,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-07-26",
+          "symbol": "3583",
+          "shares": 459,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.024390243902439,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-08-10",
+          "symbol": "2439",
+          "shares": 1192,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.1003995687194774,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-08-24",
+          "symbol": "2027",
+          "shares": 3325,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.0781730346947738,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-11-28",
+          "symbol": "2913",
+          "shares": 3000,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.029236276849642,
+          "twse_event_row": true
+        }
+      ],
+      "final_deferred_sells": [],
+      "final_unfilled_sells": [
+        {
+          "symbol": "3535",
+          "side": "SELL",
+          "lot": "ODD",
+          "shares": 148,
+          "limit": "16.65",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-28",
+          "signal_date": "2018-12-27",
+          "filled": 0,
+          "price": null,
+          "fee": 0.0,
+          "due": null,
+          "price_source": null,
+          "status": "UNFILLED",
+          "reason": "UNFILLED"
+        },
+        {
+          "symbol": "1532",
+          "side": "SELL",
+          "lot": "ROUND",
+          "shares": 2000,
+          "limit": "38.85",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-28",
+          "signal_date": "2018-12-27",
+          "filled": 0,
+          "price": null,
+          "fee": 0.0,
+          "due": null,
+          "price_source": null,
+          "status": "UNFILLED",
+          "reason": "UNFILLED"
+        },
+        {
+          "symbol": "1532",
+          "side": "SELL",
+          "lot": "ODD",
+          "shares": 277,
+          "limit": "38.85",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-28",
+          "signal_date": "2018-12-27",
+          "filled": 0,
+          "price": null,
+          "fee": 0.0,
+          "due": null,
+          "price_source": null,
+          "status": "UNFILLED",
+          "reason": "UNFILLED"
+        },
+        {
+          "symbol": "5234",
+          "side": "SELL",
+          "lot": "ODD",
+          "shares": 537,
+          "limit": "94.4",
+          "lot_size": 1000,
+          "forced": false,
+          "date": "2018-12-28",
+          "signal_date": "2018-12-27",
+          "filled": 0,
+          "price": null,
+          "fee": 0.0,
+          "due": null,
+          "price_source": null,
+          "status": "UNFILLED",
+          "reason": "UNFILLED"
+        }
+      ]
+    },
+    "2019_exit_tail_end": {
+      "as_of": "2019-02-13",
+      "last_market_date": "2019-02-13",
+      "operational_nav_proxy": 1119254.9912050003,
+      "nav_with_all_detected_rights_resolved": null,
+      "first_detected_unresolved_rights": "2018-06-26",
+      "first_value_gap": "2018-06-26",
+      "last_mark_before_detected_gap": "2018-06-25",
+      "unbooked_security_transitions": [],
+      "bank": 1117145.9912050003,
+      "trade_receivable": 0.0,
+      "trade_payable": 0.0,
+      "dividend_receivable": 0,
+      "holdings": {
+        "2468": {
+          "shares": 190,
+          "mark": 11.1,
+          "mark_date": "2019-02-13"
+        }
+      },
+      "future_due_tickets": [],
+      "unpaid_dividends": [],
+      "unresolved_rights": [
+        {
+          "date": "2018-06-26",
+          "symbol": "8261",
+          "shares": 980,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.0097192224622031,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-07-04",
+          "symbol": "6155",
+          "shares": 7381,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.0103092783505154,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-07-12",
+          "symbol": "3026",
+          "shares": 409,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.022297013041649,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-07-26",
+          "symbol": "3583",
+          "shares": 459,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.024390243902439,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-08-10",
+          "symbol": "2439",
+          "shares": 1192,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.1003995687194774,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-08-24",
+          "symbol": "2027",
+          "shares": 3325,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.0781730346947738,
+          "twse_event_row": true
+        },
+        {
+          "date": "2018-11-28",
+          "symbol": "2913",
+          "shares": 3000,
+          "status": "RIGHTS_UNKNOWN",
+          "amount": null,
+          "action_factor": 1.029236276849642,
+          "twse_event_row": true
+        }
+      ],
+      "final_deferred_sells": [],
+      "final_unfilled_sells": []
+    },
+    "2018_nav_change_proxy": 123092.62040500017,
+    "2019_tail_nav_change_proxy": -3837.6291999998502,
+    "2019_tail_tickets": 32,
+    "prior_year_signal_executions": [
+      {
+        "symbol": "4536",
+        "side": "BUY",
+        "lot": "ROUND",
+        "shares": 1000,
+        "limit": "104.0",
+        "lot_size": 1000,
+        "forced": false,
+        "date": "2019-01-02",
+        "signal_date": "2018-12-28",
+        "filled": 0,
+        "price": null,
+        "fee": 0.0,
+        "due": null,
+        "price_source": null,
+        "status": "UNFILLED",
+        "reason": "UNFILLED"
+      },
+      {
+        "symbol": "4536",
+        "side": "BUY",
+        "lot": "ODD",
+        "shares": 654,
+        "limit": "104.0",
+        "lot_size": 1000,
+        "forced": false,
+        "date": "2019-01-02",
+        "signal_date": "2018-12-28",
+        "filled": 0,
+        "price": null,
+        "fee": 0.0,
+        "due": null,
+        "price_source": null,
+        "status": "UNFILLED",
+        "reason": "UNFILLED"
+      },
+      {
+        "symbol": "4736",
+        "side": "BUY",
+        "lot": "ODD",
+        "shares": 491,
+        "limit": "173.5",
+        "lot_size": 1000,
+        "forced": false,
+        "date": "2019-01-02",
+        "signal_date": "2018-12-28",
+        "filled": 0,
+        "price": null,
+        "fee": 0.0,
+        "due": null,
+        "price_source": null,
+        "status": "UNFILLED",
+        "reason": "UNFILLED"
+      }
+    ]
+  }
+}

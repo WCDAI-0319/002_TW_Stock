@@ -1,0 +1,1559 @@
+{
+  "uses_2026_outcomes": false,
+  "full_replay": false,
+  "003_pin": "909e1fab1cdbbdf92f1eddb65a7c78a3ef873487",
+  "scope": {
+    "anchor": "2017-12-29",
+    "entry_decisions_through": "2018-12-28",
+    "mark_through": "2019-02-13",
+    "starting_cash": 1000000,
+    "fee_bps": 35,
+    "trading_sessions": 271,
+    "post_cutoff": "No new buys or adds; retain held sells and risk/exit clocks. No liquidation."
+  },
+  "inputs_sha256": {
+    "RESULTS/JOB5-2018-35BPS-REPLAY-PREP-20261108/EVIDENCE/replay-prep.json": "3dacc0f7f65f7891ed6259dd00320df98f1933a677ee77ee238d8c84f7933b94",
+    "RESULTS/JOB5-35BPS-FOREIGN-FLOW-20261108/EVIDENCE/0050-2018-cash-benchmark.json": "ee5c401958d085e691df2efd9ab42b85726998d051a741e83c518c9c7fe192ea",
+    "DATA/derived/job3_revision/0050_total_return_20260921/0050_total_return_daily_2017_2025.csv": "df6dc66a60ffb3e5dea39a921f197ce712455daca88565e05835c3de71a0f954",
+    "CENTRAL/SPEC.md": "9d1552484604680a45548ba3717b3f2f8aad4c5e1a17a14ae42a56f031d9213a",
+    "DATA/derived/job4_capital_rotation_20261002/book_2017.csv.gz": "4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118",
+    "DATA/derived/job4_capital_rotation_20261002/book_2018.csv.gz": "f1ca2ff372b1966d48604b913ef7474c50957bd9df890c4acce7349c625e8d5d",
+    "DATA/derived/job4_capital_rotation_20261002/book_2019.csv.gz": "4b7f370b7e7e4846fdb37bfc15829c7064121612d5b65b23db9394d6d6e9813b",
+    "DATA/raw/monster50_pit/TWSE/ex_right/2017/TWSE_2017-2017_ex_right_events.csv": "2322db5889f1b179f015be0959075b201e3c7760f441fa7acaccf7b343a725d8",
+    "DATA/raw/monster50_pit/TWSE/ex_right/2018/TWSE_2018-2018_ex_right_events.csv": "fb1b67a246b642912bab09f235b7cf93eb9f8667d0c807f6daddb57107899ed2",
+    "DATA/raw/monster50_pit/TWSE/ex_right/2019/TWSE_2019-2019_ex_right_events.csv": "18e5e8e7e86699a64e891a3ae7211629107bf7e8e33f3144c8adb5d2968968c8",
+    "DATA/raw/monster50_pit/TWSE/ex_right/2020/TWSE_2020-2020_ex_right_events.csv": "fea78046ec0f33b57e7dd58a905cce4a75d05a6b311b0478176ba77ef1894788",
+    "DATA/raw/monster50_pit/TWSE/ex_right/2021/TWSE_2021-2021_ex_right_events.csv": "6229da24fa9c40298c9ff67330fd350fe31cd995807cf9ddb37e3d30c01a15d8",
+    "DATA/raw/monster50_pit/TWSE/ex_right/2022/TWSE_2022-2022_ex_right_events.csv": "c355a8ebfe898700f9099cd4da3d8165d0ef80db7ba599d8e211ff5f0ed3ff4a",
+    "DATA/raw/monster50_pit/TWSE/ex_right/2023/TWSE_2023-2023_ex_right_events.csv": "b9417386bd18ff89dab8ee2358a5f71c6503d65d49ed2294aafb7655662f9f08",
+    "DATA/raw/monster50_pit/TWSE/ex_right/2024/TWSE_2024-2024_ex_right_events.csv": "545564906cbb4d792af2a65a6f9a93372ab53067e9545042ba5f9b407f596d9b",
+    "DATA/raw/monster50_pit/TWSE/ex_right/2025/TWSE_2025-2025_ex_right_events.csv": "ab95d01257389bf8419245dcfd395158ad223569d0ce2556c9546257ed841b6d",
+    "RESULTS/JOB5-2018-35BPS-COMMON-LEDGER-PILOT-20261109/EVIDENCE/pilot-summary.json": "d61fc77563fe1bc23f1f88c6317999fed9cfa4298fce8a65d6cfff9646485afd",
+    "RESULTS/JOB5-2018-35BPS-COMMON-LEDGER-PILOT-20261109/EVIDENCE/primary-ledgers.json": "e07ecf00c15fea48b1f7e361ce8356779e733d25104151ce280ff6f5fc671144",
+    "RESULTS/JOB5-2018-35BPS-COMMON-LEDGER-PILOT-20261109/EVIDENCE/rapid-coverage.json": "44ce93ef4f4e7075dd64f92bea0c52860b1166d3cfe7f36acceafe464e71a61f",
+    "DATA/derived/rapid20_job1/job77r_select_entry_20260915/yearly/parent_2018.csv.gz": "e203053fd358caeef7d78afe17c89a9195932a08cc69ad2a816ae8c587a72589",
+    "RESULTS/JOB5-2018-35BPS-COMMON-LEDGER-EXTENSION-20261109/EVIDENCE/extension-summary.json": "414a8cbf617bc30f5d7a91287bac04cf5c81275924d544c142a3e4b2404e0627",
+    "RESULTS/JOB5-2018-35BPS-COMMON-LEDGER-EXTENSION-20261109/EVIDENCE/primary-ledgers.json": "d50075b23d61f29e7531273c157110541ed5aeb071efc8bf4d7e40de977b21f4",
+    "RESULTS/JOB5-2018-35BPS-COMMON-LEDGER-EXTENSION-20261109/EVIDENCE/capacity-attribution.json": "eaaf2c747204acee304494666e3f8017d9918870bcb1e7120cc950e63fb328c1",
+    "RESULTS/JOB5-2018-35BPS-COMMON-LEDGER-Q1-20261109/EVIDENCE/q1-summary.json": "4363d3da228ee83d1004364c9c8b806dfa60e13e372dcb4864289ed783cc20fb",
+    "RESULTS/JOB5-2018-35BPS-COMMON-LEDGER-Q1-20261109/EVIDENCE/primary-ledgers.json": "7d67943fe7a21d878eaea044757eb1277ed4a324085c018bc8e179177a843675",
+    "RESULTS/JOB5-2018-35BPS-COMMON-LEDGER-Q1-20261109/EVIDENCE/capacity-attribution.json": "f5d30dbf2b6a3223a75581e7120cc32d9f3ba86b654e1ec17532f79f82819ab8",
+    "RESULTS/JOB5-2018-35BPS-COMMON-LEDGER-Q1-20261109/EVIDENCE/signal-execution.json": "3c5b2e2649698cf3161ea4163e35d10d42dd96d7f64b32db123d864ede4b0a26",
+    "RESULTS/JOB5-2018-35BPS-COMMON-LEDGER-Q1-20261109/EVIDENCE/pending-at-cutoff.json": "ca3d5132d65c6c220b1c9050fa2126541a17fd26cf5bc6862f4d34f2248eac00"
+  },
+  "archives_sha256": {
+    "01_Raw_Market_2017_2021.zip": "1711dff8eed15fcc9493343d7cd0792ac856a3065d235746943bb57f020079ca",
+    "02_Raw_Market_2022_2025.zip": "b4aaa9258bc351569c023f6ee896802c6000718cec7b79ef618116474f58277a"
+  },
+  "bound_copy_sha256": "5fed707bae84a612f25d35999c2bbc279eb20aade703b6480512478ccb24d4f0",
+  "calendar_sha256": "96e36dd56fda4946d6d34ec885e691295b4f374848827afb847735d98e12f37a",
+  "primary": {
+    "0050": {
+      "nav_proxy": 980820.8309499999,
+      "bank": 122764.63094999982,
+      "trade_receivable": 0.0,
+      "trade_payable": 0.0,
+      "dividend_receivable": 25366.7,
+      "end_holdings": {
+        "0050": {
+          "shares": 11029,
+          "mark": 75.5,
+          "mark_date": "2019-02-13"
+        }
+      },
+      "tickets": 2,
+      "fills": 2,
+      "partial": 0,
+      "unfilled": 0,
+      "fees": 3171.16905,
+      "blocked_new_buys": 0,
+      "blocked_held_adds": 0,
+      "settlement_only_posts": [],
+      "rights_gap_count": 0
+    },
+    "Rapid20": {
+      "nav_proxy": 1194415.136325,
+      "bank": 988519.1363250001,
+      "trade_receivable": 0.0,
+      "trade_payable": 0.0,
+      "dividend_receivable": 0,
+      "end_holdings": {
+        "2429": {
+          "shares": 2000,
+          "mark": 13.55,
+          "mark_date": "2019-02-12"
+        },
+        "3068": {
+          "shares": 276,
+          "mark": 121.0,
+          "mark_date": "2018-06-06"
+        },
+        "3288": {
+          "shares": 1000,
+          "mark": 7.6,
+          "mark_date": "2019-02-11"
+        },
+        "6212": {
+          "shares": 3000,
+          "mark": 41.7,
+          "mark_date": "2019-02-13"
+        },
+        "6291": {
+          "shares": 2000,
+          "mark": 6.35,
+          "mark_date": "2019-02-13"
+        }
+      },
+      "tickets": 1165,
+      "fills": 378,
+      "partial": 76,
+      "unfilled": 787,
+      "fees": 56401.593675,
+      "blocked_new_buys": 0,
+      "blocked_held_adds": 0,
+      "settlement_only_posts": [
+        {
+          "date": "2018-02-13",
+          "observed_on": "2018-02-20",
+          "bank_before": 783293.2052749998,
+          "bank_after": 721968.5174749999,
+          "receivable": 0.0,
+          "payable": 61324.6878,
+          "net_cash_flow": -61324.6878,
+          "phase": "BEFORE_OPEN"
+        },
+        {
+          "date": "2018-02-14",
+          "observed_on": "2018-02-20",
+          "bank_before": 721968.5174749999,
+          "bank_after": 725157.3174749999,
+          "receivable": 3188.8,
+          "payable": 0.0,
+          "net_cash_flow": 3188.8,
+          "phase": "BEFORE_OPEN"
+        }
+      ],
+      "rights_gap_count": 1
+    },
+    "preopen": {
+      "nav_proxy": 910556.3594800006,
+      "bank": 909120.3594800006,
+      "trade_receivable": 0.0,
+      "trade_payable": 0.0,
+      "dividend_receivable": 0,
+      "end_holdings": {
+        "2488": {
+          "shares": 40,
+          "mark": 35.9,
+          "mark_date": "2019-02-13"
+        }
+      },
+      "tickets": 2004,
+      "fills": 1099,
+      "partial": 16,
+      "unfilled": 905,
+      "fees": 227002.96052,
+      "blocked_new_buys": 124,
+      "blocked_held_adds": 10,
+      "settlement_only_posts": [
+        {
+          "date": "2018-02-13",
+          "observed_on": "2018-02-20",
+          "bank_before": 189328.95872500003,
+          "bank_after": 338361.41307500005,
+          "receivable": 149032.45434999999,
+          "payable": 0.0,
+          "net_cash_flow": 149032.45434999999,
+          "phase": "BEFORE_OPEN"
+        },
+        {
+          "date": "2018-02-14",
+          "observed_on": "2018-02-20",
+          "bank_before": 338361.41307500005,
+          "bank_after": 258200.90227500003,
+          "receivable": 183101.6932,
+          "payable": 263262.204,
+          "net_cash_flow": -80160.51080000002,
+          "phase": "BEFORE_OPEN"
+        }
+      ],
+      "rights_gap_count": 8
+    },
+    "settled": {
+      "nav_proxy": 1075523.5096000005,
+      "bank": 1072496.7096000004,
+      "trade_receivable": 0.0,
+      "trade_payable": 0.0,
+      "dividend_receivable": 0,
+      "end_holdings": {
+        "1310": {
+          "shares": 42,
+          "mark": 23.55,
+          "mark_date": "2019-02-13"
+        },
+        "2509": {
+          "shares": 71,
+          "mark": 28.7,
+          "mark_date": "2019-02-13"
+        }
+      },
+      "tickets": 2114,
+      "fills": 987,
+      "partial": 11,
+      "unfilled": 1127,
+      "fees": 183462.3504,
+      "blocked_new_buys": 115,
+      "blocked_held_adds": 10,
+      "settlement_only_posts": [
+        {
+          "date": "2018-02-13",
+          "observed_on": "2018-02-20",
+          "bank_before": 508722.71804500034,
+          "bank_after": 497884.91804500035,
+          "receivable": 0.0,
+          "payable": 10837.8,
+          "net_cash_flow": -10837.8,
+          "phase": "BEFORE_OPEN"
+        },
+        {
+          "date": "2018-02-14",
+          "observed_on": "2018-02-20",
+          "bank_before": 497884.91804500035,
+          "bank_after": 184392.08669500035,
+          "receivable": 44932.782900000006,
+          "payable": 358425.61425,
+          "net_cash_flow": -313492.83135,
+          "phase": "BEFORE_OPEN"
+        }
+      ],
+      "rights_gap_count": 8
+    },
+    "preopen_risk": {
+      "nav_proxy": 1000201.7184450001,
+      "bank": 999191.6184450001,
+      "trade_receivable": 0.0,
+      "trade_payable": 0.0,
+      "dividend_receivable": 0,
+      "end_holdings": {
+        "2468": {
+          "shares": 91,
+          "mark": 11.1,
+          "mark_date": "2019-02-13"
+        }
+      },
+      "tickets": 1824,
+      "fills": 999,
+      "partial": 8,
+      "unfilled": 825,
+      "fees": 198393.491555,
+      "blocked_new_buys": 114,
+      "blocked_held_adds": 5,
+      "settlement_only_posts": [
+        {
+          "date": "2018-02-13",
+          "observed_on": "2018-02-20",
+          "bank_before": 356402.60722500004,
+          "bank_after": 472163.07255000004,
+          "receivable": 115760.46532500001,
+          "payable": 0.0,
+          "net_cash_flow": 115760.46532500001,
+          "phase": "BEFORE_OPEN"
+        },
+        {
+          "date": "2018-02-14",
+          "observed_on": "2018-02-20",
+          "bank_before": 472163.07255000004,
+          "bank_after": 284768.42350000003,
+          "receivable": 137191.9417,
+          "payable": 324586.59075000003,
+          "net_cash_flow": -187394.64905000004,
+          "phase": "BEFORE_OPEN"
+        }
+      ],
+      "rights_gap_count": 7
+    },
+    "settled_risk": {
+      "nav_proxy": 1119254.9912050003,
+      "bank": 1117145.9912050003,
+      "trade_receivable": 0.0,
+      "trade_payable": 0.0,
+      "dividend_receivable": 0,
+      "end_holdings": {
+        "2468": {
+          "shares": 190,
+          "mark": 11.1,
+          "mark_date": "2019-02-13"
+        }
+      },
+      "tickets": 1995,
+      "fills": 936,
+      "partial": 8,
+      "unfilled": 1059,
+      "fees": 176307.618795,
+      "blocked_new_buys": 115,
+      "blocked_held_adds": 5,
+      "settlement_only_posts": [
+        {
+          "date": "2018-02-13",
+          "observed_on": "2018-02-20",
+          "bank_before": 571365.1000950004,
+          "bank_after": 560527.3000950003,
+          "receivable": 0.0,
+          "payable": 10837.8,
+          "net_cash_flow": -10837.8,
+          "phase": "BEFORE_OPEN"
+        },
+        {
+          "date": "2018-02-14",
+          "observed_on": "2018-02-20",
+          "bank_before": 560527.3000950003,
+          "bank_after": 292506.4251950003,
+          "receivable": 57066.964100000005,
+          "payable": 325087.839,
+          "net_cash_flow": -268020.8749,
+          "phase": "BEFORE_OPEN"
+        }
+      ],
+      "rights_gap_count": 7
+    }
+  },
+  "003_quote_parity": {
+    "preopen": {
+      "submitted_day_code_pairs": 1357,
+      "raw_native_OHLC_equal": 1355,
+      "raw_native_volume_equal": 1355,
+      "raw_unobserved": [
+        {
+          "date": "2018-04-27",
+          "code": "2327"
+        },
+        {
+          "date": "2018-05-22",
+          "code": "2327"
+        }
+      ]
+    },
+    "settled": {
+      "submitted_day_code_pairs": 1494,
+      "raw_native_OHLC_equal": 1492,
+      "raw_native_volume_equal": 1492,
+      "raw_unobserved": [
+        {
+          "date": "2018-04-27",
+          "code": "2327"
+        },
+        {
+          "date": "2018-05-22",
+          "code": "2327"
+        }
+      ]
+    },
+    "preopen_risk": {
+      "submitted_day_code_pairs": 1246,
+      "raw_native_OHLC_equal": 1244,
+      "raw_native_volume_equal": 1244,
+      "raw_unobserved": [
+        {
+          "date": "2018-04-27",
+          "code": "2327"
+        },
+        {
+          "date": "2018-05-22",
+          "code": "2327"
+        }
+      ]
+    },
+    "settled_risk": {
+      "submitted_day_code_pairs": 1403,
+      "raw_native_OHLC_equal": 1401,
+      "raw_native_volume_equal": 1401,
+      "raw_unobserved": [
+        {
+          "date": "2018-04-27",
+          "code": "2327"
+        },
+        {
+          "date": "2018-05-22",
+          "code": "2327"
+        }
+      ]
+    }
+  },
+  "sensitivity": {
+    "Rapid20": {
+      "unlimited_ticket_quantity": {
+        "terminal_nav_proxy_delta": -370636.0787300002,
+        "submitted_delta": -803,
+        "fills_delta": -52,
+        "fee_delta": 1723.7387300000046,
+        "rights_gap_count": 1
+      },
+      "OLHC": {
+        "terminal_nav_proxy_delta": 0.0,
+        "submitted_delta": 0,
+        "fills_delta": 0,
+        "fee_delta": 0.0,
+        "rights_gap_count": 1
+      },
+      "settled_buying_power": {
+        "terminal_nav_proxy_delta": 183124.91356999963,
+        "submitted_delta": 22,
+        "fills_delta": 8,
+        "fee_delta": 6623.326430000001,
+        "rights_gap_count": 1
+      }
+    },
+    "preopen": {
+      "unlimited_ticket_quantity": {
+        "terminal_nav_proxy_delta": -2183.1547000003047,
+        "submitted_delta": 5,
+        "fills_delta": -4,
+        "fee_delta": 1957.3546999999962,
+        "rights_gap_count": 8
+      },
+      "OLHC": {
+        "terminal_nav_proxy_delta": 0.0,
+        "submitted_delta": 0,
+        "fills_delta": 0,
+        "fee_delta": 0.0,
+        "rights_gap_count": 8
+      },
+      "settled_buying_power": {
+        "terminal_nav_proxy_delta": 109262.736474999,
+        "submitted_delta": -75,
+        "fills_delta": -94,
+        "fee_delta": -43084.58647499999,
+        "rights_gap_count": 8
+      },
+      "odd_close_proxy": {
+        "terminal_nav_proxy_delta": 0.0,
+        "submitted_delta": 0,
+        "fills_delta": 0,
+        "fee_delta": 0.0,
+        "rights_gap_count": 8
+      }
+    },
+    "settled": {
+      "unlimited_ticket_quantity": {
+        "terminal_nav_proxy_delta": -5589.532124999445,
+        "submitted_delta": -17,
+        "fills_delta": -14,
+        "fee_delta": 816.9621249999909,
+        "rights_gap_count": 9
+      },
+      "OLHC": {
+        "terminal_nav_proxy_delta": 0.0,
+        "submitted_delta": 0,
+        "fills_delta": 0,
+        "fee_delta": 0.0,
+        "rights_gap_count": 8
+      },
+      "settled_buying_power": {
+        "terminal_nav_proxy_delta": 0.0,
+        "submitted_delta": 0,
+        "fills_delta": 0,
+        "fee_delta": 0.0,
+        "rights_gap_count": 8
+      },
+      "odd_close_proxy": {
+        "terminal_nav_proxy_delta": 0.0,
+        "submitted_delta": 0,
+        "fills_delta": 0,
+        "fee_delta": 0.0,
+        "rights_gap_count": 8
+      }
+    },
+    "preopen_risk": {
+      "unlimited_ticket_quantity": {
+        "terminal_nav_proxy_delta": -827.234000000055,
+        "submitted_delta": -5,
+        "fills_delta": -2,
+        "fee_delta": 134.13400000002002,
+        "rights_gap_count": 7
+      },
+      "OLHC": {
+        "terminal_nav_proxy_delta": 0.0,
+        "submitted_delta": 0,
+        "fills_delta": 0,
+        "fee_delta": 0.0,
+        "rights_gap_count": 7
+      },
+      "settled_buying_power": {
+        "terminal_nav_proxy_delta": 48043.61124500015,
+        "submitted_delta": -55,
+        "fills_delta": -52,
+        "fee_delta": -26380.221244999993,
+        "rights_gap_count": 7
+      },
+      "odd_close_proxy": {
+        "terminal_nav_proxy_delta": 0.0,
+        "submitted_delta": 0,
+        "fills_delta": 0,
+        "fee_delta": 0.0,
+        "rights_gap_count": 7
+      }
+    },
+    "settled_risk": {
+      "unlimited_ticket_quantity": {
+        "terminal_nav_proxy_delta": 11007.95401500049,
+        "submitted_delta": -13,
+        "fills_delta": -6,
+        "fee_delta": 154.35598500000197,
+        "rights_gap_count": 7
+      },
+      "OLHC": {
+        "terminal_nav_proxy_delta": 0.0,
+        "submitted_delta": 0,
+        "fills_delta": 0,
+        "fee_delta": 0.0,
+        "rights_gap_count": 7
+      },
+      "settled_buying_power": {
+        "terminal_nav_proxy_delta": 0.0,
+        "submitted_delta": 0,
+        "fills_delta": 0,
+        "fee_delta": 0.0,
+        "rights_gap_count": 7
+      },
+      "odd_close_proxy": {
+        "terminal_nav_proxy_delta": 0.0,
+        "submitted_delta": 0,
+        "fills_delta": 0,
+        "fee_delta": 0.0,
+        "rights_gap_count": 7
+      }
+    }
+  },
+  "controls": {
+    "missing_quote_unfilled": [
+      {
+        "symbol": "0050",
+        "side": "SELL",
+        "lot": "ROUND",
+        "shares": 1000,
+        "limit": "79",
+        "lot_size": 1000,
+        "forced": true,
+        "date": "2018-01-02",
+        "signal_date": "2017-12-29",
+        "filled": 0,
+        "price": null,
+        "fee": 0.0,
+        "due": null,
+        "price_source": null,
+        "status": "UNFILLED",
+        "reason": "INVALID_BAR"
+      },
+      {
+        "symbol": "0050",
+        "side": "SELL",
+        "lot": "ODD",
+        "shares": 100,
+        "limit": "79",
+        "lot_size": 1000,
+        "forced": true,
+        "date": "2018-01-02",
+        "signal_date": "2017-12-29",
+        "filled": 0,
+        "price": null,
+        "fee": 0.0,
+        "due": null,
+        "price_source": null,
+        "status": "UNFILLED",
+        "reason": "INVALID_BAR"
+      }
+    ],
+    "partial_and_unfilled": [
+      {
+        "symbol": "0050",
+        "side": "SELL",
+        "lot": "ROUND",
+        "shares": 1000,
+        "limit": "79",
+        "lot_size": 1000,
+        "forced": true,
+        "date": "2018-01-03",
+        "signal_date": "2018-01-02",
+        "filled": 0,
+        "price": null,
+        "fee": 0.0,
+        "due": null,
+        "price_source": "OPEN_AUCTION",
+        "status": "UNFILLED",
+        "reason": "CAPACITY"
+      },
+      {
+        "symbol": "0050",
+        "side": "SELL",
+        "lot": "ODD",
+        "shares": 100,
+        "limit": "79",
+        "lot_size": 1000,
+        "forced": true,
+        "date": "2018-01-03",
+        "signal_date": "2018-01-02",
+        "filled": 50,
+        "price": 80.0,
+        "fee": 14.0,
+        "due": "2018-01-05",
+        "price_source": "ODD_CLOSE_PROXY",
+        "status": "PARTIAL",
+        "reason": "CAPACITY"
+      }
+    ],
+    "cash_dividend_receivable": 2310.0,
+    "cash_dividend_paid": 2310.0,
+    "ex_and_payment_nav_reconciled": true,
+    "unknown_rights": {
+      "date": "2018-01-29",
+      "symbol": "0050",
+      "shares": 1050,
+      "status": "RIGHTS_UNKNOWN",
+      "amount": null,
+      "fixture": true
+    },
+    "unknown_market_quote": {
+      "status": "UNOBSERVED",
+      "cash_credit": null,
+      "fill": false
+    },
+    "synthetic_split_invariance": {
+      "integer_pre_shares": 1000,
+      "factor": 4,
+      "pre_mark": "80",
+      "post_shares": 4000,
+      "post_mark": "20",
+      "cash_credit": null,
+      "value_before": "80000",
+      "value_after": "80000"
+    }
+  },
+  "coverage": {
+    "reconciled_until": "2023-05-24",
+    "first_break": {
+      "date": "2023-05-25",
+      "raw_rows": 879,
+      "ca_clean_valid": 0,
+      "features": 0,
+      "candidate_count": null,
+      "historical_version": "UNKNOWN",
+      "status": "UNCOVERED_OR_NO_EVALUABLE_DENOMINATOR",
+      "denominator_diagnosis": {
+        "current_codes": 879,
+        "previous_session": "2023-05-24",
+        "previous_codes": 1995,
+        "missing_vs_previous": 1124,
+        "new_vs_previous": 8,
+        "next_session": "2023-05-26",
+        "next_raw_codes": 2002,
+        "0050_raw": "MISSING",
+        "2330_raw": "MISSING",
+        "0050_independent_benchmark_row_available": true
+      }
+    },
+    "days": 1313,
+    "next_bounded_signal_window": [
+      "2018-01-15",
+      "2018-02-21"
+    ],
+    "2017": "WARMUP_ONLY",
+    "historical_vintage": "UNKNOWN",
+    "annual_source_parity_only": true,
+    "reused_exact_pilot": true
+  },
+  "q1_regression": {
+    "published_tickets": 2174,
+    "published_daily": 480,
+    "through": "2018-03-31",
+    "per_account": {
+      "0050": {
+        "daily": 58,
+        "tickets": 2,
+        "settlements": 1,
+        "rights_and_exit_events": 2,
+        "known_rights_gaps": 0
+      },
+      "Rapid20": {
+        "daily": 58,
+        "tickets": 166,
+        "settlements": 36,
+        "rights_and_exit_events": 19,
+        "known_rights_gaps": 0
+      },
+      "preopen": {
+        "daily": 58,
+        "tickets": 449,
+        "settlements": 54,
+        "rights_and_exit_events": 0,
+        "known_rights_gaps": 0
+      },
+      "settled": {
+        "daily": 58,
+        "tickets": 467,
+        "settlements": 54,
+        "rights_and_exit_events": 0,
+        "known_rights_gaps": 0
+      },
+      "preopen_risk": {
+        "daily": 58,
+        "tickets": 424,
+        "settlements": 53,
+        "rights_and_exit_events": 0,
+        "known_rights_gaps": 0
+      },
+      "settled_risk": {
+        "daily": 58,
+        "tickets": 462,
+        "settlements": 53,
+        "rights_and_exit_events": 0,
+        "known_rights_gaps": 0
+      }
+    }
+  },
+  "capacity_prior_windows": {
+    "pilot": -144500.94085000013,
+    "extension": -180636.76369499974,
+    "q1": -245370.17703000014
+  },
+  "first_break": {
+    "date": "2023-05-25",
+    "raw_rows": 879,
+    "ca_clean_valid": 0,
+    "features": 0,
+    "candidate_count": null,
+    "historical_version": "UNKNOWN",
+    "status": "UNCOVERED_OR_NO_EVALUABLE_DENOMINATOR",
+    "denominator_diagnosis": {
+      "current_codes": 879,
+      "previous_session": "2023-05-24",
+      "previous_codes": 1995,
+      "missing_vs_previous": 1124,
+      "new_vs_previous": 8,
+      "next_session": "2023-05-26",
+      "next_raw_codes": 2002,
+      "0050_raw": "MISSING",
+      "2330_raw": "MISSING",
+      "0050_independent_benchmark_row_available": true
+    }
+  },
+  "first_break_existing_alternatives": {
+    "003_readonly_historical_panel": {
+      "sha256": "fd13ecfe169ed981d644279511af6ceeaeb6e7c88f2046b505579553f9d903a1",
+      "priced_positive_volume_codes": 792,
+      "0050_observed": false,
+      "2330_observed": false,
+      "admission": "NO_COMPLETE_REPLACEMENT"
+    },
+    "002_T86": {
+      "catalog_path": "DATA/derived/job3_t86_rebuild_20260925/historical_capture_manifest.json",
+      "present": true,
+      "admission": "FOREIGN_FLOW_NOT_OHLCV"
+    },
+    "continuation_requires": "Versioned whole-session stock and benchmark OHLCV with matched universe and causal feature parity."
+  },
+  "unavailable_candidate_keys": [
+    {
+      "signal_date": "2018-02-06",
+      "execution_date": "2018-02-07",
+      "symbol": "00677U",
+      "status": "OUTSIDE_VERIFIED_EXECUTION_AXIS"
+    },
+    {
+      "signal_date": "2018-02-09",
+      "execution_date": "2018-02-12",
+      "symbol": "00677U",
+      "status": "OUTSIDE_VERIFIED_EXECUTION_AXIS"
+    }
+  ],
+  "next_source_window": {
+    "signal_dates": [
+      "2019-01-02",
+      "2019-12-31"
+    ],
+    "days": 242,
+    "candidate_keys": 54,
+    "source_ceiling": "2023-05-24"
+  },
+  "added_signal_keys": [
+    {
+      "signal_date": "2018-03-31",
+      "code": "2348",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-03-31",
+      "code": "3115",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-02",
+      "code": "2348",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-02",
+      "code": "3115",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-02",
+      "code": "6523",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-03",
+      "code": "3115",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-03",
+      "code": "5468",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-03",
+      "code": "6523",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-09",
+      "code": "2013",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-09",
+      "code": "3095",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-09",
+      "code": "6523",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-09",
+      "code": "8097",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-10",
+      "code": "2013",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-10",
+      "code": "3095",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-10",
+      "code": "3379",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-10",
+      "code": "6523",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-11",
+      "code": "2013",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-11",
+      "code": "3095",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-11",
+      "code": "6492",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-11",
+      "code": "6523",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-12",
+      "code": "2013",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-12",
+      "code": "3095",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-12",
+      "code": "6291",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-12",
+      "code": "6492",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-13",
+      "code": "2013",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-13",
+      "code": "3095",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-13",
+      "code": "6291",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-13",
+      "code": "6492",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-16",
+      "code": "3095",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-16",
+      "code": "6236",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-16",
+      "code": "6291",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-17",
+      "code": "2478",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-17",
+      "code": "6291",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-18",
+      "code": "6291",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-18",
+      "code": "8092",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-19",
+      "code": "2478",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-19",
+      "code": "6236",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-19",
+      "code": "8092",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-20",
+      "code": "1615",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-20",
+      "code": "1742",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-20",
+      "code": "2478",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-20",
+      "code": "6236",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-23",
+      "code": "1615",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-23",
+      "code": "1742",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-23",
+      "code": "2364",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-24",
+      "code": "1742",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-24",
+      "code": "2364",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-25",
+      "code": "1742",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-25",
+      "code": "1783",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-25",
+      "code": "2364",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-26",
+      "code": "1615",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-26",
+      "code": "1742",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-26",
+      "code": "1783",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-26",
+      "code": "8932",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-27",
+      "code": "1742",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-30",
+      "code": "1742",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-04-30",
+      "code": "3521",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-05-02",
+      "code": "3521",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-05-07",
+      "code": "4743",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-05-11",
+      "code": "4609",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-05-14",
+      "code": "2349",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-05-14",
+      "code": "4609",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-05-15",
+      "code": "2349",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-05-15",
+      "code": "3016",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-05-15",
+      "code": "4609",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-05-16",
+      "code": "4609",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-05-17",
+      "code": "4609",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-05-21",
+      "code": "6212",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-05-22",
+      "code": "6212",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-05-23",
+      "code": "6212",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-05-23",
+      "code": "6225",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-05-24",
+      "code": "6212",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-05-24",
+      "code": "6225",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-05-25",
+      "code": "3068",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-05-25",
+      "code": "6225",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-05-28",
+      "code": "3068",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-05-28",
+      "code": "6225",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-05-29",
+      "code": "6225",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-05-30",
+      "code": "2342",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-05-30",
+      "code": "5324",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-05-30",
+      "code": "6225",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-05-31",
+      "code": "5324",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-05-31",
+      "code": "6225",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-06-01",
+      "code": "1417",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-06-01",
+      "code": "5324",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-06-01",
+      "code": "6225",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-06-04",
+      "code": "1417",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-06-05",
+      "code": "6155",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-06-06",
+      "code": "6155",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-06-07",
+      "code": "2443",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-06-07",
+      "code": "6127",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-06-08",
+      "code": "2302",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-06-12",
+      "code": "2302",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-06-13",
+      "code": "2413",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-06-13",
+      "code": "5304",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-06-14",
+      "code": "5304",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-06-14",
+      "code": "8097",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-06-15",
+      "code": "5304",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-06-19",
+      "code": "5304",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-06-19",
+      "code": "8097",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-06-20",
+      "code": "5304",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-06-20",
+      "code": "8097",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-06-21",
+      "code": "5304",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-06-21",
+      "code": "6174",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-06-22",
+      "code": "6174",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-06-25",
+      "code": "4513",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-06-25",
+      "code": "6174",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-06-25",
+      "code": "8043",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-06-25",
+      "code": "8111",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-06-26",
+      "code": "8043",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-06-27",
+      "code": "6113",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-06-28",
+      "code": "6113",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-06-28",
+      "code": "6127",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-06-28",
+      "code": "6155",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-06-28",
+      "code": "6432",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-06-29",
+      "code": "3360",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-06-29",
+      "code": "6204",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-06-29",
+      "code": "6432",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-07-02",
+      "code": "6432",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-07-03",
+      "code": "3360",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-07-04",
+      "code": "3360",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-07-04",
+      "code": "6204",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-07-05",
+      "code": "6204",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-07-09",
+      "code": "6542",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-07-10",
+      "code": "6542",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-07-11",
+      "code": "6542",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-07-12",
+      "code": "6542",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-07-13",
+      "code": "6542",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-07-16",
+      "code": "6542",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-07-23",
+      "code": "3511",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-07-24",
+      "code": "3511",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-08-16",
+      "code": "8906",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-08-17",
+      "code": "4953",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-08-17",
+      "code": "8906",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-08-20",
+      "code": "8906",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-08-21",
+      "code": "4953",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-08-21",
+      "code": "8906",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-08-22",
+      "code": "4953",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-08-22",
+      "code": "8906",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-08-28",
+      "code": "2022",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-09-04",
+      "code": "3523",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-09-05",
+      "code": "3523",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-09-05",
+      "code": "5205",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-09-17",
+      "code": "3176",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-09-18",
+      "code": "3176",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-09-19",
+      "code": "3176",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-09-25",
+      "code": "4171",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-09-26",
+      "code": "4171",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-09-27",
+      "code": "4171",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-11-21",
+      "code": "6172",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-11-30",
+      "code": "2702",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-12-03",
+      "code": "2702",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-12-04",
+      "code": "2702",
+      "training_end": "2017-12-31"
+    },
+    {
+      "signal_date": "2018-12-06",
+      "code": "2736",
+      "training_end": "2017-12-31"
+    }
+  ],
+  "ledger_outputs_sha256": {
+    "primary-ledgers.json": "7c0c2a567dc46157141721bcaf5ca686b92922a4c3fffaeafea2a1f0fbccc778",
+    "sensitivity-ledgers.json": "f85503d74960d264eea113b83b0d316f6141490b02bc891c95a6c5c2f6978ac7",
+    "capacity-attribution.json": "87032d324563ac14b6d12f1c58b2eb2784dadfa1151a3cdd0a51b79647793631",
+    "signal-execution.json": "16beae84fadcdbce6cc4c23f2ffa52c20732dfbc925fb7235c812bde913f0901",
+    "cross-year-sources.json": "2a2df8896c3868f59ebb49ee0ab299e217bdffea67acf13c341478283405a1fc",
+    "year-end-and-tail.json": "72e94f9e3e9492ecab6501b812ad088d2a79845d7229f7fb75baf78e3e55576d",
+    "daily-ticket-audit.json": "24ce780e0f00321ad23e9ed9dc56f014d6291756672d50370777569638d4864d",
+    "fy-audit-sample.json": "221d3fdcf787a8a267dc57d9befd213231526477c4ecd86295c992480fcbffb4"
+  }
+}
