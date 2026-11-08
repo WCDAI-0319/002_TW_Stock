@@ -1,0 +1,51 @@
+{
+  "issuer_terms": {
+    "certificate_first_listed": "2017-09-06",
+    "eligible_new_per_thousand": "75.9323",
+    "ex_date": "2017-08-14",
+    "last_transfer": "2017-08-15",
+    "notice_sources": [
+      {
+        "path": "DATA/raw/monster50_pit/TWSE/ex_right/2017/TWSE_2017-2017_ex_right_events.csv",
+        "row": "2017-08-14 4976",
+        "type": "retained TWSE ex-right row"
+      },
+      {
+        "published_at_taipei": "2017-08-07T19:00:00+08:00",
+        "type": "issuer new-share notice reproduced by Cnyes",
+        "url": "https://news.cnyes.com/news/id/3886613"
+      },
+      {
+        "type": "lead underwriter offering terms",
+        "url": "https://fsmarket.fbs.com.tw/ECADMIN_Market/Bonus/NBbonus/images/GoodsImages/ResearchFile/20170823082801374.pdf",
+        "use": "cross-check subscription price and instrument type"
+      },
+      {
+        "published_date": "2017-10-02",
+        "type": "issuer notice reproduced by MoneyDJ",
+        "url": "https://www.moneydj.com/KMDJ/news/newsviewer.aspx?a=db7d72d7-18fc-42fe-8c0e-528bf5cb74ba",
+        "use": "post-event evidence of regular certificate listing; not an election input"
+      }
+    ],
+    "ordinary_payment_from": "2017-08-22",
+    "ordinary_payment_through": "2017-08-28",
+    "ordinary_share_conversion_date": "UNKNOWN",
+    "price": "30",
+    "record_date": "2017-08-20",
+    "regular_holder_exact_broker_credit_clock": "UNKNOWN",
+    "transfer_freeze_from": "2017-08-16"
+  },
+  "policy_id": "4976-REGULAR-WINDOW-INTRINSIC-RESEARCH-V1",
+  "prefix_last_close": "2017-08-11",
+  "prefix_source": "c421e67b7659a4b137f64aeba7ad8d4c4a8805b9",
+  "registered_at_utc": "2026-11-08T22:16:26+00:00",
+  "research": {
+    "boundary": "Stop each mode before its first further material unsupported corporate action, input clock or required valuation. Do not select the endpoint by performance. Keep the existing V5-derived execution identity, 35 bps, T+2, independent accounts and 2026 seal.",
+    "credit_and_sale": "The issuer confirms first exchange trading of the separately credited regular certificate on 2017-09-06. Preserve the asset as a paid claim up to the last supported session before credit. Stop before posting credit or certifying a modeled sale if no retained certificate identifier, exact credit-to-first-order clock and observable certificate market path are established. Do not convert it into ordinary common shares based on a market-wide certificate listing date.",
+    "election_and_funding": "Choose first regular-window trading session whose prior retained common close exceeds NT$30 and whose preopen bank net of all already confirmed trade debits covers the entire whole-share cost. Debit before discretionary order reservations. Exclude trade sale credits that have not settled, all rights, all dividends not yet paid, and the same session's proceeds. Recompute both accounts independently. No partial election or grace-period election. Preserve UNKNOWN and stop before 2017-08-29 if still unpaid; the evidence describes a grace period but no supported model disposition or compensation beyond the chosen window.",
+    "eligible_basis": "Use actual shares at the last cum-right close. Exchange ex-date separates entitlement even when the modeled trade cash posts later. Aggregate at account level before flooring to whole shares. No fraction aggregation with outside holders. Issuer reallocates unaggregated fractions to designated subscribers. No modeled payout to the account for that fractional residue.",
+    "priority": "Prior G sell-ticket priority and execution remain canonical. The issuer debit, when elected, reserves settled cash before discretionary buys. The separate right or certificate can affect economic NAV, never buying power. Holders may trade the old common through the normal replay except on the event day under the incumbent ex-date exclusion.",
+    "valuation": "At each supported close from the ex-date, mark each whole unpaid right at intrinsic max(observed same-day common close minus NT$30, zero). This is an exercise-value proxy with zero time premium; it is not a quote. A missing positive observed common close fails before processing that session. After payment and before credit, mark the paid pending certificate at the same observed common share close as a research proxy for one share of economic exposure; never infer executable certificate price."
+  },
+  "symbol": "4976"
+}

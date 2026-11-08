@@ -56,7 +56,7 @@ def calendars(repo):
     return dates, build_calendar(dates, read(repo / PREP)["settlement_calendar"])
 
 
-def frames(repo, dates):
+def frames(repo, dates, *, first_index=0):
     g = pd.read_csv(repo / G_PATH, usecols=["decision_date", "g_state", "current_cap"], dtype={"decision_date": str})
     require(g.decision_date.is_unique, "source G clock not unique")
     g = g.set_index("decision_date")
@@ -64,6 +64,9 @@ def frames(repo, dates):
     for year in range(2017, 2026):
         for date, frame in load_book(repo, year).groupby("date", sort=True):
             day = date.date().isoformat()
+            if seen < first_index:
+                seen += 1
+                continue
             require(seen < len(dates) and day == dates[seen], f"retained trading calendar differs on {day}")
             if day not in g.index:
                 raise InputGap(f"missing incumbent G record for {day}")
