@@ -1,11 +1,8 @@
-task_id: JOB5-CONTROL-EVIDENCE-RECOVERY-20261108
-input_blob_sha: 29c9a18066112c11254074aa819f467ed8404167
+task_id: JOB5-CAUSAL-BASELINE-VALIDATION-20261108
+input_blob_sha: 0ab5617fe86b1ec9a616bcd6ba5bc79340f5aa2d
 writer_thread_id: 01a1b917-f969-71b0-b767-72d2cc294418
-base_commit: 5259dbc1533e53faf904eebe7bedbb59a1743e17
-status: COMPLETE
-writer_stopped: true
-native_codex_started: true
-stop_evidence: native-writer-turn/01a1bad9-736d-7dc1-aa31-0acd860c3772
-completion_sha: 35ab8e4f3d6929646a77ae3736956cb90a91cdee
-source_ci_run: 42474997903
+base_commit: 8081dfeb51c8c2f479d90f0240cdc8daf08a6209
+status: PUBLISHED
+writer_stopped: false
+native_codex_started: false
 
