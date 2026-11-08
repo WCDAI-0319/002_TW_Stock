@@ -29,9 +29,17 @@ class ProjectDataAuditTests(unittest.TestCase):
 
         historical = {**eligible, "forward_status": "FORWARD_PIT_NOT_CAPABLE",
                       "operational_state": "HISTORICAL_RESEARCH_ELIGIBLE"}
-        validate_dependency_manifest([historical], sources)
+        historical_sources = {**sources, source_id: {
+            **sources[source_id], "forward_status": "FORWARD_PIT_NOT_CAPABLE"
+        }}
+        validate_dependency_manifest([historical], historical_sources)
         with self.assertRaisesRegex(ValueError, "independent historical evidence required"):
-            validate_dependency_manifest([{**historical, "notes": ""}], sources)
+            validate_dependency_manifest([{**historical, "notes": ""}], historical_sources)
+        paid_sources = {**historical_sources, source_id: {
+            **historical_sources[source_id], "access_class": "PAID_ONLY"
+        }}
+        with self.assertRaisesRegex(ValueError, "independent historical evidence required"):
+            validate_dependency_manifest([historical], paid_sources)
 
     def test_source_registry_rejects_a_shifted_column(self):
         from CODE.research.project_data_audit import load_source_registry

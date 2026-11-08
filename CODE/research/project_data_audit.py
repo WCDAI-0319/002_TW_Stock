@@ -80,6 +80,11 @@ def validate_dependency_manifest(rows: list[dict[str, str]], sources: dict[str, 
         source_ids = _split(row["forward_source_ids"])
         if set(source_ids) - set(sources):
             raise ValueError(f"unknown source ID for {row['dependency_id']}")
+        free_source_evidence = all(
+            sources[source_id].get("access_class") == "FREE_PUBLIC"
+            and sources[source_id].get("evidence_path", "").strip()
+            for source_id in source_ids
+        )
         historical_only = row["operational_state"] == "HISTORICAL_RESEARCH_ELIGIBLE"
         if historical_only:
             if (row["historical_status"] not in {"HISTORICAL_VERIFIED", "HISTORICAL_VERIFIED_RECONSTRUCTION"}
@@ -87,7 +92,7 @@ def validate_dependency_manifest(rows: list[dict[str, str]], sources: dict[str, 
                 or row["semantic_continuity_status"] not in {"EXACT", "CONSERVATIVE_EQUIVALENT"}
                 or not row["notes"].strip()
                 or (not source_ids and not upstream)
-                or any(not sources[source_id].get("evidence_path", "").strip() for source_id in source_ids)
+                or not free_source_evidence
                 or any(known[key]["operational_state"] not in {
                     "CURRENT_RESEARCH_ELIGIBLE", "HISTORICAL_RESEARCH_ELIGIBLE"
                 } for key in upstream)):
@@ -105,11 +110,9 @@ def validate_dependency_manifest(rows: list[dict[str, str]], sources: dict[str, 
             raise ValueError(f"inconsistent operational state for {row['dependency_id']}: expected {expected}")
 
         if row["forward_status"] == "FORWARD_PIT_CERTIFIABLE":
-            if (not source_ids and not upstream) or any(
-                sources[source_id].get("forward_status") != "FORWARD_PIT_CERTIFIABLE"
-                or not sources[source_id].get("evidence_path", "").strip()
-                for source_id in source_ids
-            ):
+            if ((not source_ids and not upstream) or not free_source_evidence
+                or any(sources[source_id].get("forward_status") != "FORWARD_PIT_CERTIFIABLE"
+                       for source_id in source_ids)):
                 raise ValueError(f"missing certified forward source evidence for {row['dependency_id']}")
             if any(known[key]["operational_state"] != "CURRENT_RESEARCH_ELIGIBLE"
                    for key in upstream):
