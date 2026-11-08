@@ -7,3 +7,14 @@ writer_stopped: false
 native_codex_started: true
 accepted_at: 2026-11-08T05:11:22+00:00
 
+## Execution
+
+The main Writer retained GPT-6.1 Sol / High. After durable RUNNING, the Planner
+sent one L1 read-only unit to the native host because its runtime differs from
+the parent. The unit read only `CENTRAL/AI_RUNTIME_LEVELS.json`. The Writer
+matched the returned L1 profile, model and effort to the canonical file and
+adopted the result. The source and its exact CI follow this check.
+
+Consumed completion event SHA-256
+`8422054071ca0b18efd8ca1b570cc13cb4519bb00d43d25c78c34c431b4496b9`.
+See [REPORT.md](REPORT.md) for source, runtime and host evidence.
