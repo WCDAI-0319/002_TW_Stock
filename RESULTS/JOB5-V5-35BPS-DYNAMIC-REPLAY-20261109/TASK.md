@@ -7,3 +7,15 @@ writer_stopped: false
 native_codex_started: true
 accepted_at: 2026-11-08T21:01:03+00:00
 
+
+
+## 執行紀錄
+
+| 工作包 | 驗收 |
+| --- | --- |
+| 身分及原路徑 | 原 Writer／L3。以固定留存來源核對 10 bps 至 2017-03-31，共 57 日及 172 筆有序成交。 |
+| 35 bps 動態重播 | 原 Writer／L3。原引擎連續重算 2,194 日，重建成交、部位差異及同日曆 0050 對照。 |
+| T+2 分層對帳 | 原 Writer／L3。從舊成交核回逐日到期帳，分列盤前淨額及已交割現金下限。第一筆盤前輸入缺口留存，正式配對斷點沿用前證據。 |
+
+- [研究報告](REPORT.md)
+- [機讀摘要及完整輸出雜湊](EVIDENCE/dynamic-replay-summary.json)

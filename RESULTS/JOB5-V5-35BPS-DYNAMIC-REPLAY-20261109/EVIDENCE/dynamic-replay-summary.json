@@ -1,0 +1,497 @@
+{
+  "10_bps_archived": {
+    "actions": 22229,
+    "annual": {
+      "2017": 0.43444926483919843,
+      "2018": 0.25189353532330516,
+      "2019": 0.2129724217496003,
+      "2020": 2.7478383251945275,
+      "2021": 1.111557308710314,
+      "2022": -0.048471146998229186,
+      "2023": 0.6485188529147876,
+      "2024": 0.567308474880474,
+      "2025": 0.7298245550392697
+    },
+    "annual_difference": {
+      "2017": 0.2547546410244157,
+      "2018": 0.3014041507786426,
+      "2019": -0.12218417523274461,
+      "2020": 2.4369942770534156,
+      "2021": 0.891848301715872,
+      "2022": 0.16494478807391078,
+      "2023": 0.3745409616656379,
+      "2024": 0.0805937581056626,
+      "2025": 0.361290350977044
+    },
+    "benchmark": {
+      "annual": {
+        "2017": 0.17969462381478274,
+        "2018": -0.049510615455337414,
+        "2019": 0.3351565969823449,
+        "2020": 0.3108440481411119,
+        "2021": 0.21970900699444207,
+        "2022": -0.21341593507213996,
+        "2023": 0.27397789124914973,
+        "2024": 0.4867147167748114,
+        "2025": 0.3685342040622257
+      },
+      "basis": "Canonical gross reinvested 0050 total-return index on identical sessions; five verified suspension carries on the full calendar.",
+      "cagr": 0.19259799273100175,
+      "mdd": -0.33929220759353507,
+      "terminal_multiple": 4.880301649707567
+    },
+    "cagr": 0.6115358151573478,
+    "capital_utilization": 0.7339541229389729,
+    "fees": 7445085.55182233,
+    "max_daily_actions": 29,
+    "max_holdings": 15,
+    "mdd": -0.31517852350681375,
+    "mean_holdings": 12.182771194165907,
+    "sessions": 2194,
+    "terminal_multiple": 73.30939853787943,
+    "terminal_wealth": 73309398.53787944,
+    "two_sided_turnover_notional": 7445085551.8223295
+  },
+  "10_bps_parity": {
+    "days": 57,
+    "max_nav_abs_difference": 1.1641532182693481e-10,
+    "ordered_action_rows": 172,
+    "through": "2017-03-31"
+  },
+  "35_bps_failure": null,
+  "35_bps_legacy_dynamic": {
+    "actions": 22180,
+    "annual": {
+      "2017": 0.2895758856219728,
+      "2018": 0.11697965445072356,
+      "2019": 0.0725413032136153,
+      "2020": 2.253958712505362,
+      "2021": 0.8591767147286864,
+      "2022": -0.12925845288966986,
+      "2023": 0.4696823627592377,
+      "2024": 0.3676436498060853,
+      "2025": 0.504580727273555
+    },
+    "annual_difference": {
+      "2017": 0.10988126180719004,
+      "2018": 0.16649026990606097,
+      "2019": -0.2626152937687296,
+      "2020": 1.9431146643642503,
+      "2021": 0.6394677077342443,
+      "2022": 0.0841574821824701,
+      "2023": 0.19570447151008796,
+      "2024": -0.11907106696872605,
+      "2025": 0.13604652321132926
+    },
+    "benchmark": {
+      "annual": {
+        "2017": 0.17969462381478274,
+        "2018": -0.049510615455337414,
+        "2019": 0.3351565969823449,
+        "2020": 0.3108440481411119,
+        "2021": 0.21970900699444207,
+        "2022": -0.21341593507213996,
+        "2023": 0.27397789124914973,
+        "2024": 0.4867147167748114,
+        "2025": 0.3685342040622257
+      },
+      "basis": "Canonical gross reinvested 0050 total-return index on identical sessions; five verified suspension carries on the full calendar.",
+      "cagr": 0.19259799273100175,
+      "mdd": -0.33929220759353507,
+      "terminal_multiple": 4.880301649707567
+    },
+    "cagr": 0.427483582338537,
+    "capital_utilization": 0.7339513580729687,
+    "fees": 11509028.143937683,
+    "max_daily_actions": 29,
+    "max_holdings": 15,
+    "mdd": -0.38486322411263385,
+    "mean_holdings": 12.182771194165907,
+    "sessions": 2194,
+    "terminal_multiple": 24.611614199091743,
+    "terminal_wealth": 24611614.199091744,
+    "two_sided_turnover_notional": 3288293755.4107666
+  },
+  "archived_reference_hashes": {
+    "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/actions.csv.gz": "f32ee0340c048fcc635af3d5f3f55ca780b2dacf2436deac37dcad680149204a",
+    "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/daily.csv.gz": "df72279e15fa5ecaf04ca735cfbb74c8ff4e110d7ad8658fdc0a8726ae1cb2dd"
+  },
+  "cell": {
+    "activation": "m70_i",
+    "anchor": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1",
+    "band": 25.0,
+    "channel": "none",
+    "concentration": "adaptive_gap",
+    "g_band_policy": "ROUTINE_BAND_ONLY_IF_FILTERED_TARGET_IS_G_FEASIBLE_V3",
+    "hurdle": 0.2,
+    "i2": true,
+    "identity": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2::G_FEASIBLE_V3",
+    "main": "hybrid",
+    "native_exit_clock": "NATIVE_EXIT_SOURCE_CLOSE_RELEASE_V2",
+    "original_failed_definition": "BOOK_I21_R0_ADAPTIVE_GAP_NONE_V1::HYBRID_M70_I_B25_V2",
+    "repeat": false,
+    "stage": "MAIN_ACTIVATION_HYSTERESIS_BAND"
+  },
+  "formal_2018_start": "BLOCKED_ORIGINAL_MAIN_AND_SELECT075_AT_2017-12-29",
+  "formal_paired_path_break": "2023-05-25_UNKNOWN",
+  "output_sha256": {
+    "action-path-difference.json": "cf686e13db31bd8e49a2be2af28b3199cc602392b491f4721b4223421e720fc7",
+    "legacy-replay.json": "e598e2c991203c6f4ebe7bf8386467bbb0bb5d733eb0e12365148647895c707e",
+    "t2-settlement-shadow.json": "9ccf0683e2bcebc71649f692999699974c39c7597b26cadec1d692974ae1771b"
+  },
+  "path_difference": {
+    "changed_groups": 22277,
+    "changed_holdings_or_exposure_days": 909,
+    "counts": {
+      "BUY_HIGHER_35_BPS": 17,
+      "BUY_LOWER_35_BPS": 10095,
+      "BUY_ONLY_10_BPS": 57,
+      "BUY_ONLY_35_BPS": 28,
+      "SELL_HIGHER_35_BPS": 145,
+      "SELL_LOWER_35_BPS": 11855,
+      "SELL_ONLY_10_BPS": 50,
+      "SELL_ONLY_35_BPS": 30
+    },
+    "first_changed_fills": [
+      {
+        "10_bps": {
+          "fees": 66.78739295222218,
+          "notional": 66787.39295222217,
+          "quantity": 1839.873084083256
+        },
+        "35_bps": {
+          "fees": 233.17352387454946,
+          "notional": 66621.00682129984,
+          "quantity": 1835.2894441129436
+        },
+        "change": "LOWER_35_BPS",
+        "date": "2017-03-14",
+        "side": "BUY",
+        "symbol": "3362"
+      },
+      {
+        "10_bps": {
+          "fees": 67.35129472439091,
+          "notional": 67351.29472439091,
+          "quantity": 1622.9227644431546
+        },
+        "35_bps": {
+          "fees": 235.14226314589297,
+          "notional": 67183.50375596942,
+          "quantity": 1618.8796085775764
+        },
+        "change": "LOWER_35_BPS",
+        "date": "2017-03-14",
+        "side": "BUY",
+        "symbol": "3630"
+      },
+      {
+        "10_bps": {
+          "fees": 66.53703579212545,
+          "notional": 66537.03579212545,
+          "quantity": 1333.4075309043176
+        },
+        "35_bps": {
+          "fees": 232.29945679891532,
+          "notional": 66371.27337111866,
+          "quantity": 1330.0856386997727
+        },
+        "change": "LOWER_35_BPS",
+        "date": "2017-03-14",
+        "side": "BUY",
+        "symbol": "3675"
+      },
+      {
+        "10_bps": {
+          "fees": 67.16323555530494,
+          "notional": 67163.23555530494,
+          "quantity": 3011.804284991253
+        },
+        "35_bps": {
+          "fees": 234.48569583259678,
+          "notional": 66995.91309502764,
+          "quantity": 3004.3010356514637
+        },
+        "change": "LOWER_35_BPS",
+        "date": "2017-03-14",
+        "side": "BUY",
+        "symbol": "4716"
+      },
+      {
+        "10_bps": {
+          "fees": 65.78694894535785,
+          "notional": 65786.94894535784,
+          "quantity": 3356.476987008053
+        },
+        "35_bps": {
+          "fees": 229.6806932038477,
+          "notional": 65623.05520109934,
+          "quantity": 3348.1150612805786
+        },
+        "change": "LOWER_35_BPS",
+        "date": "2017-03-14",
+        "side": "BUY",
+        "symbol": "4907"
+      },
+      {
+        "10_bps": {
+          "fees": 67.10056957787695,
+          "notional": 67100.56957787696,
+          "quantity": 4503.393931401138
+        },
+        "35_bps": {
+          "fees": 234.26691132644936,
+          "notional": 66933.40323612839,
+          "quantity": 4492.17471383412
+        },
+        "change": "LOWER_35_BPS",
+        "date": "2017-03-14",
+        "side": "BUY",
+        "symbol": "4939"
+      },
+      {
+        "10_bps": {
+          "fees": 66.036813544769,
+          "notional": 66036.813544769,
+          "quantity": 1914.1105375295365
+        },
+        "35_bps": {
+          "fees": 230.55304061195636,
+          "notional": 65872.29731770181,
+          "quantity": 1909.3419512377338
+        },
+        "change": "LOWER_35_BPS",
+        "date": "2017-03-14",
+        "side": "BUY",
+        "symbol": "4976"
+      },
+      {
+        "10_bps": {
+          "fees": 67.47671849688194,
+          "notional": 67476.71849688195,
+          "quantity": 2754.1517753829366
+        },
+        "35_bps": {
+          "fees": 235.58015271930827,
+          "notional": 67308.6150626595,
+          "quantity": 2747.290410720796
+        },
+        "change": "LOWER_35_BPS",
+        "date": "2017-03-14",
+        "side": "BUY",
+        "symbol": "5014"
+      },
+      {
+        "10_bps": {
+          "fees": 65.72450851656711,
+          "notional": 65724.5085165671,
+          "quantity": 1651.3695607177665
+        },
+        "35_bps": {
+          "fees": 229.46269615126346,
+          "notional": 65560.77032893241,
+          "quantity": 1647.2555359028245
+        },
+        "change": "LOWER_35_BPS",
+        "date": "2017-03-14",
+        "side": "BUY",
+        "symbol": "6205"
+      },
+      {
+        "10_bps": {
+          "fees": 67.22591174137342,
+          "notional": 67225.91174137342,
+          "quantity": 480.185083866953
+        },
+        "35_bps": {
+          "fees": 234.70451597997183,
+          "notional": 67058.43313713481,
+          "quantity": 478.9888081223915
+        },
+        "change": "LOWER_35_BPS",
+        "date": "2017-03-14",
+        "side": "BUY",
+        "symbol": "6426"
+      }
+    ],
+    "first_changed_holdings_or_exposure": "2017-03-15"
+  },
+  "positions_from_fills": {
+    "days_with_changed_positions": 2023,
+    "first": {
+      "date": "2017-03-14",
+      "positions": [
+        {
+          "quantity_10": 1839.873084083256,
+          "quantity_35": 1835.2894441129436,
+          "symbol": "3362"
+        },
+        {
+          "quantity_10": 1622.9227644431546,
+          "quantity_35": 1618.8796085775764,
+          "symbol": "3630"
+        },
+        {
+          "quantity_10": 1333.4075309043176,
+          "quantity_35": 1330.0856386997727,
+          "symbol": "3675"
+        },
+        {
+          "quantity_10": 3011.804284991253,
+          "quantity_35": 3004.3010356514637,
+          "symbol": "4716"
+        },
+        {
+          "quantity_10": 3356.476987008053,
+          "quantity_35": 3348.1150612805786,
+          "symbol": "4907"
+        },
+        {
+          "quantity_10": 4503.393931401138,
+          "quantity_35": 4492.17471383412,
+          "symbol": "4939"
+        },
+        {
+          "quantity_10": 1914.1105375295365,
+          "quantity_35": 1909.3419512377338,
+          "symbol": "4976"
+        },
+        {
+          "quantity_10": 2754.1517753829366,
+          "quantity_35": 2747.290410720796,
+          "symbol": "5014"
+        },
+        {
+          "quantity_10": 1651.3695607177665,
+          "quantity_35": 1647.2555359028245,
+          "symbol": "6205"
+        },
+        {
+          "quantity_10": 480.185083866953,
+          "quantity_35": 478.9888081223915,
+          "symbol": "6426"
+        },
+        {
+          "quantity_10": 1160.7334652874076,
+          "quantity_35": 1157.84175261853,
+          "symbol": "6435"
+        },
+        {
+          "quantity_10": 170.59429965391018,
+          "quantity_35": 170.16930139866875,
+          "symbol": "6548"
+        },
+        {
+          "quantity_10": 2217.724114702116,
+          "quantity_35": 2212.199141820446,
+          "symbol": "8027"
+        },
+        {
+          "quantity_10": 5802.15550485322,
+          "quantity_35": 5787.700707880492,
+          "symbol": "8034"
+        },
+        {
+          "quantity_10": 5625.472799703986,
+          "quantity_35": 5611.458168912495,
+          "symbol": "8176"
+        }
+      ]
+    }
+  },
+  "prior_funding_and_gap_audit": "d4ff669cf4b1d74a0b410e7b16db368c58f1f12d",
+  "qualification": "RETAINED_JOB4_PIT_PROXY_RESEARCH_ONLY",
+  "shared_window": {
+    "first": "2017-01-03",
+    "last": "2025-12-31",
+    "sessions": 2194
+  },
+  "source_sha256": {
+    "CODE/research/job4_rotation_execution.py": "54e73a586fbbecd4d91d1088d67718cf928c2680cb5e3aaca2cd993c6313f11a",
+    "CODE/research/job4_rotation_extended_study.py": "967ccf333debf43352217ee5f074ec720e64457fc9c23703b5392a59004efcb7",
+    "CODE/research/job4_rotation_feasible_band.py": "907af870605f2bec9da9ecedb4a5a7beb3094263bae1672f14f66e7d3b7e23cf",
+    "CODE/research/job4_rotation_feasible_band_study.py": "a12b941164b4f1239624e7e2ed6578ed1b07f07bb13eefa55641fb8a9b0dd8c9",
+    "CODE/research/job4_rotation_replay.py": "77f75e990538b71e1addd76d6bdba6de6038ee728ec93d3f71c5b57b8f98e78e",
+    "DATA/derived/job4_capital_rotation_20261002/book_2017.csv.gz": "4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118",
+    "DATA/derived/job4_capital_rotation_20261002/book_2018.csv.gz": "f1ca2ff372b1966d48604b913ef7474c50957bd9df890c4acce7349c625e8d5d",
+    "DATA/derived/job4_capital_rotation_20261002/book_2019.csv.gz": "4b7f370b7e7e4846fdb37bfc15829c7064121612d5b65b23db9394d6d6e9813b",
+    "DATA/derived/job4_capital_rotation_20261002/book_2020.csv.gz": "7b26e1b619fa7747406172b7cf0316b9e83821c924411357bd2f83ff2170871d",
+    "DATA/derived/job4_capital_rotation_20261002/book_2021.csv.gz": "fd79ca08e86b51c3e32f3cf0f4a7dd9105e33582fdb5a10c711c97ba8e9d6197",
+    "DATA/derived/job4_capital_rotation_20261002/book_2022.csv.gz": "e5e326ff30e1ac7cda1251abc8092e1e686de3d6c126582a8304c23b4439cc5a",
+    "DATA/derived/job4_capital_rotation_20261002/book_2023.csv.gz": "391499048a31c6dc21d06983de0b1e707e0471fe2cfec568e3ee5c4dcb7d7b80",
+    "DATA/derived/job4_capital_rotation_20261002/book_2024.csv.gz": "293ec0149c212c7a8b1bce3fb6f950f0eaa931bb72971a63dc18cf17e157a625",
+    "DATA/derived/job4_capital_rotation_20261002/book_2025.csv.gz": "46ec88681ce00e891ee371cd4c89eb3ce15ce2b87af86193a28a3b866aa19e89",
+    "DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz": "cb1129fdb8566503e7151f70712fa30c83714f41ddbf76986154ccb21ff36574",
+    "DATA/derived/job4_corrective_gcond_jev_20260927/g_closure/FALSE_BRAKE_YELLOW75/daily_g_ledger.csv": "b213db4f31236204e252a3cab1f45b525f587df0d7ad122dea23178422fc3c10",
+    "DATA/derived/job4_im_addreduce_lifecycle_20260926/c_dynamic_trend20/candidate_trades.csv.gz": "622ff10f690621eb81df6307f1ee328d0273169547ce052bfcb92e28b35af2cd",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w12-source-dependency-bindings.json": "957fdce0929c99b8ee7537cf5e950ebba7154e4ab6f80807cef16478a2e5a969",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json": "d0267c1eb9fed57cf64e28c86f15afd144dae6f233706633f46dd3e650545474",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-definition.json": "3711039314c2c01349504dcae9315e29566b61458e0a06084bff9620ee387cb0",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-comparison.json": "a7e2a7ec5f12f2ba4b4edf41d496f7376b7f6c16fbe4b76c34b2ff2bdd1f5787",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-main-routing-definition.json": "22c5c0424e0d9908edba638375ebc5f3f125b3a6ffe6cc2369e87558f40bef43"
+  },
+  "t2": {
+    "basis": "Settled accounting of legacy fills only; actual buy cash is a lower bound for preopen reservation.",
+    "confirmed_net_scope": "Credits are modeled from prior matched fills only. A broker confirmation time is not established.",
+    "cutoff": {
+      "bank_at_close": "1.09428E-9",
+      "confirmed_net": "1.09428E-9",
+      "date": "2025-12-31",
+      "due": "2026-01-05",
+      "economic_cash": "1.09428E-9",
+      "legacy_filled_buy_cash": "0",
+      "legacy_filled_sell_cash": "0",
+      "payable": "0",
+      "preopen_bank": "1.09428E-9",
+      "receivable": "0",
+      "settled_cash": "1.09428E-9"
+    },
+    "first_affected_input": "Legacy V5 uses execution-day open to determine tradability, mark holdings and size fractional fills. Retained carrier has no independently frozen preopen limit, eligibility, integer quantity or complete rejected/unfilled order tape.",
+    "first_affected_order": {
+      "code": "3362",
+      "decision_date": "2017-03-13",
+      "delta_quantity": 1835.2894441129436,
+      "execution_date": "2017-03-14",
+      "fees": 233.17352387454946,
+      "notional": 66621.00682129984,
+      "price": 36.3,
+      "reason": "NEW_ENTRY"
+    },
+    "first_required_change": "Provide preopen executable inputs before computing positions under either funding policy.",
+    "lower_bound_failures": {
+      "confirmed_net": {
+        "first": {
+          "confirmed_net": "2.92E-12",
+          "date": "2017-03-15",
+          "due": "2017-03-17",
+          "legacy_filled_buy_cash": "18389.337526986426158",
+          "legacy_filled_sell_cash": "18841.108700591989312",
+          "minimum_shortfall": "18389.337526986423238",
+          "preopen_bank": "1000000",
+          "settled_cash": "2.92E-12"
+        },
+        "sessions": 659
+      },
+      "settled_cash": {
+        "first": {
+          "confirmed_net": "2.92E-12",
+          "date": "2017-03-15",
+          "due": "2017-03-17",
+          "legacy_filled_buy_cash": "18389.337526986426158",
+          "legacy_filled_sell_cash": "18841.108700591989312",
+          "minimum_shortfall": "18389.337526986423238",
+          "preopen_bank": "1000000",
+          "settled_cash": "2.92E-12"
+        },
+        "sessions": 1157
+      }
+    },
+    "outstanding_by_due": {},
+    "status": "T2_ORDER_REPLAY_UNVERIFIED"
+  },
+  "trade_rows": {
+    "10_bps_archived": 22305,
+    "35_bps_legacy_dynamic": 22256
+  },
+  "uses_2026_outcomes": false
+}
