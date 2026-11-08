@@ -32,3 +32,5 @@ activity_reason: Original Writer final source recovery check and bounded evidenc
 | 獨立證據 | 原 Writer，0050 既有結果、003 唯讀、證交所歷史金額 | 0050 沿用。003 遠端版本相同，未有匹配帳。外資成交額三日雙來源相符，歷史首個有效版本仍缺。[外資樣本](EVIDENCE/foreign-flow-turnover-samples.json) |
 | 治理 | 固定 INPUT、原驗收流程 | 兩次實作 CI 均因同一既有 `execution_scope` 缺欄失敗。本次僅提交來源核對與研究紀錄，成果仍依正式流程驗證。 |
 
+原 Writer 於 `e06f7995` 接續三項封存複核。找回 Job3 原排序檔並按原母體重現 496,969 列。Job79R 最早保存候選的基礎 Exit 兩列重現。已查位置仍無 2017-12-29 的 MAIN 發出、抑制或明示零訊號紀錄。依固定 INPUT 的來源缺口交付條款，研究停在是否另立身分的決策點。正式成果提交、CI 與停寫位置由同一 TASK 終態記錄。[封存複核證據](EVIDENCE/original-source-archive-recovery.json)
+

@@ -1,0 +1,149 @@
+{
+  "decision": "BOUNDED_DELIVERY_ORIGINAL_EMPTY_ACCOUNT_NOT_ADMITTED",
+  "date_needed": "2017-12-29",
+  "account_first_execution": "2018-01-02",
+  "uses_2026_outcomes": false,
+  "sources_checked": {
+    "checkout": "e06f79958b563f433ac2295e0e22e653de312e50",
+    "execution_runtime": "tools/.runtime/codex/JOB4-CAPITAL-ROTATION-REOPEN-20261002",
+    "quarantine_inventory": "TEMP/TW_Stock_JOB3_RESCUE_QUARANTINE_20260925/MANIFEST.csv",
+    "moved_archive": "TEMP/TW_Stock_EVIDENCE_ARCHIVE_20260927",
+    "archive_member_inventory": [
+      {
+        "archive": "GOV-003-FULL-CUTOVER-20261107-working-snapshot.zip",
+        "members": 62,
+        "explicit_target_name_matches": []
+      },
+      {
+        "archive": "JOB5-GIM-ARCHITECTURE-RESEARCH-20261107-unfinished-a5587ef8.zip",
+        "members": 42,
+        "explicit_target_name_matches": []
+      },
+      {
+        "archive": "00_Recovery_Anchor_CORE.zip",
+        "members": 146,
+        "explicit_target_name_matches": []
+      },
+      {
+        "archive": "01_Raw_Market_2017_2021.zip",
+        "members": 5,
+        "explicit_target_name_matches": []
+      },
+      {
+        "archive": "02_Raw_Market_2022_2025.zip",
+        "members": 4,
+        "explicit_target_name_matches": []
+      },
+      {
+        "archive": "03_Fundamentals_Database.zip",
+        "members": 1,
+        "explicit_target_name_matches": []
+      },
+      {
+        "archive": "04_Legacy_Archive_Part_01.zip",
+        "members": 16,
+        "explicit_target_name_matches": []
+      },
+      {
+        "archive": "05_Legacy_Archive_Part_02.zip",
+        "members": 101,
+        "explicit_target_name_matches": []
+      },
+      {
+        "archive": "06_Legacy_Archive_Part_03.zip",
+        "members": 4,
+        "explicit_target_name_matches": []
+      }
+    ],
+    "backup_stash_path_inventory": "stash@{0} includes Job 5 sources.py, no target input file"
+  },
+  "main_emission": {
+    "status": "NO_EMITTED_SUPPRESSED_OR_EXPLICIT_ZERO_RECORD_LOCATED",
+    "job79r_first_saved_signal": "2018-01-09",
+    "job79r_saved_rows": 2199326,
+    "job79r_cutoff_rows": 0,
+    "candidate_coverage": [
+      {
+        "source": "DATA/derived/monster50_job1/job76r_d20_inspired_refinement_20260915/candidate_streams.csv.zip",
+        "first_date": "2018-04-17",
+        "cutoff_date_rows": 0,
+        "sha256": "fde597282146fd7afcb86821bd8d241c0e77393f433c8e83ab55d8cbf5183453"
+      },
+      {
+        "source": "DATA/derived/rapid20_job1/job77r_select_entry_20260915/selector_candidate_streams.csv.gz",
+        "first_date": "2018-01-09",
+        "cutoff_date_rows": 0,
+        "sha256": "6fc3354f93307aa8d04ece538f06460b7bde8b309531da97c477aba6f50c0e35"
+      }
+    ],
+    "older_monster50_proxy": {
+      "source": "DATA/derived/monster50_job1/research_proxy_replay_20260910/trigger_signal_ledger_2017_2025.csv",
+      "sha256": "4245da29237331cc4ab1ba959c050628812143c55ac44d921905097e5af0ea42",
+      "cutoff_date_rows": 0,
+      "first_date": "2018-04-17",
+      "identity": "older proxy trigger ledger, not V5 MAIN source"
+    }
+  },
+  "ret20": {
+    "status": "EXACT_ARCHIVE_INPUT_FOUND_RANK_REPRODUCED_HISTORICAL_VINTAGE_UNKNOWN",
+    "relative_archive_path": "JOB3_RESCUE/DATA/derived/job3_rescue_20260924/r2_ret20_conviction_score.csv.gz",
+    "feature_ledger_sha256": "1cc7817e86fa25b023ffa8e29318c08ea86cba48dff8b574a1ae2bad2d4311dd",
+    "builder_input_manifest_sha256": "61705b6c1cf80e8aaf46a182334ac228b13a7c04135a2096626b9850139c2563",
+    "archive_index_sha256": "462db89839f199d8d25796b1e191c65b7bba1b74fdb676651a0be5620c279c47",
+    "priority_output_sha256": "05d10b1e3b342ff0b440e3f89a10acd37007a3a6155d0b4c8bd578af267fd6bd",
+    "matches": 496969,
+    "output_identity_matches": 496969,
+    "first_date": "2018-01-09",
+    "last_date": "2025-12-02",
+    "date_count": 1669,
+    "cutoff_date_rows": 0,
+    "ranking_basis": "same-date average percentile over retained ledger rows including separate tier/policy identities",
+    "feature_date_equals_signal_date_rows": 496969,
+    "historical_first_available_at": null,
+    "first_retained_candidate_raw_ret20": 1.3746031746031746,
+    "first_retained_candidate_rank": 0.75
+  },
+  "base_exit": {
+    "status": "FIRST_RETAINED_CANDIDATE_BASE_EXIT_REPRODUCED_FIRST_REQUIRED_DAY_UNKNOWN",
+    "job79r_source_manifest_sha256": "64ce8f02f3b31b7f26a8e71e135c33a88890b84d334c11c2b0d1900df0371722",
+    "job79r_ledger_sha256": "1a4ad4dc4b4fdd026684b3df8d6a992bee9a15040ea66b306679421a46e8459b",
+    "market_archive_sha256": "1711dff8eed15fcc9493343d7cd0792ac856a3065d235746943bb57f020079ca",
+    "policy": "D46-MAX-T40-20BD",
+    "replayed_signal": "2018-01-09",
+    "code": "9958",
+    "entries_matched": 2,
+    "stored_base_exit": "2018-02-05",
+    "stored_base_exit_reason": "target_40pct",
+    "stored_dynamic_exit_dates": [
+      "2018-03-12"
+    ],
+    "first_required_decision_candidate_policies": null
+  },
+  "code": {
+    "CODE/job1/run_job79r_profit_hold_exit.py": {
+      "sha256": "47c1440f77ddecb0454b2f4061527857b9082f4dcc068b54553859c4ab933a71",
+      "git_blob": "acc21ee3770a6cc3aa25a8f3e8b1de7e0201d8b2",
+      "last_change_commit": "6f3971789d920da8c34f0e7aa4e87fa99ed41d72"
+    },
+    "CODE/rapid20/d46_proxy_replay.py": {
+      "sha256": "92bc23a6c2a24ab04f46f987f199f41089aba0cfeff74338ad31b3f9d6d913f6",
+      "git_blob": "a651550f5666df41470b7d0e9534bb17e85e2850",
+      "last_change_commit": "a3ace3e74669f3f950ac01c55be746f4639f22aa"
+    },
+    "CODE/research/build_job3_rescue_conviction_v2.py": {
+      "sha256": "c9cf0c02cceff4f0a9005373fb1697d2812c6e751d453429ade2f4125fc464dd",
+      "git_blob": "ab924b0cfeaa51f221408391f49729945b78f7ea",
+      "last_change_commit": "b5c4ae58aa651c7efe781a187ff5c563b39d7577"
+    },
+    "CODE/research/build_job3_rescue_ret20_priority.py": {
+      "sha256": "73f8782985b9f5370afaead06274ec80deb97e13a162e14dd9a8319778a4eab8",
+      "git_blob": "73d8cdb349f6e3643f0b5650cc9dfce1d55defc4",
+      "last_change_commit": "b5c4ae58aa651c7efe781a187ff5c563b39d7577"
+    },
+    "CODE/monster50/feature_snapshot.py": {
+      "sha256": "b0c0cec52dcd65b9a2255000b3f172ecd750d995f082c737a8e393447efaaa56",
+      "git_blob": "ce3b36d5f8f58d071ba8562846a91cbedf83f569",
+      "last_change_commit": "5d98fa88416fa039f42a8bbc0353113f508f3ecc"
+    }
+  }
+}
