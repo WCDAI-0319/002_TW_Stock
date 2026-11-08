@@ -4230,6 +4230,72 @@
           "unit_id": "TERMINAL_REVIEW",
           "unit_scope_sha256": "2afd48723baf50639f74a879f1e0d409592d26c5ef936d51219ee7dbcfbefe68"
         }
+      },
+      "TERMINAL": {
+        "state": "DONE",
+        "outputs": {
+          "result": {
+            "status": "PASS",
+            "package": "LEGACY_STAGE_TERMINAL_READY",
+            "old_exact_source_ci_ack_retirement": "PUBLISH_GATE",
+            "overall_activation": "PENDING_PRODUCTION_SMOKE"
+          }
+        },
+        "output_fingerprint": "6a285895e50f9c53256fdb38598e86a199d6ddf0dfe82ebcb64c1cb08c11a5d1",
+        "consumed_inputs": {
+          "TERMINAL_REVIEW": "4be8ebcbb8dd8962e1b6966093c2e6c369e88b8a9cd767e9db72dbdc19a705bc"
+        },
+        "runtime_profile": "SOL_XHIGH",
+        "mutations": [
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json",
+          "CENTRAL/ARCHITECTURE_REVIEW_STATE.json",
+          "CENTRAL/CURRENT_STATUS.md",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json",
+          "RESULTS/GOV-003-FULL-CUTOVER-NATIVE-20261108.json"
+        ],
+        "skill": null,
+        "plan_version": 3,
+        "material_effects": {
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json": "a683acdb4c1309f75dd027072628f93a915f4e5c93539ab56c017e2ce3c89e7c",
+          "CENTRAL/ARCHITECTURE_REVIEW_STATE.json": "9b8719f803b726579dd06d5122c920e66e3bbba35259a117a4d388b5c5b583d8",
+          "CENTRAL/CURRENT_STATUS.md": "34d13dbca926efbc34eb8e834c4abd7645b76e7521c713c4cbc146c80d6c5c47",
+          "CENTRAL/MAINLINE_AUTHORIZATION.json": "7d4ca5bae6872457d1255bc06e24a8484f827d90cbe6ae0709edc3d39ad9403d",
+          "RESULTS/GOV-003-FULL-CUTOVER-NATIVE-20261108.json": "d402fa077db2436adbfa5aefcdfc51694a22eeccaf9359174b445462c92666e2"
+        },
+        "material_text_identities": {
+          "CENTRAL/ACTIVE_JOB_CONTRACT.json": {
+            "hash_mode": "TASK_POINTER_V1",
+            "task_id": "GOV-003-FULL-CUTOVER-NATIVE-20261108",
+            "sha256": "6a3e7ec710d08acea035f75402d52647a3ece1d3ff715595366172f6334d3f29"
+          },
+          "CENTRAL/ARCHITECTURE_REVIEW_STATE.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "2b78e564e89a51e2739bfb8cb82060aa6bb996e86215d234e8d8bfb1c66a8491"
+          },
+          "CENTRAL/CURRENT_STATUS.md": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "34d13dbca926efbc34eb8e834c4abd7645b76e7521c713c4cbc146c80d6c5c47"
+          },
+          "CENTRAL/MAINLINE_AUTHORIZATION.json": {
+            "hash_mode": "UTF8_LF",
+            "sha256": "7d4ca5bae6872457d1255bc06e24a8484f827d90cbe6ae0709edc3d39ad9403d"
+          },
+          "RESULTS/GOV-003-FULL-CUTOVER-NATIVE-20261108.json": {
+            "hash_mode": "TASK_MANIFEST_V1",
+            "task_id": "GOV-003-FULL-CUTOVER-NATIVE-20261108",
+            "sha256": "c0c373a628c8b1174371482a4e65645039317609f2795c8e5bd834a1867ee5c8"
+          }
+        },
+        "native_runtime": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "thread_id": "01a1b5d3-f1d0-7ca3-b783-211ef8016b86",
+          "turn_id": "01a1b84d-8cff-7041-8586-1ba713d040db",
+          "source": "NATIVE_TURN_CONTEXT",
+          "journal": "C:\\Users\\User\\.codex\\sessions\\2026\\11\\07\\rollout-2026-11-07T19-45-28-01a1b5d3-f1d0-7ca3-b783-211ef8016b86.jsonl",
+          "writer_ownership_certified": false
+        },
+        "escalation_reason": "CONTINUING_WRITER_CONFIGURED_PROFILE"
       }
     },
     "executions": [
@@ -4330,6 +4396,14 @@
           "PACKAGE_STAGE_ONE_TWO:file:RESULTS/GOV-003-FULL-CUTOVER-NATIVE-20261108.md": "aebb1abd8317a507bd205c4497a1bc1baffa2216d03923e84e3b9358e00efb62",
           "PACKAGE_STAGE_ONE_TWO:file:RESULTS/GOV-003-FULL-CUTOVER-NATIVE-20261108/ISOLATION.json": "a788e70abc5a28b0ed5a45a0ac30d010fdc46e2d872c6e708e33056dc7318b2f"
         }
+      },
+      {
+        "unit_id": "TERMINAL",
+        "plan_version": 3,
+        "output_fingerprint": "6a285895e50f9c53256fdb38598e86a199d6ddf0dfe82ebcb64c1cb08c11a5d1",
+        "consumed_inputs": {
+          "TERMINAL_REVIEW": "4be8ebcbb8dd8962e1b6966093c2e6c369e88b8a9cd767e9db72dbdc19a705bc"
+        }
       }
     ],
     "reads": {},
@@ -4344,7 +4418,87 @@
       }
     },
     "derivations": {},
-    "checks": {},
+    "checks": {
+      "c2d42f0b8d237d40c764c6e37d3bc5e2dafb959e49a88b87614bf0326afd7b4e": {
+        "exit_code": 0,
+        "output_sha256": "942bcd3cd90a1bcace4c325a25d31e135340b488e3f458fe5474b7040abcc8de",
+        "compiled_fingerprint": "984c144c17733f44c0862f50d4483bf7213f34885fa25bed92eee7f6fbebad8c",
+        "predicate": "SKILLS/workspace-hygiene/SKILL.md:workspace_diff",
+        "fingerprint": "acadab353b037501e6291194def91de05db51b9016ac417a073749648259a1cf",
+        "sources": [],
+        "state": "PASS",
+        "execution": "EXECUTED"
+      },
+      "56a85a706131eb2917a623bea0e73bb609e5294bd8623e1797ecbb88aabf6d90": {
+        "exit_code": 0,
+        "output_sha256": "81eeffa7e773a9774902a6c89550085ae1f94771b170242ee024a85c7cbddf0d",
+        "compiled_fingerprint": "f695a7b7afe63291540e94d6fe5b1f6751dbaec660c2f6578c21bf6657719f50",
+        "predicate": "SKILLS/rule_audit/SKILL.md:workflow_projection",
+        "fingerprint": "47cff0a33f6796eb3417c507eff94f5fc71a3f1ed91af2a7a8cc28005dd8f84a",
+        "sources": [
+          "tools/workflow_policy_projection.py"
+        ],
+        "state": "PASS",
+        "execution": "EXECUTED"
+      },
+      "d6c82ffb6d0d42d5a182968a886862162c08274c4775969040a1e13282a8dd01": {
+        "exit_code": 0,
+        "output_sha256": "3e6d1b9e12dd6c5f0b00a58694e73cebe8200ccd89c4026a69445395aab2b7b9",
+        "compiled_fingerprint": "027ad90a27e4b68e3ef244c61c36515cc345d4887af30bff9b455164b6d071c5",
+        "predicate": "SKILLS/rule_audit/SKILL.md:responsibility_audit",
+        "fingerprint": "11af0afc10207f9dcb494b21cfd43f5012010a5abb6a1434d428735902e97103",
+        "sources": [
+          "tools/gov_ai_routing_audit.py"
+        ],
+        "state": "PASS",
+        "execution": "EXECUTED"
+      },
+      "712e7b52dd55ec99a9d83904a94c457975282b49fff25cc0910c0f2ebc30a10d": {
+        "exit_code": 0,
+        "output_sha256": "3f4fdc2a3421fdc6f35036a445900980e18029bdb810a7eba6b85a921f661841",
+        "compiled_fingerprint": "3c168f946d3b733a23ff60336c1b536cd4a44112291386ce10e2213078d6fd2d",
+        "predicate": "SKILLS/rule_audit/SKILL.md:responsibility_regressions",
+        "fingerprint": "423ab2dd4cd05fb938224932b5507c9cc96ab020fab8e64220f83293e3b3c7c3",
+        "sources": [
+          "tests/test_lean_validation.py",
+          "tests/test_workflow_policy_projection.py",
+          "tests/test_skill_router_architecture_review.py",
+          "tests/test_skill_routing_minimality.py",
+          "tests/test_workflow_skill_integration_v2.py"
+        ],
+        "state": "PASS",
+        "execution": "EXECUTED"
+      },
+      "83391bd8034747a62def4b942b63612415488600ceb1cbe50feab007668d066a": {
+        "exit_code": 0,
+        "output_sha256": "1eb5c6a0032448612d52f082ed8c3348e3c715becef7ea2e894f03eff5e2c167",
+        "compiled_fingerprint": "7d5a8d069706371f57c4e0ee660dee0cabea60bfde1066975962f53348c3194d",
+        "predicate": "SKILLS/rule_audit/SKILL.md:governance_full_regressions",
+        "fingerprint": "369231b0ef40d51cf8fcc0eb9c879c375a0803990ec6f5b8b52bafd14f6069ec",
+        "sources": [
+          "tests/test_preflight_governance_transition.py",
+          "tests/test_preflight_governance_reopen.py",
+          "tests/test_execution_recovery_guards.py",
+          "tests/test_host_execution_evidence.py",
+          "tests/test_relocation_validation.py",
+          "tests/test_preflight_owned_interruption.py",
+          "tests/test_governance_reconcile.py",
+          "tests/test_jev_checkpoints.py",
+          "tests/test_jev_adapter.py",
+          "tests/test_jev_delegation.py",
+          "tests/test_gov_ai_routing_dot.py",
+          "tests/test_bounded_retry_routing.py",
+          "tests/test_work_unit_router.py",
+          "tests/test_governance_contract_audit.py",
+          "tests/test_govauto2_continuation.py",
+          "tests/test_job_scoped_controller.py",
+          "tests/test_job2_autonomy_contract.py",
+          "tests/test_governance_simplification.py"
+        ],
+        "state": "PASS",
+        "execution": "EXECUTED"
+      }
+    },
     "retry_binding": null
   },
   "routing_facts": {
