@@ -1,0 +1,25 @@
+{
+  "execution": "Keep prior 35 bps, T+2, G priority, integer ticket, capacity and clock rules. Use only prior-close information to diagnose the blocked opening. Never submit orders, simulate fills, post new rights, or extend NAV from the opening diagnostic.",
+  "first_execution_date": "2017-09-06",
+  "id": "J50-COMMON-LEDGER-EVENT-POLICY-1",
+  "opening_date": "2017-09-05",
+  "prior_summary_sha256": "e7977c94b13a86768bf3601baa7d2ea2c956a43c20b68379ea9274b71fd453e2",
+  "prioritization": "Actual held and outstanding items first. In the retained 2017-2025 exchange event feed, flag exact first-session held or conditionally planned symbols. For later dates a frozen checkpoint symbol overlap is only a screening lead. Report aggregate inventory and the first relevant downstream candidates without claiming their holdings.",
+  "registered_at_utc": "2026-11-08T23:05:32+00:00",
+  "scope_end": "2025-12-31",
+  "sensitivity": {
+    "cash": "Show 4976 sale proceeds at those common proxy endpoints only if hypothetical availability and a full sale were established. Net 35 bps and identify the earliest T+2 due date; these are possible exposures, not admitted cash or proceeds. All unresolved claims contribute zero to executable buying power while retaining their marked asset values.",
+    "fraction": "Compare the existing face-value proxy with floor-to-NTD only as a sensitivity. Do not declare remittance or actual rounding.",
+    "holdings": "Compare the verified ordinary position count to the additional instrument slot if a claim became sellable and the account still held its opening names. Do not introduce a simulated lot. If no defensible bound exists for future orders, state dynamic downstream effects UNKNOWN.",
+    "valuation": "Use the checkpoint mark and inward-rounded common-stock +/-10 percent bounds based only on the 2017-09-05 observed close. Use this as a static common-price proxy for paid 4976 and pending 2049, never as a bound for the certificate market or a fill assumption. Hold all other balances and 0050 fixed. Run the same endpoints in both accounts and compute comparison margins."
+  },
+  "source_commit": "ae78d82bb25683ff65acf31f4ec0ed3a0936cd84",
+  "treatments": {
+    "cash_distribution": "Pin issuer amount and documented payment date. Track a separate receivable; use observed or explicitly modeled payment clock before admitting funds. Replay only already-authorized treatment.",
+    "fractions": "Apply documented aggregation and cash convention. Carry admitted mark proxy separately from cash. Exact remittance amount and date remain UNKNOWN where evidence is absent.",
+    "missing_input": "Require exact instrument, causal decision-time fields, market observations and calendar agreement. Do not turn a missing signal into zero, replace a missing quote, or use a reference-price delta to invent event terms.",
+    "settlement": "Post already fixed due buckets independently as a labeled subledger. No new orders, dividend or other unknown cash movements enter this subledger. Its ending balances are not resumed full-account bank balances.",
+    "stock_distribution": "Keep a marked separate claim until supported unit credit and executable clock. Do not merge into sellable lots using only an exchange listing date.",
+    "subscription_and_certificate": "Separate entitlement, election, payment, paid claim, certificate credit, executable instrument and conversion into ordinary shares. Retain established election rule. Credit and execution need a cohort-specific documented clock, issue-specific identifier or confirmed common-code route, and observable trading path."
+  }
+}

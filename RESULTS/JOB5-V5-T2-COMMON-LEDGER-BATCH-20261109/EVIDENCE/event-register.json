@@ -1,0 +1,143 @@
+[
+  {
+    "class": "PAID_CERTIFICATE_DELIVERY",
+    "effect": "90 / 125 credited after the session under the preregistered research clock, custody outside buy power. 2017-09-07 preopen portfolio admission hits passive 16th symbol.",
+    "evidence": [
+      "tdcc-delivery-receipts.json",
+      "delivery-execution-policy.json",
+      "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20170906&type=ALL&response=json"
+    ],
+    "key": "2017-09-06/4976",
+    "remaining": "Exact broker intraday clock and legal conversion date remain UNKNOWN. Need a separately authorized cap-compatible passive delivery disposition to advance.",
+    "status": "RESEARCH_DELIVERY_CODE_AND_DATE_ADMITTED"
+  },
+  {
+    "class": "PASSIVE_POSITION_CAP",
+    "effect": "15 ordinary names plus one credited certificate identity in each account. No new orders are evaluated at this boundary.",
+    "evidence": [
+      "common-ledger-extension.json"
+    ],
+    "key": "2017-09-07/4976",
+    "remaining": "Policy for the passive overflow without changing the 15-name execution guard. Revisit the first affected decision if authorized.",
+    "status": "ACTUAL_FIRST_UNBRIDGEABLE_DECISION"
+  },
+  {
+    "class": "CASH_PAYMENT",
+    "effect": "3615.00 / 2897.50 receivables. Reusable payment-date close posting; next session earliest modeled buying power.",
+    "evidence": [
+      "../../JOB5-V5-T2-2049-DISTRIBUTION-CONTINUATION-20261109/EVIDENCE/admitted-cash-only-events.json"
+    ],
+    "key": "2017-09-12/6116",
+    "remaining": "Not yet posted in the strategy path; withholding and broker intraday clock outside the model.",
+    "status": "FIXED_OUTSTANDING_CASH_EVENT"
+  },
+  {
+    "class": "STOCK_DIVIDEND_DELIVERY",
+    "effect": "5 pending shares per account. Research clock would make Sep 21 the first modeled order date if the path reaches it and inventory fits.",
+    "evidence": [
+      "tdcc-delivery-receipts.json",
+      "https://news.cnyes.com/news/id/3880991"
+    ],
+    "key": "2017-09-20/2049",
+    "remaining": "Unexecuted as of Sep 6. Account-specific intraday clock remains UNKNOWN.",
+    "status": "TDCC_DATE_BOUND_FUTURE_FIXED_ENTITLEMENT"
+  },
+  {
+    "class": "FRACTION_REMITTANCE",
+    "effect": "NT$2.20 / NT$0.80 face-value proxy. Sep 20 stock delivery does not establish remittance. A whole-dollar flooring sensitivity reduces marks by NT$0.20 / NT$0.80 only.",
+    "evidence": [
+      "https://news.cnyes.com/news/id/3880991",
+      "../../JOB5-V5-T2-2049-DISTRIBUTION-CONTINUATION-20261109/EVIDENCE/preregistered-distribution-policy.json"
+    ],
+    "key": "2017-09-20/2049-FRACTION",
+    "remaining": "Exact amount, rounding and date UNKNOWN; no executable funds.",
+    "status": "PROXY_ONLY_NOT_CASH"
+  },
+  {
+    "class": "SUBSCRIPTION",
+    "effect": "The Sep 5 confirmed account held 3660; event-date ownership UNKNOWN. Ex-date Nov 7, NT$15.30, about 113.8837 units per thousand, regular payment Nov 20\u201328 and certificate listing Dec 7. These are source leads for batch enrollment.",
+    "evidence": [
+      "https://news.cnyes.com/news/id/3945113",
+      "https://www.cnyes.com/twstock/dividend.aspx?code=2603",
+      "https://www.moneydj.com/KMDJ/news/newsviewer.aspx?a=e41ecdd0-03e0-43ca-8711-efa011093e25"
+    ],
+    "key": "2017-11-07/2603",
+    "remaining": "Bind full ratio and regular delivery/execution receipts if actually held.",
+    "status": "CONDITIONAL_FROZEN_HOLDINGS_OVERLAP"
+  },
+  {
+    "class": "CASH_DISTRIBUTION",
+    "effect": "Payment Sep 12 supported by issuer announcement reproduction; secondary per-share figures differ 0.2181 versus 0.2182, so no precision assumption. Event-date holdings UNKNOWN.",
+    "evidence": [
+      "https://www.moneydj.com/KMDJ/News/NewsViewer.aspx?a=f15421e6-470c-477f-bb10-117b6f8a6f18",
+      "https://pchome.megatime.com.tw/stock/sto3/ock1/sid2610.html",
+      "https://www.cnyes.com/twstock/dividend.aspx?code=2610"
+    ],
+    "key": "2018-08-08/2610",
+    "remaining": "Exact issuer amount before posting.",
+    "status": "CONDITIONAL_FROZEN_HOLDINGS_OVERLAP"
+  },
+  {
+    "class": "MIXED_CASH_STOCK",
+    "effect": "Cash payment Sep 27 lead and mixed distribution. Event-date holdings UNKNOWN.",
+    "evidence": [
+      "https://tw.stock.yahoo.com/news/%E9%95%B7%E6%A6%AE%E8%A8%828-29%E7%82%BA%E9%99%A4%E6%AC%8A%E6%81%AF%E4%BA%A4%E6%98%93%E6%97%A5-%E5%85%B6%E4%B8%AD%E7%8F%BE%E9%87%91%E8%82%A1%E5%88%A9%E7%99%BC%E6%94%BE%E6%97%A59-27-014849260.html"
+    ],
+    "key": "2018-08-29/2603",
+    "remaining": "Admit exact share delivery and cash/fraction terms if actually held.",
+    "status": "CONDITIONAL_FROZEN_HOLDINGS_OVERLAP"
+  },
+  {
+    "class": "SUBSCRIPTION",
+    "effect": "Issuer notice price NT$10.70 and 56.966886 per thousand. Event-date holdings UNKNOWN.",
+    "evidence": [
+      "https://tw.stock.yahoo.com/news/%E5%80%8B%E8%82%A1-%E9%95%B7%E6%A6%AE-2603-%E8%BE%A6%E7%90%8630%E5%84%84%E5%85%83%E7%8F%BE%E5%A2%9E-%E7%99%BC%E8%A1%8C%E5%83%B9%E6%AF%8F%E8%82%A110-072811419.html",
+      "https://www.cnyes.com/twstock/dividend.aspx?code=2603"
+    ],
+    "key": "2018-10-31/2603",
+    "remaining": "Regular-subscriber exact delivery and execution path if actually held.",
+    "status": "CONDITIONAL_FROZEN_HOLDINGS_OVERLAP"
+  },
+  {
+    "class": "CASH_DISTRIBUTION",
+    "effect": "Issuer filing transcription gives NT$0.2096 and Aug 27 payment; event-date holdings UNKNOWN.",
+    "evidence": [
+      "https://toalpha.tw/stock/2610/filings",
+      "https://superpy.kgieworld.com.tw/kgipythonapi/stockInfo/finance/exDividend?stockCode=2610"
+    ],
+    "key": "2019-07-23/2610",
+    "remaining": "Apply cash rule only when actual eligible shares are known.",
+    "status": "CONDITIONAL_FROZEN_HOLDINGS_OVERLAP"
+  },
+  {
+    "class": "SUBSCRIPTION",
+    "effect": "Issuer notice price NT$11, 53.180011 per thousand, regular window Nov 18\u201326; event-date holdings UNKNOWN.",
+    "evidence": [
+      "https://tw.stock.yahoo.com/news/%E5%80%8B%E8%82%A1-%E9%95%B7%E6%A6%AE-2603-%E8%BE%A6%E7%90%863%E5%84%84%E8%82%A1%E7%8F%BE%E5%A2%9E-%E7%99%BC%E8%A1%8C%E5%83%B9%E8%A8%82%E7%82%BA%E6%AF%8F%E8%82%A111%E5%85%83-091015804.html",
+      "https://www.cnyes.com/twstock/dividend.aspx?code=2603"
+    ],
+    "key": "2019-11-05/2603",
+    "remaining": "Regular-subscriber exact delivery and execution path if actually held.",
+    "status": "CONDITIONAL_FROZEN_HOLDINGS_OVERLAP"
+  },
+  {
+    "class": "CAUSAL_SIGNAL_INPUT",
+    "effect": "Native MAIN and Select075 ranking availability unresolved for 2018-01-02 orders.",
+    "evidence": [
+      "../../JOB5-2018-CA-CONTROL-IDENTITY-20261109/REPORT.md"
+    ],
+    "key": "2017-12-29/FORMAL-OPENING",
+    "remaining": "Original decision-time MAIN and Select075 and same-clock funded decisions. No formal performance bound.",
+    "status": "FORMAL_PATH_BLOCKER"
+  },
+  {
+    "class": "MARKET_UNIVERSE_DISCONTINUITY",
+    "effect": "Missing full-day raw price/volume and matched universe for 0050 and prior symbols; alternate proxy does not close the formal break.",
+    "evidence": [
+      "../../JOB5-2018-35BPS-COMMON-LEDGER-EXTENSION-20261109/REPORT.md"
+    ],
+    "key": "2023-05-25/FORMAL-PAIR",
+    "remaining": "Original full-day market and causal universe evidence. No formal performance bound.",
+    "status": "FORMAL_PATH_BLOCKER"
+  }
+]

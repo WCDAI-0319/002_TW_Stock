@@ -1,0 +1,338 @@
+{
+  "book_sha256": "4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118",
+  "common_extension_sessions": 1,
+  "delivery_policy_sha256": "13e83064c6864c70d24d1de2d976671982e14cab8f4e6c5152d0991476b1ebca",
+  "modes": {
+    "confirmed_preopen": {
+      "benchmark_extension_return": -0.0042194092827004814,
+      "cash_rights": [],
+      "credited": {
+        "4976": {
+          "buying_power": "0",
+          "code": "4976",
+          "credit_date": "2017-09-06",
+          "kind": "PAID_CERTIFICATE",
+          "mark": "4689.0",
+          "shares": 90,
+          "source": "TDCC_PUBLIC_BOOK_ENTRY_DATE",
+          "timing": "MODELED_AFTER_CLOSE"
+        }
+      },
+      "deliveries": [
+        {
+          "buying_power": "0",
+          "code": "4976",
+          "credit_date": "2017-09-06",
+          "event": "CREDITED_TO_CUSTODY",
+          "kind": "PAID_CERTIFICATE",
+          "mark": "4689.0",
+          "shares": 90,
+          "source": "TDCC_PUBLIC_BOOK_ENTRY_DATE",
+          "timing": "MODELED_AFTER_CLOSE"
+        }
+      ],
+      "extension_return": 0.001080167541789967,
+      "gap": {
+        "date": "2017-09-07",
+        "field": "PASSIVE_DELIVERY_HOLDING_CAP_UNRESOLVED:4976",
+        "holdings": {
+          "1597": 1001,
+          "2603": 3583,
+          "3071": 4234,
+          "3288": 4000,
+          "3294": 3130,
+          "3323": 2101,
+          "3520": 1050,
+          "3629": 1649,
+          "3689": 1460,
+          "4154": 1000,
+          "4502": 611,
+          "4721": 632,
+          "5278": 680,
+          "5340": 3853,
+          "5475": 6011
+        }
+      },
+      "inputs_sha256": {
+        "DATA/local/job5-v5-35bps-t2-preopen-four-rights/confirmed_preopen.json": "f8d6dcc41bb2f6deb2b5472cebbfff257c3db5d4bb87128042fb12e97066a26d",
+        "DATA/local/job5-v5-t2-2049-final/confirmed_preopen-extension.json": "5061c518fa513b1076348ac4fe9a22200bb131a2c4d2a14e444309fbf081587f",
+        "DATA/local/job5-v5-t2-4976-rights-final/confirmed_preopen-extension.json": "80185cbef682bec5b387186abc08a7f8a543212bc88a86c8c54fe7e1c343dcfd"
+      },
+      "last": {
+        "G_cap": 1.0,
+        "bank": "174146.11686603",
+        "bank_preopen": "165344.02146603",
+        "cash_2049_receivable": "0",
+        "confirmed_preopen_buying_power": "273892.51341603",
+        "credited_not_yet_orderable": [
+          "4976"
+        ],
+        "date": "2017-09-06",
+        "decision_date": "2017-09-05",
+        "dividend_receivable": "3615.00",
+        "due": "2017-09-08",
+        "economic_cash": "221622.73786603",
+        "fees": "284.57555",
+        "holdings": {
+          "1597": 1001,
+          "2603": 3583,
+          "3071": 4234,
+          "3288": 4000,
+          "3294": 3130,
+          "3323": 2101,
+          "3520": 1050,
+          "3629": 1649,
+          "3689": 1460,
+          "4154": 1000,
+          "4502": 611,
+          "4721": 632,
+          "5278": 680,
+          "5340": 3853,
+          "5475": 6011
+        },
+        "marked_holdings": "932012.20",
+        "nav": "1153634.93786603",
+        "pending_2049_fraction_cash_proxy": "2.20",
+        "pending_2049_mark": "1352.5",
+        "pending_2049_shares": 5,
+        "reserved_buying_power": "148352.02110",
+        "rights_4976_mark": "4689.0",
+        "rights_4976_paid": true,
+        "rights_4976_whole": 90,
+        "routing_phase": "TRUE_MAIN_EMPTY_ACTIVATION",
+        "stale_held_marks": {},
+        "stock_fraction": 0.8078917943695575,
+        "subscription_asset": "4689.0",
+        "subscription_paid": true,
+        "subscription_whole_shares": 90,
+        "ticket_checks": {
+          "cap_research_required": false,
+          "fillable_g_tickets_beyond_target": [],
+          "fully_filled_g_tickets": 0,
+          "fully_filled_tickets": 9,
+          "market_unfilled_g_tickets": 0,
+          "partial_tickets": 1,
+          "partially_filled_g_tickets": 0,
+          "reference_ticket_limit": 15,
+          "required_g_tickets": 0,
+          "submitted_g_tickets": 0,
+          "submitted_tickets": 15,
+          "unfilled_tickets": 5,
+          "unsubmitted_g_tickets": 0
+        },
+        "trade_payable": "83520.60255",
+        "trade_receivable": "121338.52355"
+      },
+      "ledger_sha256": "87165434d7998901b62735f0289a12da5d7febd893e80e738fe17d6d21b3a4d4",
+      "matched": {
+        "0050_cagr": null,
+        "0050_mdd": -0.028037383177569875,
+        "0050_terminal_multiple": 1.1861567367875965,
+        "annual_or_partial": {
+          "2017": {
+            "0050_return": 0.18615673678759648,
+            "complete_year": false,
+            "return": 0.15363493786603,
+            "through": "2017-09-06"
+          }
+        },
+        "cagr": null,
+        "days": 166,
+        "first": "2017-01-03",
+        "last": "2017-09-06",
+        "mdd": -0.11444089832217619,
+        "terminal_multiple": 1.15363493786603,
+        "terminal_wealth": 1153634.93786603
+      },
+      "pending_trade": {
+        "2017-09-07": [
+          "111541.2345",
+          "11794.83795"
+        ],
+        "2017-09-08": [
+          "9797.28905",
+          "71725.76460"
+        ]
+      },
+      "sessions": 1,
+      "settlements": [
+        {
+          "bank_after": "174146.11686603",
+          "bank_before": "165344.02146603",
+          "date": "2017-09-06",
+          "observed_on": "2017-09-06",
+          "payable": "3941.24625",
+          "phase": "CLOSE",
+          "receivable": "12743.34165"
+        }
+      ]
+    },
+    "settled_cash": {
+      "benchmark_extension_return": -0.0042194092827004814,
+      "cash_rights": [],
+      "credited": {
+        "4976": {
+          "buying_power": "0",
+          "code": "4976",
+          "credit_date": "2017-09-06",
+          "kind": "PAID_CERTIFICATE",
+          "mark": "6512.5",
+          "shares": 125,
+          "source": "TDCC_PUBLIC_BOOK_ENTRY_DATE",
+          "timing": "MODELED_AFTER_CLOSE"
+        }
+      },
+      "deliveries": [
+        {
+          "buying_power": "0",
+          "code": "4976",
+          "credit_date": "2017-09-06",
+          "event": "CREDITED_TO_CUSTODY",
+          "kind": "PAID_CERTIFICATE",
+          "mark": "6512.5",
+          "shares": 125,
+          "source": "TDCC_PUBLIC_BOOK_ENTRY_DATE",
+          "timing": "MODELED_AFTER_CLOSE"
+        }
+      ],
+      "extension_return": 0.011917078299885864,
+      "gap": {
+        "date": "2017-09-07",
+        "field": "PASSIVE_DELIVERY_HOLDING_CAP_UNRESOLVED:4976",
+        "holdings": {
+          "1597": 1016,
+          "2610": 6230,
+          "2640": 1099,
+          "3288": 2000,
+          "3294": 3177,
+          "3323": 2132,
+          "3629": 1596,
+          "3684": 1000,
+          "3689": 1476,
+          "4154": 1000,
+          "4502": 620,
+          "4721": 641,
+          "5278": 1078,
+          "5475": 6,
+          "8935": 4
+        }
+      },
+      "inputs_sha256": {
+        "DATA/local/job5-v5-35bps-t2-preopen-four-rights/settled_cash.json": "0385d2430ff78d16adc076fc4c2b423bc7620b765f99bf80609dfc6713c175e1",
+        "DATA/local/job5-v5-t2-2049-final/settled_cash-extension.json": "3b1022974b58e8b7b48b5bcaae8a79ce99bb138b54be5a2f4374c57fefa96891",
+        "DATA/local/job5-v5-t2-4976-rights-final/settled_cash-extension.json": "7f9d6922173d67d4ba819f3199d61345886a840782e60fedf4d508ea1ce3c8d3"
+      },
+      "last": {
+        "G_cap": 1.0,
+        "bank": "292841.77972109",
+        "bank_preopen": "281141.06077109",
+        "cash_2049_receivable": "0",
+        "confirmed_preopen_buying_power": "266039.48962109",
+        "credited_not_yet_orderable": [
+          "4976"
+        ],
+        "date": "2017-09-06",
+        "decision_date": "2017-09-05",
+        "dividend_receivable": "2897.50",
+        "due": "2017-09-08",
+        "economic_cash": "346280.53679609",
+        "fees": "273.330225",
+        "holdings": {
+          "1597": 1016,
+          "2610": 6230,
+          "2640": 1099,
+          "3288": 2000,
+          "3294": 3177,
+          "3323": 2132,
+          "3629": 1596,
+          "3684": 1000,
+          "3689": 1476,
+          "4154": 1000,
+          "4502": 620,
+          "4721": 641,
+          "5278": 1078,
+          "5475": 6,
+          "8935": 4
+        },
+        "marked_holdings": "818265.57",
+        "nav": "1164546.10679609",
+        "pending_2049_fraction_cash_proxy": "0.80",
+        "pending_2049_mark": "1352.5",
+        "pending_2049_shares": 5,
+        "reserved_buying_power": "149102.33805",
+        "rights_4976_mark": "6512.5",
+        "rights_4976_paid": true,
+        "rights_4976_whole": 125,
+        "routing_phase": "TRUE_MAIN_EMPTY_ACTIVATION",
+        "stale_held_marks": {},
+        "stock_fraction": 0.7026476368988256,
+        "subscription_asset": "6512.5",
+        "subscription_paid": true,
+        "subscription_whole_shares": 125,
+        "ticket_checks": {
+          "cap_research_required": false,
+          "fillable_g_tickets_beyond_target": [],
+          "fully_filled_g_tickets": 0,
+          "fully_filled_tickets": 8,
+          "market_unfilled_g_tickets": 0,
+          "partial_tickets": 1,
+          "partially_filled_g_tickets": 0,
+          "reference_ticket_limit": 15,
+          "required_g_tickets": 0,
+          "submitted_g_tickets": 0,
+          "submitted_tickets": 15,
+          "unfilled_tickets": 6,
+          "unsubmitted_g_tickets": 0
+        },
+        "trade_payable": "81499.603725",
+        "trade_receivable": "124175.06080"
+      },
+      "ledger_sha256": "b45ff3dc01835a249e2146b04b4ab6d447eb3f2dfb1d8716db841c3fa630509a",
+      "matched": {
+        "0050_cagr": null,
+        "0050_mdd": -0.028037383177569875,
+        "0050_terminal_multiple": 1.1861567367875965,
+        "annual_or_partial": {
+          "2017": {
+            "0050_return": 0.18615673678759648,
+            "complete_year": false,
+            "return": 0.16454610679609005,
+            "through": "2017-09-06"
+          }
+        },
+        "cagr": null,
+        "days": 166,
+        "first": "2017-01-03",
+        "last": "2017-09-06",
+        "mdd": -0.12745862368253225,
+        "terminal_multiple": 1.16454610679609,
+        "terminal_wealth": 1164546.10679609
+      },
+      "pending_trade": {
+        "2017-09-07": [
+          "114939.4988",
+          "12432.3615"
+        ],
+        "2017-09-08": [
+          "9235.56200",
+          "69067.242225"
+        ]
+      },
+      "sessions": 1,
+      "settlements": [
+        {
+          "bank_after": "292841.77972109",
+          "bank_before": "281141.06077109",
+          "date": "2017-09-06",
+          "observed_on": "2017-09-06",
+          "payable": "2669.20965",
+          "phase": "CLOSE",
+          "receivable": "14369.92860"
+        }
+      ]
+    }
+  },
+  "preserved_sessions": 165,
+  "tdcc_sha256": "a50b0a1a8632bf9468d9f1e36798c66ccb5fad6dc7ec559d734d76ee545c0edc",
+  "uses_2026_outcomes": false
+}

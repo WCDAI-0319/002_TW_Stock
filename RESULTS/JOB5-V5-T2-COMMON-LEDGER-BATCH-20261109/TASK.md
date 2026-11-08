@@ -7,3 +7,9 @@ writer_stopped: false
 native_codex_started: true
 accepted_at: 2026-11-08T23:03:01+00:00
 
+## Writer execution record
+
+- Verified the opening checkpoint and immutable hashes of all 165 saved sessions. Executed opening fixed-bucket accounting and isolated sensitivity, then replayed only the new supported session.
+- Admitted TDCC delivery evidence for 4976 and 2049 and preregistered the shared credit and order clock. The two September 6 ledgers reconcile 35 bps fees, T+2, custody and NAV.
+- Both accounts reach 166 sessions. The exact next stop is the passive delivery holding cap on September 7, with 15 other ordinary names plus credited 4976.
+- The grouped event register, saved receipts, readiness matrix and precise remaining common-ledger requirements are in [REPORT](REPORT.md) and [EVIDENCE](EVIDENCE).

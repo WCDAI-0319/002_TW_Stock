@@ -1,0 +1,43 @@
+{
+  "4976_evidence_join": [
+    "TDCC date query identifies the paid-right delivery as security code 4976 on the issuer-confirmed first listing day.",
+    "The issuing terms give the corresponding new ordinary shares equal rights; the 2017 TWSE B022 workflow allows stock-count maintenance for payment-certificate listing.",
+    "The public TWSE all-securities tables dated September 6\u20138 have the matching 4976 traded series, with no competing suffixed row found. Use this join as the research common-code route, not as formal broker certification."
+  ],
+  "batch_policy_sha256": "c3302bacfdf96c05ff42efcf8e606ea75745e41bb96e6be2feeb2470751d710b",
+  "delivery": {
+    "2049": {
+      "basis": "0",
+      "date": "2017-09-20",
+      "execution_code": "2049",
+      "historical_exact_broker_intraday_clock": "UNKNOWN",
+      "kind": "STOCK_DIVIDEND",
+      "lot_source_date": "2017-08-15"
+    },
+    "4976": {
+      "basis": "30",
+      "date": "2017-09-06",
+      "execution_code": "4976",
+      "historical_exact_broker_intraday_clock": "UNKNOWN",
+      "issuer_listing_date": "2017-09-06",
+      "kind": "PAID_CERTIFICATE",
+      "lot_source_date": "2017-08-11",
+      "ordinary_conversion": "UNKNOWN"
+    }
+  },
+  "eligibility": "The 4976 subscription was paid in the regular window in the saved ledger. TDCC date is the regular September 6 cohort, not the October 17 cure cohort. For 2049, the original accrued shares are matched to the September 20 free distribution record. Keep 2049 fraction outstanding as its earlier proxy because the actual remittance amount and date remain unknown.",
+  "fail_closed": "Require an exact recorded delivery date and matching execution series, a fresh prior mark, supported lot identity and invariant NAV. Stop before the first material unsupported later event. Do not infer certificate-to-common legal conversion or spend any claim before actual modeled eligible cash settlement.",
+  "id": "J50-PRIMARY-DELIVERY-CLOSE-NEXT-PREOPEN-V1",
+  "lot_rule": "Use the unique retained, source-backed ACTIVATION identity common to all eligible cum-right lots within each account. Do not generate a new MAIN signal. Carry legal event type separately and use integer quantity. Transfer credited inventory into the wallet at the first modeled eligible preopen with no new cash flow. Preserve 35 bps per side, G, 15 holdings and existing integer T+2 execution; stop if passive delivery requires a new slot and the opening portfolio cannot fit the exact cap.",
+  "model_timing": "Mark the credited economic units at the observed common close on the TDCC date. Record delivery to the corporate-action custody subledger after the session. Earliest modeled sale is the next verified market preopen, after a previous-close quote is available. This models a conservative clock for timely regular subscribers; no intraday broker timestamp is inferred.",
+  "registered_at_utc": "2026-11-08T23:10:54+00:00",
+  "sources": {
+    "issuer_listing": "https://www.moneydj.com/KMDJ/news/newsviewer.aspx?a=db7d72d7-18fc-42fe-8c0e-528bf5cb74ba",
+    "issuer_subscription": "https://news.cnyes.com/news/id/3886613",
+    "tdcc": "https://www.tdcc.com.tw/portal/zh/smWeb/QryPS.aspx",
+    "twse_4976_market": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20170906&type=ALL&response=json",
+    "twse_b022": "https://www.twse.com.tw/staticFiles/news/event/event_download_201707181656_02.pdf"
+  },
+  "tdcc_raw_capture_sha256": "c23b60e9503b5120a3f430ed822015e7ef5eef65647f4c2a600da8ad508608c1",
+  "tdcc_receipts_sha256": "a50b0a1a8632bf9468d9f1e36798c66ccb5fad6dc7ec559d734d76ee545c0edc"
+}
