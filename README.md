@@ -1,36 +1,8 @@
-# TW Stock
+# TW Stock 台股策略研究
 
-## Active recovery after the cutover
+先讀本檔 → [目前狀態](CENTRAL/CURRENT_STATUS.md) → 有派工時讀固定 [CODEX_INPUT](CENTRAL/CODEX_INPUT.md)／[CODEX_JOB_STATE](CENTRAL/CODEX_JOB_STATE.md) → 同一 task_id 的 TASK；策略工作再讀[模型架構與目前版本](MODEL/LATEST_MODEL.md)。過去研究從[單一索引](CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json)找指定報告，不整樹重讀。
 
-Read README, CENTRAL/CURRENT_STATUS, main's CENTRAL/CODEX_INPUT and
-CENTRAL/CODEX_JOB_STATE, then RESULTS/<task_id>/TASK.md. Read the exact owner
-or evidence needed. Run tools/dispatch.py transaction status for the current
-main SHA and both control blobs. Use transaction admit for the native Writer
-entry once the task is published and the checkout is synced.
-The old gpt-dispatch instructions below cover the bound cutover and history.
-Job, SPEC, ROADMAP, PIT, G defense and model authority remain with the 002
-owners. Job 5's administrative cancellation and unfinished research are
-recorded in its original control-branch history.
-
-## Start Here
-
-Read order for normal recovery:
-
-1. `README.md`
-2. `CENTRAL/CURRENT_STATUS.md`
-3. the active `origin/gpt-dispatch` control pair, when a task is active
-4. only the exact authority or evidence pointers needed for that task
-
-For dispatch creation, modification, repair, resume or readiness validation,
-`CENTRAL/DISPATCH_CONTRACT.md` is a mandatory exact pointer in step 4.
-
-`CENTRAL/CURRENT_STATUS.md` provides concise current conclusions and blockers;
-follow its evidence pointers only when the active gate requires underlying
-proof. `RESULTS/` is cold completed evidence/history, not a normal recovery
-read: do not open result files by default.
-
-Do not read bootstrap archives or raw initial packages during normal recovery
-unless a task explicitly requires a cited legacy artifact.
+現行研究基線為 Job 4 V5，Job 4.5 held250 研究已驗收。研究目標、35 bps 比較規格及下一階段見 [SPEC](CENTRAL/SPEC.md) 與 [Roadmap](CENTRAL/ROADMAP.md)。Job 5 原工單的行政取消和未結案研究留在原紀錄。2026 策略結果封存。
 
 ## Authority Map
 
@@ -40,7 +12,7 @@ unless a task explicitly requires a cited legacy artifact.
 - `CENTRAL/OPEN_PROBLEMS.md` owns non-mainline backlog.
 - `CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json` owns durable research conclusions, exact evidence and allowed conditions for reopening them; task batons inherit applicable conclusions.
 - `CENTRAL/WORKSPACE_POLICY.md` owns workflow, Git, backup, audit, cleanup, and operational rules.
-- `CENTRAL/DISPATCH_CONTRACT.md` owns READY construction, publication and prevention of dispatch preparation failures; read it for dispatch creation, modification, repair, resume or readiness validation.
+- `CENTRAL/DISPATCH_CONTRACT.md` owns main-only publication, admission, continuation and closure; read it for dispatch creation, modification, repair, resume or readiness validation.
 - `CENTRAL/AI_RUNTIME_LEVELS.json` owns concrete runtime mappings for stable capability levels; `CENTRAL/SKILL_ROUTING_POLICY.json` is a checked machine projection of the workflow policy for deterministic skill/runtime/Jev routing; `CENTRAL/ARCHITECTURE_REVIEW_STATE.json` owns deferred review cadence; `CENTRAL/ACTIVE_JOB_CONTRACT.json` owns only the thin active Job pointer/runtime; the effective Decision Envelope composes SPEC, active ROADMAP Job, MAINLINE_AUTHORIZATION, the thin pointer and task delta.
 - `MODEL/ARCHITECTURE.md` owns active model architecture, functional Module boundaries, interactions, and Architecture Version.
 - `MODEL/LATEST_MODEL.md` is the sole current Module Version composition owner.
@@ -50,7 +22,7 @@ unless a task explicitly requires a cited legacy artifact.
 
 ## Folder Map
 
-- `CENTRAL/` contains active authority and concise current recovery aids only; dispatch controls live only on `gpt-dispatch`.
+- `CENTRAL/` contains active authority and concise current recovery aids only; current INPUT and STATE live on main.
 - `DATA/` contains data catalogs, source manifests, canonical raw/derived data, and local-only bootstrap archives; derived audit matrices are evidence, not parallel policy.
 - `MODEL/` contains `ARCHITECTURE.md`, the active `LATEST_MODEL.md` composition, complete functional Module Version snapshots under `modules/`, and legacy detail/pins that are non-authoritative for current Version selection.
 - `RESULTS/` contains compact reports, completed audit evidence, and job outputs.
@@ -62,16 +34,16 @@ unless a task explicitly requires a cited legacy artifact.
 - `HISTORY/` contains archived decisions, execution streams, legacy ingress records, and backups. `HISTORY/backup/` contains checkpoint and rollback snapshots.
 - `docs/` contains non-authoritative implementation planning notes and project documentation; a dated plan may preserve superseded context but cannot direct current work.
 
-## Local Tooling
+## 派工與驗證
 
-- `do job` is the manual execution path: validate a READY transaction from `origin/gpt-dispatch`, publish its durable `RUNNING` lock, then execute it. The primary Dot continuity supervisor may initiate the same path; it does not own a second controller or durable truth.
-- `do job` resumes an already-owned RUNNING task through the same-lock activity path. `CENTRAL/WORKSPACE_POLICY.md` owns ACTIVE/PENDING/INTERRUPTED and terminal semantics; `CENTRAL/DISPATCH_CONTRACT.md` owns control construction and recovery. Follow those owners rather than reconstructing a second lifecycle here.
-- Before the lock is acquired, preflight is read-only. A `STOP` result is reported, never repaired by the executor. Once locked, ordinary checks and task-owned changes continue until a genuine terminal publish.
-- Unit/Milestone/Terminal invocation and reserved decisions belong to `CENTRAL/WORKSPACE_POLICY.md`; Planner and selected Skills own their procedure. Task terminal status, Job completion and exact CI/ACK remain separate facts.
-- `tools/.runtime/codex/` is an ignored runtime-copy location retained for executor internals, not a watcher service.
-- After acquisition, `SKILLS/execution-planner/SKILL.md` owns the single published task plan, bounded units and validation receipts. Resume that ledger; completed research is cold evidence and is not replayed to recover activity.
-- Runtime proof uses the native thread index and its current journal, with strict identity and checkout checks. Historical matching filenames, queue delivery and profile labels do not establish a live executor or writer ownership.
+使用 [工具入口](tools/README.md) 查遠端、同步、受理與結案。歷史 gpt-dispatch 規則依當時 Git 版本查閱。
 
-## Bootstrap State
+```powershell
+python tools/dispatch.py --kind research --work-class L3
+python tools/dispatch.py --kind validate --work-class L4 --deep --reason '一般核對不足，深入定位交割時序互動'
+python tools/dispatch.py --kind research --work-class L3 --jev
+```
 
-Bootstrap is complete. Active project truth lives in the formal authority files above; archived bootstrap inputs are provenance only.
+這些命令只準備選路／同TASK packet，實際原生派出與回收由主Agent完成。既有主Agent設定不隨子任務改變；模型／effort以AI_RUNTIME_LEVELS為唯一來源。發布／接受／OR外派／完成事件／Jev條件見[派工規範](CENTRAL/DISPATCH_CONTRACT.md)，操作清單見[Planner](SKILLS/execution-planner/SKILL.md)。本檔只提供入口，不另維護第二套流程或模型階梯。
+
+Jev本機路徑設定範例見[jev.example.json](DATA/jev.example.json)；憑證及輸出邊界由[WORKSPACE_POLICY](CENTRAL/WORKSPACE_POLICY.md)管理，單一合法選項直接略過。正常route不為展示API載入key。

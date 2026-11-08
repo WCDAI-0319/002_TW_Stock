@@ -20,6 +20,15 @@ DIRECT_GOVERNANCE_PATHS = {
     "tools/dispatch_legacy_cutover.py", "tools/dispatch_transaction.py",
     "tools/verify_dispatch_package.py", "tests/test_governance_cutover.py",
     "tests/test_native_receipts.py",
+    ".gitattributes", ".gitignore", "CENTRAL/AI_RUNTIME_LEVELS.json",
+    "CENTRAL/SKILL_ROUTING_POLICY.json",
+    "SKILLS/backup/SKILL.md", "SKILLS/cleanup/SKILL.md", "SKILLS/data/SKILL.md",
+    "SKILLS/optimize/SKILL.md", "SKILLS/performance/SKILL.md", "SKILLS/release/SKILL.md",
+    "SKILLS/research/SKILL.md", "SKILLS/rule_audit/SKILL.md", "SKILLS/validation/SKILL.md",
+    "DATA/PROJECT_DATA_TRUST_POLICY.md", "DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv",
+    "DATA/jev.example.json", "CODE/research/project_data_audit.py",
+    "tools/dispatch_jev.py", "tools/jev_credentials.py", "tools/run_dispatch_checks.py",
+    "tests/test_project_data_audit.py", "tests/test_project_data_inventory.py", "tests/test_dispatch_jev.py",
 }
 
 

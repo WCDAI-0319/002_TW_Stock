@@ -30,12 +30,14 @@ HISTORICAL_STATUSES = {
 
 
 def load_dependency_manifest(path: Path | str) -> list[dict[str, str]]:
-    with Path(path).open(encoding="utf-8", newline="") as handle:
-        return list(csv.DictReader(handle))
+    return _read_rows(path, DEPENDENCY_FIELDS)
 
 
 def load_source_registry(path: Path | str) -> dict[str, dict[str, str]]:
-    rows = _read_rows(path)
+    rows = _read_rows(path, SOURCE_FIELDS)
+    for row in rows:
+        if not row["source_id"] or row["forward_status"] not in FORWARD_STATUSES:
+            raise ValueError(f"invalid source identity or status: {row['source_id']}")
     result = {row["source_id"]: row for row in rows}
     if len(result) != len(rows):
         raise ValueError("duplicate source_id")
@@ -56,8 +58,16 @@ def validate_dependency_manifest(rows: list[dict[str, str]], sources: dict[str, 
     identifiers = [row.get("dependency_id", "") for row in rows]
     if not all(identifiers) or len(set(identifiers)) != len(identifiers):
         raise ValueError("dependency_id must be unique and non-empty")
-    known = set(identifiers)
+    known = dict(zip(identifiers, rows))
     for row in rows:
+        if row["current_use_state"] == "PIT_PROXY_RESEARCH_ONLY":
+            if (row["forward_status"], row["historical_status"], row["operational_state"]) != (
+                "NOT_CERTIFIED", "PIT_UNVERIFIED", "RESEARCH_ONLY"
+            ) or not row["current_authority_path"].strip():
+                raise ValueError(f"invalid research-only disposition for {row['dependency_id']}")
+            continue
+        if row["current_use_state"] != "CURRENT":
+            raise ValueError(f"invalid use state for {row['dependency_id']}")
         if row["forward_status"] not in FORWARD_STATUSES or row["historical_status"] not in HISTORICAL_STATUSES:
             raise ValueError(f"invalid status for {row['dependency_id']}")
         if row["current_use_state"] == "CURRENT" and not row["current_authority_path"].strip():
@@ -65,16 +75,64 @@ def validate_dependency_manifest(rows: list[dict[str, str]], sources: dict[str, 
         upstream = _split(row["upstream_dependency_ids"])
         if row["is_derived"] == "YES" and not upstream:
             raise ValueError(f"derived dependency missing upstream IDs: {row['dependency_id']}")
-        if set(upstream) - known:
+        if set(upstream) - known.keys():
             raise ValueError(f"unknown upstream dependency for {row['dependency_id']}")
         source_ids = _split(row["forward_source_ids"])
         if set(source_ids) - set(sources):
             raise ValueError(f"unknown source ID for {row['dependency_id']}")
+        historical_only = row["operational_state"] == "HISTORICAL_RESEARCH_ELIGIBLE"
+        if historical_only:
+            if (row["historical_status"] not in {"HISTORICAL_VERIFIED", "HISTORICAL_VERIFIED_RECONSTRUCTION"}
+                or row["forward_status"] not in {"FORWARD_PIT_CAPABLE_PENDING_EVIDENCE", "FORWARD_PIT_NOT_CAPABLE"}
+                or row["semantic_continuity_status"] not in {"EXACT", "CONSERVATIVE_EQUIVALENT"}
+                or not row["notes"].strip()
+                or (not source_ids and not upstream)
+                or any(not sources[source_id].get("evidence_path", "").strip() for source_id in source_ids)
+                or any(known[key]["operational_state"] not in {
+                    "CURRENT_RESEARCH_ELIGIBLE", "HISTORICAL_RESEARCH_ELIGIBLE"
+                } for key in upstream)):
+                raise ValueError(f"independent historical evidence required for {row['dependency_id']}")
+            continue
         if row["historical_status"] == "HISTORICAL_VERIFIED_RECONSTRUCTION" and row["forward_status"] != "FORWARD_PIT_CERTIFIABLE":
-            raise ValueError("historical relaxation requires FORWARD_PIT_CERTIFIABLE")
+            raise ValueError("historical relaxation requires FORWARD_PIT_CERTIFIABLE or an independent historical-only disposition")
         expected = classify_operational_state(row["forward_status"], row["historical_status"])
+        # A separate model/source restriction may keep eligible evidence blocked.
+        if row["operational_state"] == "BLOCKED":
+            if not row["notes"].strip():
+                raise ValueError(f"missing blocked disposition reason for {row['dependency_id']}")
+            continue
         if row["operational_state"] != expected:
             raise ValueError(f"inconsistent operational state for {row['dependency_id']}: expected {expected}")
+
+        if row["forward_status"] == "FORWARD_PIT_CERTIFIABLE":
+            if (not source_ids and not upstream) or any(
+                sources[source_id].get("forward_status") != "FORWARD_PIT_CERTIFIABLE"
+                or not sources[source_id].get("evidence_path", "").strip()
+                for source_id in source_ids
+            ):
+                raise ValueError(f"missing certified forward source evidence for {row['dependency_id']}")
+            if any(known[key]["operational_state"] != "CURRENT_RESEARCH_ELIGIBLE"
+                   for key in upstream):
+                raise ValueError(f"unqualified upstream dependency for {row['dependency_id']}")
+
+    visiting = set()
+    checked = set()
+
+    def check_lineage(key):
+        if key in visiting:
+            raise ValueError(f"cyclic dependency lineage: {key}")
+        if key in checked:
+            return
+        visiting.add(key)
+        for parent in _split(known[key]["upstream_dependency_ids"]):
+            if parent not in known:
+                raise ValueError(f"unknown upstream dependency for {key}")
+            check_lineage(parent)
+        visiting.remove(key)
+        checked.add(key)
+
+    for key in known:
+        check_lineage(key)
 
 
 def validate_g69(rows: list[dict[str, str]]) -> None:
@@ -98,9 +156,17 @@ def write_derived_matrices(rows: list[dict[str, str]], sources: dict[str, dict[s
     _write(target / "historical_censoring_and_gaps.csv", DEPENDENCY_FIELDS, [row for row in current if row["historical_status"] == "HISTORICAL_FAIL"])
 
 
-def _read_rows(path: Path | str) -> list[dict[str, str]]:
-    with Path(path).open(encoding="utf-8", newline="") as handle:
-        return list(csv.DictReader(handle))
+def _read_rows(path: Path | str, fields: list[str]) -> list[dict[str, str]]:
+    with Path(path).open(encoding="utf-8-sig", newline="") as handle:
+        reader = csv.DictReader(handle, strict=True)
+        if reader.fieldnames != fields:
+            raise ValueError(f"invalid registry header: {Path(path).name}")
+        rows = []
+        for row in reader:
+            if None in row or None in row.values():
+                raise ValueError(f"invalid registry column count: {Path(path).name}:{reader.line_num}")
+            rows.append(row)
+        return rows
 
 
 def _split(value: str) -> list[str]:

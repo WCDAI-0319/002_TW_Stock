@@ -1,164 +1,42 @@
-# Workspace Policy
+# 工作、Git與資料保存
 
-## Active main-only lifecycle
+## 寫入範圍與身分
 
-For new tasks the main control pair and the same TASK own dispatch, continuity
-and stop evidence. CENTRAL/DISPATCH_CONTRACT.md specifies the transaction
-sequence. The execution-planner Skill owns the execution procedure.
-Check scope, dependencies and shared state before native dispatch. Reuse an
-eligible saved Agent first. Keep requested and observed configuration distinct.
-The original Writer integrates and publishes. Use materiality, affected checks,
-exact-source CI, existing research owners and Git-based recovery.
+本工作副本僅屬 WCDAI-0319/002_TW_Stock。Run One（001_stock-strategy，原資料根 飆股）及其他 Repo 遞迴唯讀，只對002提交／push。修舊程式使用本工作副本。
 
-The manual `do job` entry and supervisor initiation use the same main-only
-transaction. For publication, admission, activity and closure, follow
-`CENTRAL/DISPATCH_CONTRACT.md` and the main-only Planner procedure.
-The old READY, `gpt-dispatch`, ingress, lock, plan transport and ACK passages
-below apply to the retired execution path. Their exact historical context is
-`c844c9acf75af55798b3a3138d73467b7ed69e20`. Shared research, data, model and
-reserved-decision rules retain their existing owners. The main-only workflow
-selects checks from the source delta.
+運算輸出、快取、日誌、本機路徑、暫存及金鑰設定使用被Git忽略的DATA/local或程序環境。研究報告／交付物放RESULTS；不覆寫既有帳戶、原始資料、計算來源、FREEZE或歷史報告。新策略另存工作版本；2026 策略結果依 SPEC 封存。
 
-## Read Minimization
+## Git與保存
 
-README owns minimal recovery. Keep recovery task-scoped and RESULTS/HISTORY cold
-unless an exact active gate points there. After RUNNING, the selected Execution
-Planner owns semantic slices, hash/baton reuse and task context inventory.
+已授權單線研究／治理預設直接commit／正常non-force push main；只有真實修改衝突或獨立重構需要才用branch／PR，沒有任意merge／部署授權。push前核修改範圍、原HEAD及遠端；移動或衝突先查證，保留無關變更。ChatGPT GitHub Plugin寫入詢問是帳戶設定，與Codex獨立Git認證分開；本政策不改該設定。
 
-## Authority Routing And Token-Efficient Recovery
+Git保存文件／程式修訂；Git無法恢復的唯一資料才需實體備份。分類或過期標記不是刪除授權。結論與淘汰理由留原REPORT；既有 RESEARCH_KNOWLEDGE_REGISTRY 供 002 研究索引與復用；HISTORY只留既有冷封存，不每輪複製報告或另建knowledge registry。整理導航時保留原REPORT／TASK、來源版本及必要入口，不把歷史UNKNOWN改成當時PASS。
 
-- One mutable fact has one canonical owner: mainline conclusions in CURRENT_STATUS; active dispatch INPUT/STATE on main and the same TASK; formal model rules in MODEL; data semantics/PIT in DATA_CATALOG; source/hash/provenance in SOURCE_MANIFEST; terminal results in RESULTS; decisions/plans/requests in their HISTORY zones. User authority is highest. DISCUSSION_BRIEF and historical/bootstrap files are not current authority; OPEN_PROBLEMS owns only non-mainline backlog.
-- CURRENT_STATUS replaces superseded narrative with current conclusions, blockers, boundaries, next gate and exact cold evidence pointers. A task result does not close a Job. Terminal main packages synchronize the exact Task status and clear only that Task's active_task_id before exact-SHA CI/ACK; ACK rejects stale or uncommitted current truth. Job completion and the next Job remain separately authorized.
-- Approved semantic ownership changes synchronize all affected canonical owners in one authorized transaction; conversation-only boundaries are not durable authority. Frozen authority is consumed by exact path/hash, not copied or reinterpreted.
-- Dispatch binds task/Job/user intent, authority/base/executor, reserved decisions and measurable acceptance. Payload integrity/existence is mandatory; arbitrary small byte limits are not.
-- One primary human result and one machine manifest per task where practical; unique evidence and required lifecycle records retain their meaning. Evidence-preserving execution/receipt/rollback minimization is HOW owned by Execution Planner and selected children. Token savings are never invented.
+## 檢查與敏感資料
 
-### Advisory Intelligence And Runtime Routing
+一般程式核受影響行為，治理文件做一次權責／連結／範圍一致性檢查；保留合理全測。研究或Champion變更才驗來源／PIT／帳務／KPI。未受影響且適用的PASS證據復用，文件不觸發研究重跑。reviewer可按需要使用，不是固定第二審批，也不設核對者硬上限。
 
-Deterministic authority, tests, CI, hashes and PIT/source evidence outrank Jev.
-Confidence is metadata, never a universal threshold. LOW may decide reversible
-noncanonical read/routing choices; MEDIUM may rank already lawful paths subject
-to evidence; HIGH remains advisory except the exact preauthorized reversible
-DECIDE_WITH_GUARDS resolver after deterministic guards and protected rollback.
-Jev cannot create truth, alter Job/KPI/2026/Freeze/production or reserved authority.
+沿既有Actions核成果source精確SHA；paths-ignore、cancel-in-progress、依賴cache與timeout保持。純敘事closure可[skip ci]引用source CI，不冒稱closure自身PASS；混合程式／模型／來源／帳戶證據仍走原CI。
 
-Eligible checkpoints and their skip/fingerprint contracts remain checked in
-SKILL_ROUTING_POLICY and jev_checkpoints. Selected procedure owns their execution
-schedule, minimized inputs, cache and fallback. Jev is optional: a unique legal
-answer skips it and unavailable/malformed advice is cached for the unchanged
-decision fingerprint. New thin-task terminal path review accepts a hash-bound
-independent reviewer or actual Jev advice through the focused schema; no unrelated
-SKIPPED checklist is required. Scientific readiness and release proof remain
-owned by their selected Skills. Historical checkpoint schemas retain their rules.
-Next-runtime recommendations remain advisory, not current host capabilities.
+API key只在真正Jev呼叫時按既有loader讀程序環境或gitignored本機設定所指既有.env，值只留Adapter私有記憶體／認證header。不改全域環境、不放程式、TASK、CI secrets或日誌；普通route／guard／狀態不讀憑證。Jev只接任務摘要及允許選項，不外傳raw行情或完整帳戶。不申請／購買新key。
 
-The active main-only entry follows CENTRAL/DISPATCH_CONTRACT.md for routing.
-AI_RUNTIME_LEVELS owns the single mapping. The parent Agent keeps its existing
-default or explicitly assigned configuration. A work class directs the work
-unit and is not a Writer admission requirement. L1–L5 remain automatic when
-eligible; L6 requires exact explicit user scope approval and stays sealed by
-default. Keep requested and observed configurations separate. A child never
-inherits Writer authority from a routing recommendation.
+任務生命週期、派工、路由、原生回執及故障接續由[DISPATCH_CONTRACT](DISPATCH_CONTRACT.md)管理；操作清單用[Planner](../SKILLS/execution-planner/SKILL.md)。本文件只管理寫入、Git、資料保存與檢查邊界。
 
-For the retired executor and frozen receipts, read the historical version at
-`c844c9acf75af55798b3a3138d73467b7ed69e20`.
+## 研究治理的執行邊界
 
-### Bounded Automatic Retry
+研究／新模型定版／紙上與 LIVE 的證據強度，以 [資料可信度與三級驗收](../DATA/PROJECT_DATA_TRUST_POLICY.md) 為單一判定入口；本文件不另造第二套 gate。**候選探索的資料缺口、公司行動或 CI 未完成只阻擋受到重大影響的宣稱與驗收**，其他獨立研究沿原合法 task 繼續；同時不准將錯誤／前視資料當合格正式績效。對歷史事件先核實際持股與可能影響額，再決定是否補完整原件，避免逐筆全資料補齊成為全域前置。
 
-One durable budget per canonical unit/normalized causal predicate/mechanism:
-initial, retry #1, retry #2; failed retry #2 is EXHAUSTED, never retry #3.
-Continue/replan/agent/host/thread/label/wrapper changes and A -> B -> A do not reset
-it. job_controller guarded attempts and retry_guard own reservations/accounting;
-reserve durably before execution, resolve unavailable results before replay.
-The immutable task-bound plan fixes aliases, inputs, commands and alternatives.
-New causal bytes require verified declared evidence; explicit user reopen is
-exact task/unit/path ingress and one-use. No caller boolean grants a reset.
-After exhaustion continue an authorized actionable different mechanism; otherwise
-report all attempts, dispositions and exact unblock evidence. Jev may rank lawful
-alternatives, never change accounting. No additional controller/service is added.
+002 只處理本專案核准的台股資料與帳務。跨 Repo 可唯讀承接**治理程序**，不得帶入其他專案的策略、資料、任務、驗收與回執。治理修訂只適用新研究判定，不回寫舊 TASK、既有 FREEZE 或正在進行的原生 Executor。
 
-## Skill-First Dispatch Contract
+## 002 研究權威
 
-DISPATCH_CONTRACT owns pre-lock binding/publication. WORKSPACE_POLICY is the sole
-WHEN owner; selected Skills own HOW. After the accepted Planner migration's
-terminal PASS/exact CI/ACK, every newly acquired ROADMAP_JOB lock enters
-SKILLS/execution-planner/SKILL.md before canonical mutation. GPT supplies the
-thin intent, not detailed unit order, Skills, rollback/check schedules or runtimes.
-The exact pre-migration lock retains its original contract and cannot self-host.
-Bounded standalone child Skills remain callable without whole-task orchestration.
+SPEC、ROADMAP、MAINLINE_AUTHORIZATION 及 ACTIVE_JOB_CONTRACT 組成研究授權。GIM、模組定版與來源認證沿 MODEL 和 DATA 權威。跨 Job、Freeze、production、2026 開封和重大研究取捨由使用者決定。舊 READY／ACK 工具、已驗收紀錄及其完整規範以 [歷史 Git 版本](https://github.com/WCDAI-0319/002_TW_Stock/blob/46f81bb6ceacd566afe91df58afd41fbdc1c38f5/CENTRAL/WORKSPACE_POLICY.md) 查閱。
 
-The checked Action x Owner x Invalidation contract below retains deterministic
-selection authority. scope_paths means intended mutation only; read_paths never
-selects an owner. Explicit known task_actions and actual semantic mutation owners
-select children. Ordinary lifecycle writes remain generic; unknown/duplicate
-actions and undeclared mutations fail closed. No global supporting method removes
-a project requirement. The Planner compiles exact paths within the user's domain
-envelope before mutation; a discovered inventory cannot enlarge that envelope.
+Internal `COMPLETE` and `BLOCKED_PATH` are checkpoints inside the authorized Job envelope. Keep working on independent in-scope units until the Roadmap completion or reserved-decision conditions apply. No daemon, watcher, background service or second controller is required.
 
-Children own their reads, work, applicable/full checks and scoped completion proof.
-In orchestrated mode Planner composes them; children return structured outcomes
-and never dispatch siblings. skill_router is the selection/receipt library,
-work_unit_router/runtime_levels the runtime/reuse library, retry_guard accounting,
-job_controller lifecycle/reserved guards, and jev_checkpoints the adviser seam.
-Terminal/finalizer accepts the frozen ledger and receipts; it does not replan or
-rerun unchanged work. Exact-SHA CI retains universal integrity and runs only
-invalidated/fresh-required selected checks. Domain proof is not generic CI.
-Deferred architecture review is advisory and cannot interrupt lawful ACTIVE work.
+## 舊工具的機器相容投影
 
-Validation is layered. Unit work uses focused Skill-owned checks and exact local
-regressions. Milestones integrate affected inputs and reuse stable PASS receipts.
-Terminal runs the full required lifecycle/source/conclusion/accounting checks at
-the final stable fingerprint, then consumes sealed receipts and exact CI/ACK.
-Neither an ordinary Candidate nor a small deterministic repair pays every terminal
-suite. Unknown/changed inputs still invalidate the affected predicates.
-
-Planner may append a newly discovered child only under an original dynamic class:
-exact owner/action/path/dependency/Skill/runtime/output constraints, unchanged
-intent, immutable authority base, reserved decisions and retry owner. In-envelope
-deterministic repairs with a proved cause, fixed bounded paths, checks and existing
-retry headroom continue on the same lock without another Go. Unproved scope,
-authority/scientific-rule change or an exhausted causal mechanism uses the existing
-gate. A plan successor changes representation and receipts, never user permission.
-Historical plans/grants stay exact Git evidence; the published current plan is the
-sole live representation until ACK retires transport to the task manifest.
-
-Prospective phase-classified work batches source building, fixed replay,
-registration and deterministic coverage within one material milestone when
-dependencies, actors and scope permit. Independent reviews belong at material
-decision boundaries and require the decision they can affect plus exact evidence;
-micro-step labels alone do not justify another review. A new phased dynamic branch
-has the same evidence requirement, in addition to its original authorized class.
-Without such evidence, absorb the work into the current milestone or backlog it.
-Batching preserves every discovered contract, consumed output and selected owner
-Skill; command/retry ownership and material review barriers remain exact.
-Legacy unphased and frozen plans retain their historical contract and receipts.
-
-Before sparse terminal validation, recover the transitive exact Git closure of
-declared task effects, read/check sources, selected Skill dependencies, consumed
-repair sources and hash-bound Registry/model/source/evidence references. Verify
-HEAD/index/blob and evidence hashes before materialization; reject drift or unsafe
-references. Recovery grants no write or scientific authority. The task manifest's
-substance identity excludes only plan/receipt packaging verified separately, so
-sealed receipts do not require a self-referential manifest hash.
-
-## Workflow Governance And Delegation
-
-The role and decision boundaries in this section remain current. The READY,
-lock and transport sequence here describes the historical controller.
-
-GitHub is the durable project truth. The user owns reserved decisions; ChatGPT coordinates intent, architecture, material research direction, Job authority and reserved decision packages; Dot may supervise recovery, continuation, monitoring, routing and escalation; Codex Execution Planner owns task decomposition/orchestration and the executor owns repository changes, tests, audit and evidence; Jev makes only typed bounded choices within delegated authority. Dot session state, chat context, and Jev output are not independent controllers or canonical knowledge. The manual ChatGPT-to-Codex `Read`/`Go`/`Continue`/`do job` path remains valid. Both manual and supervisor entrances must compare exact task/input/base identity before READY publication and RUNNING acquisition; a stale or occupied lock is never overwritten. A supervisor may run continuously only as a consumer of the one repo control plane.
-
-The shared lifecycle is RECOVER -> SCENARIO INVENTORY -> PREAUTHORIZATION CHECK -> TASK CLASSIFICATION -> SKILL/RUNTIME/JEV ROUTING -> READY -> RUNNING -> BOUNDED WORK UNITS -> DETERMINISTIC VALIDATION -> MATERIAL JEV CHECKPOINT -> COMPLETE -> AUTHORIZED CONTINUATION OR USER GATE. READY publication belongs to the authorized control plane; Codex remains the single canonical writer after its atomic RUNNING lock. Internal checkpoints do not terminate a Roadmap-Job lock.
-
-Before freezing a new Job or material governance/architecture task, the coordinator records a concise Scenario Inventory. The active Contract exposes each foreseeable decision's scenario, permitted action and paths, actor, guards, evidence, rollback, and escalation as `PREAUTHORIZED`, `PREAUTHORIZED_WITH_GUARDS`, or `RESERVED_USER_DECISION`. A new situation first tests membership in an approved class; uncertainty does not silently expand the class. Routine same-Job continuation, deterministic checks, mechanical repairs, bounded candidates, and lawful next experiments are preauthorized within the Contract. Research-baseline adoption is guarded only when that Contract explicitly grants it and exact evidence passes; evidence-dominant same-Job research-baseline adoption is autonomous under the effective Job authority, with model lifecycle/source validation preserved; unresolved material trade-offs remain reserved. Guarded governance MOVE/MERGE/ARCHIVE/SLIM requires classification, canonical-owner/reference checks, proven exact rollback and preservation of unique evidence; Backup is selected only for a protected rollback need. Freeze/production, cross-Job transition, 2026 access, hard-guard relaxation, new paid access or credentials, unique-evidence deletion, irreversible action, and unresolved material strategy choices remain user decisions. A child unit inherits approval and does not create a second gate.
-
-The deterministic child-library bundles preserve selection roles: `governance_audit` = workspace-hygiene -> rule_audit; `governance_repair` = workspace-hygiene -> rule_audit -> protected rollback when required -> repair -> workspace-hygiene; `repository_cleanup` = workspace-hygiene -> rule_audit classification -> protected rollback when required -> cleanup -> workspace-hygiene; `architecture_cleanup` adds a final rule_audit. Add data only when DATA meaning, provenance, ownership, or readiness is in scope. Backup protects rollback; rule_audit decides governance semantics; cleanup executes a classified disposition; workspace-hygiene observes actual state. Future thin intents state WHAT; Planner derives composition from this contract.
-
-Jev delegation is `DECIDE` for low-risk reversible noncanonical read/routing choices, `DECIDE_WITH_GUARDS` for an allowlisted reversible repo action after deterministic guards and backup, and `ADVISE_ONLY` for canonical authority, PIT/source certification, hard PASS/FAIL, Freeze/production, cross-Job transitions, unique-evidence deletion, and other reserved gates. Invoke compact batch classification only for material ambiguity; unchanged decision-class plus evidence fingerprint may reuse a cached answer. A deterministic unique answer, irrelevant checkpoint, unavailable credential, or malformed response records an explicit skip/fallback. Never invent a confidence cutoff or treat advice as authority. Only already permitted local Jev credentials may be used transiently in process memory; never print or persist a value.
-
-Normal recovery reads README -> CURRENT_STATUS -> active control pair -> exact needed owner/evidence pointer. Query the research knowledge registry before reopening a closed path; an unchanged hash permits reuse only when trustworthy content or a sufficient semantic baton is available. Filter large tables before semantic review, keep RESULTS/HISTORY cold, carry continuation deltas and pointers, and never claim invented token savings. Broken canonical pointers, missing required skills, routing projection drift, nonautomatic runtime activation, and absent future scenario/reserved-gate fields are deterministic failures where checked by tooling and CI.
-
-The following machine block is the human-owned routing contract. `tools/workflow_policy_projection.py` verifies its SHA256 and projected fields in `CENTRAL/SKILL_ROUTING_POLICY.json`; the JSON is an enforcement artifact, not a second policy owner.
+下方保留既有投影，使 002 Job 權限、驗收與歷史讀取器保持可解析。現行主派工與子任務的權責由 DISPATCH_CONTRACT 管理。
 
 ```workflow-routing-projection
 {
@@ -582,267 +460,3 @@ The following machine block is the human-owned routing contract. `tools/workflow
   ]
 }
 ```
-
-## Temporary Research-Artifacts Lane
-
-- `gpt-dispatch/TEMPORARY/` is the non-canonical execution/control scratch lane, distinct from `gpt-dispatch/DATA/Download/`. Use it only when intermediate work has real recovery value; trivial scratch files need no manifest ceremony. Canonical governance, model, code, data, and results remain forbidden to GPT.
-- Its `TEMPORARY/MANIFEST.csv` owns `task_id,main_base_commit,path,created_at,topic,artifact_type,purpose,source_or_basis,status`; status is `TEMPORARY`, `PROMOTED`, `SUPERSEDED`, or `DISCARDABLE`.
-- A managed, fully mapped `PROMOTED`, `SUPERSEDED`, or `DISCARDABLE` temporary set is non-blocking. Unmanaged, ambiguous, conflicting, or `TEMPORARY` active-owned files fail closed at preflight.
-- A Temporary Sweep is required only before canonical promotion, formal phase/job closure, or approved cleanup execution.
-- Cleanup planning may precede sweep closure. Approved scenario classes may execute guarded MOVE/MERGE/ARCHIVE/SLIM after sweep, classification, reference checks, and backup without another routine approval. Unique-evidence deletion and out-of-envelope destruction remain reserved. Cleanup never deletes a temporary artifact without a manifest disposition and mapping.
-
-## Folder Ownership
-
-- `CENTRAL/` is limited to active authority and concise current recovery aids; `gpt-dispatch` solely owns active control files. Completed audits belong in `RESULTS/`; historical decision/execution streams and dated superseded deltas belong in `HISTORY/`.
-- `tools/` is limited to repository/local operational tooling. Model and research runners belong with their branch implementation under `CODE/`.
-- `CODE/` owns model/research implementation and branch-local runners.
-- `RESULTS/` owns reports and completed audit evidence, not active governance authority.
-- `HISTORY/` owns archived decisions, logs, superseded evidence, legacy ingress records, and backups. `HISTORY/ingress/` is retired as a normal workflow lane: do not add newly consumed transport there. Existing items remain only when durable value is active or uncertain and must be classified in the applicable result before any deletion.
-- Main has no `DATA/Download/` lane. A local managed `TEMPORARY/` scratch lane is permitted only under the manifest contract; `gpt-dispatch/DATA/Download/` is temporary ingress only and must never become canonical truth.
-
-Repository-architecture rule audits must inventory these folders and classify every unexpected file; textual consistency alone is insufficient.
-
-## Model Validation And Remote CI Gate
-
-`SKILLS/validation/SKILL.md` owns the Candidate/Freeze promotion transaction. Candidate/Freeze promotion cannot bypass Validation; direct MODEL/LATEST writes that skip declared/effective dependency completeness checks are prohibited. `tools/model_version_audit.py` and `tools/model_reference_audit.py` are selected Validation Skill CI guards. During an explicit migration gate, CI verifies that the gate is present; ordinary model research/promotion remains fail-closed until a validated module Version cutover.
-
-During any model research, optimization, or comparison, if an alternative has a clear purpose **or** a concrete benefit in any meaningful dimension, preserve it as traceable Candidate/Job evidence before it is discarded or the phase closes. Candidate creation, modification, comparison, combination, retention, promotion within the active Job, replacement, and rejection are autonomous unless the active Job Contract explicitly reserves an irreducible material trade-off. Freeze alone remains user-owned. Candidate status never replaces the current/frozen pointer or Validation requirements where those apply.
-
-Normal model-research lifecycle is `research/data -> optimize -> Candidate -> validation -> profit_sum/performance as applicable -> iterate optimize when evidence warrants -> finalist Candidate(s) -> GPT coordinator review -> user Freeze -> validation Freeze profile -> release`. Not every task needs every procedure. `profit_sum` is the Job2 stacked/yearly-reset lens; Performance evaluates a fixed Candidate/package; Validation owns integrity/governance rather than performance. Project-local TW_Stock skills are the domain procedures; global methods are supporting HOW, and coordinator planning is never recreated as Codex HITL.
-
-- The sole terminal-main-push path is `tools/finalize_dispatch.ps1`: validate the selected evidence's exact full task id/status and any terminal `CURRENT_STATUS` token locally, commit/push that final evidence, verify the exact pushed `main` SHA has a completed successful `.github/workflows/governance.yml` run, then control-plane ACK. Authentication discovery for that verification prefers `GITHUB_TOKEN`/`GH_TOKEN`, then the configured Git credential helper for `https://github.com`; credential material is never logged, stored, or committed. Authentication, query, missing run, pending run, cancelled run, failed run, wrong branch, or wrong commit all fail closed. No main change is permitted between this remote-green check and the control-plane ACK.
-
-## Bootstrap Gate
-
-Normal mainline work may begin only after bootstrap reaches the user approval gate.
-
-Bootstrap must complete governance skeleton, Mission migration, Initial Files classification, `MIGRATION_COMPLETENESS_AUDIT`, `NEW_PROJECT_FIT_AUDIT`, final governance/rule audit where applicable, bootstrap archival under `DATA/Initials/`, Git exclusion for `DATA/Initials/`, GitHub repository identity verification, and Genesis Backup.
-
-## Historical Local Tool Architecture
-
-- `GOVERNANCE_REOPEN` is the first-class corrective path from a terminal COMPLETE/BLOCKED/FAILED Contract; its default remains same-Job. It requires a task-bound `USER_AUTHORIZED_REOPEN` ingress, identical `reopen_job` and optional `reopen_from_job` metadata in the READY pair and ingress, no conflicting active task, false and matching 2026 state, canonical Contract reference, ROADMAP_JOB scope, and an exact main base/input. The target `reopen_job` must equal dispatch `mainline_job`. Omitted `reopen_from_job` means that same target must match the current Contract and MAINLINE_AUTHORIZATION. An explicitly named `reopen_from_job` must match both current owners; a different target must be the immediately preceding Roadmap phase, never an arbitrary backward jump or forward transition. This authorization is exact-task/input and one-use through the durable RUNNING lock; it never carries to later tasks. Preflight acquires RUNNING before the same owning executor may reactivate the authorized target Job and synchronize its canonical authority; prior terminal evidence and forward-transition history remain immutable. Subsequent target-Job work inherits its normal authority, and later forward re-entry requires a new normal explicit GOVERNANCE_TRANSITION. Reopen does not grant Freeze, production promotion, later Jobs, 2026 access, paid access/credentials, hard-guard relaxation, unique-evidence deletion, or an automatic research READY. Evidence-dominant research-baseline choices follow the composed authorized Job envelope and lifecycle guards. Future corrective reopens use normal preflight without a separate activation workaround. ACTIVE_JOB and forward GOVERNANCE_TRANSITION remain distinct fail-closed paths.
-
-- `gpt-dispatch` authoritatively owns only `CENTRAL/CODEX_INPUT.md`, `CENTRAL/CODEX_JOB_STATE.md`, `DATA/Download/**`, and `TEMPORARY/**`; inherited repository files on that branch are a non-authoritative snapshot. Main never merges dispatch transactions.
-- `main` owns canonical implementation, research, governance, results, and checkpoints. Local execution reads `origin/gpt-dispatch` through Git objects/runtime copies only.
-- Feasibility is available for dispatches that need it, but is not mandatory for every READY transaction. When declared as a `FEASIBLE` reference, it must validate against the task and starting main commit; a declared required feasibility proof may not be deferred to execution.
-- `do job` names the common executor entry, whether initiated manually or by a supervisor. At task start it reads fresh remote dispatch metadata before evaluating local hygiene, validates the exact main base and a READY pair, then atomically publishes `READY → RUNNING` on `origin/gpt-dispatch` with `executor_status: ACTIVE`. ACTIVE means the executor is continuing in its present control flow, not merely that a lock was once acquired; the executor must not intentionally end its turn with a progress-only response while lawful execution remains possible; an intermediate commentary checkpoint does not end execution. Normal work remains ACTIVE through its genuine `COMPLETE`, evidence-backed `BLOCKED`, or evidence-backed `FAILED` durable main checkpoint and matching terminal dispatch publish.
-- Normal READY execution inherits a matching ACTIVE Job Contract. A first-class `GOVERNANCE_TRANSITION` READY is the post-terminal forward cross-Job path and is not a generic bypass: it requires a task-bound `USER_AUTHORIZED_TRANSITION` ingress, exact `transition_from_job` and `transition_to_job` metadata bound identically in the READY pair, a terminal non-ACTIVE Contract matching the current authorization, no conflicting active task, the next consecutive Roadmap phase, matching 2026 state, `ROADMAP_JOB` scope, and the exact main base. It cannot implicitly authorize Freeze, production promotion, unique-evidence deletion, or 2026 access. Preflight publishes RUNNING before the executor activates the target Job authority under that same task and outer lock; no separate activation commit or task is required.
-- `execution_scope` defaults to `TASK` for legacy bounded dispatches. `ROADMAP_JOB` means the composed SPEC + ROADMAP(active Job) + MAINLINE_AUTHORIZATION + thin ACTIVE_JOB_CONTRACT + task delta is the Decision Envelope and the one outer RUNNING lock spans its internal work units. Internal `COMPLETE` and `BLOCKED_PATH` states are traceable checkpoints, never gpt-dispatch terminals; a blocked path must enumerate and continue an actionable in-envelope alternative. A Roadmap-Job outer `BLOCKED` requires one evidence package containing the blocked prerequisite, attempted in-envelope paths, every unattempted path and its non-actionability, exact evidence needed to unblock, and proof that no other productive in-envelope path remains. `PENDING` remains limited to a Contract-reserved user decision. A supervisor runtime may watch and resume through the existing control plane, but cannot become a second canonical controller, acquire a second lock, or create unsynchronized truth. `CENTRAL/ACTIVE_JOB_CONTRACT.json` owns only the active pointer/authorization/runtime state. It cannot duplicate SPEC KPI or ROADMAP Job objectives/search/completion rules.
-- `PENDING` is only for an exact decision outside the active Job Contract or one of its explicit reserved-user decisions; record that decision and request with `set_executor_status.ps1 -Action PENDING`. In-envelope bugs, test failures, implementation choices, authorized source substitutions, candidate elimination, refactors, review findings, and repairable research failures are autonomous and must be repaired/rechecked without PENDING. `INTERRUPTED` is only for an external verification/result not yet available (including exact-SHA remote CI), an unavailable external dependency/input, an involuntary or unavoidable execution-environment/session ending, or a recoverable blocker that requires a future resume without a user decision. Completing a phase, backup, checkpoint, long duration, context conservation, or preference to stop never justifies `INTERRUPTED`. Once ACTIVE, continue through pre-check, backup, migration, post-check, local tests, commit, and push until a genuine external/user/blocker gate. Both activity markers are zero-side-effect and do not alter lock ownership, main checkpoints, or terminal ACK. `Continue` returns genuine PENDING/INTERRUPTED to ACTIVE on that same RUNNING lock without preflight or broad recovery. A second executor rejects a RUNNING task without rewriting it. Legal commits made by that same task do not self-stale it. An involuntary hard termination cannot always record a transition; the normal intentional path must therefore never yield while ACTIVE.
-- Activity and reserved approval are separate facts. PENDING -> ACTIVE, generic Go / Continue / resume, inferred intent, executor notes, advisory booleans and executor-written "user-approved" claims never approve a reserved action. A resumed executor may continue diagnostics and the non-destructive decision package while the named reserved proposal remains unresolved. Before ref deletion, force/history publication, unique-evidence deletion, Freeze/production or another reserved action, consume a separate coordinator-published exact task/input/base/pending-decision/action/target/current-identity/proposed-identity APPROVE receipt and explicit user authority evidence through the existing `job_controller.py` guard. Missing, DENY, stale or mismatched receipts fail closed. Preserve the pending proposal across Continue; retain exact atomic current-identity guards at the operation itself. The sole control plane owns receipt ingress; the executor cannot author or self-certify that approval. `CENTRAL/DISPATCH_CONTRACT.md` owns its construction/consumption procedure. Historical execution facts and failed approval claims remain immutable evidence, corrected by a new incident result rather than rewritten away.
-- Open-ended work is executed as bounded dependency or source-family units. Focused checks/replays are normal during those units; full-system replay is reserved for phase/terminal gates or a dependency change that requires it. Parallel agents are optional only for independent non-overlapping scopes.
-- Codex acquisition stays inside `RUN_TWO_ROOT`: unaccepted acquisition may use managed `TEMPORARY/`, while accepted durable raw may be written directly to `DATA/raw` with provenance. Windows Downloads is not a Codex staging lane.
-- Git history and backups are provenance, not current dispatch authority.
-- ChatGPT/PGT supplies intent and control-plane binding; Codex Planner orchestrates execution after RUNNING; Codex remains the sole canonical writer.
-- does not own project mission, model truth, data truth, or current strategy results
-- must not mutate Run One evidence
-- must preserve Job 0-5 gates and 2026 holdout discipline
-
-Runtime copies under `tools/.runtime/codex/` are generated local artifacts and must not be Git-tracked; supervisor capability must be verified from the installed runtime, not inferred from this path.
-
-### Execution, Handoff And Recovery Guards
-
-- New READY preparation binds the literal actual `execution_checkout`, `target_repo`, exact main base and original executor UUID. Immediately before publication, run `tools/validate_dispatch_content.ps1 -CheckExecutionReadiness -ExecutionRepoPath <actual checkout>` with the existing input/authority/required-skill checks. This read-only entry does not acquire RUNNING. `tools/execution_readiness.py` observes the same target before launch; a clean staging checkout cannot substitute for it. The control-plane publisher must use this preparation guard; an independent remote CI cannot observe the local desktop's cleanliness.
-- Normal preflight checks native Git exit codes, the full validated READY transaction, non-force publication, exact RUNNING parent/task/input/base/executor ownership and fresh remote main. CLI exit or EXECUTE text alone is insufficient evidence. A failed owned publication worktree/commit remains reachable through its runtime failure pointer; never overwrite moved refs or steal a lock.
-- A preflight failure after RUNNING publication remains STOP. Before yielding, fresh exact task/input/base/original-thread/checkout and the expected published transaction must be confirmed before the existing activity helper may persist same-lock INTERRUPTED through checked native Git and non-force publication. The helper pins the caller's expected ref/thread/base, checks the literal new commit's direct parent, and uses a task-local per-command native pre-push guard to require the exact advertised old OID/ref while preserving the configured original hook's arguments/input and rejection. Receive-pack checks that old OID atomically; ordinary non-force publication and fresh durable verification remain required. No persistent hook/configuration replacement, force or verification bypass is permitted. Preserve the failed publication worktree/commit and exact reason/checkpoint. A prepublication failure leaves READY; changed, foreign, unreadable or unconfirmed ownership/transition records HOLD without claiming interruption persistence; changes observed before publication remain untouched.
-- Before staging terminal evidence, main push and ACK, finalizer/terminal validation observe actual checkout readiness. Only explicitly task-bound staged paths in the terminal manifest (exact current input blob), the named result and finalizer-owned cadence state are eligible. Unstaged, unknown, unrelated or orphan generated backups stop handoff and remain intact. Existing managed TEMPORARY/runtime semantics remain in force; classification does not authorize ignore, auto-stage or deletion.
-- Cleanup permission comes only from the current approved task and exact file-level retention rows. Validate literal paths, hashes, live references, provenance, unique evidence and rollback before an approved move/delete. Validation alone grants no movement authority. Unknown rows are preserved while independent safe rows continue; no generic relocation framework is a research prerequisite.
-- Host/queue observations are diagnostic for a proposed automated transport/recovery action. They cannot certify released writer ownership or grant execution permission. Unsupported idle/released observations prohibit that unverified activation; they do not block an already authorized original-thread executor or research eligibility. Caller JSON, empty queues/locks and delivery receipts are not ownership certificates. Existing exact-lock CONTINUE and native commands remain the manual recovery path.
-
-### Bounded Governance And Finding Severity
-
-Governance may diagnose, repair, retry, resume and wait for CI inside the same explicitly approved task. Dot/supervisor must not automatically publish a follow-on governance READY. Audit -> repair -> acceptance -> repair recursion is prohibited. A new governance task requires a new explicit user command. Same-Job research/implementation autonomy remains governed by its canonical envelope. Scope outside the approved task is a `PROPOSED_SCOPE_EXPANSION` proposal and a user gate, not a new lifecycle state.
-
-A plan compilation failure before canonical work may close the original task as
-BLOCKED through the existing terminal path. `job_controller.verify_preplan_abort`
-solely owns the zero-effect/original-lock evidence predicate; Planner package,
-Skill receipt and CI entrances consume that verdict. No executable plan, domain
-PASS or completed work is invented. Preserve the original Input/Base/Writer,
-failure and retry evidence, Job truth, exact-main CI and matching ACK. An available
-authorized repair remains productive work and prevents premature BLOCKED.
-
-Runtime floors belong to each work unit. A stronger read-only native child does
-not raise its parent's model requirement. An L3 coordinator may use the Planner's
-`REVIEWED_INTEGRATION` only to import exact Git-blob/SHA256-bound bytes from an
-actual L4 child final result. The existing original writer, projected dependency,
-native parent/turn, protected Skills and terminal checks remain mandatory;
-semantic decisions stay with L4. A changed byte or rewritten child output fails
-the integration predicate. Synthetic journals establish tests, not host ability.
-
-`EXECUTION_BLOCKER` requires deterministic wrong authority/writer, false EXECUTE/COMPLETE, lock corruption, canonical/data corruption or comparable execution-safety failure. `HARDENING`, `CAPABILITY_GAP`, `EVIDENCE_ONLY` and `BACKLOG` do not block research by default. A theoretical concern, unavailable host observability or more desired evidence is not itself an execution blocker. Classify and cite the actual failure before imposing HOLD; unresolved critical blockers stay fail-closed. Routine approved deterministic repairs remain in the same task; noncritical findings do not spawn tasks.
-
-### Evidence Budget And Retention
-
-Default durable output is one human result, one machine manifest, necessary code/tests/policy/contract, a minimal required rollback manifest and unique non-rebuildable evidence. Existing lifecycle-required typed checkpoint/source records are permitted; do not duplicate their facts into derived packages. Disposable Git repositories, fixture stdout, repeated red/green logs, CI excerpts and reviewer scratch belong in temporary/CI/external storage unless uniquely necessary. Keep only a compact command/verdict/hash pointer when sufficient.
-
-Whole-repo cleanup uses exact file rows KEEP / COMPACT / DELETE / NEEDS_REVIEW, never age or DATA location alone. Record owner, live references, uniqueness, rebuildability, current model/Job reproducibility, PIT/source/lineage/registry dependency, supersession and rollback. NEEDS_REVIEW remains intact. Delete a directory only after every contained file is individually DELETE. Preserve current source/model/replay authority, major rollback checkpoints and unique evidence. Redundant backup bytes may be deduplicated only against retained exact bytes and a pinned Git rollback; no large duplicate backup is required merely to remove a duplicate. Preserve non-Git local bytes externally with readback/restore before destructive cleanup. A clean starting tree requires no gratuitous snapshot. Download remains transport-only and completed TEMPORARY artifacts need an explicit disposition/expiry.
-
-### Single Canonical Artifact Rule
-
-One logical artifact has exactly one canonical physical repository copy. Every
-other consumer references that owner; copy-as-dependency is prohibited. Relative
-symlinks are references when Git records mode 120000, they resolve inside the
-repository, and consumers read the owner's verified bytes. Recovery and CI must
-materialize these references rather than treating their target text as payload.
-An immutable historical snapshot or a separately timed source observation has
-its own identity; identical bytes alone do not prove identical artifacts.
-References are read-only consumers. A writer forming a distinct new artifact
-must replace its reference before writing, preserving the prior canonical bytes;
-it must not write through a reference and silently mutate other consumers.
-The one task-owned rollback copy/index and the verified external crash snapshot
-serve rollback only and do not create another current artifact owner. Historical
-citations retain their event meaning; they do not make old backups live authority.
-
-At a logical retention node, use KEEP for final results, unique evidence, lineage,
-rollback and unresolved provenance; REBUILDABLE-CLEANUP_CANDIDATE only for exact
-reconstructible superseded bytes with canonical references; IGNORE for generated
-runtime/cache copies. Classification is not deletion authority. Execute safe
-authorized rows under the existing Cleanup procedure, preserve every unknown row,
-and keep restore/source/hash proof. Git history/refs/pack slimming is measurement
-only unless separately explicitly authorized; file age or a large size is not
-permission. Logical canonical ownership can be slimmed without deleting bytes.
-
-## Agent Reuse And Parallel Dispatch
-
-This section solely owns reuse/delegation guards; Execution Planner owns their
-post-lock planning HOW. The coordinator owns shared definitions and reserved
-integration decisions; workers stay in their task domain and do not spawn cascades.
-Resume a trustworthy available same-lineage/domain handle before replacement.
-Continuations are delta-only with exact artifacts; replacement uses the smallest
-compact task baton after unavailable/failed/untrustworthy or intentional reset.
-New agents require independent domain/review, intentional reset or unavailable
-prior handle, not a stage/fold/Candidate/small-substep change. Shared-state work
-stays sequential with one writer. If two or more genuinely independent agents
-are needed, dispatch one parallel wave; minimum useful context/reuse is the target,
-not count. No persistent global registry/watcher/daemon is required. Reuse never
-weakens PIT, safety, evidence or independent-review requirements.
-
-## Run One Boundaries
-
-Run One repository:
-
-`https://github.com/WCDAI-0319/001_stock-strategy`
-
-Run One is evidence, research history, failure memory, regression reference, source/PIT/data-gap record, and source of validated contracts/reusable code/tests/skills where independently verified.
-
-Run One is not writable workspace, automatic Run Two architecture authority, or automatic formal-performance truth.
-
-Formal local roots:
-
-- `RUN_ONE_EVIDENCE_ROOT = 飆股`
-- `RUN_ONE_EVIDENCE_ROOT` access: READ ONLY
-- `RUN_TWO_ROOT = TW_Stock`
-- `RUN_TWO_ROOT` access: WRITE ALLOWED
-
-Do not mutate Run One.
-
-## Historical Data Download Ingress
-
-`gpt-dispatch/DATA/Download/` is the sole temporary GPT -> Codex attachment inbox. Files are consumed from remote Git objects/runtime copies without a main-side transient lane.
-
-Every Job must run this ingress preflight before substantive work:
-
-1. Scan the declared remote ingress through Git objects/runtime copies.
-2. Determine each file's canonical destination from the active Job and repository contracts.
-3. Validate the file sufficiently for ingestion, then route it through `TEMPORARY/` only if it has execution-time recovery value; otherwise materialize it into the correct canonical location or delete it after required provenance/hash/source metadata is preserved.
-4. Repair every active reference so no code, spec, manifest, audit, or output depends on a `DATA/Download/...` path.
-5. Delete the consumed ingress copy on `gpt-dispatch` through terminal ACK.
-6. Verify main has no `DATA/Download/` files and the dispatch inbox copy is removed at terminal ACK.
-
-This ordering is a hard gate: do not perform the main Job first and clean Download afterward. It prevents ghost references to transient ingress paths.
-
-Before any checkpoint/push, verify main has no `DATA/Download/` files. A terminal ACK removes the dispatch ingress.
-
-Do not use the inbox as canonical storage and do not archive new consumed transport into `HISTORY/ingress/`. The normal lifecycle is `Download → TEMPORARY if needed → canonical location or delete`; terminal ACK removes consumed inbox content.
-
-## Research Autonomy
-
-Use SPEC's current opening Job and separate explicit user opening authority to enforce the 2026 seal. Stage labels in procedure documents or historical evidence do not grant access.
-
-Apply the [project data trust policy](../DATA/PROJECT_DATA_TRUST_POLICY.md) to determine the admissible use of a source. Record a source gap against the affected unit and its dependent claims, and continue independent work within the existing authorization. Use the current task lifecycle, selected checks and exact-main CI and ACK for terminal publication.
-
-Durable research knowledge is owned by `CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json`. Keep only conclusions that constrain future research, with scope, KNOWN/SUPPORTED/FALSIFIED/OPEN status, exact evidence/hashes, remaining uncertainty, rejected repairs and allowed reopen conditions. New research must inherit applicable conclusions before experimenting. A conclusion change or revival of a rejected path requires a named allowed condition and new contrary or compatibility-reconciliation evidence; preserve the prior measured result. Unknown transferability is not permission to relabel an established scoped finding as unknown. `tools/research_conclusion_regression_audit.py` checks the current registry against the previous revision and typed terminal inheritance/path claims. Research contracts point to `terminal_manifest`; the selected Research Skill owns this audit and its completion receipt. Generic lifecycle/CI enforce that receipt. Human reports must agree with the typed claims; independent semantic review checks prose, which a deterministic schema checker cannot interpret universally.
-
-Strategy-content research is autonomous within constraints. Agents may propose hypotheses, formulas, module challengers, interaction tests, and repair strategies.
-
-Agents may not bypass PIT/source constraints, anti-overfit rules, validation gates, user approval, traceability, path/write boundaries, or 2026 holdout.
-
-## Coordinator Authority
-
-Coordinator may review outputs, check gates, detect conflicts, recommend GO/STOP, recommend candidates, and prepare next-job packages.
-
-Coordinator may not substitute for user approval, self-authorize job transitions, treat recommendations as consent, or choose final on the user's behalf.
-
-## Champion / Challenger Standard
-
-Validated/reproducible strong priors are mandatory incumbents/champions and must be included in comparison. They are not automatically frozen authority.
-
-Challenge only with concrete failure, PIT/source defect, materially different credible hypothesis, or meaningful chance to improve return, robustness, density, or execution.
-
-Replacement requires `CLEAR_ROBUST_WIN`: relevant Stage C validation passes; improvement is not one exceptional year or a few trades; primary KPI improves broadly across years/regimes or shows comparable structural advantage; no material worsening of downside, execution, concentration, parameter stability, PIT, or source; trade-offs are explicit.
-
-## Interaction Analysis
-
-When modules interact, use attribution, ablation, staged factorial, sequential conditional optimization, and frozen-module comparisons.
-
-Important interactions include Select x Entry, Select x G, Entry x G, Profit x Exit, Exit x G, Crash x Recovery, Crash x G, Market Safety x Allocation, Crash x Sizing, Allocation x capital utilization, and Profit x holding period.
-
-## Execution And Liquidity
-
-No fixed stock-selection liquidity threshold exists by default.
-
-Use execution-feasibility constraints such as ADV/turnover fraction, slippage, price limits, suspension, and fill feasibility.
-
-Daily action count has no fixed hard cap. Compare action burden, turnover and costs while preserving economic quality; SPEC owns the <=15 simultaneous active-holdings ceiling from Job4 onward. Historical Action10 evidence keeps its original assumptions but is not a prospective hard rule.
-
-Daily Action Plan should include ticker, action, buy/sell/hold/cancel, trigger, limit/execution constraint, size, priority, validity, cancel condition, reason, market state, crash/risk state, and model version.
-
-## Git Discipline
-
-- Confirm repository identity before connecting or pushing to a remote.
-- Do not push merely because remote connectivity succeeds.
-- Do not mix unrelated work into a checkpoint.
-
-## Backup
-
-Backup owns only exact rollback pins/manifests, necessary unreconstructible bytes, restore verification and rollback notes. Ordinary tracked edits use the reachable exact Git base/blob, with no physical backup generation. Select Backup for history-unreachability, unique non-Git/local state, external state, unreconstructible raw representation or a destructive unique-evidence guard requiring retained rollback. The procedure chooses a verified Git pin/manifest and compact reconstruction metadata before physical copies; copy only bytes Git plus that exact metadata cannot reproduce. Declaration/selection grants no reserved action approval.
-
-Genesis Backup is required after bootstrap audits and GitHub verification.
-
-## Audits
-
-Prospective ordinary research Candidates use one `RESEARCH_RECORD_V1` in their
-existing task evidence: exact definition/parameters, hash-bound parents and
-inputs/results, disposition, and named definition/evidence/disposition owners.
-They cannot own current composition, baseline adoption, promotion or a material
-architecture change. Those events retain complete Module Version transactions,
-lineage and snapshot validation; `MODEL/LATEST_MODEL.md` alone owns composition.
-Validation reverse-checks typed source/formation coverage for both formats.
-Historical snapshots and measured evidence are immutable; no historical event is
-reclassified to obtain lighter validation.
-
-<!-- MODEL_LIFECYCLE_COMPLETENESS: V1 -->
-
-Model lifecycle completeness remains fail-closed for Candidate/baseline/definition events, model representation migration and Candidate/Freeze validation under the Skill-trigger table. `SKILLS/validation/SKILL.md` solely owns reverse completeness, source/formation coverage, transaction/predecessor/reference checks and major/full validation. Historical snapshots/evidence remain immutable; no Candidate, Freeze or baseline permission changes. An unrelated governance or read-only terminal does not invoke validation. Generic lifecycle enforces selected-Skill receipts, including changed-owner omissions, rather than duplicating the procedure.
-
-`SKILLS/rule_audit/SKILL.md` solely owns scoped governance/authority/folder responsibility classification and duplicate WHEN/HOW detection. Workspace hygiene owns observations, backup owns raw rollback coverage, and cleanup owns authorized disposition. Bootstrap's historical audit requirements remain provenance and are not daily recovery triggers.
-
-Unresolved governance conflicts must be visible in `CENTRAL/CURRENT_STATUS.md` or the relevant audit record.
-
-## Autonomous Same-Job Continuation (GOVAUTO2)
-
-Task COMPLETE is not Job COMPLETE. SPEC owns global objective/benchmark/2026/holdings/G-defense rules; ROADMAP owns active Job objective/search/completion; MAINLINE_AUTHORIZATION owns cross-Job/user history; the thin active contract owns instance pointers/runtime only. The task delta cannot override canonical hard constraints.
-
-While alive/ACTIVE, Codex continuously diagnoses, repairs, compares, creates/rejects research Candidates and tests lawful in-envelope paths. Candidate failure, ordinary bugs/test failures, several unsuccessful iterations, task completion, or inconvenient context/session length do not justify Job closure. Stop only for JOB_OBJECTIVE_SATISFIED, evidence-backed EXHAUSTED_IN_ENVELOPE, RESERVED_USER_DECISION, recoverable EXTERNAL_WAIT_OR_DEPENDENCY, or exact UNREPAIRABLE_GOVERNANCE_OR_SOURCE_CONFLICT.
-
-Dot is the primary continuity supervisor/orchestration layer; Codex remains the canonical repo executor and single writer; GitHub/main remains canonical durable truth. Dot session state is not authority. It may initiate the same READY -> do job entry, monitor RUNNING without taking its lock, resume verified INTERRUPTED same-task work, wait/recheck external results/CI, recover runtime loss, and publish/trigger a lawful next same-Job research/implementation thin READY after valid terminal completion. A governance terminal never authorizes another governance READY; a new explicit user command is required. It cannot mutate main directly or invent authority. Manual and Dot entry resolve identical permission from identical canonical state. The permission role is vendor-independent `SUPERVISOR`; the current actor is `DOT`. Dot may use a connected local computer only when environment support and existing deterministic authorization permit it; this naming migration grants no new security or source-access permissions. Runtime availability and recoverability must be verified; a lost desktop connection alone does not prove an executor has stopped.
-
-`tools/job_controller.py` owns the one pure deterministic continuation resolver. It returns START_READY, MONITOR_RUNNING, RESUME_INTERRUPTED, WAIT_EXTERNAL_OR_CI, PUBLISH_NEXT_SAME_JOB_READY, USER_GATE, JOB_COMPLETE, BLOCKED_EXHAUSTED or REJECT_CONFLICT, with reason/evidence/fingerprint/notification requirements. The host adapter must supply fresh authoritative task/input/base identity; a label or cached session is not proof. Existing READY/RUNNING CAS and exact terminal-SHA/ACK gates remain mandatory. No daemon, watcher, background service or second controller is added to this repository.
-
-At every material research/implementation task terminal with an active Job and plausible next action, collect bounded candidates from terminal evidence, CURRENT_STATUS, ROADMAP and the Research Knowledge Registry. Deterministically exclude out-of-Job, reserved, closed, duplicate, missing-prerequisite and hard-constraint-violating paths first. Mandatory NEXT_TASK_REVIEW then invokes Jev on the lawful set for should-do/priority/value/bottleneck/information gain/effort/dependencies/uncertainty/runtime advisory. Codex verifies technical/source/data/runtime/acceptance/recovery feasibility before READY publication.
-
-Next-task order is deterministic lawful set -> Jev should-do/priority review -> Codex feasibility -> Dot continuity/publish. Typed dispositions are DO_NOW, DEFER, NO_ACTIONABLE_VALUE and CLOSED_BY_EVIDENCE. Closure requires independently verified deterministic corroboration; Jev alone never permanently closes a material path. Unavailable/malformed Jev is explicitly recorded and deterministic fallback may continue, but cannot prove exhaustion or closure. Deterministic guards always outrank advisory output. Jev cannot alter KPI, scope, PIT/source truth, cross-Job/2026/Final/Freeze/production or user gates.
-
-A next READY contains only task id, same Job and canonical authority pointers, bounded goal/scope, measurable acceptance, skill/runtime, exact base/hash/fingerprint and recovery note. No re-inline of KPI, full Job rules or history. Final/Freeze/production, cross-Job and the SPEC-designated 2026 opening, Primary KPI changes, new paid access/credentials, unique evidence deletion, material unresolved strategy/G-defense trade-offs, exhausted research below its Roadmap completion floor, and exhausted annual/jackpot Finalization deficits remain user-owned.
-
-GOVAUTO1 (`GOV-AUTONOMOUS-JOB-EXECUTION-CONTRACT-20260930`) is superseded and cannot execute. This migration does not authorize strategy replay inside GOVAUTO2, accept annual deficits as Final, lower stage floors, open 2026, or promote any model.

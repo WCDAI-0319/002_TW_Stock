@@ -1,31 +1,17 @@
 ---
 name: performance
-description: Procedure for performance after selection by CENTRAL/WORKSPACE_POLICY.md.
+description: Use to evaluate fixed strategies, portfolio accounting, yearly comparisons, idle cash, concentration, costs and profit attribution.
 ---
 
 # Performance
 
-Evaluate a fixed Candidate/package without changing its parameters. A Candidate need not already be Freeze. Performance owns trade/performance metrics, yearly tables, and applicable robustness, sensitivity, and attribution evidence; state source hashes, PIT status, data range, comparison basis, and 0050 convention. Label non-NAV work as diagnostic/equal-unit and expose blockers rather than inferring them.
+合併原 profit_sum。評估固定設定，不在評估時調參。
 
-Performance does not tune, promote, Freeze, or Release, and does not own structural Candidate validation. Its evidence informs Candidate comparison and a final user Freeze decision, but does not itself Freeze anything. Exclude 2026 before Job5, retain Run One as read-only evidence, and do not edit canonical `MODEL/`.
+1. 核共同本金、資料、連續帳戶、成本、成交路徑與 0050 基準；相同已完成結果复用。
+2. 依 SPEC 交付 KPI、逐年表、回撤修復、票數／換手、現金／預留／曝險、集中度與股票貢獻。
+3. 診斷錯過反彈、未成交與成本敏感度；將 2026 單年和連續帳戶分開。
+4. 指向完整帳戶與結果身分；其他人讀共用成果，不重算同一回測。
 
-## Complete procedure and completion evidence
+完成：比較可核對、口徑與限制清楚。主要基準不預設逐年重設本金；若另做 reset 診斷明確標示。
 
-Invocation and dependency selection belong solely to `CENTRAL/WORKSPACE_POLICY.md`.
-
-1. Read only: One fixed Candidate/package, definition/source hashes and allowed historical evidence. Compute full applicable yearly/regime robustness, costs, MDD/execution/attribution and benchmark comparisons without tuning.
-2. Record scoped pre-check authority, protected boundaries, inputs and blockers; do not convert an unsupported assumption into PASS.
-3. Perform this Skill's procedure above and retain exact reproducible output/evidence pointers. Another selected Skill retains its own HOW; do not duplicate it here.
-4. Run the Skill-owned checks below. At a policy-defined major node, include `major_checks`; these are part of this procedure, not generic lifecycle work. Domain-only procedures with no universal command use the named manual result covering the full applicable package.
-5. Record every executable exit/result and the named manual observations with exact task/input/base/status, scoped evidence path/hash, relevant source identities and unresolved findings. Missing/failed/skipped work cannot claim COMPLETE; FAILED/BLOCKED retains its exact reason and partial results. Stop on a violated guard, preserve evidence and restore only when the authorized rollback procedure requires it.
-
-```skill-postchecks
-{
-  "checks": [],
-  "major_checks": [],
-  "manual_checks": [
-    "fixed_candidate_full_performance"
-  ],
-  "owner": "SKILLS/performance/SKILL.md"
-}
-```
+002 的研究、模型及資料專屬要求依 [SPEC](../../CENTRAL/SPEC.md)、[Roadmap](../../CENTRAL/ROADMAP.md)、[模型架構](../../MODEL/ARCHITECTURE.md)及[資料可信度](../../DATA/PROJECT_DATA_TRUST_POLICY.md)。[原程序](https://github.com/WCDAI-0319/002_TW_Stock/blob/46f81bb6ceacd566afe91df58afd41fbdc1c38f5/SKILLS/performance/SKILL.md)供既有研究紀錄與專屬檢查查閱。

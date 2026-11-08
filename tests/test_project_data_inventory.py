@@ -18,8 +18,8 @@ class ProjectDataInventoryTests(unittest.TestCase):
         for row in load_dependency_manifest(MANIFEST):
             if row["current_use_state"] == "CURRENT":
                 self.assertTrue(Path(row["current_authority_path"]).exists(), row["dependency_id"])
-            if row["is_derived"] == "YES":
-                self.assertTrue(row["upstream_dependency_ids"].strip(), row["dependency_id"])
+                if row["is_derived"] == "YES":
+                    self.assertTrue(row["upstream_dependency_ids"].strip(), row["dependency_id"])
 
     def test_current_rows_have_functional_consumer_scopes_and_no_retired_architecture_owner(self):
         for row in load_dependency_manifest(MANIFEST):

@@ -1,5 +1,5 @@
 """Policy trigger regressions; fake transport only, never live API in CI."""
-import json,sys,unittest
+import json,sys,tempfile,unittest
 from pathlib import Path
 from unittest.mock import patch,Mock
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
@@ -10,6 +10,26 @@ def route_task(kind, **kwargs):
     return _route_task(kind,**kwargs)
 
 class AutoJevTests(unittest.TestCase):
+    def test_local_credentials_are_lazy_and_rejected_in_payload(self):
+        from tools.dispatch_jev import JevAdapter
+
+        with tempfile.TemporaryDirectory() as directory, patch.dict('os.environ', {}, clear=True):
+            root = Path(directory)
+            config = root / 'DATA/local/jev.json'
+            config.parent.mkdir(parents=True)
+            config.write_text(json.dumps({'credentials_file': '.env'}), encoding='utf-8')
+            (root / '.env').write_text('JEV_API_KEY=fixture-local-token\n', encoding='utf-8')
+            transport = Mock(side_effect=RuntimeError('offline fixture'))
+            adapter = JevAdapter(model='test', transport=transport, repo_root=root)
+            choices = {'A': 'first', 'B': 'second'}
+            with self.assertRaisesRegex(ValueError, 'sensitive value'):
+                adapter.choose({'summary': 'fixture-local-token'}, choices, 'Which?')
+            transport.assert_not_called()
+            result = adapter.choose({'summary': 'bounded scope'}, choices, 'Which?')
+            self.assertEqual('SERVICE_UNAVAILABLE', result['reason'])
+            self.assertEqual('Bearer fixture-local-token', transport.call_args.args[0].get_header('Authorization'))
+            self.assertIsNone(adapter.environment)
+
     def adapter(self,choice='SOL_XHIGH'):
         a=Mock();a.choose.return_value={'status':'success','choice':choice};return a
     def test_material_change_has_one_mapped_route_without_api(self):

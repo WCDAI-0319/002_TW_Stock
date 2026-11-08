@@ -5,6 +5,45 @@ from pathlib import Path
 
 
 class ProjectDataAuditTests(unittest.TestCase):
+    def test_current_registries_preserve_proxy_and_blocked_states(self):
+        from CODE.research.project_data_audit import (
+            load_dependency_manifest, load_source_registry, validate_dependency_manifest,
+        )
+
+        rows = load_dependency_manifest(Path("DATA/PROJECT_DATA_DEPENDENCY_MANIFEST.csv"))
+        sources = load_source_registry(Path("DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv"))
+        self.assertEqual(69, len(sources))
+        self.assertEqual("FORWARD_PIT_CERTIFIABLE", sources["SRC_TWSE_MI_INDEX_D5"]["forward_status"])
+        self.assertIn("2,194-row", sources["SRC_TWSE_MI_INDEX_D5"]["schema_version_evidence"])
+        validate_dependency_manifest(rows, sources)
+        eligible = next(row for row in rows if row["dependency_id"] == "CRASH_D5_RAW")
+        source_id = eligible["forward_source_ids"]
+        for patch in ({"evidence_path": ""}, {"forward_status": "FORWARD_PIT_NOT_CAPABLE"}):
+            invalid = {**sources, source_id: {**sources[source_id], **patch}}
+            with self.assertRaisesRegex(ValueError, "missing certified forward source evidence"):
+                validate_dependency_manifest(rows, invalid)
+
+        blocked = [{**row, "operational_state": "BLOCKED"} if row is eligible else row for row in rows]
+        with self.assertRaisesRegex(ValueError, "unqualified upstream dependency"):
+            validate_dependency_manifest(blocked, sources)
+
+        historical = {**eligible, "forward_status": "FORWARD_PIT_NOT_CAPABLE",
+                      "operational_state": "HISTORICAL_RESEARCH_ELIGIBLE"}
+        validate_dependency_manifest([historical], sources)
+        with self.assertRaisesRegex(ValueError, "independent historical evidence required"):
+            validate_dependency_manifest([{**historical, "notes": ""}], sources)
+
+    def test_source_registry_rejects_a_shifted_column(self):
+        from CODE.research.project_data_audit import load_source_registry
+
+        original = Path("DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv").read_text(encoding="utf-8")
+        header, first, *_ = original.splitlines()
+        with tempfile.TemporaryDirectory() as directory:
+            registry = Path(directory) / "sources.csv"
+            registry.write_text(header + "\n" + first + ",EXTRA\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "invalid registry column count"):
+                load_source_registry(registry)
+
     def test_forward_certified_historical_fail_maps_to_shadow(self):
         from CODE.research.project_data_audit import classify_operational_state
 

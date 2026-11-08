@@ -59,7 +59,31 @@ L1～L5沿現行映射授權自動，L6為封印級別。要用L6，Codex先提�
 
 [AI_RUNTIME_LEVELS](AI_RUNTIME_LEVELS.json)管模型下限／受限profile，[SKILL_ROUTING_POLICY](SKILL_ROUTING_POLICY.json)管Skills／可選Jev。Jev只從eligible runtime給可拒絕建議；已分類工作只有一個合法預設，所以通常UNIQUE_ROUTE略過且不讀憑證，不為展示重造多選項。不判斷agent數、可拆性、權限或主Agent模型熱切換。明示profile保留覆寫語意；普通read/status、唯一選項、既有精確結果略過。真正多eligible且有選路需求才可由正常入口最多一次、15秒、不重試；缺key／失敗保留原因並確定性fallback，不為展示重測。
 
-只有實際呼叫 Jev 時才載入既有憑證。缺憑證走確定性 fallback。無需加購或在 CI 加 secrets。資料、模型驗收及研究選優依 002 的原 owner。
+key只由真正Jev呼叫時依既有loader從程序環境或gitignored本機設定唯讀載入，值留Adapter私有記憶體；普通guard／route／狀態不讀憑證檔。CI缺本機設定正常fallback，不購買、不放CI secrets，不輸出key/raw／完整帳戶。
+
+`tools/dispatch.py`普通模式仍只列選路；新主task尚無published INPUT／TASK時才用原prepare參數。已發布task接續原TASK，外派子任務用同TASK packet，工具不啟動agent。能力矩陣分列確定性route、Jev API、外派決策、原生啟動、回收整合、實際模型觀測，分別以PASS／合成／UNKNOWN／BLOCKED交付。
+
+## 情境分類與故障接續
+
+
+使用目前可驗證的情境列判斷待做動作；每列記 id、scope.project/paths、allowedActions、actors、guards、evidence、rollback、escalation，沿用同 TASK，不另建 registry。分類僅為 PREAUTHORIZED（現有授權內低風險唯讀）、PREAUTHORIZED_WITH_GUARDS（原範圍可回復修復，須滿足逐項 guard）、RESERVED_USER_DECISION（超出 scope、權限、憑證／安全設定或服務重啟）。分類與 Skills 不新增 TASK、publisher 或宿主權限；缺情境證據只停止該動作並交接，其他獨立已授權工作繼續。
+
+| id／scope／actor | actions／class | guards／evidence | rollback／escalation |
+|---|---|---|---|
+| inspect-reference；002／本 task 原 receipt；原已認證 Project Agent | 修正唯一錯誤 reference 後唯讀 status 一次；PREAUTHORIZED_WITH_GUARDS | 同 Agent/project、目前 invocation 有效；唯一可證原 request/thread 與原 receipt，不修改 payload 或跨 Agent/project | 保存原 reference／查詢結果；非唯一則不修正，交既有 ClawCommander／必要時使用者 |
+| receipt-conflict；002／本 task 原 receipt；原已認證 Project Agent | 唯讀比對 requestId/payload、保存衝突；PREAUTHORIZED | 原 receipt 與本次輸入均可在 own scope 讀取；保留原值與判定證據 | 原 receipt 不變；交 Project Agent 診斷及既有 ClawCommander 協調，不覆寫或換 ID 繞過 |
+| formal-publication；002／CENTRAL/CODEX_INPUT.md、CENTRAL/CODEX_JOB_STATE.md、RESULTS/<task>/TASK.md；Project Agent 診斷、既有 publisher 寫入 | 未發布診斷 PREAUTHORIZED；原已授權發布修復 PREAUTHORIZED_WITH_GUARDS | writer 已停止及現行 DISPATCH_CONTRACT 成立；記錄 before blob／缺檔／未受理證據；publisher 原 scope/grant 仍有效，修復後重驗 authority/admission | 未寫入維持原狀；已發布沿既有契約保存真實回執；缺 publisher 權限交既有 ClawCommander／使用者 |
+| desktop-bridge；002／本 task 原 receipt 與固定已授權 host endpoints；原 Agent 診斷、既有宿主維護者修復 | 端點與 receipt 唯讀診斷 PREAUTHORIZED；憑證／存取設定／Gateway restart RESERVED_USER_DECISION | Desktop unavailable 與 actor denial 分別留證；僅用真實 actor、原 bridge；修復後先驗原 receipt status | 保留故障與修復回執；需 restart 或授權變更先列理由交使用者，不以新 actor/client 繞過 |
+
+Project Agent 負責診斷與原範圍修復；交接列原因、已試方法、可查證據、精確缺口及最小解法。既有 ClawCommander 負責協調，超出權限的決策交使用者；不新增 supervisor、writer 或進度帳。原 task 已 COMPLETE／terminal 不重跑；下一個主線增量依原GO與已發布範圍判斷，不從COMPLETE推導無限授權；accepted/already_running 只觀察，unknown 或拒絕不重送。僅可證先前未受理且目前原授權有效時，沿既有 once/native receipt 路徑處理。
+
+同 task／logical step／cause 的嘗試保留原 ledger，首次加 retry 共三次；request、session、model 或 plan 改名不歸零。reset 須由既有上層以原因已排除或可驗證的新方法背書並保留歷史；權限／資料／斷線缺口不藉模型升級解決，reset 不解封 unknown、terminal 或被拒絕的工作。
+
+## 研究證據 Gate 與跨市場派工（不新設關卡）
+
+依 [PROJECT_DATA_TRUST_POLICY](../DATA/PROJECT_DATA_TRUST_POLICY.md) 三級驗收。派工前先將缺口標為「只影響某候選／某正式 KPI／某紙上成交」或「確實違法、前視、關鍵資料不可信」，不得將局部來源不齊、歷史公司權益未全補、CI 未跑等直接當成整個研究停止。只讓受影響的成果保持 CANDIDATE／UNVERIFIED／BLOCKED_SCOPE，其他已授權工作可自主推進。新 Champion/FREEZE/LIVE 仍按既有正式授權與必要驗收，不暗降標準。
+
+每批研究先核已存成果與錯誤根因、材料性（實際曝險／NAV／策略排序敏感度），只對明確有影響的差異派工；同一 Writer、同級合包、現存 Agent 優先、回執獨立驗。跨 Repo 只分享治理觀念，002 的 GIM 與研究權威仍由本專案管理。既有已接受 INPUT/TASK、原 runtime snapshot、舊失敗與已停工狀態不追溯改寫。
 
 ## Job 4.5 to Job 5
 

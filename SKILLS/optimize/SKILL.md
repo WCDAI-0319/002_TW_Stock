@@ -1,35 +1,15 @@
 ---
 name: optimize
-description: Procedure for optimize after selection by CENTRAL/WORKSPACE_POLICY.md.
+description: Use when searching candidate strategy rules or parameters under an approved research objective and shared accounting basis.
 ---
 
 # Optimize
 
-Optimize only an authorized Job/module from decision-time inputs and 2017-2025 evidence. Start with an explicit hypothesis, success criteria, and the preserved champion/baseline. Change one attributable experimental delta/block at a time where that is needed to explain an effect; record the Candidate definition, baseline comparison, PIT status, cross-year robustness, reproducibility inputs, and rejected alternatives in the owning result.
+1. 讀 TASK、SPEC 及已有研究報告，先定比較基準、搜索範圍、可復用案例與選擇指標。
+2. 2017–2025 研究／分段滾動，成本與帳戶口徑一致；資料及共用回測指定一位計算者。
+3. 新候選另存工作副本與設定，保留有限搜尋範圍、淘汰理由與歸因；不事後拼接贏家。
+4. 固定候選後用 performance 比較、validation 核實；公布已曝光期間的使用方式。
 
-Candidate creation, modification, comparison, combination, retention, replacement, and rejection are autonomous within an active Job Contract. An optimization result remains a Candidate: optimize neither changes current truth nor Freezes or Releases it.
+完成：新候選可重現且比較／取捨有證據，TASK 保存階段進度；凍結／發布依任務既有授權，不增加 Job 關卡。
 
-Job1 Select/Entry/Profit/Exit remain frozen. After formal G release, Job2 may recursively cross-compare, backtrack, retune, and recombine its own B--G blocks against full-stack evidence; a locally attributable experiment does not prohibit later integrated feedback. Job4 alone owns a G-conditioned change that crosses back into frozen Job1 alpha.
-
-Validation, `profit_sum`, and Performance have separate downstream roles: validation checks Candidate integrity; `profit_sum` evaluates stacked yearly-reset portfolios; Performance evaluates a fixed Candidate/package. Use diagnosing-bugs, TDD, and code-review methods when implementation defects arise, without creating a parallel project bug skill.
-
-## Complete procedure and completion evidence
-
-Invocation and dependency selection belong solely to `CENTRAL/WORKSPACE_POLICY.md`.
-
-1. Read only: Approved hypothesis/Job envelope, preserved baseline, exact decision-time inputs and Candidate definition. Record attributable deltas, cross-year/regime and interaction evidence, rejected alternatives and reproducibility.
-2. Record scoped pre-check authority, protected boundaries, inputs and blockers; do not convert an unsupported assumption into PASS.
-3. Perform this Skill's procedure above and retain exact reproducible output/evidence pointers. Another selected Skill retains its own HOW; do not duplicate it here.
-4. Run the Skill-owned checks below. At a policy-defined major node, include `major_checks`; these are part of this procedure, not generic lifecycle work. Domain-only procedures with no universal command use the named manual result covering the full applicable package.
-5. Record every executable exit/result and the named manual observations with exact task/input/base/status, scoped evidence path/hash, relevant source identities and unresolved findings. Missing/failed/skipped work cannot claim COMPLETE; FAILED/BLOCKED retains its exact reason and partial results. Stop on a violated guard, preserve evidence and restore only when the authorized rollback procedure requires it.
-
-```skill-postchecks
-{
-  "checks": [],
-  "major_checks": [],
-  "manual_checks": [
-    "hypothesis_candidate_and_attribution"
-  ],
-  "owner": "SKILLS/optimize/SKILL.md"
-}
-```
+002 的研究、模型及資料專屬要求依 [SPEC](../../CENTRAL/SPEC.md)、[Roadmap](../../CENTRAL/ROADMAP.md)、[模型架構](../../MODEL/ARCHITECTURE.md)及[資料可信度](../../DATA/PROJECT_DATA_TRUST_POLICY.md)。[原程序](https://github.com/WCDAI-0319/002_TW_Stock/blob/46f81bb6ceacd566afe91df58afd41fbdc1c38f5/SKILLS/optimize/SKILL.md)供既有研究紀錄與專屬檢查查閱。

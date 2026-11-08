@@ -1,20 +1,10 @@
-# Agent Operating Contract
+# Working rules
 
-Use the minimal recovery order in README. CENTRAL/DISPATCH_CONTRACT.md owns
-main-only publication, native admission, continuation and closure. The published
-INPUT, Writer and TASK remain bound.
-
-Current explicit user instructions take precedence over active repository
-authority, then verified source evidence, then history. Bootstrap archives and
-old initial packages are historical. Release, global authority and ownership
-changes require explicit user approval or an existing formal delegation.
-
-For `do job`, use the entry in tools/README.md. Before admission, keep main
-read-only except for status and sync. Start task work after remote STATE and
-TASK record RUNNING. On STOP, report the task and machine reason. Activity
-changes use the original binding.
-
-The Job envelope composes SPEC, the ROADMAP Job, MAINLINE_AUTHORIZATION, the
-thin ACTIVE_JOB_CONTRACT and the task delta. Task closure and Job closure are
-separate. CENTRAL/WORKSPACE_POLICY.md owns workflow, project Skill selection,
-reuse and delegation. Verify the evidence required for completion claims.
+- Read README.md → CENTRAL/CURRENT_STATUS.md → published CENTRAL/CODEX_INPUT.md and CENTRAL/CODEX_JOB_STATE.md → the same RESULTS/<task-id>/TASK.md. For strategy changes read MODEL/LATEST_MODEL.md; for prior evidence use CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json and only the linked relevant report.
+- Work only in WCDAI-0319/002_TW_Stock. Run One and other repositories are read-only evidence sources. Only push to 002.
+- Before dispatch, admission, resume, handoff or completion, use [DISPATCH_CONTRACT](CENTRAL/DISPATCH_CONTRACT.md); for the working checklist use [execution-planner](SKILLS/execution-planner/SKILL.md). Keep the original sole Writer and accepted INPUT fixed; TASK is the execution record.
+- For model/effort requests use only [AI_RUNTIME_LEVELS](CENTRAL/AI_RUNTIME_LEVELS.json); [SKILL_ROUTING_POLICY](CENTRAL/SKILL_ROUTING_POLICY.json) selects Skills. Main remains existing default L3 or upper-level specification; child routing does not switch the main model. Dispatch contract owns OR delegation, snapshot continuation and sealed L6 boundaries.
+- Before writing, Git, retention or cleanup read [WORKSPACE_POLICY](CENTRAL/WORKSPACE_POLICY.md). Project objectives belong to [SPEC](CENTRAL/SPEC.md). Runtime output/cache/log/local settings use ignored DATA/local; credentials never enter tracked files or chat.
+- 研究使用 [PROJECT_DATA_TRUST_POLICY](DATA/PROJECT_DATA_TRUST_POLICY.md) 的三級證據門檻：探索可使用合法且標示限制的代理資料，定版／正式績效收緊，紙上／LIVE 另行驗證。缺資料、公司行動或 CI 未完成只阻擋受影響的結論，不阻止獨立研究。002 保留 GIM、正式 G 證據與 2026 封存。其他 Repo 治理可唯讀參考。
+- Reuse exact completed results. Preserve FREEZE bytes, original calculation identities, wallets and sealed 2026 classification; a new strategy uses a new working version. Research fills and cash/bank timing remain assumptions, not live certification.
+- Follow affected checks and existing CI; no inherited locks, ACK lifecycle or fixed reviewer. Explicit user authorization permits direct governance maintenance after the previous Writer has stopped. The 002 Job envelope composes SPEC, ROADMAP, MAINLINE_AUTHORIZATION, ACTIVE_JOB_CONTRACT and the task delta. A task terminal does not complete a Job.

@@ -10,6 +10,11 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+try:
+    from tools.jev_credentials import resolve_credentials
+except ModuleNotFoundError:
+    from jev_credentials import resolve_credentials
+
 ENDPOINT = 'https://api.typesafe.ai/v1/systemone'
 
 
@@ -92,10 +97,13 @@ class JevAdapter:
         if len(encoded) > self.max_payload_bytes:
             raise ValueError('minimized payload too large')
         credential_source = 'process'
-        if self.environment is None:
-            self.environment = os.environ
-        reject_credentials(body, environment=self.environment)
-        key = self.environment.get('TYPESAFE_API_KEY') or self.environment.get('JEV_API_KEY')
+        credentials = self.environment
+        if credentials is None:
+            credentials, reason, credential_source = resolve_credentials(repo_root=self.repo_root)
+            if reason:
+                return {'status': 'unavailable', 'reason': reason}
+        reject_credentials(body, environment=credentials)
+        key = credentials.get('TYPESAFE_API_KEY') or credentials.get('JEV_API_KEY')
         if not key:
             return {'status': 'unavailable', 'reason': 'CREDENTIALS_UNAVAILABLE'}
         request = urllib.request.Request(ENDPOINT, data=encoded, method='POST', headers={

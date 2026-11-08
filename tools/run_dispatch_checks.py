@@ -17,7 +17,8 @@ CONTROL_TESTS = (
     "tests.test_native_receipts", "tests.test_routing_plan",
 )
 JOB_TESTS = ("tests.test_job_scoped_controller", "tests.test_roadmap_v4",
-             "tests.test_job5_execution", "tests.test_project_data_policy_alignment")
+             "tests.test_job5_execution", "tests.test_project_data_policy_alignment",
+             "tests.test_project_data_audit", "tests.test_project_data_inventory")
 
 
 def run(root):
@@ -25,7 +26,7 @@ def run(root):
     paths = verdict.get("paths", [])
     tests = set()
     cutover = verdict["mode"] == "CUTOVER_CANDIDATE"
-    if cutover or any(p.startswith(("tools/", "CENTRAL/", "SKILLS/", ".github/", "tests/"))
+    if cutover or {".gitattributes", ".gitignore"} & set(paths) or any(p.startswith(("tools/", "CENTRAL/", "SKILLS/", ".github/", "tests/"))
                       or p in {"AGENTS.md", "README.md"} for p in paths):
         tests.update(CONTROL_TESTS)
     domain = cutover or any(p.startswith(("CODE/", "DATA/", "MODEL/", "CENTRAL/")) for p in paths)
