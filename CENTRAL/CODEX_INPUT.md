@@ -4,7 +4,7 @@ task_kind: research
 uses_2026_outcomes: false
 work_class: L3
 user_authority: direct-user-same-job-continuation-20261109
-scope_paths: CODE/job5, RESULTS/JOB5-2018-CA-CONTROL-IDENTITY-20261109
+scope_paths: CODE/job5, RESULTS/JOB5-2018-CA-CONTROL-IDENTITY-20261109/REPORT.md, RESULTS/JOB5-2018-CA-CONTROL-IDENTITY-20261109/EVIDENCE
 
 # J5.0｜2018 持倉權益與控制組身分
 
