@@ -2,10 +2,23 @@
 
 ## 發布與接手
 
-1. Coordinator 讀遠端 main、固定 INPUT、STATE 與同一 TASK。前單已完成並停寫，或已依授權取消並停寫後，才發布新單。以精確 main 與 INPUT／STATE blob 做條件更新。已發布的 INPUT 保持原樣。
+1. Coordinator 讀遠端 main、固定 INPUT、STATE 與同一 TASK。前單已完成並停寫，或已依授權取消並停寫後，才可發布新單。發布前須通過下方 Roadmap Alignment Gate，並以精確 main 與 INPUT／STATE blob 做條件更新。已發布的 INPUT 保持原樣。
 2. 桌面 Codex 與總管派來的 Codex 走同一流程。先用 `transaction status` 查遠端，將乾淨工作目錄 `transaction sync` 到精確 main，再使用 `transaction admit`。普通工單使用原指派 Writer 的真實 thread 身分。絕對目錄、桌面程序及主模型配置不構成領單條件。
 3. 受理把 RUNNING、固定 INPUT blob、Writer 和接手時間記在 STATE／同 TASK，單次正常推送。遠端讀回後才實質工作。改派須先確認原 Writer 已停寫，依原單狀態及明示決定處理。失敗先核遠端，避免重複受理。
 4. 主 Agent 維持既有預設 L3 或上級指定配置。工單工作分類供路由，模型差異在子工作處理。缺宿主功能只記受影響子工作，已授權且獨立的工作可繼續。
+
+### Roadmap Alignment Gate
+
+Coordinator 在發布新單前，依現行 [Roadmap](ROADMAP.md)、[Spec](SPEC.md) 與已確認的階段證據核對 [INPUT 欄位](../tools/README.md)。轉段時核對已授權進入的階段。INPUT 須填以下兩欄。
+
+- **預計交付**（`expected_deliverable`）寫本單完成時可驗收的成果或結論。
+- **Roadmap 對應**（`roadmap_alignment`）寫當前階段與具體驗收項目，並說明本單會完成哪一部分。若交付是驗證或解除阻塞，引用已確認該阻塞的證據。
+
+**PASS** 條件是本單直接完成該階段的一部分，或直接驗證、解除該階段已確認的阻塞。若驗證結果為負，仍可用可查證的證據交付結論，說明缺口及其對階段驗收的影響。依交付所需選研究方法與驗證規模。
+
+**FAIL** 包括與當前階段無直接關聯的局部測試、只改善資料完整度／測試數／CI、把階段交付留到下一單、引用未確認的阻塞，或為通過檢查臨時改寫 Roadmap 階段。FAIL 時停止發布，先調整本單方向或補足交付，再依同一條件核對。
+
+`publish` 和 `transition` 拒絕缺欄或空白欄位。內容是否符合 PASS 由原發布者在發布前判定。這項檢查從新發布起適用，既有工單沿固定 INPUT 繼續原生命週期。
 
 ## 接續、交付與故障
 

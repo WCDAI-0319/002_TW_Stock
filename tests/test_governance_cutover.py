@@ -71,7 +71,8 @@ class CutoverTransport(unittest.TestCase):
         request = self.work.parent / "smoke-input.md"
         request.write_bytes(render_header({"task_id": smoke, "mainline_job": "JOB4_5", "task_kind": "governance",
             "uses_2026_outcomes": "false", "work_class": "L4", "user_authority": input_oid,
-            "scope_paths": report}))
+            "scope_paths": report, "expected_deliverable": "Verify the native handoff receipt",
+            "roadmap_alignment": "Job 4.5 closure handoff verification"}))
 
         def call(action, head, **fields):
             input_blob, state_blob = self.git.pair(head)
@@ -208,7 +209,11 @@ class CutoverTransport(unittest.TestCase):
         head = self.git.publish_control(self.base, prior, "prior completion")
         command(self.work, "merge", "--ff-only", head)
         request = self.work.parent / "portable-input.md"
-        request.write_bytes(render_header({"task_id": "GOV-PORTABLE", "work_class": "L4"}))
+        request.write_bytes(render_header({
+            "task_id": "GOV-PORTABLE", "work_class": "L4",
+            "expected_deliverable": "Verify the handoff across workstations",
+            "roadmap_alignment": "Job 4.5 closure handoff verification",
+        }))
 
         def call(action, **fields):
             expected_input, expected_state = self.git.pair(head)
@@ -325,7 +330,9 @@ class CutoverTransport(unittest.TestCase):
         request = self.work.parent / "job5-input.md"
         fields = dict(task_id="JOB5-TRANSITION-TEST", mainline_job="JOB5", task_kind="research",
                       work_class="L3", uses_2026_outcomes="false", user_authority="fixture",
-                      scope_paths="CODE/job5/example.py")
+                      scope_paths="CODE/job5/example.py",
+                      expected_deliverable="Reconcile the paired 0050 control ledger",
+                      roadmap_alignment="J5.0 matched benchmark and real-ticket ledger")
         request.write_bytes(render_header(fields))
         inp, state = self.git.pair(head)
         args = SimpleNamespace(repo=self.work, action="transition", expect_main=head, expect_input=inp,
@@ -347,6 +354,21 @@ class CutoverTransport(unittest.TestCase):
              patch.object(cutover, "native_runtime", return_value=native), \
              patch.dict(os.environ, CODEX_THREAD_ID=WRITER):
             user_event("Do")
+            for action in ("publish", "transition"):
+                for field in ("expected_deliverable", "roadmap_alignment"):
+                    for value in (None, "   "):
+                        with self.subTest(action=action, field=field, value=value):
+                            candidate = fields.copy()
+                            if value is None:
+                                del candidate[field]
+                            else:
+                                candidate[field] = value
+                            request.write_bytes(render_header(candidate))
+                            proposed = SimpleNamespace(**(vars(args) | {"action": action}))
+                            with self.assertRaisesRegex(ValueError, f"ROADMAP_ALIGNMENT_FIELDS_REQUIRED:{field}"):
+                                cutover.transact(proposed)
+            self.assertEqual(self.git.remote_main(), head)
+            request.write_bytes(render_header(fields))
             with self.assertRaisesRegex(ValueError, "EXACT_USER_TRANSITION_REQUIRED"):
                 cutover.transact(args)
             with self.assertRaisesRegex(ValueError, "JOB_AUTHORITY_MISMATCH"):

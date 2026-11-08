@@ -17,6 +17,25 @@ Run these commands from a clean checkout of 002. `do job` uses the main-only ent
   `complete` takes the exact CI-verified source SHA and Writer stop reference.
   `cancel` takes the exact user authority and stop reference.
 
+## New dispatch INPUT
+
+Use this header and add the task scope and acceptance detail after the blank line.
+Keep the existing user authority and Writer binding. Complete the
+[Roadmap Alignment Gate](../CENTRAL/DISPATCH_CONTRACT.md#roadmap-alignment-gate)
+before submitting this file with `--input`.
+
+```text
+task_id: <task ID>
+mainline_job: <authorized Job>
+task_kind: <task kind>
+uses_2026_outcomes: <true or false under the existing seal>
+work_class: <work class>
+user_authority: <user authority reference>
+scope_paths: <exact write scopes separated by comma and space>
+expected_deliverable: <verifiable outcome this task will deliver>
+roadmap_alignment: <current stage and acceptance item this task completes, or confirmed blocker and its evidence>
+```
+
 See `transaction --help` for arguments. For the retired preflight, activity and
 ACK scripts, read
 `git show c844c9acf75af55798b3a3138d73467b7ed69e20:tools/README.md`.

@@ -300,6 +300,10 @@ def transact(args, *, ci_check=exact_ci):
         raw = args.input.read_bytes()
         fields = read_header(raw)
         reject_credentials(raw.decode("utf-8"))
+        missing = [key for key in ("expected_deliverable", "roadmap_alignment")
+                   if not fields.get(key, "").strip()]
+        if missing:
+            raise ValueError("ROADMAP_ALIGNMENT_FIELDS_REQUIRED:" + ",".join(missing))
         if args.action == "publish":
             authorize_input(git.root, fields)
         task_id = fields["task_id"]
