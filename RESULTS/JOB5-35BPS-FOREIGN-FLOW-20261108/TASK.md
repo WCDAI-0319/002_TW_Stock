@@ -2,11 +2,11 @@ task_id: JOB5-35BPS-FOREIGN-FLOW-20261108
 input_blob_sha: 85b04c7b31bdd42f60a788d1ed51949aa0f65298
 writer_thread_id: 01a1b917-f969-71b0-b767-72d2cc294418
 base_commit: 23ae7cab7d218966d76aa5e694f18e5de6a7a3eb
-status: INTERRUPTED
+status: RUNNING
 writer_stopped: false
 native_codex_started: true
 accepted_at: 2026-11-08T12:58:32+00:00
-activity_reason: Governance CI 42483692976 failed on source 865150028a9ae81a8309ad76205150d6e41a38bf. Existing JobScopedControllerTests reads missing current_task.execution_scope, reproduced at prior main fc5a1c62. Governance repair is outside fixed INPUT scope.
+activity_reason: Original Writer continuation for 2018-2025 matched 35 bps validation; 2017 warm-up only; original INPUT fixed.
 
 ## 執行紀錄
 
