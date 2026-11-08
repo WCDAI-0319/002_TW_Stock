@@ -1,0 +1,66 @@
+{
+  "cash_pay_date": "2017-08-31",
+  "cash_per_share": "1.60",
+  "ex_date": "2017-08-16",
+  "fraction_verified_cash_date": "UNKNOWN",
+  "last_transfer": "2017-08-17",
+  "par": "10",
+  "policy": {
+    "accounting": "Freeze ordinary tickets from prior-close evidence. After execution and trade settlement, accrue the ex-date cash and pending stock and fraction. Record independent asset balances and retain the prior 4976 policy and outstanding 1617 cash.",
+    "boundary": "Stop each mode at first further held unsupported event, unavailable price or unsupported payment, delivery or sellability. No zero assumption or performance-selected end.",
+    "cash": "Floor gross ordinary dividend to whole NT dollars per account as stated in issuer notice. Recognize at ex-date close. Post at the documented payment-date close and only permit next-session preopen buying power. No broker fees or withholding modeled.",
+    "credit": "The announced issue is by book entry. The 2017-09-20 delivery lead is not an account receipt. If reached, stop before credit, disposal or ordering without verified delivery and executable evidence. No sale before the next preopen after modeled or verified share credit.",
+    "eligibility": "Use 2049 ordinary shares held after the last cum-right close. Include filled cum-right trades settled by the last-transfer boundary. Keep existing ex-date trade exclusion.",
+    "fraction": "No combination with external holders. The issuer states uncombined fractions are paid in cash and the shares purchased at par. Model the pending fractional cash at fraction times par, unrounded as a gross research proxy. Exact remittance rounding and date are UNKNOWN. Never spend or post this proxy as actual cash.",
+    "whole_stock": "Aggregate before flooring stock entitlement once. Until delivery, value whole pending stock at unadjusted observed same-day 2049 common close. Require a positive observed close. No time or liquidity discount. Pending shares cannot be sold, do not enter available cash and are kept separate from trade lots."
+  },
+  "prior_4976_policy_sha256": "2159b0d7dbeb5b4d135d2b1866073792f7081bf9e2f39b3d46fb33494b40db25",
+  "prior_source": "8b83dd0670d760920f04fe4d9f687add84c5f69d",
+  "prior_summary_sha256": "3707b0ff7e3160660ae68104ed73a4e32a3002a99a0ff20d63de1682851d9192",
+  "record_date": "2017-08-22",
+  "registered_at_utc": "2026-11-08T22:38:13+00:00",
+  "schema": "JOB5_2049_MIXED_DISTRIBUTION_RESEARCH_V1",
+  "sources": [
+    {
+      "authority": "issuer MOPS disclosure, zh",
+      "sha256": "190cf62a10807c1b8b92f3d7f75d1ee34b55658c81ab6e388a8dc05359b29d0a",
+      "url": "https://www.hiwin.tw/uploadfiles/file/important_info/1060731%e5%85%ac%e5%91%8a%e6%9c%ac%e5%85%ac%e5%8f%b8%e8%91%a3%e4%ba%8b%e6%9c%83%e6%b1%ba%e8%ad%b0%e5%88%86%e6%b4%be%e8%82%a1%e5%88%a9%e5%9f%ba%e6%ba%96%e6%97%a5.pdf"
+    },
+    {
+      "authority": "issuer MOPS disclosure, en",
+      "sha256": "9242e06d60db52b88b1dd44da99dad6b860a4548e4e133dcc1f0622341a913d1",
+      "source_date": "2017-07-31",
+      "url": "https://www.hiwin.tw/uploadfiles/file/important_info/1060731%20Announces%20the%20ex-dividend%20and%20ex-rights.pdf"
+    },
+    {
+      "article_body_sha256": "ffaa4dfdadeff6fb407105bac796033baa2711ed0533c93806586aca6035f679",
+      "authority": "issuer capital and cash notice, preserved in contemporary mirror",
+      "published_at": "2017-07-31T10:00:08.000Z",
+      "url": "https://news.cnyes.com/news/id/3880991"
+    },
+    {
+      "authority": "TWSE retained ex-right event row",
+      "date": "2017-08-16",
+      "path": "DATA/raw/monster50_pit/TWSE/ex_right/2017/TWSE_2017-2017_ex_right_events.csv"
+    },
+    {
+      "authority": "MOEA company register, capital amendment",
+      "date": "2017-09-01",
+      "url": "https://findbiz.nat.gov.tw/fts/company/23503047"
+    },
+    {
+      "authority": "secondary historical stock distribution date leads",
+      "date": "2017-09-20",
+      "limits": "Not verified account credit, sellability or fractional cash timing.",
+      "urls": [
+        "https://tw.stock.yahoo.com/quote/2049/dividend",
+        "https://www.findprice.com.tw/f/2049/dividend"
+      ]
+    }
+  ],
+  "stock_per_thousand": 20,
+  "stock_reported_delivery_date": "2017-09-20",
+  "stock_verified_credit": "UNKNOWN",
+  "stock_verified_first_sell": "UNKNOWN",
+  "symbol": "2049"
+}

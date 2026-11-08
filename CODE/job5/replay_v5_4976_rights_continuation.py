@@ -84,6 +84,9 @@ class RightsBook(PreopenBook):
                 settled_cash_net_of_debits=free,
             ))
 
+    def validate_close(self, frame):
+        return observed_close(frame, "4976")
+
     def mark_claim(self, day, close):
         if day == self.terms["ex_date"]:
             self.eligible = self.shares().get("4976", 0)
@@ -165,7 +168,7 @@ def session(account, previous, frame, day, actions, cash_terms):
         account.prepare_election(day, previous)
         ready = account.preopen(previous[FEATURE_FIELDS], signal, day)
         # Current-session quotes enter only after its ticket plan has frozen.
-        close = observed_close(frame, "4976")
+        close = account.validate_close(frame)
     except InputGap:
         account.bank, account.paid, account.claim = prior
         del account.subscription_events[count:]

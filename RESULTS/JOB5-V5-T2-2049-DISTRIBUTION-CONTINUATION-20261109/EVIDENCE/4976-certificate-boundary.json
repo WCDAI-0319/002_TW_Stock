@@ -1,0 +1,44 @@
+{
+  "first_blocked_session": "2017-09-06",
+  "instrument_code_convention": {
+    "locator": "item I.7; general suffix convention, not a 4976-specific identifier",
+    "url": "https://www.twse.com.tw/staticFiles/marketAnnounce/setAnnounce/1021217-1020026025-1.pdf"
+  },
+  "issuer_evidence": {
+    "locator": "issuer 2017-10-02 announcement, item 2(1); October 17 credit applies only to the cure-period cohort",
+    "url": "https://www.moneydj.com/KMDJ/news/newsviewer.aspx?a=db7d72d7-18fc-42fe-8c0e-528bf5cb74ba"
+  },
+  "listing_date": "2017-09-06",
+  "missing": [
+    "issue-specific certificate code or primary proof of common-code execution",
+    "regular subscriber credit boundary",
+    "first sellable order boundary",
+    "observed certificate execution path under the exact instrument identity"
+  ],
+  "query": "Only exact 4976 and 4976 followed by a single alphabetic suffix were matched in TWSE all-securities daily tables.",
+  "separation": "Exchange listing is confirmed. The ordinary 4976 market row is not authenticated as an executable bar for the subscription certificate. The checks do not prove that a certificate row never existed.",
+  "stop_reason": "4976_CERTIFICATE_CREDIT_AND_EXECUTABLE_PATH_UNKNOWN",
+  "twse_market_checks": [
+    {
+      "date": "2017-09-06",
+      "matching_instrument_codes": [
+        "4976"
+      ],
+      "url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20170906&type=ALL&response=json"
+    },
+    {
+      "date": "2017-09-07",
+      "matching_instrument_codes": [
+        "4976"
+      ],
+      "url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20170907&type=ALL&response=json"
+    },
+    {
+      "date": "2017-09-08",
+      "matching_instrument_codes": [
+        "4976"
+      ],
+      "url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20170908&type=ALL&response=json"
+    }
+  ]
+}
