@@ -9,3 +9,4 @@ native_codex_started: true
 accepted_at: 2026-11-08T01:03:59+00:00
 native_turn_id: 01a1b84d-8cff-7041-8586-1ba713d040db
 
+Native smoke event: 9213d35b0b4b80563115b86ee16f0879050d2ce78587d23400db8776361f127c (RESULTS/GOV-003-CUTOVER-SMOKE-NATIVE-20261108/REPORT.md)
