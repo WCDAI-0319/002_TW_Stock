@@ -1,11 +1,8 @@
-task_id: JOB5-35BPS-FOREIGN-FLOW-20261108
-input_blob_sha: 85b04c7b31bdd42f60a788d1ed51949aa0f65298
+task_id: GOV-JOB5-CI-CONTRACT-REGRESSION-20261108
+input_blob_sha: c36716588eba2b89fbcec13f1b769824cb35d9f3
 writer_thread_id: 01a1b917-f969-71b0-b767-72d2cc294418
-base_commit: 23ae7cab7d218966d76aa5e694f18e5de6a7a3eb
-status: COMPLETE
-writer_stopped: true
-native_codex_started: true
-stop_evidence: native-writer-turn/01a1bb9a-b52a-7d31-b781-2b8fb3284a6e
-completion_sha: fe5a923855200e209245f45b37f84ff8f66db360
-source_ci_run: 42491411466
+base_commit: 948a25bbf25d19e5ae65bcf17b79dc7be6aa9e8c
+status: PUBLISHED
+writer_stopped: false
+native_codex_started: false
 
