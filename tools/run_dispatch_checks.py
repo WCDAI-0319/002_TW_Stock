@@ -18,11 +18,6 @@ CONTROL_TESTS = (
 )
 JOB_TESTS = ("tests.test_job_scoped_controller", "tests.test_roadmap_v4",
              "tests.test_job5_execution", "tests.test_project_data_policy_alignment")
-DOMAIN_AUDITS = (
-    "tools/governance_contract_audit.py",
-    "tools/module_dependency_audit.py",
-    "tools/model_version_audit.py",
-)
 
 
 def run(root):
@@ -36,11 +31,15 @@ def run(root):
     domain = cutover or any(p.startswith(("CODE/", "DATA/", "MODEL/", "CENTRAL/")) for p in paths)
     if domain:
         tests.update(JOB_TESTS)
-    # Existing domain validators still own policy, model and reference predicates.
-    # The isolated controlled dispatch has no research data dependency.
+    audits = []
     if domain and not cutover:
-        for tool in DOMAIN_AUDITS:
-            subprocess.run([sys.executable, "-B", tool, "--repo", str(root)], cwd=root, check=True)
+        audits.append(("tools/governance_contract_audit.py", "--contract", "CENTRAL/ACTIVE_JOB_CONTRACT.json"))
+    if any(p.startswith(("CODE/", "DATA/", "MODEL/")) for p in paths):
+        audits.append(("tools/module_dependency_audit.py", "--repo", "."))
+    if any(p.startswith("MODEL/") or p.endswith("/terminal_manifest.json") for p in paths):
+        audits.append(("tools/model_version_audit.py", "--repo", ".", "--mode", "governance", "--base", "HEAD^"))
+    for command in audits:
+        subprocess.run([sys.executable, "-B", *command], cwd=root, check=True)
     changed_tests = (p.removesuffix(".py").replace("/", ".") for p in paths
                      if p.startswith("tests/test_") and p.endswith(".py") and (root/p).is_file())
     tests.update(changed_tests)

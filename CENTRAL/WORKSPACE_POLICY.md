@@ -10,10 +10,14 @@ eligible saved Agent first. Keep requested and observed configuration distinct.
 The original Writer integrates and publishes. Use materiality, affected checks,
 exact-source CI, existing research owners and Git-based recovery.
 
-The historical policy and machine projection below apply to the exact-base
-cutover and historical verification. The original governance.yml checks and
-ACK retirement close the acquired cutover only. The main-only workflow selects
-checks from the source delta.
+The manual `do job` entry and supervisor initiation use the same main-only
+transaction. For publication, admission, activity and closure, follow
+`CENTRAL/DISPATCH_CONTRACT.md` and the main-only Planner procedure.
+The old READY, `gpt-dispatch`, ingress, lock, plan transport and ACK passages
+below apply to the retired execution path. Their exact historical context is
+`c844c9acf75af55798b3a3138d73467b7ed69e20`. Shared research, data, model and
+reserved-decision rules retain their existing owners. The main-only workflow
+selects checks from the source delta.
 
 ## Read Minimization
 
@@ -23,7 +27,7 @@ Planner owns semantic slices, hash/baton reuse and task context inventory.
 
 ## Authority Routing And Token-Efficient Recovery
 
-- One mutable fact has one canonical owner: current state in CURRENT_STATUS; active dispatch instruction/state only on origin/gpt-dispatch; formal model rules in MODEL; data semantics/PIT in DATA_CATALOG; source/hash/provenance in SOURCE_MANIFEST; terminal results in RESULTS; decisions/plans/requests in their HISTORY zones. User authority is highest. DISCUSSION_BRIEF and historical/bootstrap files are not current authority; OPEN_PROBLEMS owns only non-mainline backlog.
+- One mutable fact has one canonical owner: mainline conclusions in CURRENT_STATUS; active dispatch INPUT/STATE on main and the same TASK; formal model rules in MODEL; data semantics/PIT in DATA_CATALOG; source/hash/provenance in SOURCE_MANIFEST; terminal results in RESULTS; decisions/plans/requests in their HISTORY zones. User authority is highest. DISCUSSION_BRIEF and historical/bootstrap files are not current authority; OPEN_PROBLEMS owns only non-mainline backlog.
 - CURRENT_STATUS replaces superseded narrative with current conclusions, blockers, boundaries, next gate and exact cold evidence pointers. A task result does not close a Job. Terminal main packages synchronize the exact Task status and clear only that Task's active_task_id before exact-SHA CI/ACK; ACK rejects stale or uncommitted current truth. Job completion and the next Job remain separately authorized.
 - Approved semantic ownership changes synchronize all affected canonical owners in one authorized transaction; conversation-only boundaries are not durable authority. Frozen authority is consumed by exact path/hash, not copied or reinterpreted.
 - Dispatch binds task/Job/user intent, authority/base/executor, reserved decisions and measurable acceptance. Payload integrity/existence is mandatory; arbitrary small byte limits are not.
@@ -153,6 +157,9 @@ substance identity excludes only plan/receipt packaging verified separately, so
 sealed receipts do not require a self-referential manifest hash.
 
 ## Workflow Governance And Delegation
+
+The role and decision boundaries in this section remain current. The READY,
+lock and transport sequence here describes the historical controller.
 
 GitHub is the durable project truth. The user owns reserved decisions; ChatGPT coordinates intent, architecture, material research direction, Job authority and reserved decision packages; Dot may supervise recovery, continuation, monitoring, routing and escalation; Codex Execution Planner owns task decomposition/orchestration and the executor owns repository changes, tests, audit and evidence; Jev makes only typed bounded choices within delegated authority. Dot session state, chat context, and Jev output are not independent controllers or canonical knowledge. The manual ChatGPT-to-Codex `Read`/`Go`/`Continue`/`do job` path remains valid. Both manual and supervisor entrances must compare exact task/input/base identity before READY publication and RUNNING acquisition; a stale or occupied lock is never overwritten. A supervisor may run continuously only as a consumer of the one repo control plane.
 
@@ -626,7 +633,7 @@ Normal mainline work may begin only after bootstrap reaches the user approval ga
 
 Bootstrap must complete governance skeleton, Mission migration, Initial Files classification, `MIGRATION_COMPLETENESS_AUDIT`, `NEW_PROJECT_FIT_AUDIT`, final governance/rule audit where applicable, bootstrap archival under `DATA/Initials/`, Git exclusion for `DATA/Initials/`, GitHub repository identity verification, and Genesis Backup.
 
-## Default Local Tool Architecture
+## Historical Local Tool Architecture
 
 - `GOVERNANCE_REOPEN` is the first-class corrective path from a terminal COMPLETE/BLOCKED/FAILED Contract; its default remains same-Job. It requires a task-bound `USER_AUTHORIZED_REOPEN` ingress, identical `reopen_job` and optional `reopen_from_job` metadata in the READY pair and ingress, no conflicting active task, false and matching 2026 state, canonical Contract reference, ROADMAP_JOB scope, and an exact main base/input. The target `reopen_job` must equal dispatch `mainline_job`. Omitted `reopen_from_job` means that same target must match the current Contract and MAINLINE_AUTHORIZATION. An explicitly named `reopen_from_job` must match both current owners; a different target must be the immediately preceding Roadmap phase, never an arbitrary backward jump or forward transition. This authorization is exact-task/input and one-use through the durable RUNNING lock; it never carries to later tasks. Preflight acquires RUNNING before the same owning executor may reactivate the authorized target Job and synchronize its canonical authority; prior terminal evidence and forward-transition history remain immutable. Subsequent target-Job work inherits its normal authority, and later forward re-entry requires a new normal explicit GOVERNANCE_TRANSITION. Reopen does not grant Freeze, production promotion, later Jobs, 2026 access, paid access/credentials, hard-guard relaxation, unique-evidence deletion, or an automatic research READY. Evidence-dominant research-baseline choices follow the composed authorized Job envelope and lifecycle guards. Future corrective reopens use normal preflight without a separate activation workaround. ACTIVE_JOB and forward GOVERNANCE_TRANSITION remain distinct fail-closed paths.
 
@@ -744,7 +751,7 @@ Formal local roots:
 
 Do not mutate Run One.
 
-## Data Download Ingress
+## Historical Data Download Ingress
 
 `gpt-dispatch/DATA/Download/` is the sole temporary GPT -> Codex attachment inbox. Files are consumed from remote Git objects/runtime copies without a main-side transient lane.
 

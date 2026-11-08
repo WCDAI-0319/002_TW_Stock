@@ -1,8 +1,12 @@
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
-from tools.dispatch_002_authority import authorize_input, assert_result_scope, write_scopes
+from tools.dispatch_002_authority import (authorize_input, assert_result_scope, verify_native_invocation,
+                                          write_scopes)
 
 
 class OwnerTests(unittest.TestCase):
@@ -50,3 +54,37 @@ class OwnerTests(unittest.TestCase):
         assert_result_scope(["tools/new.py"],["tools/new.py"])
         with self.assertRaisesRegex(ValueError,"UNDECLARED_RESULT_PATH"):
             assert_result_scope(["tools/new.py"],["tools/new.py.bak"])
+
+    def test_writer_evidence_accepts_opaque_call_only_with_live_attested_host(self):
+        journal = self.root / "journal.jsonl"
+        native = {"thread_id": "thread", "turn_id": "turn", "journal": journal}
+        task = "GOV-NATIVE"
+        args = SimpleNamespace(action="native-probe", native_task=task, native_invocation="a"*32,
+                               expect_main="b"*40, expect_input="c"*40, expect_state="d"*40)
+        start = {"type": "event_msg", "payload": {"type": "task_started", "turn_id": "turn"}}
+        call = {"type": "response_item", "payload": {"type": "custom_tool_call", "name": "exec",
+                "call_id": "call_one", "input": "gAAAAA" + "x"*80}}
+        output = {"type": "response_item", "payload": {"type": "custom_tool_call_output",
+                  "call_id": "call_one"}}
+        cli = self.root / "signed-runtime"
+        env = {"CODEX_SESSION_ID": "thread", "CODEX_THREAD_ID": "thread",
+               "CODEX_TOOL_CALL_ID": "exec-11111111-1111-1111-1111-111111111111",
+               "CODEX_APP_RUNTIME_CLI_PATH": str(cli)}
+
+        def write(*rows):
+            journal.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+
+        with patch.dict("os.environ", env), \
+             patch("tools.dispatch_002_authority.attest_host_process", create=True) as attest:
+            write(start, call)
+            attest.return_value = "verified-test-attestor"
+            self.assertEqual(verify_native_invocation(native, args, task)["journal_call_id"], "call_one")
+            attest.assert_called_once_with(cli)
+            for rows in ((start, call, output), (start, call, call)):
+                write(*rows)
+                with self.assertRaisesRegex(ValueError, "BLOCKED_NATIVE_WRITER_INVOCATION"):
+                    verify_native_invocation(native, args, task)
+            write(start, call)
+            attest.side_effect = ValueError("BLOCKED_NATIVE_WRITER_PROCESS")
+            with self.assertRaisesRegex(ValueError, "BLOCKED_NATIVE_WRITER_PROCESS"):
+                verify_native_invocation(native, args, task)

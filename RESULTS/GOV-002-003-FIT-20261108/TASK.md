@@ -9,3 +9,12 @@ native_codex_started: true
 accepted_at: 2026-11-08T04:08:58+00:00
 native_turn_id: 01a1b957-f89b-7bd2-97de-a28d23e4edb3
 
+## Execution
+
+The admitted Writer runs at LEVEL_4 (GPT-6.1 Sol / XHigh). The fixed INPUT
+declares the implementation and validation scope. The Job transition and
+native Writer checks precede publication. The entry guidance and affected
+validation depend on both checks. Reuse the exact 003 governance reference
+and the prior 002 production smoke as evidence.
+
+See [REPORT.md](REPORT.md) for the changes, acceptance evidence and limits.

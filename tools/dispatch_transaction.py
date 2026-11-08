@@ -306,14 +306,18 @@ class GitDispatch:
                 raise ValueError("STALE_MAIN")
             raise ValueError("PUBLICATION_UNKNOWN")
 
-    def publish_control(self, expected, control, message):
+    def publish_control(self, expected, control, message, *, owner_files=None):
         files = control.files()
+        if owner_files:
+            if set(files) & owner_files.keys():
+                raise ValueError("CONTROL_PATH_CANNOT_BE_REPLACED")
+            files.update(owner_files)
         candidate = self.make_commit(expected, files, message)
         for path, raw in files.items():
             if self.file(candidate, path) != raw:
                 raise ValueError("COMMIT_CONTROL_READBACK_MISMATCH")
         self.push_exact(candidate, expected)
         stored = self.read(candidate)
-        if stored.files() != files:
+        if stored.files() != control.files():
             raise ValueError("DURABLE_CONTROL_READBACK_MISMATCH")
         return candidate

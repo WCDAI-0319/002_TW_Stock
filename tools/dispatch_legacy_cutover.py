@@ -8,7 +8,8 @@ from pathlib import Path
 
 try:
     from tools.dispatch import integrate_subtask, prepare_native_call
-    from tools.dispatch_002_authority import (authorize_input, assert_result_scope, journal_events,
+    from tools.dispatch_002_authority import (authorize_input, assert_result_scope, job5_transition_owners,
+                                              journal_events, verify_exact_user_event,
                                               verify_cancellation_authority, verify_native_invocation,
                                               verify_native_writer)
     from tools.dispatch_jev import reject_credentials
@@ -17,7 +18,8 @@ try:
     from tools.runtime_levels import native_runtime
 except ModuleNotFoundError:
     from dispatch import integrate_subtask, prepare_native_call
-    from dispatch_002_authority import (authorize_input, assert_result_scope, journal_events,
+    from dispatch_002_authority import (authorize_input, assert_result_scope, job5_transition_owners,
+                                       journal_events, verify_exact_user_event,
                                         verify_cancellation_authority, verify_native_invocation,
                                         verify_native_writer)
     from dispatch_jev import reject_credentials
@@ -291,13 +293,15 @@ def transact(args, *, ci_check=exact_ci):
         raise ValueError("EXPECTED_MAIN_AND_TWO_BLOBS_REQUIRED")
     main = git.snapshot(args.expect_main)
     current = _read_current(git, main, (args.expect_input, args.expect_state))
-    if args.action != "source":
+    if args.action not in {"source", "native-probe"}:
         git.verify_clean_writer(main)
-    if args.action == "publish":
+    owner_files = None
+    if args.action in {"publish", "transition"}:
         raw = args.input.read_bytes()
         fields = read_header(raw)
         reject_credentials(raw.decode("utf-8"))
-        scopes = authorize_input(git.root, fields)
+        if args.action == "publish":
+            authorize_input(git.root, fields)
         task_id = fields["task_id"]
         if isinstance(current, Control):
             if current.state["task_id"] == CUTOVER_SMOKE and current.state["status"] != "COMPLETE":
@@ -305,6 +309,8 @@ def transact(args, *, ci_check=exact_ci):
             if not current.can_replace(task_id):
                 raise ValueError("PUBLISHED_INPUT_IMMUTABLE")
         else:
+            if args.action == "transition":
+                raise ValueError("JOB_TRANSITION_REQUIRES_NATIVE_PREDECESSOR")
             require_cutover_smoke(fields, args.writer, args.checkout)
             _predecessor(git, main, current, ci_check=ci_check)
         if git.task_already_exists(main, task_id):
@@ -312,6 +318,23 @@ def transact(args, *, ci_check=exact_ci):
         if not Path(args.checkout).is_absolute() or Path(args.checkout).as_posix() != args.checkout:
             raise ValueError("EXACT_CHECKOUT_REQUIRED")
         next_control = Control.publish(raw, writer=args.writer, checkout=args.checkout, base=main)
+        if args.action == "transition":
+            if current.state["status"] != "COMPLETE":
+                raise ValueError("JOB_TRANSITION_REQUIRES_COMPLETED_PREDECESSOR")
+            next_blob = next_control.state["input_blob_sha"]
+            projected = job5_transition_owners(git.root, fields, base=main, input_blob=next_blob)
+            thread = os.environ.get("CODEX_THREAD_ID")
+            if not thread:
+                raise ValueError("NATIVE_THREAD_REQUIRED")
+            native = native_runtime(thread, git.root)
+            verify_native_invocation(native, args, task_id)
+            grant = (f"transition JOB4_5 JOB5 {main} {args.expect_input} {args.expect_state} "
+                     f"{next_blob} {args.writer} {args.checkout}")
+            verify_exact_user_event(native, grant, args.authority, "EXACT_USER_TRANSITION_REQUIRED")
+            owner_files = {path: (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+                           for path, value in projected.items()}
+            next_control = next_control._update("PUBLISHED", task_only={
+                "job_transition_from": "JOB4_5", "job_transition_authority": args.authority})
     else:
         if not isinstance(current, Control):
             raise ValueError("NATIVE_DISPATCH_NOT_ENABLED")
@@ -320,7 +343,12 @@ def transact(args, *, ci_check=exact_ci):
         scopes = authorize_input(git.root, fields)
         writer = os.environ.get("CODEX_THREAD_ID")
         checkout, native = verify_native_writer(git.root, current, fields, thread=writer)
-        verify_native_invocation(native, args, task_id)
+        proof = verify_native_invocation(native, args, task_id)
+        if args.action == "native-probe":
+            return {"status": "NATIVE_PROBE_PASS", "task_id": task_id, "main": main,
+                    "input_blob": args.expect_input, "state_blob": args.expect_state,
+                    "writer": writer, "turn": native["turn_id"],
+                    "invocation": args.native_invocation, **proof}
         if args.action == "admit":
             next_control = current.admit(writer, checkout, native["turn_id"])
         elif args.action in {"interrupt", "pending", "continue"}:
@@ -373,14 +401,15 @@ def transact(args, *, ci_check=exact_ci):
                 verify_cancellation_authority(native, task_id, current.state['input_blob_sha'], args.authority)
                 next_control = current.close("CANCELLED", writer, checkout, stop=args.stop,
                                              cancellation_authority=args.authority)
-    commit = git.publish_control(main, next_control, f"dispatch {args.action} {task_id} [skip ci]")
+    commit = git.publish_control(main, next_control, f"dispatch {args.action} {task_id} [skip ci]",
+                                 owner_files=owner_files)
     return {"status": next_control.state["status"], "main": commit, "task_id": task_id,
             "input_blob": next_control.state["input_blob_sha"]}
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["status", "sync", "publish", "admit", "interrupt",
+    parser.add_argument("action", choices=["status", "sync", "publish", "transition", "native-probe", "admit", "interrupt",
                                           "pending", "continue", "source", "complete", "cancel",
                                           "reserve-retry", "settle-retry"])
     parser.add_argument("--repo", type=Path, default=Path.cwd())
@@ -390,7 +419,7 @@ def main(argv=None):
     parser.add_argument("--input", type=Path)
     args = parser.parse_args(argv)
     try:
-        if args.action == "publish" and (not args.input or not args.writer or not args.checkout):
+        if args.action in {"publish", "transition"} and (not args.input or not args.writer or not args.checkout):
             raise ValueError("PUBLICATION_INPUT_AND_WRITER_REQUIRED")
         print(json.dumps(transact(args), ensure_ascii=True))
         return 0

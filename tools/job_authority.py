@@ -93,10 +93,13 @@ def evaluate_matched_history(spec, annual):
     }
 
 
-def load_effective_authority(root: Path) -> dict:
+def load_effective_authority(root: Path, *, proposed_owners=None) -> dict:
     root=Path(root)
-    pointer=json.loads((root/'CENTRAL/ACTIVE_JOB_CONTRACT.json').read_text(encoding='utf-8'))
-    authorization=json.loads((root/'CENTRAL/MAINLINE_AUTHORIZATION.json').read_text(encoding='utf-8'))
+    if proposed_owners is None:
+        pointer=json.loads((root/'CENTRAL/ACTIVE_JOB_CONTRACT.json').read_text(encoding='utf-8'))
+        authorization=json.loads((root/'CENTRAL/MAINLINE_AUTHORIZATION.json').read_text(encoding='utf-8'))
+    else:
+        pointer, authorization = proposed_owners
     job=pointer.get('mainline_job')
     if not job or authorization.get('mainline_job')!=job:
         raise ValueError('canonical Job authorization/pointer mismatch')

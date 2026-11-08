@@ -240,6 +240,77 @@ class CutoverTransport(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'EXACT_USER_CANCELLATION_REQUIRED'):
             verify_cancellation_authority({'journal':journal},task,'b'*40,digest)
 
+    def test_job_transition_is_one_compare_and_swap_on_an_isolated_remote(self):
+        source_root = Path(__file__).resolve().parents[1]
+        owners = ("CENTRAL/MAINLINE_AUTHORIZATION.json", "CENTRAL/ACTIVE_JOB_CONTRACT.json")
+        fixture = {path: (source_root / path).read_bytes()
+                   for path in ("CENTRAL/SPEC.md", "CENTRAL/ROADMAP.md")}
+        old = self.published().admit(WRITER, self.work.as_posix(), "old-turn")
+        old = old.close("COMPLETE", WRITER, self.work.as_posix(), stop="fixture-stop",
+                        source=self.base, ci={"sha": self.base, "status": "PASS", "run_id": 1})
+        authorization = dict(mainline_job="JOB4_5", job4_5_authorized=True,
+                             job4_5_complete=True, job5_authorized=False, uses_2026_outcomes=False)
+        pointer = dict(schema_version=3, owner=owners[1], mainline_job="JOB4_5", active_job="JOB4_5",
+                       job_status="COMPLETE", status="COMPLETE", task_id=old.state["task_id"],
+                       base_commit=self.base, current_task={"task_id": old.state["task_id"],
+                       "dispatch_input_blob": old.state["input_blob_sha"]},
+                       authorization_reference=owners[0], spec_reference="CENTRAL/SPEC.md",
+                       roadmap_reference="CENTRAL/ROADMAP.md", uses_2026_outcomes=False)
+        fixture.update({path: json.dumps(value).encode("utf-8")
+                        for path, value in zip(owners, (authorization, pointer))})
+        head = self.git.make_commit(self.base, fixture | old.files(), "completed Job 4.5 fixture")
+        self.git.push_exact(head, self.base)
+        command(self.work, "merge", "--ff-only", head)
+        request = self.work.parent / "job5-input.md"
+        fields = dict(task_id="JOB5-TRANSITION-TEST", mainline_job="JOB5", task_kind="research",
+                      work_class="L3", uses_2026_outcomes="false", user_authority="fixture",
+                      scope_paths="CODE/job5/example.py")
+        request.write_bytes(render_header(fields))
+        inp, state = self.git.pair(head)
+        args = SimpleNamespace(repo=self.work, action="transition", expect_main=head, expect_input=inp,
+                               expect_state=state, input=request, writer=WRITER, checkout=self.work.as_posix(),
+                               authority=None, native_task=fields["task_id"])
+        journal = self.work.parent / "transition-native-fixture.jsonl"
+        native = {"turn_id": "live-turn", "journal": journal}
+        grant = (f"transition JOB4_5 JOB5 {head} {inp} {state} "
+                 f"{blob_id(request.read_bytes())} {WRITER} {self.work.as_posix()}")
+        args.authority = "sha256:" + hashlib.sha256(grant.encode()).hexdigest()
+
+        def user_event(message):
+            journal.write_text(json.dumps({"type": "event_msg", "payload":
+                               {"type": "user_message", "message": message}}) + "\n", encoding="utf-8")
+
+        with patch.object(cutover, "verify_native_invocation"), \
+             patch.object(cutover, "native_runtime", return_value=native), \
+             patch.dict(os.environ, CODEX_THREAD_ID=WRITER):
+            user_event("Do")
+            with self.assertRaisesRegex(ValueError, "EXACT_USER_TRANSITION_REQUIRED"):
+                cutover.transact(args)
+            with self.assertRaisesRegex(ValueError, "JOB_AUTHORITY_MISMATCH"):
+                cutover.transact(SimpleNamespace(**(vars(args) | {"action": "publish"})))
+            for delta, reason in [({"mainline_job": "JOB6"}, "JOB_TRANSITION_NOT_ALLOWED"),
+                                  ({"uses_2026_outcomes": "true"}, "JOB_TRANSITION_2026_SEALED")]:
+                request.write_bytes(render_header(fields | delta))
+                with self.assertRaisesRegex(ValueError, reason):
+                    cutover.transact(args)
+            self.assertEqual(self.git.remote_main(), head)
+            request.write_bytes(render_header(fields | {"scope_paths": "CODE/job5/different.py"}))
+            user_event(grant)
+            with self.assertRaisesRegex(ValueError, "EXACT_USER_TRANSITION_REQUIRED"):
+                cutover.transact(args)
+            request.write_bytes(render_header(fields))
+            result = cutover.transact(args)
+            with self.assertRaisesRegex(ValueError, "STALE_MAIN"):
+                cutover.transact(args)
+        successor = result["main"]
+        self.assertEqual(result["status"], "PUBLISHED")
+        self.assertEqual(command(self.work, "rev-parse", successor + "^"), head)
+        self.assertEqual(self.git.file(successor, INPUT_PATH), request.read_bytes())
+        self.assertEqual(self.git.read(successor).task["job_transition_authority"], args.authority)
+        for path in owners:
+            self.assertEqual(json.loads(self.git.file(successor, path))["mainline_job"], "JOB5")
+        self.assertEqual(self.git.read(head).state["status"], "COMPLETE")
+
 
     def test_retry_budget_is_bounded_and_unknown_is_never_replayed(self):
         running = self.published().admit(WRITER,self.work.as_posix(),"isolated-test-turn")

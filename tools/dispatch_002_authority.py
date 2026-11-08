@@ -99,6 +99,37 @@ def assert_result_scope(scopes, changes):
             raise ValueError("UNDECLARED_RESULT_PATH:" + path)
 
 
+def job5_transition_owners(root, fields, *, base, input_blob):
+    """Project the two 002 owners for the bounded Job 4.5 to Job 5 transition."""
+    current = load_effective_authority(root)
+    if current["job"] != "JOB4_5" or fields.get("mainline_job") != "JOB5":
+        raise ValueError("JOB_TRANSITION_NOT_ALLOWED")
+    if (current["pointer"].get("job_status") != "COMPLETE"
+            or current["authorization"].get("job4_5_complete") is not True):
+        raise ValueError("JOB_TRANSITION_REQUIRES_COMPLETED_PREDECESSOR")
+    if (fields.get("uses_2026_outcomes") != "false"
+            or current["pointer"].get("uses_2026_outcomes") is not False
+            or current["authorization"].get("uses_2026_outcomes") is not False):
+        raise ValueError("JOB_TRANSITION_2026_SEALED")
+    if fields.get("task_kind") not in _RESEARCH_KINDS:
+        raise ValueError("JOB_TRANSITION_REQUIRES_RESEARCH_INPUT")
+    task_id = fields["task_id"]
+    authorization = dict(current["authorization"], mainline_job="JOB5", job5_authorized=True,
+                         active_task_id=task_id, active_task_status="PUBLISHED")
+    pointer = {key: value for key, value in current["pointer"].items()
+               if key not in {"terminal_manifest", "terminal_evidence", "model_lifecycle_evidence",
+                              "prior_terminal_reference"}}
+    pointer.update(active_job="JOB5", mainline_job="JOB5", job_status="ACTIVE",
+                   status="ACTIVE", task_id=task_id, base_commit=base,
+                   roadmap_section="Job 5 - GIM Architecture Research",
+                   current_task={"task_id": task_id, "status": "PUBLISHED",
+                                 "dispatch_input_blob": input_blob})
+    proposed = load_effective_authority(root, proposed_owners=(pointer, authorization))
+    authorize_input(root, fields, authority=proposed)
+    return {"CENTRAL/MAINLINE_AUTHORIZATION.json": authorization,
+            "CENTRAL/ACTIVE_JOB_CONTRACT.json": pointer}
+
+
 def verify_native_writer(root, control, fields, *, thread):
     if not thread:
         raise ValueError("NATIVE_THREAD_REQUIRED")
@@ -122,51 +153,112 @@ def journal_events(path):
                 yield json.loads(line)
 
 
+def attest_host_process(cli):
+    """Get host provenance from the OS. Unsupported hosts have no trusted adapter."""
+    if os.name != "nt":
+        raise ValueError('BLOCKED_NATIVE_WRITER_PROCESS')
+    import ctypes
+
+    system = ctypes.create_unicode_buffer(32768)
+    count = ctypes.windll.kernel32.GetSystemDirectoryW(system, len(system))
+    if not 0 < count < len(system):
+        raise ValueError('BLOCKED_NATIVE_WRITER_PROCESS')
+    shell = Path(system.value, "WindowsPowerShell", "v1.0", "powershell.exe")
+    query = (
+        '$ErrorActionPreference="Stop"; '
+        f'$p={os.getppid()}; '
+        '$rows=@(for ($i=0; $i -lt 4 -and $p; $i++) { '
+        '$r=Get-CimInstance Win32_Process -Filter "ProcessId=$p"; '
+        '$path=$r.ExecutablePath; $p=$r.ParentProcessId; '
+        '$s=if ($path) { Get-AuthenticodeSignature -LiteralPath $path }; '
+        '$publisher=if ($s.SignerCertificate) { $s.SignerCertificate.GetNameInfo("SimpleName",$false) }; '
+        '[pscustomobject]@{path=$path; valid=($s.Status -eq "Valid"); '
+        'publisher=$publisher} }); '
+        '$apps=@(Get-AppxPackage -Name OpenAI.Codex | '
+        'Where-Object PackageFamilyName -eq "OpenAI.Codex_2p2nqsd0c76g0" | '
+        'Select-Object -ExpandProperty InstallLocation); '
+        '[pscustomobject]@{processes=$rows; packages=$apps} | ConvertTo-Json -Depth 4 -Compress'
+    )
+    # Only the in-process verifier can ask the OS for these facts. Neither
+    # caller arguments nor saved receipts can supply an executable identity.
+    try:
+        env = {key: value for key, value in os.environ.items() if key.casefold() != "psmodulepath"}
+        env["PSModulePath"] = str(shell.parent / "Modules")
+        raw = subprocess.run([str(shell), '-NoProfile', '-NonInteractive', '-Command', query],
+                             capture_output=True, check=True, timeout=20, env=env).stdout
+        evidence = json.loads(raw)
+        rows = evidence["processes"]
+        packages = [Path(path).resolve() for path in evidence["packages"]]
+        for runtime, host in zip(rows, rows[1:]):
+            if (runtime.get("path") and host.get("path")
+                    and Path(runtime["path"]).resolve() == cli.resolve()
+                    and runtime["valid"] is True and host["valid"] is True
+                    and runtime["publisher"] == host["publisher"] == "OpenAI OpCo, LLC"
+                    and any(Path(host["path"]).resolve().is_relative_to(root) for root in packages)):
+                return "windows-signed-desktop-package"
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
+        pass
+    raise ValueError('BLOCKED_NATIVE_WRITER_PROCESS')
+
+
 def verify_native_invocation(native, args, task_id):
-    """Bind the Writer mutation to the live desktop call and its process ancestry."""
+    """Bind live process and same-turn tool evidence to the parsed transaction."""
     nonce = getattr(args, 'native_invocation', None)
     cli = os.environ.get('CODEX_APP_RUNTIME_CLI_PATH')
-    if (os.name != 'nt' or not cli or os.environ.get('CODEX_SESSION_ID') != native['thread_id']
-            or not re.fullmatch(r'exec-[0-9a-f-]{36}', os.environ.get('CODEX_TOOL_CALL_ID', ''))
+    tool_id = os.environ.get('CODEX_TOOL_CALL_ID', '')
+    if (not cli or not Path(cli).is_absolute()
+            or os.environ.get('CODEX_SESSION_ID') != native['thread_id']
+            or os.environ.get('CODEX_THREAD_ID') != native['thread_id']
+            or not re.fullmatch(r'exec-[0-9a-f-]{36}', tool_id)
             or not re.fullmatch(r'[0-9a-f]{32}', nonce or '') or getattr(args, 'native_task', None) != task_id):
         raise ValueError('BLOCKED_NATIVE_WRITER_INVOCATION')
-    lineage = subprocess.check_output(['powershell.exe', '-NoProfile', '-NonInteractive', '-Command',
-        f'$p={os.getppid()}; for ($i=0; $i -lt 4 -and $p; $i++) {{ '
-        '$r=Get-CimInstance Win32_Process -Filter "ProcessId=$p"; '
-        '$r.ExecutablePath; $p=$r.ParentProcessId }'], text=True).splitlines()
-    paths = [Path(p.strip()).resolve() for p in lineage if p.strip()]
-    if not any(p == Path(cli).resolve() and p.name.casefold() == 'codex.exe'
-               and paths[i+1].name.casefold() == 'chatgpt.exe' for i,p in enumerate(paths[:-1])):
-        raise ValueError('BLOCKED_NATIVE_WRITER_PROCESS')
+    attestor = attest_host_process(Path(cli))
     tokens = (f'transaction {args.action}', f'--native-invocation {nonce}', f'--native-task {task_id}',
               f'--expect-main {args.expect_main}', f'--expect-input {args.expect_input}',
               f'--expect-state {args.expect_state}')
     active = False
-    pending = set()
+    pending = {}
+    seen = set()
     for row in journal_events(native['journal']):
         p = row['payload']
         if row['type'] == 'event_msg' and p.get('type') == 'task_started':
             active = p.get('turn_id') == native['turn_id']
             pending.clear()
+            seen.clear()
         elif active and row['type'] == 'event_msg' and p.get('type') == 'task_complete':
             active = False
         elif active and row['type'] == 'response_item':
             kind = p.get('type')
-            if kind == 'custom_tool_call' and p.get('name') == 'exec' and all(x in p.get('input','') for x in tokens):
-                pending.add(p['call_id'])
+            if kind == 'custom_tool_call' and p.get('name') == 'exec':
+                call_id = p.get('call_id')
+                if not call_id or call_id in seen:
+                    raise ValueError('BLOCKED_NATIVE_WRITER_INVOCATION')
+                seen.add(call_id)
+                raw_input = p.get('input', '')
+                opaque = isinstance(raw_input, str) and re.fullmatch(r'gAAAAA[A-Za-z0-9_-]{80,}={0,2}', raw_input)
+                pending[call_id] = bool(opaque) or (
+                    isinstance(raw_input, str) and all(x in raw_input for x in tokens))
             elif kind in {'function_call_output','custom_tool_call_output'}:
-                pending.discard(p.get('call_id'))
-    if not active or len(pending) != 1:
+                pending.pop(p.get('call_id'), None)
+    if not active or len(pending) != 1 or not all(pending.values()):
         raise ValueError('BLOCKED_NATIVE_WRITER_INVOCATION')
+    return {"attestor": attestor, "journal_call_id": next(iter(pending)), "tool_call_id": tool_id}
 
 
-def verify_cancellation_authority(native, task_id, input_blob, authority):
-    """An exact direct user event grants cancellation of this bound input."""
-    command = f'cancel {task_id} {input_blob}'
+def verify_exact_user_event(native, command, authority, reason):
+    if not re.fullmatch(r'sha256:[0-9a-f]{64}', authority or ''):
+        raise ValueError(reason)
     for row in journal_events(native['journal']):
         p = row['payload']
         if row['type'] == 'event_msg' and p.get('type') == 'user_message':
             message = p.get('message','')
-            if message.strip() == command and authority == 'sha256:' + hashlib.sha256(message.encode('utf8')).hexdigest():
+            if (isinstance(message, str) and message.strip() == command
+                    and authority == 'sha256:' + hashlib.sha256(message.encode('utf8')).hexdigest()):
                 return
-    raise ValueError('EXACT_USER_CANCELLATION_REQUIRED')
+    raise ValueError(reason)
+
+
+def verify_cancellation_authority(native, task_id, input_blob, authority):
+    """An exact direct user event grants cancellation of this bound input."""
+    verify_exact_user_event(native, f'cancel {task_id} {input_blob}', authority,
+                            'EXACT_USER_CANCELLATION_REQUIRED')

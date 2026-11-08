@@ -1,13 +1,10 @@
 # Current Status
 
-Task: GOV-003-FULL-CUTOVER-NATIVE-20261108
-Task Status: COMPLETE
-Job: JOB4_5
-Job Complete: true
-terminal_status_sync_token: GOV003N1108
+002 已啟用 main-only 派工。正式切換試跑
+[GOV-003-CUTOVER-SMOKE-NATIVE-20261108](../RESULTS/GOV-003-CUTOVER-SMOKE-NATIVE-20261108/TASK.md)
+已完成。試跑成果是 `02bc4044cd38a83c0a938c3c982d1cd41bb52fc7`，治理 CI 為
+[42432761025](https://github.com/WCDAI-0319/002_TW_Stock/actions/runs/42432761025)。
 
-治理切換候選完成隔離驗證與獨立終態審查。Job4.5 的既有研究終態保持有效，Job 5 維持行政退場及研究未結案。整體切換驗收為 ACTIVATION_PENDING。
-
-## Next Gate
-
-GOV003N1108: verify this exact source's governance CI, matching legacy COMPLETE ACK and transport retirement. Then run the authorized GOV-003-CUTOVER-SMOKE-NATIVE-20261108 through the new main-only entry.
+Job 4.5 為 COMPLETE。Job 5 的行政取消與尚未結案的研究保留在原紀錄。
+本次治理適配的進度以 [STATE](CODEX_JOB_STATE.md) 與
+[同一 TASK](../RESULTS/GOV-002-003-FIT-20261108/TASK.md) 為準。
