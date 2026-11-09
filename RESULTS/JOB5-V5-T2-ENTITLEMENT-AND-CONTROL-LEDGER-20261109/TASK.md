@@ -7,3 +7,9 @@ writer_stopped: false
 native_codex_started: true
 accepted_at: 2026-11-09T01:55:54+00:00
 
+## Execution evidence
+
+- Four unchanged 1,118-session prefixes; 25 matched additional sessions each to 2021-09-03. Exact first unsupported boundary: 2021-09-06 AUGUST_BATCH_OFFICIAL_TAPE_END.
+- 2641 certificate recognition, unchanged converted units and modeled ordinary sale with T+2 independently reconciled. 100 account-sessions and 1,096 filled tickets audited; no ticket-target trigger.
+- Recovered 544 original ranks and a qualified 892-name historical observation repair. Original PIT membership and formal V5/held250/0050 dynamic pairing remain UNKNOWN.
+- Deliverable: [REPORT.md](REPORT.md), [source and holdings receipts](EVIDENCE/), and replay/audit in CODE/job5.

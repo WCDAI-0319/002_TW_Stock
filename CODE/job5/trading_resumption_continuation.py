@@ -195,7 +195,7 @@ def validated_policy(repo):
     return policy, market
 
 
-def open_books(repo, policy, market, recovery):
+def open_books(repo, policy, market, recovery, *, baseline_type=ResumptionBook):
     old = read_exact(repo / PREVIOUS / "preregistered-required-exit-policy.json", POLICY_SHA,
                      "PREVIOUS_REQUIRED_EXIT_POLICY", normalize=True)
     prior = read_exact(repo / MIXED_ROOT / "mixed-rights-summary.json", old["previous_574_summary_sha256"],
@@ -217,7 +217,7 @@ def open_books(repo, policy, market, recovery):
             for date, symbol in table["date_symbol"]:
                 otc[date].add(symbol)
         config = dict(tpex={}, market=market, restricted=policy["restricted"])
-        cls = ResumptionBook
+        cls = baseline_type
     books, history, inputs = restore_books(repo, prior, pre166, rights, args, kwargs | extra, config,
                                            book_type=cls)
     baseline = read_exact(repo / PREVIOUS / "required-exit-summary.json", policy["previous_summary_sha256"],
