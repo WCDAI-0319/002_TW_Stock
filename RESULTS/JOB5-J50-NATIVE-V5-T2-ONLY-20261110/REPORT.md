@@ -31,4 +31,4 @@ $env:PYTHONPATH = '.'
 python -B RESULTS/JOB5-J50-NATIVE-V5-T2-ONLY-20261110/EVIDENCE/verify-ledger.py
 ```
 
-目標測試覆蓋關閉買力限制的逐值一致、原委託優先序、分數股減量、既有執行容差及已確認結算時點。成果依同工單的固定 INPUT 及既有治理 CI 驗收。 [證據索引](EVIDENCE/artifact-index.json)
+目標測試覆蓋關閉買力限制的逐值一致、原委託優先序、分數股減量、既有執行容差及已確認結算時點。本機研究環境執行完整原生測試。既有治理 CI 使用純 Python 環境，直接核對已封存的帳本、預留、淨值與截斷邊界。 [證據索引](EVIDENCE/artifact-index.json)
