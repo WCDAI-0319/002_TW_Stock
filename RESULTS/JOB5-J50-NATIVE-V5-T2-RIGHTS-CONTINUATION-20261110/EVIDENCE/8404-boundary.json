@@ -1,0 +1,77 @@
+{
+  "code": "8404",
+  "date": "2017-07-26",
+  "evidence": {
+    "row": {
+      "available_at_rule": "event_date_close_then_next_session",
+      "code": "8404",
+      "event_date": "2017-07-26",
+      "pre_event_close": "59.00",
+      "reference_price": "54.44",
+      "source_pit_status": "PIT_PROXY_RESEARCH_ONLY"
+    },
+    "source": "DATA/raw/monster50_pit/TWSE/ex_right/2017/TWSE_2017-2017_ex_right_events.csv"
+  },
+  "exact_blocker": "Both arms held stock at the entitlement cut. The unadjusted native ex-day quote and frozen no-share-posting reference do not prove equivalent stock entitlement treatment. Matching requires authoritative fractional settlement and usable delivery clock plus an authorized comparable native treatment of the stock entitlement. No invented lot, cash-in-lieu or one-arm booking.",
+  "excluded_sessions": 2059,
+  "first_same_day_exposure_screen": [
+    {
+      "code": "8404",
+      "reference": "1238.1507870087155",
+      "reference_price_gap_impact": "159.349224188093640",
+      "treatment": "1203.205781704309"
+    }
+  ],
+  "gross_indicative_entitlement": {
+    "lot_rounding_and_cash_in_lieu": "UNKNOWN",
+    "reference_cash": "247.63015740174310",
+    "reference_stock": "99.052062960697240",
+    "treatment_cash": "240.6411563408618",
+    "treatment_stock": "96.25646253634472"
+  },
+  "issuer": {
+    "actual_new_shares_available_for_sale": "UNKNOWN; secondary reports disagree with interpreting 2017-08-25 as listing",
+    "admitted_fields": "issuer annual report, historical reporting",
+    "cash_per_share": "0.20",
+    "gross_indicative_stock_per_share": "0.08",
+    "intraday_posting_clock": "UNKNOWN",
+    "payment_and_distribution_date": "2017-08-25",
+    "printed_page": 51,
+    "stock_dividend_ntd_per_share": "0.80",
+    "url": "https://kypaiho.com/images/investors/2017_Annual.pdf"
+  },
+  "market": {
+    "path": "DATA/raw/monster50_pit/TWSE/ex_right/2017/TWSE_2017-2017_TWT49U.json",
+    "row": [
+      "2017/07/26",
+      "8404",
+      "59.00",
+      "54.44",
+      "59.80",
+      "49.00",
+      "54.40",
+      "54.44"
+    ],
+    "sha256": "62c5529c85879c17f5aab0038baf1faaea295d5f2098b8511aff29034ddc2b1f"
+  },
+  "native_8404_marks": {
+    "ex_close": "56.20",
+    "ex_open": "54.70",
+    "prior_close": "59.00"
+  },
+  "native_position": 1238.1507870087155,
+  "native_reference_cash_beyond_trades": {
+    "2017-07-26": "3.273723E-11",
+    "2017-08-25": "-3.984E-12"
+  },
+  "native_reference_share_postings": {
+    "distribution_date_residual_shares": "0",
+    "ex_date_residual_shares": "8.526512829121202e-14",
+    "source": "native reference holdings less ordered trade deltas"
+  },
+  "reason": "CHANGED_HELD_RIGHTS_NOT_ADMITTED",
+  "reference_price_gap_exposure": "159.3492241880938680",
+  "reopen": "Admit event type and authoritative entitlement, fractional treatment and payment or delivery clock for changed holdings. Keep native cash and price convention unchanged.",
+  "signal": "2017-07-25",
+  "treatment_position": 1203.205781704309
+}

@@ -1,0 +1,773 @@
+{
+  "boundary": {
+    "code": "8404",
+    "date": "2017-07-26",
+    "evidence": {
+      "row": {
+        "available_at_rule": "event_date_close_then_next_session",
+        "code": "8404",
+        "event_date": "2017-07-26",
+        "pre_event_close": "59.00",
+        "reference_price": "54.44",
+        "source_pit_status": "PIT_PROXY_RESEARCH_ONLY"
+      },
+      "source": "DATA/raw/monster50_pit/TWSE/ex_right/2017/TWSE_2017-2017_ex_right_events.csv"
+    },
+    "native_position": 1238.1507870087155,
+    "reason": "CHANGED_HELD_RIGHTS_NOT_ADMITTED",
+    "reference_price_gap_exposure": "159.3492241880938680",
+    "reopen": "Admit event type and authoritative entitlement, fractional treatment and payment or delivery clock for changed holdings. Keep native cash and price convention unchanged.",
+    "signal": "2017-07-25",
+    "treatment_position": 1203.205781704309
+  },
+  "buy_status": {
+    "CAPPED": 74,
+    "FILLED": 377,
+    "SKIPPED": 208
+  },
+  "excluded_sessions": 2059,
+  "first_binding": {
+    "actual": [
+      {
+        "causal_facts": "",
+        "code": "3630",
+        "decision_date": "2017-03-14",
+        "delta_quantity": -67.47116457303991,
+        "direction": "SELL",
+        "execution_date": "2017-03-15",
+        "fees": 10.296099713845893,
+        "lot_ids": [
+          "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-03-13::3630::2017-03-14::2"
+        ],
+        "notional": 2941.7427753845404,
+        "price": 43.6,
+        "priority": 5,
+        "reason": "RANK_DEMOTION_REDUCE",
+        "routing_cause": "NONE"
+      },
+      {
+        "causal_facts": "",
+        "code": "4907",
+        "decision_date": "2017-03-14",
+        "delta_quantity": -284.04008844701235,
+        "direction": "SELL",
+        "execution_date": "2017-03-15",
+        "fees": 21.423723671115905,
+        "lot_ids": [
+          "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-03-13::4907::2017-03-14::5"
+        ],
+        "notional": 6121.063906033116,
+        "price": 21.55,
+        "priority": 5,
+        "reason": "RANK_DEMOTION_REDUCE",
+        "routing_cause": "NONE"
+      },
+      {
+        "causal_facts": "",
+        "code": "8027",
+        "decision_date": "2017-03-14",
+        "delta_quantity": -92.20351568997566,
+        "direction": "SELL",
+        "execution_date": "2017-03-15",
+        "fees": 10.278386911540037,
+        "lot_ids": [
+          "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-03-13::8027::2017-03-14::13"
+        ],
+        "notional": 2936.681974725725,
+        "price": 31.85,
+        "priority": 5,
+        "reason": "RANK_DEMOTION_REDUCE",
+        "routing_cause": "NONE"
+      },
+      {
+        "causal_facts": "",
+        "code": "8176",
+        "decision_date": "2017-03-14",
+        "delta_quantity": -523.3178438736419,
+        "direction": "SELL",
+        "execution_date": "2017-03-15",
+        "fees": 24.177284386962253,
+        "lot_ids": [
+          "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-03-13::8176::2017-03-14::15"
+        ],
+        "notional": 6907.795539132072,
+        "price": 13.2,
+        "priority": 5,
+        "reason": "RANK_DEMOTION_REDUCE",
+        "routing_cause": "NONE"
+      }
+    ],
+    "confirmed_power": "2.92E-12",
+    "date": "2017-03-15",
+    "matched_prior_sessions": 44,
+    "orders": [
+      {
+        "after": "2.92E-12",
+        "before": "2.92E-12",
+        "code": "4976",
+        "date": "2017-03-15",
+        "due": "2017-03-17",
+        "fee": 0.0,
+        "filled_gross": 0.0,
+        "filled_qty": 0.0,
+        "planned_gross": 2618.765529947428,
+        "planned_qty": 79.59773647256621,
+        "price": 32.9,
+        "reserved": "0.0",
+        "status": "SKIPPED"
+      },
+      {
+        "after": "2.92E-12",
+        "before": "2.92E-12",
+        "code": "6426",
+        "date": "2017-03-15",
+        "due": "2017-03-17",
+        "fee": 0.0,
+        "filled_gross": 0.0,
+        "filled_qty": 0.0,
+        "planned_gross": 5073.590094697109,
+        "planned_qty": 38.87808501683608,
+        "price": 130.5,
+        "reserved": "0.0",
+        "status": "SKIPPED"
+      },
+      {
+        "after": "2.92E-12",
+        "before": "2.92E-12",
+        "code": "8034",
+        "date": "2017-03-15",
+        "due": "2017-03-17",
+        "fee": 0.0,
+        "filled_gross": 0.0,
+        "filled_qty": 0.0,
+        "planned_gross": 10632.843704689221,
+        "planned_qty": 1118.069790188141,
+        "price": 9.51,
+        "reserved": "0.0",
+        "status": "SKIPPED"
+      }
+    ],
+    "reference": [
+      {
+        "causal_facts": "",
+        "code": "3630",
+        "decision_date": "2017-03-14",
+        "delta_quantity": -67.47116457303991,
+        "direction": "SELL",
+        "execution_date": "2017-03-15",
+        "fees": 10.296099713845893,
+        "lot_ids": [
+          "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-03-13::3630::2017-03-14::2"
+        ],
+        "notional": 2941.7427753845404,
+        "price": 43.6,
+        "priority": 5,
+        "reason": "RANK_DEMOTION_REDUCE",
+        "routing_cause": "NONE"
+      },
+      {
+        "causal_facts": "",
+        "code": "4907",
+        "decision_date": "2017-03-14",
+        "delta_quantity": -284.04008844701235,
+        "direction": "SELL",
+        "execution_date": "2017-03-15",
+        "fees": 21.423723671115905,
+        "lot_ids": [
+          "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-03-13::4907::2017-03-14::5"
+        ],
+        "notional": 6121.063906033116,
+        "price": 21.55,
+        "priority": 5,
+        "reason": "RANK_DEMOTION_REDUCE",
+        "routing_cause": "NONE"
+      },
+      {
+        "causal_facts": "",
+        "code": "8027",
+        "decision_date": "2017-03-14",
+        "delta_quantity": -92.20351568997566,
+        "direction": "SELL",
+        "execution_date": "2017-03-15",
+        "fees": 10.278386911540037,
+        "lot_ids": [
+          "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-03-13::8027::2017-03-14::13"
+        ],
+        "notional": 2936.681974725725,
+        "price": 31.85,
+        "priority": 5,
+        "reason": "RANK_DEMOTION_REDUCE",
+        "routing_cause": "NONE"
+      },
+      {
+        "causal_facts": "",
+        "code": "8176",
+        "decision_date": "2017-03-14",
+        "delta_quantity": -523.3178438736419,
+        "direction": "SELL",
+        "execution_date": "2017-03-15",
+        "fees": 24.177284386962253,
+        "lot_ids": [
+          "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-03-13::8176::2017-03-14::15"
+        ],
+        "notional": 6907.795539132072,
+        "price": 13.2,
+        "priority": 5,
+        "reason": "RANK_DEMOTION_REDUCE",
+        "routing_cause": "NONE"
+      },
+      {
+        "causal_facts": "TARGET_DELTA_ADD__NO_NEW_OBSERVED_FACT",
+        "code": "4976",
+        "decision_date": "2017-03-14",
+        "delta_quantity": 79.59773647256621,
+        "direction": "BUY",
+        "execution_date": "2017-03-15",
+        "fees": 9.165679354815998,
+        "lot_ids": [
+          "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-03-13::4976::2017-03-15::16"
+        ],
+        "notional": 2618.765529947428,
+        "price": 32.9,
+        "priority": 4,
+        "reason": "ADD",
+        "routing_cause": "NONE"
+      },
+      {
+        "causal_facts": "MOMENTUM_STRENGTH_ADD",
+        "code": "6426",
+        "decision_date": "2017-03-14",
+        "delta_quantity": 38.87808501683608,
+        "direction": "BUY",
+        "execution_date": "2017-03-15",
+        "fees": 17.75756533143988,
+        "lot_ids": [
+          "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-03-13::6426::2017-03-15::17"
+        ],
+        "notional": 5073.590094697109,
+        "price": 130.5,
+        "priority": 4,
+        "reason": "ADD",
+        "routing_cause": "NONE"
+      },
+      {
+        "causal_facts": "TARGET_DELTA_ADD__NO_NEW_OBSERVED_FACT",
+        "code": "8034",
+        "decision_date": "2017-03-14",
+        "delta_quantity": 1118.069790188141,
+        "direction": "BUY",
+        "execution_date": "2017-03-15",
+        "fees": 37.21495296641228,
+        "lot_ids": [
+          "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-03-13::8034::2017-03-15::18"
+        ],
+        "notional": 10632.843704689221,
+        "price": 9.51,
+        "priority": 4,
+        "reason": "ADD",
+        "routing_cause": "NONE"
+      }
+    ]
+  },
+  "first_later_order_difference": {
+    "actual": [
+      {
+        "causal_facts": "",
+        "code": "3630",
+        "decision_date": "2017-03-15",
+        "delta_quantity": -162.08254040387416,
+        "direction": "SELL",
+        "execution_date": "2017-03-16",
+        "fees": 28.02407123582984,
+        "lot_ids": [
+          "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-03-13::3630::2017-03-14::2"
+        ],
+        "notional": 8006.877495951383,
+        "price": 49.4,
+        "priority": 5,
+        "reason": "RANK_DEMOTION_REDUCE",
+        "routing_cause": "NONE"
+      },
+      {
+        "causal_facts": "",
+        "code": "4716",
+        "decision_date": "2017-03-15",
+        "delta_quantity": -127.72419548574511,
+        "direction": "SELL",
+        "execution_date": "2017-03-16",
+        "fees": 10.572370281332551,
+        "lot_ids": [
+          "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-03-13::4716::2017-03-14::4"
+        ],
+        "notional": 3020.6772232378717,
+        "price": 23.65,
+        "priority": 5,
+        "reason": "RANK_DEMOTION_REDUCE",
+        "routing_cause": "NONE"
+      },
+      {
+        "causal_facts": "",
+        "code": "4939",
+        "decision_date": "2017-03-15",
+        "delta_quantity": -163.57211536885154,
+        "direction": "SELL",
+        "execution_date": "2017-03-16",
+        "fees": 9.04553797989749,
+        "lot_ids": [
+          "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-03-13::4939::2017-03-14::6"
+        ],
+        "notional": 2584.4394228278543,
+        "price": 15.8,
+        "priority": 5,
+        "reason": "RANK_DEMOTION_REDUCE",
+        "routing_cause": "NONE"
+      },
+      {
+        "causal_facts": "",
+        "code": "5014",
+        "decision_date": "2017-03-15",
+        "delta_quantity": -179.03233754283343,
+        "direction": "SELL",
+        "execution_date": "2017-03-16",
+        "fees": 16.730571943377786,
+        "lot_ids": [
+          "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-03-13::5014::2017-03-14::8"
+        ],
+        "notional": 4780.163412393653,
+        "price": 26.7,
+        "priority": 5,
+        "reason": "RANK_DEMOTION_REDUCE",
+        "routing_cause": "NONE"
+      },
+      {
+        "causal_facts": "MOMENTUM_STRENGTH_ADD|RANK_PROMOTION_ADD",
+        "code": "4907",
+        "decision_date": "2017-03-15",
+        "delta_quantity": 522.8353753694377,
+        "direction": "BUY",
+        "execution_date": "2017-03-16",
+        "fees": 34.7685524620676,
+        "lot_ids": [
+          "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-03-13::4907::2017-03-16::16"
+        ],
+        "notional": 9933.872132019314,
+        "price": 19.0,
+        "priority": 4,
+        "reason": "ADD",
+        "routing_cause": "NONE"
+      },
+      {
+        "causal_facts": "MOMENTUM_STRENGTH_ADD|RANK_PROMOTION_ADD",
+        "code": "4976",
+        "decision_date": "2017-03-15",
+        "delta_quantity": 84.99439182468956,
+        "direction": "BUY",
+        "execution_date": "2017-03-16",
+        "fees": 9.906096367167567,
+        "lot_ids": [
+          "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-03-13::4976::2017-03-16::17"
+        ],
+        "notional": 2830.313247762162,
+        "price": 33.3,
+        "priority": 4,
+        "reason": "ADD",
+        "routing_cause": "NONE"
+      },
+      {
+        "causal_facts": "TARGET_DELTA_ADD__NO_NEW_OBSERVED_FACT",
+        "code": "6426",
+        "decision_date": "2017-03-15",
+        "delta_quantity": 44.16513481939832,
+        "direction": "BUY",
+        "execution_date": "2017-03-16",
+        "fees": 20.172425328760184,
+        "lot_ids": [
+          "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-03-13::6426::2017-03-16::18"
+        ],
+        "notional": 5763.550093931481,
+        "price": 130.5,
+        "priority": 4,
+        "reason": "ADD",
+        "routing_cause": "NONE"
+      },
+      {
+        "causal_facts": "TARGET_DELTA_ADD__NO_NEW_OBSERVED_FACT",
+        "code": "8027",
+        "decision_date": "2017-03-15",
+        "delta_quantity": 8.255311500449755,
+        "direction": "BUY",
+        "execution_date": "2017-03-16",
+        "fees": 0.8668077075472242,
+        "lot_ids": [
+          "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-03-13::8027::2017-03-16::19"
+        ],
+        "notional": 247.65934501349264,
+        "price": 30.0,
+        "priority": 4,
+        "reason": "ADD",
+        "routing_cause": "NONE"
+      }
+    ],
+    "date": "2017-03-16",
+    "reference": [
+      {
+        "causal_facts": "",
+        "code": "3630",
+        "decision_date": "2017-03-15",
+        "delta_quantity": -161.24405796379838,
+        "direction": "SELL",
+        "execution_date": "2017-03-16",
+        "fees": 27.87909762194074,
+        "lot_ids": [
+          "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-03-13::3630::2017-03-14::2"
+        ],
+        "notional": 7965.45646341164,
+        "price": 49.4,
+        "priority": 5,
+        "reason": "RANK_DEMOTION_REDUCE",
+        "routing_cause": "NONE"
+      },
+      {
+        "causal_facts": "",
+        "code": "3675",
+        "decision_date": "2017-03-15",
+        "delta_quantity": -2.597851770274121,
+        "direction": "SELL",
+        "execution_date": "2017-03-16",
+        "fees": 0.4600795485155468,
+        "lot_ids": [
+          "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-03-13::3675::2017-03-14::3"
+        ],
+        "notional": 131.4512995758705,
+        "price": 50.6,
+        "priority": 5,
+        "reason": "RANK_DEMOTION_REDUCE",
+        "routing_cause": "NONE"
+      },
+      {
+        "causal_facts": "",
+        "code": "4716",
+        "decision_date": "2017-03-15",
+        "delta_quantity": -125.98813113845574,
+        "direction": "SELL",
+        "execution_date": "2017-03-16",
+        "fees": 10.428667554985674,
+        "lot_ids": [
+          "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-03-13::4716::2017-03-14::4"
+        ],
+        "notional": 2979.619301424478,
+        "price": 23.65,
+        "priority": 5,
+        "reason": "RANK_DEMOTION_REDUCE",
+        "routing_cause": "NONE"
+      },
+      {
+        "causal_facts": "",
+        "code": "4939",
+        "decision_date": "2017-03-15",
+        "delta_quantity": -160.9597281244544,
+        "direction": "SELL",
+        "execution_date": "2017-03-16",
+        "fees": 8.901072965282328,
+        "lot_ids": [
+          "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-03-13::4939::2017-03-14::6"
+        ],
+        "notional": 2543.1637043663795,
+        "price": 15.8,
+        "priority": 5,
+        "reason": "RANK_DEMOTION_REDUCE",
+        "routing_cause": "NONE"
+      },
+      {
+        "causal_facts": "",
+        "code": "5014",
+        "decision_date": "2017-03-15",
+        "delta_quantity": -177.4823489545829,
+        "direction": "SELL",
+        "execution_date": "2017-03-16",
+        "fees": 16.585725509805773,
+        "lot_ids": [
+          "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-03-13::5014::2017-03-14::8"
+        ],
+        "notional": 4738.7787170873635,
+        "price": 26.7,
+        "priority": 5,
+        "reason": "RANK_DEMOTION_REDUCE",
+        "routing_cause": "NONE"
+      },
+      {
+        "causal_facts": "",
+        "code": "6205",
+        "decision_date": "2017-03-15",
+        "delta_quantity": -50.79246551934881,
+        "direction": "SELL",
+        "execution_date": "2017-03-16",
+        "fees": 7.493158475741933,
+        "lot_ids": [
+          "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-03-13::6205::2017-03-14::9"
+        ],
+        "notional": 2140.9024216405523,
+        "price": 42.15,
+        "priority": 5,
+        "reason": "RANK_DEMOTION_REDUCE",
+        "routing_cause": "NONE"
+      },
+      {
+        "causal_facts": "",
+        "code": "8034",
+        "decision_date": "2017-03-15",
+        "delta_quantity": -367.13281392424653,
+        "direction": "SELL",
+        "execution_date": "2017-03-16",
+        "fees": 12.823949190373932,
+        "lot_ids": [
+          "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-03-13::8034::2017-03-14::14",
+          "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-03-13::8034::2017-03-15::18"
+        ],
+        "notional": 3663.9854829639808,
+        "price": 9.98,
+        "priority": 5,
+        "reason": "RANK_DEMOTION_REDUCE",
+        "routing_cause": "NONE"
+      },
+      {
+        "causal_facts": "MOMENTUM_STRENGTH_ADD",
+        "code": "3362",
+        "decision_date": "2017-03-15",
+        "delta_quantity": 2.8713996871999887,
+        "direction": "BUY",
+        "execution_date": "2017-03-16",
+        "fees": 0.3718462594923985,
+        "lot_ids": [
+          "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-03-13::3362::2017-03-16::19"
+        ],
+        "notional": 106.24178842639958,
+        "price": 37.0,
+        "priority": 4,
+        "reason": "ADD",
+        "routing_cause": "NONE"
+      },
+      {
+        "causal_facts": "MOMENTUM_STRENGTH_ADD|RANK_PROMOTION_ADD",
+        "code": "4907",
+        "decision_date": "2017-03-15",
+        "delta_quantity": 525.0001383910575,
+        "direction": "BUY",
+        "execution_date": "2017-03-16",
+        "fees": 34.91250920300532,
+        "lot_ids": [
+          "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-03-13::4907::2017-03-16::20"
+        ],
+        "notional": 9975.002629430091,
+        "price": 19.0,
+        "priority": 4,
+        "reason": "ADD",
+        "routing_cause": "NONE"
+      },
+      {
+        "causal_facts": "MOMENTUM_STRENGTH_ADD|RANK_PROMOTION_ADD",
+        "code": "4976",
+        "decision_date": "2017-03-15",
+        "delta_quantity": 6.600272155731903,
+        "direction": "BUY",
+        "execution_date": "2017-03-16",
+        "fees": 0.7692617197505534,
+        "lot_ids": [
+          "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-03-13::4976::2017-03-16::21"
+        ],
+        "notional": 219.78906278587237,
+        "price": 33.3,
+        "priority": 4,
+        "reason": "ADD",
+        "routing_cause": "NONE"
+      },
+      {
+        "causal_facts": "TARGET_DELTA_ADD__NO_NEW_OBSERVED_FACT",
+        "code": "6426",
+        "decision_date": "2017-03-15",
+        "delta_quantity": 5.602782341253197,
+        "direction": "BUY",
+        "execution_date": "2017-03-16",
+        "fees": 2.559070834367398,
+        "lot_ids": [
+          "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-03-13::6426::2017-03-16::22"
+        ],
+        "notional": 731.1630955335422,
+        "price": 130.5,
+        "priority": 4,
+        "reason": "ADD",
+        "routing_cause": "NONE"
+      },
+      {
+        "causal_facts": "TARGET_DELTA_ADD__NO_NEW_OBSERVED_FACT",
+        "code": "6435",
+        "decision_date": "2017-03-15",
+        "delta_quantity": 20.711609901772793,
+        "direction": "BUY",
+        "execution_date": "2017-03-16",
+        "fees": 4.153713365800534,
+        "lot_ids": [
+          "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-03-13::6435::2017-03-16::23"
+        ],
+        "notional": 1186.775247371581,
+        "price": 57.3,
+        "priority": 4,
+        "reason": "ADD",
+        "routing_cause": "NONE"
+      },
+      {
+        "causal_facts": "TARGET_DELTA_ADD__NO_NEW_OBSERVED_FACT",
+        "code": "6548",
+        "decision_date": "2017-03-15",
+        "delta_quantity": 3.6003785410134266,
+        "direction": "BUY",
+        "execution_date": "2017-03-16",
+        "fees": 4.788503459547857,
+        "lot_ids": [
+          "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-03-13::6548::2017-03-16::24"
+        ],
+        "notional": 1368.143845585102,
+        "price": 380.0,
+        "priority": 4,
+        "reason": "ADD",
+        "routing_cause": "NONE"
+      },
+      {
+        "causal_facts": "TARGET_DELTA_ADD__NO_NEW_OBSERVED_FACT",
+        "code": "8027",
+        "decision_date": "2017-03-15",
+        "delta_quantity": 159.1040368892524,
+        "direction": "BUY",
+        "execution_date": "2017-03-16",
+        "fees": 16.705923873371503,
+        "lot_ids": [
+          "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-03-13::8027::2017-03-16::25"
+        ],
+        "notional": 4773.121106677572,
+        "price": 30.0,
+        "priority": 4,
+        "reason": "ADD",
+        "routing_cause": "NONE"
+      },
+      {
+        "causal_facts": "TARGET_DELTA_ADD__NO_NEW_OBSERVED_FACT",
+        "code": "8176",
+        "decision_date": "2017-03-15",
+        "delta_quantity": 502.87293717311314,
+        "direction": "BUY",
+        "execution_date": "2017-03-16",
+        "fees": 21.29666888928134,
+        "lot_ids": [
+          "ACTIVATION_BOOK_ROW::4480967f971bbce966ed32134244837fec8192d378b1c7f0eda9715f6096b118::2017-03-13::8176::2017-03-16::26"
+        ],
+        "notional": 6084.762539794669,
+        "price": 12.1,
+        "priority": 4,
+        "reason": "ADD",
+        "routing_cause": "NONE"
+      }
+    ]
+  },
+  "label": "MODEL_INTERNAL_T2_ONLY",
+  "native_fee_rate": "0.0035",
+  "reference_full": {
+    "annual": {
+      "2017": {
+        "end_nav": 1289575.8856219728,
+        "return_": 0.2895758856219728,
+        "through": "2017-12-29"
+      },
+      "2018": {
+        "end_nav": 1440430.0271100171,
+        "return_": 0.11697965445072356,
+        "through": "2018-12-28"
+      },
+      "2019": {
+        "end_nav": 1544920.698464601,
+        "return_": 0.0725413032136153,
+        "through": "2019-12-31"
+      },
+      "2020": {
+        "end_nav": 5027108.166898758,
+        "return_": 2.253958712505362,
+        "through": "2020-12-31"
+      },
+      "2021": {
+        "end_nav": 9346282.446320582,
+        "return_": 0.8591767147286864,
+        "through": "2021-12-30"
+      },
+      "2022": {
+        "end_nav": 8138196.4370393045,
+        "return_": -0.12925845288966986,
+        "through": "2022-12-30"
+      },
+      "2023": {
+        "end_nav": 11960563.768186735,
+        "return_": 0.4696823627592377,
+        "through": "2023-12-29"
+      },
+      "2024": {
+        "end_nav": 16357789.085661331,
+        "return_": 0.3676436498060853,
+        "through": "2024-12-31"
+      },
+      "2025": {
+        "end_nav": 24611614.199091744,
+        "return_": 0.504580727273555,
+        "through": "2025-12-31"
+      }
+    },
+    "days": 2194,
+    "fees": 11509028.143937683,
+    "mdd": -0.38486322411263385,
+    "multiple": 24.611614199091743,
+    "nav": 24611614.199091744,
+    "nine_year_cagr": 0.427483582338537,
+    "through": "2025-12-31"
+  },
+  "reference_matched": {
+    "annual": {
+      "2017": {
+        "end_nav": 1043768.3265136738,
+        "return_": 0.04376832651367368,
+        "through": "2017-07-25"
+      }
+    },
+    "days": 135,
+    "fees": 69953.51594617085,
+    "mdd": -0.0878429651696897,
+    "multiple": 1.0437683265136737,
+    "nav": 1043768.3265136738,
+    "nine_year_cagr": null,
+    "through": "2017-07-25"
+  },
+  "source_pins_sha256": "83b150ac0da1b0234d930cd19dbc602749201d166bb6263d226c7433d4448f77",
+  "terminal_pending": {
+    "2017-07-26": [
+      "13280.7372209697717655",
+      "83416.536306659054621"
+    ],
+    "2017-07-27": [
+      "138868.31791120365514",
+      "13280.7372209697719056"
+    ]
+  },
+  "treatment": {
+    "annual": {
+      "2017": {
+        "end_nav": 1084753.1632672236,
+        "return_": 0.0847531632672236,
+        "through": "2017-07-25"
+      }
+    },
+    "days": 135,
+    "fees": 65961.05205063814,
+    "mdd": -0.09691994506976931,
+    "multiple": 1.0847531632672236,
+    "nav": 1084753.1632672236,
+    "nine_year_cagr": null,
+    "through": "2017-07-25"
+  },
+  "uses_2026_outcomes": false
+}

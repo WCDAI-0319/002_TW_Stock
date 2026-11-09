@@ -177,7 +177,14 @@ def metrics(daily):
                 nine_year_cagr=(nav/initial)**(1/9)-1 if len(daily)==2194 else None)
 
 
-def run(repo, out):
+def frame_fingerprint(frame):
+    from hashlib import sha256
+    from pandas.util import hash_pandas_object
+
+    return sha256(hash_pandas_object(frame, index=True).to_numpy(dtype="<u8").tobytes()).hexdigest()
+
+
+def run(repo, out, *, review=None, checkpoint=None, resume=None):
     reg_path = repo / TASK / "EVIDENCE/source-pins.json"
     reg = read(reg_path)
     for name, pin in reg["additional_sha256"].items():
@@ -210,11 +217,23 @@ def run(repo, out):
     for row in archive["actions"]:
         reference_actions[row["execution_date"]].append(row)
     first_binding = first_later = gap = previous = None
+    if resume is not None:
+        chain.__dict__.update(resume["chain"])
+        funding.__dict__.update(resume["funding"])
+        snapshots, positions = resume["snapshots"], resume["positions"]
+        first_binding, first_later = resume["first_binding"], resume["first_later"]
+    resume_days = len(snapshots)
     with patch.object(engine, "rebalance_wallet", funded_rebalance(funding)):
         for idx, frame in enumerate(frames()):
             day = frame.date.iloc[0].date().isoformat()
             if dates[idx] != day:
                 raise ValueError("native frame calendar mismatch")
+            if idx < resume_days:
+                if idx == resume_days - 1:
+                    if day != resume["through"] or frame_fingerprint(frame) != resume["frame_sha256"]:
+                        raise ValueError("checkpoint prior frame drift")
+                    previous = frame
+                continue
             offset = len(chain.actions)
             due = due_by_day.get(day)
             if previous is None:
@@ -222,6 +241,12 @@ def run(repo, out):
             else:
                 prior_day = dates[idx-1]
                 gap = rights_gap(day, prior_day, positions[-1]["positions"], archive["positions_by_date"][idx-1]["positions"], events, admitted)
+                if review is not None:
+                    day_admitted = set(admitted)
+                    while gap is not None and review(gap, chain, funding, snapshots, positions):
+                        day_admitted.add((day, gap["code"]))
+                        gap = rights_gap(day, prior_day, positions[-1]["positions"],
+                                         archive["positions_by_date"][idx-1]["positions"], events, day_admitted)
                 if gap:
                     break
             if not due:
@@ -270,6 +295,11 @@ def run(repo, out):
     result = dict(summary=summary, daily=snapshots, native_daily=chain.daily, positions=positions,
                   orders=funding.orders, actions=chain.actions, settlement_postings=funding.postings,
                   year_boundary_carries=chain.carries)
+    if checkpoint is not None:
+        state = {k:v for k,v in vars(chain).items() if k not in {"records", "events", "book_bindings"}}
+        checkpoint(dict(chain=state, funding=vars(funding), snapshots=snapshots, positions=positions,
+                        first_binding=first_binding, first_later=first_later, through=snapshots[-1]["date"],
+                        frame_sha256=frame_fingerprint(previous)), result)
     write(out / "reconciled.json", result)
     write(out / "summary.json", summary)
     (out / "reconciled.json.gz").write_bytes(gzip.compress((out / "reconciled.json").read_bytes(), mtime=0))

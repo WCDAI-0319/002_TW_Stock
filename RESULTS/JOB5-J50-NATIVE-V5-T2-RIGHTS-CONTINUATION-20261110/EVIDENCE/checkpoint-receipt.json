@@ -1,0 +1,137 @@
+{
+  "accepted_rights": [
+    {
+      "decision": "CONTINUE_PRESERVING_NATIVE_PRICE_AND_CASH_CONVENTION",
+      "gap": {
+        "code": "1906",
+        "date": "2017-06-29",
+        "evidence": {
+          "row": {
+            "available_at_rule": "event_date_close_then_next_session",
+            "code": "1906",
+            "event_date": "2017-06-29",
+            "pre_event_close": "27.60",
+            "reference_price": "26.10",
+            "source_pit_status": "PIT_PROXY_RESEARCH_ONLY"
+          },
+          "source": "DATA/raw/monster50_pit/TWSE/ex_right/2017/TWSE_2017-2017_ex_right_events.csv"
+        },
+        "native_position": 2003.610526831048,
+        "reason": "CHANGED_HELD_RIGHTS_NOT_ADMITTED",
+        "reference_price_gap_exposure": "3005.41579024657200",
+        "reopen": "Admit event type and authoritative entitlement, fractional treatment and payment or delivery clock for changed holdings. Keep native cash and price convention unchanged.",
+        "signal": "2017-06-28",
+        "treatment_position": 0.0
+      },
+      "prior_bank": "142454.90511838984180298",
+      "prior_pending_trade_only": {
+        "2017-06-29": [
+          "311872.488999425360446",
+          "142454.905118389841376"
+        ],
+        "2017-06-30": [
+          "75171.5656766046590245",
+          "174568.2030618630098138"
+        ]
+      },
+      "reference_cash_beyond_trades": {
+        "2017-06-29": "-7.6399E-11",
+        "2017-07-20": "8.447E-12"
+      },
+      "terms": {
+        "approved": "2017-06-07",
+        "cash_per_share": "1.50",
+        "cross_check": "TWSE pinned 2017-06-29 TWT49U row; KGI historical date agrees",
+        "cum_close": "27.60",
+        "ex_date": "2017-06-29",
+        "historical_preopen_availability": "UNKNOWN",
+        "intraday_payment_clock": "UNKNOWN",
+        "issuer_annual_report": {
+          "locator": "\u80a1\u6771\u6703\u91cd\u8981\u6c7a\u8b70\u53ca\u57f7\u884c\u60c5\u5f62\uff0c\u666e\u901a\u80a1\u6bcf\u80a1 NT$1.50\u30012017-07-20 \u532f\u6b3e\u6216\u90f5\u5bc4\u652f\u7968\u767c\u653e",
+          "pdf_page": 35,
+          "raw_sha256": "4b5a26a6fb5ebd5c7b2512fa0060e20b1f65ef5e7e3d6644b40c4cebc15ea50e",
+          "url": "https://www.baolongintl.com/uploadfile/Stock_all/%E5%AF%B6%E9%9A%86106%E5%B9%B4%E5%A0%B1.pdf"
+        },
+        "issuer_confirmed_cash_only": true,
+        "issuer_distribution": {
+          "raw_sha256": "1554a06becdc49a61c9813059e300f011c39c5f3eb7bf11fe75d48722bc1210f",
+          "url": "https://www.baolongintl.com/B3006.asp"
+        },
+        "native_reference_convention": "FROZEN_NO_SEPARATE_DIVIDEND",
+        "payment_date": "2017-07-20",
+        "reference_price": "26.10",
+        "symbol": "1906"
+      },
+      "treatment_dividend_cash_postings": 0,
+      "treatment_native_dividend_claims": 0,
+      "treatment_shares_at_ex_cut": 0
+    }
+  ],
+  "bank": "83416.53630665905479678",
+  "bytes": 167966,
+  "file": "continuation-checkpoint.pkl.gz",
+  "first_unsupported": {
+    "code": "8404",
+    "date": "2017-07-26",
+    "evidence": {
+      "row": {
+        "available_at_rule": "event_date_close_then_next_session",
+        "code": "8404",
+        "event_date": "2017-07-26",
+        "pre_event_close": "59.00",
+        "reference_price": "54.44",
+        "source_pit_status": "PIT_PROXY_RESEARCH_ONLY"
+      },
+      "source": "DATA/raw/monster50_pit/TWSE/ex_right/2017/TWSE_2017-2017_ex_right_events.csv"
+    },
+    "native_position": 1238.1507870087155,
+    "reason": "CHANGED_HELD_RIGHTS_NOT_ADMITTED",
+    "reference_price_gap_exposure": "159.3492241880938680",
+    "reopen": "Admit event type and authoritative entitlement, fractional treatment and payment or delivery clock for changed holdings. Keep native cash and price convention unchanged.",
+    "signal": "2017-07-25",
+    "treatment_position": 1203.205781704309
+  },
+  "lot_count": 55,
+  "pending": {
+    "2017-07-26": [
+      "13280.7372209697717655",
+      "83416.536306659054621"
+    ],
+    "2017-07-27": [
+      "138868.31791120365514",
+      "13280.7372209697719056"
+    ]
+  },
+  "prefix_exact_rows": {
+    "actions": 738,
+    "daily": 116,
+    "native_daily": 116,
+    "orders": 523,
+    "positions": 116,
+    "settlement_postings": 71,
+    "year_boundary_carries": 0
+  },
+  "prior_frame_sha256": "39884ff334e1037dcea52b0572829d40402ba0b71f26390b104aba92bba5e8fd",
+  "prior_prefix_sha256": "4b3f1ba5bc47e1855f405425832b4cd459f1b75edecd6debc6b62661f738ec54",
+  "sha256": "eb9c2e5db0296e78012ca3c09237dfdd7ecea9cbe569c838f150ad725610de37",
+  "state_fields": [
+    "actions",
+    "carries",
+    "cell",
+    "cost_bps",
+    "daily",
+    "excluded",
+    "history",
+    "initial",
+    "known",
+    "last_wallet_hash",
+    "mark_dates",
+    "marks",
+    "previous_cap",
+    "previous_facts",
+    "promotion_events",
+    "promotions",
+    "wallet"
+  ],
+  "through": "2017-07-25"
+}
