@@ -1,0 +1,18 @@
+{
+  "formal_pairing": "UNKNOWN: as-of membership and ranks, PIT adjustment history, 35 bps integer funding and native orders not supplied by the retrospective diagnostic.",
+  "historical_results_only": true,
+  "market_pair_sources": "Prior TWSE/TPEx 2023-05-25 official snapshots with exact SHA pins",
+  "observations": [
+    "coverage 976 796 792 ['3289', '3297', '3646', '4107'] 966 894 16",
+    "volume 742 699451000 705980485",
+    "V5 6169 51084.15883430601 48266 482",
+    "V5 5701 115822.74135919832 524153 5241",
+    "V5 open matches 6",
+    "held250 6169 50163.53784570707 48266 482",
+    "held250 5701 116829.8279424577 524153 5241",
+    "held250 open matches 7",
+    "2454 {'date': '2023-05-25', 'close': Decimal('708.00'), 'volume': Decimal('4795371')} ('2023-04-26', Decimal('0.124807395993836671802773498'), Decimal('0.092814371257485029940119760'), Decimal('683.8')) ('2023-04-26', Decimal('0.090909090909090909090909091'), Decimal('0.059880239520958083832335329'), Decimal('682.70')) ('2023-04-27', Decimal('0.102719033232628398791540785'), Decimal('0.084695393759286775631500743'), Decimal('686.10'))"
+  ],
+  "reproduction": "python -B -X utf8 -m CODE.job5.audit_20230525_control_witness",
+  "source_book_sha256": "391499048a31c6dc21d06983de0b1e707e0471fe2cfec568e3ee5c4dcb7d7b80"
+}

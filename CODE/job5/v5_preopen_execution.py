@@ -170,7 +170,7 @@ class PreopenBook:
                 released.add(lot_id)
         return released
 
-    def route(self, frame, signal, day, projected, cap):
+    def route(self, frame, signal, day, projected, cap, *, facts_only=False):
         state = wallet_value(projected, self.marks)
         held = defaultdict(list)
         for lot in projected["lots"]:
@@ -218,6 +218,9 @@ class PreopenBook:
         f["final_score"] = score_observations(f, i2=self.cell["i2"])
         f["repeat_multiplier"] = 1.
         f["final_rank"] = f.final_score.rank(method="min", ascending=False)
+        facts = f[["code", "M_ret20", "i_revenue_confirmed", "final_rank", "main_entry_eligible"]].copy()
+        if facts_only:
+            return facts
         keys = ("concentration", "channel", "main", "activation", "hurdle")
         result = integrated_targets(f, cap=cap, **{key: self.cell[key] for key in keys})
         for row in result["targets"].loc[result["targets"].target_weight.gt(0)].itertuples():
@@ -230,7 +233,6 @@ class PreopenBook:
                     "repeat_ordinal": 0, "lifecycle_rule": "DAILY_ACTIVATION_QUALITY_AND_MAIN_RETURN",
                     "source_path": path, "source_sha256": sha,
                 }
-        facts = f[["code", "M_ret20", "i_revenue_confirmed", "final_rank", "main_entry_eligible"]].copy()
         return result, accepted, choices, facts
 
     def allocation_cap(self, cap):
@@ -242,14 +244,18 @@ class PreopenBook:
     def buy_block_reason(self, code):
         return None
 
-    def preopen(self, frame, signal, day):
-        """Build frozen intents using only the preceding frame and actual settled state."""
+    def preopen_funding(self, day):
         before_open = (pd.Timestamp(day) - pd.Timedelta(days=1)).date().isoformat()
         prior_pending = self.pending.copy()
         prior_bank = post_due(prior_pending, self.bank, before_open)
         prior_bank += sum((amount for (due, _), amount in self.dividends.items() if due <= before_open), ZERO)
         due = self.calendar[bisect_right(self.calendar, day) + 1]
         power = buying_power(prior_bank, prior_pending, due, settled=self.name == "settled_cash")
+        return before_open, due, prior_bank, power
+
+    def preopen(self, frame, signal, day):
+        """Build frozen intents using only the preceding frame and actual settled state."""
+        before_open, due, prior_bank, power = self.preopen_funding(day)
         g_cap = float(frame.G_deployable_cap.iloc[0])
         cap = self.allocation_cap(g_cap)
         self.wallet["cash"] = float(self.economic())

@@ -1,0 +1,608 @@
+{
+  "first_exit": "2019-05-13",
+  "last_contiguous": "2020-08-20",
+  "first_unsupported": "2020-08-21",
+  "raw_summary_sha256": "7a1fd8e55881f656fc46207fcb465d38f41791a70c3b64b8ec490e2cbbc86ed4",
+  "replayed_prefix_sessions": 0,
+  "independently_reconciled_account_sessions": 1256,
+  "suspension_valuation": "Last dated close is a conditional holding mark, not orderable value or cash",
+  "static_retrospective_reopening_close": {
+    "date": "2020-08-24",
+    "price": "18.90",
+    "change_per_path": "6500.00"
+  },
+  "paths": {
+    "delay_one_optional_session-confirmed_preopen": {
+      "new_sessions": 314,
+      "first_totals": {
+        "required_tickets": "25",
+        "submitted_tickets": "24",
+        "filled_tickets": "20",
+        "unsent_shares": "2000",
+        "filled_shares": "27527",
+        "market_unfilled_shares": "13000",
+        "remaining_shares": "15000",
+        "close_residual_value": "313300.00"
+      },
+      "first_3219": {
+        "close_mark": "26.0",
+        "close_mark_date": "2019-05-13",
+        "close_residual_value": "52000.0",
+        "filled_shares": 0,
+        "filled_tickets": 0,
+        "mark": 26.5,
+        "mark_date": "2019-05-07",
+        "market_unfilled_shares": 0,
+        "opened": "2019-05-13",
+        "order_reference": null,
+        "order_reference_date": null,
+        "preopen_block": "OFFICIAL_PREVIOUS_SESSION_NO_EXECUTABLE_CLOSE",
+        "remaining_shares": 2000,
+        "required_age_sessions": 1,
+        "required_shares": 2000,
+        "required_tickets": 1,
+        "settlement_calendar_age_sessions": 1,
+        "submitted_shares": 0,
+        "submitted_tickets": 0,
+        "unsent_shares": 2000,
+        "venue_rows": [
+          {
+            "due": null,
+            "filled": 0,
+            "limit": null,
+            "lot": "ROUND",
+            "price": null,
+            "reason": "OFFICIAL_PREVIOUS_SESSION_NO_EXECUTABLE_CLOSE",
+            "shares": 2000,
+            "status": "DEFERRED"
+          }
+        ]
+      },
+      "first_submitted_3219": {
+        "close_mark": "26.0",
+        "close_mark_date": "2019-05-13",
+        "close_residual_value": "52000.0",
+        "filled_shares": 0,
+        "filled_tickets": 0,
+        "mark": 26.0,
+        "mark_date": "2019-05-13",
+        "market_unfilled_shares": 2000,
+        "opened": "2019-05-13",
+        "order_reference": 26.0,
+        "order_reference_date": "2019-05-13",
+        "preopen_block": null,
+        "remaining_shares": 2000,
+        "required_age_sessions": 2,
+        "required_shares": 2000,
+        "required_tickets": 1,
+        "settlement_calendar_age_sessions": 2,
+        "submitted_shares": 2000,
+        "submitted_tickets": 1,
+        "unsent_shares": 0,
+        "venue_rows": [
+          {
+            "due": null,
+            "filled": 0,
+            "limit": "23.40",
+            "lot": "ROUND",
+            "price": null,
+            "reason": "NO_OBSERVED_TRADE",
+            "shares": 2000,
+            "status": "UNFILLED"
+          }
+        ]
+      },
+      "first_actual_trade_due": "2019-05-15",
+      "first_due_settlement": [
+        {
+          "bank_after": "1152852.92897603",
+          "bank_before": "448803.95527603",
+          "date": "2019-05-15",
+          "observed_on": "2019-05-15",
+          "payable": "0",
+          "phase": "CLOSE",
+          "receivable": "704048.973700"
+        }
+      ],
+      "first_buying_power": "448803.95527603",
+      "first_fees": "2472.826300",
+      "first_day_with_only_3219": "2019-09-09",
+      "terminal_3219": {
+        "close_mark": "15.65",
+        "close_mark_date": "2020-02-19",
+        "close_residual_value": "31300.00",
+        "filled_shares": 0,
+        "filled_tickets": 0,
+        "mark": 15.65,
+        "mark_date": "2020-02-19",
+        "market_unfilled_shares": 0,
+        "opened": "2019-05-13",
+        "order_reference": null,
+        "order_reference_date": null,
+        "preopen_block": "DOCUMENTED_SUSPENSION",
+        "remaining_shares": 2000,
+        "required_age_sessions": 314,
+        "required_shares": 2000,
+        "required_tickets": 1,
+        "settlement_calendar_age_sessions": 316,
+        "submitted_shares": 0,
+        "submitted_tickets": 0,
+        "unsent_shares": 2000,
+        "venue_rows": [
+          {
+            "due": null,
+            "filled": 0,
+            "limit": null,
+            "lot": "ROUND",
+            "price": null,
+            "reason": "DOCUMENTED_SUSPENSION",
+            "shares": 2000,
+            "status": "DEFERRED"
+          }
+        ]
+      },
+      "terminal_3219_value_nav_fraction": "0.02169734143916877648149149739",
+      "terminal_buying_power": "1411245.37897603",
+      "terminal_nav": "1442573.04922603",
+      "remaining_trade_due": {},
+      "statuses_3219": {
+        "DEFERRED": 222,
+        "UNFILLED": 92
+      },
+      "reasons_3219": {
+        "OFFICIAL_PREVIOUS_SESSION_NO_EXECUTABLE_CLOSE": 97,
+        "NO_OBSERVED_TRADE": 31,
+        "VOLUME_CAP": 61,
+        "DOCUMENTED_SUSPENSION": 125
+      },
+      "partial_g_tickets": 7,
+      "fillable_g_tickets_beyond_starting_target": 8,
+      "g_exit_days": 314,
+      "current_cap_relaxed_while_carrying": 299
+    },
+    "delay_one_optional_session-settled_cash": {
+      "new_sessions": 314,
+      "first_totals": {
+        "required_tickets": "26",
+        "submitted_tickets": "25",
+        "filled_tickets": "22",
+        "unsent_shares": "2000",
+        "filled_shares": "35686",
+        "market_unfilled_shares": "6000",
+        "remaining_shares": "8000",
+        "close_residual_value": "178900.00"
+      },
+      "first_3219": {
+        "close_mark": "26.0",
+        "close_mark_date": "2019-05-13",
+        "close_residual_value": "52000.0",
+        "filled_shares": 0,
+        "filled_tickets": 0,
+        "mark": 26.5,
+        "mark_date": "2019-05-07",
+        "market_unfilled_shares": 0,
+        "opened": "2019-05-13",
+        "order_reference": null,
+        "order_reference_date": null,
+        "preopen_block": "OFFICIAL_PREVIOUS_SESSION_NO_EXECUTABLE_CLOSE",
+        "remaining_shares": 2000,
+        "required_age_sessions": 1,
+        "required_shares": 2000,
+        "required_tickets": 1,
+        "settlement_calendar_age_sessions": 1,
+        "submitted_shares": 0,
+        "submitted_tickets": 0,
+        "unsent_shares": 2000,
+        "venue_rows": [
+          {
+            "due": null,
+            "filled": 0,
+            "limit": null,
+            "lot": "ROUND",
+            "price": null,
+            "reason": "OFFICIAL_PREVIOUS_SESSION_NO_EXECUTABLE_CLOSE",
+            "shares": 2000,
+            "status": "DEFERRED"
+          }
+        ]
+      },
+      "first_submitted_3219": {
+        "close_mark": "26.0",
+        "close_mark_date": "2019-05-13",
+        "close_residual_value": "52000.0",
+        "filled_shares": 0,
+        "filled_tickets": 0,
+        "mark": 26.0,
+        "mark_date": "2019-05-13",
+        "market_unfilled_shares": 2000,
+        "opened": "2019-05-13",
+        "order_reference": 26.0,
+        "order_reference_date": "2019-05-13",
+        "preopen_block": null,
+        "remaining_shares": 2000,
+        "required_age_sessions": 2,
+        "required_shares": 2000,
+        "required_tickets": 1,
+        "settlement_calendar_age_sessions": 2,
+        "submitted_shares": 2000,
+        "submitted_tickets": 1,
+        "unsent_shares": 0,
+        "venue_rows": [
+          {
+            "due": null,
+            "filled": 0,
+            "limit": "23.40",
+            "lot": "ROUND",
+            "price": null,
+            "reason": "NO_OBSERVED_TRADE",
+            "shares": 2000,
+            "status": "UNFILLED"
+          }
+        ]
+      },
+      "first_actual_trade_due": "2019-05-15",
+      "first_due_settlement": [
+        {
+          "bank_after": "1227581.54744609",
+          "bank_before": "435254.28297109",
+          "date": "2019-05-15",
+          "observed_on": "2019-05-15",
+          "payable": "0",
+          "phase": "CLOSE",
+          "receivable": "792327.264475"
+        }
+      ],
+      "first_buying_power": "435254.28297109",
+      "first_fees": "2782.885525",
+      "first_day_with_only_3219": "2019-09-09",
+      "terminal_3219": {
+        "close_mark": "15.65",
+        "close_mark_date": "2020-02-19",
+        "close_residual_value": "31300.00",
+        "filled_shares": 0,
+        "filled_tickets": 0,
+        "mark": 15.65,
+        "mark_date": "2020-02-19",
+        "market_unfilled_shares": 0,
+        "opened": "2019-05-13",
+        "order_reference": null,
+        "order_reference_date": null,
+        "preopen_block": "DOCUMENTED_SUSPENSION",
+        "remaining_shares": 2000,
+        "required_age_sessions": 314,
+        "required_shares": 2000,
+        "required_tickets": 1,
+        "settlement_calendar_age_sessions": 316,
+        "submitted_shares": 0,
+        "submitted_tickets": 0,
+        "unsent_shares": 2000,
+        "venue_rows": [
+          {
+            "due": null,
+            "filled": 0,
+            "limit": null,
+            "lot": "ROUND",
+            "price": null,
+            "reason": "DOCUMENTED_SUSPENSION",
+            "shares": 2000,
+            "status": "DEFERRED"
+          }
+        ]
+      },
+      "terminal_3219_value_nav_fraction": "0.02249248747726767514753590127",
+      "terminal_buying_power": "1360265.52244609",
+      "terminal_nav": "1391575.74419609",
+      "remaining_trade_due": {},
+      "statuses_3219": {
+        "DEFERRED": 222,
+        "UNFILLED": 92
+      },
+      "reasons_3219": {
+        "OFFICIAL_PREVIOUS_SESSION_NO_EXECUTABLE_CLOSE": 97,
+        "NO_OBSERVED_TRADE": 31,
+        "VOLUME_CAP": 61,
+        "DOCUMENTED_SUSPENSION": 125
+      },
+      "partial_g_tickets": 2,
+      "fillable_g_tickets_beyond_starting_target": 9,
+      "g_exit_days": 314,
+      "current_cap_relaxed_while_carrying": 299
+    },
+    "first_eligible-confirmed_preopen": {
+      "new_sessions": 314,
+      "first_totals": {
+        "required_tickets": "24",
+        "submitted_tickets": "23",
+        "filled_tickets": "20",
+        "unsent_shares": "2000",
+        "filled_shares": "36426",
+        "market_unfilled_shares": "12000",
+        "remaining_shares": "14000",
+        "close_residual_value": "267200.00"
+      },
+      "first_3219": {
+        "close_mark": "26.0",
+        "close_mark_date": "2019-05-13",
+        "close_residual_value": "52000.0",
+        "filled_shares": 0,
+        "filled_tickets": 0,
+        "mark": 26.5,
+        "mark_date": "2019-05-07",
+        "market_unfilled_shares": 0,
+        "opened": "2019-05-13",
+        "order_reference": null,
+        "order_reference_date": null,
+        "preopen_block": "OFFICIAL_PREVIOUS_SESSION_NO_EXECUTABLE_CLOSE",
+        "remaining_shares": 2000,
+        "required_age_sessions": 1,
+        "required_shares": 2000,
+        "required_tickets": 1,
+        "settlement_calendar_age_sessions": 1,
+        "submitted_shares": 0,
+        "submitted_tickets": 0,
+        "unsent_shares": 2000,
+        "venue_rows": [
+          {
+            "due": null,
+            "filled": 0,
+            "limit": null,
+            "lot": "ROUND",
+            "price": null,
+            "reason": "OFFICIAL_PREVIOUS_SESSION_NO_EXECUTABLE_CLOSE",
+            "shares": 2000,
+            "status": "DEFERRED"
+          }
+        ]
+      },
+      "first_submitted_3219": {
+        "close_mark": "26.0",
+        "close_mark_date": "2019-05-13",
+        "close_residual_value": "52000.0",
+        "filled_shares": 0,
+        "filled_tickets": 0,
+        "mark": 26.0,
+        "mark_date": "2019-05-13",
+        "market_unfilled_shares": 2000,
+        "opened": "2019-05-13",
+        "order_reference": 26.0,
+        "order_reference_date": "2019-05-13",
+        "preopen_block": null,
+        "remaining_shares": 2000,
+        "required_age_sessions": 2,
+        "required_shares": 2000,
+        "required_tickets": 1,
+        "settlement_calendar_age_sessions": 2,
+        "submitted_shares": 2000,
+        "submitted_tickets": 1,
+        "unsent_shares": 0,
+        "venue_rows": [
+          {
+            "due": null,
+            "filled": 0,
+            "limit": "23.40",
+            "lot": "ROUND",
+            "price": null,
+            "reason": "NO_OBSERVED_TRADE",
+            "shares": 2000,
+            "status": "UNFILLED"
+          }
+        ]
+      },
+      "first_actual_trade_due": "2019-05-15",
+      "first_due_settlement": [
+        {
+          "bank_after": "1290268.26648103",
+          "bank_before": "355813.49545603",
+          "date": "2019-05-15",
+          "observed_on": "2019-05-15",
+          "payable": "0",
+          "phase": "CLOSE",
+          "receivable": "934454.771025"
+        }
+      ],
+      "first_buying_power": "355813.49545603",
+      "first_fees": "3282.078975",
+      "first_day_with_only_3219": "2019-09-09",
+      "terminal_3219": {
+        "close_mark": "15.65",
+        "close_mark_date": "2020-02-19",
+        "close_residual_value": "31300.00",
+        "filled_shares": 0,
+        "filled_tickets": 0,
+        "mark": 15.65,
+        "mark_date": "2020-02-19",
+        "market_unfilled_shares": 0,
+        "opened": "2019-05-13",
+        "order_reference": null,
+        "order_reference_date": null,
+        "preopen_block": "DOCUMENTED_SUSPENSION",
+        "remaining_shares": 2000,
+        "required_age_sessions": 314,
+        "required_shares": 2000,
+        "required_tickets": 1,
+        "settlement_calendar_age_sessions": 316,
+        "submitted_shares": 0,
+        "submitted_tickets": 0,
+        "unsent_shares": 2000,
+        "venue_rows": [
+          {
+            "due": null,
+            "filled": 0,
+            "limit": null,
+            "lot": "ROUND",
+            "price": null,
+            "reason": "DOCUMENTED_SUSPENSION",
+            "shares": 2000,
+            "status": "DEFERRED"
+          }
+        ]
+      },
+      "terminal_3219_value_nav_fraction": "0.02036021771739978052839853654",
+      "terminal_buying_power": "1505960.69148103",
+      "terminal_nav": "1537311.65523103",
+      "remaining_trade_due": {},
+      "statuses_3219": {
+        "DEFERRED": 222,
+        "UNFILLED": 92
+      },
+      "reasons_3219": {
+        "OFFICIAL_PREVIOUS_SESSION_NO_EXECUTABLE_CLOSE": 97,
+        "NO_OBSERVED_TRADE": 31,
+        "VOLUME_CAP": 61,
+        "DOCUMENTED_SUSPENSION": 125
+      },
+      "partial_g_tickets": 7,
+      "fillable_g_tickets_beyond_starting_target": 7,
+      "g_exit_days": 314,
+      "current_cap_relaxed_while_carrying": 299
+    },
+    "first_eligible-settled_cash": {
+      "new_sessions": 314,
+      "first_totals": {
+        "required_tickets": "25",
+        "submitted_tickets": "24",
+        "filled_tickets": "22",
+        "unsent_shares": "2000",
+        "filled_shares": "30249",
+        "market_unfilled_shares": "6000",
+        "remaining_shares": "8000",
+        "close_residual_value": "172700.00"
+      },
+      "first_3219": {
+        "close_mark": "26.0",
+        "close_mark_date": "2019-05-13",
+        "close_residual_value": "52000.0",
+        "filled_shares": 0,
+        "filled_tickets": 0,
+        "mark": 26.5,
+        "mark_date": "2019-05-07",
+        "market_unfilled_shares": 0,
+        "opened": "2019-05-13",
+        "order_reference": null,
+        "order_reference_date": null,
+        "preopen_block": "OFFICIAL_PREVIOUS_SESSION_NO_EXECUTABLE_CLOSE",
+        "remaining_shares": 2000,
+        "required_age_sessions": 1,
+        "required_shares": 2000,
+        "required_tickets": 1,
+        "settlement_calendar_age_sessions": 1,
+        "submitted_shares": 0,
+        "submitted_tickets": 0,
+        "unsent_shares": 2000,
+        "venue_rows": [
+          {
+            "due": null,
+            "filled": 0,
+            "limit": null,
+            "lot": "ROUND",
+            "price": null,
+            "reason": "OFFICIAL_PREVIOUS_SESSION_NO_EXECUTABLE_CLOSE",
+            "shares": 2000,
+            "status": "DEFERRED"
+          }
+        ]
+      },
+      "first_submitted_3219": {
+        "close_mark": "26.0",
+        "close_mark_date": "2019-05-13",
+        "close_residual_value": "52000.0",
+        "filled_shares": 0,
+        "filled_tickets": 0,
+        "mark": 26.0,
+        "mark_date": "2019-05-13",
+        "market_unfilled_shares": 2000,
+        "opened": "2019-05-13",
+        "order_reference": 26.0,
+        "order_reference_date": "2019-05-13",
+        "preopen_block": null,
+        "remaining_shares": 2000,
+        "required_age_sessions": 2,
+        "required_shares": 2000,
+        "required_tickets": 1,
+        "settlement_calendar_age_sessions": 2,
+        "submitted_shares": 2000,
+        "submitted_tickets": 1,
+        "unsent_shares": 0,
+        "venue_rows": [
+          {
+            "due": null,
+            "filled": 0,
+            "limit": "23.40",
+            "lot": "ROUND",
+            "price": null,
+            "reason": "NO_OBSERVED_TRADE",
+            "shares": 2000,
+            "status": "UNFILLED"
+          }
+        ]
+      },
+      "first_actual_trade_due": "2019-05-15",
+      "first_due_settlement": [
+        {
+          "bank_after": "1171175.49816609",
+          "bank_before": "382083.17164109",
+          "date": "2019-05-15",
+          "observed_on": "2019-05-15",
+          "payable": "0",
+          "phase": "CLOSE",
+          "receivable": "789092.326525"
+        }
+      ],
+      "first_buying_power": "313746.14131609",
+      "first_fees": "2771.523475",
+      "first_day_with_only_3219": "2019-09-09",
+      "terminal_3219": {
+        "close_mark": "15.65",
+        "close_mark_date": "2020-02-19",
+        "close_residual_value": "31300.00",
+        "filled_shares": 0,
+        "filled_tickets": 0,
+        "mark": 15.65,
+        "mark_date": "2020-02-19",
+        "market_unfilled_shares": 0,
+        "opened": "2019-05-13",
+        "order_reference": null,
+        "order_reference_date": null,
+        "preopen_block": "DOCUMENTED_SUSPENSION",
+        "remaining_shares": 2000,
+        "required_age_sessions": 314,
+        "required_shares": 2000,
+        "required_tickets": 1,
+        "settlement_calendar_age_sessions": 316,
+        "submitted_shares": 0,
+        "submitted_tickets": 0,
+        "unsent_shares": 2000,
+        "venue_rows": [
+          {
+            "due": null,
+            "filled": 0,
+            "limit": null,
+            "lot": "ROUND",
+            "price": null,
+            "reason": "DOCUMENTED_SUSPENSION",
+            "shares": 2000,
+            "status": "DEFERRED"
+          }
+        ]
+      },
+      "terminal_3219_value_nav_fraction": "0.02358506084357880868764102592",
+      "terminal_buying_power": "1295787.82316609",
+      "terminal_nav": "1327111.26791609",
+      "remaining_trade_due": {},
+      "statuses_3219": {
+        "DEFERRED": 222,
+        "UNFILLED": 92
+      },
+      "reasons_3219": {
+        "OFFICIAL_PREVIOUS_SESSION_NO_EXECUTABLE_CLOSE": 97,
+        "NO_OBSERVED_TRADE": 31,
+        "VOLUME_CAP": 61,
+        "DOCUMENTED_SUSPENSION": 125
+      },
+      "partial_g_tickets": 3,
+      "fillable_g_tickets_beyond_starting_target": 8,
+      "g_exit_days": 314,
+      "current_cap_relaxed_while_carrying": 299
+    }
+  }
+}
