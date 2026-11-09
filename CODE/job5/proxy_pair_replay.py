@@ -103,10 +103,13 @@ class ProxyBook(PreopenBook):
 
     def route(self, frame, signal, day, projected, cap, *, facts_only=False):
         routed = super().route(frame, signal, day, projected, cap, facts_only=facts_only)
-        if facts_only or self.arm != "held250-rule":
+        if facts_only:
             return routed
-        check(self.preopen_day == day, "stale held decision")
         result, accepted, choices, facts = routed
+        result = self.adjust_ordinary_targets(result, frame, signal, day, projected, cap)
+        if self.arm != "held250-rule":
+            return result, accepted, choices, facts
+        check(self.preopen_day == day, "stale held decision")
         t = result["targets"]
         actual = wallet_value(self.wallet, self.marks)
         projected_nav = wallet_value(projected, self.marks)["nav"]
@@ -138,6 +141,9 @@ class ProxyBook(PreopenBook):
                 result["targets"] = adjusted
         self.held_preview = (preview, suppressed, bypass)
         return result, accepted, choices, facts
+
+    def adjust_ordinary_targets(self, result, frame, signal, day, projected, cap):
+        return result
 
     def prepare(self, frame, day, signal, chosen, source_digest, known_restricted):
         self.preopen_day = day

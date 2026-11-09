@@ -1,0 +1,17 @@
+{
+  "identity": "J51-GREEN-MAIN-ROUTINE-WEIGHT-TRANSFER-V1",
+  "fixed_input": "5b343fe07f0447b27dab573154692c80034b1a66",
+  "source": "d70046b221f35d07e1a15a33c44014d5b1e946a3",
+  "cells": {"00": [], "10": ["winner"], "01": ["weak"], "11": ["winner", "weak"]},
+  "window": ["2018-01-02", "2025-12-31"],
+  "strata": ["v5-rule", "held250-rule", "confirmed_preopen", "settled_cash", "retained", "recovery_anchor"],
+  "as_of": "One previous observed close and already accepted live lot cost bases, current ordinary preopen base vector and known restrictions; no same-day execution data, later inventory, 2026 outcomes or performance selection.",
+  "ordinary_gate": "GREEN fixed G, ordinary MAIN route, no pending causal Exit, forced reduction, outstanding necessary sale, or actual stock excess against original allocation cap. Use only fresh legal existing MAIN target rows and the unchanged baseline-selected target universe. No change to activation, membership, priority, pool, direction, classification or any zero target. Existing route and integer funding determine fills.",
+  "winner": "Among fresh MAIN holdings with causal ret20_percentile > 0.50 and mark above every live lot basis, consider only existing positive RANK_DEMOTION_REDUCE targets. Choose largest ret20_percentile then ascending code. Retain up to 25 portfolio bps of organic weight by transferring from the least ret20_percentile already planned ADD or NEW_ENTRY whose target stays strictly above current and remains positive. Limit to half of each side's existing delta, so winner stays strictly below current. No benefit from absent, stale, restricted or unknown observations.",
+  "weak": "Among fresh MAIN holdings with causal ret20_percentile < 0.50 and mark below every live lot basis, consider only existing positive RANK_DEMOTION_REDUCE targets. Choose lowest ret20_percentile then ascending code. Transfer up to 25 portfolio bps from that positive target to highest ret20_percentile already planned ADD or NEW_ENTRY with ret20_percentile > 0.50 and unchanged legal target membership. Donor stays positive and above the existing minimum-target floor. No new Exit, holding slot or immediately spendable sell credit.",
+  "joint": "Apply winner then weak using original eligible names, exclude previously used names, recompute remaining budget under the same original target and G. Use the same held250 rule and defensive bypass. Equal stock target sum; trade budget and realized inventory may change only through the actual original engine.",
+  "metrics": "Before variant performance verify archived 00 receipts and parity for the fresh engine or reuse exact archived invariant history. Measure first lawful target/order/fill divergence and date/phase, exact integer/funding effects, audit execution, log-wealth interaction, annual and full-window matched metrics. At a real new held-event, route, financing or defense dependency, isolate affected path, publish supported common prefix and full-window UNKNOWN rather than splicing unrelated accounts.",
+  "tolerances": {"target_weight": 1e-10, "money_twd": "0.00001"},
+  "formal_qualification": "UNKNOWN",
+  "uses_2026_outcomes": false
+}
