@@ -1,0 +1,48 @@
+{
+  "code": "1906",
+  "date": "2017-06-29",
+  "evidence": {
+    "row": {
+      "available_at_rule": "event_date_close_then_next_session",
+      "code": "1906",
+      "event_date": "2017-06-29",
+      "pre_event_close": "27.60",
+      "reference_price": "26.10",
+      "source_pit_status": "PIT_PROXY_RESEARCH_ONLY"
+    },
+    "source": "DATA/raw/monster50_pit/TWSE/ex_right/2017/TWSE_2017-2017_ex_right_events.csv"
+  },
+  "exact_source": {
+    "fields": [
+      "Date",
+      "Security Code",
+      "Closing Price before Ex-right/Ex-dividend",
+      "Ex-right/Ex-dividend Reference Price",
+      "Limit Up",
+      "Limit Down",
+      "Opening Reference Price",
+      "Ex-dividend Reference Price"
+    ],
+    "path": "DATA/raw/monster50_pit/TWSE/ex_right/2017/TWSE_2017-2017_TWT49U.json",
+    "row": [
+      "2017/06/29",
+      "1906",
+      "27.60",
+      "26.10",
+      "28.70",
+      "23.50",
+      "26.10",
+      "26.10"
+    ],
+    "sha256": "62c5529c85879c17f5aab0038baf1faaea295d5f2098b8511aff29034ddc2b1f"
+  },
+  "excluded_sessions": 2078,
+  "native_position": 2003.610526831048,
+  "reason": "CHANGED_HELD_RIGHTS_NOT_ADMITTED",
+  "reference_price_gap_exposure": "3005.41579024657200",
+  "reopen": "Admit event type and authoritative entitlement, fractional treatment and payment or delivery clock for changed holdings. Keep native cash and price convention unchanged.",
+  "search_scope": "Pinned preopen terms and existing admitted overall manifest. Overall manifest has only 2022\u20132025 1906 entries.",
+  "signal": "2017-06-28",
+  "tested_exposure_is_reference_price_gap": true,
+  "treatment_position": 0.0
+}

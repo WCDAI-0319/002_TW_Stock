@@ -7,3 +7,8 @@ writer_stopped: false
 native_codex_started: true
 accepted_at: 2026-11-09T16:17:14+00:00
 
+## Writer execution | 2026-11-10
+
+- Fixed INPUT 56363ae814593519c702ab6bd1fa4248de4cd57e, admitted main 5775d94528dcda6829f378bcfc833cedd1dd7c27, accepted STATE e77b7f7cab6d77520019867a6ecb3789232f5a15. Original C13 executed the single L3 package. Reused immutable 2,194-day / 22,256-action fidelity and archived reference.
+- Ran the isolated native buy seam at 35 bps with prior-confirmed T+2 only. Matched first 44 sessions before 2017-03-15 first binding. Independently reconciled 116 sessions and 738 actions through 2017-06-28. Matched original 1.036806x vs treatment 1.058310x. The 1906 rights dependency leaves 2,078 sessions and full-window treatment CAGR UNKNOWN.
+- [Report](REPORT.md), [artifact index](EVIDENCE/artifact-index.json), [independent accounting](EVIDENCE/independent-accounting-check.json), [boundary](EVIDENCE/corporate-action-boundary.json). Same-task Jev and external packets zero.
