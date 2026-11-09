@@ -1,0 +1,615 @@
+{
+  "call_path": [
+    "OutageBook.finish_session",
+    "ContinuityBook.finish_session",
+    "ProxyPairBook.finish",
+    "CapacityBook.execute",
+    "PreopenBook.execute",
+    "fill_ticket"
+  ],
+  "focused_fill_test": {
+    "green": "PASS: default 1%, explicit 1%, shared .5% round/odd on both sides, volume, price limit and locked market",
+    "red": "TypeError: fill_ticket() got an unexpected keyword argument 'capacity'",
+    "witness_sha256": "dd55432c31af42e2b079876cd34b32076a49439b23086f639dd8795f4561da0a"
+  },
+  "parity": {
+    "confirmed_preopen/recovery_anchor/00": {
+      "audit": {
+        "boundary": {
+          "day": "2020-08-11",
+          "evidence": {
+            "6016": {
+              "cash_rate": "0.33000000",
+              "cum_close": "10.50",
+              "free_per_1000": "7.00000156",
+              "kind": "除權息",
+              "reference": "10.10",
+              "sha256": "69c82f7d3dd217188fd4301cc0362576d509e875d326ebbc629b2be4a729987b",
+              "source": "otc-events-2020",
+              "strike": "0.00",
+              "subscription_per_1000": "0.00000000",
+              "venue": "TPEx"
+            }
+          },
+          "positions": {
+            "6016": 8814
+          },
+          "reason": "HELD_RIGHTS_NOT_ADMITTED",
+          "signal": "2020-08-10"
+        },
+        "checked_positive_fills": 3267,
+        "full_window": "UNKNOWN",
+        "sessions": 634,
+        "through": "2020-08-10"
+      },
+      "first_binding": {
+        "consumed_prior": 0,
+        "day": "2018-01-08",
+        "default": [
+          1000,
+          "35.1",
+          "FILLED"
+        ],
+        "execution_session_volume": "134000",
+        "requested": 1000,
+        "side": "BUY",
+        "signal": "2018-01-05",
+        "stress": [
+          0,
+          null,
+          "VOLUME_CAP"
+        ],
+        "symbol": "3219",
+        "venue_lot": "ROUND"
+      },
+      "first_downstream_order_day": "2018-01-09",
+      "first_same_preopen_order_reserve_and_buying_power": true,
+      "first_state_change_day": "2018-01-08",
+      "first_state_change_fields": [
+        "economic_cash",
+        "holdings",
+        "nav",
+        "trade_payable"
+      ],
+      "next_order_day_preopen_power_archive_and_stress": [
+        "236188.361450",
+        "262530.989075"
+      ],
+      "prefix_sessions": 4
+    },
+    "confirmed_preopen/recovery_anchor/COST_LIQUIDITY": {
+      "audit": {
+        "boundary": {
+          "day": "2020-08-11",
+          "evidence": {
+            "6016": {
+              "cash_rate": "0.33000000",
+              "cum_close": "10.50",
+              "free_per_1000": "7.00000156",
+              "kind": "除權息",
+              "reference": "10.10",
+              "sha256": "69c82f7d3dd217188fd4301cc0362576d509e875d326ebbc629b2be4a729987b",
+              "source": "otc-events-2020",
+              "strike": "0.00",
+              "subscription_per_1000": "0.00000000",
+              "venue": "TPEx"
+            }
+          },
+          "positions": {
+            "6016": 8797
+          },
+          "reason": "HELD_RIGHTS_NOT_ADMITTED",
+          "signal": "2020-08-10"
+        },
+        "checked_positive_fills": 3261,
+        "full_window": "UNKNOWN",
+        "sessions": 634,
+        "through": "2020-08-10"
+      },
+      "first_binding": {
+        "consumed_prior": 0,
+        "day": "2018-01-08",
+        "default": [
+          1000,
+          "35.1",
+          "FILLED"
+        ],
+        "execution_session_volume": "134000",
+        "requested": 1000,
+        "side": "BUY",
+        "signal": "2018-01-05",
+        "stress": [
+          0,
+          null,
+          "VOLUME_CAP"
+        ],
+        "symbol": "3219",
+        "venue_lot": "ROUND"
+      },
+      "first_downstream_order_day": "2018-01-09",
+      "first_same_preopen_order_reserve_and_buying_power": true,
+      "first_state_change_day": "2018-01-08",
+      "first_state_change_fields": [
+        "economic_cash",
+        "holdings",
+        "nav",
+        "trade_payable"
+      ],
+      "next_order_day_preopen_power_archive_and_stress": [
+        "236188.361450",
+        "262530.989075"
+      ],
+      "prefix_sessions": 4
+    },
+    "confirmed_preopen/retained/00": {
+      "audit": {
+        "boundary": {
+          "day": "2020-08-11",
+          "evidence": {
+            "6016": {
+              "cash_rate": "0.33000000",
+              "cum_close": "10.50",
+              "free_per_1000": "7.00000156",
+              "kind": "除權息",
+              "reference": "10.10",
+              "sha256": "69c82f7d3dd217188fd4301cc0362576d509e875d326ebbc629b2be4a729987b",
+              "source": "otc-events-2020",
+              "strike": "0.00",
+              "subscription_per_1000": "0.00000000",
+              "venue": "TPEx"
+            }
+          },
+          "positions": {
+            "6016": 8814
+          },
+          "reason": "HELD_RIGHTS_NOT_ADMITTED",
+          "signal": "2020-08-10"
+        },
+        "checked_positive_fills": 3267,
+        "full_window": "UNKNOWN",
+        "sessions": 634,
+        "through": "2020-08-10"
+      },
+      "first_binding": {
+        "consumed_prior": 0,
+        "day": "2018-01-08",
+        "default": [
+          1000,
+          "35.1",
+          "FILLED"
+        ],
+        "execution_session_volume": "134000",
+        "requested": 1000,
+        "side": "BUY",
+        "signal": "2018-01-05",
+        "stress": [
+          0,
+          null,
+          "VOLUME_CAP"
+        ],
+        "symbol": "3219",
+        "venue_lot": "ROUND"
+      },
+      "first_downstream_order_day": "2018-01-09",
+      "first_same_preopen_order_reserve_and_buying_power": true,
+      "first_state_change_day": "2018-01-08",
+      "first_state_change_fields": [
+        "economic_cash",
+        "holdings",
+        "nav",
+        "trade_payable"
+      ],
+      "next_order_day_preopen_power_archive_and_stress": [
+        "236188.361450",
+        "262530.989075"
+      ],
+      "prefix_sessions": 4
+    },
+    "confirmed_preopen/retained/COST_LIQUIDITY": {
+      "audit": {
+        "boundary": {
+          "day": "2020-08-11",
+          "evidence": {
+            "6016": {
+              "cash_rate": "0.33000000",
+              "cum_close": "10.50",
+              "free_per_1000": "7.00000156",
+              "kind": "除權息",
+              "reference": "10.10",
+              "sha256": "69c82f7d3dd217188fd4301cc0362576d509e875d326ebbc629b2be4a729987b",
+              "source": "otc-events-2020",
+              "strike": "0.00",
+              "subscription_per_1000": "0.00000000",
+              "venue": "TPEx"
+            }
+          },
+          "positions": {
+            "6016": 8797
+          },
+          "reason": "HELD_RIGHTS_NOT_ADMITTED",
+          "signal": "2020-08-10"
+        },
+        "checked_positive_fills": 3261,
+        "full_window": "UNKNOWN",
+        "sessions": 634,
+        "through": "2020-08-10"
+      },
+      "first_binding": {
+        "consumed_prior": 0,
+        "day": "2018-01-08",
+        "default": [
+          1000,
+          "35.1",
+          "FILLED"
+        ],
+        "execution_session_volume": "134000",
+        "requested": 1000,
+        "side": "BUY",
+        "signal": "2018-01-05",
+        "stress": [
+          0,
+          null,
+          "VOLUME_CAP"
+        ],
+        "symbol": "3219",
+        "venue_lot": "ROUND"
+      },
+      "first_downstream_order_day": "2018-01-09",
+      "first_same_preopen_order_reserve_and_buying_power": true,
+      "first_state_change_day": "2018-01-08",
+      "first_state_change_fields": [
+        "economic_cash",
+        "holdings",
+        "nav",
+        "trade_payable"
+      ],
+      "next_order_day_preopen_power_archive_and_stress": [
+        "236188.361450",
+        "262530.989075"
+      ],
+      "prefix_sessions": 4
+    },
+    "settled_cash/recovery_anchor/00": {
+      "audit": {
+        "boundary": {
+          "day": "2019-11-22",
+          "evidence": {
+            "6426": {
+              "cash_rate": "            0.00000000",
+              "cum_close": "    147.50",
+              "free_per_1000": "            0.00000000",
+              "kind": "除權",
+              "reference": "    141.33",
+              "sha256": "4ff1f6345f1934bb754cc0a3c2ce3037ad73fc2e74c88581c0ba32aa5e2fbaf9",
+              "source": "otc-events-2019",
+              "strike": "    100.00",
+              "subscription_per_1000": "    111.94029851",
+              "venue": "TPEx"
+            }
+          },
+          "positions": {
+            "6426": 8
+          },
+          "reason": "HELD_RIGHTS_NOT_ADMITTED",
+          "signal": "2019-11-21"
+        },
+        "checked_positive_fills": 2692,
+        "full_window": "UNKNOWN",
+        "sessions": 461,
+        "through": "2019-11-21"
+      },
+      "first_binding": {
+        "consumed_prior": 0,
+        "day": "2018-01-08",
+        "default": [
+          1000,
+          "35.1",
+          "FILLED"
+        ],
+        "execution_session_volume": "134000",
+        "requested": 1000,
+        "side": "BUY",
+        "signal": "2018-01-05",
+        "stress": [
+          0,
+          null,
+          "VOLUME_CAP"
+        ],
+        "symbol": "3219",
+        "venue_lot": "ROUND"
+      },
+      "first_downstream_order_day": "2018-01-09",
+      "first_same_preopen_order_reserve_and_buying_power": true,
+      "first_state_change_day": "2018-01-08",
+      "first_state_change_fields": [
+        "economic_cash",
+        "holdings",
+        "nav",
+        "trade_payable"
+      ],
+      "next_order_day_preopen_power_archive_and_stress": [
+        "131400.806050",
+        "157743.433675"
+      ],
+      "prefix_sessions": 4
+    },
+    "settled_cash/recovery_anchor/COST_LIQUIDITY": {
+      "audit": {
+        "boundary": {
+          "day": "2019-11-22",
+          "evidence": {
+            "6426": {
+              "cash_rate": "            0.00000000",
+              "cum_close": "    147.50",
+              "free_per_1000": "            0.00000000",
+              "kind": "除權",
+              "reference": "    141.33",
+              "sha256": "4ff1f6345f1934bb754cc0a3c2ce3037ad73fc2e74c88581c0ba32aa5e2fbaf9",
+              "source": "otc-events-2019",
+              "strike": "    100.00",
+              "subscription_per_1000": "    111.94029851",
+              "venue": "TPEx"
+            }
+          },
+          "positions": {
+            "6426": 8
+          },
+          "reason": "HELD_RIGHTS_NOT_ADMITTED",
+          "signal": "2019-11-21"
+        },
+        "checked_positive_fills": 2692,
+        "full_window": "UNKNOWN",
+        "sessions": 461,
+        "through": "2019-11-21"
+      },
+      "first_binding": {
+        "consumed_prior": 0,
+        "day": "2018-01-08",
+        "default": [
+          1000,
+          "35.1",
+          "FILLED"
+        ],
+        "execution_session_volume": "134000",
+        "requested": 1000,
+        "side": "BUY",
+        "signal": "2018-01-05",
+        "stress": [
+          0,
+          null,
+          "VOLUME_CAP"
+        ],
+        "symbol": "3219",
+        "venue_lot": "ROUND"
+      },
+      "first_downstream_order_day": "2018-01-09",
+      "first_same_preopen_order_reserve_and_buying_power": true,
+      "first_state_change_day": "2018-01-08",
+      "first_state_change_fields": [
+        "economic_cash",
+        "holdings",
+        "nav",
+        "trade_payable"
+      ],
+      "next_order_day_preopen_power_archive_and_stress": [
+        "131400.806050",
+        "157743.433675"
+      ],
+      "prefix_sessions": 4
+    },
+    "settled_cash/retained/00": {
+      "audit": {
+        "boundary": {
+          "day": "2019-11-22",
+          "evidence": {
+            "6426": {
+              "cash_rate": "            0.00000000",
+              "cum_close": "    147.50",
+              "free_per_1000": "            0.00000000",
+              "kind": "除權",
+              "reference": "    141.33",
+              "sha256": "4ff1f6345f1934bb754cc0a3c2ce3037ad73fc2e74c88581c0ba32aa5e2fbaf9",
+              "source": "otc-events-2019",
+              "strike": "    100.00",
+              "subscription_per_1000": "    111.94029851",
+              "venue": "TPEx"
+            }
+          },
+          "positions": {
+            "6426": 8
+          },
+          "reason": "HELD_RIGHTS_NOT_ADMITTED",
+          "signal": "2019-11-21"
+        },
+        "checked_positive_fills": 2692,
+        "full_window": "UNKNOWN",
+        "sessions": 461,
+        "through": "2019-11-21"
+      },
+      "first_binding": {
+        "consumed_prior": 0,
+        "day": "2018-01-08",
+        "default": [
+          1000,
+          "35.1",
+          "FILLED"
+        ],
+        "execution_session_volume": "134000",
+        "requested": 1000,
+        "side": "BUY",
+        "signal": "2018-01-05",
+        "stress": [
+          0,
+          null,
+          "VOLUME_CAP"
+        ],
+        "symbol": "3219",
+        "venue_lot": "ROUND"
+      },
+      "first_downstream_order_day": "2018-01-09",
+      "first_same_preopen_order_reserve_and_buying_power": true,
+      "first_state_change_day": "2018-01-08",
+      "first_state_change_fields": [
+        "economic_cash",
+        "holdings",
+        "nav",
+        "trade_payable"
+      ],
+      "next_order_day_preopen_power_archive_and_stress": [
+        "131400.806050",
+        "157743.433675"
+      ],
+      "prefix_sessions": 4
+    },
+    "settled_cash/retained/COST_LIQUIDITY": {
+      "audit": {
+        "boundary": {
+          "day": "2019-11-22",
+          "evidence": {
+            "6426": {
+              "cash_rate": "            0.00000000",
+              "cum_close": "    147.50",
+              "free_per_1000": "            0.00000000",
+              "kind": "除權",
+              "reference": "    141.33",
+              "sha256": "4ff1f6345f1934bb754cc0a3c2ce3037ad73fc2e74c88581c0ba32aa5e2fbaf9",
+              "source": "otc-events-2019",
+              "strike": "    100.00",
+              "subscription_per_1000": "    111.94029851",
+              "venue": "TPEx"
+            }
+          },
+          "positions": {
+            "6426": 8
+          },
+          "reason": "HELD_RIGHTS_NOT_ADMITTED",
+          "signal": "2019-11-21"
+        },
+        "checked_positive_fills": 2692,
+        "full_window": "UNKNOWN",
+        "sessions": 461,
+        "through": "2019-11-21"
+      },
+      "first_binding": {
+        "consumed_prior": 0,
+        "day": "2018-01-08",
+        "default": [
+          1000,
+          "35.1",
+          "FILLED"
+        ],
+        "execution_session_volume": "134000",
+        "requested": 1000,
+        "side": "BUY",
+        "signal": "2018-01-05",
+        "stress": [
+          0,
+          null,
+          "VOLUME_CAP"
+        ],
+        "symbol": "3219",
+        "venue_lot": "ROUND"
+      },
+      "first_downstream_order_day": "2018-01-09",
+      "first_same_preopen_order_reserve_and_buying_power": true,
+      "first_state_change_day": "2018-01-08",
+      "first_state_change_fields": [
+        "economic_cash",
+        "holdings",
+        "nav",
+        "trade_payable"
+      ],
+      "next_order_day_preopen_power_archive_and_stress": [
+        "131400.806050",
+        "157743.433675"
+      ],
+      "prefix_sessions": 4
+    }
+  },
+  "risk_only": {
+    "coverage": "Inherited call path inspected, historical risk-only dates outside supported dynamic windows",
+    "retained_and_recovery_anchor_sessions_in_supported_prefix": 0
+  },
+  "threshold_comparison": {
+    "confirmed_preopen/00": {
+      "common_source_digest_difference_days": 0,
+      "journal_fields_equal": {
+        "boundary": true,
+        "daily": true,
+        "deliveries": true,
+        "elections": true,
+        "held_clock": true,
+        "intent_changes": true,
+        "outage": true,
+        "residuals": true,
+        "rights": true,
+        "settlements": true,
+        "tickets": true
+      },
+      "risk_only_sessions": [
+        0,
+        0
+      ]
+    },
+    "confirmed_preopen/COST_LIQUIDITY": {
+      "common_source_digest_difference_days": 0,
+      "journal_fields_equal": {
+        "boundary": true,
+        "daily": true,
+        "deliveries": true,
+        "elections": true,
+        "held_clock": true,
+        "intent_changes": true,
+        "outage": true,
+        "residuals": true,
+        "rights": true,
+        "settlements": true,
+        "tickets": true
+      },
+      "risk_only_sessions": [
+        0,
+        0
+      ]
+    },
+    "settled_cash/00": {
+      "common_source_digest_difference_days": 0,
+      "journal_fields_equal": {
+        "boundary": true,
+        "daily": true,
+        "deliveries": true,
+        "elections": true,
+        "held_clock": true,
+        "intent_changes": true,
+        "outage": true,
+        "residuals": true,
+        "rights": true,
+        "settlements": true,
+        "tickets": true
+      },
+      "risk_only_sessions": [
+        0,
+        0
+      ]
+    },
+    "settled_cash/COST_LIQUIDITY": {
+      "common_source_digest_difference_days": 0,
+      "journal_fields_equal": {
+        "boundary": true,
+        "daily": true,
+        "deliveries": true,
+        "elections": true,
+        "held_clock": true,
+        "intent_changes": true,
+        "outage": true,
+        "residuals": true,
+        "rights": true,
+        "settlements": true,
+        "tickets": true
+      },
+      "risk_only_sessions": [
+        0,
+        0
+      ]
+    }
+  }
+}

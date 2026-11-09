@@ -1,0 +1,118 @@
+{
+  "confirmed_preopen": {
+    "admission_owner": "Original 002 Writer applies existing source policy using timestamped issuer and TPEx/TDCC evidence",
+    "all_thresholds": true,
+    "arms": {
+      "00": {
+        "day": "2020-08-11",
+        "evidence": {
+          "6016": {
+            "cash_rate": "0.33000000",
+            "cum_close": "10.50",
+            "free_per_1000": "7.00000156",
+            "kind": "除權息",
+            "reference": "10.10",
+            "sha256": "69c82f7d3dd217188fd4301cc0362576d509e875d326ebbc629b2be4a729987b",
+            "source": "otc-events-2020",
+            "strike": "0.00",
+            "subscription_per_1000": "0.00000000",
+            "venue": "TPEx"
+          }
+        },
+        "positions": {
+          "6016": 8814
+        },
+        "reason": "HELD_RIGHTS_NOT_ADMITTED",
+        "signal": "2020-08-10"
+      },
+      "COST_LIQUIDITY": {
+        "day": "2020-08-11",
+        "evidence": {
+          "6016": {
+            "cash_rate": "0.33000000",
+            "cum_close": "10.50",
+            "free_per_1000": "7.00000156",
+            "kind": "除權息",
+            "reference": "10.10",
+            "sha256": "69c82f7d3dd217188fd4301cc0362576d509e875d326ebbc629b2be4a729987b",
+            "source": "otc-events-2020",
+            "strike": "0.00",
+            "subscription_per_1000": "0.00000000",
+            "venue": "TPEx"
+          }
+        },
+        "positions": {
+          "6016": 8797
+        },
+        "reason": "HELD_RIGHTS_NOT_ADMITTED",
+        "signal": "2020-08-10"
+      }
+    },
+    "authority_source_path": "DATA/local/job5-bounded-continuity/otc-events-2020.json",
+    "common_days": 634,
+    "excluded_days": 1314,
+    "last_supported": "2020-08-10",
+    "market_evidence_only": "TPEx ex-date, ratios and reference quote",
+    "required_reopen_evidence": "Issuer ex-date announcement available before first affected preopen, cash payment, free-stock credit/release, fraction basis/payment, and executable trading date.",
+    "scope": "NAV, G, buying power, later decisions and exits UNKNOWN after first unsupported state; no zero assumption",
+    "symbol": "6016"
+  },
+  "settled_cash": {
+    "admission_owner": "Original 002 Writer applies existing source policy using timestamped issuer and TPEx/TDCC evidence",
+    "all_thresholds": true,
+    "arms": {
+      "00": {
+        "day": "2019-11-22",
+        "evidence": {
+          "6426": {
+            "cash_rate": "            0.00000000",
+            "cum_close": "    147.50",
+            "free_per_1000": "            0.00000000",
+            "kind": "除權",
+            "reference": "    141.33",
+            "sha256": "4ff1f6345f1934bb754cc0a3c2ce3037ad73fc2e74c88581c0ba32aa5e2fbaf9",
+            "source": "otc-events-2019",
+            "strike": "    100.00",
+            "subscription_per_1000": "    111.94029851",
+            "venue": "TPEx"
+          }
+        },
+        "positions": {
+          "6426": 8
+        },
+        "reason": "HELD_RIGHTS_NOT_ADMITTED",
+        "signal": "2019-11-21"
+      },
+      "COST_LIQUIDITY": {
+        "day": "2019-11-22",
+        "evidence": {
+          "6426": {
+            "cash_rate": "            0.00000000",
+            "cum_close": "    147.50",
+            "free_per_1000": "            0.00000000",
+            "kind": "除權",
+            "reference": "    141.33",
+            "sha256": "4ff1f6345f1934bb754cc0a3c2ce3037ad73fc2e74c88581c0ba32aa5e2fbaf9",
+            "source": "otc-events-2019",
+            "strike": "    100.00",
+            "subscription_per_1000": "    111.94029851",
+            "venue": "TPEx"
+          }
+        },
+        "positions": {
+          "6426": 8
+        },
+        "reason": "HELD_RIGHTS_NOT_ADMITTED",
+        "signal": "2019-11-21"
+      }
+    },
+    "authority_source_path": "DATA/local/job5-causal-industry/otc-events-2019.json",
+    "common_days": 461,
+    "excluded_days": 1487,
+    "last_supported": "2019-11-21",
+    "market_evidence_only": "TPEx ex-date, ratios and reference quote",
+    "required_reopen_evidence": "Issuer announcement available before first affected preopen, rights eligibility/rounding, subscription payment window and cash terms, share credit/release and executable trading date.",
+    "scope": "NAV, G, buying power, later decisions and exits UNKNOWN after first unsupported state; no zero assumption",
+    "symbol": "6426"
+  }
+}

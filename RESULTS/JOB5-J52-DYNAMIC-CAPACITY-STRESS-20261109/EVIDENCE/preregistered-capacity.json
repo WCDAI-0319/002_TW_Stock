@@ -1,0 +1,47 @@
+{
+  "task_id": "JOB5-J52-DYNAMIC-CAPACITY-STRESS-20261109",
+  "fixed_input": "771290a971179da5749a7b182856c6f8d9593366",
+  "accepted_main": "91dd7e21b1453c78dbd41f793de951c05020aba6",
+  "label": "MODEL_INTERNAL_CAPACITY_STRESS / FILL_ASSUMPTION",
+  "archived_rate": "0.01",
+  "stress_rate": "0.005",
+  "decision_screen_rate": "0.01",
+  "arms": [
+    "00",
+    "COST_LIQUIDITY"
+  ],
+  "funding": [
+    "confirmed_preopen",
+    "settled_cash"
+  ],
+  "thresholds": [
+    "retained",
+    "recovery_anchor"
+  ],
+  "sessions": {
+    "from": "2018-01-02",
+    "through": "2025-12-31",
+    "count": 1948,
+    "warmup": "2017",
+    "cash_ntd": 1000000
+  },
+  "intervention": "Explicit call-scoped parameter to PreopenBook.execute and fill_ticket only. Original 1% default, price/limit/route gates, whole/odd rounding and per-symbol aggregate across both sides and priority unchanged. No execution-day volume in any preopen work.",
+  "parity": "Use archived 1% held250 arms only. At same state prove focused default/explicit-1% fill parity and exact daily, ticket and held-clock archive prefix until first reduced fill. On first binding day prove order/plan parity and recorded 1% and 0.5% result before changed state. Thereafter keep independent state by arm. Threshold paths split only at first distinct source selection with complete state copy.",
+  "guard": "Only 0.5%; no stock mask, changed G, exit, rights, lot, fee, T+2 or route defaults. Screen material new rights/routes using only actual path and approved local evidence. Stop at first unsupported state; preserve common prefix and other strata.",
+  "metrics": [
+    "annual/terminal wealth and return",
+    "MDD",
+    "G excess days, amount and duration",
+    "necessary and causal exit backlog",
+    "ticket statuses and volume consumption",
+    "concentration, costs and preopen buying power",
+    "first binding fill, downstream order and state"
+  ],
+  "disposition": "Downrank or reject robustness where full paired stress reverses uplift or materially worsens defense. Distinguish supported prefix from full claims. No new threshold, adoption, Job conclusion, or Jev.",
+  "jev": {
+    "requests": 0,
+    "auth_probes": 0,
+    "external_transfers": 0
+  },
+  "uses_2026_outcomes": false
+}

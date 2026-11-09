@@ -74,7 +74,7 @@ def allocate_sale(lots, code, shares, released):
     return allocation
 
 
-def fill_ticket(ticket, quote, used, upper, lower):
+def fill_ticket(ticket, quote, used, upper, lower, *, capacity=CAPACITY):
     """Use the observed open for board lots and the observed close for odd-lot proxy fills."""
     if quote is None or not valid_price(quote["volume"]):
         return 0, None, "NO_OBSERVED_TRADE"
@@ -90,7 +90,7 @@ def fill_ticket(ticket, quote, used, upper, lower):
         return 0, None, "ADVERSE_ONE_PRICE_LOCK_PROXY"
     if (ticket.side == "BUY" and price > ticket.limit) or (ticket.side == "SELL" and price < ticket.limit):
         return 0, None, "LIMIT_NOT_MET"
-    available = max(0, int(money(quote["volume"]) * CAPACITY) - used)
+    available = max(0, int(money(quote["volume"]) * capacity) - used)
     if ticket.lot == "ROUND":
         available = available // LOT * LOT
     shares = min(ticket.shares, available)
@@ -348,7 +348,7 @@ class PreopenBook:
         self.intent_changes.append({"date": day, "symbol": code, "requested_shares": requested,
                                     "planned_shares": count, "limit": limit, "reason": "PREOPEN_BUYING_POWER"})
 
-    def execute(self, ready, quotes, events):
+    def execute(self, ready, quotes, events, *, simulated_fill_capacity=CAPACITY):
         day, signal, due = (ready[key] for key in ("day", "signal", "due"))
         plan = ready["plan"]
         self.settle(ready["before_open"], "BEFORE_OPEN", day)
@@ -372,7 +372,8 @@ class PreopenBook:
                 count, price, reason = 0, None, "HOLDING_CAP_AFTER_UNFILLED_SELL"
             else:
                 count, price, reason = fill_ticket(ticket, quotes.get(code), used[code],
-                                                  limit_at_close(mark, "BUY"), limit_at_close(mark, "SELL"))
+                                                  limit_at_close(mark, "BUY"), limit_at_close(mark, "SELL"),
+                                                  capacity=simulated_fill_capacity)
             filled[i] = count
             fee, allocations = ZERO, []
             if count:
