@@ -1,0 +1,19 @@
+{
+  "task": "JOB5-NATIVE-V5-SOURCE-FIDELITY-20261109",
+  "input": "a3e2d78818430a1d6b0123e8b65c480ac9e4e96d",
+  "anchor_sha256": "e598e2c991203c6f4ebe7bf8386467bbb0bb5d733eb0e12365148647895c707e",
+  "carrier": "Native V5 FeasibleBandChain, original source-bound 2017-01-03 NT$1m continuous to 2025-12-31, cost 35 bps, source/proxy research only",
+  "observation": "Wrap the original functions and run one original continuous path. Exact archive equality on every emitted account field, ordered actions including reasons and amounts, positions, native lot metadata and promotions, release effects, and year-boundary wallet hashes. Original intermediate historical traces not archived are generated observations only.",
+  "masks": {
+    "hide": "Every non-seed decision, clone the verified opening state, hide all execution-open quotes, stop at the sizing-call boundary before executing rebalance. Exit projection and targets may fail or differ; no counterfactual portfolio or NAV. Do not treat missing-open state as observable future zero orders.",
+    "vary": "On first execution session of each year and these dates if present: 2017-03-14, 2017-03-15, 2018-01-02, 2018-01-03, 2019-05-14, 2023-05-25, 2025-02-06. Scale positive execution opens by 1.01, preserve validity; stop before rebalancing. This diagnoses price dependencies only, not orders or performance."
+  },
+  "layers": [
+    "Source date, native Main flags/tier and raw score feature fingerprints",
+    "Open availability, release intent vs routed native Exit, post-Exit wallet",
+    "Effective score/rank input vs post-Exit eligibility/weights/tradability",
+    "Integrated target and band, final actual sizing actions and cash",
+    "Exact closing wallet, positions, marks and archive equality"
+  ],
+  "source": "Pin retained generators/inputs and separately distinguish reconstructed research, verified rule evaluation, unavailable, and historical PIT. Reuse previous source receipts and funding/venue/carry diagnostics. Fully matched preopen arm requires independent causal order, legal route, quantity, capacity, Exit and funding at same state; if absent report UNKNOWN."
+}
