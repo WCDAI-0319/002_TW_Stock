@@ -82,7 +82,7 @@ def dated(tdcc, ex):
     return next(iter(candidates)) if len(candidates) == 1 else None
 
 
-def compile_terms(market, filings, manual):
+def compile_terms(market, filings, manual, *, first=FIRST):
     results = defaultdict(list)
     supplied = { (x["ex"],x["code"]):x for x in manual.get("joint",[]) }
     sources, rejected = {}, defaultdict(int)
@@ -104,7 +104,7 @@ def compile_terms(market, filings, manual):
             except (InvalidOperation,ZeroDivisionError):
                 continue
             for ex in sorted({ex_stock,ex_cash}-{None}):
-                if ex < FIRST:
+                if ex < first:
                     continue
                 e = market.events[ex].get(code)
                 if not e or known >= ex:

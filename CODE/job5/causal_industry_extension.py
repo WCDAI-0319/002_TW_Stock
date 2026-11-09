@@ -40,7 +40,7 @@ TIER_ORDER = {t:i for i,t in enumerate(("MONSTER50_RADAR","RAPID20_RADAR","RAPID
 R_TIERS = {"RAPID_RADAR":"RAPID20_RADAR","RAPID_CORE":"RAPID20_CORE","RAPID_HIGH":"RAPID20_HIGH_PRECISION"}
 
 
-def ranking(runtime,raw_root):
+def ranking(runtime,raw_root,*,rapid_overrides=None,ready_repairs=()):
     receipt = read(runtime/"causal-source.json")
     path = runtime/"causal-m50-selectors.csv.gz"
     check(receipt["candidate_sha256"]==digest(path), "causal candidate source drift")
@@ -60,7 +60,7 @@ def ranking(runtime,raw_root):
     _, prior_source=previous_calendar()
     rgrade={r[0]:r[-2] for r in prior_source["rows"]}
     ready={r[0] for r in receipt["daily"] if r[1] in {"EVALUATED_COHORT","MATH_WARMUP"}
-           and rgrade.get(r[0]) not in {None,"MISSING_EVALUATION"}}
+           and rgrade.get(r[0]) not in {None,"MISSING_EVALUATION"}} | set(ready_repairs)
     branches = {}
     for name in ("retained","recovery_anchor"):
         r=raw_rapid
@@ -69,6 +69,11 @@ def ranking(runtime,raw_root):
             _,alt=selection(only25.assign(pit_valid=True),anchor_table(raw_root/"00_Recovery_Anchor_CORE.zip"))
             alt["tier"]=alt.tier.map(R_TIERS)
             r=pd.concat([raw_rapid.loc[~raw_rapid.date.str.startswith("2025")],alt],ignore_index=True)
+        if rapid_overrides:
+            updated=rapid_overrides[name]
+            if not updated.empty:
+                years=updated.date.str[:4].unique()
+                r=pd.concat([r.loc[~r.date.str[:4].isin(years)],updated],ignore_index=True)
         group=pd.concat([r,monster],ignore_index=True)
         ordinary=group.code.str.fullmatch(r"(?!00)\d{4}")
         ranked=common_rank(group.loc[ordinary & group.date.isin(ready)])

@@ -1,0 +1,56 @@
+{
+  "branch": "J50-OTC-ARCHIVAL-INDEX-CAUSAL-20261109-CONTINUITY",
+  "exit_rule": {
+    "3219": "No valid 2019-05-10 close. May 13 post-close 4120 shares supports 41 shares of capacity, no board-lot fill and no preopen quote.",
+    "basis": "Reuse the evidenced no-buy required-exit carry treatment while a G0 required order remains unfilled. Do not adopt the G recovery trade-off.",
+    "epoch": "Successful session advances held epoch; mandatory exits, blocked orders and unfilled routine orders never reset.",
+    "ordering": "Freeze using only prior observed eligible close, defer stale/announced blocked orders; use fixed limits, actual modeled capacity, residual holdings and T+2."
+  },
+  "first": "2018-01-02",
+  "input_blob": "d38c6b4e62074759106bf3c447003445a735c29b",
+  "last": "2025-12-31",
+  "performance_observed_at_registration": false,
+  "prior_source": "730246e0dcfb76bfbb57e4fa8512577aa1cd0c44",
+  "sources": {
+    "3219_liquidity": {
+      "file": "3219-tpex-liquidity.json",
+      "sha256": "649073d1b0548b669caa274d927a63824538100ce55ac53d98df1e6ef2628111"
+    },
+    "exchange_2018": {
+      "file": "otc-events-2018-tail.json",
+      "sha256": "3f36b8a12adf2c1fcbcfebbc00e5794dd884fea8a0115fade7ed8df6730404b6"
+    },
+    "issuer_board_20180301": {
+      "file": "8436-20180301-board.html",
+      "sha256": "d94d76236805bc0196b56c6070a8d09f49a3c82792579c3b88a4057808d18624"
+    },
+    "issuer_ex_and_cash": {
+      "file": "mops-8436-20180713-detail.html",
+      "sha256": "5c373a25d98eeb624e54c837c2ead068fb3b3a1193388151377c55b55960807a"
+    },
+    "issuer_ratio": {
+      "file": "mops-8436-20180716-detail.html",
+      "sha256": "1e65069935f3d069d20fe4152c9ef3b0c7e7438c6bde88b1232f283e717a357b"
+    },
+    "tdcc_8436": {
+      "file": "tdcc-8436-response.html",
+      "sha256": "d70aed8fd2e8a15b15dc7de0457e2718396d500597b6b6f13ce23813266bac7c"
+    }
+  },
+  "stock_rule": {
+    "8436": {
+      "cash_pay": "2018-08-31",
+      "cash_per_share": "2.68827842",
+      "credit_close": "2018-09-14",
+      "ex": "2018-08-06",
+      "face": "10",
+      "ratio": "0.14934880096"
+    },
+    "cash": "Use dated issuer cash dividend with original floor. Fraction is floor(frac * issuer face), no shareholder pooling and no buying power without independently evidenced credit; cash timing remains UNKNOWN.",
+    "custody": "Verified TDCC free-share date interpreted as credit at close, first eligible on next supported session and route. Preserve explicit passive custody if ordinary slot cannot be admitted.",
+    "entitlement": "Record independently proven whole shares and separate fractional cash claims on ex-date from opening holdings.",
+    "stock_mark": "Mark whole undelivered shares at observed raw ordinary close, carry last valid mark when absent; claim never funds orders."
+  },
+  "task_id": "JOB5-J50-BOUNDED-BASELINE-CONTINUITY-20261109",
+  "uses_2026_outcomes": false
+}

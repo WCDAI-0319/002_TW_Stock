@@ -25,13 +25,17 @@ RATE = D(".0035")
 TOL = D(".00001")
 
 
-def reconcile(extension, old, mark_frames, settlement, mode, known, restricted, events, terms):
+def reconcile(extension, old, mark_frames, settlement, mode, known, restricted, events, terms, *, rights_audit=None):
     previous = old["daily"][-1]
     bank = D(previous["bank"])
     shares = Counter(previous["holdings"])
     dues = {day:list(map(D,val)) for day,val in old["pending_at_end"].items()}
     dividend = {}
-    marks = {c:D(str(v)) for c,v in mark_frames[END_PREFIX].close.dropna().items() if v>0}
+    check(D(previous["dividend_receivable"])==0,"opening cash-right detail required")
+    opening_date = previous["date"]
+    marks = {c:D(str(v)) for c,v in mark_frames[opening_date].close.dropna().items() if v>0}
+    for code,date in previous.get("stale_held_marks",{}).items():
+        marks[code] = D(str(mark_frames[date].at[code,"close"]))
     tickets = defaultdict(list)
     for row in extension["tickets"]:
         tickets[row["date"]].append(row)
@@ -46,7 +50,7 @@ def reconcile(extension, old, mark_frames, settlement, mode, known, restricted, 
     excess=0
     gross_total=fee_total=turnover=ZERO
     opening_nav = nav = D(previous["nav"])
-    prior_day = END_PREFIX
+    prior_day = opening_date
     for day in extension["daily"]:
         d=day["date"]
         check(day["decision_date"]==prior_day, "delta decision order")
@@ -73,6 +77,9 @@ def reconcile(extension, old, mark_frames, settlement, mode, known, restricted, 
                     amount=dividend.pop(k)
                     bank+=amount
                     expected_rights.append((code,payment,d,amount,"DIVIDEND_PAYMENT",0))
+        if rights_audit:
+            bank = rights_audit.before_open(d, prior_day, bank, shares, dues, dividend, marks,
+                                            mark_frames[prior_day], known[d], day["G_cap"])
         settle("BEFORE_OPEN")
         pay(lambda t:t<d)
         cash=funding(bank,dues,due,mode=="settled_cash")
@@ -138,6 +145,8 @@ def reconcile(extension, old, mark_frames, settlement, mode, known, restricted, 
         settle("CLOSE")
         for code in sorted((+shares).keys() & events[d]):
             term=terms.get(d,{}).get(code)
+            if term is None and rights_audit and rights_audit.admitted(d,code):
+                continue
             check(term is not None,"unreconciled held entitlement")
             amount=D(int(D(term["gross_cash_per_share"])*shares[code]))
             k=term["payment_date"],code
@@ -152,14 +161,18 @@ def reconcile(extension, old, mark_frames, settlement, mode, known, restricted, 
         exact(recv,day["trade_receivable"],"unsettled receivable")
         exact(debit,day["trade_payable"],"unsettled payable")
         exact(sum(dividend.values()),day["dividend_receivable"],"unpaid rights")
-        check(dict(+shares)==day["holdings"] and len(+shares)<=15,"holding parity")
         marks.update({c:D(str(v)) for c,v in quote.close.dropna().items() if v>0})
+        stock_claim, fraction_claim = rights_audit.after_close(d,shares,marks) if rights_audit else (ZERO,ZERO)
+        if rights_audit:
+            exact(stock_claim,day["nonspendable_stock_claim"],"nonspendable stock claim")
+            exact(fraction_claim,day["nonspendable_fraction_claim"],"nonspendable fraction")
+        check(dict(+shares)==day["holdings"] and len(+shares)<=15,"holding parity")
         stocks=sum(marks[c]*q for c,q in (+shares).items())
-        current=bank+recv-debit+sum(dividend.values())+stocks
+        current=bank+recv-debit+sum(dividend.values())+stocks+stock_claim+fraction_claim
         exact(stocks,day["marked_holdings"],"stocks")
         exact(current,day["nav"],"equity")
-        exposure.append(float(stocks/current))
-        excess+=int(stocks/current-D(str(day["G_cap"]))>D(".000001"))
+        exposure.append(float((stocks+stock_claim)/current))
+        excess+=int((stocks+stock_claim)/current-D(str(day["G_cap"]))>D(".000001"))
         turnover+=gross/nav
         fee_total+=fees
         gross_total+=gross
@@ -214,7 +227,7 @@ def matched_summary(daily, tickets, through):
     returns=[b/a-1 for a,b in zip(nav,nav[1:])]
     return {"last":days[-1]["date"],"sessions":len(days),"nav":nav[-1],
             "return":nav[-1]/nav[0]-1,"mdd":dd,
-            "mean_exposure":sum(float(r["marked_holdings"])/float(r["nav"]) for r in days)/len(days),
+            "mean_exposure":sum((float(r["marked_holdings"])+float(r.get("nonspendable_stock_claim",0)))/float(r["nav"]) for r in days)/len(days),
             "annualized_daily_volatility":stdev(returns)*sqrt(252),"gross_turnover":turnover,
             "positive_buy_tickets":fills["BUY"],"positive_sell_tickets":fills["SELL"]}
 
