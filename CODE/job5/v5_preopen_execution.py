@@ -333,8 +333,8 @@ class PreopenBook:
             affordable = int((power - current.reserved_buying_power) // (limit + self.policy.fee(limit)))
             count = requested if current.required_g_tickets else min(requested, affordable)
             if count != requested:
-                self.intent_changes.append({"date": day, "symbol": code, "requested_shares": requested,
-                                            "planned_shares": count, "limit": limit, "reason": "PREOPEN_BUYING_POWER"})
+                self.record_funding_clip(day, code, requested, count, limit,
+                                         power - current.reserved_buying_power)
             if count:
                 orders.append(Order(code, "BUY", count, limit, LOT))
         plan = plan_tickets(self.policy, orders, power)
@@ -343,6 +343,10 @@ class PreopenBook:
                     pools=pools, promotion_codes=routed["promotion_codes"], routing=routed["routing_phase"],
                     bank_before=prior_bank, before_open=before_open, prior_marks={order.symbol: fresh[order.symbol] for order in orders
                                                        if order.symbol in fresh})
+
+    def record_funding_clip(self, day, code, requested, count, limit, cash_before_buy):
+        self.intent_changes.append({"date": day, "symbol": code, "requested_shares": requested,
+                                    "planned_shares": count, "limit": limit, "reason": "PREOPEN_BUYING_POWER"})
 
     def execute(self, ready, quotes, events):
         day, signal, due = (ready[key] for key in ("day", "signal", "due"))

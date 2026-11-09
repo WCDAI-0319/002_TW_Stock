@@ -183,7 +183,7 @@ class ProxyBook(PreopenBook):
                                         halted=False, stale=not observed, required_g=bool(red))
         self.exit_clocks = current
         self.daily[-1]["candidate_exit_pending"] = sorted(k for k,s in current.items() if s.pending_since)
-        if self.arm == "held250-rule":
+        if self.arm == "held250-rule" and not ready.get("freeze_held_epoch", False):
             preview, suppressed, bypass = self.held_preview
             actual = [(t["symbol"],t["intent_reason"],t["filled"]) for t in self.tickets[start:]
                       if t.get("filled",0)>0 and not t["forced"]]

@@ -25,15 +25,21 @@ RATE = D(".0035")
 TOL = D(".00001")
 
 
-def reconcile(extension, old, mark_frames, settlement, mode, known, restricted, events, terms, *, rights_audit=None):
+def reconcile(extension, old, mark_frames, settlement, mode, known, restricted, events, terms, *,
+              rights_audit=None, opening_claims=(), opening_marks=None):
     previous = old["daily"][-1]
     bank = D(previous["bank"])
     shares = Counter(previous["holdings"])
     dues = {day:list(map(D,val)) for day,val in old["pending_at_end"].items()}
-    dividend = {}
-    check(D(previous["dividend_receivable"])==0,"opening cash-right detail required")
+    dividend = {(day, code): D(amount) for day, code, amount in opening_claims}
+    exact(sum(dividend.values(), ZERO), previous["dividend_receivable"], "opening cash rights")
     opening_date = previous["date"]
-    marks = {c:D(str(v)) for c,v in mark_frames[opening_date].close.dropna().items() if v>0}
+    marks = {c: D(str(v)) for c, v in (opening_marks or {}).items()}
+    for c, v in mark_frames[opening_date].close.dropna().items():
+        if v > 0:
+            if c in marks:
+                exact(marks[c], v, "opening mark")
+            marks[c] = D(str(v))
     for code,date in previous.get("stale_held_marks",{}).items():
         marks[code] = D(str(mark_frames[date].at[code,"close"]))
     tickets = defaultdict(list)

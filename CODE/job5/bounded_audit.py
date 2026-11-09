@@ -21,11 +21,17 @@ ZERO = D(0)
 
 
 class ClaimsAudit:
-    def __init__(self, result, joint):
+    def __init__(self, result, joint, *, opening=None, outage=()):
         self.terms = joint
-        self.free, self.options = {}, {}
-        self.fraction = ZERO
-        self.stock_fractions = {}
+        self.outage = set(outage)
+        opening = opening or {}
+        self.free = {code: dict(units=row["units"], credit=row["credit"])
+                     for code, row in opening.get("custody", {}).items()}
+        self.options = {code: dict(units=row["units"], terms=row["term"], state=row["state"], value=D(row["value"]))
+                        for code, row in opening.get("options", {}).items()}
+        self.fraction = sum((D(value) for _, _, value in opening.get("fractions", ())), ZERO)
+        self.stock_fractions = {(day, code): dict(units=D(row["fraction"]), credit=row["credit"], value=D(row["value"]))
+                                for day, code, row in opening.get("stock_fractions", ())}
         self.events, self.elections = defaultdict(list), defaultdict(list)
         for event in result["deliveries"]:
             self.events[event["day"]].append(event)
@@ -45,6 +51,8 @@ class ClaimsAudit:
             if day > t["end"]:
                 r["state"] = "EXPIRED"
                 events.append((code, "WINDOW_EXPIRED_UNELECTED"))
+                continue
+            if day in self.outage:
                 continue
             if (code in restricted or code not in frame.index or
                     not bool(frame.at[code,"observed_tradability_proxy"])):
@@ -159,9 +167,10 @@ def check_lots(result, opening):
           "remaining lot identity and size")
 
 
-def check_required(result, archive):
+def check_required(result, archive, *, opening_required=(), outage=()):
     prior = archive["daily"][-1]
-    residue = {}
+    residue = {code: prior["holdings"][code] for code in opening_required}
+    outage = set(outage)
     journals, tickets = defaultdict(list),defaultdict(list)
     for row in result["residuals"]:
         journals[row["day"]].append(row)
@@ -169,7 +178,7 @@ def check_required(result, archive):
         tickets[ticket["date"]].append(ticket)
     for row in result["daily"]:
         date = row["date"]
-        if row["routing_phase"] == "G_REQUIRED_EXIT_CARRY":
+        if row["routing_phase"] == "G_REQUIRED_EXIT_CARRY" or date in outage:
             expected = set(prior["holdings"]) if float(row["G_cap"]) == 0 else set(residue)
             receipt = {r["code"]:r for r in journals[date]}
             check(receipt.keys()==expected,"required names/continued exposure")
@@ -188,7 +197,8 @@ def check_required(result, archive):
         for release in result["deliveries"]:
             code = release["code"]
             if (release["day"]==date and release["kind"]=="RELEASE_AFTER_CLOSE" and
-                    (row["routing_phase"]=="G_REQUIRED_EXIT_CARRY" or not row["G_cap"])):
+                    (row["routing_phase"]=="G_REQUIRED_EXIT_CARRY" or not row["G_cap"] or
+                     date in outage and bool(receipt))):
                 residue[code] = row["holdings"][code]
         prior = row
     return dict(required_sessions=len(journals),terminal_required=residue)

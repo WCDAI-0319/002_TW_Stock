@@ -222,7 +222,9 @@ class ContinuityBook(ProxyBook):
         return {"wallet": self.wallet, "bank": self.bank, "pending": self.pending,
                 "dividend": [(d, c, v) for (d, c), v in self.dividends.items()],
                 "promotions": self.promotions, "known": self.known,
-                "cap": self.previous_cap, "facts_csv": self.previous_facts.to_csv(index=False,float_format="%.17g"),
+                "cap": self.previous_cap,
+                "facts_csv": (self.previous_facts.to_csv(index=False, float_format="%.17g")
+                              if self.previous_facts is not None else None),
                 "marks": self.marks, "mark_dates": self.mark_dates, "required": self.required,
                 "held_clock": asdict(self.held_clock),
                 "exit_clocks": {k: asdict(v) for k, v in self.exit_clocks.items()},

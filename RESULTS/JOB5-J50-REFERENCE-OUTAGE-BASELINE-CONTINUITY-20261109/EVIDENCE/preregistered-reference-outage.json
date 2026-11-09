@@ -1,0 +1,32 @@
+{
+  "identity": "J50-RISK-ONLY-REFERENCE-OUTAGE-SPLIT-UNIT-V1",
+  "fixed_input": "c13dafe6b66eaa2a0a491169292ab1eeab2c9103",
+  "paired_cases": ["v5-rule", "held250-rule"],
+  "funding": ["confirmed_preopen", "settled_cash"],
+  "threshold_cases": ["retained", "recovery_anchor"],
+  "prior_close": "2025-06-11",
+  "tail_last": "2025-12-31",
+  "suspended_closes": ["2025-06-11", "2025-06-12", "2025-06-13", "2025-06-16", "2025-06-17"],
+  "risk_only_preopens": ["2025-06-12", "2025-06-13", "2025-06-16", "2025-06-17", "2025-06-18"],
+  "split": {
+    "effective": "2025-06-18",
+    "observed_lag": 20,
+    "new_units_per_old_unit": 4,
+    "cross_unit_through": "2025-07-15",
+    "first_same_unit_raw_close": "2025-07-16",
+    "first_eligible_decision": "2025-06-18",
+    "first_eligible_preopen": "2025-06-19",
+    "issuer_url": "https://www.twse.com.tw/zh/ETFortune/announcement?company=A00005&date=20250617&fund=0050&seq=1&type=other",
+    "normalization": "Convert observed 0050 post-split closes to old units solely for same-definition 20-observation reference; retain candidate prices, lags, event filters, thresholds and TPEx M50 inputs. Confirm archived endpoint closes against dated TWSE quotes. Rebuild affected R20 and merged rows; require parity outside the crossing window. No stale, reference-price, substitute or synthetic close."
+  },
+  "source_sha256": {
+    "issuer-split.html": "f4de1fb6598ec234b38e34dcbd45d2ec753c93aafaee68e8c8dccb2525216521",
+    "0050-twse-05.json": "93c6e94a77526f4e12110583fc74b0fab6f9046013ea720e1e63f8698c27f08e",
+    "0050-twse-06.json": "f8cb6ba266a3dd533ede619ef68744b87a2bfe9792bb275aa34a4b2b0598802d",
+    "0050-twse-07.json": "6133e8cddea5a183de82d843b257c3120085a5663443113739f97f40a0a34602"
+  },
+  "outage": "No merged decision or discretionary intents, buy, add, promotion or new paid election. Carry the fixed G RED obligations, prior required exits and causal released lots. Existing route, fresh executable prior close, integer tickets, capacity, 35 bps, T+2 and funding remain in force. Check whether independent necessary exits suffice for nonzero G cap, otherwise withhold both arms of the mode at that boundary. Recognize evidenced rights and expire options on their own clocks. Keep held decision epoch and reset unchanged. Clear discretionary prior facts so resumption does not infer cross-gap rank/confirmation changes. Retain known G observations.",
+  "funding_probe": "For actual clipped buys replay the next integer limit-price-plus-fee threshold at the recorded reservation point, applying 5 and 7 TWD only as separate hypothetical immediately spendable credits; observed fractional receivable stays outside buying power. Preserve unknown effects on orders that were never evaluated.",
+  "original_formal": "UNKNOWN",
+  "uses_2026_outcomes": false
+}
