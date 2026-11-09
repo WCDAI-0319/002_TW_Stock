@@ -1,0 +1,79 @@
+{
+  "audits": {
+    "job5-v5-t2-recovery-cash-events": {
+      "delay_one_optional_session-confirmed_preopen": {
+        "account_sessions": 39,
+        "filled_tickets": 307,
+        "required_lost_to_target": 0
+      },
+      "delay_one_optional_session-settled_cash": {
+        "account_sessions": 39,
+        "filled_tickets": 304,
+        "required_lost_to_target": 0
+      },
+      "first_eligible-confirmed_preopen": {
+        "account_sessions": 47,
+        "filled_tickets": 363,
+        "required_lost_to_target": 0
+      },
+      "first_eligible-settled_cash": {
+        "account_sessions": 47,
+        "filled_tickets": 410,
+        "required_lost_to_target": 0
+      }
+    },
+    "job5-v5-t2-trading-resumption-cash-events": {
+      "delay_one_optional_session-confirmed_preopen": {
+        "account_sessions": 230,
+        "filled_tickets": 580,
+        "required_lost_to_target": 0
+      },
+      "delay_one_optional_session-settled_cash": {
+        "account_sessions": 230,
+        "filled_tickets": 510,
+        "required_lost_to_target": 0
+      },
+      "first_eligible-confirmed_preopen": {
+        "account_sessions": 230,
+        "filled_tickets": 586,
+        "required_lost_to_target": 0
+      },
+      "first_eligible-settled_cash": {
+        "account_sessions": 230,
+        "filled_tickets": 513,
+        "required_lost_to_target": 0
+      }
+    }
+  },
+  "predecessor_ticket_audit": {
+    "delay_one_optional_session-confirmed_preopen": {
+      "fillable_preserved_beyond_target": 8,
+      "market_unfilled": 241,
+      "preopen_unsent": 232,
+      "preserved_filled_shares": 10772,
+      "required_lost_to_target": 0
+    },
+    "delay_one_optional_session-settled_cash": {
+      "fillable_preserved_beyond_target": 9,
+      "market_unfilled": 211,
+      "preopen_unsent": 232,
+      "preserved_filled_shares": 15492,
+      "required_lost_to_target": 0
+    },
+    "first_eligible-confirmed_preopen": {
+      "fillable_preserved_beyond_target": 7,
+      "market_unfilled": 199,
+      "preopen_unsent": 232,
+      "preserved_filled_shares": 14328,
+      "required_lost_to_target": 0
+    },
+    "first_eligible-settled_cash": {
+      "fillable_preserved_beyond_target": 8,
+      "market_unfilled": 167,
+      "preopen_unsent": 232,
+      "preserved_filled_shares": 11717,
+      "required_lost_to_target": 0
+    }
+  },
+  "ticket_trigger": "NOT_MET"
+}

@@ -222,7 +222,8 @@ class MixedBook(PassiveBook):
                 elected=False,expired=False,paid=0,paid_mark=ZERO,
                 free_mark=a["free"]*spot, option_mark=a["elect"]*max(spot-strike,ZERO),
                 fraction_mark=a["fraction"]*spot)
-            self.dividends[terms["cash_pay"],code]=a["cash"]
+            if a["cash"]:
+                self.dividends[terms["cash_pay"],code]=a["cash"]
             before = shares * prev
             bridge = shares*spot + a["cash"] + row["free_mark"] + row["option_mark"] + row["fraction_mark"]
             self.rights_journal.append(dict(code=code,date=day,event="JOINT_ENTITLEMENT",shares=shares,

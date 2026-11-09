@@ -7,3 +7,13 @@ writer_stopped: false
 native_codex_started: true
 accepted_at: 2026-11-09T01:17:24+00:00
 
+
+## Writer execution record
+
+| Work | Owner | Result |
+| --- | --- | --- |
+| 3219 venue and cash continuation | Original C13 | Verified precollection and ordinary-settlement dates, carried unsent exits, modeled each 2,000-share sale and exact T+2, and preserved all four 888-session prefixes. |
+| Fixed-G recovery and ticket trigger | Original C13 | Separate research sensitivity from the last immutable earlier snapshot. First divergence 2019-05-14, common 39 sessions. Reconciled funding and measured material defense trade-off. No required exit lost to ticket target. |
+| Held events and funding | Original C13 | Pinned 2641 rights and two held-event groups. Reconciled 920 conservative and 172 sensitivity account-sessions. Conservative endpoint 2021-07-30. |
+| Formal controls | Original C13 with /root/formal_witness read-only | Correlated native final, reran static 35 bps/lot and funding diagnostics and 2018 opening seam fixture. Original formal identity pairing remains UNKNOWN. |
+| Boundary | Original C13 | Exact August 2641 rights and venue evidence remains open. Recovery holdings have separate dated event gaps. No change to incumbent G or adoption. See [report](REPORT.md). |

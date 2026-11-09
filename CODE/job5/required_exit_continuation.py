@@ -77,6 +77,9 @@ class RequiredExitBook(MixedBook):
         return inventory
 
     def preopen(self, frame, signal, day):
+        return self.required_preopen(frame, signal, day)
+
+    def required_preopen(self, frame, signal, day, *, carry_other_inventory=False):
         cap = float(frame.G_deployable_cap.iloc[0])
         red = str(frame.G_state.iloc[0]) == "RED" and cap == 0
         if not red and not self.exit_opened:
@@ -86,7 +89,8 @@ class RequiredExitBook(MixedBook):
             for code in inventory:
                 self.exit_opened.setdefault(code, day)
         intended = {c:inventory[c] for c in self.exit_opened if c in inventory}
-        require(red or not (inventory.keys() - intended.keys()), "NEW_INVENTORY_OUTSIDE_REQUIRED_EXIT_CARRY")
+        require(red or carry_other_inventory or not (inventory.keys() - intended.keys()),
+                "NEW_INVENTORY_OUTSIDE_REQUIRED_EXIT_CARRY")
         before_open, due, bank, power = self.preopen_funding(day)
         self.wallet["cash"] = float(self.economic())
         fresh = {c:self.marks[c] for c, flag in zip(frame.code,frame.observed_tradability_proxy,strict=True)
@@ -196,7 +200,7 @@ def source_context(repo, extras):
                                  halts={"2018-10-02":{"2027"}})
 
 
-def restore_books(repo, receipt, pre166, rights, args, kwargs, config):
+def restore_books(repo, receipt, pre166, rights, args, kwargs, config, *, book_type=RequiredExitBook):
     accounts,histories,inputs={},{},{}
     for name in MODELS:
         h,_,_,basis=load_saved(repo,name,pre166["modes"][name],rights["modes"][name])
@@ -212,7 +216,7 @@ def restore_books(repo, receipt, pre166, rights, args, kwargs, config):
                     "PREFIX_574_CLOCK:"+key)
             for path,sha in bound.items():
                 require(digest(repo/path)==sha,"PREFIX_HASH:"+path)
-            book=RequiredExitBook(name,*args,**kwargs,basis=basis,scenario=scenario,**config)
+            book=book_type(name,*args,**kwargs,basis=basis,scenario=scenario,**config)
             checkpoint=previous["checkpoint"]
             money_fields=("cash","fraction","option_fraction","paid_mark","free_mark","option_mark","fraction_mark")
             book.joint={c:row | {f:money(row[f]) for f in money_fields}

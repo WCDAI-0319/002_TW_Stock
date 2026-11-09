@@ -1,0 +1,29 @@
+{
+  "authority_blobs": {
+    "CENTRAL/ROADMAP.md": "87c8deee76f5f1308227948193254cf3322f8f8f",
+    "CENTRAL/SPEC.md": "05455885f76645b24c6961724c9853c56ce673b7",
+    "CODE/job5/execution.py": "99607606be7056dc613f55bdf65e35a7e1322c5b",
+    "CODE/job5/v5_preopen_execution.py": "a362c4725179fc295bfd6a82a30f0834536fe542",
+    "DATA/derived/job4_corrective_gcond_jev_20260927/g_closure/FALSE_BRAKE_YELLOW75/daily_g_ledger.csv": "c4cb9616df463bb9dc7e019e6d6ca66259571dfa",
+    "MODEL/modules/G_Market_Safety/V5/MODULE_VERSION.json": "119a329cdd99d8d3165a7c03633e97fd502cb375",
+    "MODEL/modules/Recovery/V2/MODULE_VERSION.json": "6a5f81033b8b2fdbfdfb271426a252a7f8b32d15"
+  },
+  "baseline": "Preserve all four 888-day conservative baselines. Keep discretionary buys paused until all pending mandatory exits clear. Thereafter restore original routing. Qualified market proxies and conditional marks remain research.",
+  "event_coverage_through": "2021-07-31",
+  "first": "2020-08-21",
+  "market_sha256": "fb98aa7a8abc3e2bd86d341d3c1f7edcbfc63692ccd29c0f697d9b2dd04826f9",
+  "previous_close": "2020-08-20",
+  "previous_source": "5291eb3a6962874079dcd942950f1ad992b26553",
+  "previous_summary_sha256": "7a1fd8e55881f656fc46207fcb465d38f41791a70c3b64b8ec490e2cbbc86ed4",
+  "recovery": "Separate research sensitivity from the 574-day saved checkpoint. Reproduce any equal sessions before divergence, keep incumbent prior-close G and all matched assumptions, retain required exits first, count actual outstanding stock and custody against G before reserving any new buy, and admit otherwise eligible discretionary tickets only inside the unused starting target, risk room and preopen funding. Never finance from the same session's required sales. In RED preserve the zero target. User gate for adopting any material defense trade-off.",
+  "regular_execution": "After the public return to ordinary settlement, use the previous execution-date official traded close for the held ordinary board order, the pinned lot and 1% proxy and exact same-session exchange tape only after order freeze. Credit only modeled fills after 35 bps through T+2. A new special event without evidence blocks only the affected action/account path.",
+  "restricted": {
+    "first": "2020-08-21",
+    "halt": "2021-01-22",
+    "last": "2021-05-19",
+    "normal": "2021-05-20",
+    "proof_required": "Broker confirmed receipt of the seller's stock before submission; a modeled lot is insufficient."
+  },
+  "ticket_trigger": "A mandatory fillable ticket actually lost because of the starting target is the SPEC trigger. Mandatory tickets preserved beyond 15, blocked venue and market-unfillable tickets are distinct.",
+  "valuation": "During restricted trading, carry actual positions and use only valid official traded closes at close. No sale or proceeds. No-trade and halted sessions carry the last dated close. Indicative/reference prices never substitute for an executed close."
+}

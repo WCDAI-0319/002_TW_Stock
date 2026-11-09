@@ -1,0 +1,85 @@
+{
+  "V5": {
+    "buy_payable": "272174.779215",
+    "capped_quantity": 8528,
+    "delta_net_due": "-49670.098935",
+    "delta_static_close_nav": "78255.311065",
+    "fee": "1344.417515",
+    "net_due": "-159676.107515",
+    "reserve": "1383541.56621",
+    "sale_receivable": "112498.6717",
+    "with_original_holdings_guard_net_due": "-112539.71555"
+  },
+  "benchmark_0050": {
+    "board_shares": 7000,
+    "buy_payable": "921308.5332",
+    "calendar_sha256": "f3f51d2a8ee9314bcb7c0f16f4e23e344ea12bab4cf2ce669cacffc6d9cf0999",
+    "calendar_source": "DATA/derived/job3_revision/0050_total_return_20260921/official_raw/stock_day/0050_202305.json",
+    "fee": "3213.3332",
+    "limit": "133.50",
+    "odd_shares": 464,
+    "official_close": "123.05",
+    "official_open": "123.00",
+    "prior_close": "121.60",
+    "reserve": "999931.554",
+    "starting_bank": "1000000"
+  },
+  "board_only": {
+    "V5_net_due": "31623.175",
+    "V5_shares": 6000,
+    "held250_net_due": "-11928.725",
+    "held250_shares": 7000
+  },
+  "decision_date": "2023-05-24",
+  "formal_matched_35bps_returns": "UNKNOWN",
+  "held250": {
+    "buy_payable": "351728.245215",
+    "capped_quantity": 10507,
+    "delta_net_due": "-20061.798380",
+    "delta_static_close_nav": "78714.881620",
+    "fee": "1634.127565",
+    "net_due": "-235743.517565",
+    "reserve": "1481714.583345",
+    "sale_receivable": "115984.72765",
+    "with_original_holdings_guard_net_due": "-188607.12560"
+  },
+  "opening_2018": {
+    "date": "2018-01-02",
+    "equal_V5_and_held250": true,
+    "fixture_weight": "0.05",
+    "formal_first_order": "UNKNOWN",
+    "held_codes": [],
+    "held_gross_bps": 0,
+    "held_reset": null,
+    "limit": "41.25",
+    "next_epoch": 1,
+    "odd_shares": 333,
+    "original_MAIN_Select075": "UNKNOWN",
+    "prior_close": "37.50",
+    "reserved": "55178.701875",
+    "round_shares": 1000,
+    "saved_activation": "2478",
+    "source": "DATA/derived/job45_execution_efficiency_20261005/r5_held_routine_normal10/accepted.csv.gz",
+    "source_sha256": "77a0978fe02bbfc7adf5c8ea489344d36a216daac6f84a2da3c3d6f4d9aef575"
+  },
+  "original_decisions": 13,
+  "reproduction": "python -B -m CODE.job5.audit_resumption_formal_capacity",
+  "scenario": "Static frozen Normal10 action quantities rounded down, repriced at 35 bps; enough confirmed preopen funding assumed; no execution certification.",
+  "settlement_date": "2023-05-29",
+  "special_routes": {
+    "buy_5701": {
+      "delta_buy_payable_if_new_entry_blocked": "47136.391965",
+      "initial_original_held_count": 15,
+      "odd_upper": 241,
+      "round_upper": 5000
+    },
+    "sale_6169": {
+      "close_value_of_unsold_V5": "1055700",
+      "close_value_of_unsold_held250": "1035000",
+      "odd_tail_proxy_V5": 84,
+      "odd_tail_proxy_held250": 163,
+      "round_upper": 0
+    }
+  },
+  "trade_date": "2023-05-25"
+}
