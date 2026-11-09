@@ -1,0 +1,78 @@
+{
+  "task_id": "JOB5-NATIVE-V5-PRELABEL-ADMISSION-20261109",
+  "input_blob": "1a0f72d3372ef3a864a230c5bda47101734d7098",
+  "accepted_main": "6ea2fe31386eea4de3031fee473e3af8bc698dd3",
+  "period": [
+    "2017-01-03",
+    "2025-12-31"
+  ],
+  "preregistration": "Freeze before computing this task's new outcome counts. Published anchors and prior parity may be inspected first.",
+  "grain": {
+    "selector_output": [
+      "lane",
+      "date",
+      "code",
+      "tier",
+      "selector"
+    ],
+    "paths": [
+      "lane",
+      "date",
+      "code",
+      "tier",
+      "policy",
+      "entry_date"
+    ],
+    "native_rank": "One vote per saved native tier row, pooling both lanes by date. Exact numeric ties use average ordinal rank divided by number of finite rows, >= 0.75.",
+    "w12": "Per date/code stable sort descending saved m_score, ascending lane, then original input order. Compute before code dedup. MAIN requires representative Select075 and saved feature eligibility."
+  },
+  "frozen_selectors": {
+    "MONSTER50": {
+      "RADAR": "B_PARENT_REFERENCE",
+      "CORE": "B_SOFT_W0.5_S3.50"
+    },
+    "RAPID20": {
+      "RADAR": "D93_8_PARENT_UNCAPPED",
+      "CORE": "REFINE_S_R0.450_V2.500_D36_ON",
+      "HIGH_PRECISION": "REFINE_W_V2.100_R0.750_D36_ON"
+    }
+  },
+  "stages": [
+    "prelabel selector output",
+    "label record and window flags",
+    "archive CA condition; M50 strict entry_date < missing event_date <= horizon_end",
+    "Job79 any and frozen selected policy output",
+    "Job80 registry and ledger",
+    "C Dynamic retained membership",
+    "W12 exact representative, main and feature gates"
+  ],
+  "missingness": [
+    "No selector artifact or unsupported vintage",
+    "No label row",
+    "Saved incomplete label",
+    "Exact recorded missing-term path crossing",
+    "Rapid saved false with unresolved clause unless supported",
+    "No Job79 policy row; verified horizon impossibility or unresolved entry/path conjunction",
+    "No Job80/native row",
+    "W12 absent",
+    "Nonfinite Ret20",
+    "Ret20 or tie/rank disagreement",
+    "PIT vintage unsupported"
+  ],
+  "anchors": [
+    "Archived predecessor 496969 ranks on 1669 dates, 125285 passes, zero rank flips at tolerance 1e-12",
+    "2017-12-29 and 2023-05-24..26 predecessor exact W12 projection",
+    "2025-12-30 prelabel M50 Radar 323, Core 144; Job80 registry 324 lane/date/code; verify no M50 label and verify raw Ret20 coverage"
+  ],
+  "clock": {
+    "archive": "Label/path outcomes are used only to audit archived stage membership. They are never used as features or to infer preopen intent.",
+    "research": "Close-known feature computation is distinct from proved original publication. For every contrast require complete same-grain rows on both arms, no imputation and no rows dropped to rescue dates. Check actual observed Ret20, not W12 market percentile. 2017 missing Rapid parent is UNKNOWN.",
+    "formal": "Reject retrospective or unproved date-effective source vintages and source/policy aliases without exact proof."
+  },
+  "contrasts": {
+    "exact": "Only where complete original-grain prelabel denominators and an equivalent causal Ret20 source and membership isolation are evidenced. Require all overlapping raw Ret20 within 1e-12 and unchanged archived rank/ties. If source equivalence or full universe fails report exact date/row exclusions.",
+    "separate_diagnostic": "If exact joint grain is unsupported, allow a separately named same-W12-close-Ret20 lane/phase rank diagnostic only for dates on which every row in both populations has a finite same-source raw Ret20. Hold lane, tier multiplicity, date, ranking and feature inputs fixed. Where feasible isolate the Job79 completed path on the unchanged archive-admissible population as an ex-post stage diagnostic, or report the stage eligibility counts without claiming causal admission. Never publish a substitute native portfolio.",
+    "outputs": "Record same-source rank denominators, up/down flips, newly passing rows, both directions, first key, yearly counts, feature-gate counts, exclusion counts. No target/intent/execution without documented separate gates."
+  },
+  "uses_2026_outcomes": false
+}
