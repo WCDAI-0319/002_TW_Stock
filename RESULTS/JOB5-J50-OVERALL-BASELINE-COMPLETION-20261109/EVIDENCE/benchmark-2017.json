@@ -1,0 +1,92 @@
+{
+  "assumptions": "One preopen limit; ordinary open price; after-hours single print; 1% per reported odd route; gross dated dividend entitlement, payment-date cash; no reinvestment or terminal sale. Proxy board capacity and broker queue remain unverified.",
+  "board_capacity_proxy": 23000,
+  "inputs_sha256": {
+    "DATA/derived/job3_revision/0050_total_return_20260921/0050_distribution_twt49u_reconciliation.csv": "87f5d9c13c4a02bfa00809023ad29f12bedbcefcda2c8a208074bf2fec94e7b1",
+    "DATA/derived/job3_revision/0050_total_return_20260921/0050_total_return_daily_2017_2025.csv": "df6dc66a60ffb3e5dea39a921f197ce712455daca88565e05835c3de71a0f954",
+    "DATA/derived/job3_revision/0050_total_return_20260921/official_raw/stock_day/0050_201701.json": "c8b8284609dd4d051e1edf77af50e7c26cbe109c5f952ffff6e3c44f9f58a514",
+    "DATA/local/job5-overall-market/twse-odd-20170103.json": "1a691f12722a2eb6e89252ff5e140acd5bd7c5b2883eeb80ee376242e6d7f159"
+  },
+  "odd_row": [
+    "0050",
+    "\u5143\u5927\u53f0\u706350",
+    "6,431",
+    "49",
+    "465,590",
+    "72.40",
+    "72.35",
+    "17,901",
+    "72.40",
+    "9,945"
+  ],
+  "odd_source": "https://www.twse.com.tw/rwd/zh/afterTrading/TWT53U?date=20170103&selectType=ALL&response=json",
+  "official_odd_capacity_at_1pct": 64,
+  "opening_limit": "78.95",
+  "opening_row": [
+    "106/01/03",
+    "2,331,431",
+    "167,301,490",
+    "71.70",
+    "71.90",
+    "71.50",
+    "71.90",
+    "+0.10",
+    "451",
+    ""
+  ],
+  "reserve": "999994.674150",
+  "results": {
+    "0": {
+      "checkpoints": {
+        "2025-12-31": {
+          "annual_or_partial_return": {
+            "2017": "0.1511886",
+            "2018": "-0.0390900326844793285826492722",
+            "2019": "0.265235060278147867370898597",
+            "2020": "0.247787099723447304443605785",
+            "2021": "0.183120755598152667739585565",
+            "2022": "-0.1759761911376338055490190973",
+            "2023": "0.209680717937380762446077696",
+            "2024": "0.374637925263326860519620278",
+            "2025": "0.300043592998361183002785473"
+          },
+          "cagr": 0.15579482669532774,
+          "max_drawdown": "-0.2815050877520755403699096246",
+          "nav": "3680668.600000",
+          "sessions": 2194,
+          "through": "2025-12-31"
+        }
+      },
+      "fee": "3011.400000",
+      "last_bank": "531868.600000",
+      "last_shares": 48000,
+      "opening_due": "863411.400000"
+    },
+    "64": {
+      "checkpoints": {
+        "2025-12-31": {
+          "annual_or_partial_return": {
+            "2017": "0.1519499824",
+            "2018": "-0.0392725384705904571226112638",
+            "2019": "0.266524025888284063244932740",
+            "2020": "0.248737870137771267932315196",
+            "2021": "0.183683437900327794690955109",
+            "2022": "-0.1764330099985138626112393304",
+            "2023": "0.210341639128578111458477513",
+            "2024": "0.375613577281329083412079029",
+            "2025": "0.300611622786629833766182341"
+          },
+          "cagr": 0.15629123537009426,
+          "max_drawdown": "-0.2822092006993069315361135400",
+          "nav": "3694920.542400",
+          "sessions": 2194,
+          "through": "2025-12-31"
+        }
+      },
+      "fee": "3027.617600",
+      "last_bank": "529326.942400",
+      "last_shares": 48256,
+      "opening_due": "868061.217600"
+    }
+  }
+}

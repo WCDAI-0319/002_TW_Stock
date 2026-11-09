@@ -1,0 +1,70 @@
+{
+  "altered": {
+    "path": "DATA/local/job5-overall-market/altered-final.json",
+    "sha256": "f4668551480138b35996b22daa578bf39dd930d8d1056997e7a649047f77997c"
+  },
+  "audit_sha256": "d0ee1002d9c380793749df75064fbc0b4211638837d97c1455bc3401e815a31d",
+  "direct_latest_terms_replay_note": "The direct latest-terms command is an independent numerical replay. To reproduce byte identities use the saved stage sequence and exact stage terms/checkpoints, without overwriting existing output.",
+  "exact_saved_stages": [
+    {
+      "command": "python -B -m CODE.job5.overall_baseline --market DATA/local/job5-overall-market/market-all.json --altered DATA/local/job5-overall-market/altered-final.json --terms DATA/local/job5-overall-prep/terms-issuer-precision.json --terms-sha a93701c390199ff1a0efa463c8f69cb264629d23f4cadf97947926272ae8fd05 --out DATA/local/job5-overall-final-ledger",
+      "ledger": "DATA/local/job5-overall-final-ledger",
+      "summary_sha256": "dcb20e48981fbd2c87c0a4f628d8ead095e9f67a4fd3047e148c1408b2264ad9",
+      "terms": "DATA/local/job5-overall-prep/terms-issuer-precision.json",
+      "terms_sha256": "a93701c390199ff1a0efa463c8f69cb264629d23f4cadf97947926272ae8fd05"
+    },
+    {
+      "command": "python -B -m CODE.job5.overall_baseline --market DATA/local/job5-overall-market/market-all.json --altered DATA/local/job5-overall-market/altered-final.json --terms DATA/local/job5-overall-prep/terms-display-precision.json --terms-sha 85c8b0f1345a1546deb27601db85d8a7d76a7386bec6f24632fd0cb7cc94864b --out DATA/local/job5-overall-stage8 --previous DATA/local/job5-overall-final-ledger dcb20e48981fbd2c87c0a4f628d8ead095e9f67a4fd3047e148c1408b2264ad9",
+      "ledger": "DATA/local/job5-overall-stage8",
+      "summary_sha256": "e0b096d2637fc5be60e650899338a29d3932e523c7b7a6a49096075ae5b326d3",
+      "terms": "DATA/local/job5-overall-prep/terms-display-precision.json",
+      "terms_sha256": "85c8b0f1345a1546deb27601db85d8a7d76a7386bec6f24632fd0cb7cc94864b"
+    },
+    {
+      "command": "python -B -m CODE.job5.overall_baseline --market DATA/local/job5-overall-market/market-all.json --altered DATA/local/job5-overall-market/altered-final.json --terms DATA/local/job5-overall-prep/terms-complete-rights.json --terms-sha 15cd9e751b6d4e832c090925c8542f6e043a0574222f6f568f18852ef7cee12d --out DATA/local/job5-overall-stage9 --previous DATA/local/job5-overall-stage8 e0b096d2637fc5be60e650899338a29d3932e523c7b7a6a49096075ae5b326d3",
+      "ledger": "DATA/local/job5-overall-stage9",
+      "summary_sha256": "7449035b037d155c0981b1cb05448b6032275bca4c3ba673fec7cad4f0b2bb1e",
+      "terms": "DATA/local/job5-overall-prep/terms-complete-rights.json",
+      "terms_sha256": "15cd9e751b6d4e832c090925c8542f6e043a0574222f6f568f18852ef7cee12d"
+    }
+  ],
+  "exact_stage_replay_requires_fresh_output_or_isolated_data_cache": true,
+  "last": {
+    "delay_one_optional_session-confirmed_preopen": "2025-12-31",
+    "delay_one_optional_session-settled_cash": "2025-12-31",
+    "first_eligible-confirmed_preopen": "2025-12-31",
+    "first_eligible-settled_cash": "2025-12-31"
+  },
+  "ledger_sha256": {
+    "delay_one_optional_session-confirmed_preopen": "9775c58457d6854b96d3a200e523dc51543436a2590660dd654f50e0dd8a2f3b",
+    "delay_one_optional_session-settled_cash": "4457a43606b32e4772e0316d798e1568afbde5bd13f487b13e35fba709d24238",
+    "first_eligible-confirmed_preopen": "efbaba52d2cc68922a3573751cfb4b3604621e80b4738d681500799a73aea510",
+    "first_eligible-settled_cash": "1d7d7ed0c9380f06082bbe843b7f5970cf77cd71f9bc1d90b827d74997fec40d"
+  },
+  "market": {
+    "path": "DATA/local/job5-overall-market/market-all.json",
+    "sha256": "fb6c8b9ed0d250d61ee6f8b8cf816464f331fb94c2dfd4eed5ccfa095834305c"
+  },
+  "new_sessions": {
+    "delay_one_optional_session-confirmed_preopen": 1051,
+    "delay_one_optional_session-settled_cash": 1051,
+    "first_eligible-confirmed_preopen": 1051,
+    "first_eligible-settled_cash": 1051
+  },
+  "out": "DATA/local/job5-overall-stage9",
+  "prefix_source": "1b860d8f723965156b72002591a45f86cc725145",
+  "prefix_summary_sha256": "ffe66c2fa7acabf0db9b8aad7553c9d52e518cd45b0c35b2cee45b166d1a03c9",
+  "reproduce": [
+    "python -B -m CODE.job5.overall_market_sources --full-tape",
+    "python -B -m CODE.job5.overall_market_sources --altered",
+    "Capture any missing TDCC symbol files via the same overall_corporate_sources --tdcc options; sanitized lookup rows and raw fingerprints are in corporate-source-manifest.json.",
+    "python -B -m CODE.job5.overall_corporate_sources --market DATA/local/job5-overall-market/market-all.json --manual RESULTS/JOB5-J50-OVERALL-BASELINE-COMPLETION-20261109/EVIDENCE/manual-entitlements.json --out DATA/local/job5-overall-prep/repro-terms.json",
+    "python -B -m CODE.job5.overall_baseline --market DATA/local/job5-overall-market/market-all.json --altered DATA/local/job5-overall-market/altered-final.json --terms DATA/local/job5-overall-prep/terms-complete-rights.json --terms-sha 15cd9e751b6d4e832c090925c8542f6e043a0574222f6f568f18852ef7cee12d --out DATA/local/job5-overall-reproduction",
+    "python -B -m CODE.job5.audit_overall_baseline --market DATA/local/job5-overall-market/market-all.json --altered DATA/local/job5-overall-market/altered-final.json --terms DATA/local/job5-overall-prep/terms-complete-rights.json --ledger DATA/local/job5-overall-reproduction --out DATA/local/job5-overall-prep/repro-audit.json"
+  ],
+  "summary_sha256": "7449035b037d155c0981b1cb05448b6032275bca4c3ba673fec7cad4f0b2bb1e",
+  "terms": {
+    "path": "DATA/local/job5-overall-prep/terms-complete-rights.json",
+    "sha256": "15cd9e751b6d4e832c090925c8542f6e043a0574222f6f568f18852ef7cee12d"
+  }
+}

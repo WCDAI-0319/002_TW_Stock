@@ -44,7 +44,7 @@ def otc_quotes(path, sha):
     return out
 
 
-def listed_quotes(path, sha):
+def listed_quotes(path, sha, *, benchmark_halted=False):
     require(digest(path) == sha, "TWSE_DAILY_SOURCE_HASH")
     text = path.read_text(encoding="utf8")
     table = re.findall(r"<table\b[^>]*>(.*?)</table>", text, re.I | re.S)[-1]
@@ -58,7 +58,7 @@ def listed_quotes(path, sha):
         out[vals[0]] = dict(zip(("open","high","low","close","volume"),
                                [money(v.replace(',', '')) for v in vals[5:9]]+[volume], strict=True)) if volume and all(
                                    re.fullmatch(r'[\d,]+(?:\.\d+)?', v) for v in vals[5:9]) else None
-    require(len(out) > 900 and "0050" in out, "TWSE_DAILY_TABLE_SHAPE")
+    require(len(out) > 900 and ("0050" in out or benchmark_halted), "TWSE_DAILY_TABLE_SHAPE")
     return out
 
 
@@ -144,10 +144,10 @@ class EntitlementBook(ResumptionBook):
         self.daily[-1]["paid_certificate_state"] = self.cert_state
 
 
-def startup(repo, policy, evidence, quotes):
+def startup(repo, policy, evidence, quotes, *, book_type=EntitlementBook):
     previous, old_market = validated_policy(repo)
     books, histories, inputs, _, dates, events, _, _, _, _ = open_books(
-        repo, previous, old_market, False, baseline_type=EntitlementBook)
+        repo, previous, old_market, False, baseline_type=book_type)
     baseline = read_exact(repo/PRIOR/"trading-resumption-summary.json", policy["prefix_sha256"],
                           "ENTITLEMENT_PREFIX_HASH", normalize=True)
     updated = {"paths": {k: v | {"gap":v["stop"]} for k, v in baseline["paths"].items()}}
