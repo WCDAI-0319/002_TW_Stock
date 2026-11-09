@@ -1,0 +1,14 @@
+{
+  "task": "JOB5-J51-FULL-WINDOW-FACTORIAL-ROBUSTNESS-20261109",
+  "input": "22fb53f57499a54af1dbe591edc5e2b682aee37d",
+  "predecessor": "20fbef3fa43f16819a95f929a215184b7b6cff4a",
+  "opening": "2024-09-11",
+  "end": "2025-12-31",
+  "metric_policy": {
+    "calendar": "Match all cells on exact common TPEx dates; compare funding only on their mutual intersection. Partial 2024 never substitute for full-year or full-window. 2025 unknown if beyond boundary. Prior in-window close opens annual NAV periods, cash seed for 2018.",
+    "factorial": "Simple effects at both levels, joint 11−00, interaction L11−L10−L01+L00. Report each year and full/common; annual interaction and leave-one-year-out log sums describe concentration of the interaction, not replay.",
+    "defense": "max(0, ordinary marked stock plus nonspendable stock claims minus fixed G cap times NAV), stock excess counts at > NT$0.00001. Daily maxima, time-integrated TWD-days/pp-days, longest continuous session run. Keep annual edge censoring; overall drawdown and annual drawdowns measured from the respective opening NAV. Residual G exits by symbol/start with session age and observed fills; causal Exit independently by accepted-lot pending clock.",
+    "concentration": "Close-held ordinary stock mark weighted HHI and top1/top3 shares, weights per symbol and largest named position. Report stock as denominator and NAV weights separately. Pending claims outside name-level HHI. Gross filled turnover by symbol and side, accepted lot allocation where recorded. Prior-close held shares times observed close mark change by symbol is accounting attribution only. Do not infer latent intents, actual fills or alternative returns.",
+    "funding": "Retain buying-power mode, 35 bps fees, causal settlements and existing election policy. Route, ticket, residual and capacity observables only. No identity-changing imputation. Do not replay 28 complete cells or recalculate benchmark."
+  }
+}

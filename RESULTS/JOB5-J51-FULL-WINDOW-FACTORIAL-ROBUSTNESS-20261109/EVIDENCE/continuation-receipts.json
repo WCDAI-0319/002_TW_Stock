@@ -1,0 +1,6210 @@
+{
+  "v5-rule/confirmed_preopen/recovery_anchor/10": {
+    "amendments_applied": {
+      "2024-10-01T22:00:18+08:00": "2024-10-04",
+      "2024-10-02T21:08:03+08:00": "2024-10-04",
+      "2024-10-15": "2024-10-16"
+    },
+    "appended_days": 317,
+    "bank": "402380.955110",
+    "checkpoint_sha256": "f8547ff1f52ea9f312552266bc1eec121200aa694280e536aecb5907caca931a",
+    "historical_reserve": "169954.265250",
+    "holdings": {
+      "1584": 924,
+      "2070": 499,
+      "3066": 1376,
+      "3455": 256,
+      "4563": 471,
+      "5205": 1000,
+      "5345": 1317,
+      "5443": 305,
+      "5481": 1807,
+      "6156": 1271,
+      "6194": 756,
+      "6246": 1834,
+      "6609": 633,
+      "6629": 271,
+      "8937": 775
+    },
+    "journal_rows": {
+      "daily": 1631,
+      "decisions": 1630,
+      "deliveries": 23,
+      "elections": 8,
+      "held_clock": 0,
+      "outage": 0,
+      "residuals": 721,
+      "rights": 82,
+      "settlements": 1009,
+      "tickets": 16941
+    },
+    "lots": 65,
+    "nav": "1175435.9687735722375",
+    "new_archive": {
+      "file": "recovery_anchor-10.json.gz",
+      "gzip_sha256": "aacfb875d19826ed336ad0de21db37077c9ab50a8745b8538da42d198f59885d",
+      "raw_sha256": "47099bc88c86259e1368d27cebb860ddfa6a8150a81811ae1f2e06fc68cbdfed"
+    },
+    "not_serialized": "historical intent-clip diagnostic rows; absent from predecessor variant artifacts",
+    "pending": {},
+    "predecessor_archive": {
+      "file": "recovery_anchor-10-v5-rule-confirmed_preopen.json.gz",
+      "gzip_sha256": "dcfe0067839c55c22fd36e23db4075d7fdacf4ff11091fec31adfd8a60287695",
+      "raw_sha256": "6505d477f1302648ce5c82ace621fca88d7e4f5c3686b56a277c4e8cc9efa936"
+    },
+    "protected_prefix": "PASS",
+    "rights_trace": [
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "432.0"
+        },
+        "before": null,
+        "close": {
+          "G_cap": 0.8,
+          "bank": "703985.481635",
+          "confirmed_preopen_buying_power": "591965.523635",
+          "nav": "1188055.9919628454075",
+          "reserved_buying_power": "81621.6795"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-12"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "432.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "432.0"
+        },
+        "close": {
+          "G_cap": 0.8,
+          "bank": "591965.523635",
+          "confirmed_preopen_buying_power": "819623.134835",
+          "nav": "1205396.2335116535375",
+          "reserved_buying_power": "535157.41815"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-13"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "384.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "432.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "819623.134835",
+          "confirmed_preopen_buying_power": "354248.258385",
+          "nav": "1226284.8586812901225",
+          "reserved_buying_power": "354203.839575"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-16"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "360.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "384.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "354248.258385",
+          "confirmed_preopen_buying_power": "33161.877560",
+          "nav": "1199844.9439515519125",
+          "reserved_buying_power": "4435.47"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-18"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "392.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "360.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "33161.877560",
+          "confirmed_preopen_buying_power": "259217.768810",
+          "nav": "1209909.4210396624825",
+          "reserved_buying_power": "256750.89390"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-19"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "376.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "392.0"
+        },
+        "close": {
+          "G_cap": 0.8,
+          "bank": "259217.768810",
+          "confirmed_preopen_buying_power": "39313.743885",
+          "nav": "1210955.7759342405275",
+          "reserved_buying_power": "0"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-20"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "384.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "376.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "39313.743885",
+          "confirmed_preopen_buying_power": "223582.836835",
+          "nav": "1222330.6072841819875",
+          "reserved_buying_power": "215020.547100"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-23"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "408.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "384.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "224249.836835",
+          "confirmed_preopen_buying_power": "225948.562235",
+          "nav": "1195436.1498045007375",
+          "reserved_buying_power": "225910.278225"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-24"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "488.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "408.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "226615.562235",
+          "confirmed_preopen_buying_power": "93611.722410",
+          "nav": "1193251.1689486825975",
+          "reserved_buying_power": "16517.6100"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-25"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2112.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "488.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "91867.722410",
+          "confirmed_preopen_buying_power": "97856.505560",
+          "nav": "1196489.9149653089275",
+          "reserved_buying_power": "20522.578500"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-26"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2128.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2112.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "97856.505560",
+          "confirmed_preopen_buying_power": "97856.505560",
+          "nav": "1211302.6019594907875",
+          "reserved_buying_power": "22811.562"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-27"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2128.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2128.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "98167.505560",
+          "confirmed_preopen_buying_power": "110227.056560",
+          "nav": "1200925.0077309151775",
+          "reserved_buying_power": "32141.60325"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-30"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2088.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2128.0"
+        },
+        "close": {
+          "G_cap": 0.8,
+          "bank": "110538.056560",
+          "confirmed_preopen_buying_power": "112299.008335",
+          "nav": "1210833.1610572889375",
+          "reserved_buying_power": "0"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-01"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2112.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2088.0"
+        },
+        "close": {
+          "G_cap": 0.8,
+          "bank": "112299.008335",
+          "confirmed_preopen_buying_power": "261972.361660",
+          "nav": "1186701.2656579758175",
+          "reserved_buying_power": "95737.61295"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-04"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2136.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2112.0"
+        },
+        "close": {
+          "G_cap": 0.8,
+          "bank": "261972.361660",
+          "confirmed_preopen_buying_power": "318330.316260",
+          "nav": "1203468.5208740463775",
+          "reserved_buying_power": "163378.229400"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-07"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2112.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2136.0"
+        },
+        "close": {
+          "G_cap": 0.8,
+          "bank": "318330.316260",
+          "confirmed_preopen_buying_power": "258359.971485",
+          "nav": "1201480.2794075612575",
+          "reserved_buying_power": "129495.15225"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-08"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2096.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2112.0"
+        },
+        "close": {
+          "G_cap": 0.8,
+          "bank": "258359.971485",
+          "confirmed_preopen_buying_power": "294019.880035",
+          "nav": "1212559.6377846218975",
+          "reserved_buying_power": "183060.727875"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-09"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2040.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2096.0"
+        },
+        "close": {
+          "G_cap": 0.5,
+          "bank": "294019.880035",
+          "confirmed_preopen_buying_power": "290377.738410",
+          "nav": "1194323.7020619548575",
+          "reserved_buying_power": "0"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-11"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2024.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2040.0"
+        },
+        "close": {
+          "G_cap": 0.5,
+          "bank": "290377.738410",
+          "confirmed_preopen_buying_power": "630094.752710",
+          "nav": "1190312.0081495910175",
+          "reserved_buying_power": "44956.80"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-14"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2008.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2024.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "630094.752710",
+          "confirmed_preopen_buying_power": "982213.408810",
+          "nav": "1194877.0144406615775",
+          "reserved_buying_power": "653284.1196"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-15"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "2024-10-17",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "1928.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "2024-10-17",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2008.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "982213.408810",
+          "confirmed_preopen_buying_power": "381633.515110",
+          "nav": "1214588.6282927222175",
+          "reserved_buying_power": "295196.38380"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-16"
+      },
+      {
+        "after": null,
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "2024-10-17",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "1928.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "381633.515110",
+          "confirmed_preopen_buying_power": "163591.128960",
+          "nav": "1209583.8087656615775",
+          "reserved_buying_power": "75443.23035"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-17"
+      }
+    ],
+    "summary": {
+      "annual": {
+        "2018": {
+          "days": 247,
+          "decision_coverage": {
+            "NOT_ORDINARY_ROUTE": 235,
+            "PROTECTED_EXIT_OR_G": 9,
+            "SAME_TARGET": 2
+          },
+          "end": "819725.116130",
+          "exposure_sum": "142.1237659101007838871128027",
+          "fees": "109707.523870",
+          "fill_divergence_days": 0,
+          "g_excess_days": 49,
+          "log_wealth": -0.19878621915574848,
+          "mdd": "-0.2544501953760488475869205525",
+          "mean_exposure": "0.5753998619842136999478251121",
+          "order_divergence_days": 0,
+          "peak": "1076880.067905",
+          "positive_buys": 847,
+          "positive_sells": 1118,
+          "return": "-0.18027488387",
+          "start": "1000000",
+          "turnover": "33.56594306443591790329501671"
+        },
+        "2019": {
+          "days": 242,
+          "decision_coverage": {
+            "NOT_ORDINARY_ROUTE": 237,
+            "PROTECTED_EXIT_OR_G": 5
+          },
+          "end": "784596.824285",
+          "exposure_sum": "61.10238417866549165198154043",
+          "fees": "35000.901845",
+          "fill_divergence_days": 0,
+          "g_excess_days": 17,
+          "log_wealth": -0.04379907361839362,
+          "mdd": "-0.1273035120468718670345542216",
+          "mean_exposure": "0.2524891908209317836858741340",
+          "order_divergence_days": 0,
+          "peak": "896298.810735",
+          "positive_buys": 370,
+          "positive_sells": 518,
+          "return": "-0.0428537459128298967861954756",
+          "start": "819725.116130",
+          "turnover": "11.80088642740631363593046059"
+        },
+        "2020": {
+          "days": 245,
+          "decision_coverage": {
+            "NOT_ORDINARY_ROUTE": 245
+          },
+          "end": "813646.824285",
+          "exposure_sum": "7.526147219552992136967509753",
+          "fees": "0",
+          "fill_divergence_days": 0,
+          "g_excess_days": 13,
+          "log_wealth": 0.036356408843017884,
+          "mdd": "-0.0095904349170746475407923710",
+          "mean_exposure": "0.03071896824307343729374493777",
+          "order_divergence_days": 0,
+          "peak": "815846.824285",
+          "positive_buys": 0,
+          "positive_sells": 0,
+          "return": "0.037025385651379803558007719",
+          "start": "784596.824285",
+          "turnover": "0"
+        },
+        "2021": {
+          "days": 244,
+          "decision_coverage": {
+            "NOT_ORDINARY_ROUTE": 181,
+            "PROTECTED_EXIT_OR_G": 37,
+            "SAME_TARGET": 10,
+            "TARGET_CHANGED": 16
+          },
+          "end": "959993.886190",
+          "exposure_sum": "122.8528821485996449576953187",
+          "fees": "78386.438095",
+          "fill_divergence_days": 151,
+          "g_excess_days": 1,
+          "log_wealth": 0.16540052083850643,
+          "mdd": "-0.1492193159860057193460526846",
+          "mean_exposure": "0.5034954186418018235971119619",
+          "order_divergence_days": 151,
+          "peak": "963329.375290",
+          "positive_buys": 652,
+          "positive_sells": 871,
+          "return": "0.179865584842175096255252018",
+          "start": "813646.824285",
+          "turnover": "25.48161925489151482099639366"
+        },
+        "2022": {
+          "days": 246,
+          "decision_coverage": {
+            "NOT_ORDINARY_ROUTE": 234,
+            "PROTECTED_EXIT_OR_G": 9,
+            "SAME_TARGET": 2,
+            "TARGET_CHANGED": 1
+          },
+          "end": "852874.43066956000",
+          "exposure_sum": "80.37043897146556104163897690",
+          "fees": "68158.425055",
+          "fill_divergence_days": 140,
+          "g_excess_days": 129,
+          "log_wealth": -0.11831458829680722,
+          "mdd": "-0.1361211675597513534027825588",
+          "mean_exposure": "0.3267091015100226058603210443",
+          "order_divergence_days": 143,
+          "peak": "960766.393240",
+          "positive_buys": 530,
+          "positive_sells": 799,
+          "return": "-0.1115834767923085912335293432",
+          "start": "959993.886190",
+          "turnover": "22.18073138349021074479460018"
+        },
+        "2023": {
+          "days": 239,
+          "decision_coverage": {
+            "NOT_ORDINARY_ROUTE": 228,
+            "PROTECTED_EXIT_OR_G": 3,
+            "SAME_TARGET": 7,
+            "TARGET_CHANGED": 1
+          },
+          "end": "1015746.7377080591925",
+          "exposure_sum": "162.2240962599555550201961811",
+          "fees": "129003.256025",
+          "fill_divergence_days": 238,
+          "g_excess_days": 32,
+          "log_wealth": 0.1747669955624196,
+          "mdd": "-0.1300995041178302148132825546",
+          "mean_exposure": "0.6787619090374709415070969921",
+          "order_divergence_days": 239,
+          "peak": "1140412.276667369800",
+          "positive_buys": 1041,
+          "positive_sells": 1444,
+          "return": "0.190968683292139736109704823",
+          "start": "852874.43066956000",
+          "turnover": "38.03672786413581502373632648"
+        },
+        "2024": {
+          "days": 242,
+          "decision_coverage": {
+            "NOT_ORDINARY_ROUTE": 198,
+            "PROTECTED_EXIT_OR_G": 40,
+            "SAME_TARGET": 4
+          },
+          "end": "1159647.8602957420575",
+          "exposure_sum": "160.4566105869229244933783814",
+          "fees": "149231.844125",
+          "fill_divergence_days": 237,
+          "g_excess_days": 48,
+          "log_wealth": 0.13249234614840327,
+          "mdd": "-0.1236563678165552319219769776",
+          "mean_exposure": "0.6630438454005079524519767826",
+          "order_divergence_days": 242,
+          "peak": "1303883.0439137047725",
+          "positive_buys": 945,
+          "positive_sells": 1288,
+          "return": "0.141670277880865023583555061",
+          "start": "1015746.7377080591925",
+          "turnover": "36.97446932864465258879370623"
+        },
+        "2025": {
+          "days": 243,
+          "decision_coverage": {
+            "NOT_ORDINARY_ROUTE": 222,
+            "PROTECTED_EXIT_OR_G": 16,
+            "RISK_ONLY": 5
+          },
+          "end": "999843.5645957420575",
+          "exposure_sum": "50.24027392858240845643330203",
+          "fees": "42753.095700",
+          "fill_divergence_days": 66,
+          "g_excess_days": 13,
+          "log_wealth": -0.14827283796295,
+          "mdd": "-0.1769985196450265100981105101",
+          "mean_exposure": "0.2067500984715325450882028890",
+          "order_divergence_days": 243,
+          "peak": "1160610.5475457420575",
+          "positive_buys": 275,
+          "positive_sells": 387,
+          "return": "-0.1378041569095341710918360362",
+          "start": "1159647.8602957420575",
+          "turnover": "11.11401878913597372246127085"
+        }
+      },
+      "boundary": null,
+      "days": 1948,
+      "decision_coverage": {
+        "NOT_ORDINARY_ROUTE": 1780,
+        "PROTECTED_EXIT_OR_G": 119,
+        "RISK_ONLY": 5,
+        "SAME_TARGET": 25,
+        "TARGET_CHANGED": 18
+      },
+      "exits": {
+        "ADD": 3,
+        "EXIT": 579,
+        "G_REQUIRED": 1568,
+        "RANK_DEMOTION_REDUCE": 3067,
+        "REPLACEMENT": 1208
+      },
+      "fees": "612241.484715",
+      "first_fill": {
+        "changed_fill_rows": [
+          [
+            "3293",
+            "SELL",
+            "ODD",
+            6,
+            "932.0"
+          ],
+          [
+            "4406",
+            "SELL",
+            "ODD",
+            670,
+            "9.95"
+          ],
+          [
+            "8044",
+            "SELL",
+            "ODD",
+            48,
+            "100.5"
+          ],
+          [
+            "2608",
+            "BUY",
+            "ODD",
+            283,
+            "61.8"
+          ],
+          [
+            "5455",
+            "BUY",
+            "ODD",
+            100,
+            "22.5"
+          ]
+        ],
+        "changed_order_rows": [
+          [
+            "6242",
+            "SELL",
+            "ROUND",
+            1000,
+            "54.60",
+            true
+          ],
+          [
+            "6242",
+            "SELL",
+            "ODD",
+            389,
+            "54.60",
+            true
+          ],
+          [
+            "5455",
+            "BUY",
+            "ROUND",
+            5000,
+            "24.40",
+            false
+          ],
+          [
+            "3293",
+            "SELL",
+            "ODD",
+            6,
+            "813",
+            false
+          ],
+          [
+            "4406",
+            "SELL",
+            "ODD",
+            670,
+            "9.09",
+            false
+          ],
+          [
+            "8044",
+            "SELL",
+            "ODD",
+            48,
+            "92.70",
+            false
+          ],
+          [
+            "2608",
+            "BUY",
+            "ODD",
+            283,
+            "66.70",
+            false
+          ],
+          [
+            "5455",
+            "BUY",
+            "ODD",
+            571,
+            "24.40",
+            false
+          ]
+        ],
+        "day": "2021-05-28",
+        "fill_diff": true,
+        "increase_candidates": 3,
+        "inherited_path_after_prior_fill_difference": false,
+        "missing_rank": 1,
+        "order_diff": true,
+        "same_opening_holdings": true,
+        "signal": "2021-05-27",
+        "state": "TARGET_CHANGED",
+        "transfers": [
+          {
+            "delta": 0.0025,
+            "mechanism": "winner",
+            "recipient": "3293",
+            "recipient_rank": 0.9778443113772456,
+            "recipient_weight": 0.1680097021745337,
+            "source": "5455",
+            "source_rank": 0.980239520958084,
+            "source_weight": 0.16855260888733709
+          }
+        ],
+        "weak_candidates": 0,
+        "winner_candidates": 1
+      },
+      "first_order": {
+        "changed_fill_rows": [
+          [
+            "3293",
+            "SELL",
+            "ODD",
+            6,
+            "932.0"
+          ],
+          [
+            "4406",
+            "SELL",
+            "ODD",
+            670,
+            "9.95"
+          ],
+          [
+            "8044",
+            "SELL",
+            "ODD",
+            48,
+            "100.5"
+          ],
+          [
+            "2608",
+            "BUY",
+            "ODD",
+            283,
+            "61.8"
+          ],
+          [
+            "5455",
+            "BUY",
+            "ODD",
+            100,
+            "22.5"
+          ]
+        ],
+        "changed_order_rows": [
+          [
+            "6242",
+            "SELL",
+            "ROUND",
+            1000,
+            "54.60",
+            true
+          ],
+          [
+            "6242",
+            "SELL",
+            "ODD",
+            389,
+            "54.60",
+            true
+          ],
+          [
+            "5455",
+            "BUY",
+            "ROUND",
+            5000,
+            "24.40",
+            false
+          ],
+          [
+            "3293",
+            "SELL",
+            "ODD",
+            6,
+            "813",
+            false
+          ],
+          [
+            "4406",
+            "SELL",
+            "ODD",
+            670,
+            "9.09",
+            false
+          ],
+          [
+            "8044",
+            "SELL",
+            "ODD",
+            48,
+            "92.70",
+            false
+          ],
+          [
+            "2608",
+            "BUY",
+            "ODD",
+            283,
+            "66.70",
+            false
+          ],
+          [
+            "5455",
+            "BUY",
+            "ODD",
+            571,
+            "24.40",
+            false
+          ]
+        ],
+        "day": "2021-05-28",
+        "fill_diff": true,
+        "increase_candidates": 3,
+        "inherited_path_after_prior_fill_difference": false,
+        "missing_rank": 1,
+        "order_diff": true,
+        "same_opening_holdings": true,
+        "signal": "2021-05-27",
+        "state": "TARGET_CHANGED",
+        "transfers": [
+          {
+            "delta": 0.0025,
+            "mechanism": "winner",
+            "recipient": "3293",
+            "recipient_rank": 0.9778443113772456,
+            "recipient_weight": 0.1680097021745337,
+            "source": "5455",
+            "source_rank": 0.980239520958084,
+            "source_weight": 0.16855260888733709
+          }
+        ],
+        "weak_candidates": 0,
+        "winner_candidates": 1
+      },
+      "first_target": {
+        "changed_fill_rows": [
+          [
+            "3293",
+            "SELL",
+            "ODD",
+            6,
+            "932.0"
+          ],
+          [
+            "4406",
+            "SELL",
+            "ODD",
+            670,
+            "9.95"
+          ],
+          [
+            "8044",
+            "SELL",
+            "ODD",
+            48,
+            "100.5"
+          ],
+          [
+            "2608",
+            "BUY",
+            "ODD",
+            283,
+            "61.8"
+          ],
+          [
+            "5455",
+            "BUY",
+            "ODD",
+            100,
+            "22.5"
+          ]
+        ],
+        "changed_order_rows": [
+          [
+            "6242",
+            "SELL",
+            "ROUND",
+            1000,
+            "54.60",
+            true
+          ],
+          [
+            "6242",
+            "SELL",
+            "ODD",
+            389,
+            "54.60",
+            true
+          ],
+          [
+            "5455",
+            "BUY",
+            "ROUND",
+            5000,
+            "24.40",
+            false
+          ],
+          [
+            "3293",
+            "SELL",
+            "ODD",
+            6,
+            "813",
+            false
+          ],
+          [
+            "4406",
+            "SELL",
+            "ODD",
+            670,
+            "9.09",
+            false
+          ],
+          [
+            "8044",
+            "SELL",
+            "ODD",
+            48,
+            "92.70",
+            false
+          ],
+          [
+            "2608",
+            "BUY",
+            "ODD",
+            283,
+            "66.70",
+            false
+          ],
+          [
+            "5455",
+            "BUY",
+            "ODD",
+            571,
+            "24.40",
+            false
+          ]
+        ],
+        "day": "2021-05-28",
+        "fill_diff": true,
+        "increase_candidates": 3,
+        "inherited_path_after_prior_fill_difference": false,
+        "missing_rank": 1,
+        "order_diff": true,
+        "same_opening_holdings": true,
+        "signal": "2021-05-27",
+        "state": "TARGET_CHANGED",
+        "transfers": [
+          {
+            "delta": 0.0025,
+            "mechanism": "winner",
+            "recipient": "3293",
+            "recipient_rank": 0.9778443113772456,
+            "recipient_weight": 0.1680097021745337,
+            "source": "5455",
+            "source_rank": 0.980239520958084,
+            "source_weight": 0.16855260888733709
+          }
+        ],
+        "weak_candidates": 0,
+        "winner_candidates": 1
+      },
+      "full_window": "EVALUATED",
+      "log_wealth": -0.00015644764155201525,
+      "mdd": "-0.2736453690644372759076097425",
+      "mean_exposure": "0.4039510262853415614196119194",
+      "nav": "999843.5645957420575",
+      "return_": "-0.0001564354042579425",
+      "through": "2025-12-31",
+      "turnover": "179.1543961121403984400077739",
+      "unknown_after_boundary_days": 0
+    },
+    "through": "2024-09-11"
+  },
+  "v5-rule/confirmed_preopen/recovery_anchor/11": {
+    "amendments_applied": {
+      "2024-10-01T22:00:18+08:00": "2024-10-04",
+      "2024-10-02T21:08:03+08:00": "2024-10-04",
+      "2024-10-15": "2024-10-16"
+    },
+    "appended_days": 317,
+    "bank": "402380.955110",
+    "checkpoint_sha256": "f8547ff1f52ea9f312552266bc1eec121200aa694280e536aecb5907caca931a",
+    "historical_reserve": "169954.265250",
+    "holdings": {
+      "1584": 924,
+      "2070": 499,
+      "3066": 1376,
+      "3455": 256,
+      "4563": 471,
+      "5205": 1000,
+      "5345": 1317,
+      "5443": 305,
+      "5481": 1807,
+      "6156": 1271,
+      "6194": 756,
+      "6246": 1834,
+      "6609": 633,
+      "6629": 271,
+      "8937": 775
+    },
+    "journal_rows": {
+      "daily": 1631,
+      "decisions": 1630,
+      "deliveries": 23,
+      "elections": 8,
+      "held_clock": 0,
+      "outage": 0,
+      "residuals": 721,
+      "rights": 82,
+      "settlements": 1009,
+      "tickets": 16941
+    },
+    "lots": 65,
+    "nav": "1175435.9687735722375",
+    "new_archive": {
+      "file": "recovery_anchor-11.json.gz",
+      "gzip_sha256": "eedf4f149124a96dd4ce8826f88d527423f6d98132d05d27b697d2bddd4b8b79",
+      "raw_sha256": "f5046b41461345d09cc0c99424804b7f25c0b80f3f17743459bf014ae4462a51"
+    },
+    "not_serialized": "historical intent-clip diagnostic rows; absent from predecessor variant artifacts",
+    "pending": {},
+    "predecessor_archive": {
+      "file": "recovery_anchor-11-v5-rule-confirmed_preopen.json.gz",
+      "gzip_sha256": "346e1b5034e2ce7530bf8884e18bd1e97f11866ba6c0836d45b2b0d69154c250",
+      "raw_sha256": "0324741dfbc2e3f6df8389225103494116e57ba2a72f3dd92fa71434b14f5a2a"
+    },
+    "protected_prefix": "PASS",
+    "rights_trace": [
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "432.0"
+        },
+        "before": null,
+        "close": {
+          "G_cap": 0.8,
+          "bank": "703985.481635",
+          "confirmed_preopen_buying_power": "591965.523635",
+          "nav": "1188055.9919628454075",
+          "reserved_buying_power": "81621.6795"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-12"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "432.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "432.0"
+        },
+        "close": {
+          "G_cap": 0.8,
+          "bank": "591965.523635",
+          "confirmed_preopen_buying_power": "819623.134835",
+          "nav": "1205396.2335116535375",
+          "reserved_buying_power": "535157.41815"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-13"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "384.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "432.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "819623.134835",
+          "confirmed_preopen_buying_power": "354248.258385",
+          "nav": "1226284.8586812901225",
+          "reserved_buying_power": "354203.839575"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-16"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "360.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "384.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "354248.258385",
+          "confirmed_preopen_buying_power": "33161.877560",
+          "nav": "1199844.9439515519125",
+          "reserved_buying_power": "4435.47"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-18"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "392.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "360.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "33161.877560",
+          "confirmed_preopen_buying_power": "259217.768810",
+          "nav": "1209909.4210396624825",
+          "reserved_buying_power": "256750.89390"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-19"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "376.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "392.0"
+        },
+        "close": {
+          "G_cap": 0.8,
+          "bank": "259217.768810",
+          "confirmed_preopen_buying_power": "39313.743885",
+          "nav": "1210955.7759342405275",
+          "reserved_buying_power": "0"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-20"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "384.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "376.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "39313.743885",
+          "confirmed_preopen_buying_power": "223582.836835",
+          "nav": "1222330.6072841819875",
+          "reserved_buying_power": "215020.547100"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-23"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "408.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "384.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "224249.836835",
+          "confirmed_preopen_buying_power": "225948.562235",
+          "nav": "1195436.1498045007375",
+          "reserved_buying_power": "225910.278225"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-24"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "488.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "408.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "226615.562235",
+          "confirmed_preopen_buying_power": "93611.722410",
+          "nav": "1193251.1689486825975",
+          "reserved_buying_power": "16517.6100"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-25"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2112.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "488.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "91867.722410",
+          "confirmed_preopen_buying_power": "97856.505560",
+          "nav": "1196489.9149653089275",
+          "reserved_buying_power": "20522.578500"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-26"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2128.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2112.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "97856.505560",
+          "confirmed_preopen_buying_power": "97856.505560",
+          "nav": "1211302.6019594907875",
+          "reserved_buying_power": "22811.562"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-27"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2128.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2128.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "98167.505560",
+          "confirmed_preopen_buying_power": "110227.056560",
+          "nav": "1200925.0077309151775",
+          "reserved_buying_power": "32141.60325"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-30"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2088.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2128.0"
+        },
+        "close": {
+          "G_cap": 0.8,
+          "bank": "110538.056560",
+          "confirmed_preopen_buying_power": "112299.008335",
+          "nav": "1210833.1610572889375",
+          "reserved_buying_power": "0"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-01"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2112.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2088.0"
+        },
+        "close": {
+          "G_cap": 0.8,
+          "bank": "112299.008335",
+          "confirmed_preopen_buying_power": "261972.361660",
+          "nav": "1186701.2656579758175",
+          "reserved_buying_power": "95737.61295"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-04"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2136.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2112.0"
+        },
+        "close": {
+          "G_cap": 0.8,
+          "bank": "261972.361660",
+          "confirmed_preopen_buying_power": "318330.316260",
+          "nav": "1203468.5208740463775",
+          "reserved_buying_power": "163378.229400"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-07"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2112.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2136.0"
+        },
+        "close": {
+          "G_cap": 0.8,
+          "bank": "318330.316260",
+          "confirmed_preopen_buying_power": "258359.971485",
+          "nav": "1201480.2794075612575",
+          "reserved_buying_power": "129495.15225"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-08"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2096.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2112.0"
+        },
+        "close": {
+          "G_cap": 0.8,
+          "bank": "258359.971485",
+          "confirmed_preopen_buying_power": "294019.880035",
+          "nav": "1212559.6377846218975",
+          "reserved_buying_power": "183060.727875"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-09"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2040.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2096.0"
+        },
+        "close": {
+          "G_cap": 0.5,
+          "bank": "294019.880035",
+          "confirmed_preopen_buying_power": "290377.738410",
+          "nav": "1194323.7020619548575",
+          "reserved_buying_power": "0"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-11"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2024.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2040.0"
+        },
+        "close": {
+          "G_cap": 0.5,
+          "bank": "290377.738410",
+          "confirmed_preopen_buying_power": "630094.752710",
+          "nav": "1190312.0081495910175",
+          "reserved_buying_power": "44956.80"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-14"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2008.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2024.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "630094.752710",
+          "confirmed_preopen_buying_power": "982213.408810",
+          "nav": "1194877.0144406615775",
+          "reserved_buying_power": "653284.1196"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-15"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "2024-10-17",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "1928.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "2024-10-17",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2008.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "982213.408810",
+          "confirmed_preopen_buying_power": "381633.515110",
+          "nav": "1214588.6282927222175",
+          "reserved_buying_power": "295196.38380"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-16"
+      },
+      {
+        "after": null,
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "2024-10-17",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "1928.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "381633.515110",
+          "confirmed_preopen_buying_power": "163591.128960",
+          "nav": "1209583.8087656615775",
+          "reserved_buying_power": "75443.23035"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-17"
+      }
+    ],
+    "summary": {
+      "annual": {
+        "2018": {
+          "days": 247,
+          "decision_coverage": {
+            "NOT_ORDINARY_ROUTE": 235,
+            "PROTECTED_EXIT_OR_G": 9,
+            "SAME_TARGET": 2
+          },
+          "end": "819725.116130",
+          "exposure_sum": "142.1237659101007838871128027",
+          "fees": "109707.523870",
+          "fill_divergence_days": 0,
+          "g_excess_days": 49,
+          "log_wealth": -0.19878621915574848,
+          "mdd": "-0.2544501953760488475869205525",
+          "mean_exposure": "0.5753998619842136999478251121",
+          "order_divergence_days": 0,
+          "peak": "1076880.067905",
+          "positive_buys": 847,
+          "positive_sells": 1118,
+          "return": "-0.18027488387",
+          "start": "1000000",
+          "turnover": "33.56594306443591790329501671"
+        },
+        "2019": {
+          "days": 242,
+          "decision_coverage": {
+            "NOT_ORDINARY_ROUTE": 237,
+            "PROTECTED_EXIT_OR_G": 5
+          },
+          "end": "784596.824285",
+          "exposure_sum": "61.10238417866549165198154043",
+          "fees": "35000.901845",
+          "fill_divergence_days": 0,
+          "g_excess_days": 17,
+          "log_wealth": -0.04379907361839362,
+          "mdd": "-0.1273035120468718670345542216",
+          "mean_exposure": "0.2524891908209317836858741340",
+          "order_divergence_days": 0,
+          "peak": "896298.810735",
+          "positive_buys": 370,
+          "positive_sells": 518,
+          "return": "-0.0428537459128298967861954756",
+          "start": "819725.116130",
+          "turnover": "11.80088642740631363593046059"
+        },
+        "2020": {
+          "days": 245,
+          "decision_coverage": {
+            "NOT_ORDINARY_ROUTE": 245
+          },
+          "end": "813646.824285",
+          "exposure_sum": "7.526147219552992136967509753",
+          "fees": "0",
+          "fill_divergence_days": 0,
+          "g_excess_days": 13,
+          "log_wealth": 0.036356408843017884,
+          "mdd": "-0.0095904349170746475407923710",
+          "mean_exposure": "0.03071896824307343729374493777",
+          "order_divergence_days": 0,
+          "peak": "815846.824285",
+          "positive_buys": 0,
+          "positive_sells": 0,
+          "return": "0.037025385651379803558007719",
+          "start": "784596.824285",
+          "turnover": "0"
+        },
+        "2021": {
+          "days": 244,
+          "decision_coverage": {
+            "NOT_ORDINARY_ROUTE": 181,
+            "PROTECTED_EXIT_OR_G": 37,
+            "SAME_TARGET": 9,
+            "TARGET_CHANGED": 17
+          },
+          "end": "959993.886190",
+          "exposure_sum": "122.8528821485996449576953187",
+          "fees": "78386.438095",
+          "fill_divergence_days": 151,
+          "g_excess_days": 1,
+          "log_wealth": 0.16540052083850643,
+          "mdd": "-0.1492193159860057193460526846",
+          "mean_exposure": "0.5034954186418018235971119619",
+          "order_divergence_days": 151,
+          "peak": "963329.375290",
+          "positive_buys": 652,
+          "positive_sells": 871,
+          "return": "0.179865584842175096255252018",
+          "start": "813646.824285",
+          "turnover": "25.48161925489151482099639366"
+        },
+        "2022": {
+          "days": 246,
+          "decision_coverage": {
+            "NOT_ORDINARY_ROUTE": 234,
+            "PROTECTED_EXIT_OR_G": 9,
+            "SAME_TARGET": 2,
+            "TARGET_CHANGED": 1
+          },
+          "end": "852874.43066956000",
+          "exposure_sum": "80.37043897146556104163897690",
+          "fees": "68158.425055",
+          "fill_divergence_days": 140,
+          "g_excess_days": 129,
+          "log_wealth": -0.11831458829680722,
+          "mdd": "-0.1361211675597513534027825588",
+          "mean_exposure": "0.3267091015100226058603210443",
+          "order_divergence_days": 143,
+          "peak": "960766.393240",
+          "positive_buys": 530,
+          "positive_sells": 799,
+          "return": "-0.1115834767923085912335293432",
+          "start": "959993.886190",
+          "turnover": "22.18073138349021074479460018"
+        },
+        "2023": {
+          "days": 239,
+          "decision_coverage": {
+            "NOT_ORDINARY_ROUTE": 228,
+            "PROTECTED_EXIT_OR_G": 3,
+            "SAME_TARGET": 7,
+            "TARGET_CHANGED": 1
+          },
+          "end": "1015746.7377080591925",
+          "exposure_sum": "162.2240962599555550201961811",
+          "fees": "129003.256025",
+          "fill_divergence_days": 238,
+          "g_excess_days": 32,
+          "log_wealth": 0.1747669955624196,
+          "mdd": "-0.1300995041178302148132825546",
+          "mean_exposure": "0.6787619090374709415070969921",
+          "order_divergence_days": 239,
+          "peak": "1140412.276667369800",
+          "positive_buys": 1041,
+          "positive_sells": 1444,
+          "return": "0.190968683292139736109704823",
+          "start": "852874.43066956000",
+          "turnover": "38.03672786413581502373632648"
+        },
+        "2024": {
+          "days": 242,
+          "decision_coverage": {
+            "NOT_ORDINARY_ROUTE": 198,
+            "PROTECTED_EXIT_OR_G": 40,
+            "SAME_TARGET": 4
+          },
+          "end": "1159647.8602957420575",
+          "exposure_sum": "160.4566105869229244933783814",
+          "fees": "149231.844125",
+          "fill_divergence_days": 237,
+          "g_excess_days": 48,
+          "log_wealth": 0.13249234614840327,
+          "mdd": "-0.1236563678165552319219769776",
+          "mean_exposure": "0.6630438454005079524519767826",
+          "order_divergence_days": 242,
+          "peak": "1303883.0439137047725",
+          "positive_buys": 945,
+          "positive_sells": 1288,
+          "return": "0.141670277880865023583555061",
+          "start": "1015746.7377080591925",
+          "turnover": "36.97446932864465258879370623"
+        },
+        "2025": {
+          "days": 243,
+          "decision_coverage": {
+            "NOT_ORDINARY_ROUTE": 222,
+            "PROTECTED_EXIT_OR_G": 16,
+            "RISK_ONLY": 5
+          },
+          "end": "999843.5645957420575",
+          "exposure_sum": "50.24027392858240845643330203",
+          "fees": "42753.095700",
+          "fill_divergence_days": 66,
+          "g_excess_days": 13,
+          "log_wealth": -0.14827283796295,
+          "mdd": "-0.1769985196450265100981105101",
+          "mean_exposure": "0.2067500984715325450882028890",
+          "order_divergence_days": 243,
+          "peak": "1160610.5475457420575",
+          "positive_buys": 275,
+          "positive_sells": 387,
+          "return": "-0.1378041569095341710918360362",
+          "start": "1159647.8602957420575",
+          "turnover": "11.11401878913597372246127085"
+        }
+      },
+      "boundary": null,
+      "days": 1948,
+      "decision_coverage": {
+        "NOT_ORDINARY_ROUTE": 1780,
+        "PROTECTED_EXIT_OR_G": 119,
+        "RISK_ONLY": 5,
+        "SAME_TARGET": 24,
+        "TARGET_CHANGED": 19
+      },
+      "exits": {
+        "ADD": 3,
+        "EXIT": 579,
+        "G_REQUIRED": 1568,
+        "RANK_DEMOTION_REDUCE": 3067,
+        "REPLACEMENT": 1208
+      },
+      "fees": "612241.484715",
+      "first_fill": {
+        "changed_fill_rows": [
+          [
+            "3293",
+            "SELL",
+            "ODD",
+            6,
+            "932.0"
+          ],
+          [
+            "4406",
+            "SELL",
+            "ODD",
+            670,
+            "9.95"
+          ],
+          [
+            "8044",
+            "SELL",
+            "ODD",
+            48,
+            "100.5"
+          ],
+          [
+            "2608",
+            "BUY",
+            "ODD",
+            283,
+            "61.8"
+          ],
+          [
+            "5455",
+            "BUY",
+            "ODD",
+            100,
+            "22.5"
+          ]
+        ],
+        "changed_order_rows": [
+          [
+            "6242",
+            "SELL",
+            "ROUND",
+            1000,
+            "54.60",
+            true
+          ],
+          [
+            "6242",
+            "SELL",
+            "ODD",
+            389,
+            "54.60",
+            true
+          ],
+          [
+            "5455",
+            "BUY",
+            "ROUND",
+            5000,
+            "24.40",
+            false
+          ],
+          [
+            "3293",
+            "SELL",
+            "ODD",
+            6,
+            "813",
+            false
+          ],
+          [
+            "4406",
+            "SELL",
+            "ODD",
+            670,
+            "9.09",
+            false
+          ],
+          [
+            "8044",
+            "SELL",
+            "ODD",
+            48,
+            "92.70",
+            false
+          ],
+          [
+            "2608",
+            "BUY",
+            "ODD",
+            283,
+            "66.70",
+            false
+          ],
+          [
+            "5455",
+            "BUY",
+            "ODD",
+            571,
+            "24.40",
+            false
+          ]
+        ],
+        "day": "2021-05-28",
+        "fill_diff": true,
+        "increase_candidates": 3,
+        "inherited_path_after_prior_fill_difference": false,
+        "missing_rank": 1,
+        "order_diff": true,
+        "same_opening_holdings": true,
+        "signal": "2021-05-27",
+        "state": "TARGET_CHANGED",
+        "transfers": [
+          {
+            "delta": 0.0025,
+            "mechanism": "winner",
+            "recipient": "3293",
+            "recipient_rank": 0.9778443113772456,
+            "recipient_weight": 0.1680097021745337,
+            "source": "5455",
+            "source_rank": 0.980239520958084,
+            "source_weight": 0.16855260888733709
+          }
+        ],
+        "weak_candidates": 0,
+        "winner_candidates": 1
+      },
+      "first_order": {
+        "changed_fill_rows": [
+          [
+            "3293",
+            "SELL",
+            "ODD",
+            6,
+            "932.0"
+          ],
+          [
+            "4406",
+            "SELL",
+            "ODD",
+            670,
+            "9.95"
+          ],
+          [
+            "8044",
+            "SELL",
+            "ODD",
+            48,
+            "100.5"
+          ],
+          [
+            "2608",
+            "BUY",
+            "ODD",
+            283,
+            "61.8"
+          ],
+          [
+            "5455",
+            "BUY",
+            "ODD",
+            100,
+            "22.5"
+          ]
+        ],
+        "changed_order_rows": [
+          [
+            "6242",
+            "SELL",
+            "ROUND",
+            1000,
+            "54.60",
+            true
+          ],
+          [
+            "6242",
+            "SELL",
+            "ODD",
+            389,
+            "54.60",
+            true
+          ],
+          [
+            "5455",
+            "BUY",
+            "ROUND",
+            5000,
+            "24.40",
+            false
+          ],
+          [
+            "3293",
+            "SELL",
+            "ODD",
+            6,
+            "813",
+            false
+          ],
+          [
+            "4406",
+            "SELL",
+            "ODD",
+            670,
+            "9.09",
+            false
+          ],
+          [
+            "8044",
+            "SELL",
+            "ODD",
+            48,
+            "92.70",
+            false
+          ],
+          [
+            "2608",
+            "BUY",
+            "ODD",
+            283,
+            "66.70",
+            false
+          ],
+          [
+            "5455",
+            "BUY",
+            "ODD",
+            571,
+            "24.40",
+            false
+          ]
+        ],
+        "day": "2021-05-28",
+        "fill_diff": true,
+        "increase_candidates": 3,
+        "inherited_path_after_prior_fill_difference": false,
+        "missing_rank": 1,
+        "order_diff": true,
+        "same_opening_holdings": true,
+        "signal": "2021-05-27",
+        "state": "TARGET_CHANGED",
+        "transfers": [
+          {
+            "delta": 0.0025,
+            "mechanism": "winner",
+            "recipient": "3293",
+            "recipient_rank": 0.9778443113772456,
+            "recipient_weight": 0.1680097021745337,
+            "source": "5455",
+            "source_rank": 0.980239520958084,
+            "source_weight": 0.16855260888733709
+          }
+        ],
+        "weak_candidates": 0,
+        "winner_candidates": 1
+      },
+      "first_target": {
+        "changed_fill_rows": [
+          [
+            "3293",
+            "SELL",
+            "ODD",
+            6,
+            "932.0"
+          ],
+          [
+            "4406",
+            "SELL",
+            "ODD",
+            670,
+            "9.95"
+          ],
+          [
+            "8044",
+            "SELL",
+            "ODD",
+            48,
+            "100.5"
+          ],
+          [
+            "2608",
+            "BUY",
+            "ODD",
+            283,
+            "61.8"
+          ],
+          [
+            "5455",
+            "BUY",
+            "ODD",
+            100,
+            "22.5"
+          ]
+        ],
+        "changed_order_rows": [
+          [
+            "6242",
+            "SELL",
+            "ROUND",
+            1000,
+            "54.60",
+            true
+          ],
+          [
+            "6242",
+            "SELL",
+            "ODD",
+            389,
+            "54.60",
+            true
+          ],
+          [
+            "5455",
+            "BUY",
+            "ROUND",
+            5000,
+            "24.40",
+            false
+          ],
+          [
+            "3293",
+            "SELL",
+            "ODD",
+            6,
+            "813",
+            false
+          ],
+          [
+            "4406",
+            "SELL",
+            "ODD",
+            670,
+            "9.09",
+            false
+          ],
+          [
+            "8044",
+            "SELL",
+            "ODD",
+            48,
+            "92.70",
+            false
+          ],
+          [
+            "2608",
+            "BUY",
+            "ODD",
+            283,
+            "66.70",
+            false
+          ],
+          [
+            "5455",
+            "BUY",
+            "ODD",
+            571,
+            "24.40",
+            false
+          ]
+        ],
+        "day": "2021-05-28",
+        "fill_diff": true,
+        "increase_candidates": 3,
+        "inherited_path_after_prior_fill_difference": false,
+        "missing_rank": 1,
+        "order_diff": true,
+        "same_opening_holdings": true,
+        "signal": "2021-05-27",
+        "state": "TARGET_CHANGED",
+        "transfers": [
+          {
+            "delta": 0.0025,
+            "mechanism": "winner",
+            "recipient": "3293",
+            "recipient_rank": 0.9778443113772456,
+            "recipient_weight": 0.1680097021745337,
+            "source": "5455",
+            "source_rank": 0.980239520958084,
+            "source_weight": 0.16855260888733709
+          }
+        ],
+        "weak_candidates": 0,
+        "winner_candidates": 1
+      },
+      "full_window": "EVALUATED",
+      "log_wealth": -0.00015644764155201525,
+      "mdd": "-0.2736453690644372759076097425",
+      "mean_exposure": "0.4039510262853415614196119194",
+      "nav": "999843.5645957420575",
+      "return_": "-0.0001564354042579425",
+      "through": "2025-12-31",
+      "turnover": "179.1543961121403984400077739",
+      "unknown_after_boundary_days": 0
+    },
+    "through": "2024-09-11"
+  },
+  "v5-rule/confirmed_preopen/retained/10": {
+    "amendments_applied": {
+      "2024-10-01T22:00:18+08:00": "2024-10-04",
+      "2024-10-02T21:08:03+08:00": "2024-10-04",
+      "2024-10-15": "2024-10-16"
+    },
+    "appended_days": 317,
+    "bank": "402380.955110",
+    "checkpoint_sha256": "f8547ff1f52ea9f312552266bc1eec121200aa694280e536aecb5907caca931a",
+    "historical_reserve": "169954.265250",
+    "holdings": {
+      "1584": 924,
+      "2070": 499,
+      "3066": 1376,
+      "3455": 256,
+      "4563": 471,
+      "5205": 1000,
+      "5345": 1317,
+      "5443": 305,
+      "5481": 1807,
+      "6156": 1271,
+      "6194": 756,
+      "6246": 1834,
+      "6609": 633,
+      "6629": 271,
+      "8937": 775
+    },
+    "journal_rows": {
+      "daily": 1631,
+      "decisions": 1630,
+      "deliveries": 23,
+      "elections": 8,
+      "held_clock": 0,
+      "outage": 0,
+      "residuals": 721,
+      "rights": 82,
+      "settlements": 1009,
+      "tickets": 16941
+    },
+    "lots": 65,
+    "nav": "1175435.9687735722375",
+    "new_archive": {
+      "file": "retained-10.json.gz",
+      "gzip_sha256": "aacfb875d19826ed336ad0de21db37077c9ab50a8745b8538da42d198f59885d",
+      "raw_sha256": "47099bc88c86259e1368d27cebb860ddfa6a8150a81811ae1f2e06fc68cbdfed"
+    },
+    "not_serialized": "historical intent-clip diagnostic rows; absent from predecessor variant artifacts",
+    "pending": {},
+    "predecessor_archive": {
+      "file": "retained-10-v5-rule-confirmed_preopen.json.gz",
+      "gzip_sha256": "0120ac46b2f73edb2c4bbb8eab68be20925f150ef6077226875308c07ac70a4c",
+      "raw_sha256": "5852767e37c8c095b7b2381f7ee6604fe2b099b85f2ce2542012ddd4340f70f7"
+    },
+    "protected_prefix": "PASS",
+    "rights_trace": [
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "432.0"
+        },
+        "before": null,
+        "close": {
+          "G_cap": 0.8,
+          "bank": "703985.481635",
+          "confirmed_preopen_buying_power": "591965.523635",
+          "nav": "1188055.9919628454075",
+          "reserved_buying_power": "81621.6795"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-12"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "432.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "432.0"
+        },
+        "close": {
+          "G_cap": 0.8,
+          "bank": "591965.523635",
+          "confirmed_preopen_buying_power": "819623.134835",
+          "nav": "1205396.2335116535375",
+          "reserved_buying_power": "535157.41815"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-13"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "384.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "432.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "819623.134835",
+          "confirmed_preopen_buying_power": "354248.258385",
+          "nav": "1226284.8586812901225",
+          "reserved_buying_power": "354203.839575"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-16"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "360.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "384.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "354248.258385",
+          "confirmed_preopen_buying_power": "33161.877560",
+          "nav": "1199844.9439515519125",
+          "reserved_buying_power": "4435.47"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-18"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "392.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "360.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "33161.877560",
+          "confirmed_preopen_buying_power": "259217.768810",
+          "nav": "1209909.4210396624825",
+          "reserved_buying_power": "256750.89390"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-19"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "376.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "392.0"
+        },
+        "close": {
+          "G_cap": 0.8,
+          "bank": "259217.768810",
+          "confirmed_preopen_buying_power": "39313.743885",
+          "nav": "1210955.7759342405275",
+          "reserved_buying_power": "0"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-20"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "384.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "376.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "39313.743885",
+          "confirmed_preopen_buying_power": "223582.836835",
+          "nav": "1222330.6072841819875",
+          "reserved_buying_power": "215020.547100"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-23"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "408.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "384.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "224249.836835",
+          "confirmed_preopen_buying_power": "225948.562235",
+          "nav": "1195436.1498045007375",
+          "reserved_buying_power": "225910.278225"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-24"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "488.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "408.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "226615.562235",
+          "confirmed_preopen_buying_power": "93611.722410",
+          "nav": "1193251.1689486825975",
+          "reserved_buying_power": "16517.6100"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-25"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2112.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "488.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "91867.722410",
+          "confirmed_preopen_buying_power": "97856.505560",
+          "nav": "1196489.9149653089275",
+          "reserved_buying_power": "20522.578500"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-26"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2128.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2112.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "97856.505560",
+          "confirmed_preopen_buying_power": "97856.505560",
+          "nav": "1211302.6019594907875",
+          "reserved_buying_power": "22811.562"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-27"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2128.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2128.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "98167.505560",
+          "confirmed_preopen_buying_power": "110227.056560",
+          "nav": "1200925.0077309151775",
+          "reserved_buying_power": "32141.60325"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-30"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2088.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2128.0"
+        },
+        "close": {
+          "G_cap": 0.8,
+          "bank": "110538.056560",
+          "confirmed_preopen_buying_power": "112299.008335",
+          "nav": "1210833.1610572889375",
+          "reserved_buying_power": "0"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-01"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2112.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2088.0"
+        },
+        "close": {
+          "G_cap": 0.8,
+          "bank": "112299.008335",
+          "confirmed_preopen_buying_power": "261972.361660",
+          "nav": "1186701.2656579758175",
+          "reserved_buying_power": "95737.61295"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-04"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2136.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2112.0"
+        },
+        "close": {
+          "G_cap": 0.8,
+          "bank": "261972.361660",
+          "confirmed_preopen_buying_power": "318330.316260",
+          "nav": "1203468.5208740463775",
+          "reserved_buying_power": "163378.229400"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-07"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2112.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2136.0"
+        },
+        "close": {
+          "G_cap": 0.8,
+          "bank": "318330.316260",
+          "confirmed_preopen_buying_power": "258359.971485",
+          "nav": "1201480.2794075612575",
+          "reserved_buying_power": "129495.15225"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-08"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2096.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2112.0"
+        },
+        "close": {
+          "G_cap": 0.8,
+          "bank": "258359.971485",
+          "confirmed_preopen_buying_power": "294019.880035",
+          "nav": "1212559.6377846218975",
+          "reserved_buying_power": "183060.727875"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-09"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2040.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2096.0"
+        },
+        "close": {
+          "G_cap": 0.5,
+          "bank": "294019.880035",
+          "confirmed_preopen_buying_power": "290377.738410",
+          "nav": "1194323.7020619548575",
+          "reserved_buying_power": "0"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-11"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2024.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2040.0"
+        },
+        "close": {
+          "G_cap": 0.5,
+          "bank": "290377.738410",
+          "confirmed_preopen_buying_power": "630094.752710",
+          "nav": "1190312.0081495910175",
+          "reserved_buying_power": "44956.80"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-14"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2008.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2024.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "630094.752710",
+          "confirmed_preopen_buying_power": "982213.408810",
+          "nav": "1194877.0144406615775",
+          "reserved_buying_power": "653284.1196"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-15"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "2024-10-17",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "1928.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "2024-10-17",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2008.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "982213.408810",
+          "confirmed_preopen_buying_power": "381633.515110",
+          "nav": "1214588.6282927222175",
+          "reserved_buying_power": "295196.38380"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-16"
+      },
+      {
+        "after": null,
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "2024-10-17",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "1928.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "381633.515110",
+          "confirmed_preopen_buying_power": "163591.128960",
+          "nav": "1209583.8087656615775",
+          "reserved_buying_power": "75443.23035"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-17"
+      }
+    ],
+    "summary": {
+      "annual": {
+        "2018": {
+          "days": 247,
+          "decision_coverage": {
+            "NOT_ORDINARY_ROUTE": 235,
+            "PROTECTED_EXIT_OR_G": 9,
+            "SAME_TARGET": 2
+          },
+          "end": "819725.116130",
+          "exposure_sum": "142.1237659101007838871128027",
+          "fees": "109707.523870",
+          "fill_divergence_days": 0,
+          "g_excess_days": 49,
+          "log_wealth": -0.19878621915574848,
+          "mdd": "-0.2544501953760488475869205525",
+          "mean_exposure": "0.5753998619842136999478251121",
+          "order_divergence_days": 0,
+          "peak": "1076880.067905",
+          "positive_buys": 847,
+          "positive_sells": 1118,
+          "return": "-0.18027488387",
+          "start": "1000000",
+          "turnover": "33.56594306443591790329501671"
+        },
+        "2019": {
+          "days": 242,
+          "decision_coverage": {
+            "NOT_ORDINARY_ROUTE": 237,
+            "PROTECTED_EXIT_OR_G": 5
+          },
+          "end": "784596.824285",
+          "exposure_sum": "61.10238417866549165198154043",
+          "fees": "35000.901845",
+          "fill_divergence_days": 0,
+          "g_excess_days": 17,
+          "log_wealth": -0.04379907361839362,
+          "mdd": "-0.1273035120468718670345542216",
+          "mean_exposure": "0.2524891908209317836858741340",
+          "order_divergence_days": 0,
+          "peak": "896298.810735",
+          "positive_buys": 370,
+          "positive_sells": 518,
+          "return": "-0.0428537459128298967861954756",
+          "start": "819725.116130",
+          "turnover": "11.80088642740631363593046059"
+        },
+        "2020": {
+          "days": 245,
+          "decision_coverage": {
+            "NOT_ORDINARY_ROUTE": 245
+          },
+          "end": "813646.824285",
+          "exposure_sum": "7.526147219552992136967509753",
+          "fees": "0",
+          "fill_divergence_days": 0,
+          "g_excess_days": 13,
+          "log_wealth": 0.036356408843017884,
+          "mdd": "-0.0095904349170746475407923710",
+          "mean_exposure": "0.03071896824307343729374493777",
+          "order_divergence_days": 0,
+          "peak": "815846.824285",
+          "positive_buys": 0,
+          "positive_sells": 0,
+          "return": "0.037025385651379803558007719",
+          "start": "784596.824285",
+          "turnover": "0"
+        },
+        "2021": {
+          "days": 244,
+          "decision_coverage": {
+            "NOT_ORDINARY_ROUTE": 181,
+            "PROTECTED_EXIT_OR_G": 37,
+            "SAME_TARGET": 10,
+            "TARGET_CHANGED": 16
+          },
+          "end": "959993.886190",
+          "exposure_sum": "122.8528821485996449576953187",
+          "fees": "78386.438095",
+          "fill_divergence_days": 151,
+          "g_excess_days": 1,
+          "log_wealth": 0.16540052083850643,
+          "mdd": "-0.1492193159860057193460526846",
+          "mean_exposure": "0.5034954186418018235971119619",
+          "order_divergence_days": 151,
+          "peak": "963329.375290",
+          "positive_buys": 652,
+          "positive_sells": 871,
+          "return": "0.179865584842175096255252018",
+          "start": "813646.824285",
+          "turnover": "25.48161925489151482099639366"
+        },
+        "2022": {
+          "days": 246,
+          "decision_coverage": {
+            "NOT_ORDINARY_ROUTE": 234,
+            "PROTECTED_EXIT_OR_G": 9,
+            "SAME_TARGET": 2,
+            "TARGET_CHANGED": 1
+          },
+          "end": "852874.43066956000",
+          "exposure_sum": "80.37043897146556104163897690",
+          "fees": "68158.425055",
+          "fill_divergence_days": 140,
+          "g_excess_days": 129,
+          "log_wealth": -0.11831458829680722,
+          "mdd": "-0.1361211675597513534027825588",
+          "mean_exposure": "0.3267091015100226058603210443",
+          "order_divergence_days": 143,
+          "peak": "960766.393240",
+          "positive_buys": 530,
+          "positive_sells": 799,
+          "return": "-0.1115834767923085912335293432",
+          "start": "959993.886190",
+          "turnover": "22.18073138349021074479460018"
+        },
+        "2023": {
+          "days": 239,
+          "decision_coverage": {
+            "NOT_ORDINARY_ROUTE": 228,
+            "PROTECTED_EXIT_OR_G": 3,
+            "SAME_TARGET": 7,
+            "TARGET_CHANGED": 1
+          },
+          "end": "1015746.7377080591925",
+          "exposure_sum": "162.2240962599555550201961811",
+          "fees": "129003.256025",
+          "fill_divergence_days": 238,
+          "g_excess_days": 32,
+          "log_wealth": 0.1747669955624196,
+          "mdd": "-0.1300995041178302148132825546",
+          "mean_exposure": "0.6787619090374709415070969921",
+          "order_divergence_days": 239,
+          "peak": "1140412.276667369800",
+          "positive_buys": 1041,
+          "positive_sells": 1444,
+          "return": "0.190968683292139736109704823",
+          "start": "852874.43066956000",
+          "turnover": "38.03672786413581502373632648"
+        },
+        "2024": {
+          "days": 242,
+          "decision_coverage": {
+            "NOT_ORDINARY_ROUTE": 198,
+            "PROTECTED_EXIT_OR_G": 40,
+            "SAME_TARGET": 4
+          },
+          "end": "1159647.8602957420575",
+          "exposure_sum": "160.4566105869229244933783814",
+          "fees": "149231.844125",
+          "fill_divergence_days": 237,
+          "g_excess_days": 48,
+          "log_wealth": 0.13249234614840327,
+          "mdd": "-0.1236563678165552319219769776",
+          "mean_exposure": "0.6630438454005079524519767826",
+          "order_divergence_days": 242,
+          "peak": "1303883.0439137047725",
+          "positive_buys": 945,
+          "positive_sells": 1288,
+          "return": "0.141670277880865023583555061",
+          "start": "1015746.7377080591925",
+          "turnover": "36.97446932864465258879370623"
+        },
+        "2025": {
+          "days": 243,
+          "decision_coverage": {
+            "NOT_ORDINARY_ROUTE": 222,
+            "PROTECTED_EXIT_OR_G": 16,
+            "RISK_ONLY": 5
+          },
+          "end": "999843.5645957420575",
+          "exposure_sum": "50.24027392858240845643330203",
+          "fees": "42753.095700",
+          "fill_divergence_days": 66,
+          "g_excess_days": 13,
+          "log_wealth": -0.14827283796295,
+          "mdd": "-0.1769985196450265100981105101",
+          "mean_exposure": "0.2067500984715325450882028890",
+          "order_divergence_days": 243,
+          "peak": "1160610.5475457420575",
+          "positive_buys": 275,
+          "positive_sells": 387,
+          "return": "-0.1378041569095341710918360362",
+          "start": "1159647.8602957420575",
+          "turnover": "11.11401878913597372246127085"
+        }
+      },
+      "boundary": null,
+      "days": 1948,
+      "decision_coverage": {
+        "NOT_ORDINARY_ROUTE": 1780,
+        "PROTECTED_EXIT_OR_G": 119,
+        "RISK_ONLY": 5,
+        "SAME_TARGET": 25,
+        "TARGET_CHANGED": 18
+      },
+      "exits": {
+        "ADD": 3,
+        "EXIT": 579,
+        "G_REQUIRED": 1568,
+        "RANK_DEMOTION_REDUCE": 3067,
+        "REPLACEMENT": 1208
+      },
+      "fees": "612241.484715",
+      "first_fill": {
+        "changed_fill_rows": [
+          [
+            "3293",
+            "SELL",
+            "ODD",
+            6,
+            "932.0"
+          ],
+          [
+            "4406",
+            "SELL",
+            "ODD",
+            670,
+            "9.95"
+          ],
+          [
+            "8044",
+            "SELL",
+            "ODD",
+            48,
+            "100.5"
+          ],
+          [
+            "2608",
+            "BUY",
+            "ODD",
+            283,
+            "61.8"
+          ],
+          [
+            "5455",
+            "BUY",
+            "ODD",
+            100,
+            "22.5"
+          ]
+        ],
+        "changed_order_rows": [
+          [
+            "6242",
+            "SELL",
+            "ROUND",
+            1000,
+            "54.60",
+            true
+          ],
+          [
+            "6242",
+            "SELL",
+            "ODD",
+            389,
+            "54.60",
+            true
+          ],
+          [
+            "5455",
+            "BUY",
+            "ROUND",
+            5000,
+            "24.40",
+            false
+          ],
+          [
+            "3293",
+            "SELL",
+            "ODD",
+            6,
+            "813",
+            false
+          ],
+          [
+            "4406",
+            "SELL",
+            "ODD",
+            670,
+            "9.09",
+            false
+          ],
+          [
+            "8044",
+            "SELL",
+            "ODD",
+            48,
+            "92.70",
+            false
+          ],
+          [
+            "2608",
+            "BUY",
+            "ODD",
+            283,
+            "66.70",
+            false
+          ],
+          [
+            "5455",
+            "BUY",
+            "ODD",
+            571,
+            "24.40",
+            false
+          ]
+        ],
+        "day": "2021-05-28",
+        "fill_diff": true,
+        "increase_candidates": 3,
+        "inherited_path_after_prior_fill_difference": false,
+        "missing_rank": 1,
+        "order_diff": true,
+        "same_opening_holdings": true,
+        "signal": "2021-05-27",
+        "state": "TARGET_CHANGED",
+        "transfers": [
+          {
+            "delta": 0.0025,
+            "mechanism": "winner",
+            "recipient": "3293",
+            "recipient_rank": 0.9778443113772456,
+            "recipient_weight": 0.1680097021745337,
+            "source": "5455",
+            "source_rank": 0.980239520958084,
+            "source_weight": 0.16855260888733709
+          }
+        ],
+        "weak_candidates": 0,
+        "winner_candidates": 1
+      },
+      "first_order": {
+        "changed_fill_rows": [
+          [
+            "3293",
+            "SELL",
+            "ODD",
+            6,
+            "932.0"
+          ],
+          [
+            "4406",
+            "SELL",
+            "ODD",
+            670,
+            "9.95"
+          ],
+          [
+            "8044",
+            "SELL",
+            "ODD",
+            48,
+            "100.5"
+          ],
+          [
+            "2608",
+            "BUY",
+            "ODD",
+            283,
+            "61.8"
+          ],
+          [
+            "5455",
+            "BUY",
+            "ODD",
+            100,
+            "22.5"
+          ]
+        ],
+        "changed_order_rows": [
+          [
+            "6242",
+            "SELL",
+            "ROUND",
+            1000,
+            "54.60",
+            true
+          ],
+          [
+            "6242",
+            "SELL",
+            "ODD",
+            389,
+            "54.60",
+            true
+          ],
+          [
+            "5455",
+            "BUY",
+            "ROUND",
+            5000,
+            "24.40",
+            false
+          ],
+          [
+            "3293",
+            "SELL",
+            "ODD",
+            6,
+            "813",
+            false
+          ],
+          [
+            "4406",
+            "SELL",
+            "ODD",
+            670,
+            "9.09",
+            false
+          ],
+          [
+            "8044",
+            "SELL",
+            "ODD",
+            48,
+            "92.70",
+            false
+          ],
+          [
+            "2608",
+            "BUY",
+            "ODD",
+            283,
+            "66.70",
+            false
+          ],
+          [
+            "5455",
+            "BUY",
+            "ODD",
+            571,
+            "24.40",
+            false
+          ]
+        ],
+        "day": "2021-05-28",
+        "fill_diff": true,
+        "increase_candidates": 3,
+        "inherited_path_after_prior_fill_difference": false,
+        "missing_rank": 1,
+        "order_diff": true,
+        "same_opening_holdings": true,
+        "signal": "2021-05-27",
+        "state": "TARGET_CHANGED",
+        "transfers": [
+          {
+            "delta": 0.0025,
+            "mechanism": "winner",
+            "recipient": "3293",
+            "recipient_rank": 0.9778443113772456,
+            "recipient_weight": 0.1680097021745337,
+            "source": "5455",
+            "source_rank": 0.980239520958084,
+            "source_weight": 0.16855260888733709
+          }
+        ],
+        "weak_candidates": 0,
+        "winner_candidates": 1
+      },
+      "first_target": {
+        "changed_fill_rows": [
+          [
+            "3293",
+            "SELL",
+            "ODD",
+            6,
+            "932.0"
+          ],
+          [
+            "4406",
+            "SELL",
+            "ODD",
+            670,
+            "9.95"
+          ],
+          [
+            "8044",
+            "SELL",
+            "ODD",
+            48,
+            "100.5"
+          ],
+          [
+            "2608",
+            "BUY",
+            "ODD",
+            283,
+            "61.8"
+          ],
+          [
+            "5455",
+            "BUY",
+            "ODD",
+            100,
+            "22.5"
+          ]
+        ],
+        "changed_order_rows": [
+          [
+            "6242",
+            "SELL",
+            "ROUND",
+            1000,
+            "54.60",
+            true
+          ],
+          [
+            "6242",
+            "SELL",
+            "ODD",
+            389,
+            "54.60",
+            true
+          ],
+          [
+            "5455",
+            "BUY",
+            "ROUND",
+            5000,
+            "24.40",
+            false
+          ],
+          [
+            "3293",
+            "SELL",
+            "ODD",
+            6,
+            "813",
+            false
+          ],
+          [
+            "4406",
+            "SELL",
+            "ODD",
+            670,
+            "9.09",
+            false
+          ],
+          [
+            "8044",
+            "SELL",
+            "ODD",
+            48,
+            "92.70",
+            false
+          ],
+          [
+            "2608",
+            "BUY",
+            "ODD",
+            283,
+            "66.70",
+            false
+          ],
+          [
+            "5455",
+            "BUY",
+            "ODD",
+            571,
+            "24.40",
+            false
+          ]
+        ],
+        "day": "2021-05-28",
+        "fill_diff": true,
+        "increase_candidates": 3,
+        "inherited_path_after_prior_fill_difference": false,
+        "missing_rank": 1,
+        "order_diff": true,
+        "same_opening_holdings": true,
+        "signal": "2021-05-27",
+        "state": "TARGET_CHANGED",
+        "transfers": [
+          {
+            "delta": 0.0025,
+            "mechanism": "winner",
+            "recipient": "3293",
+            "recipient_rank": 0.9778443113772456,
+            "recipient_weight": 0.1680097021745337,
+            "source": "5455",
+            "source_rank": 0.980239520958084,
+            "source_weight": 0.16855260888733709
+          }
+        ],
+        "weak_candidates": 0,
+        "winner_candidates": 1
+      },
+      "full_window": "EVALUATED",
+      "log_wealth": -0.00015644764155201525,
+      "mdd": "-0.2736453690644372759076097425",
+      "mean_exposure": "0.4039510262853415614196119194",
+      "nav": "999843.5645957420575",
+      "return_": "-0.0001564354042579425",
+      "through": "2025-12-31",
+      "turnover": "179.1543961121403984400077739",
+      "unknown_after_boundary_days": 0
+    },
+    "through": "2024-09-11"
+  },
+  "v5-rule/confirmed_preopen/retained/11": {
+    "amendments_applied": {
+      "2024-10-01T22:00:18+08:00": "2024-10-04",
+      "2024-10-02T21:08:03+08:00": "2024-10-04",
+      "2024-10-15": "2024-10-16"
+    },
+    "appended_days": 317,
+    "bank": "402380.955110",
+    "checkpoint_sha256": "f8547ff1f52ea9f312552266bc1eec121200aa694280e536aecb5907caca931a",
+    "historical_reserve": "169954.265250",
+    "holdings": {
+      "1584": 924,
+      "2070": 499,
+      "3066": 1376,
+      "3455": 256,
+      "4563": 471,
+      "5205": 1000,
+      "5345": 1317,
+      "5443": 305,
+      "5481": 1807,
+      "6156": 1271,
+      "6194": 756,
+      "6246": 1834,
+      "6609": 633,
+      "6629": 271,
+      "8937": 775
+    },
+    "journal_rows": {
+      "daily": 1631,
+      "decisions": 1630,
+      "deliveries": 23,
+      "elections": 8,
+      "held_clock": 0,
+      "outage": 0,
+      "residuals": 721,
+      "rights": 82,
+      "settlements": 1009,
+      "tickets": 16941
+    },
+    "lots": 65,
+    "nav": "1175435.9687735722375",
+    "new_archive": {
+      "file": "retained-11.json.gz",
+      "gzip_sha256": "eedf4f149124a96dd4ce8826f88d527423f6d98132d05d27b697d2bddd4b8b79",
+      "raw_sha256": "f5046b41461345d09cc0c99424804b7f25c0b80f3f17743459bf014ae4462a51"
+    },
+    "not_serialized": "historical intent-clip diagnostic rows; absent from predecessor variant artifacts",
+    "pending": {},
+    "predecessor_archive": {
+      "file": "retained-11-v5-rule-confirmed_preopen.json.gz",
+      "gzip_sha256": "3cbd91e686098ec8891964f621d3071a4b6eed3853d636a9dc69ff96e71994a6",
+      "raw_sha256": "ad3c600f6a1f1e95b4315585800933952f9bcdddcd1a3f07eb7c0fc41326efc4"
+    },
+    "protected_prefix": "PASS",
+    "rights_trace": [
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "432.0"
+        },
+        "before": null,
+        "close": {
+          "G_cap": 0.8,
+          "bank": "703985.481635",
+          "confirmed_preopen_buying_power": "591965.523635",
+          "nav": "1188055.9919628454075",
+          "reserved_buying_power": "81621.6795"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-12"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "432.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "432.0"
+        },
+        "close": {
+          "G_cap": 0.8,
+          "bank": "591965.523635",
+          "confirmed_preopen_buying_power": "819623.134835",
+          "nav": "1205396.2335116535375",
+          "reserved_buying_power": "535157.41815"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-13"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "384.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "432.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "819623.134835",
+          "confirmed_preopen_buying_power": "354248.258385",
+          "nav": "1226284.8586812901225",
+          "reserved_buying_power": "354203.839575"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-16"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "360.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "384.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "354248.258385",
+          "confirmed_preopen_buying_power": "33161.877560",
+          "nav": "1199844.9439515519125",
+          "reserved_buying_power": "4435.47"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-18"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "392.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "360.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "33161.877560",
+          "confirmed_preopen_buying_power": "259217.768810",
+          "nav": "1209909.4210396624825",
+          "reserved_buying_power": "256750.89390"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-19"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "376.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "392.0"
+        },
+        "close": {
+          "G_cap": 0.8,
+          "bank": "259217.768810",
+          "confirmed_preopen_buying_power": "39313.743885",
+          "nav": "1210955.7759342405275",
+          "reserved_buying_power": "0"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-20"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "384.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "376.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "39313.743885",
+          "confirmed_preopen_buying_power": "223582.836835",
+          "nav": "1222330.6072841819875",
+          "reserved_buying_power": "215020.547100"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-23"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "408.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "384.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "224249.836835",
+          "confirmed_preopen_buying_power": "225948.562235",
+          "nav": "1195436.1498045007375",
+          "reserved_buying_power": "225910.278225"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-24"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "488.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "408.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "226615.562235",
+          "confirmed_preopen_buying_power": "93611.722410",
+          "nav": "1193251.1689486825975",
+          "reserved_buying_power": "16517.6100"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-25"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2112.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "OPTION",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "488.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "91867.722410",
+          "confirmed_preopen_buying_power": "97856.505560",
+          "nav": "1196489.9149653089275",
+          "reserved_buying_power": "20522.578500"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-26"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2128.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2112.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "97856.505560",
+          "confirmed_preopen_buying_power": "97856.505560",
+          "nav": "1211302.6019594907875",
+          "reserved_buying_power": "22811.562"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-27"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2128.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2128.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "98167.505560",
+          "confirmed_preopen_buying_power": "110227.056560",
+          "nav": "1200925.0077309151775",
+          "reserved_buying_power": "32141.60325"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-09-30"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2088.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-02",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2128.0"
+        },
+        "close": {
+          "G_cap": 0.8,
+          "bank": "110538.056560",
+          "confirmed_preopen_buying_power": "112299.008335",
+          "nav": "1210833.1610572889375",
+          "reserved_buying_power": "0"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-01"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2112.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2088.0"
+        },
+        "close": {
+          "G_cap": 0.8,
+          "bank": "112299.008335",
+          "confirmed_preopen_buying_power": "261972.361660",
+          "nav": "1186701.2656579758175",
+          "reserved_buying_power": "95737.61295"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-04"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2136.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2112.0"
+        },
+        "close": {
+          "G_cap": 0.8,
+          "bank": "261972.361660",
+          "confirmed_preopen_buying_power": "318330.316260",
+          "nav": "1203468.5208740463775",
+          "reserved_buying_power": "163378.229400"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-07"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2112.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2136.0"
+        },
+        "close": {
+          "G_cap": 0.8,
+          "bank": "318330.316260",
+          "confirmed_preopen_buying_power": "258359.971485",
+          "nav": "1201480.2794075612575",
+          "reserved_buying_power": "129495.15225"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-08"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2096.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2112.0"
+        },
+        "close": {
+          "G_cap": 0.8,
+          "bank": "258359.971485",
+          "confirmed_preopen_buying_power": "294019.880035",
+          "nav": "1212559.6377846218975",
+          "reserved_buying_power": "183060.727875"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-09"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2040.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2096.0"
+        },
+        "close": {
+          "G_cap": 0.5,
+          "bank": "294019.880035",
+          "confirmed_preopen_buying_power": "290377.738410",
+          "nav": "1194323.7020619548575",
+          "reserved_buying_power": "0"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-11"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2024.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2040.0"
+        },
+        "close": {
+          "G_cap": 0.5,
+          "bank": "290377.738410",
+          "confirmed_preopen_buying_power": "630094.752710",
+          "nav": "1190312.0081495910175",
+          "reserved_buying_power": "44956.80"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-14"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2008.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "9999-12-31",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2024.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "630094.752710",
+          "confirmed_preopen_buying_power": "982213.408810",
+          "nav": "1194877.0144406615775",
+          "reserved_buying_power": "653284.1196"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-15"
+      },
+      {
+        "after": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "2024-10-17",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "1928.0"
+        },
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "2024-10-17",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "2008.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "982213.408810",
+          "confirmed_preopen_buying_power": "381633.515110",
+          "nav": "1214588.6282927222175",
+          "reserved_buying_power": "295196.38380"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-16"
+      },
+      {
+        "after": null,
+        "before": {
+          "ex": "2024-09-12",
+          "state": "PAID",
+          "term": {
+            "credit_close": "2024-10-17",
+            "end": "2024-10-04",
+            "ex": "2024-09-12",
+            "ratio": "0.06187674231",
+            "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+            "start": "2024-09-26",
+            "strike": "109"
+          },
+          "units": 16,
+          "value": "1928.0"
+        },
+        "close": {
+          "G_cap": 1.0,
+          "bank": "381633.515110",
+          "confirmed_preopen_buying_power": "163591.128960",
+          "nav": "1209583.8087656615775",
+          "reserved_buying_power": "75443.23035"
+        },
+        "custody_after": null,
+        "custody_before": null,
+        "day": "2024-10-17"
+      }
+    ],
+    "summary": {
+      "annual": {
+        "2018": {
+          "days": 247,
+          "decision_coverage": {
+            "NOT_ORDINARY_ROUTE": 235,
+            "PROTECTED_EXIT_OR_G": 9,
+            "SAME_TARGET": 2
+          },
+          "end": "819725.116130",
+          "exposure_sum": "142.1237659101007838871128027",
+          "fees": "109707.523870",
+          "fill_divergence_days": 0,
+          "g_excess_days": 49,
+          "log_wealth": -0.19878621915574848,
+          "mdd": "-0.2544501953760488475869205525",
+          "mean_exposure": "0.5753998619842136999478251121",
+          "order_divergence_days": 0,
+          "peak": "1076880.067905",
+          "positive_buys": 847,
+          "positive_sells": 1118,
+          "return": "-0.18027488387",
+          "start": "1000000",
+          "turnover": "33.56594306443591790329501671"
+        },
+        "2019": {
+          "days": 242,
+          "decision_coverage": {
+            "NOT_ORDINARY_ROUTE": 237,
+            "PROTECTED_EXIT_OR_G": 5
+          },
+          "end": "784596.824285",
+          "exposure_sum": "61.10238417866549165198154043",
+          "fees": "35000.901845",
+          "fill_divergence_days": 0,
+          "g_excess_days": 17,
+          "log_wealth": -0.04379907361839362,
+          "mdd": "-0.1273035120468718670345542216",
+          "mean_exposure": "0.2524891908209317836858741340",
+          "order_divergence_days": 0,
+          "peak": "896298.810735",
+          "positive_buys": 370,
+          "positive_sells": 518,
+          "return": "-0.0428537459128298967861954756",
+          "start": "819725.116130",
+          "turnover": "11.80088642740631363593046059"
+        },
+        "2020": {
+          "days": 245,
+          "decision_coverage": {
+            "NOT_ORDINARY_ROUTE": 245
+          },
+          "end": "813646.824285",
+          "exposure_sum": "7.526147219552992136967509753",
+          "fees": "0",
+          "fill_divergence_days": 0,
+          "g_excess_days": 13,
+          "log_wealth": 0.036356408843017884,
+          "mdd": "-0.0095904349170746475407923710",
+          "mean_exposure": "0.03071896824307343729374493777",
+          "order_divergence_days": 0,
+          "peak": "815846.824285",
+          "positive_buys": 0,
+          "positive_sells": 0,
+          "return": "0.037025385651379803558007719",
+          "start": "784596.824285",
+          "turnover": "0"
+        },
+        "2021": {
+          "days": 244,
+          "decision_coverage": {
+            "NOT_ORDINARY_ROUTE": 181,
+            "PROTECTED_EXIT_OR_G": 37,
+            "SAME_TARGET": 9,
+            "TARGET_CHANGED": 17
+          },
+          "end": "959993.886190",
+          "exposure_sum": "122.8528821485996449576953187",
+          "fees": "78386.438095",
+          "fill_divergence_days": 151,
+          "g_excess_days": 1,
+          "log_wealth": 0.16540052083850643,
+          "mdd": "-0.1492193159860057193460526846",
+          "mean_exposure": "0.5034954186418018235971119619",
+          "order_divergence_days": 151,
+          "peak": "963329.375290",
+          "positive_buys": 652,
+          "positive_sells": 871,
+          "return": "0.179865584842175096255252018",
+          "start": "813646.824285",
+          "turnover": "25.48161925489151482099639366"
+        },
+        "2022": {
+          "days": 246,
+          "decision_coverage": {
+            "NOT_ORDINARY_ROUTE": 234,
+            "PROTECTED_EXIT_OR_G": 9,
+            "SAME_TARGET": 2,
+            "TARGET_CHANGED": 1
+          },
+          "end": "852874.43066956000",
+          "exposure_sum": "80.37043897146556104163897690",
+          "fees": "68158.425055",
+          "fill_divergence_days": 140,
+          "g_excess_days": 129,
+          "log_wealth": -0.11831458829680722,
+          "mdd": "-0.1361211675597513534027825588",
+          "mean_exposure": "0.3267091015100226058603210443",
+          "order_divergence_days": 143,
+          "peak": "960766.393240",
+          "positive_buys": 530,
+          "positive_sells": 799,
+          "return": "-0.1115834767923085912335293432",
+          "start": "959993.886190",
+          "turnover": "22.18073138349021074479460018"
+        },
+        "2023": {
+          "days": 239,
+          "decision_coverage": {
+            "NOT_ORDINARY_ROUTE": 228,
+            "PROTECTED_EXIT_OR_G": 3,
+            "SAME_TARGET": 7,
+            "TARGET_CHANGED": 1
+          },
+          "end": "1015746.7377080591925",
+          "exposure_sum": "162.2240962599555550201961811",
+          "fees": "129003.256025",
+          "fill_divergence_days": 238,
+          "g_excess_days": 32,
+          "log_wealth": 0.1747669955624196,
+          "mdd": "-0.1300995041178302148132825546",
+          "mean_exposure": "0.6787619090374709415070969921",
+          "order_divergence_days": 239,
+          "peak": "1140412.276667369800",
+          "positive_buys": 1041,
+          "positive_sells": 1444,
+          "return": "0.190968683292139736109704823",
+          "start": "852874.43066956000",
+          "turnover": "38.03672786413581502373632648"
+        },
+        "2024": {
+          "days": 242,
+          "decision_coverage": {
+            "NOT_ORDINARY_ROUTE": 198,
+            "PROTECTED_EXIT_OR_G": 40,
+            "SAME_TARGET": 4
+          },
+          "end": "1159647.8602957420575",
+          "exposure_sum": "160.4566105869229244933783814",
+          "fees": "149231.844125",
+          "fill_divergence_days": 237,
+          "g_excess_days": 48,
+          "log_wealth": 0.13249234614840327,
+          "mdd": "-0.1236563678165552319219769776",
+          "mean_exposure": "0.6630438454005079524519767826",
+          "order_divergence_days": 242,
+          "peak": "1303883.0439137047725",
+          "positive_buys": 945,
+          "positive_sells": 1288,
+          "return": "0.141670277880865023583555061",
+          "start": "1015746.7377080591925",
+          "turnover": "36.97446932864465258879370623"
+        },
+        "2025": {
+          "days": 243,
+          "decision_coverage": {
+            "NOT_ORDINARY_ROUTE": 222,
+            "PROTECTED_EXIT_OR_G": 16,
+            "RISK_ONLY": 5
+          },
+          "end": "999843.5645957420575",
+          "exposure_sum": "50.24027392858240845643330203",
+          "fees": "42753.095700",
+          "fill_divergence_days": 66,
+          "g_excess_days": 13,
+          "log_wealth": -0.14827283796295,
+          "mdd": "-0.1769985196450265100981105101",
+          "mean_exposure": "0.2067500984715325450882028890",
+          "order_divergence_days": 243,
+          "peak": "1160610.5475457420575",
+          "positive_buys": 275,
+          "positive_sells": 387,
+          "return": "-0.1378041569095341710918360362",
+          "start": "1159647.8602957420575",
+          "turnover": "11.11401878913597372246127085"
+        }
+      },
+      "boundary": null,
+      "days": 1948,
+      "decision_coverage": {
+        "NOT_ORDINARY_ROUTE": 1780,
+        "PROTECTED_EXIT_OR_G": 119,
+        "RISK_ONLY": 5,
+        "SAME_TARGET": 24,
+        "TARGET_CHANGED": 19
+      },
+      "exits": {
+        "ADD": 3,
+        "EXIT": 579,
+        "G_REQUIRED": 1568,
+        "RANK_DEMOTION_REDUCE": 3067,
+        "REPLACEMENT": 1208
+      },
+      "fees": "612241.484715",
+      "first_fill": {
+        "changed_fill_rows": [
+          [
+            "3293",
+            "SELL",
+            "ODD",
+            6,
+            "932.0"
+          ],
+          [
+            "4406",
+            "SELL",
+            "ODD",
+            670,
+            "9.95"
+          ],
+          [
+            "8044",
+            "SELL",
+            "ODD",
+            48,
+            "100.5"
+          ],
+          [
+            "2608",
+            "BUY",
+            "ODD",
+            283,
+            "61.8"
+          ],
+          [
+            "5455",
+            "BUY",
+            "ODD",
+            100,
+            "22.5"
+          ]
+        ],
+        "changed_order_rows": [
+          [
+            "6242",
+            "SELL",
+            "ROUND",
+            1000,
+            "54.60",
+            true
+          ],
+          [
+            "6242",
+            "SELL",
+            "ODD",
+            389,
+            "54.60",
+            true
+          ],
+          [
+            "5455",
+            "BUY",
+            "ROUND",
+            5000,
+            "24.40",
+            false
+          ],
+          [
+            "3293",
+            "SELL",
+            "ODD",
+            6,
+            "813",
+            false
+          ],
+          [
+            "4406",
+            "SELL",
+            "ODD",
+            670,
+            "9.09",
+            false
+          ],
+          [
+            "8044",
+            "SELL",
+            "ODD",
+            48,
+            "92.70",
+            false
+          ],
+          [
+            "2608",
+            "BUY",
+            "ODD",
+            283,
+            "66.70",
+            false
+          ],
+          [
+            "5455",
+            "BUY",
+            "ODD",
+            571,
+            "24.40",
+            false
+          ]
+        ],
+        "day": "2021-05-28",
+        "fill_diff": true,
+        "increase_candidates": 3,
+        "inherited_path_after_prior_fill_difference": false,
+        "missing_rank": 1,
+        "order_diff": true,
+        "same_opening_holdings": true,
+        "signal": "2021-05-27",
+        "state": "TARGET_CHANGED",
+        "transfers": [
+          {
+            "delta": 0.0025,
+            "mechanism": "winner",
+            "recipient": "3293",
+            "recipient_rank": 0.9778443113772456,
+            "recipient_weight": 0.1680097021745337,
+            "source": "5455",
+            "source_rank": 0.980239520958084,
+            "source_weight": 0.16855260888733709
+          }
+        ],
+        "weak_candidates": 0,
+        "winner_candidates": 1
+      },
+      "first_order": {
+        "changed_fill_rows": [
+          [
+            "3293",
+            "SELL",
+            "ODD",
+            6,
+            "932.0"
+          ],
+          [
+            "4406",
+            "SELL",
+            "ODD",
+            670,
+            "9.95"
+          ],
+          [
+            "8044",
+            "SELL",
+            "ODD",
+            48,
+            "100.5"
+          ],
+          [
+            "2608",
+            "BUY",
+            "ODD",
+            283,
+            "61.8"
+          ],
+          [
+            "5455",
+            "BUY",
+            "ODD",
+            100,
+            "22.5"
+          ]
+        ],
+        "changed_order_rows": [
+          [
+            "6242",
+            "SELL",
+            "ROUND",
+            1000,
+            "54.60",
+            true
+          ],
+          [
+            "6242",
+            "SELL",
+            "ODD",
+            389,
+            "54.60",
+            true
+          ],
+          [
+            "5455",
+            "BUY",
+            "ROUND",
+            5000,
+            "24.40",
+            false
+          ],
+          [
+            "3293",
+            "SELL",
+            "ODD",
+            6,
+            "813",
+            false
+          ],
+          [
+            "4406",
+            "SELL",
+            "ODD",
+            670,
+            "9.09",
+            false
+          ],
+          [
+            "8044",
+            "SELL",
+            "ODD",
+            48,
+            "92.70",
+            false
+          ],
+          [
+            "2608",
+            "BUY",
+            "ODD",
+            283,
+            "66.70",
+            false
+          ],
+          [
+            "5455",
+            "BUY",
+            "ODD",
+            571,
+            "24.40",
+            false
+          ]
+        ],
+        "day": "2021-05-28",
+        "fill_diff": true,
+        "increase_candidates": 3,
+        "inherited_path_after_prior_fill_difference": false,
+        "missing_rank": 1,
+        "order_diff": true,
+        "same_opening_holdings": true,
+        "signal": "2021-05-27",
+        "state": "TARGET_CHANGED",
+        "transfers": [
+          {
+            "delta": 0.0025,
+            "mechanism": "winner",
+            "recipient": "3293",
+            "recipient_rank": 0.9778443113772456,
+            "recipient_weight": 0.1680097021745337,
+            "source": "5455",
+            "source_rank": 0.980239520958084,
+            "source_weight": 0.16855260888733709
+          }
+        ],
+        "weak_candidates": 0,
+        "winner_candidates": 1
+      },
+      "first_target": {
+        "changed_fill_rows": [
+          [
+            "3293",
+            "SELL",
+            "ODD",
+            6,
+            "932.0"
+          ],
+          [
+            "4406",
+            "SELL",
+            "ODD",
+            670,
+            "9.95"
+          ],
+          [
+            "8044",
+            "SELL",
+            "ODD",
+            48,
+            "100.5"
+          ],
+          [
+            "2608",
+            "BUY",
+            "ODD",
+            283,
+            "61.8"
+          ],
+          [
+            "5455",
+            "BUY",
+            "ODD",
+            100,
+            "22.5"
+          ]
+        ],
+        "changed_order_rows": [
+          [
+            "6242",
+            "SELL",
+            "ROUND",
+            1000,
+            "54.60",
+            true
+          ],
+          [
+            "6242",
+            "SELL",
+            "ODD",
+            389,
+            "54.60",
+            true
+          ],
+          [
+            "5455",
+            "BUY",
+            "ROUND",
+            5000,
+            "24.40",
+            false
+          ],
+          [
+            "3293",
+            "SELL",
+            "ODD",
+            6,
+            "813",
+            false
+          ],
+          [
+            "4406",
+            "SELL",
+            "ODD",
+            670,
+            "9.09",
+            false
+          ],
+          [
+            "8044",
+            "SELL",
+            "ODD",
+            48,
+            "92.70",
+            false
+          ],
+          [
+            "2608",
+            "BUY",
+            "ODD",
+            283,
+            "66.70",
+            false
+          ],
+          [
+            "5455",
+            "BUY",
+            "ODD",
+            571,
+            "24.40",
+            false
+          ]
+        ],
+        "day": "2021-05-28",
+        "fill_diff": true,
+        "increase_candidates": 3,
+        "inherited_path_after_prior_fill_difference": false,
+        "missing_rank": 1,
+        "order_diff": true,
+        "same_opening_holdings": true,
+        "signal": "2021-05-27",
+        "state": "TARGET_CHANGED",
+        "transfers": [
+          {
+            "delta": 0.0025,
+            "mechanism": "winner",
+            "recipient": "3293",
+            "recipient_rank": 0.9778443113772456,
+            "recipient_weight": 0.1680097021745337,
+            "source": "5455",
+            "source_rank": 0.980239520958084,
+            "source_weight": 0.16855260888733709
+          }
+        ],
+        "weak_candidates": 0,
+        "winner_candidates": 1
+      },
+      "full_window": "EVALUATED",
+      "log_wealth": -0.00015644764155201525,
+      "mdd": "-0.2736453690644372759076097425",
+      "mean_exposure": "0.4039510262853415614196119194",
+      "nav": "999843.5645957420575",
+      "return_": "-0.0001564354042579425",
+      "through": "2025-12-31",
+      "turnover": "179.1543961121403984400077739",
+      "unknown_after_boundary_days": 0
+    },
+    "through": "2024-09-11"
+  }
+}

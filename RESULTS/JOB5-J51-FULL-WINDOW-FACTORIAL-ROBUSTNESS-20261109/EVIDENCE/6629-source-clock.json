@@ -1,0 +1,129 @@
+{
+  "clocks": {
+    "clock_rule": "Use dated amendment starting next in-window preopen after its announcement date. Oct 15 filing has date-level precision. No same-preopen custody assumption; credit first recognized at supported close, subject to existing custody routing.",
+    "first_engine_preopen_after_close_custody": "2024-10-18",
+    "issuer_aggregate_collection": "2024-10-14T20:41:06+08:00",
+    "late_cure": {
+      "credit_date": "UNKNOWN",
+      "dates": [
+        "2024-10-07",
+        "2024-11-07"
+      ],
+      "end_time": "15:30",
+      "notice": "2024-10-04T17:06:03+08:00",
+      "scope": "Previously subscribed but unpaid shareholders/employees only. Modeled ELECTION posts debit atomically or no subscription; no modeled unpaid election can enter this lane."
+    },
+    "observed_tpex_filing": "202410141",
+    "tdcc_account_credit_time": "UNKNOWN",
+    "tdcc_standard_paid_credit": "2024-10-17"
+  },
+  "exchange_incidence": {
+    "cum_close": "144.50",
+    "raw_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+    "reference": "142.09",
+    "source": "TPEx otcex/otc-events-2024",
+    "strike": "109.00",
+    "subscribe_per_1000": "61.87674231"
+  },
+  "fraction_policy": "whole_shares_no_pooled_election",
+  "fractions": {
+    "cash_value": "0 under original modeled policy",
+    "evidence": "Issuer permits pooling into whole shares within five days of transfer closure. Unpooled fractions and forgone shares go to designated subscribers. The existing simulation does not pool or buy extra fractions.",
+    "record_date": "2024-09-20",
+    "right_exact": "16.76859716601",
+    "start_of_transfer_closure": "2024-09-16",
+    "unpooled_fraction": "0.76859716601",
+    "whole": 16
+  },
+  "initial": {
+    "end": "2024-10-02",
+    "ex": "2024-09-12",
+    "known_at": "2024-09-05T13:36:44+08:00",
+    "notice_sha256": "d75cb8568f1df5df3721c2bce004d45dd8e562cd2b2214c3d4c02ea17fed2b80",
+    "ratio": "0.06187674231",
+    "source_sha256": "cb5dceed186487ec86a442e5f74d74f32d6cf8b804bb3b999089f2f41937115e",
+    "start": "2024-09-26",
+    "strike": "109"
+  },
+  "issue": "6629",
+  "revisions": [
+    {
+      "changes": {
+        "end": "2024-10-03"
+      },
+      "known_at": "2024-10-01T22:00:18+08:00",
+      "scheduled_listing": "2024-10-16",
+      "sha256": "bd4d5b42faf4e3f86756972f23dd88e24eba4b14338c49c6af404312f6230583"
+    },
+    {
+      "changes": {
+        "end": "2024-10-04"
+      },
+      "known_at": "2024-10-02T21:08:03+08:00",
+      "scheduled_listing": "2024-10-17",
+      "sha256": "8a4bab9f28fa9c9f65d1bf858bbcf46772c9cd05e2e0f50ac8b6f78c9ae485c6"
+    },
+    {
+      "changes": {
+        "credit_close": "2024-10-17"
+      },
+      "known_at": "2024-10-15",
+      "sha256": "810ace3287382dae621ea4da37cdd1aafe3f8464bc1b8c00a42d16e07d57ee7c"
+    }
+  ],
+  "sources": [
+    {
+      "file": "6629-mops-20240827.html.gz",
+      "gzip_sha256": "0aba80ee5e7b8a56d20903c2c201ba5b4a5cdc8e844add9390cc4de23fc30a08",
+      "sha256": "2d0deadf6f7e67324525ec8a8884ce6d73cf8a0947cb728eeaae2c4ce0463e74",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?TYPEK=otc&co_id=6629&spoke_date=20240827&spoke_time=170627&seq_no=3&year=113&month=08&firstin=true&step=2"
+    },
+    {
+      "file": "6629-mops-20240905.html.gz",
+      "gzip_sha256": "6e967cb34ee87e0f953f122e263c75105dd9598398fb8c2a755344c33f44032d",
+      "sha256": "d75cb8568f1df5df3721c2bce004d45dd8e562cd2b2214c3d4c02ea17fed2b80",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?TYPEK=otc&co_id=6629&spoke_date=20240905&spoke_time=133644&seq_no=1&year=113&month=09&firstin=true&step=2"
+    },
+    {
+      "file": "6629-mops-20241001.html.gz",
+      "gzip_sha256": "acabf87e3d3dcc3bc242f92d592d21777dc7741f551d684e400c1501dfad4d9c",
+      "sha256": "bd4d5b42faf4e3f86756972f23dd88e24eba4b14338c49c6af404312f6230583",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?TYPEK=otc&co_id=6629&spoke_date=20241001&spoke_time=220018&seq_no=2&year=113&month=10&firstin=true&step=2"
+    },
+    {
+      "file": "6629-mops-20241002.html.gz",
+      "gzip_sha256": "52b42203860f1c50085f2c00ec82efdc16c84459c58eb4ddecbf7b808dd6335c",
+      "sha256": "8a4bab9f28fa9c9f65d1bf858bbcf46772c9cd05e2e0f50ac8b6f78c9ae485c6",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?TYPEK=otc&co_id=6629&spoke_date=20241002&spoke_time=210803&seq_no=1&year=113&month=10&firstin=true&step=2"
+    },
+    {
+      "file": "6629-mops-20241004.html.gz",
+      "gzip_sha256": "e05c848b2a0f40d69520c7db8e57074a2ba46c14fbf7f4e89864ba576138737d",
+      "sha256": "36b1532d96a3db43df9f7b27a9b77e9838bd04d386964e4e525a05ab5855999d",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?TYPEK=otc&co_id=6629&spoke_date=20241004&spoke_time=170603&seq_no=3&year=113&month=10&firstin=true&step=2"
+    },
+    {
+      "file": "6629-mops-20241014.html.gz",
+      "gzip_sha256": "5d4da75bcde47eff9a8ff66966a972b01ee8f00149b03152acc153b5293a1909",
+      "sha256": "bc7ee42c907becc244e1df49ee3ec0248f0c1295f2d2f7403fc7a05b9e08b189",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?TYPEK=otc&co_id=6629&spoke_date=20241014&spoke_time=204106&seq_no=1&year=113&month=10&firstin=true&step=2"
+    },
+    {
+      "file": "6629-tpex-listing.json.gz",
+      "gzip_sha256": "65de7f55343a006dbb1053edbb9b05613586a61bde05270c33ad71aa30ce1863",
+      "sha256": "810ace3287382dae621ea4da37cdd1aafe3f8464bc1b8c00a42d16e07d57ee7c",
+      "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/tdr?startDate=2024%2F10%2F01&endDate=2024%2F11%2F30&code=6629&mkt=o&sect=&response=json"
+    }
+  ],
+  "tdcc_witness": {
+    "post": "method=submit&sqlMethod=stockNo&stockNo=6629",
+    "source": "Official form independent code/date checks from native source witness",
+    "standard_paid_row": {
+      "code": "6629",
+      "date": "2024-10-17",
+      "event": "paid subscription"
+    },
+    "url": "https://www.tdcc.com.tw/portal/zh/smWeb/qryPS"
+  },
+  "timezone": "Asia/Taipei"
+}
