@@ -1,0 +1,263 @@
+{
+  "authority_input": "2ae846b8e289f3ef9b2b812ff5a693e89a46f998",
+  "evaluation": {
+    "dues": {},
+    "first": "2018-01-02",
+    "historical_or_formal_equivalence": false,
+    "holdings": {},
+    "ids": [
+      "J50-ISOLATED-V5-RULE-CLOSE40-OBS20-V1",
+      "J50-ISOLATED-HELD250-RULE-CLOSE40-OBS20-V1"
+    ],
+    "last": "2025-12-31",
+    "opening_cash": 1000000,
+    "warmup": "2017"
+  },
+  "execution": {
+    "friction_bps_each_side": 35,
+    "funding": [
+      "confirmed_preopen",
+      "settled_cash"
+    ],
+    "g_fixed": true,
+    "g_required_priority": true,
+    "held250": {
+      "reset": "positive actually executed eligible held-routine fill after successful whole step; no reset for deferred/unfilled, new/replacement, or G/Exit",
+      "scope": [
+        "tradable already-held ADD",
+        "tradable already-held RANK_DEMOTION_REDUCE"
+      ],
+      "semantic_limit": "preopen existing holdings and prior marks replace legacy post-Exit actual quantity/current-open weights; no formal equivalence. Aborted step advances neither epoch nor reset.",
+      "successful_epoch_wait": 5,
+      "threshold_bps": 250
+    },
+    "ordinary_shares": "integer board and odd",
+    "ticket_starting_target": 15
+  },
+  "exit": {
+    "applies_to_both": true,
+    "difference": "D46-MAX T40/20 contributes fixed threshold/horizon only. Replace intraday high-trigger and same-day modeled fill with decision close and later executable ticket. No native realized Exit or C Dynamic Trend20 carry; apply one common rule to both lanes.",
+    "identity": "J50-ISOLATED-CLOSE40-OBS20-V1",
+    "missing": "holiday or missing/stale/halted quote does not add an observation; no proxy forward fill. Pending Exit retained. Unknown split/rights basis suspends new discretionary price trigger; known necessary G can still latch; no duplicate funds or shares.",
+    "rule": "After actual fill, count valid observed eligible instrument closes, including fill-day close; on a known close at >=140% of comparable filled basis or on the twentieth valid observation, latch Exit. Necessary G exit has priority. Never use a native release date, accepted-trade metadata, future high or evaluation label. A sale first eligible after decision close still requires a verified route and fill.",
+    "scope": "independent fixture-level specification until source admission",
+    "settlement": "Only positive actual fills reduce shares and create net receivables at T+2; no exit credit on intent/unfilled; no liquidation at horizon"
+  },
+  "pins": {
+    "CENTRAL/CODEX_INPUT.md": {
+      "git_blob": "2ae846b8e289f3ef9b2b812ff5a693e89a46f998",
+      "sha256": "d51fc59806eb87b98f3c7e1e33a66358ca288f30b04beba31a4aac6305b83361"
+    },
+    "CENTRAL/ROADMAP.md": {
+      "git_blob": "87c8deee76f5f1308227948193254cf3322f8f8f",
+      "sha256": "c7785798a90015d9f661bab0d079bae0eb5c4667ac2ac2ee94bf562e91e835b5"
+    },
+    "CENTRAL/SPEC.md": {
+      "git_blob": "05455885f76645b24c6961724c9853c56ce673b7",
+      "sha256": "9d1552484604680a45548ba3717b3f2f8aad4c5e1a17a14ae42a56f031d9213a"
+    },
+    "CODE/job1/run_job80r_final_contract.py": {
+      "git_blob": "34311c42f334e201b7740efce652675b5ef05959",
+      "sha256": "943262b0ee83ae17906534c2015ab5ea4184d783189595d22f9dfc3bff4d37a5"
+    },
+    "CODE/job5/v5_preopen_execution.py": {
+      "git_blob": "a362c4725179fc295bfd6a82a30f0834536fe542",
+      "sha256": "06a388e22503f1d5d1f91ec435188c4dd3ed7e6bd0e76b5a4aaf056292bd7758"
+    },
+    "CODE/monster50/corporate_action_source.py": {
+      "git_blob": "3c774b8bec5e9355ccc4a3a5ba12014ecdaae5fb",
+      "sha256": "e287c2ab7add2a1545cde2410489e7e492f0e351b5b7fb27fbd734802806d871"
+    },
+    "CODE/monster50/d31_d36_research_protocol.py": {
+      "git_blob": "1c5dd05a15af93f5c14160cbcc05f18c94f75175",
+      "sha256": "f3594dd1aba20406c4f7c266d9f3f90ff2c9efb99073f91a49041c3cc634e892"
+    },
+    "CODE/monster50/research_challenger_generator.py": {
+      "git_blob": "311b0292bd23fcadba4fff4abfd7eb0f070a3b62",
+      "sha256": "cd80d148ee7253460e686e7391df5fbd5b3eea45110681faa5598900ba06025c"
+    },
+    "CODE/monster50/run_job76r_d20_refinement.py": {
+      "git_blob": "97124b214df79a8253b3d17fc9253bdd6a6888a0",
+      "sha256": "16944e806c664f1df2bae43363d1c9af9a3dc149ca5dd36250534f467deebd0b"
+    },
+    "CODE/rapid20/d46_proxy_replay.py": {
+      "git_blob": "a651550f5666df41470b7d0e9534bb17e85e2850",
+      "sha256": "92bc23a6c2a24ab04f46f987f199f41089aba0cfeff74338ad31b3f9d6d913f6"
+    },
+    "CODE/rapid20/job77r_select_entry.py": {
+      "git_blob": "6f6a00de7fed87a21a9950b11b83906b7778a773",
+      "sha256": "1958cce65fe310f00855ab4ddffd9e36805c5cfbfe11aa94496f34bcc9da4767"
+    },
+    "CODE/rapid20/pit_sources.py": {
+      "git_blob": "630ad94481845a48213e6ba554217e5bee7c49ef",
+      "sha256": "c5c721d8d5d761a5b61534a17dd2b16cc9d108ff9f2d550f6a5bb9b47710b5ed"
+    },
+    "CODE/rapid20/proxy_features.py": {
+      "git_blob": "e33b93424d92a09909d7f31dc255a2881ef0255a",
+      "sha256": "e1859b1d563afad6b4b8bf4721e84eb4a682f151440564a33f46eb11e43e2703"
+    },
+    "CODE/rapid20/run_job77r_select_entry.py": {
+      "git_blob": "2ddc1bfa608fa1e1959c92bfb374b00c3506299b",
+      "sha256": "c17c98484f7dd0016a8fe2669c5c8849b13aaf89176d2d400bfbee4ea94aec95"
+    },
+    "CODE/rapid20/run_job77r_year.py": {
+      "git_blob": "d7ab110b505a78bd3eb9f96012782fa16d75d8bc",
+      "sha256": "2e8431ac0830b6f57f7a156b8983e1655cb4b5dde628627f492a6b4a52c0c863"
+    },
+    "CODE/research/job45_held_routine_batch.py": {
+      "git_blob": "1d3cef9068b8aa7d894351261570fc21188657c4",
+      "sha256": "b6170dd9e48cfa5748403287e75c8a42fb7945efcd7992b1361b0427d6d3b01a"
+    },
+    "CODE/research/job4_rotation_exit_clock.py": {
+      "git_blob": "c2dbe1a264501ed1778dfb799e5acb54fdaf2baf",
+      "sha256": "e965a561640c8d34c42f92f1386b5035fdfbddf3b5823c89c5f14146892ee92e"
+    },
+    "DATA/PROJECT_DATA_TRUST_POLICY.md": {
+      "git_blob": "e4b2afc24834df3f3991b59d9337b794bf13a273",
+      "sha256": "17b56e0fcd903f5b27954b039171757381afbcc677aa7d5a9f524baf97720a12"
+    },
+    "DATA/SOURCE_MANIFEST.md": {
+      "git_blob": "a464c4da838d6da385f8bdeb2c4786dae6474067",
+      "sha256": "173d6156b0b9b11f47a1abf2f45fab4f2d81bbe807be3f9604eb4360aa1baa2d"
+    },
+    "DATA/derived/monster50_job1/industry_intervals_2017_2025.csv": {
+      "git_blob": "d6d5cc7e3b7dfdb789c6d97833e73fa7a979a4ab",
+      "sha256": "7c737e1d0fa1fb3fedbd56d026d2f80fd4728d2e80f60dac6e0fc307ab710f20"
+    },
+    "DATA/derived/monster50_job1/industry_intervals_2017_2025_audit.json": {
+      "git_blob": "4b0e02a0d1b37b4717d6c7f979a30272e8924244",
+      "sha256": "b25e337637ad74e21d9c0dfd038c6d7862b74af7519eb771b7c0f93c3fe9de41"
+    },
+    "DATA/derived/monster50_job1/job76r_d20_inspired_refinement_20260915/candidate_streams.csv.zip": {
+      "git_blob": "4a28c59fb2649826c87ee54836625bbcb244c66b",
+      "sha256": "fde597282146fd7afcb86821bd8d241c0e77393f433c8e83ab55d8cbf5183453"
+    },
+    "DATA/derived/monster50_job1/job76r_d20_inspired_refinement_20260915/configuration_grid_pre_outcome.csv": {
+      "git_blob": "835ebedab082c8a9490d0f49e3e008fd298109d4",
+      "sha256": "9e65cbd818140641c31b119d27979a006ce79e77b01ed8bf0bb939b70efd0c3a"
+    },
+    "DATA/derived/rapid20_job1/job77r_select_entry_20260915/d93_8_parent_candidates_uncapped.csv.gz": {
+      "git_blob": "bd7aa69abc9ddf13f07bef153f6d08928e434ecf",
+      "sha256": "a207bbf497a28b2c4806be32fa5bc3416b1d9ac437da5c1fe47a590d99edbf7c"
+    },
+    "DATA/derived/rapid20_job1/job77r_select_entry_20260915/selector_candidate_streams.csv.gz": {
+      "git_blob": "79c7c53fc9aa5afbcd56dc8da2b795af12f2566f",
+      "sha256": "6fc3354f93307aa8d04ece538f06460b7bde8b309531da97c477aba6f50c0e35"
+    },
+    "DATA/derived/rapid20_job1/job77r_select_entry_20260915/yearly/parent_2018.csv.gz": {
+      "git_blob": "2a32b5de9073b8e7faf635f45c96f76626a44ba6",
+      "sha256": "e203053fd358caeef7d78afe17c89a9195932a08cc69ad2a816ae8c587a72589"
+    },
+    "DATA/derived/rapid20_job1/job77r_select_entry_20260915/yearly/parent_2019.csv.gz": {
+      "git_blob": "b93091427d6e5555cffebf692ce3f4d2163f7fed",
+      "sha256": "2b1653af1febe0815e32465522d8fe882e062eada12162667b8442f98e8c56f7"
+    },
+    "DATA/derived/rapid20_job1/job77r_select_entry_20260915/yearly/parent_2020.csv.gz": {
+      "git_blob": "b9eb19f945e76d823180009dce25275627a6728a",
+      "sha256": "35029c48bb561eb77e014cdc98a9084518dacdc8bd12745e6a9e32185a1237ed"
+    },
+    "DATA/derived/rapid20_job1/job77r_select_entry_20260915/yearly/parent_2021.csv.gz": {
+      "git_blob": "79e668145b2d4f8ba5cc122f89952a7e0d8bfae5",
+      "sha256": "21fc8c6624b2d54f404a0cc8cc1e00c5f0879dbf1f2ba04bfcc028ee42067c97"
+    },
+    "DATA/derived/rapid20_job1/job77r_select_entry_20260915/yearly/parent_2022.csv.gz": {
+      "git_blob": "b453456ed80b74b9a9bdb5b454f2f98eeab104c4",
+      "sha256": "777b9b8712aa37efcfb631fab29d931b6bc629c45aa5e7c1cec87373eeab2e90"
+    },
+    "DATA/derived/rapid20_job1/job77r_select_entry_20260915/yearly/parent_2023.csv.gz": {
+      "git_blob": "7f76d10462d7c917ae6e453b4167fc42ae9f1908",
+      "sha256": "a91f0441c5162b71aa6ed72aed8294d9bf70b3560a4264b44fa58815ef3a53c6"
+    },
+    "DATA/derived/rapid20_job1/job77r_select_entry_20260915/yearly/parent_2024.csv.gz": {
+      "git_blob": "0d6bb9f2b1b2e6696b45f1bc6ec6d6f841e4d6c8",
+      "sha256": "755fb386235724337fa2c9136a7884bfc38e83281c73d1522a28b2d73c3f1d96"
+    },
+    "DATA/derived/rapid20_job1/job77r_select_entry_20260915/yearly/parent_2025.csv.gz": {
+      "git_blob": "6c2c3116c2b627318c2ede87716250a0396d8aaf",
+      "sha256": "f05a192618d5f81dfd617bba417aeff0a0698125717969abdcc0f095e3f5a4f8"
+    },
+    "DATA/derived/rapid20_job1/job77r_select_entry_20260915/yearly/sessions_2017.csv": {
+      "git_blob": "3afb7ac069398e1085db1f672581a691d1b0a1de",
+      "sha256": "6d93a320be01682638a93a6831719e6bf35cbee92cb0f531135d708e464864c3"
+    },
+    "MODEL/JOB1_OPERATIONAL_MODEL_SPEC.yaml": {
+      "git_blob": "f8bf8deab2bb5bec6d89dbefd25bc0cc929f8fb4",
+      "sha256": "245555bb1c4db881e6634b71a79506b10425a5bccb5dfb8a0b1e3fc01b41a1d9"
+    },
+    "MODEL/LATEST_MODEL.md": {
+      "git_blob": "7d8336b1d69e742f4a9c4e2d62dfb580eb4282d2",
+      "sha256": "0b985e47a0499b18e2a7522e8b5e6e5eb0c4dd5a962d6551faf90c66b18d38a8"
+    },
+    "MODEL/modules/Portfolio_Execution/V38/MODULE_VERSION.json": {
+      "git_blob": "6a5ede933bc1d3d2655b82783058bda094325ecb",
+      "sha256": "0eb70dd52f50f984a1b3043da3f72c4b4a6d7c0b5172fac36101ff9b7f71759d"
+    },
+    "MODEL/modules/Portfolio_Execution/V42/MODULE_VERSION.json": {
+      "git_blob": "c40950e6a436235a4d84e8bab4912950d0c8d3dd",
+      "sha256": "5b89a6ef4c01e8fb39e9ba23f7c35e70da62871e28838ccc5175aefb3081220f"
+    },
+    "RESULTS/JOB1_RAPID20_PIT_SOURCE_CERTIFICATION_BLOCKED_20260911.md": {
+      "git_blob": "2b0ce3e37da77f3e8547385e88f7830d9c138881",
+      "sha256": "c717ff555b8513002b31a76c116b20b8b4326936b997c0e3384c787ed05e58bd"
+    },
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-definition.json": {
+      "git_blob": "4afe81cda25d32c96d940bd99a99328f528be027",
+      "sha256": "1a6a458abee2592fd2790c26dadf64b71ca287ff7f47be28fee089f8ad42cee0"
+    },
+    "RESULTS/JOB5-CAUSAL-BASELINE-VALIDATION-20261108/EVIDENCE/source-validation.json": {
+      "git_blob": "6bf955001bb4b8c1be9d909533e910ac2b21e275",
+      "sha256": "11f7565a38bc88447dc620bd8e9aca550b6df040290c91b709162041c648271a"
+    },
+    "RESULTS/JOB5-CONTROL-EVIDENCE-RECOVERY-20261108/EVIDENCE/source-inventory.json": {
+      "git_blob": "976302de3f4de93642b51a933dbc43f671988431",
+      "sha256": "00bc1529193d904c8fc2bcd43d3aeca16fd9295cae911580c48d6dc6c7be0d8a"
+    },
+    "RESULTS/JOB5-J50-OVERALL-BASELINE-COMPLETION-20261109/EVIDENCE/coverage-matrix.json": {
+      "git_blob": "1c5edbeb11959e3fddd738ad07ceabb3542c9526",
+      "sha256": "47c083ec2b654e3aa850fe96f5afeddc5244fadd86e3546541ed6af6874b003b"
+    },
+    "RESULTS/JOB5-J50-OVERALL-BASELINE-COMPLETION-20261109/EVIDENCE/formal-control-coverage.json": {
+      "git_blob": "a7771eeb7e57dd2f277f88d7d8b17dde71a05ade",
+      "sha256": "445bf6f95d3cdfbe287bc8917466f0fa0790301705e602f8191f35579035b966"
+    },
+    "RESULTS/JOB5-J50-OVERALL-BASELINE-COMPLETION-20261109/REPORT.md": {
+      "git_blob": "ad70964e864577bd34eec90fb2789cd7ec02c96d",
+      "sha256": "b3998587d667d297863a163795a21ebfa1865c875004690fc44b6395f8b826c6"
+    }
+  },
+  "purpose": "prospective source and clock contract; no outcome-dependent selection",
+  "source_admission": {
+    "forbidden": [
+      "label",
+      "future_return",
+      "accepted_trade",
+      "later_execution",
+      "censor_flag",
+      "future_right",
+      "future_outcome"
+    ],
+    "missing_or_unevaluated": "UNKNOWN; blocks affected comparison; never zero; no arbitrary restart",
+    "possible_m50": [
+      "B_PARENT_REFERENCE",
+      "B_SOFT_W0.5_S3.50"
+    ],
+    "possible_r20": [
+      "D93_8_PARENT_UNCAPPED",
+      "REFINE_W_V2.100_R0.850_D36_ON",
+      "REFINE_W_V2.100_R0.750_D36_ON"
+    ],
+    "rank": "Retained pre-label lane selectors only. For a future admitted common panel: pool distinct lane/tier rows by decision date; close-computable raw RET20; average tie percentile and Select .75, unknowns not ranked; retain incumbent M/allocation and G where valid. Do not substitute archived accepted-trade ranks.",
+    "required": [
+      "dated complete parent and explicit evaluated or zero status",
+      "version and earliest effective/available timestamps",
+      "symbol and venue lifecycle",
+      "admitted corporate-action state",
+      "feature observation and prior-year threshold clocks",
+      "incumbent G and comparable tape/order evidence"
+    ],
+    "signal_cutoff": "decision session close; next verified eligible exchange preopen strictly after",
+    "warmup": "proved mathematical insufficiency, not positive evidence of historical source completeness",
+    "zero": "evidenced evaluated complete parent with no eligible outputs only"
+  },
+  "task_id": "JOB5-J50-ISOLATED-RESEARCH-CONTROLS-20261109"
+}

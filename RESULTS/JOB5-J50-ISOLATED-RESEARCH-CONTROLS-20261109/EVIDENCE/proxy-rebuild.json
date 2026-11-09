@@ -1,0 +1,82 @@
+{
+  "archive_sha256": {
+    "01_Raw_Market_2017_2021.zip": "1711dff8eed15fcc9493343d7cd0792ac856a3065d235746943bb57f020079ca",
+    "02_Raw_Market_2022_2025.zip": "b4aaa9258bc351569c023f6ee896802c6000718cec7b79ef618116474f58277a"
+  },
+  "event_rows": 9002,
+  "grade": "RAW_PROXY_RECONSTRUCTION_NOT_AS_OF_ADMISSION",
+  "m50": {
+    "feature_rows": 3199097,
+    "feature_sessions": 2134,
+    "first_feature_session": "2017-04-10",
+    "selectors": {
+      "B_PARENT_REFERENCE": {
+        "archived": 491169,
+        "archived_only": 0,
+        "both": 491169,
+        "raw_proxy_only": 0,
+        "raw_proxy_reconstructed": 491169,
+        "shared_ret20_rows": 491169
+      },
+      "B_SOFT_W0.5_S3.50": {
+        "archived": 144841,
+        "archived_only": 0,
+        "both": 144841,
+        "raw_proxy_only": 0,
+        "raw_proxy_reconstructed": 144841,
+        "shared_ret20_rows": 144841
+      }
+    }
+  },
+  "portfolio_replay": false,
+  "preregistration_sha256": "867cac04132b4881d8894b4e3c921b75bb4f03249c0dd728739ac72f808acb83",
+  "r20": {
+    "annual": {
+      "2018": {
+        "feature_rows": 428334,
+        "selected": 288
+      },
+      "2019": {
+        "feature_rows": 442000,
+        "selected": 54
+      },
+      "2020": {
+        "feature_rows": 464164,
+        "selected": 520
+      },
+      "2021": {
+        "feature_rows": 467472,
+        "selected": 333
+      },
+      "2022": {
+        "feature_rows": 477301,
+        "selected": 91
+      },
+      "2023": {
+        "feature_rows": 472627,
+        "selected": 64
+      },
+      "2024": {
+        "feature_rows": 494921,
+        "selected": 177
+      },
+      "2025": {
+        "feature_rows": 504599,
+        "selected": 123
+      }
+    },
+    "archived": 1650,
+    "archived_only": 0,
+    "both": 1650,
+    "raw_proxy_only": 0,
+    "raw_proxy_reconstructed": 1650,
+    "ret20_overlap_max_absolute_delta": 4.440892098500626e-16
+  },
+  "rank_diagnostic": {
+    "passes_select_075": 160846,
+    "rows": 638613,
+    "scope": "positive shared proxy keys; no as-of certification or generated orders",
+    "sessions": 1937
+  },
+  "uses_2026_outcomes": false
+}

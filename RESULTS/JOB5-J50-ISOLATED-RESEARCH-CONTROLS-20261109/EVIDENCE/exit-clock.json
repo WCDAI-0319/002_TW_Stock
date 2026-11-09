@@ -1,0 +1,150 @@
+{
+  "execution": {
+    "confirmed_before_fill": "10000",
+    "next_preopen_confirmed_after_fill": "109650",
+    "scenarios": [
+      {
+        "bank_close": "10000",
+        "day": "2018-01-08",
+        "due": "2018-01-10",
+        "fee": "0",
+        "filled_shares": 0,
+        "pending_sale": "0",
+        "preopen_settled": "10000",
+        "reason": "NO_OBSERVED_TRADE",
+        "shares": 2000
+      },
+      {
+        "bank_close": "10000",
+        "day": "2018-01-09",
+        "due": "2018-01-11",
+        "fee": "0",
+        "filled_shares": 0,
+        "pending_sale": "0",
+        "preopen_settled": "10000",
+        "reason": "STALE_PRIOR_MARK",
+        "shares": 2000
+      },
+      {
+        "bank_close": "10000",
+        "day": "2018-01-10",
+        "due": "2018-01-12",
+        "fee": "0",
+        "filled_shares": 0,
+        "pending_sale": "0",
+        "preopen_settled": "10000",
+        "reason": "CORPORATE_ACTION_EXECUTION_BOUNDARY",
+        "shares": 2000
+      },
+      {
+        "bank_close": "10000",
+        "day": "2018-01-11",
+        "due": "2018-01-15",
+        "fee": "350",
+        "filled_shares": 1000,
+        "pending_sale": "99650",
+        "preopen_settled": "10000",
+        "reason": "VOLUME_CAP",
+        "shares": 1000
+      },
+      {
+        "bank_close": "10000",
+        "day": "2018-01-12",
+        "due": "2018-01-16",
+        "fee": "0",
+        "filled_shares": 0,
+        "pending_sale": "99650",
+        "preopen_settled": "10000",
+        "reason": null,
+        "shares": 1000
+      },
+      {
+        "bank_close": "109650",
+        "day": "2018-01-15",
+        "due": "2018-01-17",
+        "fee": "0",
+        "filled_shares": 0,
+        "pending_sale": "0",
+        "preopen_settled": "10000",
+        "reason": null,
+        "shares": 1000
+      },
+      {
+        "bank_close": "109650",
+        "day": "2018-01-16",
+        "due": "2018-01-18",
+        "fee": "0",
+        "filled_shares": 0,
+        "pending_sale": "0",
+        "preopen_settled": "109650",
+        "reason": null,
+        "shares": 1000
+      }
+    ],
+    "ticket_funding_cases": {
+      "earlier_deficit_even_if_later_credit_covers_it": {
+        "available": "0",
+        "deferrals": [
+          "CONFIRMED_BUYING_POWER"
+        ],
+        "reserved": "0"
+      },
+      "earlier_obligation_paid_first": {
+        "available": "11000",
+        "deferrals": [],
+        "reserved": "10035"
+      },
+      "later_credit_excluded": {
+        "available": "10000",
+        "deferrals": [
+          "CONFIRMED_BUYING_POWER"
+        ],
+        "reserved": "0"
+      },
+      "no_confirmed_receivable": {
+        "available": "10000",
+        "deferrals": [
+          "CONFIRMED_BUYING_POWER"
+        ],
+        "reserved": "0"
+      },
+      "same_due_prior_confirmed": {
+        "available": "11000",
+        "deferrals": [],
+        "reserved": "10035"
+      },
+      "settled_cash_sensitivity": {
+        "available": "10000",
+        "deferrals": [
+          "CONFIRMED_BUYING_POWER"
+        ],
+        "reserved": "0"
+      }
+    }
+  },
+  "exit": {
+    "forbidden_perturbation": "PASS",
+    "horizon_exit_unliquidated": 100,
+    "observation_exit": "2018-01-30",
+    "required_G_preserved": true,
+    "same_session_or_holiday_eligible_shares": 0,
+    "threshold_exact_at": "140",
+    "unknown_basis_price_trigger": false,
+    "valid_observations_before_gap": 2
+  },
+  "grade": "INDEPENDENT_RULE_FIXTURES_NO_PERFORMANCE",
+  "held250": {
+    "249.99_bps_age4_released": false,
+    "250_bps_released": true,
+    "failure_mutates": false,
+    "full_dynamic_connector": "UNKNOWN",
+    "new_G_or_zero_fill_reset": false,
+    "next_epoch": 7,
+    "partial_fill_reset_epoch": 6,
+    "small_age5_released": true,
+    "stale_preview_rejected": true
+  },
+  "identity": "J50-ISOLATED-CLOSE40-OBS20-V1",
+  "preregistration_sha256": "867cac04132b4881d8894b4e3c921b75bb4f03249c0dd728739ac72f808acb83",
+  "uses_2026_outcomes": false
+}
