@@ -1,0 +1,96 @@
+{
+  "affected": [
+    "terminal return",
+    "drawdown and G defense after first unsupported day",
+    "exits, funding, rights and exposure after first unsupported day"
+  ],
+  "arm": "COST_LIQUIDITY",
+  "cases": {
+    "recovery_anchor": {
+      "boundary": {
+        "day": "2025-07-09",
+        "evidence": {
+          "6667": {
+            "cash_rate": "0.00000000",
+            "cum_close": "220.00",
+            "free_per_1000": "0.00000000",
+            "kind": "\u9664\u6b0a",
+            "reference": "215.79",
+            "sha256": "82ef3b5af932af1248b7c42f850c43d6e8dce88683fc664c48571072d5f24300",
+            "source": "otc-events-2025",
+            "strike": "153.00",
+            "subscription_per_1000": "50.34769359",
+            "venue": "TPEx"
+          }
+        },
+        "positions": {
+          "6667": 199
+        },
+        "reason": "HELD_RIGHTS_NOT_ADMITTED",
+        "signal": "2025-07-08"
+      },
+      "excluded_sessions": 121,
+      "last_supported_bank": "250978.736440",
+      "last_supported_nav": "941829.0521481770225",
+      "last_supported_session": "2025-07-08",
+      "last_supported_trade_payable": "116074.04220",
+      "last_supported_trade_receivable": "120479.291425",
+      "opening_position": 199,
+      "supported_sessions": 1827
+    },
+    "retained": {
+      "boundary": {
+        "day": "2025-07-09",
+        "evidence": {
+          "6667": {
+            "cash_rate": "0.00000000",
+            "cum_close": "220.00",
+            "free_per_1000": "0.00000000",
+            "kind": "\u9664\u6b0a",
+            "reference": "215.79",
+            "sha256": "82ef3b5af932af1248b7c42f850c43d6e8dce88683fc664c48571072d5f24300",
+            "source": "otc-events-2025",
+            "strike": "153.00",
+            "subscription_per_1000": "50.34769359",
+            "venue": "TPEx"
+          }
+        },
+        "positions": {
+          "6667": 199
+        },
+        "reason": "HELD_RIGHTS_NOT_ADMITTED",
+        "signal": "2025-07-08"
+      },
+      "excluded_sessions": 121,
+      "last_supported_bank": "250978.736440",
+      "last_supported_nav": "941829.0521481770225",
+      "last_supported_session": "2025-07-08",
+      "last_supported_trade_payable": "116074.04220",
+      "last_supported_trade_receivable": "120479.291425",
+      "opening_position": 199,
+      "supported_sessions": 1827
+    }
+  },
+  "full_window": "UNKNOWN",
+  "funding": "confirmed_preopen",
+  "mask": "4909",
+  "source_check": {
+    "admitted_same_issue_paid_rights_row": false,
+    "disposition": "No complete archived terms in authorized held-rights manifest. Keep stopped prefix; no external source acquisition, zero entitlement, simulated election or extrapolated NAV.",
+    "missing": [
+      "issuer terms available before ex-date",
+      "subscription and payment window",
+      "ordinary share credit and tradability clock"
+    ],
+    "owner": "issuer disclosure and TPEx or depository schedule admitted by existing evidence rules",
+    "supplied_fields": [
+      "ex-date",
+      "reference and cum-rights quote",
+      "subscription ratio",
+      "strike"
+    ],
+    "tpex_event_pin": "82ef3b5af932af1248b7c42f850c43d6e8dce88683fc664c48571072d5f24300",
+    "validated_rights_pin": "15cd9e751b6d4e832c090925c8542f6e043a0574222f6f568f18852ef7cee12d"
+  },
+  "task_id": "JOB5-J52-PAIRED-CONTRIBUTOR-ROBUSTNESS-20261109"
+}

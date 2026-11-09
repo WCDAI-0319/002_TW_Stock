@@ -1,0 +1,116 @@
+{
+  "recovery_anchor/00": {
+    "artifact": {
+      "file": "recovery_anchor-00.json.gz",
+      "gzip_sha256": "fbad18915828e48cbfc9093e7735232f6c33df964c35db5cb20eab57b6be86ee",
+      "raw_sha256": "e91ce7cae2a6f42c0509ed6ed189950c476879becbd302acc0667eb5a5ba9b47"
+    },
+    "before_first_auction_archive_days": 1380,
+    "boundary": null,
+    "days": 1948,
+    "first_days": {
+      "first_auction": "2023-09-01",
+      "first_fill": "2023-09-01",
+      "first_order": "2023-09-01"
+    },
+    "full_receipt": "matched-stress-metrics.json.gz#/receipts",
+    "last_supported": "2025-12-31",
+    "terminal_or_prefix_nav": "999046.4585057074300"
+  },
+  "recovery_anchor/COST_LIQUIDITY": {
+    "artifact": {
+      "file": "recovery_anchor-COST_LIQUIDITY.json.gz",
+      "gzip_sha256": "198ca17cec4bf7178b1a7b6b6ffbc172951784d38986c71f2980bc1ce1bb8d67",
+      "raw_sha256": "9991e709a7bc41221bf56d2b02ab037aca249949742d517b36b84ffe03dffc3d"
+    },
+    "before_first_auction_archive_days": 1372,
+    "boundary": {
+      "day": "2025-07-09",
+      "evidence": {
+        "6667": {
+          "cash_rate": "0.00000000",
+          "cum_close": "220.00",
+          "free_per_1000": "0.00000000",
+          "kind": "\u9664\u6b0a",
+          "reference": "215.79",
+          "sha256": "82ef3b5af932af1248b7c42f850c43d6e8dce88683fc664c48571072d5f24300",
+          "source": "otc-events-2025",
+          "strike": "153.00",
+          "subscription_per_1000": "50.34769359",
+          "venue": "TPEx"
+        }
+      },
+      "positions": {
+        "6667": 199
+      },
+      "reason": "HELD_RIGHTS_NOT_ADMITTED",
+      "signal": "2025-07-08"
+    },
+    "days": 1827,
+    "first_days": {
+      "first_auction": "2023-08-22",
+      "first_fill": "2023-08-22",
+      "first_order": "2023-08-22"
+    },
+    "full_receipt": "matched-stress-metrics.json.gz#/receipts",
+    "last_supported": "2025-07-08",
+    "terminal_or_prefix_nav": "941829.0521481770225"
+  },
+  "retained/00": {
+    "artifact": {
+      "file": "retained-00.json.gz",
+      "gzip_sha256": "fd7a6260123f6e0747ccbb7ecc4b1fe922186dae2dd25951962adbfa729bc527",
+      "raw_sha256": "17d85fd65694cda9d109869b86560c60b1cd344867b1701fc1731d63939328d9"
+    },
+    "before_first_auction_archive_days": 1380,
+    "boundary": null,
+    "days": 1948,
+    "first_days": {
+      "first_auction": "2023-09-01",
+      "first_fill": "2023-09-01",
+      "first_order": "2023-09-01"
+    },
+    "full_receipt": "matched-stress-metrics.json.gz#/receipts",
+    "last_supported": "2025-12-31",
+    "terminal_or_prefix_nav": "999046.4585057074300"
+  },
+  "retained/COST_LIQUIDITY": {
+    "artifact": {
+      "file": "retained-COST_LIQUIDITY.json.gz",
+      "gzip_sha256": "128e17baa8d26166e9b5493a1c4833a0067203270071079ffdcb62d4c6d7b104",
+      "raw_sha256": "e2b6b71f76575a9b8144261ae1dfb4aceff5fb27ceff8ac9e48f2dc69bf2694c"
+    },
+    "before_first_auction_archive_days": 1372,
+    "boundary": {
+      "day": "2025-07-09",
+      "evidence": {
+        "6667": {
+          "cash_rate": "0.00000000",
+          "cum_close": "220.00",
+          "free_per_1000": "0.00000000",
+          "kind": "\u9664\u6b0a",
+          "reference": "215.79",
+          "sha256": "82ef3b5af932af1248b7c42f850c43d6e8dce88683fc664c48571072d5f24300",
+          "source": "otc-events-2025",
+          "strike": "153.00",
+          "subscription_per_1000": "50.34769359",
+          "venue": "TPEx"
+        }
+      },
+      "positions": {
+        "6667": 199
+      },
+      "reason": "HELD_RIGHTS_NOT_ADMITTED",
+      "signal": "2025-07-08"
+    },
+    "days": 1827,
+    "first_days": {
+      "first_auction": "2023-08-22",
+      "first_fill": "2023-08-22",
+      "first_order": "2023-08-22"
+    },
+    "full_receipt": "matched-stress-metrics.json.gz#/receipts",
+    "last_supported": "2025-07-08",
+    "terminal_or_prefix_nav": "941829.0521481770225"
+  }
+}
