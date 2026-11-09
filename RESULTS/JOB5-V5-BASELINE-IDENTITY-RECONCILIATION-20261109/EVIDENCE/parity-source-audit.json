@@ -1,0 +1,471 @@
+{
+  "anchored_observations": {
+    "2018-01-02": {
+      "bounded_buy_gross": "0",
+      "bounded_cap": "1.0",
+      "bounded_causal_exit": [],
+      "bounded_filled": 0,
+      "bounded_nav": "1000000",
+      "bounded_required_residual": {},
+      "bounded_signal": null,
+      "bounded_submitted": 0,
+      "legacy_buy_actions": 3,
+      "legacy_buy_gross": "61480.8460887999813",
+      "legacy_cap": 0.8,
+      "legacy_nav": 1298993.2063996682
+    },
+    "2018-01-03": {
+      "bounded_buy_gross": "412906.95",
+      "bounded_cap": "1.0",
+      "bounded_causal_exit": [],
+      "bounded_filled": 11,
+      "bounded_nav": "998104.825675",
+      "bounded_required_residual": {},
+      "bounded_signal": "2018-01-02",
+      "bounded_submitted": 13,
+      "legacy_buy_actions": 15,
+      "legacy_buy_gross": "266446.859402053757",
+      "legacy_cap": 1.0,
+      "legacy_nav": 1309058.4370338372
+    },
+    "2018-01-08": {
+      "bounded_buy_gross": "80819.55",
+      "bounded_cap": "1.0",
+      "bounded_causal_exit": [
+        {
+          "filled": 646,
+          "symbol": "4721"
+        }
+      ],
+      "bounded_filled": 13,
+      "bounded_nav": "966625.411450",
+      "bounded_required_residual": {},
+      "bounded_signal": "2018-01-05",
+      "bounded_submitted": 15,
+      "legacy_buy_actions": 1,
+      "legacy_buy_gross": "5351.66592944997",
+      "legacy_cap": 1.0,
+      "legacy_nav": 1283029.4898638749
+    },
+    "2019-05-13": {
+      "bounded_buy_gross": "0",
+      "bounded_cap": "0.0",
+      "bounded_causal_exit": [],
+      "bounded_filled": 24,
+      "bounded_nav": "795635.998085",
+      "bounded_required_residual": {
+        "3219": 1000,
+        "3564": 452,
+        "3609": 2000,
+        "3710": 3255,
+        "6124": 1286
+      },
+      "bounded_signal": "2019-05-10",
+      "bounded_submitted": 26,
+      "legacy_buy_actions": 0,
+      "legacy_buy_gross": "0",
+      "legacy_cap": 0.0,
+      "legacy_nav": 1395759.7279396867
+    },
+    "2019-05-14": {
+      "bounded_buy_gross": "0",
+      "bounded_cap": "0.5",
+      "bounded_causal_exit": [],
+      "bounded_filled": 4,
+      "bounded_nav": "795458.198335",
+      "bounded_required_residual": {
+        "3219": 1000,
+        "3564": 122,
+        "3609": 2000,
+        "6124": 1000
+      },
+      "bounded_signal": "2019-05-13",
+      "bounded_submitted": 7,
+      "legacy_buy_actions": 7,
+      "legacy_buy_gross": "696660.70773131350",
+      "legacy_cap": 0.5,
+      "legacy_nav": 1398768.5467854524
+    }
+  },
+  "archived_quote_scope": {
+    "2023-05-25": {
+      "following_rows": 1767,
+      "missing_listed_both_neighbors": 966,
+      "missing_listed_positive": 984,
+      "old_NAV": 10730634.6326367,
+      "prior_rows": 1759,
+      "retained_rows": 792,
+      "stale_held_codes": [
+        "4763",
+        "9943"
+      ],
+      "stale_value": "1145204.55368518106040",
+      "static_NAV_change": "-9191.516059099483800"
+    },
+    "2025-02-06": {
+      "following_rows": 1850,
+      "missing_listed_both_neighbors": 1018,
+      "missing_listed_positive": 1038,
+      "old_NAV": 15038962.654828962,
+      "prior_rows": 1848,
+      "retained_rows": 820,
+      "stale_held_codes": [
+        "2027",
+        "2466",
+        "6558",
+        "6585",
+        "6742",
+        "6757",
+        "9919"
+      ],
+      "stale_value": "3528623.28509147710515",
+      "static_NAV_change": "87309.501730128441400"
+    }
+  },
+  "derivative_saved_stage_input_readback": {
+    "DATA/local/job5-entitlement-verified/delay_one_optional_session-confirmed_preopen.json": {
+      "expected_sha256": "f4a07e55eb45ceafc75cd513bd7a67674963ebe906ae36b5e445e605db6d882d",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-entitlement-verified/delay_one_optional_session-settled_cash.json": {
+      "expected_sha256": "38b952020f4d5111400d59dfa94bac03a1ca3c8672d0acfe8b27a4ed8ed63cf4",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-entitlement-verified/first_eligible-confirmed_preopen.json": {
+      "expected_sha256": "7f03a3e645d8548a4aeebcd9361f20216ac9a9debdea3ed0232953ebd7b313d7",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-entitlement-verified/first_eligible-settled_cash.json": {
+      "expected_sha256": "af63af0a354841dc995428b4b07f1e4b72d2db7cb7c77ae517558d6b9fc01a88",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-overall-stage8/delay_one_optional_session-confirmed_preopen.json": {
+      "expected_sha256": "837f8ea51ae9077a36abd54ed819e4ed89b3bdfd7e28842a9cabdd56723ff6f0",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-overall-stage8/delay_one_optional_session-settled_cash.json": {
+      "expected_sha256": "1a75b710da5ad77de6f70d3cc892a1aa2285d03618941a16f4d3468bf8d6489c",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-overall-stage8/first_eligible-confirmed_preopen.json": {
+      "expected_sha256": "efbaba52d2cc68922a3573751cfb4b3604621e80b4738d681500799a73aea510",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-overall-stage8/first_eligible-settled_cash.json": {
+      "expected_sha256": "8c573ef5374d9ea68909debe6083084917f6284d59832898d910144f7789dd5b",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-v5-35bps-t2-preopen-four-rights/confirmed_preopen.json": {
+      "expected_sha256": "f8d6dcc41bb2f6deb2b5472cebbfff257c3db5d4bb87128042fb12e97066a26d",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-v5-35bps-t2-preopen-four-rights/settled_cash.json": {
+      "expected_sha256": "0385d2430ff78d16adc076fc4c2b423bc7620b765f99bf80609dfc6713c175e1",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-v5-t2-2049-final/confirmed_preopen-extension.json": {
+      "expected_sha256": "5061c518fa513b1076348ac4fe9a22200bb131a2c4d2a14e444309fbf081587f",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-v5-t2-2049-final/settled_cash-extension.json": {
+      "expected_sha256": "3b1022974b58e8b7b48b5bcaae8a79ce99bb138b54be5a2f4374c57fefa96891",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-v5-t2-4976-rights-final/confirmed_preopen-extension.json": {
+      "expected_sha256": "80185cbef682bec5b387186abc08a7f8a543212bc88a86c8c54fe7e1c343dcfd",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-v5-t2-4976-rights-final/settled_cash-extension.json": {
+      "expected_sha256": "7f9d6922173d67d4ba819f3199d61345886a840782e60fedf4d508ea1ce3c8d3",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-v5-t2-common-ledger-final/confirmed_preopen-extension.json": {
+      "expected_sha256": "87165434d7998901b62735f0289a12da5d7febd893e80e738fe17d6d21b3a4d4",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-v5-t2-common-ledger-final/settled_cash-extension.json": {
+      "expected_sha256": "b45ff3dc01835a249e2146b04b4ab6d447eb3f2dfb1d8716db841c3fa630509a",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-v5-t2-mixed-rights-august/delay_one_optional_session-confirmed_preopen.json": {
+      "expected_sha256": "5609e886c0b917481768eb68035b0e53117f2255526bae9a804371b1541cfbe9",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-v5-t2-mixed-rights-august/delay_one_optional_session-settled_cash.json": {
+      "expected_sha256": "5191ce492ac0f36a4cbd59a56234a3cd6133bdda6cf91ba88d1d03b8d2c41add",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-v5-t2-mixed-rights-august/first_eligible-confirmed_preopen.json": {
+      "expected_sha256": "401207dbd5725916992c02be2763bd0225d506e9beddcd976591a97436131e44",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-v5-t2-mixed-rights-august/first_eligible-settled_cash.json": {
+      "expected_sha256": "53f8b4c1f692a085087fbb409d2a627c08d8da07bafbf0e871be4a503b6e645c",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-v5-t2-mixed-rights-september/delay_one_optional_session-confirmed_preopen.json": {
+      "expected_sha256": "d267341e3fc825f232b28f1d9c1f65c484f1e58355c108603d396a72bf509290",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-v5-t2-mixed-rights-september/delay_one_optional_session-settled_cash.json": {
+      "expected_sha256": "a3c696dd1cbf848b6e2d5c90801ed2a6bacb5f14dee9558d312f5689b682fabc",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-v5-t2-mixed-rights-september/first_eligible-confirmed_preopen.json": {
+      "expected_sha256": "77ed6008c47bf48da2c1ec957da970a4b822d76d56fbe9ffc10fc5f3984fecb0",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-v5-t2-mixed-rights-september/first_eligible-settled_cash.json": {
+      "expected_sha256": "c246b74056900a7fc35adefc53ebd1ecb0671a9dd3ba89044e54a7266b0d2e51",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-v5-t2-passive-delivery-cash/delay_one_optional_session-confirmed_preopen.json": {
+      "expected_sha256": "dc739f6659b851821ad8a55e5981f9ecf10214ea5b0d4a859fb8b31ef4c41304",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-v5-t2-passive-delivery-cash/delay_one_optional_session-settled_cash.json": {
+      "expected_sha256": "8b6f16c4758477abbbb3084511d238ce516973a69dafacd3a409460d5fe64325",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-v5-t2-passive-delivery-cash/first_eligible-confirmed_preopen.json": {
+      "expected_sha256": "80874c6a43d65c4e1ebb4d05c63a1eb262a380a9a704e87a7734876ac6c0ddaf",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-v5-t2-passive-delivery-cash/first_eligible-settled_cash.json": {
+      "expected_sha256": "f4aacf3600681ffa76faf5adee77b936bce0276189575ce59a2966fd63a0dc3c",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-v5-t2-passive-delivery/delay_one_optional_session-confirmed_preopen.json": {
+      "expected_sha256": "81359e3bd4227bace8762e3cbb573e34a271ddde137f955568ea3e925030bd7f",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-v5-t2-passive-delivery/delay_one_optional_session-settled_cash.json": {
+      "expected_sha256": "0f8db5115908d583bb05b7388aa43bfb714648d7baa1a892e7e5acc25ea85a0d",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-v5-t2-passive-delivery/first_eligible-confirmed_preopen.json": {
+      "expected_sha256": "36836a7b27a8f6aa4bfc57ce6e78d4912d103601b2f5224cad5fb0cf71b0fc47",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-v5-t2-passive-delivery/first_eligible-settled_cash.json": {
+      "expected_sha256": "1862118cf339a2dc27d7c25057d961c2649f22729433d315ea12528c79dcffc2",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-v5-t2-required-exit-suspension/delay_one_optional_session-confirmed_preopen.json": {
+      "expected_sha256": "d311a8f052c4d2c4f7afe5831eaf0d983d38e3753fd74b1cec287e381eae53be",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-v5-t2-required-exit-suspension/delay_one_optional_session-settled_cash.json": {
+      "expected_sha256": "f8933654c426cda19e66f418d8473e79eb07d8ac35f568a80697d448089d1a40",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-v5-t2-required-exit-suspension/first_eligible-confirmed_preopen.json": {
+      "expected_sha256": "4bdffe31ab3a68fbbf51ec9aa163d4c15a0b128fe55bba18a61913574b2a3aed",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-v5-t2-required-exit-suspension/first_eligible-settled_cash.json": {
+      "expected_sha256": "08955c8b3d64c942dd0dee088ab5e56a6dc52d2cb245d6789c92e24170faac8e",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-v5-t2-trading-resumption-cash-events/delay_one_optional_session-confirmed_preopen.json": {
+      "expected_sha256": "a295c3f24a6839072188e5fae3bf06585eaee479029f7e3f13313328edae9c64",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-v5-t2-trading-resumption-cash-events/delay_one_optional_session-settled_cash.json": {
+      "expected_sha256": "7d9f1c073129a1291a19805de8f07a8a6f56e1d35ef4bd8baa20980bc933316d",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-v5-t2-trading-resumption-cash-events/first_eligible-confirmed_preopen.json": {
+      "expected_sha256": "e1e5703e00c176876280207889ad0cab22b40c5af50ec04ae6e7bfc6ac9280d5",
+      "state": "EXACT"
+    },
+    "DATA/local/job5-v5-t2-trading-resumption-cash-events/first_eligible-settled_cash.json": {
+      "expected_sha256": "73345bf8d61f6a13217243af4f746891e6aa73583163734d16dc31de0606327f",
+      "state": "EXACT"
+    }
+  },
+  "earliest_witnesses": {
+    "selected_code_difference": {
+      "bounded_selected": [
+        "2429"
+      ],
+      "native_retained_flags": [],
+      "signal": "2018-01-12"
+    },
+    "tier_difference": {
+      "bounded_chosen": "RAPID20_CORE",
+      "bounded_prefix_sha256": "bf26fe47f821c87a66df688b7a45614cc12fcd5943f720ddcc84bb14ab93dc75",
+      "bounded_rows": [
+        {
+          "code": "9958",
+          "date": "2018-01-09",
+          "rank": "0.75",
+          "tier": "RAPID_RADAR"
+        },
+        {
+          "code": "9958",
+          "date": "2018-01-09",
+          "rank": "0.75",
+          "tier": "RAPID_CORE"
+        }
+      ],
+      "code": "9958",
+      "native_book_sha256": "f1ca2ff372b1966d48604b913ef7474c50957bd9df890c4acce7349c625e8d5d",
+      "native_flag": "True",
+      "native_tier": "RAPID20_RADAR",
+      "signal": "2018-01-09"
+    }
+  },
+  "evidence_refs": {
+    "JOB5-J50-CAUSAL-INDUSTRY-PAIRED-CONTROLS-20261109": {
+      "commit": "730246e0dcfb76bfbb57e4fa8512577aa1cd0c44",
+      "files": {
+        "EVIDENCE/annual-source-coverage.csv": "5702422a449fdcde145bdb6603f0993155ff8602",
+        "REPORT.md": "c9de86669f4f5ac0e65dd706f867347a184aa66d"
+      }
+    },
+    "JOB5-J50-FULL-WINDOW-BASELINE-ATTRIBUTION-20261109": {
+      "commit": "d70046b221f35d07e1a15a33c44014d5b1e946a3",
+      "files": {
+        "EVIDENCE/attribution-summary.json": "31fa1c9b627e78d69b2b1b43ae887a1052ac3154",
+        "REPORT.md": "a369d9398fda78376acc4ecb27a22953f302fb97"
+      }
+    },
+    "JOB5-J50-OVERALL-BASELINE-COMPLETION-20261109": {
+      "commit": "8a082dbd9fbe7a2cc34f63b82c94c8b18ad7021b",
+      "files": {
+        "EVIDENCE/continuation-receipt.json": "4bb1ecb3e333e8be48c4e0698796fc51adcc4aec",
+        "EVIDENCE/coverage-matrix.json": "1c5edbeb11959e3fddd738ad07ceabb3542c9526",
+        "EVIDENCE/formal-control-coverage.json": "a7771eeb7e57dd2f277f88d7d8b17dde71a05ade",
+        "REPORT.md": "ad70964e864577bd34eec90fb2789cd7ec02c96d"
+      }
+    },
+    "JOB5-J50-REFERENCE-OUTAGE-BASELINE-CONTINUITY-20261109": {
+      "commit": "030f27c29e7fa6c2ae892224e0014a36233b8fc4",
+      "files": {
+        "EVIDENCE/outage-study.json": "46ac21bc9d32d846f43ccb21e46f2fae7113776a",
+        "REPORT.md": "9f4d9b2d8ed5e2f680d1aa3a8212776832b920d0"
+      }
+    },
+    "JOB5-J51-FULL-WINDOW-FACTORIAL-ROBUSTNESS-20261109": {
+      "commit": "ee1f40578a73cc5a57c6d4d7b5c3f47e26ff2b25",
+      "files": {
+        "EVIDENCE/matched-contrasts.json": "7c1175542d6018e913c8a736c1454530a2edd6a2",
+        "REPORT.md": "6a7fbd95b73e109aafe9b1307f7ae677e0b5fad2"
+      }
+    },
+    "JOB5-J52-INDEPENDENT-OPPORTUNITY-POOL-20261109": {
+      "commit": "6edb473cf3308d903aa3e33129d010b6e913df92",
+      "files": {
+        "EVIDENCE/paired-summary.json": "6256c8986fdeba21ccdab12330e98baab17fe80e",
+        "REPORT.md": "96b6059d853b914395f51bd5cdb007d3105743e7"
+      }
+    },
+    "JOB5-V5-35BPS-DYNAMIC-REPLAY-20261109": {
+      "commit": "f9dc90460aab1edc6d1088d1bc1a516325edbc5a",
+      "files": {
+        "EVIDENCE/dynamic-replay-summary.json": "a721e8c3fe7d003071a97f9e5c081ad4bdb23162",
+        "REPORT.md": "8bff0feb3a8b874aa941e135c16f6481bbf15896"
+      }
+    },
+    "JOB5-V5-T2-REQUIRED-EXIT-COMMON-LEDGER-20261109": {
+      "commit": "5291eb3a6962874079dcd942950f1ad992b26553",
+      "files": {
+        "EVIDENCE/required-exit-summary.json": "b8a7fc0a4ac3bb04ac3738fb78f49b362fb4a583",
+        "REPORT.md": "21a551d807fbb5ebfdcebc0562023cfef64f189e"
+      }
+    }
+  },
+  "formal": "UNKNOWN",
+  "layers": [
+    {
+      "covered_native_fresh_cash_sessions": 0,
+      "first_affected": "2018-01-02",
+      "first_required_decision_close": "2017-12-29",
+      "layer": "full-chain parity",
+      "missing": "Complete native point-in-time emitted, rejected, suppressed or explicit zero MAIN and Select075 input with publication/revision times, then ordered preopen intent and native exit source. A retained zero is not a verified original zero.",
+      "requested_sessions": 1948,
+      "status": "UNKNOWN"
+    },
+    {
+      "layer": "legacy reference parity",
+      "ordered_fills": 172,
+      "scope": "10 bps native engine and retained archive; not bounded strategy parity.",
+      "sessions": 57,
+      "status": "ARCHIVED_PARITY_AT_UNCHANGED_ANCHOR",
+      "through": "2017-03-31"
+    },
+    {
+      "layer": "selection/score",
+      "scope": "Retained native MAIN flags vs bounded common RET20 and Select075. Neither comparison supplies rejected native intent; keep inherited I/M/G score and integrated allocation separate.",
+      "status": "OBSERVED_OVERLAP_DIFFERENT_RESEARCH_STAGE"
+    },
+    {
+      "first_bounded_causal_exit": "2018-01-08/4721",
+      "layer": "exit/epoch",
+      "scope": "Legacy native close release dates and historical Activation rules versus Close40/Obs20 on actual filled lots, with held250 successful-step/reset witness.",
+      "status": "DOCUMENTED_RESEARCH_SUBSTITUTION"
+    },
+    {
+      "first_same_cap_positive_carry": "2019-05-14",
+      "layer": "G and carry",
+      "scope": "Same cap 0.50; legacy gross buy executed while bounded still had required residual. Different state and clocks, so unlock return UNKNOWN.",
+      "status": "OBSERVED_SAME_CAP_DIFFERENT_EXECUTION"
+    },
+    {
+      "first_lower_bound_preopen_shortfall": "2017-03-15",
+      "first_use_of_same_day_open": "2017-03-14/3362",
+      "layer": "35bps execution",
+      "scope": "Same-day open used for tradability, holdings valuation and fractional quantity; old realized fills cannot reconstruct limits, quantities or rejected tickets.",
+      "status": "ARCHIVED_FEASIBILITY_MISMATCH"
+    },
+    {
+      "layer": "prior reproducible defect",
+      "scope": "Prior separately versioned derivative replay repair was reused. No additional reproducible strategy implementation error established in this audit.",
+      "status": "REPAIRED_IN_PRIOR_DERIVATIVE_ARTIFACT",
+      "witness": "2023-09-08 special route cannot fill under ordinary route"
+    },
+    {
+      "layer": "accounting",
+      "scope": "Legacy T+2 shadow posts old fills; bounded bridges are closed and verify incurred events. Neither establishes native strategy or full order semantic parity.",
+      "status": "ARCHIVED_CASH_SHARE_RIGHTS_T2_AND_NAV_RECONCILIATION"
+    }
+  ],
+  "legacy_carry_boundary": {
+    "cash_injections": 0.0,
+    "exact_wallet_state_preserved": true,
+    "from_date": "2017-12-29",
+    "holdings": 15,
+    "open_lots": 69,
+    "to_date": "2018-01-02",
+    "wallet_sha256": "9eaf68194efc99f48d0d18ac73cf967f16513f6a5e1fcc74c50147eba213f7aa"
+  },
+  "new_backtests": 0,
+  "next_gate": {
+    "first": "2017-12-29 source -> 2018-01-02 preopen from genuine fresh cash",
+    "permit": "Only then run one input-isolated execution comparison on supported consecutive dates and extend through independent held names and funding constraints.",
+    "required": [
+      "Complete decision-time eligible and rejected universe, event and venue lineage, source publication/version and explicit zero semantics",
+      "Exact candidate, score, allocation, accepted lot, original Exit and held250 epoch trace before any intervention",
+      "Causal preopen executable intent with prior prices/limits, integer lots, reserve and T+2, actual order and route journal, unchanged risk/exit locks"
+    ],
+    "unchanged_anchor": "Prove native target and causal intent parity before altering execution. Verify tickets/fills, lots, cash, claims, settlement, epoch and NAV on the admitted overlap. The old opening-dependent sizing cannot be recast as an identical preopen rule."
+  },
+  "predecessor_ci": {
+    "attempt": 1,
+    "input": "bbd73c48d6e3d7148971afc325a16899e1aa82b8",
+    "run": 42598800052,
+    "state": "5ab8851bb7f6ace03b0b386d599dcf1e55ae176b",
+    "terminal": "b9bf6fbd612e3899ba79d9ebd2ea2255f59a85af"
+  },
+  "source_code_blobs": {
+    "CODE/job5/bounded_execution.py": "4a96b710a54ebc8d18661584483d99d5a8039065",
+    "CODE/job5/isolated_source_gate.py": "01112084d4151b348c825f39a3183e5215ff777e",
+    "CODE/job5/proxy_pair_replay.py": "929247a390b1857927d37995be3b433695615128",
+    "CODE/job5/v5_preopen_execution.py": "285e0be60202acde82f91e2eb50eaa441ae6adcf",
+    "CODE/research/job4_rotation_execution.py": "77216b944882ebd1cddc58bfe16d32ee3fb08bac",
+    "CODE/research/job4_rotation_exit_clock.py": "c2dbe1a264501ed1778dfb799e5acb54fdaf2baf",
+    "CODE/research/job4_rotation_replay.py": "8f4170dd22ebb4740b68e53b92dbb13d29a585ca"
+  },
+  "uses_2026_outcomes": false
+}
