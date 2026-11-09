@@ -1,0 +1,33 @@
+{
+  "accounting": "Use integer execution, prior-close market eligibility, 35 bps per side, established venue proxies and T+2. Any delivered share or paid claim remains out of buying power until sale and the established funding clock. Pending free stock, intrinsic right, paid claim and fractional stock also consume G stock budget. Validate exact raw close/volume on relevant original trade or custody decision days. No broker intraday timestamp, legal queue priority, tax or formal identity inferred.",
+  "election": "Research opt-in per account, first eligible preopen in issuer window with verified prior TWSE close times (1 minus 35 bps) strictly above strike, settled bank net of all existing trade debits sufficient for the entire integer entitlement, and incremental strike cash within prior-close G stock headroom. Do not count positive pending settlement, dividends or stock claims as cash, and do not use the current-session tape or future listing prices. If a criterion fails, defer within the window with evidence; expiry is only at the end of the announced window. Payment and claim reclassification are atomic at the election preopen, with no invented payable float. No additional branch or actual election.",
+  "events": [
+    {
+      "cash_pay": "2018-09-27",
+      "code": "2027",
+      "conversion": "2018-11-08",
+      "cum_close": "49.10",
+      "dividend": "0.80",
+      "ex": "2018-08-24",
+      "free_credit": "2018-09-27",
+      "free_evidence_known": "2018-09-26",
+      "paid_credit": "2018-10-18",
+      "paid_evidence_known": "2018-10-15",
+      "reference": "45.54",
+      "stock_ratio": "0.04",
+      "strike": "42",
+      "subscribe_ratio": "0.198213",
+      "terms_known": "2018-08-17",
+      "window_end": "2018-10-08",
+      "window_start": "2018-09-06"
+    }
+  ],
+  "ex_rule": "Start with actual prior-close eligible common lots. Freeze quantities and lot IDs before ex-day orders. Book gross cash receivable, floor both stock and subscription quantities at account level, use unadjusted official closes for common and deliverable stock exposure, and the intrinsic-only research proxy max(common close minus strike, zero) on whole elective units. No ex-reference executable price or extra adjustment. Fractional stock is a separate sub-share proxy only, repriced with common close until delivery and then carried at the last value, no cash date inferred. The sub-share subscription residual is ineligible to elect absent additional shares and logged separately. Formal fraction settlement and broker remittance remain UNKNOWN.",
+  "fixed_input": "ee83648ac41ee9f597eb9b6a76a155f852155d76",
+  "id": "J50-JOINT-CASH-STOCK-ELECTIVE-RESEARCH-V1",
+  "market_evidence_sha256": "0374319a409afefdeab633ca311c5959a7c2604bcc77c91559d18fe45e094ceb",
+  "prior_summary_sha256": "5343242a383e2351c024b68f2ed3203ec17ff0e4fe87a7bb77c36eb386458699",
+  "registered_utc": "2026-11-09T00:20:02.455230+00:00",
+  "release": "Post proven TDCC free or paid delivery to custody after close. Use the matching observed TWSE 2027 route as a research proxy with first eligible next preopen. Preserve preexisting passive-overflow treatments, 15 ordinary wallet guard and separate 15-ticket starting target with mandatory G priority. Use a separately linked passive lot, never an invented MAIN identity. Convert certificate status without creating shares or cash. Missing overlapping credited custody, inconsistent tape, unsupported held event or unavailable evidence stops the affected path before mutation.",
+  "variants": "Keep four prior independently funded and optional passive exit scenarios. Only observable recorded cash, source-backed corporate quantities and supported tape continue. No outcome-driven scenario selection, no native V5/held250 behavior implied."
+}

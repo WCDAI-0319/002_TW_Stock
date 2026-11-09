@@ -1,0 +1,78 @@
+{
+  "canonical_0050": {
+    "cash_dividend": "0.0",
+    "close": "123.05",
+    "daily_total_return_factor": "1.0119243421052633",
+    "date": "2023-05-25",
+    "split_ratio": "1.0",
+    "total_return_index": "2.1476193505723753"
+  },
+  "canonical_sha256": "df6dc66a60ffb3e5dea39a921f197ce712455daca88565e05835c3de71a0f954",
+  "date": "2023-05-25",
+  "four_digit_nonzero_prefix_positive_ohlcv_union": 1772,
+  "listing_scope": "Official after-trading snapshots; the simple identifier filter is only an observed tape population, not original candidate universe or signal parity.",
+  "markets": {
+    "TPEx": {
+      "four_digit_nonzero_prefix_positive_ohlcv": 796,
+      "raw_sha256": "443288ebe2f3d7bbbde613f0a6fbb9a4a70b6725b7f90c11117a856f7b2097f2",
+      "report_rows": 8907,
+      "source": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2023%2F05%2F25&response=json",
+      "symbols_sha256": "99e99075967a92260d844d7d27c850aed40fa7e18535d59d9d7139394c18ac08",
+      "witness_columns": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "witness_rows": {
+        "5483": [
+          "155.50",
+          "157.50",
+          "154.50",
+          "156.50",
+          "4160263"
+        ],
+        "8069": [
+          "200.00",
+          "204.00",
+          "199.00",
+          "204.00",
+          "8823678"
+        ]
+      }
+    },
+    "TWSE": {
+      "four_digit_nonzero_prefix_positive_ohlcv": 976,
+      "raw_sha256": "da40638162ecb58a9610d3f6b2b6a868896d055999d85b53371d3499f6cfba08",
+      "report_rows": 25045,
+      "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20230525&type=ALL&response=json",
+      "symbols_sha256": "eca9a45370a1e9e39cd81150a724df4acb4350cea515405e2cce47ace76597b2",
+      "witness_columns": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "witness_rows": {
+        "0050": [
+          "123.00",
+          "123.40",
+          "122.45",
+          "123.05",
+          "12032587"
+        ],
+        "2330": [
+          "542.00",
+          "545.00",
+          "537.00",
+          "543.00",
+          "68360924"
+        ]
+      }
+    }
+  },
+  "required": "Original as-of membership, causal adjusted features, order eligibility and complete pairing rerender against the exact archived input; licensed/reserved admission is not inferred from retrieval.",
+  "state": "RAW_EXCHANGE_TAPE_AVAILABLE; ORIGINAL_FORMAL_PAIR_UNKNOWN"
+}

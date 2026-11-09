@@ -7,3 +7,12 @@ writer_stopped: false
 native_codex_started: true
 accepted_at: 2026-11-09T00:16:41+00:00
 
+
+## Writer execution record
+
+| Work | Owner | Result |
+| --- | --- | --- |
+| Joint policy and custody | Original C13, L3 | Bound previous snapshots and sources. Preregistered the three-leg ex-date and elective funding policy, with exact TWSE and TDCC receipts. |
+| Funded continuation | Original C13, L3 | Preserved 403 days and extended all four paths 171 sessions. Applied 2027, 1718, 2617, 1262 and the official 2027 halt. Reconciled 684 incremental account-sessions. |
+| Formal historical witness | /root/formal_witness, read-only L3, integrated by original C13 | Native final matched packet and call. Reproduced saved held250 successful-epoch and lot evidence independently and obtained original exchange rows for the 2023 date. Formal pairing remains UNKNOWN. |
+| Result boundary | Original C13 | All paths stop before 2019-05-13 orders at the 3219/RED infeasibility. Quantified prior exposures and ex-post capacity; future funding and outcomes remain UNKNOWN. See [report](REPORT.md). |
