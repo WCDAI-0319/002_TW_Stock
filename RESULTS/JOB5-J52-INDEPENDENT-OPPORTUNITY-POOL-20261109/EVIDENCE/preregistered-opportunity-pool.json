@@ -1,0 +1,34 @@
+{
+  "task": "JOB5-J52-INDEPENDENT-OPPORTUNITY-POOL-20261109",
+  "input": "bbd73c48d6e3d7148971afc325a16899e1aa82b8",
+  "predecessor": "ee1f40578a73cc5a57c6d4d7b5c3f47e26ff2b25",
+  "design": "marginal held versus eligible new substitution under unchanged bounded MAIN pool",
+  "modes": [
+    "00 pinned archived control",
+    "COST",
+    "COST_LIQUIDITY"
+  ],
+  "policy": {
+    "routes": "Ordinary MAIN routes in all G states where no required carry, causal release, G reduction, nontradable leg or prior route restriction; actual stock exposure must fit allocation G. Risk-only, Activation, ongoing required exits and uncovered source untouched.",
+    "pair": "Among tradable and unrestricted MAIN holdings labeled REPLACEMENT with zero target, rank descending by original quality multiplied by incumbent 1.20, code ascending. Among eligible unheld positive MAIN NEW_ENTRYs, rank ascending by unmodified quality, code ascending. Test the marginal strongest-displaced versus weakest-new pair only. Require a finite positive score and candidate target weight >= 1% and <= incumbent current weight, so preserving the allocation cannot add incumbent exposure.",
+    "cost": "dimensionless relative score edge = (new raw score minus incumbent effective score) / max(new raw score, incumbent effective score); the two-sided same-notional friction fraction is 0.007. This bounded research mapping is an ordinal decision heuristic, not a calibrated return forecast or second cash charge. Edge <= 0.007 retains incumbent by assigning it the candidate target. Keep aggregate targets and count, with no added holding exposure. Use deterministic tie handling.",
+    "liquidity": "COST_LIQUIDITY also retains incumbent if either side needs more prior-close estimated shares than floor(0.01 * observed previous-session shares). Matched amount = projected NAV times original new target weight. Required shares are rounded up at each observed prior close. The 1% test is a prospective participation feasibility screen, not a new execution capacity, assured fill or an impact surcharge. Missing, stale or nonpositive price/volume falls back to exact original target and scoped UNKNOWN for B; no newer same-day quote. Report counts and actual executed outcomes.",
+    "risk": "Fixed G, 35 bps per executed side, T+2, existing floor and allowed size outside swap, original board and odd lots, fill, route, exit, rights and clock; all controls read-only. No benchmark calculation or 2026 access."
+  },
+  "evaluation": {
+    "strata": [
+      "V5",
+      "held250"
+    ],
+    "buying_power": [
+      "confirmed_preopen",
+      "settled_cash"
+    ],
+    "thresholds": [
+      "retained",
+      "recovery_anchor"
+    ],
+    "span": "2018-01-02 to 2025-12-31 1948 sessions, original 2017 warm-up, 1 cash day and 5 risk-only preopens",
+    "evidence": "Static equivalence and same-state dual-leg threshold witness, complete paired common windows, annual and full terminal return, MDD, G excess and exits, HHI/effective holdings, Top1/Top3, archived mark attribution, tickets and capacity, annual and largest-contributor diagnostics. Limit claims for blocked holdings and unobserved counterfactual fills. Reuse exact source and control parity; candidates start fresh cash."
+  }
+}

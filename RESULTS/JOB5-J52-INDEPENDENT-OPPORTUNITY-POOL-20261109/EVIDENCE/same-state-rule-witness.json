@@ -1,0 +1,175 @@
+{
+  "cases": {
+    "100/100": {
+      "COST": {
+        "baseline_target": 0.027586206896551727,
+        "eligible_new_targets": 1,
+        "entrant": "1015",
+        "entrant_quality": 1.82,
+        "held": "1014",
+        "held_candidates": 1,
+        "held_effective_score": 1.7999999999999998,
+        "held_weight": 0.05,
+        "matched_notional": 27586.20689655173,
+        "modeled_roundtrip_fee": 193.1034482758621,
+        "quality_edge": 0.01098901098901112,
+        "state": "SWITCH_ALLOWED"
+      },
+      "COST_LIQUIDITY": {
+        "baseline_target": 0.027586206896551727,
+        "buyer_prior_shares": 100,
+        "eligible_new_targets": 1,
+        "entrant": "1015",
+        "entrant_quality": 1.82,
+        "held": "1014",
+        "held_candidates": 1,
+        "held_effective_score": 1.7999999999999998,
+        "held_weight": 0.05,
+        "matched_notional": 27586.20689655173,
+        "modeled_roundtrip_fee": 193.1034482758621,
+        "prior_capacity_shares": [
+          1,
+          1
+        ],
+        "quality_edge": 0.01098901098901112,
+        "seller_prior_shares": 100,
+        "shares_required": [
+          276,
+          276
+        ],
+        "state": "RETAIN_LIQUIDITY"
+      }
+    },
+    "100/1000000": {
+      "COST": {
+        "baseline_target": 0.027586206896551727,
+        "eligible_new_targets": 1,
+        "entrant": "1015",
+        "entrant_quality": 1.82,
+        "held": "1014",
+        "held_candidates": 1,
+        "held_effective_score": 1.7999999999999998,
+        "held_weight": 0.05,
+        "matched_notional": 27586.20689655173,
+        "modeled_roundtrip_fee": 193.1034482758621,
+        "quality_edge": 0.01098901098901112,
+        "state": "SWITCH_ALLOWED"
+      },
+      "COST_LIQUIDITY": {
+        "baseline_target": 0.027586206896551727,
+        "buyer_prior_shares": 1000000,
+        "eligible_new_targets": 1,
+        "entrant": "1015",
+        "entrant_quality": 1.82,
+        "held": "1014",
+        "held_candidates": 1,
+        "held_effective_score": 1.7999999999999998,
+        "held_weight": 0.05,
+        "matched_notional": 27586.20689655173,
+        "modeled_roundtrip_fee": 193.1034482758621,
+        "prior_capacity_shares": [
+          1,
+          10000
+        ],
+        "quality_edge": 0.01098901098901112,
+        "seller_prior_shares": 100,
+        "shares_required": [
+          276,
+          276
+        ],
+        "state": "RETAIN_LIQUIDITY"
+      }
+    },
+    "1000000/100": {
+      "COST": {
+        "baseline_target": 0.027586206896551727,
+        "eligible_new_targets": 1,
+        "entrant": "1015",
+        "entrant_quality": 1.82,
+        "held": "1014",
+        "held_candidates": 1,
+        "held_effective_score": 1.7999999999999998,
+        "held_weight": 0.05,
+        "matched_notional": 27586.20689655173,
+        "modeled_roundtrip_fee": 193.1034482758621,
+        "quality_edge": 0.01098901098901112,
+        "state": "SWITCH_ALLOWED"
+      },
+      "COST_LIQUIDITY": {
+        "baseline_target": 0.027586206896551727,
+        "buyer_prior_shares": 100,
+        "eligible_new_targets": 1,
+        "entrant": "1015",
+        "entrant_quality": 1.82,
+        "held": "1014",
+        "held_candidates": 1,
+        "held_effective_score": 1.7999999999999998,
+        "held_weight": 0.05,
+        "matched_notional": 27586.20689655173,
+        "modeled_roundtrip_fee": 193.1034482758621,
+        "prior_capacity_shares": [
+          10000,
+          1
+        ],
+        "quality_edge": 0.01098901098901112,
+        "seller_prior_shares": 1000000,
+        "shares_required": [
+          276,
+          276
+        ],
+        "state": "RETAIN_LIQUIDITY"
+      }
+    },
+    "1000000/1000000": {
+      "COST": {
+        "baseline_target": 0.027586206896551727,
+        "eligible_new_targets": 1,
+        "entrant": "1015",
+        "entrant_quality": 1.82,
+        "held": "1014",
+        "held_candidates": 1,
+        "held_effective_score": 1.7999999999999998,
+        "held_weight": 0.05,
+        "matched_notional": 27586.20689655173,
+        "modeled_roundtrip_fee": 193.1034482758621,
+        "quality_edge": 0.01098901098901112,
+        "state": "SWITCH_ALLOWED"
+      },
+      "COST_LIQUIDITY": {
+        "baseline_target": 0.027586206896551727,
+        "buyer_prior_shares": 1000000,
+        "eligible_new_targets": 1,
+        "entrant": "1015",
+        "entrant_quality": 1.82,
+        "held": "1014",
+        "held_candidates": 1,
+        "held_effective_score": 1.7999999999999998,
+        "held_weight": 0.05,
+        "matched_notional": 27586.20689655173,
+        "modeled_roundtrip_fee": 193.1034482758621,
+        "prior_capacity_shares": [
+          10000,
+          10000
+        ],
+        "quality_edge": 0.01098901098901112,
+        "seller_prior_shares": 1000000,
+        "shares_required": [
+          276,
+          276
+        ],
+        "state": "SWITCH_ALLOWED"
+      }
+    }
+  },
+  "control": {
+    "1014": {
+      "reason": "REPLACEMENT",
+      "target_weight": 0.0
+    },
+    "1015": {
+      "reason": "NEW_ENTRY",
+      "target_weight": 0.027586206896551727
+    }
+  },
+  "scope": "synthetic decision only"
+}
