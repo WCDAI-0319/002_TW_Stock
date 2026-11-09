@@ -29,7 +29,7 @@ from CODE.job5.v5_preopen_execution import InputGap, LOT, limit_at_close
 
 OPEN, END = "2025-06-11", "2025-12-31"
 VERSIONS = ("retained", "recovery_anchor")
-REG_SHA = "195b8c4778dd091472e3020e842754188d1c483ac46f9caf7c5ce4103a9d04ee"
+REG_SHA = "cd95003ae2ef5e9c7035df53ad8093aa558eb86dea95124b51257e7e5f6667a9"
 ZERO = D(0)
 
 
