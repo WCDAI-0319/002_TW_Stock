@@ -1,0 +1,117 @@
+{
+  "task_id": "JOB5-J52-ARCHITECTURE-JEV-COMPLETION-REVIEW-20261109",
+  "fixed_input": "d0ce7ce7c4b32e9ea41539781550d7d51e1a2c18",
+  "prepared_before_adviser": true,
+  "decision": "RETAIN_V5_AND_HELD250_RESEARCH_COMPARATORS",
+  "challenger": "CONDITIONAL_RESEARCH_ONLY",
+  "job_complete": false,
+  "comparison_contract": {
+    "bounded": "2018-01-02 to 2025-12-31, 1948 TPEx sessions, 2017 warm-up, NT$1m fresh cash, 35 bps per executed side, retain each funding and threshold stratum",
+    "legacy": "2017-01-03 to 2025-12-31 continuous original V5, 2194 sessions, archive engine 35 bps, no same-execution comparison with bounded arms",
+    "evidence_grade": "Research-only bounded price/venue and execution abstraction. Formal PIT, historical paired benchmark and original funded intent UNKNOWN."
+  },
+  "dispositions": [
+    {
+      "id": "bounded_baseline_identity",
+      "class": "COVERED_RESEARCH_EVIDENCE",
+      "claim": "Retain both comparison identities. V5 leads terminal wealth within each bounded funding mode, with a deeper settled-cash drawdown.",
+      "reopen": "Independent matched source or policy identity evidence that changes the baseline ranking or defense trade-off; do not compare native annualized and bounded cumulative as if matched.",
+      "source": "identity + bounded_j51"
+    },
+    {
+      "id": "j51_factorial",
+      "class": "COVERED_RESEARCH_EVIDENCE",
+      "claim": "Winner effect and the combination depend on funding/model; weak-only has no durable improvement. Positive interaction is insufficient for adoption.",
+      "reopen": "A new evidence-backed matched contrast with unchanged G/exits, exact source and held-out support that changes the funding-dependent conclusion.",
+      "source": "bounded_j51"
+    },
+    {
+      "id": "j52_independent",
+      "class": "CLOSED_BY_EVIDENCE",
+      "claim": "Reject bounded V5 replacement. For held250 reject robust cross-funding uplift, retain conditional challenger.",
+      "witness": "V5 loses in both modes. Held250 settled-cash exclude-4909 has a full-window -6.256916 pp paired effect independent of 6667.",
+      "reopen": "A new unchanged-rule matched contrast with verified preopen liquidity, executable capacity, robust annual results and independently compared defense, which can change the challenger classification. A recovered confirmed arm alone cannot remove the settled counterexample.",
+      "source": "bounded_j52 + paired_stress"
+    },
+    {
+      "id": "existing_capacity",
+      "class": "COVERED_RESEARCH_EVIDENCE",
+      "claim": "Fixed 0.5/1/2% ticket sensitivity and the prior-close decision screen are distinct. The fixed-ticket test holds tickets, price/route and state constant and supplies no dynamic P&L.",
+      "reopen": "Do not repeat existing diagnostics. An executable comparison must use independently pinned decision-time input, shared route/lot/capacity and T+2 rules and regenerate paired state.",
+      "source": "bounded_j52"
+    },
+    {
+      "id": "liquidity_dynamic",
+      "class": "EXTERNAL_WAIT_OR_DEPENDENCY",
+      "owner": "Historical market-data and execution evidence owners, then original Writer under a scoped authorized task",
+      "need": "Pinned date-effective preopen liquidity and matched execution observations, with venue/lot/queue assumptions and same-state paired preopen and fill ledger coverage; currently no exact new existing carrier identified in the admitted source set.",
+      "witness": "Prove input availability, same-policy fundability and independent order/capacity match before any run; reject future substitutions and stop on first material unsupported route/rights/settlement gap.",
+      "decision_changed": "Would test whether apparent challenger advantage survives executable liquidity and defense; recovery may justify a new gated contrast.",
+      "source": "bounded_j52 + paired_stress"
+    },
+    {
+      "id": "6667_confirmed_tail",
+      "class": "EXTERNAL_WAIT_OR_DEPENDENCY",
+      "owner": "Issuer, TPEx/depository and archival source maintainer",
+      "need": "Dated original issuer notice available before 2025-07-09, subscription/payment window, credited/tradable common-share clock for the 199-share holding.",
+      "witness": "Verify terms against exact TPEx ex event, then same-state continuation only if the confirmed-funding full-window result would change a named research decision.",
+      "stop": "Preserve the 1827-day matched prefix; do not fill 121 unknown sessions with a static entitlement estimate.",
+      "source": "paired_stress"
+    },
+    {
+      "id": "native_2017_qualification",
+      "class": "EXTERNAL_WAIT_OR_DEPENDENCY",
+      "owner": "Original signal/archive maintainers plus market and broker evidence owners",
+      "need": "Complete dated original native denominator and source vintage, preopen decision inputs, rights, execution and buying power from 2017-03-14 first modeled action onward.",
+      "witness": "Reproduce first actual decision at the proved information cutoff, match route, whole/odd lots, capacity, required exits and confirmed T+2. Unknown original intermediate archive is not a rejection.",
+      "source": "native_fidelity + prelabel"
+    },
+    {
+      "id": "fresh_cash_2018_first_preopen",
+      "class": "EXTERNAL_WAIT_OR_DEPENDENCY",
+      "owner": "Original signal generator and archive maintainer",
+      "need": "2017-12-29 complete versioned native MAIN/Select075 set, released/rejected/suppressed or explicitly evaluated zero, and 2018-01-02 cash-only intent.",
+      "witness": "Run a first-decision identity check only when dated input exists. Original 2017-continuous positions and retained empty flags cannot supply it.",
+      "source": "native_fidelity + prelabel"
+    },
+    {
+      "id": "formal_matched_benchmark",
+      "class": "OUT_OF_TASK_AUTHORITY_AND_UNKNOWN",
+      "owner": "User for authority; execution and data owners for comparable same-chain source",
+      "need": "Historical matched executable 0050 and strategy chain under the same clock, fees and funding; reopening the cancelled comparison is outside this task.",
+      "source": "authority + identity"
+    },
+    {
+      "id": "defense_and_adoption",
+      "class": "RESERVED_USER_DECISION",
+      "claim": "Held250 candidate G exceedance worsens in the original pair, and 3081-confirmed stress worsens MDD and G exceedance. Risk acceptance and adoption remain reserved.",
+      "gate": "Do not request a defense concession as a substitute for missing proof or the settled reversal.",
+      "source": "bounded_j52 + paired_stress + authority"
+    },
+    {
+      "id": "jev_terminal_review",
+      "class": "EXTERNAL_WAIT_OR_DEPENDENCY",
+      "owner": "User approval of recipient and exact minimized scope, then original Writer using typed environment-only adapter",
+      "need": "Direct permission to send the frozen aggregate payload once to the external TypeSafe Jev endpoint.",
+      "witness": "Allow one request under existing typed contract, no retries or alternate transport. Keep local deterministic matrix separate from any response.",
+      "source": "authority"
+    }
+  ],
+  "high_value_now": {
+    "qualifying_experiments": [],
+    "classification": "EXTERNAL_WAIT_OR_DEPENDENCY_FOR_FORMAL_CLAIMS",
+    "scope": "No source-complete new comparison identified within this review's fixed no-backtest envelope. This is neither global exhaustion nor a declaration that no later lawful source can exist."
+  },
+  "best_next_action": {
+    "action": "Confirm direct user authorization for a single TypeSafe Jev terminal advisory using the pinned minimized aggregate and choices",
+    "gate": "Named external recipient and exact scope expressly approved. If unavailable or refused, retain this matrix and keep Job-level Jev open.",
+    "does_not_authorize": [
+      "new experiment",
+      "formal acceptance",
+      "defense trade-off",
+      "adoption",
+      "Job completion"
+    ]
+  },
+  "uses_2026_outcomes": false
+}

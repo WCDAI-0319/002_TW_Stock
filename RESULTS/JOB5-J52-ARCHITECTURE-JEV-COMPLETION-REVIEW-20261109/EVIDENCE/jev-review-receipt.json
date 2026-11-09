@@ -1,0 +1,70 @@
+{
+  "advisory_effect": "NONE",
+  "candidate_model": "jev-1.13.0",
+  "checkpoint": "TERMINAL_UNRESOLVED_RISK",
+  "confidence_or_uncertainty": null,
+  "decision_class": "terminal_maturity_and_unresolved_risk",
+  "deterministic_facts": {
+    "baseline_preserved": true,
+    "bounded_sessions": 1948,
+    "factorial_combined_effect_changes_sign_by_funding": true,
+    "fixed_ticket_capacity_does_not_prove_dynamic_execution": true,
+    "formal_matched_benchmark": "UNKNOWN",
+    "formal_point_in_time": "UNKNOWN",
+    "independent_candidate_original_uplift_pp": [
+      7.278,
+      16.692
+    ],
+    "may_change_authority": false,
+    "original_g_excess_added_days": [
+      13,
+      12
+    ],
+    "scope_limited_to_architecture_review": true,
+    "settled_full_negative_counterexample_independent_of_suffix": true,
+    "stress_a_matched_effects_pp": [
+      3.609,
+      7.464
+    ],
+    "stress_b_confirmed_supported_days": 1827,
+    "stress_b_confirmed_supported_effect_pp": -5.657,
+    "stress_b_settled_full_effect_pp": -6.257,
+    "stress_b_unresolved_suffix_days": 121
+  },
+  "environment_authentication_checked": false,
+  "external_endpoint": "https://api.typesafe.ai/v1/systemone",
+  "failure_class": "EXTERNAL_RECIPIENT_AND_SCOPE_AUTHORIZATION_UNVERIFIED",
+  "fallback_disposition": "RETAIN_AND_WAIT_FOR_COMMON_EXECUTION_EVIDENCE",
+  "gate": "Direct user permission for the named external recipient and only the pinned aggregate/choice packet, for one request.",
+  "input_evidence_hashes_or_compact_fingerprint": {
+    "sha256": "1385025604444d0337fa90794712e47975e5f61eea8b1679a72da82e4cbc7967"
+  },
+  "input_fingerprint": "1385025604444d0337fa90794712e47975e5f61eea8b1679a72da82e4cbc7967",
+  "input_scope": {
+    "choices": {
+      "RETAIN_AND_PRIORITIZE_SCOPED_CONFIRMED_COMPLETION_IF_DECISION_MATERIAL": "Retain both comparators and the conditional challenger. Prioritize recovering the single stopped funding branch only if complete dated rights arrive and an explicit funding-specific decision depends on it.",
+      "RETAIN_AND_WAIT_FOR_COMMON_EXECUTION_EVIDENCE": "Retain both comparators and the conditional challenger. No independent research increment now. Prioritize a source-complete common preopen execution comparison if lawful evidence becomes available."
+    },
+    "question": "Given the bounded architecture evidence, which research disposition and priority is best supported? Choose advisory only."
+  },
+  "jev_invoked": false,
+  "local_evidence_sha256": {
+    "disposition-matrix.json": "c7dd56098b4bc2b262937cb4ad6ad99d5e64937d6570fa5d9795d7768dd627ea",
+    "matched-architecture-matrix.csv": "682601294e9cf9d84ac4b9a6468c2d20223e5cdc3a39fce060489c7c4165ccdd",
+    "materiality-6667.json": "70ac4c286589eed1a2379c78874bca7d2de619a26df259e40ee08efc570b09f2",
+    "source-bindings.json": "8ad3702b0345eaf3b3005938506c02dab6207e8a0770e072a5ad92fb8fee8405"
+  },
+  "material_effect": false,
+  "outbound_data_sent": false,
+  "override_or_fallback": "DETERMINISTIC_FALLBACK",
+  "reason": "Existing typed repo adapter sends to an external TypeSafe service. Repository workflow and forwarded dispatch were reviewed but do not establish the direct recipient and sharing-scope approval required for this review.",
+  "reasoning_disposition": "No external response. Deterministic matrix independently retained; no Job-level Jev review or authority is asserted.",
+  "result": null,
+  "risk_level": "MEDIUM",
+  "scope_checked_locally": true,
+  "service_requests": 0,
+  "skip_reason": "jev_unavailable",
+  "staged_minimized_input_sha256": "9faae65acc677e4981c8a41066a5ab42af2798d8050246c7aa54e6f0b029d5e1",
+  "state": "SKIPPED",
+  "transport_status": "NOT_ATTEMPTED"
+}

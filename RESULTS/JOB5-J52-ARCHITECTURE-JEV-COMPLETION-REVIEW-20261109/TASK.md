@@ -7,3 +7,17 @@ writer_stopped: false
 native_codex_started: true
 accepted_at: 2026-11-09T14:27:15+00:00
 
+
+## Architecture review result
+
+Original Writer admitted and independently read back RUNNING at main `9daa3208bd726252592e3a4d192d81dbeb0abe52`, STATE `447c9a6beca4a3ba33ab5f16fa0d4da82d18947a`, and TASK blob `9c078983b9830094172d3dfda8384eb72b699b94`. Fixed INPUT and accepted L3 runtime were preserved. Writer verified predecessor exact-source CI 42630360799 and bound the existing comparison artifacts without rerunning accounts or diagnostics.
+
+| Work package | Result |
+|---|---|
+| Source and paired matrix | Exact six research source groups and current governance/typed tools. 72 existing matched rows in separate funding and source-threshold strata. |
+| Research disposition | Preserve V5 and held250 comparators. J5.1 funding-conditional. Reject bounded V5 J5.2 replacement and robust held250 uplift; retain conditional challenger. 4909 settled full-window reversal independent of 6667. |
+| Scoped materiality | 6667: 199 shares, 10.019 illustrative units, NT$629.11 static illustration, NT$56,567.41 matched-prefix deficit. 121 sessions unsupported only for two confirmed challenger branches. |
+| Typed Job-level Jev | Locally prepared TERMINAL_UNRESOLVED_RISK input and fingerprint. NOT_ATTEMPTED; zero requests, no credentials consulted, no response. External recipient and sharing-scope authorization unverified. Independent deterministic matrix retained. |
+| Next gate | Direct permission for one pinned minimized TypeSafe Jev advisory. Formal acceptance, defense trade-off, adoption, benchmarking, and Job completion remain separate. |
+
+[Report](REPORT.md) · [Disposition matrix](EVIDENCE/disposition-matrix.json) · [Jev checkpoint receipt](EVIDENCE/jev-review-receipt.json)
