@@ -1,0 +1,60 @@
+{
+  "status": "BLOCKED_CERTIFICATE_IDENTITY_AND_EXECUTION",
+  "first_unresolved_session": "2018-10-18",
+  "last_supported_close": "2018-10-17",
+  "symbol": "2027",
+  "settlement_clock": "10-18 TDCC and listing confirmed; broker credit and model execution identity unresolved",
+  "normal_common_stock_conversion": "2018-11-08",
+  "paid_model": {
+    "legacy": {
+      "date": "2018-09-06",
+      "units": 438,
+      "debit_ntd": 18396,
+      "close_marked_receivable_ntd": 20148
+    },
+    "t2": {
+      "date": "2018-09-07",
+      "units": 442,
+      "debit_ntd": 18564,
+      "close_marked_receivable_ntd": 20332
+    }
+  },
+  "evidence": {
+    "official_coding_rule": "https://wwwc.twse.com.tw/staticFiles/marketAnnounce/setAnnounce/1010619-1010204144-1.pdf",
+    "issuer_cleared_payment": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?step=2&firstin=1&off=1&TYPEK=sii&co_id=2027&seq_no=1&spoke_date=20181015&spoke_time=144213",
+    "issuer_conversion_notice_mirror": "https://tw.stock.yahoo.com/news/%E5%A4%A7%E6%88%90%E9%8B%BC107%E5%B9%B4%E7%8F%BE%E5%A2%9E%E8%82%A111-8%E8%B5%B7%E7%99%BC%E6%94%BE%E4%B8%A6%E4%B8%8A%E5%B8%82%E8%B2%B7%E8%B3%A3-033835201.html",
+    "tdcc_paid": [
+      "2027",
+      "大成鋼",
+      "107年10月18日",
+      "有償認股"
+    ],
+    "tdcc_paid_raw_sha256": "b16cd5bde82b91a4435711d43ab6251efa4e6074f54c064c063fb3c0e597e6c4",
+    "exchange_all_trades": {
+      "source": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20181018&type=ALL&response=json",
+      "market_days": [
+        "2018-10-17",
+        "2018-10-18",
+        "2018-10-19",
+        "2018-11-07",
+        "2018-11-08"
+      ],
+      "sha256": [
+        "5816ca8f792ab160b2c0894b777bf7caa3d7f1863c0f97a85ab244bf59d62813",
+        "799dce3abd93136b8824227ae86b4643b1c14c7aca3d813c5e16a5110a051618",
+        "73de77f970f4e5c69ca411f5e81950e6e718291cb9b9077e8598aabb2f385589",
+        "9a4b88a310a832f0d882ce0a5b5b16cf194063ec196ddd7d76f8e0883b40c580",
+        "cbfe714d16a5c0e6c6be3833419d0b276211520a8efd727342a6c5de78515754"
+      ],
+      "finding": "Ordinary code 2027 only for this issuer's 2027 prefix; lack of a printed separate row does not establish fungibility or no trade."
+    },
+    "exchange_daily_and_odd_lot": "2027-market-source-probes.json",
+    "historical_exchange_notices": {
+      "source": "https://dsp.twse.com.tw/announcement/official",
+      "method": "Company and instrument keywords plus 2018-10-15 through 10-18 historical date-range search.",
+      "finding": "Issuer matches for the 10-02 halt and resumption; no identified certificate quote or co-trading instruction from the result."
+    }
+  },
+  "materiality": "The separately paid claims are about 1.14% of each account. Converting to trading stock on listing or keeping a separate asset can change G exposure and exit. A 10-17 valuation at 46.00 is the existing pre-credit model mark, never an executable certificate price.",
+  "reopen": "Need archived listed security identity, applicable lot and custody cutoff, and actual quote or explicit ordinary co-trading proof. If unavailable, a separately authorized hold-to-conversion model convention and valuation basis are needed. The accepted timing proxies do not resolve this instrument decision."
+}

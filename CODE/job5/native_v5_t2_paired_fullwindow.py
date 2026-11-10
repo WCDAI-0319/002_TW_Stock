@@ -38,12 +38,17 @@ class Rights:
         qty = sum((D(str(lot["quantity"])) for lot in eligible), ZERO)
         if not qty:
             return
-        if term.get("kind") == "PAID_SUBSCRIPTION":
-            units = int(qty * D(term["ratio"]))
+        standalone = term.get("kind") == "PAID_SUBSCRIPTION"
+        option = term if standalone else term.get("subscription")
+        if option is not None:
+            units = int(qty * D(option["ratio"]))
             if units:
-                self.options[code] = dict(term=term,units=units,paid=False)
+                if code in self.options:
+                    raise ValueError(f"overlapping subscription: {code}")
+                self.options[code] = dict(term=option,units=units,paid=False)
                 self.journal.append(dict(date=day,code=code,kind="OPTION_RECOGNIZE",
                                          eligible_qty=str(qty),units=units))
+        if standalone:
             return
         cash, whole, fraction = claims(qty, term)
         allocations = []
@@ -68,7 +73,7 @@ class Rights:
         self.journal.append(dict(date=day,key=key,kind="RECOGNIZE",eligible_qty=str(qty),
                                  cash=str(cash),whole=whole,fraction_cash=str(fraction)))
 
-    def boundary(self, day, current_prices, extensions):
+    def boundary(self, day, current_prices, extensions, paid_halts=()):
         for code, row in self.options.items():
             term = row["term"]
             grace = extensions.get(code)
@@ -78,6 +83,8 @@ class Rights:
             if row["paid"] and day >= credit:
                 return dict(code=code,reason="CERTIFICATE_CREDIT_AND_EXECUTION_UNRESOLVED",option=row)
             if code not in current_prices or current_prices[code] <= 0:
+                if row["paid"] and (day,code) in paid_halts:
+                    continue
                 return dict(code=code,reason="NO_CURRENT_OPTION_MARK",option=row)
         for key, row in self.open.items():
             if row.get("fraction_boundary") and row["fraction"] and day >= row["fraction_boundary"]:
@@ -164,7 +171,7 @@ def verify_positions(before, after, trades, released):
         raise AssertionError("native lot and corporate release reconciliation")
 
 
-def run(repo, out, resume=None):
+def run(repo, out, resume=None, *, continuation=None, additional_terms=(), paid_halts=()):
     from CODE.job5 import native_v5_t2_only as native
     from CODE.job5.native_v5_t2_continuation import read_checkpoint
     from CODE.job5.replay_v5_dynamic_35bps import DEFINITION, IDENTITY, OUTPUT, REFERENCE, verify_bindings
@@ -181,6 +188,11 @@ def run(repo, out, resume=None):
         raise ValueError("rights batch digest drift")
     sources = json.loads(event_raw)
     events = sources["events"]
+    for row in additional_terms:
+        event = events[row["date"]][row["code"]]
+        if "term" in event:
+            raise ValueError("additional terms cannot replace admitted terms")
+        event["term"] = row["term"]
     grace = native.read(folder/"4976-grace.json")
     extensions = {grace["symbol"]:grace}
     archive_path = repo / OUTPUT / "legacy-replay.json"
@@ -232,6 +244,10 @@ def run(repo, out, resume=None):
             day, code = key.split("/")
             if events[day][code]["term"] != term:
                 raise ValueError(f"revised previously applied term {key}")
+    if continuation is not None:
+        if resume is None:
+            raise ValueError("continuation requires an admitted checkpoint")
+        continuation(resume, events, extensions, rights)
     applied_terms = resume["applied_terms"].copy() if resume is not None else {}
     legacy_pending = defaultdict(lambda:(ZERO,ZERO))
     if resume is not None:
@@ -266,7 +282,7 @@ def run(repo, out, resume=None):
         if any(book.options or any(row.get("fraction_boundary") for row in book.open.values())
                for book in rights.values()):
             current_prices = dict(zip(frame.code,frame.close,strict=True))
-            gaps={arm: gap for arm,book in rights.items() if (gap:=book.boundary(day,current_prices,extensions))}
+            gaps={arm: gap for arm,book in rights.items() if (gap:=book.boundary(day,current_prices,extensions,paid_halts))}
             if gaps:
                 boundary=dict(date=day,reason="MATERIAL_RIGHTS_CLOCK_OR_EXECUTION",affected=gaps)
                 break
@@ -341,7 +357,8 @@ def run(repo, out, resume=None):
         if (i+1)%100==0:
             print("Reconciled paired",i+1,day,flush=True)
     n=len(ledger["legacy"])
-    summary=dict(label="MODEL_INTERNAL_PAIRED_RIGHTS_T2",coverage=n,excluded=len(dates)-n,boundary=boundary,
+    summary=dict(label=("MODEL_INTERNAL_PROXY_SCENARIO" if continuation is not None
+                        else "MODEL_INTERNAL_PAIRED_RIGHTS_T2"),coverage=n,excluded=len(dates)-n,boundary=boundary,
                  identical_prior_prefix_sessions=prefix_days,first_right=first_right,
                  first_funding_trade=first_funding_trade,first_frozen_bridge_order=first_bridge_order,
                  arms={arm:native.metrics(rows) for arm,rows in ledger.items()},
