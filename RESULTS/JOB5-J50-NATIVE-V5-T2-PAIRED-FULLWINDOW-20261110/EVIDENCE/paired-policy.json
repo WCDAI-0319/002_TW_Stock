@@ -1,0 +1,13 @@
+{
+  "experiment": "MODEL_INTERNAL_PAIRED_RIGHTS_T2",
+  "initial": 1000000,
+  "window": [
+    "2017-01-03",
+    "2025-12-31"
+  ],
+  "single_arm_difference": "prior-confirmed T+2 reservations versus legacy immediate trade funding",
+  "cash": "Recognize ex-date entitlement on prior-close modeled quantities. Floor aggregate per account and security when supported by the established whole-dollar policy. Cash and fractional cash-in-lieu become spendable next modeled preopen after dated payment closes.",
+  "stock": "Separate nonspendable claims from ordinary allocation and G tradable position budget. Value supported whole stock with native close marks. Preserve original fractional trades; independently floor whole issued shares at entitlement and apply issuer-supported fractional cash-in-lieu. Transfer whole shares at modeled close of confirmed delivery, subject to separately supported tradability; inherit contributing native lot identities and Exit clocks. No unverified election, price adjustment, or funding before release.",
+  "guard": "Screen the union of both actual books at each evidenced event. Exclude same-day buyer from entitlement. Require primary issuer/exchange/TDCC source and filing before ex-date. Stop before unsupported materially held claim, preserve both live states and original archive separately.",
+  "uses_2026_outcomes": false
+}

@@ -1,0 +1,56 @@
+{
+  "arms": {
+    "legacy": {
+      "actions": 1415,
+      "dates": 161,
+      "rights_events": {
+        "CASH_CLOSE": 11,
+        "FRACTION_CASH_CLOSE": 2,
+        "OPTION_RECOGNIZE": 1,
+        "RECOGNIZE": 21,
+        "TDCC_CREDIT_CLOSE": 2
+      },
+      "terminal_economic_cash": "1181.999999995491715151",
+      "through": "2017-08-30"
+    },
+    "t2": {
+      "actions": 1203,
+      "dates": 161,
+      "rights_events": {
+        "CASH_CLOSE": 10,
+        "FRACTION_CASH_CLOSE": 2,
+        "OPTION_RECOGNIZE": 1,
+        "RECOGNIZE": 17,
+        "STOCK_RELEASE_CLOSE": 2,
+        "TDCC_CREDIT_CLOSE": 2
+      },
+      "terminal_economic_cash": "80260.88453673142090012",
+      "through": "2017-08-30"
+    }
+  },
+  "exact_predecessor_t2_prefix": {
+    "status": "PASS",
+    "tables": [
+      "actions",
+      "orders",
+      "settlement_postings",
+      "native_daily",
+      "positions"
+    ],
+    "through": "2017-06-19"
+  },
+  "status": "PASS",
+  "t2_orders": 871,
+  "t2_settlement_postings": 116,
+  "terminal_t2_bank": "15729.90313579784092072",
+  "terminal_t2_trade_buckets": {
+    "2017-08-31": [
+      "161042.977731836365007",
+      "14491.90313579783952"
+    ],
+    "2017-09-01": [
+      "79022.8845367314197888",
+      "161042.9777318363652964"
+    ]
+  }
+}
