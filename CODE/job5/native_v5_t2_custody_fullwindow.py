@@ -222,7 +222,7 @@ class CustodyRights(paired.Rights):
         for code, row in options.items():
             mark = chain.marks.get(code)
             mark_date = chain.mark_dates.get(code)
-            active = row["paid"] or day<=row["term"]["through"]
+            active = row["paid"] or day<=row.get("valuation_through",row["term"]["through"])
             value = None
             if active and observed_positive(mark):
                 quote = D(str(mark))

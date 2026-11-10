@@ -171,7 +171,8 @@ def verify_positions(before, after, trades, released):
         raise AssertionError("native lot and corporate release reconciliation")
 
 
-def run(repo, out, resume=None, *, continuation=None, additional_terms=(), paid_halts=(), rights_factory=Rights):
+def run(repo, out, resume=None, *, continuation=None, additional_terms=(), paid_halts=(), rights_factory=Rights,
+        stop_after=None):
     from CODE.job5 import native_v5_t2_only as native
     from CODE.job5.native_v5_t2_continuation import read_checkpoint
     from CODE.job5.replay_v5_dynamic_35bps import DEFINITION, IDENTITY, OUTPUT, REFERENCE, verify_bindings
@@ -363,7 +364,11 @@ def run(repo, out, resume=None, *, continuation=None, additional_terms=(), paid_
         previous=frame
         if (i+1)%100==0:
             print("Reconciled paired",i+1,day,flush=True)
+        if day == stop_after:
+            break
     n=len(ledger["legacy"])
+    if stop_after is not None and dates[n-1] != stop_after:
+        raise ValueError("requested fork checkpoint was not reached")
     summary=dict(label=("MODEL_INTERNAL_CUSTODY_SCENARIO" if rights_factory is not Rights
                         else "MODEL_INTERNAL_PROXY_SCENARIO" if continuation is not None
                         else "MODEL_INTERNAL_PAIRED_RIGHTS_T2"),coverage=n,excluded=len(dates)-n,boundary=boundary,
