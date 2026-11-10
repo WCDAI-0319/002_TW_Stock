@@ -2,7 +2,7 @@ task_id: JOB5-J50-NATIVE-V5-T2-MATERIAL-RECONCILIATION-20261110
 input_blob_sha: 7f7245b5e8010ba0e6285e1d01e22a62b402efa1
 writer_thread_id: 01a1b917-f969-71b0-b767-72d2cc294418
 base_commit: 1ad0c5ced362ec8a3c5e330818fc8ae3213502fb
-status: PUBLISHED
+status: RUNNING
 writer_stopped: false
-native_codex_started: false
+native_codex_started: true
 
