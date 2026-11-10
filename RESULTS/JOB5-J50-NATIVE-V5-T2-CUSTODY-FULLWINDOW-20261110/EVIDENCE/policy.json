@@ -1,0 +1,22 @@
+{
+  "class": "MODEL_INTERNAL_CUSTODY_SCENARIO",
+  "cutoff": "2025-12-31",
+  "prefix": 440,
+  "certificate": {
+    "code": "2027",
+    "ex": "2018-08-24",
+    "credit": "2018-10-18",
+    "conversion": "2018-11-08",
+    "quantities": {
+      "legacy": 438,
+      "t2": 442
+    },
+    "strike": 42,
+    "valuation": "Observed ordinary close for NAV only, last observed ordinary close carried with date when stale.",
+    "release": "End-of-day stock credit and existing 15-name capacity. Preserve ex-date lot identities and allocate pro rata. Earliest executable open is the next eligible session under inherited Exit clocks."
+  },
+  "admitted_components": "Admit timely matching issuer cash amounts and payment date separately from stock. Admit whole ordinary shares at supported TDCC close under the existing capacity rule. Retain any unverified fraction as a pending share remainder with cash amount and time unknown. Paid rights with missing material election or route evidence remain pending.",
+  "capital_events": "Screen official venue resumption tables against held positions. Apply a documented exchange ratio to whole shares once before the supported new-stock open with pro-rata lot lineage. Keep residual shares and any unconfirmed refund clock in restricted custody. When the replacement identity or ratio is unresolved, segregate old lots with their last admissible old-unit mark and deny their trading or buying power.",
+  "unknown": "Record supported cash receivable rate or stock share ratio separately in restricted custody when the matching exchange event explicitly states it. Keep other terms unknown. Never pay, exercise, release or value an unproven term. Report quantified components, stale marks and unresolved impact separately.",
+  "uses_2026_outcomes": false
+}

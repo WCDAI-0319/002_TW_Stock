@@ -171,7 +171,7 @@ def verify_positions(before, after, trades, released):
         raise AssertionError("native lot and corporate release reconciliation")
 
 
-def run(repo, out, resume=None, *, continuation=None, additional_terms=(), paid_halts=()):
+def run(repo, out, resume=None, *, continuation=None, additional_terms=(), paid_halts=(), rights_factory=Rights):
     from CODE.job5 import native_v5_t2_only as native
     from CODE.job5.native_v5_t2_continuation import read_checkpoint
     from CODE.job5.replay_v5_dynamic_35bps import DEFINITION, IDENTITY, OUTPUT, REFERENCE, verify_bindings
@@ -221,7 +221,7 @@ def run(repo, out, resume=None, *, continuation=None, additional_terms=(), paid_
     records = causal_exit_records(records)
     chains = {arm:FeasibleBandChain(case["cell"],records,admissions,books,cost_bps=35.,
                  excluded_codes=case.get("excluded_codes",())) for arm in ("legacy","t2")}
-    rights = {arm:Rights() for arm in chains}
+    rights = {arm:rights_factory() for arm in chains}
     funding = native.Funding()
     t2 = native.funded_rebalance(funding)
     ledger = {arm:[] for arm in chains}
@@ -270,12 +270,15 @@ def run(repo, out, resume=None, *, continuation=None, additional_terms=(), paid_
         if day > sources["last_screened"]:
             boundary=dict(date=day,reason="NO_BOUND_EVENT_SCREEN",supported_through=sources["last_screened"])
             break
+        if rights_factory is not Rights:
+            for arm, chain in chains.items():
+                rights[arm].apply_capital_events(day, chain)
         held={arm:native.wallet_quantities(chain.wallet) for arm,chain in chains.items()}
         required={code:event for code,event in events.get(day,{}).items()
                   if any(pos.get(code,0.)>0. for pos in held.values())}
         missing={code:dict(evidence=event,positions={a:p.get(code,0.) for a,p in held.items()})
                  for code,event in required.items() if not event.get("term")}
-        if missing or day not in due:
+        if (missing and rights_factory is Rights) or day not in due:
             boundary=dict(date=day,reason="HELD_RIGHTS_NOT_ADMITTED" if missing else "UNBOUND_T2_DATE",
                           affected=missing)
             break
@@ -288,14 +291,18 @@ def run(repo, out, resume=None, *, continuation=None, additional_terms=(), paid_
                 break
         legacy_pending = defaultdict(lambda:(ZERO,ZERO),{d:bucket for d,bucket in legacy_pending.items() if d>=day})
         for code, event in required.items():
-            applied_terms[day+"/"+code] = event["term"]
+            if event.get("term"):
+                applied_terms[day+"/"+code] = event["term"]
         if required and first_right is None:
             first_right=dict(date=day, positions=held, required=sorted(required))
         before= {arm:len(chain.actions) for arm,chain in chains.items()}
         for arm,chain in chains.items():
             book = rights[arm]
             for code,event in sorted(required.items()):
-                book.recognize(day,code,event["term"],chain)
+                if event.get("term"):
+                    book.recognize(day,code,event["term"],chain)
+                else:
+                    book.recognize_missing(day,code,event,chain)
             spent = ZERO
             if arm=="t2":
                 funding.open(day,due[day])
@@ -357,7 +364,8 @@ def run(repo, out, resume=None, *, continuation=None, additional_terms=(), paid_
         if (i+1)%100==0:
             print("Reconciled paired",i+1,day,flush=True)
     n=len(ledger["legacy"])
-    summary=dict(label=("MODEL_INTERNAL_PROXY_SCENARIO" if continuation is not None
+    summary=dict(label=("MODEL_INTERNAL_CUSTODY_SCENARIO" if rights_factory is not Rights
+                        else "MODEL_INTERNAL_PROXY_SCENARIO" if continuation is not None
                         else "MODEL_INTERNAL_PAIRED_RIGHTS_T2"),coverage=n,excluded=len(dates)-n,boundary=boundary,
                  identical_prior_prefix_sessions=prefix_days,first_right=first_right,
                  first_funding_trade=first_funding_trade,first_frozen_bridge_order=first_bridge_order,
@@ -369,6 +377,9 @@ def run(repo, out, resume=None, *, continuation=None, additional_terms=(), paid_
                 actions={a:x.actions for a,x in chains.items()},rights={a:x.journal for a,x in rights.items()},
                 terminal_trade_buckets=funding.pending,terminal_rights={a:x.open for a,x in rights.items()},
                 terminal_options={a:x.options for a,x in rights.items()})
+    if rights_factory is not Rights:
+        summary["resumed_paired_sessions"] = resume_days
+        result["custody"] = {arm:book.evidence() for arm,book in rights.items()}
     write(out/"summary.json",summary)
     write(out/"paired-ledger.json",result)
     raw=(out/"paired-ledger.json").read_bytes()
