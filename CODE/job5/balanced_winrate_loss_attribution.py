@@ -13,9 +13,6 @@ import json
 
 from CODE.job5 import balanced_strategy_frontier as frontier
 from CODE.job5.balanced_strategy_frontier import ADD, ENTRY_TOP20, JOINT, TASK as PREVIOUS
-from CODE.job5.replay_v5_preopen_35bps import calendars, metrics, write
-from CODE.research.job4_opportunity_book import load_book
-from CODE.research.job4_rotation_metrics import _benchmark
 
 TASK = Path("RESULTS/JOB5-WINRATE-LOSS-ATTRIBUTION-20261119")
 LOCAL = Path("DATA/local/job5-winrate-loss-attribution")
@@ -169,6 +166,8 @@ def partition(row):
 
 def read_sources(repo, bundles, dates):
     import pandas as pd
+
+    from CODE.research.job4_opportunity_book import load_book
 
     signals, releases = set(), set()
     for data in bundles:
@@ -372,6 +371,8 @@ def retained_winners(base, comparison, window):
 
 
 def summarize(rows, data, benchmark, execution, open_count, score_boundary):
+    from CODE.job5.replay_v5_preopen_35bps import metrics
+
     for r in rows:
         r["score_band"] = level(r["native_signal_score"], score_boundary, "below_development_median",
                                 "at_least_development_median")
@@ -408,6 +409,9 @@ def summarize(rows, data, benchmark, execution, open_count, score_boundary):
 
 
 def run(repo):
+    from CODE.job5.replay_v5_preopen_35bps import calendars, write
+    from CODE.research.job4_rotation_metrics import _benchmark
+
     auditor = verifier(repo)
     prev = repo / PREVIOUS / "EVIDENCE"
     pinned = json.loads((prev / "artifact-index.json").read_bytes())
@@ -470,6 +474,8 @@ def entry_changes(new_targets, flagged_codes, match_cash):
 def volume_flags(repo, dates):
     import pandas as pd
 
+    from CODE.research.job4_opportunity_book import load_book
+
     following = dict(zip(dates, dates[1:]))
     result = defaultdict(set)
     for year in range(2017, 2026):
@@ -531,6 +537,9 @@ def read_volume_policy(flags):
 
 
 def replay_selected(repo, only_evaluate=False):
+    from CODE.job5.replay_v5_preopen_35bps import calendars, write
+    from CODE.research.job4_rotation_metrics import _benchmark
+
     out = repo / LOCAL
     decision = json.loads((out / "development-decision.json").read_bytes())
     if decision["selected_probe"] != "volume_below_recent_average":

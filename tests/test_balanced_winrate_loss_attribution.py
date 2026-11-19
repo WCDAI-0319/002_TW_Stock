@@ -1,5 +1,7 @@
 import unittest
+from collections import Counter
 from pathlib import Path
+from importlib.util import find_spec
 from types import SimpleNamespace
 from unittest.mock import patch
 from decimal import Decimal as D
@@ -52,7 +54,13 @@ class AttributionTests(unittest.TestCase):
         self.assertEqual(entry_changes(original, set(), match_cash=True), {})
 
     def test_capacity_fallback_rolls_back_funding_and_records_only_accepted_attempt(self):
-        policy = read_volume_policy({})(VOLUME)
+        policy_class = read_volume_policy({})
+        # Exercise the transaction seam without loading the unrelated cooldown engine.
+        policy = policy_class.__new__(policy_class)
+        policy.label = VOLUME
+        policy.cooldown = None
+        policy.counts = Counter()
+        policy.records = []
         funding = SimpleNamespace(remaining=D(100), orders=[])
         attempted_bands = []
 
@@ -72,6 +80,7 @@ class AttributionTests(unittest.TestCase):
         self.assertEqual((funding.remaining, funding.orders), (D(75), ["purchase"]))
         self.assertEqual(policy.counts["capacity_zero_band_fallback"], 1)
 
+    @unittest.skipUnless(find_spec("pandas"), "Native opportunity-book integration requires research dependencies")
     def test_volume_signal_requires_next_open_and_never_filters_held_or_mandatory_targets(self):
         import pandas as pd
 
@@ -81,7 +90,7 @@ class AttributionTests(unittest.TestCase):
             "code": ["2330", "2344", "2303", "2308"],
             "volume_ratio_5_20": [.8, .8, float("nan"), .9],
         })
-        with patch("CODE.job5.balanced_winrate_loss_attribution.load_book",
+        with patch("CODE.research.job4_opportunity_book.load_book",
                    side_effect=[records, *[records.iloc[:0]] * 8]):
             observed = volume_flags(Path("."), ["2017-01-03", "2017-01-04"])
         self.assertEqual(dict(observed), {"2017-01-03": {"2330"}})
