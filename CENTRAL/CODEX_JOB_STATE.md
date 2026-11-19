@@ -1,11 +1,8 @@
-task_id: JOB5-BALANCED-CAGR50-WIN60-20261119
-input_blob_sha: 81bf10e215d4058e196c3cd967dbbe4ce2634568
+task_id: JOB5-WINRATE-LOSS-ATTRIBUTION-20261119
+input_blob_sha: b59ee3cab3fbd1e90194bb20dcf12d64fdeb7f5e
 writer_thread_id: 01a1b917-f969-71b0-b767-72d2cc294418
-base_commit: 5f20b63f456230bfa6e8ca449e108a786ab39a90
-status: COMPLETE
-writer_stopped: true
-native_codex_started: true
-stop_evidence: native-writer-turn/01a1f2da-e76a-7311-ab77-61f9811e0e35
-completion_sha: 3680213409883c5024e7132a10c88ad8a143f039
-source_ci_run: 44489624857
+base_commit: fbcd205f77393a471a915b208bbbed5f816b274f
+status: PUBLISHED
+writer_stopped: false
+native_codex_started: false
 
