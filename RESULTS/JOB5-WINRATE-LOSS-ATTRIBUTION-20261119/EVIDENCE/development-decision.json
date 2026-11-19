@@ -1,0 +1,1714 @@
+{
+  "criteria": {
+    "confirmation_carriers": "At least one other carrier has same direction and sample support. They share market paths.",
+    "first_choice": "Largest development V5 lower-win gap across eligible probes, then lexicographic",
+    "minimum_development_episodes_per_side": 100,
+    "minimum_development_years_same_direction": 3,
+    "minimum_retained_known_positive_pnl": 0.85,
+    "minimum_win_lower_gap_pp": 5,
+    "policy": "Block only the flagged new stock admission. Preserve existing holdings, G and obligatory exits.",
+    "require_negative_net_profit_on_flagged_completed_v5_episodes": true
+  },
+  "development_score_median": 2.5277227052361724,
+  "probes": {
+    "joint": {
+      "five_day_negative": {
+        "flagged": {
+          "close_exposure_nav_session_sum": 67.8147536918754,
+          "completed": 116,
+          "fees_ntd": "191473.29279633425782897",
+          "fees_per_opening_nav_sum": 0.07045096303103651,
+          "gross_positive_net_nonpositive": 3,
+          "known_negative_pnl_ntd": "-924681.6516152811747438",
+          "known_net_ntd": "14061.84337856899319403",
+          "known_positive_pnl_ntd": "938743.49499385016793783",
+          "losses": 75,
+          "lower": 0.35344827586206895,
+          "mean_first_buy_nav": 0.05026600838278589,
+          "median_known_loss_ntd": "-4367.828287428177572",
+          "median_known_pnl_ntd": "-1731.97569251685947615",
+          "median_known_win_ntd": "7710.730843847228501",
+          "no_corporate_loss_price_bridge": {
+            "earlier_sell_price_timing": "39062.25571253380445730",
+            "entry_price_carry": "-713804.0916414556163820",
+            "fees": "-93939.7171501913248145",
+            "later_buy_price_carry": "-154148.59506542966380880",
+            "net": "-922830.1481445428149945"
+          },
+          "no_corporate_loss_price_bridge_count": 74,
+          "no_corporate_price_bridge_episodes": 112,
+          "rights_and_transfers_known_ntd": "15209.00000000000000000",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.5796016697994821,
+          "unknown": 0,
+          "upper": 0.35344827586206895,
+          "wins": 41
+        },
+        "observed_years": {
+          "2017": {
+            "flagged": 41,
+            "unflagged": 214,
+            "win_gap_pp": 0.6952359243218575
+          },
+          "2018": {
+            "flagged": 27,
+            "unflagged": 163,
+            "win_gap_pp": 27.516473528743468
+          },
+          "2019": {
+            "flagged": 12,
+            "unflagged": 232,
+            "win_gap_pp": 1.867816091954022
+          },
+          "2020": {
+            "flagged": 18,
+            "unflagged": 218,
+            "win_gap_pp": 9.785932721712543
+          },
+          "2021": {
+            "flagged": 18,
+            "unflagged": 204,
+            "win_gap_pp": -12.908496732026148
+          }
+        },
+        "retained_positive_pnl": 0.9570702060480732,
+        "unflagged": {
+          "close_exposure_nav_session_sum": 801.838110978378,
+          "completed": 1031,
+          "fees_ntd": "2290078.576724216829516686",
+          "fees_per_opening_nav_sum": 0.7021747651355235,
+          "gross_positive_net_nonpositive": 43,
+          "known_negative_pnl_ntd": "-11208634.13313141923693537",
+          "known_net_ntd": "9677720.177577273059265014",
+          "known_positive_pnl_ntd": "20886354.310708692296200384",
+          "losses": 587,
+          "lower": 0.42289039767216297,
+          "mean_first_buy_nav": 0.0473374658325443,
+          "median_known_loss_ntd": "-7102.811599304459092",
+          "median_known_pnl_ntd": "-1649.88642091103258425",
+          "median_known_win_ntd": "11958.574371533595577",
+          "no_corporate_loss_price_bridge": {
+            "earlier_sell_price_timing": "2476711.134396621601145995",
+            "entry_price_carry": "-8166044.6044681214320748",
+            "fees": "-1086621.22877086136440607",
+            "later_buy_price_carry": "-4038146.01130348215618513",
+            "net": "-10814100.71014584239652707"
+          },
+          "no_corporate_loss_price_bridge_count": 567,
+          "no_corporate_price_bridge_episodes": 962,
+          "rights_and_transfers_known_ntd": "276408.600000000000000000",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.2940607309289656,
+          "unknown": 8,
+          "upper": 0.4306498545101843,
+          "wins": 436
+        },
+        "unknown_feature": 28,
+        "win_gap_pp": 6.9442121810094015
+      },
+      "liquidity_below_20m": {
+        "flagged": {
+          "close_exposure_nav_session_sum": 259.20011727742263,
+          "completed": 344,
+          "fees_ntd": "613219.35504831719530954",
+          "fees_per_opening_nav_sum": 0.23108172252688414,
+          "gross_positive_net_nonpositive": 12,
+          "known_negative_pnl_ntd": "-3311670.52204206086462515",
+          "known_net_ntd": "345409.23895315188317886",
+          "known_positive_pnl_ntd": "3657079.76099521274780401",
+          "losses": 214,
+          "lower": 0.375,
+          "mean_first_buy_nav": 0.04674143707229631,
+          "median_known_loss_ntd": "-7069.58412654358743",
+          "median_known_pnl_ntd": "-2965.25804572691795725",
+          "median_known_win_ntd": "11158.91200333413819705",
+          "no_corporate_loss_price_bridge": {
+            "earlier_sell_price_timing": "1066269.333999288513358160",
+            "entry_price_carry": "-2510250.0655815696265698",
+            "fees": "-351699.31084085355926015",
+            "later_buy_price_carry": "-1515664.99232824644712285",
+            "net": "-3311345.03475138077995015"
+          },
+          "no_corporate_loss_price_bridge_count": 213,
+          "no_corporate_price_bridge_episodes": 335,
+          "rights_and_transfers_known_ntd": "23572.00000000000000000",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.3162820912445834,
+          "unknown": 1,
+          "upper": 0.37790697674418605,
+          "wins": 129
+        },
+        "observed_years": {
+          "2017": {
+            "flagged": 73,
+            "unflagged": 191,
+            "win_gap_pp": 1.4344115326687223
+          },
+          "2018": {
+            "flagged": 56,
+            "unflagged": 137,
+            "win_gap_pp": 10.51876955161627
+          },
+          "2019": {
+            "flagged": 96,
+            "unflagged": 150,
+            "win_gap_pp": 8.791666666666664
+          },
+          "2020": {
+            "flagged": 72,
+            "unflagged": 164,
+            "win_gap_pp": -0.9823848238482424
+          },
+          "2021": {
+            "flagged": 47,
+            "unflagged": 176,
+            "win_gap_pp": 11.98017408123791
+          }
+        },
+        "retained_positive_pnl": 0.8327576367319439,
+        "unflagged": {
+          "close_exposure_nav_session_sum": 619.6234714123304,
+          "completed": 818,
+          "fees_ntd": "1883804.417195695566918856",
+          "fees_per_opening_nav_sum": 0.5496517254469933,
+          "gross_positive_net_nonpositive": 34,
+          "known_negative_pnl_ntd": "-8898829.63248769470312482",
+          "known_net_ntd": "9310551.496556016634647444",
+          "known_positive_pnl_ntd": "18209381.129043711337772264",
+          "losses": 458,
+          "lower": 0.4315403422982885,
+          "mean_first_buy_nav": 0.04796889249114585,
+          "median_known_loss_ntd": "-6391.71641483323387",
+          "median_known_pnl_ntd": "-1260.773827229161806",
+          "median_known_win_ntd": "11023.241366137554775",
+          "no_corporate_loss_price_bridge": {
+            "earlier_sell_price_timing": "1448573.807410362071417635",
+            "entry_price_carry": "-6414269.5164109918356970",
+            "fees": "-839063.32840875559629122",
+            "later_buy_price_carry": "-2698011.15591267478401118",
+            "net": "-8502770.19332205958764222"
+          },
+          "no_corporate_loss_price_bridge_count": 438,
+          "no_corporate_price_bridge_episodes": 754,
+          "rights_and_transfers_known_ntd": "268045.600000000000000000",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.3347234405140873,
+          "unknown": 7,
+          "upper": 0.4400977995110024,
+          "wins": 353
+        },
+        "unknown_feature": 13,
+        "win_gap_pp": 5.654034229828852
+      },
+      "ten_day_negative": {
+        "flagged": {
+          "close_exposure_nav_session_sum": 10.297940245797468,
+          "completed": 33,
+          "fees_ntd": "39236.2131393037511819",
+          "fees_per_opening_nav_sum": 0.01555734597876939,
+          "gross_positive_net_nonpositive": 2,
+          "known_negative_pnl_ntd": "-84478.1697151184297991",
+          "known_net_ntd": "119426.6082048381649381",
+          "known_positive_pnl_ntd": "203904.7779199565947372",
+          "losses": 20,
+          "lower": 0.3939393939393939,
+          "mean_first_buy_nav": 0.04829339963542449,
+          "median_known_loss_ntd": "-3082.775496609705905",
+          "median_known_pnl_ntd": "-465.402813351327310",
+          "median_known_win_ntd": "11958.892312532223108",
+          "no_corporate_loss_price_bridge": {
+            "earlier_sell_price_timing": "22011.771512539971324145",
+            "entry_price_carry": "-68647.6305668879869720",
+            "fees": "-15141.9817805291014191",
+            "later_buy_price_carry": "-22700.3288802413364970",
+            "net": "-84478.1697151184297991"
+          },
+          "no_corporate_loss_price_bridge_count": 20,
+          "no_corporate_price_bridge_episodes": 32,
+          "rights_and_transfers_known_ntd": "1321.0000000000000000",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.5389433553204842,
+          "unknown": 0,
+          "upper": 0.3939393939393939,
+          "wins": 13
+        },
+        "observed_years": {
+          "2017": {
+            "flagged": 18,
+            "unflagged": 246,
+            "win_gap_pp": 6.504065040650408
+          },
+          "2018": {
+            "flagged": 4,
+            "unflagged": 189,
+            "win_gap_pp": 13.095238095238093
+          },
+          "2019": {
+            "flagged": 3,
+            "unflagged": 243,
+            "win_gap_pp": -23.04526748971193
+          },
+          "2020": {
+            "flagged": 3,
+            "unflagged": 233,
+            "win_gap_pp": 42.91845493562232
+          },
+          "2021": {
+            "flagged": 5,
+            "unflagged": 218,
+            "win_gap_pp": -37.33944954128441
+          }
+        },
+        "retained_positive_pnl": 0.9906752055821442,
+        "unflagged": {
+          "close_exposure_nav_session_sum": 868.5256484439557,
+          "completed": 1129,
+          "fees_ntd": "2457787.559104709011046496",
+          "fees_per_opening_nav_sum": 0.765176101995108,
+          "gross_positive_net_nonpositive": 44,
+          "known_negative_pnl_ntd": "-12126021.98481463713795087",
+          "known_net_ntd": "9536534.127304330352888204",
+          "known_positive_pnl_ntd": "21662556.112118967490839074",
+          "losses": 652,
+          "lower": 0.4154118689105403,
+          "mean_first_buy_nav": 0.04758540852316938,
+          "median_known_loss_ntd": "-6779.6274995764237515",
+          "median_known_pnl_ntd": "-1861.76490781784907465",
+          "median_known_win_ntd": "10944.271642606496397",
+          "no_corporate_loss_price_bridge": {
+            "earlier_sell_price_timing": "2492831.369897110613451650",
+            "entry_price_carry": "-8855871.9514256734752948",
+            "fees": "-1175620.65746908005413227",
+            "later_buy_price_carry": "-4190975.81936067989463703",
+            "net": "-11729637.05835832193779327"
+          },
+          "no_corporate_loss_price_bridge_count": 631,
+          "no_corporate_price_bridge_episodes": 1057,
+          "rights_and_transfers_known_ntd": "290296.600000000000000000",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.28529626937608143,
+          "unknown": 8,
+          "upper": 0.4224977856510186,
+          "wins": 469
+        },
+        "unknown_feature": 13,
+        "win_gap_pp": 2.1472474971146402
+      },
+      "two_day_negative": {
+        "flagged": {
+          "close_exposure_nav_session_sum": 156.6440130066832,
+          "completed": 250,
+          "fees_ntd": "459217.42927428052544775",
+          "fees_per_opening_nav_sum": 0.1536413274548574,
+          "gross_positive_net_nonpositive": 9,
+          "known_negative_pnl_ntd": "-1750417.37237356792774274",
+          "known_net_ntd": "509427.47278688896326025",
+          "known_positive_pnl_ntd": "2259844.84516045689100299",
+          "losses": 143,
+          "lower": 0.424,
+          "mean_first_buy_nav": 0.04826919962919813,
+          "median_known_loss_ntd": "-5760.81999133743394",
+          "median_known_pnl_ntd": "-1092.51795989728615",
+          "median_known_win_ntd": "9427.685181941182717115",
+          "no_corporate_loss_price_bridge": {
+            "earlier_sell_price_timing": "590752.874176264580380310",
+            "entry_price_carry": "-1387750.7847157265409590",
+            "fees": "-227515.32626881312054264",
+            "later_buy_price_carry": "-671990.37984695676336828",
+            "net": "-1696503.61665523091756264"
+          },
+          "no_corporate_loss_price_bridge_count": 137,
+          "no_corporate_price_bridge_episodes": 235,
+          "rights_and_transfers_known_ntd": "52303.60000000000000000",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.20504635621329273,
+          "unknown": 1,
+          "upper": 0.428,
+          "wins": 106
+        },
+        "observed_years": {
+          "2017": {
+            "flagged": 58,
+            "unflagged": 199,
+            "win_gap_pp": 1.7674579795529388
+          },
+          "2018": {
+            "flagged": 48,
+            "unflagged": 143,
+            "win_gap_pp": 3.744172494172493
+          },
+          "2019": {
+            "flagged": 51,
+            "unflagged": 194,
+            "win_gap_pp": -9.227814837275112
+          },
+          "2020": {
+            "flagged": 47,
+            "unflagged": 189,
+            "win_gap_pp": -0.2251491613193768
+          },
+          "2021": {
+            "flagged": 46,
+            "unflagged": 176,
+            "win_gap_pp": -2.4703557312252933
+          }
+        },
+        "retained_positive_pnl": 0.8966547581065285,
+        "unflagged": {
+          "close_exposure_nav_session_sum": 714.88905886998,
+          "completed": 901,
+          "fees_ntd": "2025827.954434023051653146",
+          "fees_per_opening_nav_sum": 0.6212186774768755,
+          "gross_positive_net_nonpositive": 37,
+          "known_negative_pnl_ntd": "-10401103.48958919463986243",
+          "known_net_ntd": "9170922.263835163379233554",
+          "known_positive_pnl_ntd": "19572025.753424358019095984",
+          "losses": 522,
+          "lower": 0.41287458379578246,
+          "mean_first_buy_nav": 0.04740004102861487,
+          "median_known_loss_ntd": "-7005.979830718775616",
+          "median_known_pnl_ntd": "-1992.483607953821702",
+          "median_known_win_ntd": "11850.353891706053964",
+          "no_corporate_loss_price_bridge": {
+            "earlier_sell_price_timing": "1925020.515932890825222985",
+            "entry_price_carry": "-7496652.4114971450146228",
+            "fees": "-954681.71590704119290393",
+            "later_buy_price_carry": "-3532318.70737992107778565",
+            "net": "-10058632.31885121644988493"
+          },
+          "no_corporate_loss_price_bridge_count": 507,
+          "no_corporate_price_bridge_episodes": 843,
+          "rights_and_transfers_known_ntd": "239314.000000000000000000",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.31286703043227915,
+          "unknown": 7,
+          "upper": 0.42064372918978915,
+          "wins": 372
+        },
+        "unknown_feature": 24,
+        "win_gap_pp": -1.112541620421753
+      },
+      "volume_below_recent_average": {
+        "flagged": {
+          "close_exposure_nav_session_sum": 75.96121823943841,
+          "completed": 152,
+          "fees_ntd": "218263.00555180481074807",
+          "fees_per_opening_nav_sum": 0.08114964574843415,
+          "gross_positive_net_nonpositive": 7,
+          "known_negative_pnl_ntd": "-1217992.1534728637051161",
+          "known_net_ntd": "-18783.88910768621371507",
+          "known_positive_pnl_ntd": "1199208.26436517749140103",
+          "losses": 101,
+          "lower": 0.32894736842105265,
+          "mean_first_buy_nav": 0.050672407618366756,
+          "median_known_loss_ntd": "-4172.95598154914333",
+          "median_known_pnl_ntd": "-1967.545334521437607",
+          "median_known_win_ntd": "7445.644074988044422",
+          "no_corporate_loss_price_bridge": {
+            "earlier_sell_price_timing": "299098.588795533269325055",
+            "entry_price_carry": "-1005394.8777800789036930",
+            "fees": "-128696.7866465867748510",
+            "later_buy_price_carry": "-329474.84214713667315250",
+            "net": "-1164467.9177782691358110"
+          },
+          "no_corporate_loss_price_bridge_count": 98,
+          "no_corporate_price_bridge_episodes": 146,
+          "rights_and_transfers_known_ntd": "1905.00000000000000000",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.47367773969054955,
+          "unknown": 1,
+          "upper": 0.3355263157894737,
+          "wins": 50
+        },
+        "observed_years": {
+          "2017": {
+            "flagged": 61,
+            "unflagged": 203,
+            "win_gap_pp": 6.460469999192442
+          },
+          "2018": {
+            "flagged": 30,
+            "unflagged": 163,
+            "win_gap_pp": 13.210633946830264
+          },
+          "2019": {
+            "flagged": 21,
+            "unflagged": 225,
+            "win_gap_pp": 6.349206349206349
+          },
+          "2020": {
+            "flagged": 21,
+            "unflagged": 215,
+            "win_gap_pp": 4.695459579180511
+          },
+          "2021": {
+            "flagged": 19,
+            "unflagged": 204,
+            "win_gap_pp": 18.782249742002065
+          }
+        },
+        "retained_positive_pnl": 0.9451588597213321,
+        "unflagged": {
+          "close_exposure_nav_session_sum": 802.8623704503146,
+          "completed": 1010,
+          "fees_ntd": "2278760.766692207951480326",
+          "fees_per_opening_nav_sum": 0.6995838022254431,
+          "gross_positive_net_nonpositive": 39,
+          "known_negative_pnl_ntd": "-10992508.00105689186263387",
+          "known_net_ntd": "9674744.624616854731541374",
+          "known_positive_pnl_ntd": "20667252.625673746594175244",
+          "losses": 571,
+          "lower": 0.4277227722772277,
+          "mean_first_buy_nav": 0.04714396282439157,
+          "median_known_loss_ntd": "-7215.36045053421200",
+          "median_known_pnl_ntd": "-1631.5158360460074765",
+          "median_known_win_ntd": "11867.104453445957715",
+          "no_corporate_loss_price_bridge": {
+            "earlier_sell_price_timing": "2215744.552614117315450740",
+            "entry_price_carry": "-7919124.7042124825585738",
+            "fees": "-1062065.85260302238070037",
+            "later_buy_price_carry": "-3884201.30609378455798153",
+            "net": "-10649647.31029517123178137"
+          },
+          "no_corporate_loss_price_bridge_count": 553,
+          "no_corporate_price_bridge_episodes": 943,
+          "rights_and_transfers_known_ntd": "289712.600000000000000000",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.2881278801843167,
+          "unknown": 7,
+          "upper": 0.43465346534653465,
+          "wins": 432
+        },
+        "unknown_feature": 13,
+        "win_gap_pp": 9.877540385617506
+      },
+      "weak_relative_strength": {
+        "flagged": {
+          "close_exposure_nav_session_sum": 0,
+          "completed": 0,
+          "fees_ntd": "0",
+          "fees_per_opening_nav_sum": 0,
+          "gross_positive_net_nonpositive": 0,
+          "known_negative_pnl_ntd": "0",
+          "known_net_ntd": "0",
+          "known_positive_pnl_ntd": "0",
+          "losses": 0,
+          "lower": null,
+          "mean_first_buy_nav": null,
+          "median_known_loss_ntd": null,
+          "median_known_pnl_ntd": null,
+          "median_known_win_ntd": null,
+          "no_corporate_loss_price_bridge": {
+            "earlier_sell_price_timing": "0",
+            "entry_price_carry": "0",
+            "fees": "0",
+            "later_buy_price_carry": "0",
+            "net": "0"
+          },
+          "no_corporate_loss_price_bridge_count": 0,
+          "no_corporate_price_bridge_episodes": 0,
+          "rights_and_transfers_known_ntd": "0",
+          "ties": 0,
+          "top3_share_positive_symbol_net": null,
+          "unknown": 0,
+          "upper": null,
+          "wins": 0
+        },
+        "observed_years": {
+          "2017": {
+            "flagged": 0,
+            "unflagged": 264,
+            "win_gap_pp": null
+          },
+          "2018": {
+            "flagged": 0,
+            "unflagged": 193,
+            "win_gap_pp": null
+          },
+          "2019": {
+            "flagged": 0,
+            "unflagged": 246,
+            "win_gap_pp": null
+          },
+          "2020": {
+            "flagged": 0,
+            "unflagged": 236,
+            "win_gap_pp": null
+          },
+          "2021": {
+            "flagged": 0,
+            "unflagged": 223,
+            "win_gap_pp": null
+          }
+        },
+        "retained_positive_pnl": 1.0,
+        "unflagged": {
+          "close_exposure_nav_session_sum": 878.8235886897531,
+          "completed": 1162,
+          "fees_ntd": "2497023.772244012762228396",
+          "fees_per_opening_nav_sum": 0.7807334479738773,
+          "gross_positive_net_nonpositive": 46,
+          "known_negative_pnl_ntd": "-12210500.15452975556774997",
+          "known_net_ntd": "9655960.735509168517826304",
+          "known_positive_pnl_ntd": "21866460.890038924085576274",
+          "losses": 672,
+          "lower": 0.41480206540447506,
+          "mean_first_buy_nav": 0.04760551498332809,
+          "median_known_loss_ntd": "-6588.39690514677830985",
+          "median_known_pnl_ntd": "-1825.9514715544838198",
+          "median_known_win_ntd": "11023.241366137554775",
+          "no_corporate_loss_price_bridge": {
+            "earlier_sell_price_timing": "2514843.141409650584775795",
+            "entry_price_carry": "-8924519.5819925614622668",
+            "fees": "-1190762.63924960915555137",
+            "later_buy_price_carry": "-4213676.14824092123113403",
+            "net": "-11814115.22807344036759237"
+          },
+          "no_corporate_loss_price_bridge_count": 651,
+          "no_corporate_price_bridge_episodes": 1089,
+          "rights_and_transfers_known_ntd": "291617.600000000000000000",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.28292327886556723,
+          "unknown": 8,
+          "upper": 0.42168674698795183,
+          "wins": 482
+        },
+        "unknown_feature": 13,
+        "win_gap_pp": null
+      }
+    },
+    "v5": {
+      "five_day_negative": {
+        "flagged": {
+          "close_exposure_nav_session_sum": 72.48635585207022,
+          "completed": 124,
+          "fees_ntd": "199770.03863354977265743",
+          "fees_per_opening_nav_sum": 0.0770416408199307,
+          "gross_positive_net_nonpositive": 4,
+          "known_negative_pnl_ntd": "-902432.12397504764633355",
+          "known_net_ntd": "-95336.56740387562116043",
+          "known_positive_pnl_ntd": "807095.55657117202517312",
+          "losses": 79,
+          "lower": 0.3629032258064516,
+          "mean_first_buy_nav": 0.04959649060405385,
+          "median_known_loss_ntd": "-4314.993660361253571",
+          "median_known_pnl_ntd": "-1394.517596384018865",
+          "median_known_win_ntd": "6913.437140907035666",
+          "no_corporate_loss_price_bridge": {
+            "earlier_sell_price_timing": "59403.71248625073348342",
+            "entry_price_carry": "-672241.3793813895437725",
+            "fees": "-100367.78667275395473465",
+            "later_buy_price_carry": "-185247.87021193671958835",
+            "net": "-898453.32377982917242465"
+          },
+          "no_corporate_loss_price_bridge_count": 77,
+          "no_corporate_price_bridge_episodes": 119,
+          "rights_and_transfers_known_ntd": "15542.00000000000000000",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.4365359399924682,
+          "unknown": 0,
+          "upper": 0.3629032258064516,
+          "wins": 45
+        },
+        "observed_years": {
+          "2017": {
+            "flagged": 42,
+            "unflagged": 210,
+            "win_gap_pp": 0.9523809523809545
+          },
+          "2018": {
+            "flagged": 27,
+            "unflagged": 172,
+            "win_gap_pp": 22.179155900086133
+          },
+          "2019": {
+            "flagged": 14,
+            "unflagged": 236,
+            "win_gap_pp": 6.658595641646486
+          },
+          "2020": {
+            "flagged": 20,
+            "unflagged": 218,
+            "win_gap_pp": 2.2018348623853212
+          },
+          "2021": {
+            "flagged": 21,
+            "unflagged": 199,
+            "win_gap_pp": -8.662359416128263
+          }
+        },
+        "retained_positive_pnl": 0.959456393970689,
+        "unflagged": {
+          "close_exposure_nav_session_sum": 808.8111072789825,
+          "completed": 1035,
+          "fees_ntd": "2195264.607614769187940787",
+          "fees_per_opening_nav_sum": 0.7203058890402521,
+          "gross_positive_net_nonpositive": 41,
+          "known_negative_pnl_ntd": "-10322242.531046546544013857",
+          "known_net_ntd": "8737244.193165940378952413",
+          "known_positive_pnl_ntd": "19059486.72421248692296627",
+          "losses": 595,
+          "lower": 0.41642512077294686,
+          "mean_first_buy_nav": 0.04712486984910291,
+          "median_known_loss_ntd": "-6735.61956462774227",
+          "median_known_pnl_ntd": "-1795.38442367500054905",
+          "median_known_win_ntd": "10928.580149110982189",
+          "no_corporate_loss_price_bridge": {
+            "earlier_sell_price_timing": "2512979.736064431374355010",
+            "entry_price_carry": "-7503730.0274307842433787550",
+            "fees": "-1025551.704891546969289717",
+            "later_buy_price_carry": "-4039345.788243223305239340",
+            "net": "-10055647.784501123360410317"
+          },
+          "no_corporate_loss_price_bridge_count": 579,
+          "no_corporate_price_bridge_episodes": 966,
+          "rights_and_transfers_known_ntd": "251940.700000000000000000",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.284877882889701,
+          "unknown": 9,
+          "upper": 0.4251207729468599,
+          "wins": 431
+        },
+        "unknown_feature": 29,
+        "win_gap_pp": 5.352189496649523
+      },
+      "liquidity_below_20m": {
+        "flagged": {
+          "close_exposure_nav_session_sum": 258.1187139066635,
+          "completed": 352,
+          "fees_ntd": "608221.968224166652253697",
+          "fees_per_opening_nav_sum": 0.23738439267143674,
+          "gross_positive_net_nonpositive": 16,
+          "known_negative_pnl_ntd": "-3119328.170578828621587697",
+          "known_net_ntd": "208404.806418201692386003",
+          "known_positive_pnl_ntd": "3327732.97699703031397370",
+          "losses": 227,
+          "lower": 0.3494318181818182,
+          "mean_first_buy_nav": 0.046732549181982046,
+          "median_known_loss_ntd": "-6654.9713548343723878",
+          "median_known_pnl_ntd": "-2936.966312346088799",
+          "median_known_win_ntd": "10467.600571060510849",
+          "no_corporate_loss_price_bridge": {
+            "earlier_sell_price_timing": "1091098.40172664592203138",
+            "entry_price_carry": "-2420179.1711547128335817550",
+            "fees": "-352607.345162055502072697",
+            "later_buy_price_carry": "-1437640.055988707068502015",
+            "net": "-3119328.170578828621587697"
+          },
+          "no_corporate_loss_price_bridge_count": 227,
+          "no_corporate_price_bridge_episodes": 342,
+          "rights_and_transfers_known_ntd": "34168.000000000000000000",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.2765985190103817,
+          "unknown": 2,
+          "upper": 0.35511363636363635,
+          "wins": 123
+        },
+        "observed_years": {
+          "2017": {
+            "flagged": 72,
+            "unflagged": 189,
+            "win_gap_pp": 5.489417989417989
+          },
+          "2018": {
+            "flagged": 64,
+            "unflagged": 138,
+            "win_gap_pp": 15.466485507246375
+          },
+          "2019": {
+            "flagged": 95,
+            "unflagged": 157,
+            "win_gap_pp": 10.707341602413678
+          },
+          "2020": {
+            "flagged": 72,
+            "unflagged": 166,
+            "win_gap_pp": 0.5020080321285147
+          },
+          "2021": {
+            "flagged": 49,
+            "unflagged": 172,
+            "win_gap_pp": 12.399145704793547
+          }
+        },
+        "retained_positive_pnl": 0.832834794230197,
+        "unflagged": {
+          "close_exposure_nav_session_sum": 633.0217753237696,
+          "completed": 822,
+          "fees_ntd": "1801980.67236618725967670",
+          "fees_per_opening_nav_sum": 0.5682322602676344,
+          "gross_positive_net_nonpositive": 29,
+          "known_negative_pnl_ntd": "-8189120.11560947956363217",
+          "known_net_ntd": "8389551.54812662152877880",
+          "known_positive_pnl_ntd": "16578671.66373610109241097",
+          "losses": 457,
+          "lower": 0.43552311435523117,
+          "mean_first_buy_nav": 0.04762950593447202,
+          "median_known_loss_ntd": "-6273.558961564899329",
+          "median_known_pnl_ntd": "-1318.6192523874019046",
+          "median_known_win_ntd": "10119.182356186654865",
+          "no_corporate_loss_price_bridge": {
+            "earlier_sell_price_timing": "1482457.779674176538928050",
+            "entry_price_carry": "-5799404.0637864875224795",
+            "fees": "-783206.04752879716820413",
+            "later_buy_price_carry": "-2818394.237227729046993070",
+            "net": "-7918546.56886883790611973"
+          },
+          "no_corporate_loss_price_bridge_count": 439,
+          "no_corporate_price_bridge_episodes": 758,
+          "rights_and_transfers_known_ntd": "233314.70000000000000000",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.3229125462379763,
+          "unknown": 7,
+          "upper": 0.4440389294403893,
+          "wins": 358
+        },
+        "unknown_feature": 14,
+        "win_gap_pp": 8.6091296173413
+      },
+      "ten_day_negative": {
+        "flagged": {
+          "close_exposure_nav_session_sum": 10.593468150867006,
+          "completed": 34,
+          "fees_ntd": "35931.67693864266419555",
+          "fees_per_opening_nav_sum": 0.01639094267647491,
+          "gross_positive_net_nonpositive": 0,
+          "known_negative_pnl_ntd": "-98452.12329191491876374",
+          "known_net_ntd": "58684.06571081777182275",
+          "known_positive_pnl_ntd": "157136.18900273269058649",
+          "losses": 22,
+          "lower": 0.35294117647058826,
+          "mean_first_buy_nav": 0.04715088406154463,
+          "median_known_loss_ntd": "-3217.71104623897994",
+          "median_known_pnl_ntd": "-2012.07212406433256807",
+          "median_known_win_ntd": "11875.5547116284509694",
+          "no_corporate_loss_price_bridge": {
+            "earlier_sell_price_timing": "12831.01037164829425390",
+            "entry_price_carry": "-70765.391127294370355",
+            "fees": "-15958.72011889264650374",
+            "later_buy_price_carry": "-24559.0224173762440285",
+            "net": "-98452.12329191491876374"
+          },
+          "no_corporate_loss_price_bridge_count": 22,
+          "no_corporate_price_bridge_episodes": 33,
+          "rights_and_transfers_known_ntd": "1334.00000000000000000",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.5719467947774279,
+          "unknown": 0,
+          "upper": 0.35294117647058826,
+          "wins": 12
+        },
+        "observed_years": {
+          "2017": {
+            "flagged": 19,
+            "unflagged": 242,
+            "win_gap_pp": 7.67725097868639
+          },
+          "2018": {
+            "flagged": 4,
+            "unflagged": 198,
+            "win_gap_pp": 12.373737373737375
+          },
+          "2019": {
+            "flagged": 4,
+            "unflagged": 248,
+            "win_gap_pp": -7.661290322580644
+          },
+          "2020": {
+            "flagged": 3,
+            "unflagged": 235,
+            "win_gap_pp": 42.5531914893617
+          },
+          "2021": {
+            "flagged": 4,
+            "unflagged": 217,
+            "win_gap_pp": -31.22119815668203
+          }
+        },
+        "retained_positive_pnl": 0.9921064269428767,
+        "unflagged": {
+          "close_exposure_nav_session_sum": 880.5470210795661,
+          "completed": 1140,
+          "fees_ntd": "2374270.963651711247734847",
+          "fees_per_opening_nav_sum": 0.7892257102625962,
+          "gross_positive_net_nonpositive": 45,
+          "known_negative_pnl_ntd": "-11209996.162896393266456127",
+          "known_net_ntd": "8539272.288834005449342053",
+          "known_positive_pnl_ntd": "19749268.45173039871579818",
+          "losses": 662,
+          "lower": 0.4114035087719298,
+          "mean_first_buy_nav": 0.047366825554474704,
+          "median_known_loss_ntd": "-6514.348244077614879275",
+          "median_known_pnl_ntd": "-1783.5807352743820841",
+          "median_known_win_ntd": "10174.287675919528143",
+          "no_corporate_loss_price_bridge": {
+            "earlier_sell_price_timing": "2560725.171029174166705530",
+            "entry_price_carry": "-8148817.8438139059857062550",
+            "fees": "-1119854.672571960023773087",
+            "later_buy_price_carry": "-4231475.270799059871466585",
+            "net": "-10939422.616155751608943687"
+          },
+          "no_corporate_loss_price_bridge_count": 644,
+          "no_corporate_price_bridge_episodes": 1067,
+          "rights_and_transfers_known_ntd": "266148.700000000000000000",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.2741969148200892,
+          "unknown": 9,
+          "upper": 0.4192982456140351,
+          "wins": 469
+        },
+        "unknown_feature": 14,
+        "win_gap_pp": 5.846233230134157
+      },
+      "two_day_negative": {
+        "flagged": {
+          "close_exposure_nav_session_sum": 161.93217972884543,
+          "completed": 259,
+          "fees_ntd": "438881.52286633778121017",
+          "fees_per_opening_nav_sum": 0.15934558600735862,
+          "gross_positive_net_nonpositive": 10,
+          "known_negative_pnl_ntd": "-1592985.64388283401234471",
+          "known_net_ntd": "694469.56098949594224113",
+          "known_positive_pnl_ntd": "2287455.20487232995458584",
+          "losses": 152,
+          "lower": 0.4092664092664093,
+          "mean_first_buy_nav": 0.04827487869309374,
+          "median_known_loss_ntd": "-5115.6255214783620885",
+          "median_known_pnl_ntd": "-1208.4954533749602258",
+          "median_known_win_ntd": "7312.7804264123326255",
+          "no_corporate_loss_price_bridge": {
+            "earlier_sell_price_timing": "568892.915673728260334125",
+            "entry_price_carry": "-1279701.496220269781816",
+            "fees": "-223438.97087489974325521",
+            "later_buy_price_carry": "-611719.46801300685053485",
+            "net": "-1545967.01943444774326521"
+          },
+          "no_corporate_loss_price_bridge_count": 148,
+          "no_corporate_price_bridge_episodes": 247,
+          "rights_and_transfers_known_ntd": "47165.60000000000000000",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.32474222132129876,
+          "unknown": 1,
+          "upper": 0.41312741312741313,
+          "wins": 106
+        },
+        "observed_years": {
+          "2017": {
+            "flagged": 58,
+            "unflagged": 195,
+            "win_gap_pp": 5.517241379310345
+          },
+          "2018": {
+            "flagged": 52,
+            "unflagged": 148,
+            "win_gap_pp": 1.2993762993763036
+          },
+          "2019": {
+            "flagged": 58,
+            "unflagged": 193,
+            "win_gap_pp": -10.103626943005183
+          },
+          "2020": {
+            "flagged": 46,
+            "unflagged": 192,
+            "win_gap_pp": 3.577898550724634
+          },
+          "2021": {
+            "flagged": 45,
+            "unflagged": 175,
+            "win_gap_pp": 0.12698412698413097
+          }
+        },
+        "retained_positive_pnl": 0.8850920663842582,
+        "unflagged": {
+          "close_exposure_nav_session_sum": 720.9868881382898,
+          "completed": 903,
+          "fees_ntd": "1959088.081499738719526607",
+          "fees_per_opening_nav_sum": 0.6397825343553292,
+          "gross_positive_net_nonpositive": 35,
+          "known_negative_pnl_ntd": "-9637274.281623251888577697",
+          "known_net_ntd": "7947592.391275888962227293",
+          "known_positive_pnl_ntd": "17584866.67289914085080499",
+          "losses": 524,
+          "lower": 0.4108527131782946,
+          "mean_first_buy_nav": 0.047124329759896846,
+          "median_known_loss_ntd": "-6715.054401073481275",
+          "median_known_pnl_ntd": "-1948.5394396670343400",
+          "median_known_win_ntd": "10690.699606473252457",
+          "no_corporate_loss_price_bridge": {
+            "earlier_sell_price_timing": "2003490.532876953847504305",
+            "entry_price_carry": "-6900408.2726777135169802550",
+            "fees": "-903543.681721859204844157",
+            "later_buy_price_carry": "-3613257.937808377342829840",
+            "net": "-9413719.359330996500144757"
+          },
+          "no_corporate_loss_price_bridge_count": 510,
+          "no_corporate_price_bridge_episodes": 841,
+          "rights_and_transfers_known_ntd": "220317.100000000000000000",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.2775777314689829,
+          "unknown": 8,
+          "upper": 0.41971207087486156,
+          "wins": 371
+        },
+        "unknown_feature": 26,
+        "win_gap_pp": 0.15863039118853006
+      },
+      "volume_below_recent_average": {
+        "flagged": {
+          "close_exposure_nav_session_sum": 79.21081437901954,
+          "completed": 157,
+          "fees_ntd": "212504.02020019310537434",
+          "fees_per_opening_nav_sum": 0.08612479866106991,
+          "gross_positive_net_nonpositive": 8,
+          "known_negative_pnl_ntd": "-1195093.97586086097875377",
+          "known_net_ntd": "-511116.33771693146865304",
+          "known_positive_pnl_ntd": "683977.63814392951010073",
+          "losses": 108,
+          "lower": 0.3057324840764331,
+          "mean_first_buy_nav": 0.050583254615656256,
+          "median_known_loss_ntd": "-4368.262919392330332",
+          "median_known_pnl_ntd": "-2189.7596216159110675",
+          "median_known_win_ntd": "6930.914821660415648",
+          "no_corporate_loss_price_bridge": {
+            "earlier_sell_price_timing": "298262.42415719421618805",
+            "entry_price_carry": "-952544.0593552672619775",
+            "fees": "-137131.39057670939045457",
+            "later_buy_price_carry": "-346212.08028723986435454",
+            "net": "-1137625.10606202260281457"
+          },
+          "no_corporate_loss_price_bridge_count": 105,
+          "no_corporate_price_bridge_episodes": 150,
+          "rights_and_transfers_known_ntd": "4931.00000000000000000",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.34335601892862594,
+          "unknown": 1,
+          "upper": 0.31210191082802546,
+          "wins": 48
+        },
+        "observed_years": {
+          "2017": {
+            "flagged": 62,
+            "unflagged": 199,
+            "win_gap_pp": 10.560868860431189
+          },
+          "2018": {
+            "flagged": 34,
+            "unflagged": 168,
+            "win_gap_pp": 5.7422969187675035
+          },
+          "2019": {
+            "flagged": 21,
+            "unflagged": 231,
+            "win_gap_pp": 9.956709956709958
+          },
+          "2020": {
+            "flagged": 22,
+            "unflagged": 216,
+            "win_gap_pp": 6.228956228956228
+          },
+          "2021": {
+            "flagged": 18,
+            "unflagged": 203,
+            "win_gap_pp": 30.13136288998358
+          }
+        },
+        "retained_positive_pnl": 0.9656410945792133,
+        "unflagged": {
+          "close_exposure_nav_session_sum": 811.9296748514136,
+          "completed": 1017,
+          "fees_ntd": "2197698.620390160806556057",
+          "fees_per_opening_nav_sum": 0.7194918542780012,
+          "gross_positive_net_nonpositive": 37,
+          "known_negative_pnl_ntd": "-10113354.310327447206466097",
+          "known_net_ntd": "9109072.692261754689817843",
+          "known_positive_pnl_ntd": "19222427.00258920189628394",
+          "losses": 576,
+          "lower": 0.4257620452310718,
+          "mean_first_buy_nav": 0.046863068058540465,
+          "median_known_loss_ntd": "-6985.22495545496108",
+          "median_known_pnl_ntd": "-1624.23231971256317",
+          "median_known_win_ntd": "10928.580149110982189",
+          "no_corporate_loss_price_bridge": {
+            "earlier_sell_price_timing": "2275293.757243628244771380",
+            "entry_price_carry": "-7267039.1755859330940837550",
+            "fees": "-998682.002114143279822257",
+            "later_buy_price_carry": "-3909822.212929196251140545",
+            "net": "-9900249.633385643924892857"
+          },
+          "no_corporate_loss_price_bridge_count": 561,
+          "no_corporate_price_bridge_episodes": 950,
+          "rights_and_transfers_known_ntd": "262551.700000000000000000",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.28269509003683274,
+          "unknown": 8,
+          "upper": 0.4336283185840708,
+          "wins": 433
+        },
+        "unknown_feature": 14,
+        "win_gap_pp": 12.00295611546387
+      },
+      "weak_relative_strength": {
+        "flagged": {
+          "close_exposure_nav_session_sum": 0,
+          "completed": 0,
+          "fees_ntd": "0",
+          "fees_per_opening_nav_sum": 0,
+          "gross_positive_net_nonpositive": 0,
+          "known_negative_pnl_ntd": "0",
+          "known_net_ntd": "0",
+          "known_positive_pnl_ntd": "0",
+          "losses": 0,
+          "lower": null,
+          "mean_first_buy_nav": null,
+          "median_known_loss_ntd": null,
+          "median_known_pnl_ntd": null,
+          "median_known_win_ntd": null,
+          "no_corporate_loss_price_bridge": {
+            "earlier_sell_price_timing": "0",
+            "entry_price_carry": "0",
+            "fees": "0",
+            "later_buy_price_carry": "0",
+            "net": "0"
+          },
+          "no_corporate_loss_price_bridge_count": 0,
+          "no_corporate_price_bridge_episodes": 0,
+          "rights_and_transfers_known_ntd": "0",
+          "ties": 0,
+          "top3_share_positive_symbol_net": null,
+          "unknown": 0,
+          "upper": null,
+          "wins": 0
+        },
+        "observed_years": {
+          "2017": {
+            "flagged": 0,
+            "unflagged": 261,
+            "win_gap_pp": null
+          },
+          "2018": {
+            "flagged": 0,
+            "unflagged": 202,
+            "win_gap_pp": null
+          },
+          "2019": {
+            "flagged": 0,
+            "unflagged": 252,
+            "win_gap_pp": null
+          },
+          "2020": {
+            "flagged": 0,
+            "unflagged": 238,
+            "win_gap_pp": null
+          },
+          "2021": {
+            "flagged": 0,
+            "unflagged": 221,
+            "win_gap_pp": null
+          }
+        },
+        "retained_positive_pnl": 1.0,
+        "unflagged": {
+          "close_exposure_nav_session_sum": 891.1404892304331,
+          "completed": 1174,
+          "fees_ntd": "2410202.640590353911930397",
+          "fees_per_opening_nav_sum": 0.8056166529390711,
+          "gross_positive_net_nonpositive": 45,
+          "known_negative_pnl_ntd": "-11308448.286188308185219867",
+          "known_net_ntd": "8597956.354544823221164803",
+          "known_positive_pnl_ntd": "19906404.64073313140638467",
+          "losses": 684,
+          "lower": 0.4097103918228279,
+          "mean_first_buy_nav": 0.04736057171226038,
+          "median_known_loss_ntd": "-6399.5428427577222635",
+          "median_known_pnl_ntd": "-1807.188112075619014",
+          "median_known_win_ntd": "10467.600571060510849",
+          "no_corporate_loss_price_bridge": {
+            "earlier_sell_price_timing": "2573556.181400822460959430",
+            "entry_price_carry": "-8219583.2349412003560612550",
+            "fees": "-1135813.392690852670276827",
+            "later_buy_price_carry": "-4256034.293216436115495085",
+            "net": "-11037874.739447666527707427"
+          },
+          "no_corporate_loss_price_bridge_count": 666,
+          "no_corporate_price_bridge_episodes": 1100,
+          "rights_and_transfers_known_ntd": "267482.700000000000000000",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.27288230398606605,
+          "unknown": 9,
+          "upper": 0.41737649063032367,
+          "wins": 481
+        },
+        "unknown_feature": 14,
+        "win_gap_pp": null
+      }
+    },
+    "winner_add": {
+      "five_day_negative": {
+        "flagged": {
+          "close_exposure_nav_session_sum": 72.73234044519272,
+          "completed": 124,
+          "fees_ntd": "212391.58057241532656693",
+          "fees_per_opening_nav_sum": 0.07506732358432233,
+          "gross_positive_net_nonpositive": 5,
+          "known_negative_pnl_ntd": "-907992.48299556430918046",
+          "known_net_ntd": "64026.62350029970574507",
+          "known_positive_pnl_ntd": "972019.10649586401492553",
+          "losses": 78,
+          "lower": 0.3629032258064516,
+          "mean_first_buy_nav": 0.04945142413347491,
+          "median_known_loss_ntd": "-4353.3695690579293895",
+          "median_known_pnl_ntd": "-1402.01098642477206",
+          "median_known_win_ntd": "7322.449894810711964",
+          "no_corporate_loss_price_bridge": {
+            "earlier_sell_price_timing": "41810.82559693252114545",
+            "entry_price_carry": "-710061.6645619863849270",
+            "fees": "-100118.85875242181201116",
+            "later_buy_price_carry": "-137771.28180735043328830",
+            "net": "-906140.97952482594943116"
+          },
+          "no_corporate_loss_price_bridge_count": 77,
+          "no_corporate_price_bridge_episodes": 119,
+          "rights_and_transfers_known_ntd": "14599.00000000000000000",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.5390025761983279,
+          "unknown": 1,
+          "upper": 0.3709677419354839,
+          "wins": 45
+        },
+        "observed_years": {
+          "2017": {
+            "flagged": 41,
+            "unflagged": 214,
+            "win_gap_pp": 0.6952359243218575
+          },
+          "2018": {
+            "flagged": 27,
+            "unflagged": 173,
+            "win_gap_pp": 23.678013273389
+          },
+          "2019": {
+            "flagged": 14,
+            "unflagged": 236,
+            "win_gap_pp": 6.658595641646486
+          },
+          "2020": {
+            "flagged": 19,
+            "unflagged": 219,
+            "win_gap_pp": 6.536890170632059
+          },
+          "2021": {
+            "flagged": 23,
+            "unflagged": 201,
+            "win_gap_pp": -9.88535582954791
+          }
+        },
+        "retained_positive_pnl": 0.9537705209970484,
+        "unflagged": {
+          "close_exposure_nav_session_sum": 800.3209670242418,
+          "completed": 1043,
+          "fees_ntd": "2204427.705062397910357876",
+          "fees_per_opening_nav_sum": 0.7005089966084439,
+          "gross_positive_net_nonpositive": 43,
+          "known_negative_pnl_ntd": "-10841150.09790165505281855",
+          "known_net_ntd": "9170728.664944486157893124",
+          "known_positive_pnl_ntd": "20011878.762846141210711674",
+          "losses": 596,
+          "lower": 0.4199424736337488,
+          "mean_first_buy_nav": 0.047098598452658014,
+          "median_known_loss_ntd": "-6846.094448272543458",
+          "median_known_pnl_ntd": "-1730.253214906860133",
+          "median_known_win_ntd": "10895.8527096476682335",
+          "no_corporate_loss_price_bridge": {
+            "earlier_sell_price_timing": "2523561.0264253382601178380",
+            "entry_price_carry": "-7975147.2786296489980738",
+            "fees": "-1063914.17626709853318955",
+            "later_buy_price_carry": "-3939999.12884878544325475",
+            "net": "-10455499.55732019609877255"
+          },
+          "no_corporate_loss_price_bridge_count": 577,
+          "no_corporate_price_bridge_episodes": 972,
+          "rights_and_transfers_known_ntd": "271713.100000000000000000",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.2944531423317467,
+          "unknown": 9,
+          "upper": 0.42857142857142855,
+          "wins": 438
+        },
+        "unknown_feature": 29,
+        "win_gap_pp": 5.703924782729719
+      },
+      "liquidity_below_20m": {
+        "flagged": {
+          "close_exposure_nav_session_sum": 257.1871368225303,
+          "completed": 354,
+          "fees_ntd": "604995.22186515804856703",
+          "fees_per_opening_nav_sum": 0.2301975423910159,
+          "gross_positive_net_nonpositive": 14,
+          "known_negative_pnl_ntd": "-3232122.26755280185180799",
+          "known_net_ntd": "333377.97303867468162517",
+          "known_positive_pnl_ntd": "3565500.24059147653343316",
+          "losses": 222,
+          "lower": 0.3672316384180791,
+          "mean_first_buy_nav": 0.0467191628940385,
+          "median_known_loss_ntd": "-6539.44433839779714065",
+          "median_known_pnl_ntd": "-2515.224758499886511",
+          "median_known_win_ntd": "10705.905934980240249",
+          "no_corporate_loss_price_bridge": {
+            "earlier_sell_price_timing": "1049873.627289557368528200",
+            "entry_price_carry": "-2504491.5511607345562488",
+            "fees": "-352612.53036702814243399",
+            "later_buy_price_carry": "-1424891.81331459597280565",
+            "net": "-3232122.26755280185180799"
+          },
+          "no_corporate_loss_price_bridge_count": 222,
+          "no_corporate_price_bridge_episodes": 344,
+          "rights_and_transfers_known_ntd": "34339.00000000000000000",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.3119281078058628,
+          "unknown": 2,
+          "upper": 0.3728813559322034,
+          "wins": 130
+        },
+        "observed_years": {
+          "2017": {
+            "flagged": 73,
+            "unflagged": 191,
+            "win_gap_pp": 1.4344115326687223
+          },
+          "2018": {
+            "flagged": 65,
+            "unflagged": 138,
+            "win_gap_pp": 15.785953177257522
+          },
+          "2019": {
+            "flagged": 95,
+            "unflagged": 157,
+            "win_gap_pp": 9.017767348307077
+          },
+          "2020": {
+            "flagged": 72,
+            "unflagged": 166,
+            "win_gap_pp": -2.2757697456492587
+          },
+          "2021": {
+            "flagged": 49,
+            "unflagged": 176,
+            "win_gap_pp": 10.760667903525045
+          }
+        },
+        "retained_positive_pnl": 0.8304238904298288,
+        "unflagged": {
+          "close_exposure_nav_session_sum": 625.0294060980946,
+          "completed": 828,
+          "fees_ntd": "1826976.921999424523423506",
+          "fees_per_opening_nav_sum": 0.5534717612589307,
+          "gross_positive_net_nonpositive": 34,
+          "known_negative_pnl_ntd": "-8593974.23647386410070492",
+          "known_net_ntd": "8866018.936187879293411294",
+          "known_positive_pnl_ntd": "17459993.172661743394116214",
+          "losses": 462,
+          "lower": 0.4323671497584541,
+          "mean_first_buy_nav": 0.04758339776962655,
+          "median_known_loss_ntd": "-6272.8218643083827855",
+          "median_known_pnl_ntd": "-1325.5926914567016923",
+          "median_known_win_ntd": "9410.9073927341165476",
+          "no_corporate_loss_price_bridge": {
+            "earlier_sell_price_timing": "1514559.5173776727202305880",
+            "entry_price_carry": "-6225354.9662043937120620",
+            "fees": "-821428.48387837222935062",
+            "later_buy_price_carry": "-2674248.25971657284895920",
+            "net": "-8206472.19242166678690962"
+          },
+          "no_corporate_loss_price_bridge_count": 442,
+          "no_corporate_price_bridge_episodes": 762,
+          "rights_and_transfers_known_ntd": "251973.100000000000000000",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.3355595818012485,
+          "unknown": 8,
+          "upper": 0.4420289855072464,
+          "wins": 358
+        },
+        "unknown_feature": 14,
+        "win_gap_pp": 6.513551134037499
+      },
+      "ten_day_negative": {
+        "flagged": {
+          "close_exposure_nav_session_sum": 10.4918197891038,
+          "completed": 34,
+          "fees_ntd": "39108.6692082473740847",
+          "fees_per_opening_nav_sum": 0.01600072079933977,
+          "gross_positive_net_nonpositive": 2,
+          "known_negative_pnl_ntd": "-87134.9644051811449699",
+          "known_net_ntd": "108593.3623170830864753",
+          "known_positive_pnl_ntd": "195728.3267222642314452",
+          "losses": 21,
+          "lower": 0.38235294117647056,
+          "mean_first_buy_nav": 0.04826643238593231,
+          "median_known_loss_ntd": "-3027.26278298870893",
+          "median_known_pnl_ntd": "-985.458167124672255",
+          "median_known_win_ntd": "11958.892312532223108",
+          "no_corporate_loss_price_bridge": {
+            "earlier_sell_price_timing": "11270.326892621448349940",
+            "entry_price_carry": "-70404.0726578144506770",
+            "fees": "-15523.2713992933428299",
+            "later_buy_price_carry": "-12477.9472406948199785",
+            "net": "-87134.9644051811449699"
+          },
+          "no_corporate_loss_price_bridge_count": 21,
+          "no_corporate_price_bridge_episodes": 33,
+          "rights_and_transfers_known_ntd": "1321.0000000000000000",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.5320755727694373,
+          "unknown": 0,
+          "upper": 0.38235294117647056,
+          "wins": 13
+        },
+        "observed_years": {
+          "2017": {
+            "flagged": 18,
+            "unflagged": 246,
+            "win_gap_pp": 6.504065040650408
+          },
+          "2018": {
+            "flagged": 4,
+            "unflagged": 199,
+            "win_gap_pp": 13.693467336683419
+          },
+          "2019": {
+            "flagged": 4,
+            "unflagged": 248,
+            "win_gap_pp": -7.661290322580644
+          },
+          "2020": {
+            "flagged": 3,
+            "unflagged": 235,
+            "win_gap_pp": 43.40425531914894
+          },
+          "2021": {
+            "flagged": 5,
+            "unflagged": 220,
+            "win_gap_pp": -37.727272727272734
+          }
+        },
+        "retained_positive_pnl": 0.9906911103804231,
+        "unflagged": {
+          "close_exposure_nav_session_sum": 871.7247231315212,
+          "completed": 1148,
+          "fees_ntd": "2392863.474656335197905836",
+          "fees_per_opening_nav_sum": 0.7676685828506069,
+          "gross_positive_net_nonpositive": 46,
+          "known_negative_pnl_ntd": "-11738961.53962148480754301",
+          "known_net_ntd": "9090803.546909470888561164",
+          "known_positive_pnl_ntd": "20829765.086530955696104174",
+          "losses": 663,
+          "lower": 0.4137630662020906,
+          "mean_first_buy_nav": 0.04729667100750759,
+          "median_known_loss_ntd": "-6530.8087890214325826",
+          "median_known_pnl_ntd": "-1730.253214906860133",
+          "median_known_win_ntd": "10253.085795607120998",
+          "no_corporate_loss_price_bridge": {
+            "earlier_sell_price_timing": "2553162.8177746086404088480",
+            "entry_price_carry": "-8659442.4447073138176338",
+            "fees": "-1158517.74284610702895471",
+            "later_buy_price_carry": "-4086662.12579047400178635",
+            "net": "-11351459.49556928749374771"
+          },
+          "no_corporate_loss_price_bridge_count": 643,
+          "no_corporate_price_bridge_episodes": 1073,
+          "rights_and_transfers_known_ntd": "284991.100000000000000000",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.2848931006367183,
+          "unknown": 10,
+          "upper": 0.42247386759581884,
+          "wins": 475
+        },
+        "unknown_feature": 14,
+        "win_gap_pp": 3.1410125025620017
+      },
+      "two_day_negative": {
+        "flagged": {
+          "close_exposure_nav_session_sum": 161.53273190439776,
+          "completed": 263,
+          "fees_ntd": "453495.28927293337529520",
+          "fees_per_opening_nav_sum": 0.15798894471211603,
+          "gross_positive_net_nonpositive": 12,
+          "known_negative_pnl_ntd": "-1613727.02807474316251930",
+          "known_net_ntd": "473696.75228942579888880",
+          "known_positive_pnl_ntd": "2087423.78036416896140810",
+          "losses": 150,
+          "lower": 0.4220532319391635,
+          "mean_first_buy_nav": 0.0477429389795273,
+          "median_known_loss_ntd": "-5144.48931821045438035",
+          "median_known_pnl_ntd": "-1020.730282704970133",
+          "median_known_win_ntd": "7599.414160723768647",
+          "no_corporate_loss_price_bridge": {
+            "earlier_sell_price_timing": "561224.354295713174397910",
+            "entry_price_carry": "-1303429.3782788116512390",
+            "fees": "-223086.30101859016078520",
+            "later_buy_price_carry": "-597606.60788519259262760",
+            "net": "-1562897.93288688125748920"
+          },
+          "no_corporate_loss_price_bridge_count": 144,
+          "no_corporate_price_bridge_episodes": 248,
+          "rights_and_transfers_known_ntd": "49366.60000000000000000",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.19174153525082008,
+          "unknown": 2,
+          "upper": 0.4296577946768061,
+          "wins": 111
+        },
+        "observed_years": {
+          "2017": {
+            "flagged": 58,
+            "unflagged": 199,
+            "win_gap_pp": 1.7674579795529388
+          },
+          "2018": {
+            "flagged": 52,
+            "unflagged": 149,
+            "win_gap_pp": 3.0588538977800726
+          },
+          "2019": {
+            "flagged": 58,
+            "unflagged": 193,
+            "win_gap_pp": -10.103626943005183
+          },
+          "2020": {
+            "flagged": 48,
+            "unflagged": 190,
+            "win_gap_pp": 1.4912280701754377
+          },
+          "2021": {
+            "flagged": 47,
+            "unflagged": 177,
+            "win_gap_pp": -1.7429979564851539
+          }
+        },
+        "retained_positive_pnl": 0.9007215874876243,
+        "unflagged": {
+          "close_exposure_nav_session_sum": 713.3932999369345,
+          "completed": 908,
+          "fees_ntd": "1966722.838966553461004736",
+          "fees_per_opening_nav_sum": 0.6198069276001097,
+          "gross_positive_net_nonpositive": 36,
+          "known_negative_pnl_ntd": "-10153607.17211495795153571",
+          "known_net_ntd": "8750339.715565818340568264",
+          "known_positive_pnl_ntd": "18903946.887680776292103974",
+          "losses": 527,
+          "lower": 0.4107929515418502,
+          "mean_first_buy_nav": 0.047178825731057326,
+          "median_known_loss_ntd": "-6931.18412757598626",
+          "median_known_pnl_ntd": "-1978.069664898591647415",
+          "median_known_win_ntd": "10865.301919075438019",
+          "no_corporate_loss_price_bridge": {
+            "earlier_sell_price_timing": "2004147.4977265576068653780",
+            "entry_price_carry": "-7386327.1893634294633868",
+            "fees": "-942580.36736775630877151",
+            "later_buy_price_carry": "-3492174.16424599317037545",
+            "net": "-9816934.22325062254277051"
+          },
+          "no_corporate_loss_price_bridge_count": 513,
+          "no_corporate_price_bridge_episodes": 847,
+          "rights_and_transfers_known_ntd": "236945.500000000000000000",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.3100599386772469,
+          "unknown": 8,
+          "upper": 0.4196035242290749,
+          "wins": 373
+        },
+        "unknown_feature": 25,
+        "win_gap_pp": -1.1260280397313305
+      },
+      "volume_below_recent_average": {
+        "flagged": {
+          "close_exposure_nav_session_sum": 79.69551511793401,
+          "completed": 158,
+          "fees_ntd": "228836.23265915463451130",
+          "fees_per_opening_nav_sum": 0.0842059715528958,
+          "gross_positive_net_nonpositive": 9,
+          "known_negative_pnl_ntd": "-1214322.64498044364011713",
+          "known_net_ntd": "-37455.36342504446756930",
+          "known_positive_pnl_ntd": "1176867.28155539917254783",
+          "losses": 104,
+          "lower": 0.3291139240506329,
+          "mean_first_buy_nav": 0.05065297761233871,
+          "median_known_loss_ntd": "-4267.968938839227551665",
+          "median_known_pnl_ntd": "-1947.3583435117794017",
+          "median_known_win_ntd": "7367.1728024724300345",
+          "no_corporate_loss_price_bridge": {
+            "earlier_sell_price_timing": "280459.655152953009334350",
+            "entry_price_carry": "-992233.4747774486060780",
+            "fees": "-136006.26346159007106163",
+            "later_buy_price_carry": "-312645.92231938955992470",
+            "net": "-1160426.00540547536899163"
+          },
+          "no_corporate_loss_price_bridge_count": 101,
+          "no_corporate_price_bridge_episodes": 150,
+          "rights_and_transfers_known_ntd": "5119.00000000000000000",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.46338261283782006,
+          "unknown": 2,
+          "upper": 0.34177215189873417,
+          "wins": 52
+        },
+        "observed_years": {
+          "2017": {
+            "flagged": 61,
+            "unflagged": 203,
+            "win_gap_pp": 6.460469999192442
+          },
+          "2018": {
+            "flagged": 34,
+            "unflagged": 169,
+            "win_gap_pp": 7.292029237730596
+          },
+          "2019": {
+            "flagged": 21,
+            "unflagged": 231,
+            "win_gap_pp": 9.956709956709958
+          },
+          "2020": {
+            "flagged": 21,
+            "unflagged": 217,
+            "win_gap_pp": 5.222734254992323
+          },
+          "2021": {
+            "flagged": 21,
+            "unflagged": 204,
+            "win_gap_pp": 21.288515406162468
+          }
+        },
+        "retained_positive_pnl": 0.944027889042161,
+        "unflagged": {
+          "close_exposure_nav_session_sum": 802.5210278026909,
+          "completed": 1024,
+          "fees_ntd": "2203135.911205427937479236",
+          "fees_per_opening_nav_sum": 0.6994633320970508,
+          "gross_positive_net_nonpositive": 39,
+          "known_negative_pnl_ntd": "-10611773.85904622231239578",
+          "known_net_ntd": "9236852.272651598442605764",
+          "known_positive_pnl_ntd": "19848626.131697820755001544",
+          "losses": 580,
+          "lower": 0.42578125,
+          "mean_first_buy_nav": 0.0468110024951083,
+          "median_known_loss_ntd": "-6973.275291171108715",
+          "median_known_pnl_ntd": "-1639.68752047072911625",
+          "median_known_win_ntd": "10895.8527096476682335",
+          "no_corporate_loss_price_bridge": {
+            "earlier_sell_price_timing": "2283973.4895142770794244380",
+            "entry_price_carry": "-7737613.0425876796622328",
+            "fees": "-1038034.75078381030072298",
+            "later_buy_price_carry": "-3786494.15071177926184015",
+            "net": "-10278168.45456899326972598"
+          },
+          "no_corporate_loss_price_bridge_count": 563,
+          "no_corporate_price_bridge_episodes": 956,
+          "rights_and_transfers_known_ntd": "281193.100000000000000000",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.28810884354614213,
+          "unknown": 8,
+          "upper": 0.43359375,
+          "wins": 436
+        },
+        "unknown_feature": 14,
+        "win_gap_pp": 9.666732594936711
+      },
+      "weak_relative_strength": {
+        "flagged": {
+          "close_exposure_nav_session_sum": 0,
+          "completed": 0,
+          "fees_ntd": "0",
+          "fees_per_opening_nav_sum": 0,
+          "gross_positive_net_nonpositive": 0,
+          "known_negative_pnl_ntd": "0",
+          "known_net_ntd": "0",
+          "known_positive_pnl_ntd": "0",
+          "losses": 0,
+          "lower": null,
+          "mean_first_buy_nav": null,
+          "median_known_loss_ntd": null,
+          "median_known_pnl_ntd": null,
+          "median_known_win_ntd": null,
+          "no_corporate_loss_price_bridge": {
+            "earlier_sell_price_timing": "0",
+            "entry_price_carry": "0",
+            "fees": "0",
+            "later_buy_price_carry": "0",
+            "net": "0"
+          },
+          "no_corporate_loss_price_bridge_count": 0,
+          "no_corporate_price_bridge_episodes": 0,
+          "rights_and_transfers_known_ntd": "0",
+          "ties": 0,
+          "top3_share_positive_symbol_net": null,
+          "unknown": 0,
+          "upper": null,
+          "wins": 0
+        },
+        "observed_years": {
+          "2017": {
+            "flagged": 0,
+            "unflagged": 264,
+            "win_gap_pp": null
+          },
+          "2018": {
+            "flagged": 0,
+            "unflagged": 203,
+            "win_gap_pp": null
+          },
+          "2019": {
+            "flagged": 0,
+            "unflagged": 252,
+            "win_gap_pp": null
+          },
+          "2020": {
+            "flagged": 0,
+            "unflagged": 238,
+            "win_gap_pp": null
+          },
+          "2021": {
+            "flagged": 0,
+            "unflagged": 225,
+            "win_gap_pp": null
+          }
+        },
+        "retained_positive_pnl": 1.0,
+        "unflagged": {
+          "close_exposure_nav_session_sum": 882.2165429206249,
+          "completed": 1182,
+          "fees_ntd": "2431972.143864582571990536",
+          "fees_per_opening_nav_sum": 0.7836693036499467,
+          "gross_positive_net_nonpositive": 48,
+          "known_negative_pnl_ntd": "-11826096.50402666595251291",
+          "known_net_ntd": "9199396.909226553975036464",
+          "known_positive_pnl_ntd": "21025493.413253219927549374",
+          "losses": 684,
+          "lower": 0.4128595600676819,
+          "mean_first_buy_nav": 0.04732456600485652,
+          "median_known_loss_ntd": "-6361.86843285405763",
+          "median_known_pnl_ntd": "-1712.5106680004261305",
+          "median_known_win_ntd": "10312.520260865441715",
+          "no_corporate_loss_price_bridge": {
+            "earlier_sell_price_timing": "2564433.1446672300887587880",
+            "entry_price_carry": "-8729846.5173651282683108",
+            "fees": "-1174041.01424540037178461",
+            "later_buy_price_carry": "-4099140.07303116882176485",
+            "net": "-11438594.45997446863871761"
+          },
+          "no_corporate_loss_price_bridge_count": 664,
+          "no_corporate_price_bridge_episodes": 1106,
+          "rights_and_transfers_known_ntd": "286312.100000000000000000",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.28287230592339896,
+          "unknown": 10,
+          "upper": 0.4213197969543147,
+          "wins": 488
+        },
+        "unknown_feature": 14,
+        "win_gap_pp": null
+      }
+    }
+  },
+  "selected_probe": "volume_below_recent_average"
+}

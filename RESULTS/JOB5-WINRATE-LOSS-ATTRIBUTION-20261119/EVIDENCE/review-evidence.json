@@ -1,0 +1,48 @@
+{
+  "overlap": {
+    "packet_sha256": "7fb1855da2039a10092fd764d9ce34ee9c33f803e5d6e921e11cd1579c220748",
+    "prepared_call_sha256": "9b1eef27b45c4ff8a81f9a9ff2500c95e650749a4c0f60306b05a108df646e4c",
+    "response_evidence_ref": "writer-turn/01a1f3b7-3faf-77e1-8043-610d159555f3/fco_01a1f3b9-ec3e-7220-8f74-6c33405659ad",
+    "completion_evidence_ref": "writer-turn/01a1f3b7-3faf-77e1-8043-610d159555f3/amsg_01a1f3ba-54df-7d43-88fd-8b74dfccc2ea",
+    "result": {
+      "task_id": "JOB5-WINRATE-LOSS-ATTRIBUTION-20261119",
+      "subtask_id": "overlap-audit",
+      "native_admitted": false,
+      "agent_id": "/root/overlap_audit",
+      "native_tool": "collaboration.spawn_agent",
+      "native_work_started": true,
+      "completed": true,
+      "completion_verified": false,
+      "completion_event_sha256": null,
+      "evidence_mode": "LEGACY_UNBOUND",
+      "observed_model": "UNKNOWN",
+      "observed_effort": "UNKNOWN",
+      "report": "已完成三份指定報告的唯讀核對，並將機制等價矩陣、資金與費率窗口差異、2026 封存邊界及證據限制回報主代理。\n\n原生執行方面，實際模型、推理強度與執行環境認證均為 **UNKNOWN**；請求配置本身不能作為實際配置證明。",
+      "integration_decision": "Direct report checked. Its copied note differed by a trailing period, so exact packet binding is unverified.",
+      "note": "Caller-supplied native receipt is correlated, not host authentication or task authorization"
+    }
+  },
+  "review": {
+    "packet_sha256": "2e5003656283289be7899d23bf701213ab06a421cfa91d731b9d4fac8585c91a",
+    "prepared_call_sha256": "2a3967e9f546bf668ffe17bc153d6f8c5b585e8c0ab1370819eebf3f02d2422c",
+    "response_evidence_ref": "writer-turn/01a1f3b7-3faf-77e1-8043-610d159555f3/fco_01a1f3c1-a7aa-7980-a9af-9e194e65d897",
+    "completion_evidence_ref": "writer-turn/01a1f3b7-3faf-77e1-8043-610d159555f3/amsg_01a1f3c2-1dc7-7c53-866e-1441c28ed8db",
+    "result": {
+      "task_id": "JOB5-WINRATE-LOSS-ATTRIBUTION-20261119",
+      "subtask_id": "code-review",
+      "native_admitted": true,
+      "agent_id": "/root/overlap_audit",
+      "native_tool": "collaboration.followup_task",
+      "native_work_started": true,
+      "completed": true,
+      "completion_verified": true,
+      "completion_event_sha256": "0aa2c5e6ba7c3156231adcf11271bf1556bb8d795d492f0d5175a7ca9bfa97d5",
+      "evidence_mode": "CALL_BOUND",
+      "observed_model": "UNKNOWN",
+      "observed_effort": "UNKNOWN",
+      "report": "已回報主代理兩項主要限制：兩條路徑的計畫預算控制不保證逐日同額或實際現金相同；開發期規則是事後選出，不能視為同期預先選定。\n\n程式共用原有資金與 G 規則，並設有 G 上限檢查；實際重播與測試結果仍為 **UNKNOWN**。本次僅唯讀審查，未執行測試或修改檔案。",
+      "integration_decision": "Adopted realized-versus-planned budget distinction and the development/verification boundary. Full replay audits holdings and G.",
+      "note": "Caller-supplied native receipt is correlated, not host authentication or task authorization"
+    }
+  }
+}
