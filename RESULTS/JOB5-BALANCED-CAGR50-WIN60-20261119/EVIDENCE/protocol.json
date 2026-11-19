@@ -1,0 +1,30 @@
+{
+  "status": "FIXED_BEFORE_CANDIDATE_RESULTS",
+  "replay": "Original V5 source-bound native T+2 model, 35 bps per side, NTD 1m continuous, 2194 sessions, archived comparator 355ffd37849e4289a055fa1d101eed9c61e7e839",
+  "split": {
+    "diagnostic": "2017-2020",
+    "validation": "2021-2025",
+    "causal_validation": "No reset, no parameters fit or altered after reading results; assignment by episode opening date"
+  },
+  "cells": [
+    "native_reproduction",
+    "routine_cooldown_2",
+    "weak_market_entry_top20",
+    "weak_market_entry_top05",
+    "winner_add_confirmation",
+    "entry_and_winner_add"
+  ],
+  "weak_market_entry": "With prior-close G cap strictly between 0 and 1, suppress unheld new ordinary target below the observed Ret20 cutoff. The 80th percentile overlap control has zero target changes. Before running the follow-up, decision-only archived 2017-2020 support was checked: 598 matched funded entries, observed minimum ranks by year 0.956827/0.924020/0.919831/0.925267, aggregate median near .982. The predeclared round .95 is the follow-up threshold, supported by observed opportunities below .95 without selecting on P&L. Missing rank preserves original target.",
+  "winner_add_confirmation": "Suppress a routine positive target delta for a currently held winner, marked at the previous close versus its current weighted lot basis, unless prior-close rank improved, revenue confirmation appeared, or G recovered. Keep existing exits and reductions.",
+  "history": "J5.1 winner retention benefits were funding-dependent; J5.2 cost/liquidity replacement failed on V5; these tests act on new risk or addition only. Use archived per-trade diagnostics for interpretation and no cross-cell coefficient fitting.",
+  "archived_cooldown": {
+    "definition_blob": "98b74452039fb269861b850b7e61d6a1470f3de9",
+    "compression_policy_blob": "85127d8188e995d738f44cd2f42ca06f897e4608",
+    "candidate_id": "JOB45_FIXED_V5::ROUTINE_COOLDOWN_2::V1",
+    "parameters": {"name": "ROUTINE_COOLDOWN_2", "cooldown_sessions": 2}
+  },
+  "feasibility": "Existing native G fallback, locked positions, preopen bridge, rights and costs hold. Static code review located the inherited Select075/M70 hurdles, so before candidate outcomes the material entry threshold was fixed at the top quintile. Initial median overlap pilot is outside the frontier. Compare observed concentration/capacity limitations and fixed-order 25/45 bps fee sensitivity. Only add factorial if both independent effects are materially supported.",
+  "gate": "CAGR strictly above .50 and lower bound of net closed holding wins >=.60 in the same account; matched executable 0050 and PIT/source qualification separate.",
+  "interaction": "Before the joint replay, both standalone policies changed 94 or more target sessions and improved net CAGR and modeled drawdown versus native T+2. The add cell improved the win-rate lower bound while entry alone slightly reduced it. Test the joint cell with the already fixed .95 and add rules and compute the log-wealth interaction against the native cell. No threshold changes.",
+  "exclusion": "No 2026 outcome data"
+}
