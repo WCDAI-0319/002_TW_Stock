@@ -10,9 +10,7 @@ Run Two preserves validated Run One contracts as evidence-backed inheritance, bu
 
 ## Primary Objective
 
-Maximize realizable long-term portfolio performance over the lawful tested design space.
-
-Once portfolio compounding applies, report two co-primary optimization measures over the same formal evaluation chain: `SAME_CHAIN_CAGR` and `FINAL_RETURN / TERMINAL_WEALTH`. Calendar-year returns are mandatory robustness and finalization evidence, not a replacement primary objective. Primary KPI/objective changes remain user-owned.
+Develop a balanced Taiwan equity strategy. On the formal continuous, cost-adjusted account, require `SAME_CHAIN_CAGR > 50%` and `CLOSED_HOLDING_WIN_RATE >= 60%`. Evaluate both gates together. Report terminal wealth, drawdown, calendar-year returns and concentration alongside the two primary measures. Primary KPI/objective changes remain user-owned.
 
 Risk control exists to improve realizable long-term return and survival, not to mechanically minimize volatility.
 
@@ -62,9 +60,9 @@ Measure recovery delay, missed upside, and false restart cost.
 
 ## Performance Targets And Finalization
 
-Earlier Job evidence retains the original 50% expected Final CAGR target and its original evaluation contracts. The 85% CAGR reference remains non-binding. ROADMAP owns Job-specific research floors.
+Earlier Job evidence retains its original evaluation contracts. The 85% CAGR reference remains non-binding. The current balanced-strategy thresholds apply prospectively from Job5. ROADMAP owns Job-specific research completion.
 
-A Final/Freeze-eligible model must beat matched `0050 Total Return` on overall same-chain CAGR and overall Final Return / Terminal Wealth. Earlier Job evidence retains the annual non-underperformance rule. From Job5 apply the strict annual and terminal-multiple rules below. Aggregate advantage with any annual deficit is Candidate-only. Continue lawful research in the active Job and keep Final/Freeze reserved.
+A Final/Freeze-eligible model must beat matched `0050 Total Return` on overall same-chain CAGR and overall Final Return / Terminal Wealth. Earlier Job evidence retains the annual non-underperformance rule. From Job5 apply the balanced-strategy and strict annual rules below. Aggregate advantage with any annual deficit is Candidate-only. Continue lawful research in the active Job and keep Final/Freeze reserved.
 
 If serious lawful repair/search paths are exhausted while annual deficits remain, return `USER_DECISION_REQUIRED`. Report exact losing years/deficits, aggregate advantage, attempted paths, remaining trade-offs and Jev review. Only the user may accept the unresolved annual trade-off. Year identity, hindsight labels and year-specific executable branches remain prohibited.
 
@@ -96,7 +94,9 @@ Jobs 0 through 8 keep 2026 outcomes sealed. Before any unseal, Job5 fixes the pa
 
 From Job5 onward, use one 2017–2025 continuous account with NT$1,000,000 starting capital, matched 0050 Total Return, the same timestamps and comparable execution and accounting. Charge 35 bps of executed notional on each side as the total modeled friction. Separate capacity and price impact. Yearly resets are diagnostics only.
 
-Report terminal multiple, CAGR, every annual difference and strict win count. Rank comparable candidates first by strict annual wins, then by same-chain terminal wealth and CAGR. Historical acceptance requires at least 70 times initial capital, strict wins in all nine years, and aggregate CAGR and terminal wealth above the matched benchmark. A candidate below those targets remains research evidence. Historical acceptance, Job research completion, Final or Freeze eligibility, and Job9 OOS are separate decisions. The existing robustness, G, PIT and user gates apply.
+Report terminal multiple, CAGR, closed-holding win rate, maximum drawdown, every annual difference and strict win count. The win-rate denominator is the number of completed same-symbol holdings from zero shares to a full exit. Include partial fills, both sides' friction, and verified attributable corporate-action proceeds. A net positive holding counts as a win. Break-even holdings count in the denominator and open holdings are reported separately. A completed holding with unresolved win/loss status remains in the denominator. Report the lower and upper win-rate bounds, and certify the win-rate gate only when the lower bound reaches 60%. Unknown or incompatible denominators cannot qualify.
+
+Historical acceptance requires both balanced-strategy thresholds, strict wins in all nine years, and aggregate CAGR and terminal wealth above the matched benchmark. The former 70x terminal-wealth gate is retired. Rank comparable candidates by meeting both performance thresholds, strict annual wins, CAGR and the lower bound of net closed-holding win rate. Compare drawdown and concentration explicitly in strategy selection. A candidate below the acceptance gates remains research evidence. Historical acceptance, Job research completion, Final or Freeze eligibility, and Job9 OOS are separate decisions. The existing robustness, G, PIT and user gates apply.
 
 Plan orders once before the session. Reserve confirmed buying power at the planned price and fee. Same-session unfilled sale proceeds cannot fund purchases. Model T+2 using the trading calendar and disclose uncertainty about broker-specific timing. Retain a settled-cash sensitivity. Use integer shares, separate round and odd lots, and compare the OHLC and OLHC fill assumptions and volume sensitivity. Keep unfilled and partial orders. Simulated fills do not certify queue priority, capacity or real execution.
 
@@ -134,7 +134,7 @@ This block is owned by SPEC and is consumed by composed-authority tooling; it is
   "schema_version": 1,
   "primary_measures": [
     "SAME_CHAIN_CAGR",
-    "FINAL_RETURN_OR_TERMINAL_WEALTH"
+    "CLOSED_HOLDING_WIN_RATE"
   ],
   "evaluation_years": [
     2017,
@@ -148,7 +148,6 @@ This block is owned by SPEC and is consumed by composed-authority tooling; it is
     2025
   ],
   "benchmark": "0050_TOTAL_RETURN",
-  "final_expected_cagr": 0.5,
   "reference_ceiling_cagr": 0.85,
   "reference_ceiling_binding": false,
   "holdings_limit_from_job": "JOB4",
@@ -214,12 +213,14 @@ This block is owned by SPEC and is consumed by composed-authority tooling; it is
     "friction_bps_per_side": 35,
     "daily_ticket_target": 15,
     "settlement_sessions": 2,
-    "historical_min_terminal_multiple": 70,
+    "historical_min_cagr_exclusive": 0.5,
+    "historical_min_closed_holding_win_rate": 0.6,
     "historical_required_strict_wins": 9,
     "rank_order": [
+      "BALANCED_PERFORMANCE_TARGETS_MET",
       "STRICT_ANNUAL_WINS",
-      "SAME_CHAIN_TERMINAL_WEALTH",
-      "SAME_CHAIN_CAGR"
+      "SAME_CHAIN_CAGR",
+      "CLOSED_HOLDING_WIN_RATE_LOWER_BOUND"
     ]
   }
 }

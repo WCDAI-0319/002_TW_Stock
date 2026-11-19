@@ -138,7 +138,7 @@ Explain the 2019 benchmark deficit with full paired attribution, repair cross-ye
 
 ## Job 7 - Recursive Optimization
 
-Optimize the approved integrated chain for same-chain CAGR and terminal wealth under the common SPEC contract. Work from the best defensible research center, validate nearby changes and investigate architecture where evidence warrants it. The research completion floor is 65% CAGR, with robustness and review of remaining lawful paths. Historical acceptance and Final/Freeze retain their separate gates.
+Develop the approved integrated chain into a balanced strategy. Work from the best defensible research center, validate nearby changes and investigate architecture where evidence warrants it. A successful Job7 research completion requires both current SPEC performance thresholds on the verified matched account, with robustness and review of remaining lawful paths. Historical acceptance and Final/Freeze retain their separate gates.
 
 ## Job 8 - BSL Integration and Shadow/Paper Validation
 
@@ -216,7 +216,8 @@ This block owns prospective Job rules. Historical evidence remains under its ori
     "JOB7": {
       "objective": "RECURSIVE_SAME_CHAIN_OPTIMIZATION",
       "pooling_allowed": true,
-      "completion_cagr_floor": 0.65,
+      "completion_cagr_floor": null,
+      "requires_balanced_performance_targets": true,
       "search_authority": "LAWFUL_RELEVANT_ACTIVE_JOB",
       "architecture_change_allowed": true,
       "completion_requires_coverage_and_jev": true,

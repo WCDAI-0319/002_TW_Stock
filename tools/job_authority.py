@@ -57,8 +57,22 @@ def prospective_research_policy(spec, job):
     return policy if policy is not None and job in policy['jobs'] else None
 
 
-def evaluate_matched_history(spec, annual):
-    """Evaluate strict annual wins on a previously verified continuous matched pair."""
+def closed_holding_win_rate_bounds(outcomes):
+    if outcomes is None:
+        return None, None
+    if not isinstance(outcomes, dict):
+        raise ValueError('closed holding outcomes must be counts')
+    wins, completed, unknown = (outcomes.get(key) for key in ('wins', 'completed', 'unknown'))
+    if (any(type(count) is not int or count < 0 for count in (wins, completed, unknown))
+            or wins + unknown > completed):
+        raise ValueError('invalid closed holding outcome counts')
+    if completed == 0:
+        return None, None
+    return wins / completed, (wins + unknown) / completed
+
+
+def evaluate_matched_history(spec, annual, closed_holding_outcomes=None):
+    """Evaluate performance gates on a previously verified continuous matched pair."""
     policy = spec['roadmap_v4_research']
     years = [str(year) for year in spec['evaluation_years']]
     if not isinstance(annual, dict) or set(annual) != set(years):
@@ -79,6 +93,12 @@ def evaluate_matched_history(spec, annual):
     cagr = terminal ** (1 / len(years)) - 1
     benchmark_cagr = benchmark ** (1 / len(years)) - 1
     aggregate = terminal > benchmark and cagr > benchmark_cagr
+    win_rate_lower, win_rate_upper = closed_holding_win_rate_bounds(closed_holding_outcomes)
+    # Avoid rounding the annualized value up across the strict CAGR boundary.
+    cagr_pass = terminal > (1 + policy['historical_min_cagr_exclusive']) ** len(years)
+    win_rate_pass = (win_rate_lower is not None
+                     and win_rate_lower >= policy['historical_min_closed_holding_win_rate'])
+    performance_pass = cagr_pass and win_rate_pass
     return {
         'strict_wins': wins,
         'annual_differences': {year: strategy - comparison for year, (strategy, comparison) in zip(years, pairs)},
@@ -87,9 +107,12 @@ def evaluate_matched_history(spec, annual):
         'same_chain_cagr': cagr,
         'benchmark_cagr': benchmark_cagr,
         'aggregate_beats_benchmark': aggregate,
-        'historical_pass': aggregate and terminal >= policy['historical_min_terminal_multiple']
+        'closed_holding_win_rate_lower': win_rate_lower,
+        'closed_holding_win_rate_upper': win_rate_upper,
+        'performance_target_pass': performance_pass,
+        'historical_pass': aggregate and performance_pass
                            and wins == policy['historical_required_strict_wins'],
-        'rank_key': (wins, terminal, cagr),
+        'rank_key': (performance_pass, wins, cagr, -1 if win_rate_lower is None else win_rate_lower),
     }
 
 

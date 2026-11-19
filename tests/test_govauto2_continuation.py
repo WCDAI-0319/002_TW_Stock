@@ -149,6 +149,8 @@ class ContinuationTests(unittest.TestCase):
     def test_job4_and_recursive_job_exhaustion_never_lowers_stage_floor(self):
         recursive = 'JOB7' if self.authority['roadmap'].get('roadmap_version') == 4 else 'JOB5'
         floor = self.authority['roadmap']['jobs'][recursive]['completion_cagr_floor']
+        if floor is None:
+            floor = self.authority['spec']['roadmap_v4_research']['historical_min_cagr_exclusive']
         for job,cagr in [('JOB4',.299),(recursive,floor-.001)]:
             with self.subTest(job=job):
                 authority=copy.deepcopy(self.authority);authority['job']=job
@@ -156,6 +158,10 @@ class ContinuationTests(unittest.TestCase):
                 self.state.update(mainline_job=job,status='COMPLETE')
                 proof={'serious_paths_exhausted':True,'exhaustion_evidence_verified':True,
                        'jev_completion_review':{'verified':True,'no_material_path':True},'same_chain_cagr':cagr}
+                if authority['job_rules'].get('requires_balanced_performance_targets'):
+                    proof.update(full_period_evaluation_verified=True,
+                                 matched_annual_returns={str(y): (cagr, .10) for y in authority['spec']['evaluation_years']},
+                                 closed_holding_outcomes={'wins': 60, 'completed': 100, 'unknown': 0})
                 self.assertEqual('USER_GATE',self.decide(authority=authority,evidence=proof)['action'])
 
     def test_annual_deficit_candidate_continues_then_exhaustion_is_user_gate(self):

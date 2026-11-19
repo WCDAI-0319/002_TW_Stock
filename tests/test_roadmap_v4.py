@@ -29,8 +29,9 @@ class RoadmapV4Tests(unittest.TestCase):
                           (ROOT/'CENTRAL/ROADMAP.md').read_text(encoding='utf8'), re.M)
         self.assertEqual(['4.5', '5', '6', '7', '8', '9'], jobs[-6:])
         for stage in range(5, 10):
-            self.assertEqual(.65 if stage == 7 else None,
-                             self.authority['roadmap']['jobs'][f'JOB{stage}']['completion_cagr_floor'])
+            rules = self.authority['roadmap']['jobs'][f'JOB{stage}']
+            self.assertIsNone(rules['completion_cagr_floor'])
+            self.assertEqual(stage == 7, rules.get('requires_balanced_performance_targets', False))
 
     def test_v4_research_limit_does_not_cap_holdings(self):
         self.assertEqual('HOLDINGS_HARD_CEILING', self.decide('JOB4_5', active_holdings=16)['reason'])
@@ -51,21 +52,28 @@ class RoadmapV4Tests(unittest.TestCase):
         self.assertEqual('START_READY', self.decide('JOB9', request_2026_outcomes=True)['action'])
         self.assertEqual('USER_GATE', self.decide('JOB8', request_live_execution=True)['action'])
 
-    def test_comparison_requires_nine_strict_wins_and_70x(self):
+    def test_comparison_requires_nine_strict_wins_and_balanced_targets(self):
         from tools.job_authority import evaluate_matched_history
 
         spec = self.authority['spec']
-        annual = {str(year): (.65, .10) for year in range(2017, 2026)}
-        result = evaluate_matched_history(spec, annual)
+        outcomes = {'wins': 60, 'completed': 100, 'unknown': 3}
+        annual = {str(year): (.51, .10) for year in range(2017, 2026)}
+        result = evaluate_matched_history(spec, annual, outcomes)
+        self.assertLess(result['terminal_multiple'], 70)
+        self.assertEqual((.60, .63), (result['closed_holding_win_rate_lower'],
+                                     result['closed_holding_win_rate_upper']))
+        self.assertFalse(evaluate_matched_history(spec, annual)['historical_pass'])
+        self.assertFalse(evaluate_matched_history(spec, annual,
+                         dict(outcomes, wins=59))['historical_pass'])
         self.assertEqual(9, result['strict_wins'])
         self.assertTrue(result['historical_pass'])
         annual['2019'] = (.10, .10)
         annual['2020'] = (4, .10)
-        tie = evaluate_matched_history(spec, annual)
+        tie = evaluate_matched_history(spec, annual, outcomes)
         self.assertGreater(tie['terminal_multiple'], result['terminal_multiple'])
         self.assertLess(tie['rank_key'], result['rank_key'])
         self.assertFalse(tie['historical_pass'])
-        low = evaluate_matched_history(spec, {str(y): (.20, .10) for y in range(2017, 2026)})
+        low = evaluate_matched_history(spec, {str(y): (.50, .10) for y in range(2017, 2026)}, outcomes)
         self.assertEqual(9, low['strict_wins'])
         self.assertFalse(low['historical_pass'])
         del annual['2025']
@@ -105,9 +113,12 @@ class RoadmapV4Tests(unittest.TestCase):
         self.assertEqual('JOB_COMPLETE', self.decide('JOB9', oos_pair_verified=True,
                                                     oos_pair_returns=(.13, .12), **self.completion_proof())['action'])
 
-    def test_job7_floor_equality_is_inclusive(self):
-        for returns, expected in ((.65, 'JOB_COMPLETE'), (.649, 'USER_GATE')):
-            with self.subTest(returns=returns):
-                annual = {str(y): (returns, .10) for y in range(2017, 2026)}
+    def test_job7_requires_strict_cagr_and_inclusive_closed_holding_win_rate(self):
+        for cagr, wins, expected in ((.51, 60, 'JOB_COMPLETE'), (.50, 60, 'USER_GATE'),
+                                     (.51, 59, 'USER_GATE')):
+            with self.subTest(cagr=cagr, wins=wins):
+                annual = {str(y): (cagr, .10) for y in range(2017, 2026)}
+                outcomes = {'wins': wins, 'completed': 100, 'unknown': 0}
                 self.assertEqual(expected, self.decide('JOB7', matched_annual_returns=annual,
+                                                       closed_holding_outcomes=outcomes,
                                                        **self.completion_proof())['action'])

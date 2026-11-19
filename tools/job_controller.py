@@ -750,14 +750,20 @@ def resolve_supervisor_action(state: Mapping[str, Any], authority: Mapping[str, 
             return disposition('USER_GATE','FINALIZATION_DEFICIT_AFTER_EXHAUSTION')
         rules = authority['job_rules']
         comparison = None
-        if prospective is not None and job != spec['2026_open_job'] and evidence.get('job_objective_satisfied'):
+        requires_balanced = rules.get('requires_balanced_performance_targets') is True
+        if (prospective is not None and job != spec['2026_open_job']
+                and (evidence.get('job_objective_satisfied') or (requires_balanced and exhausted))):
             if evidence.get('full_period_evaluation_verified') is not True:
                 return result('REJECT_CONFLICT','COMPLETION_EVALUATION_NOT_VERIFIED')
             try:
-                comparison = evaluate_matched_history(spec, evidence.get('matched_annual_returns'))
+                comparison = evaluate_matched_history(
+                    spec, evidence.get('matched_annual_returns'), evidence.get('closed_holding_outcomes'))
             except (ValueError, TypeError, OverflowError):
                 return result('REJECT_CONFLICT','MATCHED_ANNUAL_HISTORY_MISSING_OR_INVALID')
             candidate_only = candidate_only or not comparison['historical_pass']
+            if requires_balanced and not comparison['performance_target_pass']:
+                return disposition('USER_GATE', 'JOB_BALANCED_PERFORMANCE_TARGETS_UNMET',
+                                   historical_comparison=comparison)
         floor=rules.get('completion_cagr_floor')
         if floor is not None:
             cagr=comparison['same_chain_cagr'] if comparison is not None else evidence.get('same_chain_cagr')
