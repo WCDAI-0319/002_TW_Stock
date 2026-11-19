@@ -1,0 +1,26 @@
+{
+  "branches": [
+    "third_close_trim",
+    "same_budget_trim",
+    "delayed_confirmed",
+    "delayed_control",
+    "staged_confirmed",
+    "staged_control",
+    "trim_with_low_volume"
+  ],
+  "development": "2017\u20132021 with only closed episodes and observed delayed opens by 2021",
+  "development_inputs": {
+    "delayed_median_positive": 0.0527741155789937,
+    "development_early_weak_positive_share": "0.356050627333897238040505539667544804945459261638473087856039",
+    "early_weak_low_volume_count": 74,
+    "early_weak_low_volume_positive_share": "0.00319868922452914069827664339078813514586533339658662599352275"
+  },
+  "fractional_change": 0.5,
+  "historical_recheck": "2022\u20132025",
+  "maximum_watch_sessions_after_first": 8,
+  "measured_late_is_historical_recheck": true,
+  "partial_confirmation_threshold": "third observed close > paper first open",
+  "selection_condition": "Stage if delayed median confirmed opening price rises in development. Interaction if half the early weak known positive contribution exceeds 15% of winners, with at least 50 prior-low-volume cases accounting for less than 15%.",
+  "source_sha256": "6ae58747bff4deb63a09610beea43d67cded2e6c8b097d07cca227131f54b728",
+  "uses_2026_outcomes": false
+}

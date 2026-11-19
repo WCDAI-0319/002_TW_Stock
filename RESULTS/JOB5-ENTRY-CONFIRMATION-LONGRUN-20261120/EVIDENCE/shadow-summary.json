@@ -1,0 +1,154 @@
+{
+  "baseline_cross_split_count": 15,
+  "counts": {
+    "cross_period": {
+      "confirmed_delayed_open_count": 3,
+      "confirmed_median_delayed_price_change": 0.146505376344086,
+      "directions": {
+        "nonpositive": 3,
+        "positive": 3
+      },
+      "groups": 6,
+      "groups_without_v5_fill": 0,
+      "raw_proposals": 8,
+      "third_crossed_year": 4,
+      "v5_closed_by_third": 1,
+      "v5_initial_fills": 6
+    },
+    "development": {
+      "confirmed_delayed_open_count": 570,
+      "confirmed_median_delayed_price_change": 0.0527741155789937,
+      "directions": {
+        "missing_third_close": 1,
+        "nonpositive": 685,
+        "positive": 576,
+        "unknown": 15
+      },
+      "groups": 1277,
+      "groups_without_v5_fill": 105,
+      "raw_proposals": 1539,
+      "third_crossed_year": 8,
+      "v5_closed_by_third": 109,
+      "v5_initial_fills": 1184
+    },
+    "verification": {
+      "confirmed_delayed_open_count": 479,
+      "confirmed_median_delayed_price_change": 0.051724137931034475,
+      "directions": {
+        "nonpositive": 539,
+        "positive": 479,
+        "unknown": 9
+      },
+      "groups": 1027,
+      "groups_without_v5_fill": 68,
+      "raw_proposals": 1184,
+      "third_crossed_year": 8,
+      "v5_closed_by_third": 128,
+      "v5_initial_fills": 980
+    }
+  },
+  "parity": {
+    "actions": 20787,
+    "archived_ledger_sha256": "4ef0bb33b3f61b6b4c5e30e5e9010ed0a09c7c439e7c5a728d06dbd9bc9701e2",
+    "max_abs_nav_difference_ntd": 0.0,
+    "rights_orders_postings_positions_equal": true
+  },
+  "prior_held_cohorts": {
+    "nonpositive": {
+      "count": 437,
+      "exposure_days": {
+        "3": 28,
+        "4": 24,
+        "5": 40,
+        "6": 26,
+        "7": 32,
+        "8": 19,
+        "9": 19,
+        "10": 17,
+        "11": 29,
+        "12": 21,
+        "13": 25,
+        "14": 22,
+        "15": 24,
+        "16": 18,
+        "17": 17,
+        "18": 19,
+        "19": 16,
+        "20": 15,
+        "21": 5,
+        "22": 2,
+        "24": 1,
+        "26": 2,
+        "27": 1,
+        "28": 3,
+        "29": 2,
+        "30": 1,
+        "33": 1,
+        "34": 2,
+        "35": 1,
+        "37": 1,
+        "39": 1,
+        "40": 1,
+        "41": 1,
+        "44": 1
+      },
+      "unknown_rights": 9,
+      "winnings": 108
+    },
+    "positive": {
+      "count": 405,
+      "exposure_days": {
+        "3": 9,
+        "4": 14,
+        "5": 15,
+        "6": 14,
+        "7": 16,
+        "8": 13,
+        "9": 16,
+        "10": 16,
+        "11": 20,
+        "12": 19,
+        "13": 20,
+        "14": 24,
+        "15": 25,
+        "16": 20,
+        "17": 20,
+        "18": 24,
+        "19": 20,
+        "20": 24,
+        "21": 20,
+        "22": 11,
+        "23": 8,
+        "24": 4,
+        "25": 3,
+        "26": 3,
+        "27": 3,
+        "28": 2,
+        "29": 2,
+        "31": 1,
+        "32": 1,
+        "34": 2,
+        "35": 2,
+        "36": 2,
+        "37": 3,
+        "40": 3,
+        "41": 1,
+        "42": 2,
+        "43": 1,
+        "48": 1,
+        "50": 1
+      },
+      "unknown_rights": 4,
+      "winnings": 244
+    },
+    "unknown": {
+      "count": 146,
+      "exposure_days": {
+        "1": 81,
+        "2": 65
+      },
+      "unknown_rights": 0,
+      "winnings": 60
+    }
+  }
+}

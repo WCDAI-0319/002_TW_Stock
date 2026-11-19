@@ -1,0 +1,23 @@
+{
+  "call_sha256": "53d8b5ec6726ba32b9bc453107157be1a0340679f898cf5621a6719b59b0da88",
+  "packet_sha256": "f54311d848eeca5e324d0b5bbf92f80d2071cd121cd768f7d2ade03225c6f369",
+  "response_ref": "writer-turn/01a1f5ce-36de-7202-ace6-e07b16921e54/fco_01a1f5d8-e4b0-7891-b19b-12b97ed1bae7",
+  "completion_ref": "writer-turn/01a1f5ce-36de-7202-ace6-e07b16921e54/amsg_01a1f5d9-94ee-7083-b81a-489de21c0ca4",
+  "result": {
+    "task_id": "JOB5-ENTRY-CONFIRMATION-LONGRUN-20261120",
+    "subtask_id": "trial-review",
+    "native_admitted": true,
+    "agent_id": "/root/overlap_audit",
+    "native_tool": "collaboration.followup_task",
+    "native_work_started": true,
+    "completed": true,
+    "completion_verified": true,
+    "completion_event_sha256": "e4008adb867ce1863be204b85004a9b59a52da46e12d0bae424aa47253d33ae8",
+    "evidence_mode": "CALL_BOUND",
+    "observed_model": "UNKNOWN",
+    "observed_effort": "UNKNOWN",
+    "report": "已將審查結果回報主代理。最重要的待核驗事項是：等待組在零持股期間是否持續取得前一訊號日的收盤價；這決定第三次有效收盤確認能否觸發。\n\n程式設計要求第三個有效收盤早於執行日，並排除指定強制退出；實際行情、退出、資金與 G 結果仍須由帳本驗證。對照帳也只能在各自路徑下比較，不能解讀為固定資金下的純方向效果。\n\n本次未執行重播或測試；實際模型、推理強度及執行環境認證均為 **UNKNOWN**。",
+    "integration_decision": "Confirmed ReplayChain._close_marks updates every positive source close, including unheld codes. Adopted same-state versus realized control distinction and documented zero-band fallback and fixed episode window.",
+    "note": "Caller-supplied native receipt is correlated, not host authentication or task authorization"
+  }
+}

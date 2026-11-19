@@ -1,0 +1,23 @@
+{
+  "packet_sha256": "557fc9fffb1ef0567832df477943d06c0381698bbb91ee132bc31180d1b3561e",
+  "call_sha256": "9fe5d9c63d67c20671d2d63b55fe94637dc9995d2427c7fc081feb27920611fa",
+  "response_ref": "writer-turn/01a1f5ce-36de-7202-ace6-e07b16921e54/fco_01a1f5cf-deb1-76e0-8702-142bc2da2560",
+  "completion_ref": "writer-turn/01a1f5ce-36de-7202-ace6-e07b16921e54/amsg_01a1f5d0-8f93-78c3-a8b6-53852070ac65",
+  "verified": {
+    "task_id": "JOB5-ENTRY-CONFIRMATION-LONGRUN-20261120",
+    "subtask_id": "shadow-witness",
+    "native_admitted": true,
+    "agent_id": "/root/overlap_audit",
+    "native_tool": "collaboration.followup_task",
+    "native_work_started": true,
+    "completed": true,
+    "completion_verified": true,
+    "completion_event_sha256": "398b1c9b110f8ca75a4d9b65574a1a68ee113e9bbc310f0343d986733d45f69c",
+    "evidence_mode": "CALL_BOUND",
+    "observed_model": "UNKNOWN",
+    "observed_effort": "UNKNOWN",
+    "report": "已獨立重算並回報主代理：V5 後段 988 個已平倉週期中，第 3 收盤未上漲 437 筆、上漲 405 筆、未知 146 筆。未知組在保存證據中均只有 1 或 2 個持倉收盤觀察，不能歸入任一方向。\n\n這是持倉後診斷；比較時仍須處理提前出場、延遲及資金路徑差異。實際模型、推理強度與執行環境認證均為 **UNKNOWN**。",
+    "integration_decision": "Adopted independently reproduced predecessor denominators. Shadow instrument records previously unfunded proposals and early exits separately.",
+    "note": "Caller-supplied native receipt is correlated, not host authentication or task authorization"
+  }
+}
