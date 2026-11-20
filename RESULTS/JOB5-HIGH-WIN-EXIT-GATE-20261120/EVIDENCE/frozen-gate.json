@@ -1,0 +1,37 @@
+{
+  "conditional_partial_control": {
+    "eligibility": "Run only if full-window conditional CAGR rises and exact win lower falls, with both preserved original winner dollars and sacrificed fixed-on winning episodes in strict pairs.",
+    "implementation": "At the first otherwise paused eligible open per episode, sell to at most half the observed shares; otherwise apply the same conditional clock, inherited funding, and protections. No new threshold or parameter scan."
+  },
+  "development_ends": "2021-12-31",
+  "different_decision_witness": 268,
+  "frozen_on_blob": "20df3646b36549934fc797f527e8d1c7f29b6ecc",
+  "i_eligibility": "No additional I override. The existing carrier stays fixed; the revenue proxy does not certify exact historical public release times and versions.",
+  "input_blob": "5a2abe18458532c83055cd9561379ef2147def77",
+  "main_replay_source_sha256": "3b1b7aeef8e5a23b38552a7e6b519bd6c9f17f580621527243766301a1f33938",
+  "mode": "market_with_persistent_strength",
+  "original_policy": {
+    "max_sessions": 5,
+    "minimum_fade": 0.01,
+    "minimum_net_return": 0.005
+  },
+  "parameters": {
+    "horizon": 5,
+    "minimum_development_names": 5,
+    "minimum_development_sales": 20,
+    "minimum_development_years": 3,
+    "persistence": 3,
+    "rank_now": 0.95,
+    "rank_recent": 0.9
+  },
+  "resumption": "Evaluate every new qualifying prior close. When the pause condition clears, the next eligible open can liquidate only if the original fade still qualifies, through the original fifth session.",
+  "source_pins": {
+    "RESULTS/JOB5-EXIT-RECOVERY-BOUND-20261120/EVIDENCE/frozen-rule.json": "1c40f8d61ed6314572b619a6d1b5fb0793a846c4af5a0ce9cab5357a49c5869e",
+    "RESULTS/JOB5-EXIT-RECOVERY-BOUND-20261120/EVIDENCE/trial-episodes-and-pairs.json.gz": "352896fe2203d3df907ef6f8bc109c9b37098f5dd2db057e58eb04c712476627",
+    "RESULTS/JOB5-EXIT-RECOVERY-BOUND-20261120/EVIDENCE/trial-ledger.json.gz": "6016140f4c67b12fd78ce3a202c911d1a20687ec516f3bb1266090f0e26ac34c",
+    "RESULTS/JOB5-EXIT-RECOVERY-BOUND-20261120/EVIDENCE/trial-summary.json": "74549adee62f0878fd35ffd5fcec607a87eb42134c38d5a02ac7c8a8061d700d"
+  },
+  "source_sha256": "1570bbac5a1458324e19b9dd4f5f6fd0fe411eea5ab018d6fa98f374b059b9e8",
+  "subsequent_changes": "Extract full-window fixed-on arm diagnostics and reserve a half-realization control. No change to the locked conditional policy when half control is disabled.",
+  "unavailable": "A missing eligible rank/trend or known G clock cannot suppress the original fade."
+}
