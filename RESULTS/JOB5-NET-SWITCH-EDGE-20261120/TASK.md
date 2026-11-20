@@ -7,3 +7,6 @@ writer_stopped: false
 native_codex_started: true
 accepted_at: 2026-11-20T08:04:33+00:00
 
+## 執行紀錄
+
+原 Writer 的宿主回合紀錄顯示 GPT-6.2 Sol／High。原生唯讀見證沿 L2 要求，實際配置 UNKNOWN。開發快照在 2021-12-30 截止後固定，兩臂各完成 2,194 日。來源、已驗帳、資金限制和 2020／2022 反例詳見 [成果](REPORT.md) 與 [唯讀回執](EVIDENCE/witness.json)。

@@ -1,0 +1,29 @@
+{
+  "writer_native_context": {
+    "turn": "01a1f7fb-acda-7370-b99c-7631cad77349",
+    "model": "gpt-6.2-sol",
+    "effort": "high",
+    "basis": "host turn_context"
+  },
+  "packet_sha256": "cbfb9cfafbbf02da3c5cb73b63312c2d7b0ab567b14d6a4d537915acdf897990",
+  "call_sha256": "38c4a0322784ac720aa32349930da12596c67f175c9582821ff3610322ac4df4",
+  "response_ref": "writer-turn/01a1f7fb-acda-7370-b99c-7631cad77349/fco_01a1f7fe-7e17-7e93-b8f1-cc0978d96476",
+  "completion_ref": "writer-turn/01a1f7fb-acda-7370-b99c-7631cad77349/amsg_01a1f7ff-4cb2-7891-a356-b0bfe30960a3",
+  "verified": {
+    "task_id": "JOB5-NET-SWITCH-EDGE-20261120",
+    "subtask_id": "switch-witness",
+    "native_admitted": true,
+    "agent_id": "/root/overlap_audit",
+    "native_tool": "collaboration.followup_task",
+    "native_work_started": true,
+    "completed": true,
+    "completion_verified": true,
+    "completion_event_sha256": "9446cb3eeec87f2e7b058a7659c6af5283147cf7b1008a7dcf03cf7d17e66ca1",
+    "evidence_mode": "CALL_BOUND",
+    "observed_model": "UNKNOWN",
+    "observed_effort": "UNKNOWN",
+    "report": "已回報主代理：既有 J5.2 測試與本次待研究的淨換股優勢並不等價；原生執行也有到期出場、不可交易持倉、G 上限、身份綁定及 T+2 買力限制。\n\n另有一處需要核實：原生執行將 `RISK_EXIT` 列入賣出優先順序，但交易帶例外只明列 `EXIT` 和 `G_REDUCTION`，因此不能直接假定 `RISK_EXIT` 一定繞過交易帶。\n\n本次僅唯讀審查，未執行測試或重播。實際模型、推理強度與執行環境認證均為 **UNKNOWN**。",
+    "integration_decision": "Adopted prior non-equivalence and irrevocable exits. New policy only changes paired REPLACEMENT and NEW_ENTRY targets and inherits all native order priorities. It makes no independent claim about RISK_EXIT and the native band.",
+    "note": "Caller-supplied native receipt is correlated, not host authentication or task authorization"
+  }
+}
