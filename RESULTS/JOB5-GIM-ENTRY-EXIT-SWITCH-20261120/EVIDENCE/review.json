@@ -1,0 +1,161 @@
+{
+  "call": {
+    "task_id": "JOB5-GIM-ENTRY-EXIT-SWITCH-20261120",
+    "subtask_id": "GIM-OVERLAP",
+    "packet_sha256": "18b443fffdd9030b9703506632ee6b719620458ad76849c3082f15fdb2f4d903",
+    "native_tool": "collaboration.followup_task",
+    "arguments": {
+      "target": "/root/overlap_audit",
+      "message": "Execute only this existing TASK subtask contract. Do not expand scope. Return findings and native runtime evidence separately; UNKNOWN stays UNKNOWN.\n{\"completion_criteria\": [\"Distinguish GIM hypotheses from prior experiments and identify concrete PIT traps\"], \"current_main_configuration\": {\"automatic\": true, \"model\": \"gpt-6.1-sol\", \"profile\": \"SOL_HIGH\", \"reasoning\": \"high\"}, \"current_main_profile\": \"SOL_HIGH\", \"decomposition_reason\": \"Independent prior/evidence audit\", \"delegation_triggers\": {\"different_requested_configuration\": true, \"parallel_independent\": true}, \"deliverable\": \"Cite exact prior and feature-clock decisions\", \"dependencies\": [], \"dispatch_required\": true, \"existing_agent\": {\"agent_id\": \"/root/overlap_audit\", \"context_fit\": true, \"requested_configuration\": {\"model\": \"gpt-6.1-terra\", \"profile\": \"TERRA_MEDIUM\", \"reasoning\": \"medium\"}, \"saved\": true, \"status\": \"completed\"}, \"host_scope_enforcement\": \"read/write contract; host sandbox not certified\", \"native_agent_id\": null, \"native_work_started\": false, \"objective\": \"Independently audit prior scope overlap and PIT I/G/M features for the GIM switch, including whether lower-rank replacements and G/M-confirmed exits or a spare-budget branch duplicate earlier work. C:/Users/User/Desktop/OPEN_AI/TW_Stock. Read only; no replay or 2026.\", \"observed_effort\": \"UNKNOWN\", \"observed_model\": \"UNKNOWN\", \"packet_sha256\": \"18b443fffdd9030b9703506632ee6b719620458ad76849c3082f15fdb2f4d903\", \"parallel_independent\": true, \"read_scopes\": [\"CENTRAL/CODEX_INPUT.md\", \"CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json\", \"CODE/research/job4_opportunity_book.py\", \"RESULTS/JOB5-EXIT-RECOVERY-BOUND-20261120/REPORT.md\", \"RESULTS/JOB5-ENTRY-CONFIRMATION-LONGRUN-20261120/REPORT.md\"], \"ready_to_dispatch\": true, \"reuse\": \"Existing saved Terra reviewer\", \"reuse_decision\": \"reuse_requested_configuration\", \"role\": \"read_only_reviewer\", \"route\": {\"authorization_changed\": false, \"automatic\": true, \"configuration_source\": \"current_mapping\", \"eligible_profiles\": [\"TERRA_MEDIUM\"], \"execution_allowed\": true, \"fix_priority\": null, \"fix_reason\": null, \"governance_impact\": null, \"jev\": {\"status\": \"not_requested\"}, \"jev_triggers\": [], \"kind\": \"research\", \"main_recommendation_reason\": \"Own matched accounts\", \"mapping_digest\": \"73020ed44cbd8bba73edb72e6633d6407bf209cb77cd2eb4742cdf5004e7ef8d\", \"native_work_started\": false, \"note\": \"Runtime request only; task scope and actual host admission remain separate.\", \"observed_runtime\": null, \"profile\": \"TERRA_MEDIUM\", \"reason\": null, \"recommended_main_effort\": \"high\", \"recommended_main_model\": \"gpt-6.1-sol\", \"recommended_main_profile\": \"SOL_HIGH\", \"recommended_main_work_class\": \"L3\", \"requested_model\": \"gpt-6.1-terra\", \"requested_reasoning\": \"medium\", \"requires_user_decision\": false, \"resolution_reused\": false, \"runtime_plan_digest\": \"331a5ec1b5cb33efb00c49d504c5288d1ca6021aa3e7bf6be95881974d378957\", \"skills\": [\"research\"], \"task_id\": \"JOB5-GIM-ENTRY-EXIT-SWITCH-20261120\", \"work_class\": \"L2\"}, \"runtime_configuration_certification\": \"UNKNOWN\", \"schedule\": \"parallel\", \"subtask_id\": \"GIM-OVERLAP\", \"task_id\": \"JOB5-GIM-ENTRY-EXIT-SWITCH-20261120\", \"write_scopes\": []}"
+    },
+    "requested_configuration": {
+      "profile": "TERRA_MEDIUM",
+      "model": "gpt-6.1-terra",
+      "reasoning": "medium"
+    },
+    "host_schema_digest": "69d11f9702c366f19fc100c7f2d67b9788837318e5c3d4669e59dba3881a24ed",
+    "host_schema_evidence_ref": "active-harness/collaboration.followup_task",
+    "native_work_started": false,
+    "observed_model": "UNKNOWN",
+    "observed_effort": "UNKNOWN",
+    "native_call_sha256": "5e17a2fa64b3634e1aae2701a4e0fed335d6256d724ddc1e21de04c164c35563"
+  },
+  "packet": {
+    "task_id": "JOB5-GIM-ENTRY-EXIT-SWITCH-20261120",
+    "subtask_id": "GIM-OVERLAP",
+    "role": "read_only_reviewer",
+    "objective": "Independently audit prior scope overlap and PIT I/G/M features for the GIM switch, including whether lower-rank replacements and G/M-confirmed exits or a spare-budget branch duplicate earlier work. C:/Users/User/Desktop/OPEN_AI/TW_Stock. Read only; no replay or 2026.",
+    "read_scopes": [
+      "CENTRAL/CODEX_INPUT.md",
+      "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+      "CODE/research/job4_opportunity_book.py",
+      "RESULTS/JOB5-EXIT-RECOVERY-BOUND-20261120/REPORT.md",
+      "RESULTS/JOB5-ENTRY-CONFIRMATION-LONGRUN-20261120/REPORT.md"
+    ],
+    "write_scopes": [],
+    "dependencies": [],
+    "deliverable": "Cite exact prior and feature-clock decisions",
+    "completion_criteria": [
+      "Distinguish GIM hypotheses from prior experiments and identify concrete PIT traps"
+    ],
+    "decomposition_reason": "Independent prior/evidence audit",
+    "reuse": "Existing saved Terra reviewer",
+    "parallel_independent": true,
+    "current_main_profile": "SOL_HIGH",
+    "current_main_configuration": {
+      "profile": "SOL_HIGH",
+      "model": "gpt-6.1-sol",
+      "reasoning": "high",
+      "automatic": true
+    },
+    "existing_agent": {
+      "agent_id": "/root/overlap_audit",
+      "status": "completed",
+      "saved": true,
+      "context_fit": true,
+      "requested_configuration": {
+        "profile": "TERRA_MEDIUM",
+        "model": "gpt-6.1-terra",
+        "reasoning": "medium"
+      }
+    },
+    "route": {
+      "kind": "research",
+      "profile": "TERRA_MEDIUM",
+      "requested_model": "gpt-6.1-terra",
+      "requested_reasoning": "medium",
+      "reason": null,
+      "skills": [
+        "research"
+      ],
+      "automatic": true,
+      "work_class": "L2",
+      "eligible_profiles": [
+        "TERRA_MEDIUM"
+      ],
+      "recommended_main_work_class": "L3",
+      "recommended_main_profile": "SOL_HIGH",
+      "recommended_main_model": "gpt-6.1-sol",
+      "recommended_main_effort": "high",
+      "main_recommendation_reason": "Own matched accounts",
+      "fix_priority": null,
+      "fix_reason": null,
+      "governance_impact": null,
+      "requires_user_decision": false,
+      "execution_allowed": true,
+      "authorization_changed": false,
+      "task_id": "JOB5-GIM-ENTRY-EXIT-SWITCH-20261120",
+      "mapping_digest": "73020ed44cbd8bba73edb72e6633d6407bf209cb77cd2eb4742cdf5004e7ef8d",
+      "runtime_plan_digest": "331a5ec1b5cb33efb00c49d504c5288d1ca6021aa3e7bf6be95881974d378957",
+      "configuration_source": "current_mapping",
+      "resolution_reused": false,
+      "native_work_started": false,
+      "observed_runtime": null,
+      "jev": {
+        "status": "not_requested"
+      },
+      "jev_triggers": [],
+      "note": "Runtime request only; task scope and actual host admission remain separate."
+    },
+    "dispatch_required": true,
+    "ready_to_dispatch": true,
+    "schedule": "parallel",
+    "reuse_decision": "reuse_requested_configuration",
+    "runtime_configuration_certification": "UNKNOWN",
+    "delegation_triggers": {
+      "parallel_independent": true,
+      "different_requested_configuration": true
+    },
+    "native_work_started": false,
+    "observed_model": "UNKNOWN",
+    "observed_effort": "UNKNOWN",
+    "native_agent_id": null,
+    "host_scope_enforcement": "read/write contract; host sandbox not certified",
+    "packet_sha256": "18b443fffdd9030b9703506632ee6b719620458ad76849c3082f15fdb2f4d903"
+  },
+  "receipt": {
+    "task_id": "JOB5-GIM-ENTRY-EXIT-SWITCH-20261120",
+    "subtask_id": "GIM-OVERLAP",
+    "packet_sha256": "18b443fffdd9030b9703506632ee6b719620458ad76849c3082f15fdb2f4d903",
+    "native_call_sha256": "5e17a2fa64b3634e1aae2701a4e0fed335d6256d724ddc1e21de04c164c35563",
+    "native_tool": "collaboration.followup_task",
+    "agent_id": "/root/overlap_audit",
+    "native_response": null,
+    "response_evidence_ref": "native-dialog/01a1b917-f969-71b0-b767-72d2cc294418/fco_01a1f8c3-a923-7082-8c24-a48dd7120967",
+    "completion_evidence_ref": "native-dialog/01a1b917-f969-71b0-b767-72d2cc294418/amsg_01a1f8c5-1d33-7012-9733-da41cf744278",
+    "completion_event": {
+      "type": "FINAL_ANSWER",
+      "sender": "/root/overlap_audit",
+      "payload": "已回報主代理 GIM 的資料時鐘與既有實驗重疊範圍。較低排名轉強、G／M 確認出場及未用預算補位，是否構成新決策，仍須以逐日資格、觸發與成交交集驗證。\n\n主要資料限制是：特徵在訊號日收盤後可知，最早下一來源交易日執行；營收採保守可得日期，不能直接視為已核實的逐筆公告時間。缺值、公司行動隔離及不可交易持倉須分別保留。\n\n本次僅唯讀審查；實際模型、推理強度與執行環境認證均為 **UNKNOWN**。"
+    },
+    "report": "已回報主代理 GIM 的資料時鐘與既有實驗重疊範圍。較低排名轉強、G／M 確認出場及未用預算補位，是否構成新決策，仍須以逐日資格、觸發與成交交集驗證。\n\n主要資料限制是：特徵在訊號日收盤後可知，最早下一來源交易日執行；營收採保守可得日期，不能直接視為已核實的逐筆公告時間。缺值、公司行動隔離及不可交易持倉須分別保留。\n\n本次僅唯讀審查；實際模型、推理強度與執行環境認證均為 **UNKNOWN**。",
+    "status": "completed",
+    "observed_model": "UNKNOWN",
+    "observed_effort": "UNKNOWN"
+  },
+  "integration": {
+    "task_id": "JOB5-GIM-ENTRY-EXIT-SWITCH-20261120",
+    "subtask_id": "GIM-OVERLAP",
+    "native_admitted": true,
+    "agent_id": "/root/overlap_audit",
+    "native_tool": "collaboration.followup_task",
+    "native_work_started": true,
+    "completed": true,
+    "completion_verified": true,
+    "completion_event_sha256": "c49fc18ba658edab434559e4159035548da1ca998359f0fe08b18c8bd47774a3",
+    "evidence_mode": "CALL_BOUND",
+    "observed_model": "UNKNOWN",
+    "observed_effort": "UNKNOWN",
+    "report": "已回報主代理 GIM 的資料時鐘與既有實驗重疊範圍。較低排名轉強、G／M 確認出場及未用預算補位，是否構成新決策，仍須以逐日資格、觸發與成交交集驗證。\n\n主要資料限制是：特徵在訊號日收盤後可知，最早下一來源交易日執行；營收採保守可得日期，不能直接視為已核實的逐筆公告時間。缺值、公司行動隔離及不可交易持倉須分別保留。\n\n本次僅唯讀審查；實際模型、推理強度與執行環境認證均為 **UNKNOWN**。",
+    "integration_decision": "PENDING_PARENT_REVIEW",
+    "note": "Caller-supplied native receipt is correlated, not host authentication or task authorization"
+  },
+  "writer_context": {
+    "turn_id": "01a1f8c1-b931-7231-8c53-a6a099a4c694",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "native_call_evidence_ref": "native-dialog/01a1b917-f969-71b0-b767-72d2cc294418/fc_09080589851b2cdb016b00320461c487d09db748f7019d600c",
+  "persisted_arguments": "OPAQUE_HOST_ARGUMENT",
+  "adoption": "Verified close/open seam, conservative revenue date, original position/cap effects and source requirements; no financial result delegated."
+}

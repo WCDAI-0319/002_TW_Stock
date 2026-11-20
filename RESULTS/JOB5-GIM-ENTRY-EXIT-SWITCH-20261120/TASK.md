@@ -7,3 +7,13 @@ writer_stopped: false
 native_codex_started: true
 accepted_at: 2026-11-20T11:40:47+00:00
 
+
+## 研究執行紀錄
+
+| 工作 | 角色與配置 | 固定證據與驗收 |
+| --- | --- | --- |
+| 替換進場／出場四格及原帳復用 | 原 Writer，L3 研究分類 | 固定訊號時計，四格逐日權益、費用及 T+2 對帳。 [逐欄配對](EVIDENCE/primary-path-parity.json) |
+| 既有機制及資料點時核閱 | 同單唯讀 L2 | 查證公司行動隔離、保守營收日期、原生時計與既有規則。 [原生回執](EVIDENCE/review.json) |
+| 階段未達標的獨立補位 | 原 Writer | 由 [分支裁定](EVIDENCE/branch-decision.json) 選擇剩餘 G 預算，原目標保留，與同式額度的強勢新倉比較。 |
+
+原 Writer 宿主觀測為 gpt-6.2-sol／high。唯讀核閱者的實際模型與程度保留 UNKNOWN。結果見 [研究報告](REPORT.md)。
