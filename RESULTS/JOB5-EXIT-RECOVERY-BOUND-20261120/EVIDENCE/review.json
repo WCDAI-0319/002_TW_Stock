@@ -1,0 +1,178 @@
+{
+  "call": {
+    "arguments": {
+      "message": "Execute only this existing TASK subtask contract. Do not expand scope. Return findings and native runtime evidence separately; UNKNOWN stays UNKNOWN.\n{\"completed_dependencies\": [], \"completion_criteria\": [\"Cite precise next-open, mandatory exit and optional target seams\", \"Distinguish third-close trimming and fixed or mandatory exits from a fee-aware profit-lock exit\"], \"current_main_configuration\": {\"automatic\": true, \"model\": \"gpt-6.1-sol\", \"profile\": \"SOL_HIGH\", \"reasoning\": \"high\"}, \"current_main_profile\": \"SOL_HIGH\", \"decomposition_reason\": \"Native clock and prior-art audit can run independently of reconstruction\", \"delegation_triggers\": {\"different_requested_configuration\": true, \"parallel_independent\": true}, \"deliverable\": \"Clock and prior-rule audit returned in the native final answer\", \"dependencies\": [], \"dispatch_required\": true, \"existing_agent\": {\"agent_id\": \"/root/overlap_audit\", \"context_fit\": true, \"requested_configuration\": {\"model\": \"gpt-6.1-terra\", \"profile\": \"TERRA_MEDIUM\", \"reasoning\": \"medium\"}, \"saved\": true, \"status\": \"completed\"}, \"expected_tokens\": \"UNKNOWN\", \"expected_wall_seconds\": \"UNKNOWN\", \"host_scope_enforcement\": \"read/write contract; host sandbox not certified\", \"native_agent_id\": null, \"native_work_started\": false, \"objective\": \"Audit native executable exit clocks and prior-rule overlap; identify a minimal causal early-lock rule seam if the bound leaves room. Read from C:/Users/User/Desktop/OPEN_AI/TW_Stock with git and filesystem read only. No script edits, no full backtest, no 2026 data.\", \"observed_effort\": \"UNKNOWN\", \"observed_model\": \"UNKNOWN\", \"packet_sha256\": \"268db62b92b6412a489f5ab323bf7ab4291faa69c2ab5c2547da219877a8a86c\", \"parallel_independent\": true, \"read_scopes\": [\"CENTRAL/CODEX_INPUT.md\", \"CODE/research/job4_rotation_replay.py\", \"CODE/research/job4_rotation_execution.py\", \"CODE/job5/balanced_strategy_frontier.py\", \"RESULTS/JOB5-ENTRY-CONFIRMATION-LONGRUN-20261120/REPORT.md\", \"CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json\"], \"ready_to_dispatch\": true, \"reuse\": \"Same Terra medium reviewer; fresh task bound to this packet\", \"reuse_decision\": \"reuse_requested_configuration\", \"role\": \"read_only_reviewer\", \"route\": {\"authorization_changed\": false, \"automatic\": true, \"configuration_source\": \"current_mapping\", \"eligible_profiles\": [\"TERRA_MEDIUM\"], \"execution_allowed\": true, \"fix_priority\": null, \"fix_reason\": null, \"governance_impact\": null, \"jev\": {\"status\": \"not_requested\"}, \"jev_triggers\": [], \"kind\": \"research\", \"main_recommendation_reason\": \"Own research inference and continuous account\", \"mapping_digest\": \"73020ed44cbd8bba73edb72e6633d6407bf209cb77cd2eb4742cdf5004e7ef8d\", \"native_work_started\": false, \"note\": \"Runtime request only; task scope and actual host admission remain separate.\", \"observed_runtime\": null, \"profile\": \"TERRA_MEDIUM\", \"reason\": null, \"recommended_main_effort\": \"high\", \"recommended_main_model\": \"gpt-6.1-sol\", \"recommended_main_profile\": \"SOL_HIGH\", \"recommended_main_work_class\": \"L3\", \"requested_model\": \"gpt-6.1-terra\", \"requested_reasoning\": \"medium\", \"requires_user_decision\": false, \"resolution_reused\": false, \"runtime_plan_digest\": \"e903aa66b02d2fcd7dbdd784d449bcd821afa91b09766ef608c65f7a9dae441b\", \"skills\": [\"research\"], \"task_id\": \"JOB5-EXIT-RECOVERY-BOUND-20261120\", \"work_class\": \"L2\"}, \"runtime_configuration_certification\": \"UNKNOWN\", \"schedule\": \"parallel\", \"subtask_id\": \"EXIT-PRIOR-ART\", \"task_id\": \"JOB5-EXIT-RECOVERY-BOUND-20261120\", \"write_scopes\": []}",
+      "target": "/root/overlap_audit"
+    },
+    "host_schema_digest": "69d11f9702c366f19fc100c7f2d67b9788837318e5c3d4669e59dba3881a24ed",
+    "host_schema_evidence_ref": "active-harness/collaboration.followup_task",
+    "native_call_sha256": "1758816db08a9039223ac9aed5a12d12efb925b4d0c7bd0a6be6ff047813d591",
+    "native_tool": "collaboration.followup_task",
+    "native_work_started": false,
+    "observed_effort": "UNKNOWN",
+    "observed_model": "UNKNOWN",
+    "packet_sha256": "268db62b92b6412a489f5ab323bf7ab4291faa69c2ab5c2547da219877a8a86c",
+    "requested_configuration": {
+      "model": "gpt-6.1-terra",
+      "profile": "TERRA_MEDIUM",
+      "reasoning": "medium"
+    },
+    "subtask_id": "EXIT-PRIOR-ART",
+    "task_id": "JOB5-EXIT-RECOVERY-BOUND-20261120"
+  },
+  "disposition": "Accepted the clock, mandatory priority and prior-rule distinction after checking the source seams. The visible authored call is saved; persisted host message is opaque. No performance evidence was delegated.",
+  "integration": {
+    "agent_id": "/root/overlap_audit",
+    "completed": true,
+    "completion_event_sha256": "d8575cab7b572c1280eff0f9e9ad73432ee0fb3aefd5d382cd161af9ef089074",
+    "completion_verified": true,
+    "evidence_mode": "CALL_BOUND",
+    "integration_decision": "PENDING_PARENT_REVIEW",
+    "native_admitted": true,
+    "native_tool": "collaboration.followup_task",
+    "native_work_started": true,
+    "note": "Caller-supplied native receipt is correlated, not host authentication or task authorization",
+    "observed_effort": "UNKNOWN",
+    "observed_model": "UNKNOWN",
+    "report": "已回報原生時鐘與既有規則邊界：強制 lot 退出先於可選目標調整；第三收盤未漲減半、固定退出與費後獲利觸發的提前清倉是不同機制。\n\n若樂觀界線顯示仍有足夠空間，可在不干擾強制退出及 G 的前提下，研究以前一收盤可知資訊觸發、最早次日開盤執行的規則。這只是可行接點，並非有效性證明。\n\n本次未修改或重播；實際模型、推理強度與執行環境認證均為 **UNKNOWN**。",
+    "subtask_id": "EXIT-PRIOR-ART",
+    "task_id": "JOB5-EXIT-RECOVERY-BOUND-20261120"
+  },
+  "native_call_evidence_ref": "native-dialog/01a1b917-f969-71b0-b767-72d2cc294418/fc_0a07de445dfbfb19016b000e8e0e0487d0b20634b04e03e836",
+  "packet": {
+    "completed_dependencies": [],
+    "completion_criteria": [
+      "Cite precise next-open, mandatory exit and optional target seams",
+      "Distinguish third-close trimming and fixed or mandatory exits from a fee-aware profit-lock exit"
+    ],
+    "current_main_configuration": {
+      "automatic": true,
+      "model": "gpt-6.1-sol",
+      "profile": "SOL_HIGH",
+      "reasoning": "high"
+    },
+    "current_main_profile": "SOL_HIGH",
+    "decomposition_reason": "Native clock and prior-art audit can run independently of reconstruction",
+    "delegation_triggers": {
+      "different_requested_configuration": true,
+      "parallel_independent": true
+    },
+    "deliverable": "Clock and prior-rule audit returned in the native final answer",
+    "dependencies": [],
+    "dispatch_required": true,
+    "existing_agent": {
+      "agent_id": "/root/overlap_audit",
+      "context_fit": true,
+      "requested_configuration": {
+        "model": "gpt-6.1-terra",
+        "profile": "TERRA_MEDIUM",
+        "reasoning": "medium"
+      },
+      "saved": true,
+      "status": "completed"
+    },
+    "expected_tokens": "UNKNOWN",
+    "expected_wall_seconds": "UNKNOWN",
+    "host_scope_enforcement": "read/write contract; host sandbox not certified",
+    "native_agent_id": null,
+    "native_work_started": false,
+    "objective": "Audit native executable exit clocks and prior-rule overlap; identify a minimal causal early-lock rule seam if the bound leaves room. Read from C:/Users/User/Desktop/OPEN_AI/TW_Stock with git and filesystem read only. No script edits, no full backtest, no 2026 data.",
+    "observed_effort": "UNKNOWN",
+    "observed_model": "UNKNOWN",
+    "packet_sha256": "268db62b92b6412a489f5ab323bf7ab4291faa69c2ab5c2547da219877a8a86c",
+    "parallel_independent": true,
+    "read_scopes": [
+      "CENTRAL/CODEX_INPUT.md",
+      "CODE/research/job4_rotation_replay.py",
+      "CODE/research/job4_rotation_execution.py",
+      "CODE/job5/balanced_strategy_frontier.py",
+      "RESULTS/JOB5-ENTRY-CONFIRMATION-LONGRUN-20261120/REPORT.md",
+      "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json"
+    ],
+    "ready_to_dispatch": true,
+    "reuse": "Same Terra medium reviewer; fresh task bound to this packet",
+    "reuse_decision": "reuse_requested_configuration",
+    "role": "read_only_reviewer",
+    "route": {
+      "authorization_changed": false,
+      "automatic": true,
+      "configuration_source": "current_mapping",
+      "eligible_profiles": [
+        "TERRA_MEDIUM"
+      ],
+      "execution_allowed": true,
+      "fix_priority": null,
+      "fix_reason": null,
+      "governance_impact": null,
+      "jev": {
+        "status": "not_requested"
+      },
+      "jev_triggers": [],
+      "kind": "research",
+      "main_recommendation_reason": "Own research inference and continuous account",
+      "mapping_digest": "73020ed44cbd8bba73edb72e6633d6407bf209cb77cd2eb4742cdf5004e7ef8d",
+      "native_work_started": false,
+      "note": "Runtime request only; task scope and actual host admission remain separate.",
+      "observed_runtime": null,
+      "profile": "TERRA_MEDIUM",
+      "reason": null,
+      "recommended_main_effort": "high",
+      "recommended_main_model": "gpt-6.1-sol",
+      "recommended_main_profile": "SOL_HIGH",
+      "recommended_main_work_class": "L3",
+      "requested_model": "gpt-6.1-terra",
+      "requested_reasoning": "medium",
+      "requires_user_decision": false,
+      "resolution_reused": false,
+      "runtime_plan_digest": "e903aa66b02d2fcd7dbdd784d449bcd821afa91b09766ef608c65f7a9dae441b",
+      "skills": [
+        "research"
+      ],
+      "task_id": "JOB5-EXIT-RECOVERY-BOUND-20261120",
+      "work_class": "L2"
+    },
+    "runtime_configuration_certification": "UNKNOWN",
+    "schedule": "parallel",
+    "subtask_id": "EXIT-PRIOR-ART",
+    "task_id": "JOB5-EXIT-RECOVERY-BOUND-20261120",
+    "write_scopes": []
+  },
+  "persisted_message_verification": "OPAQUE_HOST_ARGUMENT",
+  "receipt": {
+    "agent_id": "/root/overlap_audit",
+    "completion_event": {
+      "payload": "已回報原生時鐘與既有規則邊界：強制 lot 退出先於可選目標調整；第三收盤未漲減半、固定退出與費後獲利觸發的提前清倉是不同機制。\n\n若樂觀界線顯示仍有足夠空間，可在不干擾強制退出及 G 的前提下，研究以前一收盤可知資訊觸發、最早次日開盤執行的規則。這只是可行接點，並非有效性證明。\n\n本次未修改或重播；實際模型、推理強度與執行環境認證均為 **UNKNOWN**。",
+      "sender": "/root/overlap_audit",
+      "type": "FINAL_ANSWER"
+    },
+    "completion_evidence_ref": "native-dialog/01a1b917-f969-71b0-b767-72d2cc294418/amsg_01a1f839-c729-7a12-9020-d41ed99febd6",
+    "native_call_sha256": "1758816db08a9039223ac9aed5a12d12efb925b4d0c7bd0a6be6ff047813d591",
+    "native_response": null,
+    "native_tool": "collaboration.followup_task",
+    "observed_effort": "UNKNOWN",
+    "observed_model": "UNKNOWN",
+    "packet_sha256": "268db62b92b6412a489f5ab323bf7ab4291faa69c2ab5c2547da219877a8a86c",
+    "report": "已回報原生時鐘與既有規則邊界：強制 lot 退出先於可選目標調整；第三收盤未漲減半、固定退出與費後獲利觸發的提前清倉是不同機制。\n\n若樂觀界線顯示仍有足夠空間，可在不干擾強制退出及 G 的前提下，研究以前一收盤可知資訊觸發、最早次日開盤執行的規則。這只是可行接點，並非有效性證明。\n\n本次未修改或重播；實際模型、推理強度與執行環境認證均為 **UNKNOWN**。",
+    "response_evidence_ref": "native-dialog/01a1b917-f969-71b0-b767-72d2cc294418/fco_01a1f839-278c-79a2-98f7-3a956d26532b",
+    "status": "completed",
+    "subtask_id": "EXIT-PRIOR-ART",
+    "task_id": "JOB5-EXIT-RECOVERY-BOUND-20261120"
+  },
+  "writer": {
+    "native_turn_context": {
+      "effort": "xhigh",
+      "event_timestamp": "2026-11-20T09:09:30.921Z",
+      "model": "gpt-6.2-sol"
+    },
+    "observed_effort": "xhigh",
+    "observed_model": "gpt-6.2-sol",
+    "requested": {
+      "automatic": true,
+      "model": "gpt-6.1-sol",
+      "profile": "SOL_HIGH",
+      "reasoning": "high"
+    },
+    "thread_id": "01a1b917-f969-71b0-b767-72d2cc294418",
+    "turn_id": "01a1f836-8e51-72e0-aa39-f9fc63620736"
+  }
+}

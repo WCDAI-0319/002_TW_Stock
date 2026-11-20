@@ -1,0 +1,19 @@
+{
+  "development_end": "2021-12-31",
+  "execution": "First qualifying signal with an executable next open and no mandatory exit/G reduction; native zero target and T+2; no same-open rebuy or immediate sale-credit capacity.",
+  "history_only": "First five held sessions; close-based net liquidation return >= 0.5% and at least 1 percentage point below earlier held-close peak.",
+  "no_open": "Re-evaluate next signal; no carried order or use of same-day close.",
+  "parameters": {
+    "max_sessions": 5,
+    "minimum_fade": 0.01,
+    "minimum_net_return": 0.005
+  },
+  "peak_denominator": "Cumulative actual buy gross; realized proceeds, trade costs, and current quantity; affected corporate positions vetoed.",
+  "policy_source_sha256": "cf781167fed126ef7ba032d5f030c99ce97a73d4b1023b82f9a1c2dcfe8d1123",
+  "publication_normalization": "Trim trailing blank line and normalize checkout line endings for replay hash validation. Policy calculations unchanged.",
+  "reference": "joint archive 2017-2021 completed episodes; frozen before causal replay",
+  "replayed_policy_source_sha256": "f6f1e2d7a535eb6c8dc6a0b8a390daddeddb92c949ff84825c7d2e509d57809d",
+  "reranking": "No forced replacement; original joint first-entry and winner-add and native G rules.",
+  "route_cause": "DEVELOPMENT_FROZEN_FEE_POSITIVE_FADE",
+  "source_input_blob": "0665a274187cf9fd1ba8c3ecc0ce015e2c0336fb"
+}
