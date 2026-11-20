@@ -1,21 +1,18 @@
-task_id: JOB5-ENTRY-CONFIRMATION-LONGRUN-20261120
+task_id: JOB5-V5-BENCHMARK-GAP-ATTRIBUTION-20261120
 mainline_job: JOB5
 task_kind: research
 uses_2026_outcomes: false
 work_class: L3
-user_authority: direct-user-20261120-next-plan-continuous-research
-scope_paths: CODE/job5/balanced_entry_confirmation_longrun.py, tests/test_balanced_entry_confirmation_longrun.py, RESULTS/JOB5-ENTRY-CONFIRMATION-LONGRUN-20261120/REPORT.md, RESULTS/JOB5-ENTRY-CONFIRMATION-LONGRUN-20261120/EVIDENCE
-expected_deliverable: Complete matched V5 accounts for post-entry response and delayed or staged first entry, with same-timing controls, winner retention, robustness and the measured frontier against CAGR >50% and net full-holding win rate >=60% on the same account.
-roadmap_alignment: Active Job5 J5.0 and J5.1. The closed loss attribution found 24.71% versus 60.25% conditional win rates after the third close. Test implementable decisions, capital reallocation and adverse entry prices, then deliver the full-account decision in this task.
+user_authority: direct-user-20261120-dispatch-002-benchmark-gap-attribution
+scope_paths: CODE/job5/v5_benchmark_gap_attribution.py, tests/test_v5_benchmark_gap_attribution.py, RESULTS/JOB5-V5-BENCHMARK-GAP-ATTRIBUTION-20261120/REPORT.md, RESULTS/JOB5-V5-BENCHMARK-GAP-ATTRIBUTION-20261120/EVIDENCE
+expected_deliverable: A reconciled 2019 and 2024 return-gap attribution for V5 and the existing leading Job5 candidate, using the existing 0050 series and continuous ledgers, with material drivers, interactions, uncertainty and a defensible next research question.
+roadmap_alignment: Active Job5 J5.0/J5.2 comparison and closure evidence identifies whether selection, funded exposures, execution, exits or cash explain the observed gaps. This bounded attribution informs the later Job6 decision while Job5 remains active.
 
-# Job 5｜中庸策略的第三日訊號與分段進場
+# Job 5｜2019、2024 相對 0050 落後歸因
 
-使用者於 2026-11-20（台北時間）明示三線接續長時研究。原 Writer C_TWStock_13，thread 01a1b917-f969-71b0-b767-72d2cc294418。前案 JOB5-WINRATE-LOSS-ATTRIBUTION-20261119 已結案停寫；成果 5eb37df20dfc71533a1b07856151b581d6c3db13；本次發布基準 12d28ebb256ca6083d7b22ea252c8ba3c6d2d346。
+使用者於 2026-11-20（台北時間）指定派工。原 Writer C_TWStock_13，thread 01a1b917-f969-71b0-b767-72d2cc294418。前案 JOB5-ENTRY-CONFIRMATION-LONGRUN-20261120 已在遠端 main 結案且停止寫入，成果 9354e3ef573557a6585bfe5756b86ba218854967，來源 CI 44626244805；原生回合 01a1f5ce-36de-7202-ace6-e07b16921e54 本機完成事件已核。此為 Job 5 內之證據補強，Job 6 的修復及轉段另依原 Roadmap。
 
-1. 沿用前案 2017-01-03 至 2025-12-31、2,194 個交易日、台幣 100 萬連續帳、單邊 35 bps、T+2、原 G 曝險與強制退出、同一 0050 與既有核帳。精確復用 V5、46.25% 複利合併版、低量與贏家確認等已驗對照。先核既有研究，同等規則與資料用既存結果。以 2017–2021 建規則，將規則與程式快照鎖定後套用 2022–2025。後段已有觀測，據實標記為歷史再檢；2026 保持封存。
-2. 把「首買至第三個有效收盤」寫成當時可觀察的事件。先重現後段 437 筆未漲與 405 筆已漲的來源及定義，列第三日前退出、價格或公司權益未知、進場延遲與跨年度的分母。建立原訊號日的影子機會帳，納入未買及已退出的原始提案；同股反覆提案須有可重現的歸組。第三個收盤才得知的方向最早在下一個可執行時點成交。
-3. 同一工單完成兩種經濟機制。第一種用 V5 原入場，在持有三個收盤仍未漲時執行一次事前固定的減倉，比對同額或同曝險的非選擇性減倉。第二種保留對原入選股的紙面觀察，依第三個收盤確認後再首次買進或分段建立部位，與同延遲／同資金投入但不看方向的可成交對照配對。試單仍從首筆起併入同一完整持倉。指定一個事前定義的縮放幅度與確認條件，記錄放棄的後來贏家、回補、優先順位、費用及買力占用。不能藉延後認列首買、切碎虧損或縮小分母提高勝率。
-4. 若早期信號只省虧損卻同步砍掉大贏家，接著用開發期的入場量能或事前市場狀態做一個有機制支持的交互；若屬於等待上漲後才買造成的價格劣勢，改作早期小部位＋確認後加碼與同額基準。先從 2017–2021 決定交互／替代及其條件，凍結後才統一檢驗後段。既有勝者加碼、兩日冷卻及低量過濾直接復用，避免換名字重算；等價時選下一個有差異的機制。每臂保持完整帳。若風險曝險仍不同，報差額，限定因果結論。
-5. 交全期與後段 CAGR、期末倍率、MDD、完整費後勝率上下限與確切分母、期末未平、贏家收益保留、費用／換手、2019/2024 及各年相對 0050、拿掉最強年的結果。列出改善是否來自選對股票、避免損失或只縮曝險。按同一帳檢查 CAGR >50% 且完整持倉費後勝率 ≥60%，最大化達標候選 CAGR。無候選時交實際前緣、最接近的差額和阻礙，保留現行研究基準。
-
-沿同一張工單執行到完整帳戶、交叉比較與可驗結論。取數、單一假說失敗、條件無作用、可修復的程式或核帳差異直接處理並接下一臂；已驗且等價的機制精確復用。同一區間的分支採事前固定條件，禁止看驗證成績後反覆調參。中間進度記在原 TASK，已完成步驟可斷點續跑。僅在必須改目標、股票名單、使用付費來源或新權限、採用正式版本，或所有獨立路徑都被具體外部條件擋住時提出決策。研究完成後照原流程測試、提交並核驗實際來源 SHA 與 CI。如只有 CI 延誤，據實記錄並完成其餘驗收。
+1. 復用 V5 與前案合併版（2017–2025, CAGR 46.25%／完整持倉費後勝率下限 41.92%）的已驗 35 bps、T+2、G 與連續帳。沿用原 2017–2025 0050 含息序列；已有 2018–2025 的 35 bps 成交帳只供必要口徑核對。兩年均按各自前一交易年末資產與持倉承接。保留既有 0050 對照口徑，本次研究不另開 0050 資料補齊或全期重建工作。查研究索引、前案結果與已存在的歸因，精確復用；有缺值保留 UNKNOWN。
+2. 以既有日帳、目標、成交、持倉、費用、權益及現金資料，對兩年逐日及年度收益做可重算歸因。至少拆持股曝險及閒置現金、同曝險下的標的持有結果、進出場／未成交和實際費用；視證據再辨認 G 主動退讓、交割及未用買力，並分開衡量主要標的或時段影響。使用當時可取得資料、同時點對照或改變次序的配對；不能單獨識別的交互或缺值列殘差並量化，避免把差額硬分到現金或選股。標示日算與年度複利的銜接方式。
+3. 在兩個虧輸年度對照機制方向與大小，另以已有比較的非落後期做反例檢查。保留重複效果、負結果、可能翻轉結論的限制。交一張精簡的差距表、帳務核對、資料證據索引及下一個有根據的研究問題。保持雙門檻 CAGR >50%／完整持倉費後勝率 ≥60%；本次至現有帳戶的可核歸因與 Job5 研究判斷，不按年份調策略或改 G。2026 封存、研究預算零、無正式切換。
+4. 一個 Writer 完成同一工單，普通 checkpoint 與可回復問題直接往下。僅對材料性未解部位給具體限制，其他已有證據仍須交付；使用既有測試、成果提交及對應來源 SHA 的 CI 讀回，並以原流程結案。
