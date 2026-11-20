@@ -1,0 +1,38 @@
+{
+  "benchmark_files": {
+    "DATA/derived/job3_revision/0050_total_return_20260921/0050_total_return_daily_2017_2025.csv": "df6dc66a60ffb3e5dea39a921f197ce712455daca88565e05835c3de71a0f954",
+    "DATA/derived/job4_capital_rotation_20261002/benchmark_suspension_references.csv": "b161cd43e38dd86e5909db7e2388df7c03b2a19bb033f24cbe4e12c03ae97c36",
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json": "c9ba6c39baa74afb372842b858f34403b9e2aeb8ea6c1ecedcc1155fd18dc54b"
+  },
+  "computed": {
+    "annual-bridge.json": "52568d969507a8a66fb72c5015add45f7025b450a33e007cc092d71801d77414",
+    "daily-bridge.json.gz": "d37ffd4c1cb5ce6c4af4b4e2b71fc05ec16c311614b3bf0817af376a847f9220",
+    "paired-gap.json": "cb8f85640ea1e9285290db96c96e19e1493443d681fa32f1c37c789f98898a15"
+  },
+  "opportunity_book_index": "DATA/derived/job4_capital_rotation_20261002/opportunity_book.csv.gz",
+  "opportunity_book_index_sha256": "cb1129fdb8566503e7151f70712fa30c83714f41ddbf76986154ccb21ff36574",
+  "reference": "Gross reinvested 0050 Total Return",
+  "source_accounts": {
+    "joint": {
+      "path": "RESULTS/JOB5-BALANCED-CAGR50-WIN60-20261119/EVIDENCE/entry_and_winner_add-ledger.json.gz",
+      "sha256": "e1a927d56b297629c94307391b1dc0e635fa603d203f68880e496a5e0bc2e08c"
+    },
+    "v5": {
+      "path": "RESULTS/JOB5-BALANCED-CAGR50-WIN60-20261119/EVIDENCE/weak_market_entry_top20-ledger.json.gz",
+      "sha256": "5e59f22de0a77ae401aeb1d034015d44285ddcb0e95350a486bbd07551a2f376"
+    }
+  },
+  "source_quote_partitions": "load_book enforces SHA, unique date/code and year bounds",
+  "standalone_cash_source": {
+    "path": "RESULTS/JOB5-35BPS-FOREIGN-FLOW-20261108/EVIDENCE/0050-2018-cash-benchmark.json",
+    "sha256_utf8_lf": "de223228d4fcb104e78c64f89736dca21998e37b50b63026cdf08bf5ea154ea1",
+    "usage": "basis sensitivity only, independently started in 2018"
+  },
+  "uses_2026_outcomes": false,
+  "years": [
+    "2019",
+    "2020",
+    "2022",
+    "2024"
+  ]
+}
