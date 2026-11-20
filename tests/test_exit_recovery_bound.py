@@ -2,7 +2,7 @@ from decimal import Decimal as D
 import unittest
 
 from CODE.job5.exit_recovery_bound import (
-    CAUSE, evaluate_episode, liquidation_net, paired_exits, should_exit, summarize_bound,
+    CAUSE, episode_metrics, evaluate_episode, liquidation_net, paired_exits, should_exit, summarize_bound,
 )
 
 
@@ -57,6 +57,14 @@ class EarlierExitTest(unittest.TestCase):
         self.assertFalse(should_exit(6, .006, .018))
         self.assertFalse(should_exit(3, .004, .018))
         self.assertFalse(should_exit(3, .006, .012))
+
+    def test_closed_episode_fees_sum_actual_fills(self):
+        row = dict(self.base, unknown=[], nonnegative_gaps=[],
+                   actions=[dict(fees="0.35"), dict(fees="0.42")])
+        summary = episode_metrics([row])
+        self.assertEqual(summary["completed_episode_fees_ntd"], D("0.77"))
+        self.assertEqual((summary["wins"], summary["losses"]), (0, 1))
+        self.assertEqual(episode_metrics([])["upper"], None)
 
     def test_pair_at_most_once_and_requires_original_overlap(self):
         old = dict(self.base, unknown=[], nonnegative_gaps=[])

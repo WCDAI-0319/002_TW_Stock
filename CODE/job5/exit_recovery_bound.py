@@ -432,6 +432,16 @@ def replay(repo, output):
         frontier.run(repo, [LABEL])
 
 
+def episode_metrics(rows):
+    counts = Counter(map(certified_status, rows))
+    completed = len(rows)
+    wins, unknown = counts["winner"], counts["original_unknown"]
+    fees = sum((prior.number(trade["fees"]) for row in rows for trade in row.get("actions", ())), ZERO)
+    return dict(completed=completed, wins=wins, losses=counts["loser"], ties=counts["tie"],
+                unknown=unknown, lower=wins / completed if completed else None,
+                upper=(wins + unknown)/completed if completed else None, completed_episode_fees_ntd=fees)
+
+
 def snapshot_metrics(data, episodes, benchmark, auditor_metrics):
     from CODE.job5.replay_v5_preopen_35bps import metrics
 
@@ -445,7 +455,7 @@ def snapshot_metrics(data, episodes, benchmark, auditor_metrics):
         ("verification", [r for r in rows if r["first"] >= prior.SPLIT], ledger[i:],
          prior.window_path([r["nav"] for r in ledger[i-1:]], 4)),
     ):
-        stats = prior.cohort(group)
+        stats = episode_metrics(group)
         periods[name] = dict(path=path, episodes=stats,
                              fees_ntd=sum(r["fees"] for r in led),
                              mean_preopen_power_nav=mean(float(r["funding"]["confirmed_power"])/r["nav"] for r in led),
@@ -454,7 +464,7 @@ def snapshot_metrics(data, episodes, benchmark, auditor_metrics):
                              gaps_pp=dict(cagr=(.50-path["cagr"])*100, lower_win=(.60-stats["lower"])*100),
                              wins_missing=(3*len(group)+4)//5-stats["wins"])
     periods["terminal_open"] = len(episodes.active)
-    periods["boundary_carried"] = prior.cohort([r for r in rows if r["first"] < prior.SPLIT <= r["last"]])
+    periods["boundary_carried"] = episode_metrics([r for r in rows if r["first"] < prior.SPLIT <= r["last"]])
     periods["accounting"] = auditor_metrics
     periods["t2_terminal"] = data["terminal_trade_buckets"]
     periods["policy_counts"] = data["policy_counts"]
