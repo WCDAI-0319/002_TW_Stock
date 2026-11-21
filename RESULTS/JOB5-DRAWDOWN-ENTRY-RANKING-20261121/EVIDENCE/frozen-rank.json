@@ -1,0 +1,70 @@
+{
+  "after_replay_start": "Added version-pinned accounting, matching and output analysis without changing live research ranking decisions.",
+  "baseline_pins": {
+    "RESULTS/JOB5-WIN-DRAWDOWN-ENTRY-EXPOSURE-20261121/EVIDENCE/comparison.json": "1f6d346f47ad07e9c9ff9b48d10f0207c79f6034af7bbdfb652f2145cca6aa21",
+    "RESULTS/JOB5-WIN-DRAWDOWN-ENTRY-EXPOSURE-20261121/EVIDENCE/frozen-rules.json": "98175e6f09f5081065c850e0cc18df068d4d575549a747c2f4e240a083413149",
+    "RESULTS/JOB5-WIN-DRAWDOWN-ENTRY-EXPOSURE-20261121/EVIDENCE/risk_cap_only-ledger.json.gz": "023e9639f462bdad882fe414502bd085e579616088176c0c1e6a5f0f69921811"
+  },
+  "budget": "Exact same positive new target weight transferred, same-slot and frozen parent exposure overlay; T+2 and fill differences remain measurable.",
+  "coverage": {
+    "2017": {
+      "covered_targets_with_unconstrained_alternative": 9,
+      "funded": 16,
+      "observable_sector_pair_source": 9,
+      "ordinary_new_targets": 20,
+      "risk_sessions": 22,
+      "unsubmitted": 0,
+      "zero_fill_order": 4
+    },
+    "2018": {
+      "covered_targets_with_unconstrained_alternative": 24,
+      "funded": 34,
+      "observable_sector_pair_source": 24,
+      "ordinary_new_targets": 54,
+      "risk_sessions": 51,
+      "unsubmitted": 12,
+      "zero_fill_order": 8
+    },
+    "2019": {
+      "covered_targets_with_unconstrained_alternative": 56,
+      "funded": 101,
+      "observable_sector_pair_source": 58,
+      "ordinary_new_targets": 131,
+      "risk_sessions": 71,
+      "unsubmitted": 26,
+      "zero_fill_order": 4
+    },
+    "2020": {
+      "covered_targets_with_unconstrained_alternative": 62,
+      "funded": 101,
+      "observable_sector_pair_source": 62,
+      "ordinary_new_targets": 120,
+      "risk_sessions": 79,
+      "unsubmitted": 8,
+      "zero_fill_order": 11
+    },
+    "2021": {
+      "covered_targets_with_unconstrained_alternative": 18,
+      "funded": 45,
+      "observable_sector_pair_source": 19,
+      "ordinary_new_targets": 46,
+      "risk_sessions": 51,
+      "unsubmitted": 0,
+      "zero_fill_order": 1
+    }
+  },
+  "coverage_scope": "Development source and unrestricted score alternatives only; replay checks exact native eligibility, slot availability and funded fills.",
+  "development_end": "2021-12-31",
+  "failure_path": "Use the observed realized G-risk loss coverage, matched winner retention and pure-loss omission oracle on the same baseline episodes if first result fails. No threshold sweep.",
+  "input_blob": "59c8cb8b6003954b5379303d271c008b987ea889",
+  "membership_sha256": "70ddb4506aabe1e2546df562b09c7972e02d7d9b236cc5c07d5c9062772df19a",
+  "parameters": {
+    "min_peer_quotes": 6,
+    "min_signal_edge": 0.02,
+    "sector_weight": 0.5,
+    "weak_rank": 0.95
+  },
+  "replay_source_sha256": "1674371f2ad83407d2064f4c16ae4219ff1ee8d937a8e5097a35737381720531",
+  "signal": "Parent G extra cap active; one ordinary new slot reassigned to same native pool if its close score improves by 0.02. Score = ret20 minus market median + one half of the difference between the causal industry and market medians. At least six usable causal peers. Unknown uses native choice.",
+  "source_sha256": "f5497deeab9f1fea78e58359e282fd22ab1edb4c6fc2b874a75d92e972d61ee0"
+}

@@ -1,0 +1,160 @@
+{
+  "call": {
+    "task_id": "JOB5-DRAWDOWN-ENTRY-RANKING-20261121",
+    "subtask_id": "rank-audit",
+    "packet_sha256": "377192cd850b7edea58f40c5df1ede99b62b9916e8705d3d8f852f91893d3480",
+    "native_tool": "collaboration.followup_task",
+    "arguments": {
+      "target": "/root/entry_cap_audit",
+      "message": "Execute only this existing TASK subtask contract. Do not expand scope. Return findings and native runtime evidence separately; UNKNOWN stays UNKNOWN.\n{\"completion_criteria\": [\"Check causal industry vintage, eligibility, budget and same-open protections\"], \"current_main_configuration\": {\"automatic\": true, \"model\": \"gpt-6.1-sol\", \"profile\": \"SOL_HIGH\", \"reasoning\": \"high\"}, \"decomposition_reason\": \"Independent source and native order audit\", \"delegation_triggers\": {\"different_requested_configuration\": true, \"parallel_independent\": true}, \"deliverable\": \"PIT source and order-seam findings\", \"dependencies\": [], \"dispatch_required\": true, \"existing_agent\": {\"agent_id\": \"/root/entry_cap_audit\", \"context_fit\": true, \"requested_configuration\": {\"model\": \"gpt-6.1-terra\", \"profile\": \"TERRA_MEDIUM\", \"reasoning\": \"medium\"}, \"saved\": true, \"status\": \"completed\"}, \"host_scope_enforcement\": \"read/write contract; host sandbox not certified\", \"native_agent_id\": null, \"native_work_started\": false, \"objective\": \"Read-only audit: same-slot native new entry replacement, causal archival industry lineage and exposure budget limits. Use C:/Users/User/Desktop/OPEN_AI/TW_Stock. No writes, reruns or 2026.\", \"observed_effort\": \"UNKNOWN\", \"observed_model\": \"UNKNOWN\", \"packet_sha256\": \"377192cd850b7edea58f40c5df1ede99b62b9916e8705d3d8f852f91893d3480\", \"parallel_independent\": true, \"read_scopes\": [\"CENTRAL/CODEX_INPUT.md\", \"CODE/research/job4_rotation_replay.py\", \"CODE/job5/win_drawdown_entry_exposure.py\", \"RESULTS/JOB5-J50-CAUSAL-INDUSTRY-PAIRED-CONTROLS-20261109/REPORT.md\"], \"ready_to_dispatch\": true, \"reuse\": \"Saved same-config reviewer\", \"reuse_decision\": \"reuse_requested_configuration\", \"role\": \"read_only_reviewer\", \"route\": {\"authorization_changed\": false, \"automatic\": true, \"configuration_source\": \"current_mapping\", \"eligible_profiles\": [\"TERRA_MEDIUM\"], \"execution_allowed\": true, \"fix_priority\": null, \"fix_reason\": null, \"governance_impact\": null, \"jev\": {\"status\": \"not_requested\"}, \"jev_triggers\": [], \"kind\": \"research\", \"main_recommendation_reason\": \"Own continuous account\", \"mapping_digest\": \"73020ed44cbd8bba73edb72e6633d6407bf209cb77cd2eb4742cdf5004e7ef8d\", \"native_work_started\": false, \"note\": \"Runtime request only; task scope and actual host admission remain separate.\", \"observed_runtime\": null, \"profile\": \"TERRA_MEDIUM\", \"reason\": null, \"recommended_main_effort\": \"high\", \"recommended_main_model\": \"gpt-6.1-sol\", \"recommended_main_profile\": \"SOL_HIGH\", \"recommended_main_work_class\": \"L3\", \"requested_model\": \"gpt-6.1-terra\", \"requested_reasoning\": \"medium\", \"requires_user_decision\": false, \"resolution_reused\": false, \"runtime_plan_digest\": \"5db6e4c890e7539454d5ff6505694b04c2e6d09e00c6311cc7ff1255cb85e8ad\", \"skills\": [\"research\"], \"task_id\": \"JOB5-DRAWDOWN-ENTRY-RANKING-20261121\", \"work_class\": \"L2\"}, \"runtime_configuration_certification\": \"UNKNOWN\", \"schedule\": \"parallel\", \"subtask_id\": \"rank-audit\", \"task_id\": \"JOB5-DRAWDOWN-ENTRY-RANKING-20261121\", \"write_scopes\": []}"
+    },
+    "requested_configuration": {
+      "profile": "TERRA_MEDIUM",
+      "model": "gpt-6.1-terra",
+      "reasoning": "medium"
+    },
+    "host_schema_digest": "69d11f9702c366f19fc100c7f2d67b9788837318e5c3d4669e59dba3881a24ed",
+    "host_schema_evidence_ref": "active-harness/collaboration.followup_task",
+    "native_work_started": false,
+    "observed_model": "UNKNOWN",
+    "observed_effort": "UNKNOWN",
+    "native_call_sha256": "6741a9a5cac70d0d07cd3a7a4c08ac29a15423fd3451c55ab0a1355546c4e0b5"
+  },
+  "packet": {
+    "task_id": "JOB5-DRAWDOWN-ENTRY-RANKING-20261121",
+    "subtask_id": "rank-audit",
+    "role": "read_only_reviewer",
+    "objective": "Read-only audit: same-slot native new entry replacement, causal archival industry lineage and exposure budget limits. Use C:/Users/User/Desktop/OPEN_AI/TW_Stock. No writes, reruns or 2026.",
+    "read_scopes": [
+      "CENTRAL/CODEX_INPUT.md",
+      "CODE/research/job4_rotation_replay.py",
+      "CODE/job5/win_drawdown_entry_exposure.py",
+      "RESULTS/JOB5-J50-CAUSAL-INDUSTRY-PAIRED-CONTROLS-20261109/REPORT.md"
+    ],
+    "write_scopes": [],
+    "dependencies": [],
+    "deliverable": "PIT source and order-seam findings",
+    "completion_criteria": [
+      "Check causal industry vintage, eligibility, budget and same-open protections"
+    ],
+    "decomposition_reason": "Independent source and native order audit",
+    "reuse": "Saved same-config reviewer",
+    "parallel_independent": true,
+    "current_main_configuration": {
+      "profile": "SOL_HIGH",
+      "model": "gpt-6.1-sol",
+      "reasoning": "high",
+      "automatic": true
+    },
+    "existing_agent": {
+      "agent_id": "/root/entry_cap_audit",
+      "status": "completed",
+      "saved": true,
+      "context_fit": true,
+      "requested_configuration": {
+        "profile": "TERRA_MEDIUM",
+        "model": "gpt-6.1-terra",
+        "reasoning": "medium"
+      }
+    },
+    "route": {
+      "kind": "research",
+      "profile": "TERRA_MEDIUM",
+      "requested_model": "gpt-6.1-terra",
+      "requested_reasoning": "medium",
+      "reason": null,
+      "skills": [
+        "research"
+      ],
+      "automatic": true,
+      "work_class": "L2",
+      "eligible_profiles": [
+        "TERRA_MEDIUM"
+      ],
+      "recommended_main_work_class": "L3",
+      "recommended_main_profile": "SOL_HIGH",
+      "recommended_main_model": "gpt-6.1-sol",
+      "recommended_main_effort": "high",
+      "main_recommendation_reason": "Own continuous account",
+      "fix_priority": null,
+      "fix_reason": null,
+      "governance_impact": null,
+      "requires_user_decision": false,
+      "execution_allowed": true,
+      "authorization_changed": false,
+      "task_id": "JOB5-DRAWDOWN-ENTRY-RANKING-20261121",
+      "mapping_digest": "73020ed44cbd8bba73edb72e6633d6407bf209cb77cd2eb4742cdf5004e7ef8d",
+      "runtime_plan_digest": "5db6e4c890e7539454d5ff6505694b04c2e6d09e00c6311cc7ff1255cb85e8ad",
+      "configuration_source": "current_mapping",
+      "resolution_reused": false,
+      "native_work_started": false,
+      "observed_runtime": null,
+      "jev": {
+        "status": "not_requested"
+      },
+      "jev_triggers": [],
+      "note": "Runtime request only; task scope and actual host admission remain separate."
+    },
+    "dispatch_required": true,
+    "ready_to_dispatch": true,
+    "schedule": "parallel",
+    "reuse_decision": "reuse_requested_configuration",
+    "runtime_configuration_certification": "UNKNOWN",
+    "delegation_triggers": {
+      "parallel_independent": true,
+      "different_requested_configuration": true
+    },
+    "native_work_started": false,
+    "observed_model": "UNKNOWN",
+    "observed_effort": "UNKNOWN",
+    "native_agent_id": null,
+    "host_scope_enforcement": "read/write contract; host sandbox not certified",
+    "packet_sha256": "377192cd850b7edea58f40c5df1ede99b62b9916e8705d3d8f852f91893d3480"
+  },
+  "receipt": {
+    "task_id": "JOB5-DRAWDOWN-ENTRY-RANKING-20261121",
+    "subtask_id": "rank-audit",
+    "packet_sha256": "377192cd850b7edea58f40c5df1ede99b62b9916e8705d3d8f852f91893d3480",
+    "native_call_sha256": "6741a9a5cac70d0d07cd3a7a4c08ac29a15423fd3451c55ab0a1355546c4e0b5",
+    "native_tool": "collaboration.followup_task",
+    "agent_id": "/root/entry_cap_audit",
+    "native_response": null,
+    "response_evidence_ref": "native-dialog/01a1b917-f969-71b0-b767-72d2cc294418/fco_01a1fe8a-1b0e-7693-be23-e0d05436ca84",
+    "completion_evidence_ref": "native-dialog/01a1b917-f969-71b0-b767-72d2cc294418/amsg_01a1fe8a-8779-7541-8931-9971263ebe41",
+    "completion_event": {
+      "type": "FINAL_ANSWER",
+      "sender": "/root/entry_cap_audit",
+      "payload": "唯讀審查已完成，已向主執行者回報產業資料的歷史時鐘、覆蓋缺口，以及同開盤替補必須保護的資格、名額和預算條件。\n\n這些是來源與程式閱讀結果，並非新回播驗證。實際模型、effort 和主機受理認證均為 **UNKNOWN**；未寫入、未重跑，也未使用 2026 年資料。"
+    },
+    "report": "唯讀審查已完成，已向主執行者回報產業資料的歷史時鐘、覆蓋缺口，以及同開盤替補必須保護的資格、名額和預算條件。\n\n這些是來源與程式閱讀結果，並非新回播驗證。實際模型、effort 和主機受理認證均為 **UNKNOWN**；未寫入、未重跑，也未使用 2026 年資料。",
+    "status": "completed",
+    "observed_model": "UNKNOWN",
+    "observed_effort": "UNKNOWN"
+  },
+  "integration": {
+    "task_id": "JOB5-DRAWDOWN-ENTRY-RANKING-20261121",
+    "subtask_id": "rank-audit",
+    "native_admitted": true,
+    "agent_id": "/root/entry_cap_audit",
+    "native_tool": "collaboration.followup_task",
+    "native_work_started": true,
+    "completed": true,
+    "completion_verified": true,
+    "completion_event_sha256": "03c56c593a670d69174f228cfe321079a893f877068b182a1d19c3716dfb969f",
+    "evidence_mode": "CALL_BOUND",
+    "observed_model": "UNKNOWN",
+    "observed_effort": "UNKNOWN",
+    "report": "唯讀審查已完成，已向主執行者回報產業資料的歷史時鐘、覆蓋缺口，以及同開盤替補必須保護的資格、名額和預算條件。\n\n這些是來源與程式閱讀結果，並非新回播驗證。實際模型、effort 和主機受理認證均為 **UNKNOWN**；未寫入、未重跑，也未使用 2026 年資料。",
+    "integration_decision": "PENDING_PARENT_REVIEW",
+    "note": "Caller-supplied native receipt is correlated, not host authentication or task authorization"
+  },
+  "writer_context": {
+    "turn_id": "01a1fe87-2a3c-7160-a109-72b6aee47bf4",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "persisted_arguments": "OPAQUE_HOST_ARGUMENT",
+  "native_findings_ref": "native-dialog/01a1b917-f969-71b0-b767-72d2cc294418/amsg_01a1fe8a-8e71-7082-a942-703c9d350ab5",
+  "native_call_evidence_ref": "native-dialog/01a1b917-f969-71b0-b767-72d2cc294418/fc_0a07de445dfbfb19016b01ac7fa84487d090ab369be9a0bfba",
+  "adoption": "Reused source-vintaged TPEx groups only. Verified source dates, exact planned slot budget, true admitted pool, native held and early reentry exemptions."
+}
