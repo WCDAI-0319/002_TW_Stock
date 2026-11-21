@@ -1,0 +1,1915 @@
+{
+  "accounts": {
+    "entry_only": {
+      "accounting": {
+        "annualized_one_way_turnover": 24.9757788156535,
+        "audit": "PASS",
+        "average_effective_holding_count_invested": 12.172547835874703,
+        "average_stock_and_claim_fraction": 0.6770486775242814,
+        "cap_exceedance_at_open_days": 0,
+        "maximum_held_names": 15,
+        "settlements": 1995,
+        "t2_orders": 9872,
+        "terminal_bank": "5.4518128E-10",
+        "trades": 18629
+      },
+      "boundary_carried": {
+        "completed": 14,
+        "completed_episode_fees_ntd": "82133.99588991965450",
+        "losses": 6,
+        "lower": 0.5714285714285714,
+        "ties": 0,
+        "unknown": 0,
+        "upper": 0.5714285714285714,
+        "wins": 8
+      },
+      "cagr_excluding_strongest_year": 0.2708200023514935,
+      "drawdown": {
+        "full": {
+          "mdd": -0.39573448949016055,
+          "peak": "2018-06-12",
+          "peak_nav": 1949333.5493677757,
+          "trough": "2020-03-13",
+          "trough_nav": 1177915.0323626762
+        },
+        "verification": {
+          "mdd": -0.3414953771880389,
+          "peak": "2024-11-27",
+          "peak_nav": 18040195.21577371,
+          "trough": "2025-04-09",
+          "trough_nav": 11879551.946017211
+        }
+      },
+      "full": {
+        "average_win_loss_ratio": "1.39981804786892360401783544464468365119106850858389239489654",
+        "episodes": {
+          "completed": 2730,
+          "completed_episode_fees_ntd": "10710809.25687296891390872",
+          "known_negative_pnl_ntd": "-44669030.12334639948317157",
+          "known_positive_pnl_ntd": "60974443.27946845138607245",
+          "losses": 1368,
+          "lower": 0.49157509157509155,
+          "median_known_loss_ntd": "-13406.045515862301557",
+          "median_known_pnl_ntd": "-147.75052235140524675",
+          "median_known_win_ntd": "13091.351566388777845",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.12170302896362309,
+          "unknown": 20,
+          "upper": 0.4989010989010989,
+          "wins": 1342
+        },
+        "fees_ntd": 10878177.89499237,
+        "gaps_pp": {
+          "cagr": 9.18431573174907,
+          "lower_win": 10.842490842490843
+        },
+        "mean_bank_close_nav": 0.3198663150385016,
+        "mean_exposure_nav": 0.6770486775242814,
+        "mean_preopen_power_nav": 0.3194720293136649,
+        "path": {
+          "0050_cagr": 0.19259799273100175,
+          "0050_mdd": -0.33929220759353507,
+          "0050_terminal_multiple": 4.880301649707567,
+          "annual_or_partial": {
+            "2017": {
+              "0050_return": 0.17969462381478274,
+              "complete_year": true,
+              "return": 0.3393224847790892,
+              "through": "2017-12-29"
+            },
+            "2018": {
+              "0050_return": -0.049510615455337414,
+              "complete_year": true,
+              "return": -0.036388979610669114,
+              "through": "2018-12-28"
+            },
+            "2019": {
+              "0050_return": 0.3351565969823449,
+              "complete_year": true,
+              "return": 0.11732945179320686,
+              "through": "2019-12-31"
+            },
+            "2020": {
+              "0050_return": 0.3108440481411119,
+              "complete_year": true,
+              "return": 2.200272310716526,
+              "through": "2020-12-31"
+            },
+            "2021": {
+              "0050_return": 0.21970900699444207,
+              "complete_year": true,
+              "return": 1.2292952027024295,
+              "through": "2021-12-30"
+            },
+            "2022": {
+              "0050_return": -0.21341593507213996,
+              "complete_year": true,
+              "return": -0.19006874422065212,
+              "through": "2022-12-30"
+            },
+            "2023": {
+              "0050_return": 0.27397789124914973,
+              "complete_year": true,
+              "return": 0.2626705065611128,
+              "through": "2023-12-29"
+            },
+            "2024": {
+              "0050_return": 0.4867147167748114,
+              "complete_year": true,
+              "return": 0.4862284308047571,
+              "through": "2024-12-31"
+            },
+            "2025": {
+              "0050_return": 0.3685342040622257,
+              "complete_year": true,
+              "return": 0.3922359017164585,
+              "through": "2025-12-31"
+            }
+          },
+          "cagr": 0.4081568426825093,
+          "days": 2194,
+          "first": "2017-01-03",
+          "last": "2025-12-31",
+          "mdd": -0.39573448949016055,
+          "terminal_multiple": 21.770042105341208,
+          "terminal_wealth": 21770042.105341207
+        },
+        "profit_factor": "1.36502724843358485947353251692690642594216768307815237923391",
+        "wins_missing": 296
+      },
+      "gross_trading_ntd": {
+        "full": 3108050827.140677,
+        "verification": 2420400921.482853
+      },
+      "ledger_sha256": "39562946c115277579c2253edf9708029be697efd0a94b73148f108919385fa6",
+      "optional_exit_count": 621,
+      "optional_half_count": 0,
+      "policy_counts": {
+        "capacity_fallback": 2,
+        "changed_sessions": 1335,
+        "changed_target_rows": 3753,
+        "fade_exits": 621,
+        "reranked_new_targets": 317,
+        "screened_native_targets": 321,
+        "smaller_cap_days": 0
+      },
+      "proposals_full": {
+        "exposure_events": {
+          "requested_but_locked_floor": 0,
+          "risk_active": 508,
+          "smaller_cap": 0
+        },
+        "groups": {
+          "fast": {
+            "CAPPED": 17,
+            "FILLED": 287,
+            "SKIPPED": 10,
+            "UNSUBMITTED": 1,
+            "decision_days": 270,
+            "funded_gross": 91924161.41191487,
+            "multi_entry_days": 42,
+            "proposals": 315
+          },
+          "other": {
+            "CAPPED": 224,
+            "FILLED": 2184,
+            "SKIPPED": 466,
+            "UNSUBMITTED": 197,
+            "decision_days": 1153,
+            "funded_gross": 769637501.8678218,
+            "multi_entry_days": 600,
+            "proposals": 3071
+          },
+          "same_open_mandatory_reentry": {
+            "SKIPPED": 1,
+            "decision_days": 1,
+            "funded_gross": 0.0,
+            "multi_entry_days": 0,
+            "proposals": 1
+          }
+        },
+        "selection": {
+          "native_replacements_funded": 257,
+          "native_replacements_proposed": 317,
+          "original_targets_screened": 321
+        }
+      },
+      "proposals_later": {
+        "exposure_events": {
+          "requested_but_locked_floor": 0,
+          "risk_active": 234,
+          "smaller_cap": 0
+        },
+        "groups": {
+          "fast": {
+            "CAPPED": 4,
+            "FILLED": 125,
+            "SKIPPED": 5,
+            "decision_days": 120,
+            "funded_gross": 68397402.17141822,
+            "multi_entry_days": 14,
+            "proposals": 134
+          },
+          "other": {
+            "CAPPED": 64,
+            "FILLED": 1051,
+            "SKIPPED": 167,
+            "UNSUBMITTED": 82,
+            "decision_days": 494,
+            "funded_gross": 600314793.4705687,
+            "multi_entry_days": 259,
+            "proposals": 1364
+          }
+        },
+        "selection": {
+          "native_replacements_funded": 60,
+          "native_replacements_proposed": 64,
+          "original_targets_screened": 64
+        }
+      },
+      "realized_dev_exposure": 0.7076890729792193,
+      "rebought_within_two": 304,
+      "strongest_year": "2020",
+      "t2_terminal": {},
+      "terminal_open": 1,
+      "verification": {
+        "average_win_loss_ratio": "1.33013807333706638504169457858014070255684448547570839132274",
+        "episodes": {
+          "completed": 1250,
+          "completed_episode_fees_ntd": "8266593.61790928945617893",
+          "known_negative_pnl_ntd": "-34048162.27154474064762690",
+          "known_positive_pnl_ntd": "41631900.81212401630316937",
+          "losses": 644,
+          "lower": 0.4768,
+          "median_known_loss_ntd": "-34080.379233134394445",
+          "median_known_pnl_ntd": "-1446.18848849273115",
+          "median_known_win_ntd": "30464.45387394503493",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.09570877490518633,
+          "unknown": 10,
+          "upper": 0.4848,
+          "wins": 596
+        },
+        "fees_ntd": 8471403.225189986,
+        "gaps_pp": {
+          "cagr": 29.389769556371313,
+          "lower_win": 12.319999999999997
+        },
+        "mean_bank_close_nav": 0.3591505243126871,
+        "mean_exposure_nav": 0.6383849207852671,
+        "mean_preopen_power_nav": 0.35888315279871036,
+        "path": {
+          "cagr": 0.20610230443628685,
+          "mdd": -0.3414953771880389,
+          "return_fraction": 1.1161019577462334,
+          "terminal_multiple": 2.1161019577462334
+        },
+        "profit_factor": "1.22273562021047096264702358776311070794045331584102386283084",
+        "wins_missing": 154
+      }
+    },
+    "fixed_on_check": {
+      "accounting": {
+        "annualized_one_way_turnover": 24.80620630951053,
+        "audit": "PASS",
+        "average_effective_holding_count_invested": 12.196798485673161,
+        "average_stock_and_claim_fraction": 0.679035142271937,
+        "cap_exceedance_at_open_days": 0,
+        "maximum_held_names": 15,
+        "settlements": 1995,
+        "t2_orders": 9879,
+        "terminal_bank": "4.93950753E-9",
+        "trades": 18620
+      },
+      "boundary_carried": {
+        "completed": 14,
+        "completed_episode_fees_ntd": "75162.22111121770164",
+        "losses": 5,
+        "lower": 0.5714285714285714,
+        "ties": 0,
+        "unknown": 1,
+        "upper": 0.6428571428571429,
+        "wins": 8
+      },
+      "cagr_excluding_strongest_year": 0.2699050294678549,
+      "drawdown": {
+        "full": {
+          "mdd": -0.42540426735385695,
+          "peak": "2018-06-12",
+          "peak_nav": 1812595.868511815,
+          "trough": "2020-03-13",
+          "trough_nav": 1041509.8510589183
+        },
+        "verification": {
+          "mdd": -0.31420601981828766,
+          "peak": "2024-11-27",
+          "peak_nav": 17068922.171213385,
+          "trough": "2025-04-09",
+          "trough_nav": 11705764.073208302
+        }
+      },
+      "full": {
+        "average_win_loss_ratio": "1.44983593555054466739328707919992006468936562322730168126076",
+        "episodes": {
+          "completed": 2690,
+          "completed_episode_fees_ntd": "9981709.50577655469356747",
+          "known_negative_pnl_ntd": "-41256007.75726768908208603",
+          "known_positive_pnl_ntd": "57393696.21442656472484706",
+          "losses": 1359,
+          "lower": 0.4877323420074349,
+          "median_known_loss_ntd": "-12141.544136694245729",
+          "median_known_pnl_ntd": "-235.36715870836575",
+          "median_known_win_ntd": "12926.104565944144449",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.11584403963712306,
+          "unknown": 19,
+          "upper": 0.49479553903345724,
+          "wins": 1312
+        },
+        "fees_ntd": 10146812.038124023,
+        "gaps_pp": {
+          "cagr": 9.406508895840538,
+          "lower_win": 11.226765799256505
+        },
+        "mean_bank_close_nav": 0.31961373441451485,
+        "mean_exposure_nav": 0.679035142271937,
+        "mean_preopen_power_nav": 0.3192492021687008,
+        "path": {
+          "0050_cagr": 0.19259799273100175,
+          "0050_mdd": -0.33929220759353507,
+          "0050_terminal_multiple": 4.880301649707567,
+          "annual_or_partial": {
+            "2017": {
+              "0050_return": 0.17969462381478274,
+              "complete_year": true,
+              "return": 0.24990285072666407,
+              "through": "2017-12-29"
+            },
+            "2018": {
+              "0050_return": -0.049510615455337414,
+              "complete_year": true,
+              "return": -0.05476862525316484,
+              "through": "2018-12-28"
+            },
+            "2019": {
+              "0050_return": 0.3351565969823449,
+              "complete_year": true,
+              "return": 0.09228342534643486,
+              "through": "2019-12-31"
+            },
+            "2020": {
+              "0050_return": 0.3108440481411119,
+              "complete_year": true,
+              "return": 2.1733428073053433,
+              "through": "2020-12-31"
+            },
+            "2021": {
+              "0050_return": 0.21970900699444207,
+              "complete_year": true,
+              "return": 1.279314932634318,
+              "through": "2021-12-30"
+            },
+            "2022": {
+              "0050_return": -0.21341593507213996,
+              "complete_year": true,
+              "return": -0.18229486128064865,
+              "through": "2022-12-30"
+            },
+            "2023": {
+              "0050_return": 0.27397789124914973,
+              "complete_year": true,
+              "return": 0.28583071209995303,
+              "through": "2023-12-29"
+            },
+            "2024": {
+              "0050_return": 0.4867147167748114,
+              "complete_year": true,
+              "return": 0.5745697913393819,
+              "through": "2024-12-31"
+            },
+            "2025": {
+              "0050_return": 0.3685342040622257,
+              "complete_year": true,
+              "return": 0.3889078819618148,
+              "through": "2025-12-31"
+            }
+          },
+          "cagr": 0.4059349110415946,
+          "days": 2194,
+          "first": "2017-01-03",
+          "last": "2025-12-31",
+          "mdd": -0.42540426735385695,
+          "terminal_multiple": 21.462827546533408,
+          "terminal_wealth": 21462827.54653341
+        },
+        "profit_factor": "1.39115972035166316871291122242582469783291594752641750725830",
+        "wins_missing": 302
+      },
+      "gross_trading_ntd": {
+        "full": 2899089153.7497206,
+        "verification": 2280505073.8040137
+      },
+      "ledger_sha256": "6c4835f7ba963e71b2faef1c665ad061bcb773b6cc0eeab3d77c3910b00339c8",
+      "optional_exit_count": 604,
+      "optional_half_count": 0,
+      "policy_counts": {
+        "capacity_fallback": 2,
+        "changed_sessions": 1319,
+        "changed_target_rows": 3715,
+        "fade_exits": 604,
+        "reranked_new_targets": 0,
+        "screened_native_targets": 0,
+        "smaller_cap_days": 0
+      },
+      "proposals_full": {
+        "exposure_events": {
+          "requested_but_locked_floor": 0,
+          "risk_active": 508,
+          "smaller_cap": 0
+        },
+        "groups": {
+          "fast": {
+            "CAPPED": 12,
+            "FILLED": 280,
+            "SKIPPED": 11,
+            "UNSUBMITTED": 1,
+            "decision_days": 259,
+            "funded_gross": 85421673.30500709,
+            "multi_entry_days": 41,
+            "proposals": 304
+          },
+          "other": {
+            "CAPPED": 166,
+            "FILLED": 1925,
+            "SKIPPED": 407,
+            "UNSUBMITTED": 189,
+            "decision_days": 1028,
+            "funded_gross": 659752140.2463523,
+            "multi_entry_days": 513,
+            "proposals": 2687
+          },
+          "same_open_mandatory_reentry": {
+            "SKIPPED": 1,
+            "decision_days": 1,
+            "funded_gross": 0.0,
+            "multi_entry_days": 0,
+            "proposals": 1
+          },
+          "two_only": {
+            "CAPPED": 52,
+            "FILLED": 238,
+            "SKIPPED": 51,
+            "decision_days": 187,
+            "funded_gross": 47541334.61353894,
+            "multi_entry_days": 77,
+            "proposals": 341
+          }
+        },
+        "selection": {
+          "native_replacements_funded": 0,
+          "native_replacements_proposed": 0,
+          "original_targets_screened": 0
+        }
+      },
+      "proposals_later": {
+        "exposure_events": {
+          "requested_but_locked_floor": 0,
+          "risk_active": 234,
+          "smaller_cap": 0
+        },
+        "groups": {
+          "fast": {
+            "CAPPED": 4,
+            "FILLED": 123,
+            "SKIPPED": 5,
+            "decision_days": 114,
+            "funded_gross": 63434543.10788319,
+            "multi_entry_days": 17,
+            "proposals": 132
+          },
+          "other": {
+            "CAPPED": 59,
+            "FILLED": 973,
+            "SKIPPED": 160,
+            "UNSUBMITTED": 83,
+            "decision_days": 465,
+            "funded_gross": 526703268.26218987,
+            "multi_entry_days": 235,
+            "proposals": 1275
+          },
+          "two_only": {
+            "CAPPED": 2,
+            "FILLED": 58,
+            "SKIPPED": 2,
+            "decision_days": 33,
+            "funded_gross": 28735428.29246589,
+            "multi_entry_days": 12,
+            "proposals": 62
+          }
+        },
+        "selection": {
+          "native_replacements_funded": 0,
+          "native_replacements_proposed": 0,
+          "original_targets_screened": 0
+        }
+      },
+      "realized_dev_exposure": 0.7105150878282972,
+      "rebought_within_two": 292,
+      "strongest_year": "2020",
+      "t2_terminal": {},
+      "terminal_open": 1,
+      "verification": {
+        "average_win_loss_ratio": "1.33848304733816972754392885306831652991099980415877464798260",
+        "episodes": {
+          "completed": 1225,
+          "completed_episode_fees_ntd": "7780383.75114522122540948",
+          "known_negative_pnl_ntd": "-31692811.80112879164714554",
+          "known_positive_pnl_ntd": "39904985.58307085564922356",
+          "losses": 624,
+          "lower": 0.48244897959183675,
+          "median_known_loss_ntd": "-33424.925168291817567",
+          "median_known_pnl_ntd": "-1093.3025762706533",
+          "median_known_win_ntd": "29729.4452009855626",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.09425100023945224,
+          "unknown": 10,
+          "upper": 0.4906122448979592,
+          "wins": 591
+        },
+        "fees_ntd": 7981767.758314049,
+        "gaps_pp": {
+          "cagr": 26.858633166690726,
+          "lower_win": 11.755102040816324
+        },
+        "mean_bank_close_nav": 0.35871923974924586,
+        "mean_exposure_nav": 0.6393119944771071,
+        "mean_preopen_power_nav": 0.3584715888393991,
+        "path": {
+          "cagr": 0.23141366833309274,
+          "mdd": -0.31420601981828766,
+          "return_fraction": 1.2994071597078203,
+          "terminal_multiple": 2.2994071597078203
+        },
+        "profit_factor": "1.25911786664664363792994589222932981259255911064294986917594",
+        "wins_missing": 144
+      }
+    },
+    "joint": {
+      "accounting": {
+        "annualized_one_way_turnover": 27.079562094229104,
+        "audit": "PASS",
+        "average_effective_holding_count_invested": 12.126915547696239,
+        "average_stock_and_claim_fraction": 0.6511469499502731,
+        "cap_exceedance_at_open_days": 0,
+        "maximum_held_names": 15,
+        "settlements": 1988,
+        "t2_orders": 10522,
+        "terminal_bank": "6.02792124E-10",
+        "trades": 19613
+      },
+      "boundary_carried": {
+        "completed": 13,
+        "completed_episode_fees_ntd": "68987.69772797636989",
+        "losses": 5,
+        "lower": 0.6153846153846154,
+        "ties": 0,
+        "unknown": 0,
+        "upper": 0.6153846153846154,
+        "wins": 8
+      },
+      "cagr_excluding_strongest_year": 0.2446820151385476,
+      "drawdown": {
+        "full": {
+          "mdd": -0.36556228742716357,
+          "peak": "2018-06-12",
+          "peak_nav": 1920183.2545710285,
+          "trough": "2020-03-19",
+          "trough_nav": 1218236.6717507078
+        },
+        "verification": {
+          "mdd": -0.28708258130759134,
+          "peak": "2024-11-07",
+          "peak_nav": 13124341.283970105,
+          "trough": "2025-04-09",
+          "trough_nav": 9356571.51020618
+        }
+      },
+      "full": {
+        "average_win_loss_ratio": "1.36065584917702868401047592386504241406260934439739667266802",
+        "episodes": {
+          "completed": 2743,
+          "completed_episode_fees_ntd": "9342182.036590927173779376",
+          "known_negative_pnl_ntd": "-35180436.474418060010085736",
+          "known_positive_pnl_ntd": "46891559.18254806719601946",
+          "losses": 1372,
+          "lower": 0.4928909952606635,
+          "median_known_loss_ntd": "-11641.509400207037354",
+          "median_known_pnl_ntd": "-53.6954724983047185",
+          "median_known_win_ntd": "10456.3107867871503585",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.1312400228082458,
+          "unknown": 19,
+          "upper": 0.4998177178271965,
+          "wins": 1352
+        },
+        "fees_ntd": 9491171.643158289,
+        "gaps_pp": {
+          "cagr": 13.90730954056265,
+          "lower_win": 10.710900473933648
+        },
+        "mean_bank_close_nav": 0.34541283579741366,
+        "mean_exposure_nav": 0.6511469499502731,
+        "mean_preopen_power_nav": 0.3450649967444095,
+        "path": {
+          "0050_cagr": 0.19259799273100175,
+          "0050_mdd": -0.33929220759353507,
+          "0050_terminal_multiple": 4.880301649707567,
+          "annual_or_partial": {
+            "2017": {
+              "0050_return": 0.17969462381478274,
+              "complete_year": true,
+              "return": 0.3244789881965333,
+              "through": "2017-12-29"
+            },
+            "2018": {
+              "0050_return": -0.049510615455337414,
+              "complete_year": true,
+              "return": 0.009409355174273548,
+              "through": "2018-12-28"
+            },
+            "2019": {
+              "0050_return": 0.3351565969823449,
+              "complete_year": true,
+              "return": 0.08477234535938138,
+              "through": "2019-12-31"
+            },
+            "2020": {
+              "0050_return": 0.3108440481411119,
+              "complete_year": true,
+              "return": 1.7800069667583025,
+              "through": "2020-12-31"
+            },
+            "2021": {
+              "0050_return": 0.21970900699444207,
+              "complete_year": true,
+              "return": 1.0379253587657353,
+              "through": "2021-12-30"
+            },
+            "2022": {
+              "0050_return": -0.21341593507213996,
+              "complete_year": true,
+              "return": -0.20710481499761846,
+              "through": "2022-12-30"
+            },
+            "2023": {
+              "0050_return": 0.27397789124914973,
+              "complete_year": true,
+              "return": 0.2875619266176084,
+              "through": "2023-12-29"
+            },
+            "2024": {
+              "0050_return": 0.4867147167748114,
+              "complete_year": true,
+              "return": 0.39884821748760935,
+              "through": "2024-12-31"
+            },
+            "2025": {
+              "0050_return": 0.3685342040622257,
+              "complete_year": true,
+              "return": 0.3648142155243055,
+              "through": "2025-12-31"
+            }
+          },
+          "cagr": 0.3609269045943735,
+          "days": 2194,
+          "first": "2017-01-03",
+          "last": "2025-12-31",
+          "mdd": -0.36556228742716357,
+          "terminal_multiple": 16.01449317812947,
+          "terminal_wealth": 16014493.17812947
+        },
+        "profit_factor": "1.33288736245913013943883355807187828316337241900153143445031",
+        "wins_missing": 294
+      },
+      "gross_trading_ntd": {
+        "full": 2711763326.616654,
+        "verification": 2049984702.4427547
+      },
+      "ledger_sha256": "6fef5ff1deb07da639a447cd55a6992e1373d0fa1668085b4f2f995549fc58d9",
+      "optional_exit_count": 633,
+      "optional_half_count": 0,
+      "policy_counts": {
+        "changed_sessions": 1377,
+        "changed_target_rows": 4101,
+        "fade_exits": 633,
+        "reranked_new_targets": 308,
+        "screened_native_targets": 312,
+        "smaller_cap_days": 508
+      },
+      "proposals_full": {
+        "exposure_events": {
+          "requested_but_locked_floor": 0,
+          "risk_active": 508,
+          "smaller_cap": 508
+        },
+        "groups": {
+          "fast": {
+            "CAPPED": 22,
+            "FILLED": 293,
+            "SKIPPED": 11,
+            "decision_days": 270,
+            "funded_gross": 70010328.38413985,
+            "multi_entry_days": 46,
+            "proposals": 326
+          },
+          "other": {
+            "CAPPED": 202,
+            "FILLED": 2208,
+            "SKIPPED": 424,
+            "UNSUBMITTED": 195,
+            "decision_days": 1142,
+            "funded_gross": 593455140.5953957,
+            "multi_entry_days": 595,
+            "proposals": 3029
+          },
+          "same_open_mandatory_reentry": {
+            "SKIPPED": 1,
+            "decision_days": 1,
+            "funded_gross": 0.0,
+            "multi_entry_days": 0,
+            "proposals": 1
+          }
+        },
+        "selection": {
+          "native_replacements_funded": 253,
+          "native_replacements_proposed": 308,
+          "original_targets_screened": 312
+        }
+      },
+      "proposals_later": {
+        "exposure_events": {
+          "requested_but_locked_floor": 0,
+          "risk_active": 234,
+          "smaller_cap": 234
+        },
+        "groups": {
+          "fast": {
+            "CAPPED": 7,
+            "FILLED": 120,
+            "SKIPPED": 4,
+            "decision_days": 118,
+            "funded_gross": 48349886.04208053,
+            "multi_entry_days": 12,
+            "proposals": 131
+          },
+          "other": {
+            "CAPPED": 54,
+            "FILLED": 1057,
+            "SKIPPED": 146,
+            "UNSUBMITTED": 76,
+            "decision_days": 487,
+            "funded_gross": 449310847.5178734,
+            "multi_entry_days": 250,
+            "proposals": 1333
+          }
+        },
+        "selection": {
+          "native_replacements_funded": 51,
+          "native_replacements_proposed": 52,
+          "original_targets_screened": 52
+        }
+      },
+      "realized_dev_exposure": 0.685480151651397,
+      "rebought_within_two": 315,
+      "strongest_year": "2020",
+      "t2_terminal": {},
+      "terminal_open": 1,
+      "verification": {
+        "average_win_loss_ratio": "1.24145245844718704997569152611697984875953709296082866321171",
+        "episodes": {
+          "completed": 1244,
+          "completed_episode_fees_ntd": "6995675.761267755663314618",
+          "known_negative_pnl_ntd": "-25955466.066784916316364418",
+          "known_positive_pnl_ntd": "30788090.2582040660834248",
+          "losses": 629,
+          "lower": 0.48633440514469456,
+          "median_known_loss_ntd": "-26179.61612018693506",
+          "median_known_pnl_ntd": "-754.802075960326525",
+          "median_known_win_ntd": "23052.374218003988086",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.09032208360364782,
+          "unknown": 10,
+          "upper": 0.49437299035369775,
+          "wins": 605
+        },
+        "fees_ntd": 7174946.458549642,
+        "gaps_pp": {
+          "cagr": 31.843665556092926,
+          "lower_win": 11.366559485530543
+        },
+        "mean_bank_close_nav": 0.3893046417992259,
+        "mean_exposure_nav": 0.6078234047109169,
+        "mean_preopen_power_nav": 0.389124911608675,
+        "path": {
+          "cagr": 0.18156334443907074,
+          "mdd": -0.28708258130759134,
+          "return_fraction": 0.9490726963387395,
+          "terminal_multiple": 1.9490726963387395
+        },
+        "profit_factor": "1.18618907396941083789410271414356898108820634796416220443598",
+        "wins_missing": 142
+      }
+    },
+    "matched_fixed_cap": {
+      "accounting": {
+        "annualized_one_way_turnover": 25.11404391883687,
+        "audit": "PASS",
+        "average_effective_holding_count_invested": 12.220643919515759,
+        "average_stock_and_claim_fraction": 0.6489926333615287,
+        "cap_exceedance_at_open_days": 0,
+        "maximum_held_names": 15,
+        "settlements": 2007,
+        "t2_orders": 10266,
+        "terminal_bank": "943341.608654643393566749",
+        "trades": 23054
+      },
+      "boundary_carried": {
+        "completed": 14,
+        "completed_episode_fees_ntd": "50783.318791676432908",
+        "losses": 5,
+        "lower": 0.5714285714285714,
+        "ties": 0,
+        "unknown": 1,
+        "upper": 0.6428571428571429,
+        "wins": 8
+      },
+      "cagr_excluding_strongest_year": 0.23520298915203575,
+      "drawdown": {
+        "full": {
+          "mdd": -0.4161708628180901,
+          "peak": "2018-06-12",
+          "peak_nav": 1722294.7734163795,
+          "trough": "2020-03-13",
+          "trough_nav": 1005525.8715365978
+        },
+        "verification": {
+          "mdd": -0.28141306597662885,
+          "peak": "2024-11-07",
+          "peak_nav": 10815108.090505444,
+          "trough": "2025-04-09",
+          "trough_nav": 7771595.363887662
+        }
+      },
+      "full": {
+        "average_win_loss_ratio": "1.40929339139078365588835218177118395037354387513700747600413",
+        "episodes": {
+          "completed": 2727,
+          "completed_episode_fees_ntd": "7064211.895698767864242551",
+          "known_negative_pnl_ntd": "-28559049.827522925517144461",
+          "known_positive_pnl_ntd": "38842033.71693678200831121",
+          "losses": 1374,
+          "lower": 0.48954895489548955,
+          "median_known_loss_ntd": "-9485.332608499144209",
+          "median_known_pnl_ntd": "-176.84165868056207035",
+          "median_known_win_ntd": "9343.694052062226393",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.1276214714377542,
+          "unknown": 18,
+          "upper": 0.4961496149614962,
+          "wins": 1335
+        },
+        "fees_ntd": 7163122.887418981,
+        "gaps_pp": {
+          "cagr": 16.153637566037425,
+          "lower_win": 11.045104510451043
+        },
+        "mean_bank_close_nav": 0.34952953509372525,
+        "mean_exposure_nav": 0.6489926333615287,
+        "mean_preopen_power_nav": 0.34914696843091,
+        "path": {
+          "0050_cagr": 0.19259799273100175,
+          "0050_mdd": -0.33929220759353507,
+          "0050_terminal_multiple": 4.880301649707567,
+          "annual_or_partial": {
+            "2017": {
+              "0050_return": 0.17969462381478274,
+              "complete_year": true,
+              "return": 0.19470582791879232,
+              "through": "2017-12-29"
+            },
+            "2018": {
+              "0050_return": -0.049510615455337414,
+              "complete_year": true,
+              "return": -0.03988424612541697,
+              "through": "2018-12-28"
+            },
+            "2019": {
+              "0050_return": 0.3351565969823449,
+              "complete_year": true,
+              "return": 0.07009216137172425,
+              "through": "2019-12-31"
+            },
+            "2020": {
+              "0050_return": 0.3108440481411119,
+              "complete_year": true,
+              "return": 1.5442072350409597,
+              "through": "2020-12-31"
+            },
+            "2021": {
+              "0050_return": 0.21970900699444207,
+              "complete_year": true,
+              "return": 0.998987111177142,
+              "through": "2021-12-30"
+            },
+            "2022": {
+              "0050_return": -0.21341593507213996,
+              "complete_year": true,
+              "return": -0.14921279082531091,
+              "through": "2022-12-30"
+            },
+            "2023": {
+              "0050_return": 0.27397789124914973,
+              "complete_year": true,
+              "return": 0.29945902502807287,
+              "through": "2023-12-29"
+            },
+            "2024": {
+              "0050_return": 0.4867147167748114,
+              "complete_year": true,
+              "return": 0.4115501182246333,
+              "through": "2024-12-31"
+            },
+            "2025": {
+              "0050_return": 0.3685342040622257,
+              "complete_year": true,
+              "return": 0.4151780130039189,
+              "through": "2025-12-31"
+            }
+          },
+          "cagr": 0.33846362433962573,
+          "days": 2194,
+          "first": "2017-01-03",
+          "last": "2025-12-31",
+          "mdd": -0.4161708628180901,
+          "terminal_multiple": 13.786662848029273,
+          "terminal_wealth": 13786662.848029273
+        },
+        "profit_factor": "1.36006043448630213079181586101061857219455544281781070828346",
+        "wins_missing": 302
+      },
+      "gross_trading_ntd": {
+        "full": 2046606539.2625659,
+        "verification": 1535279491.9764853
+      },
+      "ledger_sha256": "854a79e43e6d096e53beec7a07473cc7484769ef94e57f9735d1435997200dbb",
+      "optional_exit_count": 630,
+      "optional_half_count": 0,
+      "policy_counts": {
+        "changed_sessions": 1483,
+        "changed_target_rows": 5270,
+        "fade_exits": 630,
+        "reranked_new_targets": 0,
+        "screened_native_targets": 0,
+        "smaller_cap_days": 2051
+      },
+      "proposals_full": {
+        "exposure_events": {
+          "requested_but_locked_floor": 0,
+          "risk_active": 508,
+          "smaller_cap": 2051
+        },
+        "groups": {
+          "fast": {
+            "CAPPED": 10,
+            "FILLED": 296,
+            "SKIPPED": 9,
+            "UNSUBMITTED": 1,
+            "decision_days": 264,
+            "funded_gross": 59811765.134842634,
+            "multi_entry_days": 45,
+            "proposals": 316
+          },
+          "other": {
+            "CAPPED": 119,
+            "FILLED": 2000,
+            "SKIPPED": 294,
+            "UNSUBMITTED": 189,
+            "decision_days": 1016,
+            "funded_gross": 451928525.5736842,
+            "multi_entry_days": 484,
+            "proposals": 2602
+          },
+          "same_open_mandatory_reentry": {
+            "SKIPPED": 1,
+            "decision_days": 1,
+            "funded_gross": 0.0,
+            "multi_entry_days": 0,
+            "proposals": 1
+          },
+          "two_only": {
+            "CAPPED": 26,
+            "FILLED": 260,
+            "SKIPPED": 27,
+            "decision_days": 171,
+            "funded_gross": 31528013.325548053,
+            "multi_entry_days": 66,
+            "proposals": 313
+          }
+        },
+        "selection": {
+          "native_replacements_funded": 0,
+          "native_replacements_proposed": 0,
+          "original_targets_screened": 0
+        }
+      },
+      "proposals_later": {
+        "exposure_events": {
+          "requested_but_locked_floor": 0,
+          "risk_active": 234,
+          "smaller_cap": 866
+        },
+        "groups": {
+          "fast": {
+            "CAPPED": 4,
+            "FILLED": 125,
+            "SKIPPED": 5,
+            "decision_days": 113,
+            "funded_gross": 41547212.541208275,
+            "multi_entry_days": 18,
+            "proposals": 134
+          },
+          "other": {
+            "CAPPED": 47,
+            "FILLED": 994,
+            "SKIPPED": 112,
+            "UNSUBMITTED": 80,
+            "decision_days": 464,
+            "funded_gross": 344309631.0052692,
+            "multi_entry_days": 218,
+            "proposals": 1233
+          },
+          "two_only": {
+            "FILLED": 57,
+            "decision_days": 28,
+            "funded_gross": 15796328.242295278,
+            "multi_entry_days": 11,
+            "proposals": 57
+          }
+        },
+        "selection": {
+          "native_replacements_funded": 0,
+          "native_replacements_proposed": 0,
+          "original_targets_screened": 0
+        }
+      },
+      "realized_dev_exposure": 0.6828920567001365,
+      "rebought_within_two": 306,
+      "strongest_year": "2020",
+      "t2_terminal": {
+        "2026-01-05": [
+          "27491.85107526771725",
+          "0"
+        ]
+      },
+      "terminal_open": 1,
+      "verification": {
+        "average_win_loss_ratio": "1.30318661499203111733641510164834240063322264424535498400668",
+        "episodes": {
+          "completed": 1233,
+          "completed_episode_fees_ntd": "5250382.168861836243946566",
+          "known_negative_pnl_ntd": "-20856805.810292234952043326",
+          "known_positive_pnl_ntd": "26129863.39385851214275376",
+          "losses": 621,
+          "lower": 0.48742903487429035,
+          "median_known_loss_ntd": "-22298.110038889925485",
+          "median_known_pnl_ntd": "-404.627543572420181",
+          "median_known_win_ntd": "20269.7455103103096",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.10868508481920397,
+          "unknown": 11,
+          "upper": 0.49635036496350365,
+          "wins": 601
+        },
+        "fees_ntd": 5373478.221917698,
+        "gaps_pp": {
+          "cagr": 28.0946602305149,
+          "lower_win": 11.257096512570964
+        },
+        "mean_bank_close_nav": 0.39156235445415283,
+        "mean_exposure_nav": 0.6062164538084812,
+        "mean_preopen_power_nav": 0.39136739480559046,
+        "path": {
+          "cagr": 0.219053397694851,
+          "mdd": -0.28141306597662885,
+          "return_fraction": 1.2084670143889684,
+          "terminal_multiple": 2.2084670143889684
+        },
+        "profit_factor": "1.25282191489572073599008021849285090688894350823587266578420",
+        "wins_missing": 139
+      }
+    },
+    "risk_cap_only": {
+      "accounting": {
+        "annualized_one_way_turnover": 27.01827458820425,
+        "audit": "PASS",
+        "average_effective_holding_count_invested": 12.148902411914158,
+        "average_stock_and_claim_fraction": 0.6516072236550193,
+        "cap_exceedance_at_open_days": 0,
+        "maximum_held_names": 15,
+        "settlements": 1988,
+        "t2_orders": 10503,
+        "terminal_bank": "6.373051012E-10",
+        "trades": 19568
+      },
+      "boundary_carried": {
+        "completed": 14,
+        "completed_episode_fees_ntd": "67551.34087945273945",
+        "losses": 4,
+        "lower": 0.6428571428571429,
+        "ties": 0,
+        "unknown": 1,
+        "upper": 0.7142857142857143,
+        "wins": 9
+      },
+      "cagr_excluding_strongest_year": 0.24130515051051993,
+      "drawdown": {
+        "full": {
+          "mdd": -0.38612960811556174,
+          "peak": "2018-06-12",
+          "peak_nav": 1722957.1386287254,
+          "trough": "2020-03-13",
+          "trough_nav": 1057672.373890106
+        },
+        "verification": {
+          "mdd": -0.2786339759167492,
+          "peak": "2024-11-07",
+          "peak_nav": 12674522.847244618,
+          "trough": "2025-04-09",
+          "trough_nav": 9142970.153469173
+        }
+      },
+      "full": {
+        "average_win_loss_ratio": "1.39757749366827641176598058071483937888894710492124709908593",
+        "episodes": {
+          "completed": 2705,
+          "completed_episode_fees_ntd": "8748093.7779964069569612488",
+          "known_negative_pnl_ntd": "-32906136.8360638969525541288",
+          "known_positive_pnl_ntd": "44403052.92683595820476173",
+          "losses": 1363,
+          "lower": 0.48946395563770795,
+          "median_known_loss_ntd": "-10547.471314833719724",
+          "median_known_pnl_ntd": "-125.19092340864152",
+          "median_known_win_ntd": "10540.1063879347880575",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.12353063697060475,
+          "unknown": 18,
+          "upper": 0.49611829944547137,
+          "wins": 1324
+        },
+        "fees_ntd": 8893942.247761397,
+        "gaps_pp": {
+          "cagr": 14.243163633343237,
+          "lower_win": 11.053604436229204
+        },
+        "mean_bank_close_nav": 0.3469523318033486,
+        "mean_exposure_nav": 0.6516072236550193,
+        "mean_preopen_power_nav": 0.34658835352905226,
+        "path": {
+          "0050_cagr": 0.19259799273100175,
+          "0050_mdd": -0.33929220759353507,
+          "0050_terminal_multiple": 4.880301649707567,
+          "annual_or_partial": {
+            "2017": {
+              "0050_return": 0.17969462381478274,
+              "complete_year": true,
+              "return": 0.21978091302049574,
+              "through": "2017-12-29"
+            },
+            "2018": {
+              "0050_return": -0.049510615455337414,
+              "complete_year": true,
+              "return": -0.03988756346364697,
+              "through": "2018-12-28"
+            },
+            "2019": {
+              "0050_return": 0.3351565969823449,
+              "complete_year": true,
+              "return": 0.08361378638286787,
+              "through": "2019-12-31"
+            },
+            "2020": {
+              "0050_return": 0.3108440481411119,
+              "complete_year": true,
+              "return": 1.7786056836827093,
+              "through": "2020-12-31"
+            },
+            "2021": {
+              "0050_return": 0.21970900699444207,
+              "complete_year": true,
+              "return": 1.099414211920866,
+              "through": "2021-12-30"
+            },
+            "2022": {
+              "0050_return": -0.21341593507213996,
+              "complete_year": true,
+              "return": -0.1749139350069735,
+              "through": "2022-12-30"
+            },
+            "2023": {
+              "0050_return": 0.27397789124914973,
+              "complete_year": true,
+              "return": 0.30902174061836307,
+              "through": "2023-12-29"
+            },
+            "2024": {
+              "0050_return": 0.4867147167748114,
+              "complete_year": true,
+              "return": 0.43109118184350215,
+              "through": "2024-12-31"
+            },
+            "2025": {
+              "0050_return": 0.3685342040622257,
+              "complete_year": true,
+              "return": 0.3687951528197151,
+              "through": "2025-12-31"
+            }
+          },
+          "cagr": 0.35756836366656763,
+          "days": 2194,
+          "first": "2017-01-03",
+          "last": "2025-12-31",
+          "mdd": -0.38612960811556174,
+          "terminal_multiple": 15.662294252134842,
+          "terminal_wealth": 15662294.252134843
+        },
+        "profit_factor": "1.34938516630040481136025711241432767616863858406189375084159",
+        "wins_missing": 299
+      },
+      "gross_trading_ntd": {
+        "full": 2541126356.5032563,
+        "verification": 1955767408.982877
+      },
+      "ledger_sha256": "023e9639f462bdad882fe414502bd085e579616088176c0c1e6a5f0f69921811",
+      "optional_exit_count": 612,
+      "optional_half_count": 0,
+      "policy_counts": {
+        "capacity_fallback": 1,
+        "changed_sessions": 1367,
+        "changed_target_rows": 4069,
+        "fade_exits": 612,
+        "reranked_new_targets": 0,
+        "screened_native_targets": 0,
+        "smaller_cap_days": 508
+      },
+      "proposals_full": {
+        "exposure_events": {
+          "requested_but_locked_floor": 0,
+          "risk_active": 508,
+          "smaller_cap": 508
+        },
+        "groups": {
+          "fast": {
+            "CAPPED": 21,
+            "FILLED": 280,
+            "SKIPPED": 11,
+            "decision_days": 259,
+            "funded_gross": 65263027.002927676,
+            "multi_entry_days": 47,
+            "proposals": 312
+          },
+          "other": {
+            "CAPPED": 153,
+            "FILLED": 1948,
+            "SKIPPED": 364,
+            "UNSUBMITTED": 186,
+            "decision_days": 1026,
+            "funded_gross": 518478712.0944698,
+            "multi_entry_days": 505,
+            "proposals": 2651
+          },
+          "same_open_mandatory_reentry": {
+            "SKIPPED": 1,
+            "decision_days": 1,
+            "funded_gross": 0.0,
+            "multi_entry_days": 0,
+            "proposals": 1
+          },
+          "two_only": {
+            "CAPPED": 49,
+            "FILLED": 237,
+            "SKIPPED": 48,
+            "decision_days": 182,
+            "funded_gross": 31617564.952188507,
+            "multi_entry_days": 76,
+            "proposals": 334
+          }
+        },
+        "selection": {
+          "native_replacements_funded": 0,
+          "native_replacements_proposed": 0,
+          "original_targets_screened": 0
+        }
+      },
+      "proposals_later": {
+        "exposure_events": {
+          "requested_but_locked_floor": 0,
+          "risk_active": 234,
+          "smaller_cap": 234
+        },
+        "groups": {
+          "fast": {
+            "CAPPED": 8,
+            "FILLED": 119,
+            "SKIPPED": 4,
+            "decision_days": 116,
+            "funded_gross": 46360911.28982091,
+            "multi_entry_days": 14,
+            "proposals": 131
+          },
+          "other": {
+            "CAPPED": 53,
+            "FILLED": 985,
+            "SKIPPED": 145,
+            "UNSUBMITTED": 76,
+            "decision_days": 464,
+            "funded_gross": 407285423.7878781,
+            "multi_entry_days": 231,
+            "proposals": 1259
+          },
+          "two_only": {
+            "CAPPED": 1,
+            "FILLED": 53,
+            "decision_days": 29,
+            "funded_gross": 15301960.277745264,
+            "multi_entry_days": 11,
+            "proposals": 54
+          }
+        },
+        "selection": {
+          "native_replacements_funded": 0,
+          "native_replacements_proposed": 0,
+          "original_targets_screened": 0
+        }
+      },
+      "realized_dev_exposure": 0.6860736005439535,
+      "rebought_within_two": 301,
+      "strongest_year": "2020",
+      "t2_terminal": {},
+      "terminal_open": 1,
+      "verification": {
+        "average_win_loss_ratio": "1.23446711849080914209947806575107936282732581445507018701624",
+        "episodes": {
+          "completed": 1225,
+          "completed_episode_fees_ntd": "6670386.737052452240067667",
+          "known_negative_pnl_ntd": "-24647409.353344133895069527",
+          "known_positive_pnl_ntd": "29977502.06231864989061736",
+          "losses": 610,
+          "lower": 0.49387755102040815,
+          "median_known_loss_ntd": "-25798.7134934151020115",
+          "median_known_pnl_ntd": "-161.898",
+          "median_known_win_ntd": "21913.1229080448676",
+          "ties": 0,
+          "top3_share_positive_symbol_net": 0.08865630878768181,
+          "unknown": 10,
+          "upper": 0.5020408163265306,
+          "wins": 605
+        },
+        "fees_ntd": 6845185.93144007,
+        "gaps_pp": {
+          "cagr": 29.39565092977665,
+          "lower_win": 10.612244897959183
+        },
+        "mean_bank_close_nav": 0.3896542619788265,
+        "mean_exposure_nav": 0.6081156305498074,
+        "mean_preopen_power_nav": 0.3894940889500069,
+        "path": {
+          "cagr": 0.2060434907022335,
+          "mdd": -0.2786339759167492,
+          "return_fraction": 1.1156892340352789,
+          "terminal_multiple": 2.115689234035279
+        },
+        "profit_factor": "1.21625366920160048262587920904327655255610297456966751212584",
+        "wins_missing": 130
+      }
+    }
+  },
+  "archived_base_parity": {
+    "actions": true,
+    "carries": true,
+    "ledger": true,
+    "orders": true,
+    "positions": true,
+    "postings": true,
+    "rights": true,
+    "terminal_options": true,
+    "terminal_rights": true,
+    "terminal_trade_buckets": true
+  },
+  "fixed_comparison": {
+    "development_exposure_error_pp": -0.31815438438169696,
+    "full": {
+      "dynamic_minus_fixed_cagr_pp": 1.91047393269419,
+      "dynamic_minus_fixed_mdd_pp": 3.0041254702528386,
+      "dynamic_minus_fixed_win_pp": -0.008499925778160389,
+      "exposure_error_pp": -0.26145902934906484
+    },
+    "verification": {
+      "dynamic_minus_fixed_cagr_pp": -1.3009906992617504,
+      "dynamic_minus_fixed_mdd_pp": 0.2779090059879641,
+      "dynamic_minus_fixed_win_pp": 0.64485161461178,
+      "exposure_error_pp": -0.1899176741326225
+    }
+  },
+  "gates": {
+    "entry_only": {
+      "full": {
+        "cagr_pp": 0.2221931640914665,
+        "mdd_pp": 2.96697778636964,
+        "mdd_shallower": true,
+        "win_higher": true,
+        "win_pp": 0.38427495676566226
+      },
+      "passes_both_windows": false,
+      "verification": {
+        "cagr_pp": -2.5311363896805883,
+        "mdd_pp": -2.7289357369751244,
+        "mdd_shallower": false,
+        "win_higher": false,
+        "win_pp": -0.5648979591836745
+      }
+    },
+    "joint": {
+      "full": {
+        "cagr_pp": -4.500800644722114,
+        "mdd_pp": 5.984197992669338,
+        "mdd_shallower": true,
+        "win_higher": true,
+        "win_pp": 0.5158653253228562
+      },
+      "passes_both_windows": true,
+      "verification": {
+        "cagr_pp": -4.9850323894022,
+        "mdd_pp": 2.712343851069632,
+        "mdd_shallower": true,
+        "win_higher": true,
+        "win_pp": 0.3885425552857813
+      }
+    },
+    "matched_fixed_cap": {
+      "full": {
+        "cagr_pp": -6.747128670196889,
+        "mdd_pp": 0.923340453576682,
+        "mdd_shallower": true,
+        "win_higher": true,
+        "win_pp": 0.1816612888054625
+      },
+      "passes_both_windows": true,
+      "verification": {
+        "cagr_pp": -1.2360270638241744,
+        "mdd_pp": 3.279295384165881,
+        "mdd_shallower": true,
+        "win_higher": true,
+        "win_pp": 0.49800552824535993
+      }
+    },
+    "risk_cap_only": {
+      "full": {
+        "cagr_pp": -4.836654737502699,
+        "mdd_pp": 3.9274659238295206,
+        "mdd_shallower": true,
+        "win_higher": true,
+        "win_pp": 0.17316136302730212
+      },
+      "passes_both_windows": true,
+      "verification": {
+        "cagr_pp": -2.5370177630859247,
+        "mdd_pp": 3.5572043901538453,
+        "mdd_shallower": true,
+        "win_higher": true,
+        "win_pp": 1.14285714285714
+      }
+    }
+  },
+  "group_counts": {
+    "entry_only": {
+      "full": {
+        "fast": {
+          "completed": 303,
+          "completed_episode_fees_ntd": "1428886.20662047037733854",
+          "losses": 142,
+          "lower": 0.528052805280528,
+          "ties": 0,
+          "unknown": 1,
+          "upper": 0.5313531353135313,
+          "wins": 160
+        },
+        "other": {
+          "completed": 2408,
+          "completed_episode_fees_ntd": "9280563.86501249853656987",
+          "losses": 1213,
+          "lower": 0.4883720930232558,
+          "ties": 0,
+          "unknown": 19,
+          "upper": 0.4962624584717608,
+          "wins": 1176
+        },
+        "passive": {
+          "completed": 19,
+          "completed_episode_fees_ntd": "1359.18524000000000031",
+          "losses": 13,
+          "lower": 0.3157894736842105,
+          "ties": 0,
+          "unknown": 0,
+          "upper": 0.3157894736842105,
+          "wins": 6
+        }
+      },
+      "later": {
+        "fast": {
+          "completed": 128,
+          "completed_episode_fees_ntd": "1150275.35405540457662397",
+          "losses": 63,
+          "lower": 0.5078125,
+          "ties": 0,
+          "unknown": 0,
+          "upper": 0.5078125,
+          "wins": 65
+        },
+        "other": {
+          "completed": 1115,
+          "completed_episode_fees_ntd": "7115211.68425388487955056",
+          "losses": 575,
+          "lower": 0.47533632286995514,
+          "ties": 0,
+          "unknown": 10,
+          "upper": 0.484304932735426,
+          "wins": 530
+        },
+        "passive": {
+          "completed": 7,
+          "completed_episode_fees_ntd": "1106.5796000000000044",
+          "losses": 6,
+          "lower": 0.14285714285714285,
+          "ties": 0,
+          "unknown": 0,
+          "upper": 0.14285714285714285,
+          "wins": 1
+        }
+      }
+    },
+    "fixed_on_check": {
+      "full": {
+        "fast": {
+          "completed": 291,
+          "completed_episode_fees_ntd": "1347694.13182106514823664",
+          "losses": 135,
+          "lower": 0.5326460481099656,
+          "ties": 0,
+          "unknown": 1,
+          "upper": 0.5360824742268041,
+          "wins": 155
+        },
+        "other": {
+          "completed": 2091,
+          "completed_episode_fees_ntd": "8084395.71840560043146994",
+          "losses": 1032,
+          "lower": 0.49880439980870395,
+          "ties": 0,
+          "unknown": 16,
+          "upper": 0.5064562410329986,
+          "wins": 1043
+        },
+        "passive": {
+          "completed": 18,
+          "completed_episode_fees_ntd": "1264.52822999999999033",
+          "losses": 12,
+          "lower": 0.3333333333333333,
+          "ties": 0,
+          "unknown": 0,
+          "upper": 0.3333333333333333,
+          "wins": 6
+        },
+        "two_only": {
+          "completed": 290,
+          "completed_episode_fees_ntd": "548355.12731988911387056",
+          "losses": 180,
+          "lower": 0.3724137931034483,
+          "ties": 0,
+          "unknown": 2,
+          "upper": 0.3793103448275862,
+          "wins": 108
+        }
+      },
+      "later": {
+        "fast": {
+          "completed": 126,
+          "completed_episode_fees_ntd": "1087413.46374519724664664",
+          "losses": 63,
+          "lower": 0.5,
+          "ties": 0,
+          "unknown": 0,
+          "upper": 0.5,
+          "wins": 63
+        },
+        "other": {
+          "completed": 1032,
+          "completed_episode_fees_ntd": "6341641.53898959603101574",
+          "losses": 514,
+          "lower": 0.49224806201550386,
+          "ties": 0,
+          "unknown": 10,
+          "upper": 0.501937984496124,
+          "wins": 508
+        },
+        "passive": {
+          "completed": 7,
+          "completed_episode_fees_ntd": "1016.8028499999999966",
+          "losses": 6,
+          "lower": 0.14285714285714285,
+          "ties": 0,
+          "unknown": 0,
+          "upper": 0.14285714285714285,
+          "wins": 1
+        },
+        "two_only": {
+          "completed": 60,
+          "completed_episode_fees_ntd": "350311.9455604279477505",
+          "losses": 41,
+          "lower": 0.31666666666666665,
+          "ties": 0,
+          "unknown": 0,
+          "upper": 0.31666666666666665,
+          "wins": 19
+        }
+      }
+    },
+    "joint": {
+      "full": {
+        "fast": {
+          "completed": 314,
+          "completed_episode_fees_ntd": "962777.809373353133795855",
+          "losses": 148,
+          "lower": 0.5254777070063694,
+          "ties": 0,
+          "unknown": 1,
+          "upper": 0.5286624203821656,
+          "wins": 165
+        },
+        "other": {
+          "completed": 2410,
+          "completed_episode_fees_ntd": "8378314.003257574039944961",
+          "losses": 1211,
+          "lower": 0.4900414937759336,
+          "ties": 0,
+          "unknown": 18,
+          "upper": 0.4975103734439834,
+          "wins": 1181
+        },
+        "passive": {
+          "completed": 19,
+          "completed_episode_fees_ntd": "1090.22396000000003856",
+          "losses": 13,
+          "lower": 0.3157894736842105,
+          "ties": 0,
+          "unknown": 0,
+          "upper": 0.3157894736842105,
+          "wins": 6
+        }
+      },
+      "later": {
+        "fast": {
+          "completed": 126,
+          "completed_episode_fees_ntd": "682413.371065902148197605",
+          "losses": 59,
+          "lower": 0.5317460317460317,
+          "ties": 0,
+          "unknown": 0,
+          "upper": 0.5317460317460317,
+          "wins": 67
+        },
+        "other": {
+          "completed": 1111,
+          "completed_episode_fees_ntd": "6312397.569601853515079713",
+          "losses": 564,
+          "lower": 0.48334833483348333,
+          "ties": 0,
+          "unknown": 10,
+          "upper": 0.49234923492349236,
+          "wins": 537
+        },
+        "passive": {
+          "completed": 7,
+          "completed_episode_fees_ntd": "864.8206000000000373",
+          "losses": 6,
+          "lower": 0.14285714285714285,
+          "ties": 0,
+          "unknown": 0,
+          "upper": 0.14285714285714285,
+          "wins": 1
+        }
+      }
+    },
+    "matched_fixed_cap": {
+      "full": {
+        "fast": {
+          "completed": 305,
+          "completed_episode_fees_ntd": "772169.11878919985444309",
+          "losses": 150,
+          "lower": 0.5081967213114754,
+          "ties": 0,
+          "unknown": 0,
+          "upper": 0.5081967213114754,
+          "wins": 155
+        },
+        "other": {
+          "completed": 2119,
+          "completed_episode_fees_ntd": "5913293.162482585094914701",
+          "losses": 1039,
+          "lower": 0.5016517225106182,
+          "ties": 0,
+          "unknown": 17,
+          "upper": 0.5096743747050495,
+          "wins": 1063
+        },
+        "passive": {
+          "completed": 17,
+          "completed_episode_fees_ntd": "1115.30012379644374876",
+          "losses": 12,
+          "lower": 0.29411764705882354,
+          "ties": 0,
+          "unknown": 0,
+          "upper": 0.29411764705882354,
+          "wins": 5
+        },
+        "two_only": {
+          "completed": 286,
+          "completed_episode_fees_ntd": "377634.31430318647113600",
+          "losses": 173,
+          "lower": 0.3916083916083916,
+          "ties": 0,
+          "unknown": 1,
+          "upper": 0.3951048951048951,
+          "wins": 112
+        }
+      },
+      "later": {
+        "fast": {
+          "completed": 128,
+          "completed_episode_fees_ntd": "544317.3676643458757453",
+          "losses": 68,
+          "lower": 0.46875,
+          "ties": 0,
+          "unknown": 0,
+          "upper": 0.46875,
+          "wins": 60
+        },
+        "other": {
+          "completed": 1041,
+          "completed_episode_fees_ntd": "4496638.264017479899387266",
+          "losses": 509,
+          "lower": 0.5004803073967339,
+          "ties": 0,
+          "unknown": 11,
+          "upper": 0.5110470701248799,
+          "wins": 521
+        },
+        "passive": {
+          "completed": 7,
+          "completed_episode_fees_ntd": "664.7070500000000200",
+          "losses": 6,
+          "lower": 0.14285714285714285,
+          "ties": 0,
+          "unknown": 0,
+          "upper": 0.14285714285714285,
+          "wins": 1
+        },
+        "two_only": {
+          "completed": 57,
+          "completed_episode_fees_ntd": "208761.830130010468794",
+          "losses": 38,
+          "lower": 0.3333333333333333,
+          "ties": 0,
+          "unknown": 0,
+          "upper": 0.3333333333333333,
+          "wins": 19
+        }
+      }
+    },
+    "risk_cap_only": {
+      "full": {
+        "fast": {
+          "completed": 300,
+          "completed_episode_fees_ntd": "917977.95503064310815311",
+          "losses": 145,
+          "lower": 0.5133333333333333,
+          "ties": 0,
+          "unknown": 1,
+          "upper": 0.5166666666666667,
+          "wins": 154
+        },
+        "other": {
+          "completed": 2101,
+          "completed_episode_fees_ntd": "7398147.1141252881205115888",
+          "losses": 1032,
+          "lower": 0.5011899095668729,
+          "ties": 0,
+          "unknown": 16,
+          "upper": 0.5088053307948596,
+          "wins": 1053
+        },
+        "passive": {
+          "completed": 18,
+          "completed_episode_fees_ntd": "1033.8215299999999640",
+          "losses": 12,
+          "lower": 0.3333333333333333,
+          "ties": 0,
+          "unknown": 0,
+          "upper": 0.3333333333333333,
+          "wins": 6
+        },
+        "two_only": {
+          "completed": 286,
+          "completed_episode_fees_ntd": "430934.88731047572833255",
+          "losses": 174,
+          "lower": 0.3881118881118881,
+          "ties": 0,
+          "unknown": 1,
+          "upper": 0.3916083916083916,
+          "wins": 111
+        }
+      },
+      "later": {
+        "fast": {
+          "completed": 126,
+          "completed_episode_fees_ntd": "672115.13544233325921342",
+          "losses": 61,
+          "lower": 0.5158730158730159,
+          "ties": 0,
+          "unknown": 0,
+          "upper": 0.5158730158730159,
+          "wins": 65
+        },
+        "other": {
+          "completed": 1038,
+          "completed_episode_fees_ntd": "5757496.942141669890791647",
+          "losses": 509,
+          "lower": 0.5,
+          "ties": 0,
+          "unknown": 10,
+          "upper": 0.5096339113680154,
+          "wins": 519
+        },
+        "passive": {
+          "completed": 7,
+          "completed_episode_fees_ntd": "812.1805999999999626",
+          "losses": 6,
+          "lower": 0.14285714285714285,
+          "ties": 0,
+          "unknown": 0,
+          "upper": 0.14285714285714285,
+          "wins": 1
+        },
+        "two_only": {
+          "completed": 54,
+          "completed_episode_fees_ntd": "239962.4788684490901000",
+          "losses": 34,
+          "lower": 0.37037037037037035,
+          "ties": 0,
+          "unknown": 0,
+          "upper": 0.37037037037037035,
+          "wins": 20
+        }
+      }
+    }
+  },
+  "interaction": {
+    "full": {
+      "log_wealth": 0.008025630166867526,
+      "mdd_pp": -0.9102457175298229,
+      "win_pp": -0.0415709944701137
+    },
+    "verification": {
+      "log_wealth": 0.0010487167797220698,
+      "mdd_pp": 1.884075197890911,
+      "win_pp": -0.1894166283876897
+    }
+  },
+  "pure_entry_oracle_ceiling": {
+    "full": {
+      "all_baseline_unknown_also_wins": 0.5302788844621514,
+      "exclude_known_losers": 180,
+      "pure_known_loser_suppression": 0.5227091633466135
+    },
+    "verification": {
+      "all_baseline_unknown_also_wins": 0.5076013513513513,
+      "exclude_known_losers": 41,
+      "pure_known_loser_suppression": 0.49915540540540543
+    }
+  },
+  "source_pins": {
+    "RESULTS/JOB5-EXIT-RECOVERY-BOUND-20261120/EVIDENCE/frozen-rule.json": "1c40f8d61ed6314572b619a6d1b5fb0793a846c4af5a0ce9cab5357a49c5869e",
+    "RESULTS/JOB5-EXIT-RECOVERY-BOUND-20261120/EVIDENCE/trial-episodes-and-pairs.json.gz": "352896fe2203d3df907ef6f8bc109c9b37098f5dd2db057e58eb04c712476627",
+    "RESULTS/JOB5-EXIT-RECOVERY-BOUND-20261120/EVIDENCE/trial-ledger.json.gz": "6016140f4c67b12fd78ce3a202c911d1a20687ec516f3bb1266090f0e26ac34c",
+    "RESULTS/JOB5-EXIT-RECOVERY-BOUND-20261120/EVIDENCE/trial-summary.json": "74549adee62f0878fd35ffd5fcec607a87eb42134c38d5a02ac7c8a8061d700d"
+  }
+}

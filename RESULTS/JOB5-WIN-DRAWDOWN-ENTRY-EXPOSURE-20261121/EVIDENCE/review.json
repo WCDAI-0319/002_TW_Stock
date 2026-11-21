@@ -1,0 +1,154 @@
+{
+  "native_call": {
+    "task_id": "JOB5-WIN-DRAWDOWN-ENTRY-EXPOSURE-20261121",
+    "subtask_id": "entry_cap_audit",
+    "packet_sha256": "a5b87652c92ddc69f359482b1764af1b86ec03363d7f7de5e695fc64e6531d0f",
+    "native_tool": "collaboration.spawn_agent",
+    "arguments": {
+      "task_name": "entry_cap_audit",
+      "message": "Execute only this existing TASK subtask contract. Do not expand scope. Return findings and native runtime evidence separately; UNKNOWN stays UNKNOWN.\n{\"completion_criteria\": [\"Identify entry facts, exemptions and native G/cash guards\"], \"current_main_configuration\": {\"automatic\": true, \"model\": \"gpt-6.1-sol\", \"profile\": \"SOL_HIGH\", \"reasoning\": \"high\"}, \"decomposition_reason\": \"Independent review during implementation\", \"delegation_triggers\": {\"different_requested_configuration\": true, \"parallel_independent\": true}, \"deliverable\": \"Causal classification and exposure audit\", \"dependencies\": [], \"dispatch_required\": true, \"host_scope_enforcement\": \"read/write contract; host sandbox not certified\", \"native_agent_id\": null, \"native_work_started\": false, \"objective\": \"Read-only review of native causal entry labels, no new position versus two-session early-sale reentry, and whole-account cap safeguards. Use C:/Users/User/Desktop/OPEN_AI/TW_Stock. No writes, replays or 2026.\", \"observed_effort\": \"UNKNOWN\", \"observed_model\": \"UNKNOWN\", \"packet_sha256\": \"a5b87652c92ddc69f359482b1764af1b86ec03363d7f7de5e695fc64e6531d0f\", \"parallel_independent\": true, \"read_scopes\": [\"CENTRAL/CODEX_INPUT.md\", \"CODE/research/job4_rotation_replay.py\", \"CODE/research/job4_rotation_execution.py\", \"CODE/job5/exit_recovery_bound.py\"], \"ready_to_dispatch\": true, \"reuse\": \"Prior reviewers unavailable in current harness\", \"reuse_decision\": \"new_agent_required\", \"role\": \"read_only_reviewer\", \"route\": {\"authorization_changed\": false, \"automatic\": true, \"configuration_source\": \"current_mapping\", \"eligible_profiles\": [\"TERRA_MEDIUM\"], \"execution_allowed\": true, \"fix_priority\": null, \"fix_reason\": null, \"governance_impact\": null, \"jev\": {\"status\": \"not_requested\"}, \"jev_triggers\": [], \"kind\": \"research\", \"main_recommendation_reason\": \"Own research and replay\", \"mapping_digest\": \"73020ed44cbd8bba73edb72e6633d6407bf209cb77cd2eb4742cdf5004e7ef8d\", \"native_work_started\": false, \"note\": \"Runtime request only; task scope and actual host admission remain separate.\", \"observed_runtime\": null, \"profile\": \"TERRA_MEDIUM\", \"reason\": null, \"recommended_main_effort\": \"high\", \"recommended_main_model\": \"gpt-6.1-sol\", \"recommended_main_profile\": \"SOL_HIGH\", \"recommended_main_work_class\": \"L3\", \"requested_model\": \"gpt-6.1-terra\", \"requested_reasoning\": \"medium\", \"requires_user_decision\": false, \"resolution_reused\": false, \"runtime_plan_digest\": \"9c971b37c8c8639b9125523e64cf2938a1a44f569d9c6d977151790fcc0e2e9e\", \"skills\": [\"research\"], \"task_id\": \"JOB5-WIN-DRAWDOWN-ENTRY-EXPOSURE-20261121\", \"work_class\": \"L2\"}, \"runtime_configuration_certification\": \"UNKNOWN\", \"schedule\": \"parallel\", \"subtask_id\": \"entry_cap_audit\", \"task_id\": \"JOB5-WIN-DRAWDOWN-ENTRY-EXPOSURE-20261121\", \"write_scopes\": []}",
+      "fork_turns": "none",
+      "model": "gpt-6.1-terra",
+      "reasoning_effort": "medium"
+    },
+    "requested_configuration": {
+      "profile": "TERRA_MEDIUM",
+      "model": "gpt-6.1-terra",
+      "reasoning": "medium"
+    },
+    "host_schema_digest": "31d1093c3cbd38361d79d0a41138bb982983c8dc541ce9b6c65bb09e1f6c8f5b",
+    "host_schema_evidence_ref": "active-harness/collaboration.spawn_agent",
+    "native_work_started": false,
+    "observed_model": "UNKNOWN",
+    "observed_effort": "UNKNOWN",
+    "native_call_sha256": "b8eb09bdaa6cb5994e132d655e1189e57c0df24ba5b7248e51d3931df5dfbd71"
+  },
+  "packet": {
+    "task_id": "JOB5-WIN-DRAWDOWN-ENTRY-EXPOSURE-20261121",
+    "subtask_id": "entry_cap_audit",
+    "role": "read_only_reviewer",
+    "objective": "Read-only review of native causal entry labels, no new position versus two-session early-sale reentry, and whole-account cap safeguards. Use C:/Users/User/Desktop/OPEN_AI/TW_Stock. No writes, replays or 2026.",
+    "read_scopes": [
+      "CENTRAL/CODEX_INPUT.md",
+      "CODE/research/job4_rotation_replay.py",
+      "CODE/research/job4_rotation_execution.py",
+      "CODE/job5/exit_recovery_bound.py"
+    ],
+    "write_scopes": [],
+    "dependencies": [],
+    "deliverable": "Causal classification and exposure audit",
+    "completion_criteria": [
+      "Identify entry facts, exemptions and native G/cash guards"
+    ],
+    "decomposition_reason": "Independent review during implementation",
+    "reuse": "Prior reviewers unavailable in current harness",
+    "parallel_independent": true,
+    "current_main_configuration": {
+      "profile": "SOL_HIGH",
+      "model": "gpt-6.1-sol",
+      "reasoning": "high",
+      "automatic": true
+    },
+    "route": {
+      "kind": "research",
+      "profile": "TERRA_MEDIUM",
+      "requested_model": "gpt-6.1-terra",
+      "requested_reasoning": "medium",
+      "reason": null,
+      "skills": [
+        "research"
+      ],
+      "automatic": true,
+      "work_class": "L2",
+      "eligible_profiles": [
+        "TERRA_MEDIUM"
+      ],
+      "recommended_main_work_class": "L3",
+      "recommended_main_profile": "SOL_HIGH",
+      "recommended_main_model": "gpt-6.1-sol",
+      "recommended_main_effort": "high",
+      "main_recommendation_reason": "Own research and replay",
+      "fix_priority": null,
+      "fix_reason": null,
+      "governance_impact": null,
+      "requires_user_decision": false,
+      "execution_allowed": true,
+      "authorization_changed": false,
+      "task_id": "JOB5-WIN-DRAWDOWN-ENTRY-EXPOSURE-20261121",
+      "mapping_digest": "73020ed44cbd8bba73edb72e6633d6407bf209cb77cd2eb4742cdf5004e7ef8d",
+      "runtime_plan_digest": "9c971b37c8c8639b9125523e64cf2938a1a44f569d9c6d977151790fcc0e2e9e",
+      "configuration_source": "current_mapping",
+      "resolution_reused": false,
+      "native_work_started": false,
+      "observed_runtime": null,
+      "jev": {
+        "status": "not_requested"
+      },
+      "jev_triggers": [],
+      "note": "Runtime request only; task scope and actual host admission remain separate."
+    },
+    "dispatch_required": true,
+    "ready_to_dispatch": true,
+    "schedule": "parallel",
+    "reuse_decision": "new_agent_required",
+    "runtime_configuration_certification": "UNKNOWN",
+    "delegation_triggers": {
+      "parallel_independent": true,
+      "different_requested_configuration": true
+    },
+    "native_work_started": false,
+    "observed_model": "UNKNOWN",
+    "observed_effort": "UNKNOWN",
+    "native_agent_id": null,
+    "host_scope_enforcement": "read/write contract; host sandbox not certified",
+    "packet_sha256": "a5b87652c92ddc69f359482b1764af1b86ec03363d7f7de5e695fc64e6531d0f"
+  },
+  "receipt": {
+    "task_id": "JOB5-WIN-DRAWDOWN-ENTRY-EXPOSURE-20261121",
+    "subtask_id": "entry_cap_audit",
+    "packet_sha256": "a5b87652c92ddc69f359482b1764af1b86ec03363d7f7de5e695fc64e6531d0f",
+    "native_call_sha256": "b8eb09bdaa6cb5994e132d655e1189e57c0df24ba5b7248e51d3931df5dfbd71",
+    "native_tool": "collaboration.spawn_agent",
+    "agent_id": "/root/entry_cap_audit",
+    "native_response": {
+      "task_name": "/root/entry_cap_audit"
+    },
+    "response_evidence_ref": "native-dialog/01a1b917-f969-71b0-b767-72d2cc294418/fco_01a1fdd0-b479-7941-aa06-2037a180a4bd",
+    "completion_evidence_ref": "native-dialog/01a1b917-f969-71b0-b767-72d2cc294418/amsg_01a1fdd1-24dc-7623-8165-52ae79dd5d9b",
+    "completion_event": {
+      "type": "FINAL_ANSWER",
+      "sender": "/root/entry_cap_audit",
+      "payload": "唯讀審查已完成，已向主執行者回報進場因果分類、兩交易日內早賣買回的區分，以及原生 G、持倉與現金防線。\n\n本次結果僅為程式閱讀證據，沒有執行回播或驗證績效。實際模型、effort 與主機受理認證均為 **UNKNOWN**；未寫入資料，也未使用 2026 年資料。"
+    },
+    "report": "唯讀審查已完成，已向主執行者回報進場因果分類、兩交易日內早賣買回的區分，以及原生 G、持倉與現金防線。\n\n本次結果僅為程式閱讀證據，沒有執行回播或驗證績效。實際模型、effort 與主機受理認證均為 **UNKNOWN**；未寫入資料，也未使用 2026 年資料。",
+    "status": "completed",
+    "observed_model": "UNKNOWN",
+    "observed_effort": "UNKNOWN"
+  },
+  "integration": {
+    "task_id": "JOB5-WIN-DRAWDOWN-ENTRY-EXPOSURE-20261121",
+    "subtask_id": "entry_cap_audit",
+    "native_admitted": true,
+    "agent_id": "/root/entry_cap_audit",
+    "native_tool": "collaboration.spawn_agent",
+    "native_work_started": true,
+    "completed": true,
+    "completion_verified": true,
+    "completion_event_sha256": "85e811dddf9e66227fd8b816e51be0c9527663fede149698a8aeccd72d27686c",
+    "evidence_mode": "CALL_BOUND",
+    "observed_model": "UNKNOWN",
+    "observed_effort": "UNKNOWN",
+    "report": "唯讀審查已完成，已向主執行者回報進場因果分類、兩交易日內早賣買回的區分，以及原生 G、持倉與現金防線。\n\n本次結果僅為程式閱讀證據，沒有執行回播或驗證績效。實際模型、effort 與主機受理認證均為 **UNKNOWN**；未寫入資料，也未使用 2026 年資料。",
+    "integration_decision": "PENDING_PARENT_REVIEW",
+    "note": "Caller-supplied native receipt is correlated, not host authentication or task authorization"
+  },
+  "writer_context": {
+    "turn_id": "01a1fdce-687b-7e32-90e0-b1c446d4014f",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "published_native_call": "native-dialog/01a1b917-f969-71b0-b767-72d2cc294418/fc_0d2a8a6d309976a8016b017d0b347487d086b718d5fbdc730a",
+  "native_findings_ref": "native-dialog/01a1b917-f969-71b0-b767-72d2cc294418/amsg_01a1fdd1-3138-7252-97f1-e5f3a69961d0",
+  "persisted_arguments": "OPAQUE_HOST_ARGUMENT",
+  "adoption": "Rechecked equality of all native cause flags, real previous fade receipts and retained native G/T+2 constraints. No performance was delegated."
+}

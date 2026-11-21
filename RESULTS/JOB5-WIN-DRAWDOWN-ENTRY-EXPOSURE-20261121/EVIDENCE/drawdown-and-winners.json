@@ -1,0 +1,692 @@
+{
+  "baseline": {
+    "full": {
+      "actual_nav_change": -771086.0174528968,
+      "cohorts": {
+        "held_at_peak / fast": {
+          "gross_loss": 65655.16270779826,
+          "risk_days_gross_loss": 5196.130816841338,
+          "rows": 40,
+          "total": -32464.102320474092
+        },
+        "held_at_peak / other": {
+          "gross_loss": 265261.27533040557,
+          "risk_days_gross_loss": 25396.793109389997,
+          "rows": 117,
+          "total": -85206.15597198186
+        },
+        "opened_in_drawdown / fast": {
+          "gross_loss": 537076.011150168,
+          "risk_days_gross_loss": 144602.30513875806,
+          "rows": 541,
+          "total": -77465.55886793343
+        },
+        "opened_in_drawdown / other": {
+          "gross_loss": 4525852.84808151,
+          "risk_days_gross_loss": 997979.9921706048,
+          "rows": 4545,
+          "total": -539938.1148496818
+        },
+        "opened_in_drawdown / passive": {
+          "gross_loss": 36.3154999999997,
+          "risk_days_gross_loss": 0.0,
+          "rows": 8,
+          "total": 27947.540049999996
+        },
+        "opened_in_drawdown / two_only": {
+          "gross_loss": 213369.09087996907,
+          "risk_days_gross_loss": 59313.113715944215,
+          "rows": 246,
+          "total": -94457.8254928244
+        }
+      },
+      "interval": {
+        "mdd": -0.42540426735385695,
+        "peak": "2018-06-12",
+        "peak_nav": 1812595.868511815,
+        "trough": "2020-03-13",
+        "trough_nav": 1041509.8510589183
+      },
+      "largest_negative_codes": [
+        [
+          "6173",
+          -62012.38870474924
+        ],
+        [
+          "4161",
+          -32227.47174068091
+        ],
+        [
+          "3026",
+          -30810.19534833122
+        ],
+        [
+          "5344",
+          -29436.27295910682
+        ],
+        [
+          "8436",
+          -29078.803945165677
+        ],
+        [
+          "2323",
+          -27442.11825317254
+        ],
+        [
+          "4137",
+          -26525.24739035427
+        ],
+        [
+          "3576",
+          -26503.045618296655
+        ],
+        [
+          "6174",
+          -23890.580792849472
+        ],
+        [
+          "3504",
+          -22529.361400905516
+        ]
+      ],
+      "method": "Daily carried marks plus signed fee-adjusted cash flows. Residual includes rights and other accruals. Same-day ambiguities isolated. Path-specific diagnostic, not a replay.",
+      "rights_other_residual": 30498.19999999879,
+      "stock_plus_net_trade_change": -801584.2174528956
+    },
+    "verification": {
+      "actual_nav_change": -5363158.098005082,
+      "cohorts": {
+        "held_at_peak / fast": {
+          "gross_loss": 2116058.6085792696,
+          "risk_days_gross_loss": 1866886.70350848,
+          "rows": 12,
+          "total": -1424459.924199928
+        },
+        "opened_in_drawdown / fast": {
+          "gross_loss": 932551.6721460198,
+          "risk_days_gross_loss": 482574.4742425743,
+          "rows": 74,
+          "total": -198320.0877980024
+        },
+        "opened_in_drawdown / other": {
+          "gross_loss": 11544906.063361611,
+          "risk_days_gross_loss": 4861028.881778568,
+          "rows": 849,
+          "total": -3456364.079283433
+        },
+        "opened_in_drawdown / two_only": {
+          "gross_loss": 1830010.7602085993,
+          "risk_days_gross_loss": 666799.0337067808,
+          "rows": 144,
+          "total": -291768.8067237127
+        }
+      },
+      "interval": {
+        "mdd": -0.31420601981828766,
+        "peak": "2024-11-27",
+        "peak_nav": 17068922.171213385,
+        "trough": "2025-04-09",
+        "trough_nav": 11705764.073208302
+      },
+      "largest_negative_codes": [
+        [
+          "8240",
+          -1424459.924199928
+        ],
+        [
+          "6227",
+          -318771.17193360016
+        ],
+        [
+          "3528",
+          -267894.8165689979
+        ],
+        [
+          "6113",
+          -261053.4063374139
+        ],
+        [
+          "1597",
+          -240805.04767520702
+        ],
+        [
+          "6130",
+          -232003.17953605502
+        ],
+        [
+          "6140",
+          -222763.7041350873
+        ],
+        [
+          "5474",
+          -172336.9209740476
+        ],
+        [
+          "1466",
+          -160779.17963872245
+        ],
+        [
+          "2049",
+          -155195.54579601702
+        ]
+      ],
+      "method": "Daily carried marks plus signed fee-adjusted cash flows. Residual includes rights and other accruals. Same-day ambiguities isolated. Path-specific diagnostic, not a replay.",
+      "rights_other_residual": 7754.7999999932945,
+      "stock_plus_net_trade_change": -5370912.898005076
+    }
+  },
+  "candidates": {
+    "entry_only": {
+      "screened_original_winner_net": "1259737.65480579328069545",
+      "screened_original_winners": 64,
+      "weaker_matched_winners": 22,
+      "winners_missing_exact_open": 141,
+      "worst": [
+        {
+          "baseline_net": "391611.621134621013151",
+          "candidate_net": null,
+          "code": "8096",
+          "first": "2023-12-21",
+          "matched": false,
+          "paired_shortfall": "391611.621134621013151"
+        },
+        {
+          "baseline_net": "171834.27629406007189",
+          "candidate_net": null,
+          "code": "3086",
+          "first": "2023-12-13",
+          "matched": false,
+          "paired_shortfall": "171834.27629406007189"
+        },
+        {
+          "baseline_net": "166385.18995551285334",
+          "candidate_net": null,
+          "code": "4946",
+          "first": "2021-12-21",
+          "matched": false,
+          "paired_shortfall": "166385.18995551285334"
+        },
+        {
+          "baseline_net": "113150.92245935352767",
+          "candidate_net": null,
+          "code": "8111",
+          "first": "2024-12-16",
+          "matched": false,
+          "paired_shortfall": "113150.92245935352767"
+        },
+        {
+          "baseline_net": "112982.50015902802538",
+          "candidate_net": null,
+          "code": "5227",
+          "first": "2021-12-15",
+          "matched": false,
+          "paired_shortfall": "112982.50015902802538"
+        },
+        {
+          "baseline_net": "94869.505411799089482",
+          "candidate_net": null,
+          "code": "3288",
+          "first": "2023-12-22",
+          "matched": false,
+          "paired_shortfall": "94869.505411799089482"
+        },
+        {
+          "baseline_net": "83612.35761349662491",
+          "candidate_net": null,
+          "code": "6235",
+          "first": "2021-12-27",
+          "matched": false,
+          "paired_shortfall": "83612.35761349662491"
+        },
+        {
+          "baseline_net": "68272.59740853861046",
+          "candidate_net": null,
+          "code": "4979",
+          "first": "2022-11-30",
+          "matched": false,
+          "paired_shortfall": "68272.59740853861046"
+        },
+        {
+          "baseline_net": "59117.98987447695592",
+          "candidate_net": null,
+          "code": "6556",
+          "first": "2021-12-22",
+          "matched": false,
+          "paired_shortfall": "59117.98987447695592"
+        },
+        {
+          "baseline_net": "58960.59847785192922",
+          "candidate_net": null,
+          "code": "3693",
+          "first": "2022-12-12",
+          "matched": false,
+          "paired_shortfall": "58960.59847785192922"
+        },
+        {
+          "baseline_net": "58130.825455413217523",
+          "candidate_net": null,
+          "code": "4721",
+          "first": "2017-08-14",
+          "matched": false,
+          "paired_shortfall": "58130.825455413217523"
+        },
+        {
+          "baseline_net": "56967.086569137110708",
+          "candidate_net": null,
+          "code": "3354",
+          "first": "2017-11-24",
+          "matched": false,
+          "paired_shortfall": "56967.086569137110708"
+        },
+        {
+          "baseline_net": "28252.99328579797836",
+          "candidate_net": "-20037.18957677304401",
+          "code": "6598",
+          "first": "2021-12-15",
+          "matched": true,
+          "paired_shortfall": "48290.18286257102237"
+        },
+        {
+          "baseline_net": "44990.69561754474372",
+          "candidate_net": null,
+          "code": "6228",
+          "first": "2021-12-29",
+          "matched": false,
+          "paired_shortfall": "44990.69561754474372"
+        },
+        {
+          "baseline_net": "44314.137805347053172",
+          "candidate_net": null,
+          "code": "6231",
+          "first": "2023-12-22",
+          "matched": false,
+          "paired_shortfall": "44314.137805347053172"
+        }
+      ]
+    },
+    "joint": {
+      "screened_original_winner_net": "1047094.15284988164536545",
+      "screened_original_winners": 59,
+      "weaker_matched_winners": 717,
+      "winners_missing_exact_open": 259,
+      "worst": [
+        {
+          "baseline_net": "415408.385701701526066",
+          "candidate_net": null,
+          "code": "4991",
+          "first": "2024-10-23",
+          "matched": false,
+          "paired_shortfall": "415408.385701701526066"
+        },
+        {
+          "baseline_net": "391611.621134621013151",
+          "candidate_net": null,
+          "code": "8096",
+          "first": "2023-12-21",
+          "matched": false,
+          "paired_shortfall": "391611.621134621013151"
+        },
+        {
+          "baseline_net": "354853.34132542254600",
+          "candidate_net": null,
+          "code": "5498",
+          "first": "2025-07-23",
+          "matched": false,
+          "paired_shortfall": "354853.34132542254600"
+        },
+        {
+          "baseline_net": "1107184.93664675176140",
+          "candidate_net": "766687.01717741368060",
+          "code": "8043",
+          "first": "2025-10-23",
+          "matched": true,
+          "paired_shortfall": "340497.91946933808080"
+        },
+        {
+          "baseline_net": "1275350.45703318267050",
+          "candidate_net": "963472.59152895449486",
+          "code": "6593",
+          "first": "2023-10-26",
+          "matched": true,
+          "paired_shortfall": "311877.86550422817564"
+        },
+        {
+          "baseline_net": "340858.72385457263910",
+          "candidate_net": "92734.47191451150867",
+          "code": "6761",
+          "first": "2025-08-13",
+          "matched": true,
+          "paired_shortfall": "248124.25194006113043"
+        },
+        {
+          "baseline_net": "208201.12630922184310",
+          "candidate_net": null,
+          "code": "7703",
+          "first": "2025-08-20",
+          "matched": false,
+          "paired_shortfall": "208201.12630922184310"
+        },
+        {
+          "baseline_net": "205390.95423300046826",
+          "candidate_net": "4298.1449261698128",
+          "code": "8271",
+          "first": "2025-10-22",
+          "matched": true,
+          "paired_shortfall": "201092.80930683065546"
+        },
+        {
+          "baseline_net": "608365.351145084232233",
+          "candidate_net": "422226.193830774054377",
+          "code": "8032",
+          "first": "2024-09-24",
+          "matched": true,
+          "paired_shortfall": "186139.157314310177856"
+        },
+        {
+          "baseline_net": "176891.81437806035526",
+          "candidate_net": null,
+          "code": "8054",
+          "first": "2021-02-19",
+          "matched": false,
+          "paired_shortfall": "176891.81437806035526"
+        },
+        {
+          "baseline_net": "176113.84386993792526",
+          "candidate_net": null,
+          "code": "2408",
+          "first": "2025-09-23",
+          "matched": false,
+          "paired_shortfall": "176113.84386993792526"
+        },
+        {
+          "baseline_net": "175589.01990040248412",
+          "candidate_net": null,
+          "code": "5314",
+          "first": "2024-02-19",
+          "matched": false,
+          "paired_shortfall": "175589.01990040248412"
+        },
+        {
+          "baseline_net": "172131.50643222697565",
+          "candidate_net": null,
+          "code": "2408",
+          "first": "2025-09-16",
+          "matched": false,
+          "paired_shortfall": "172131.50643222697565"
+        },
+        {
+          "baseline_net": "171834.27629406007189",
+          "candidate_net": null,
+          "code": "3086",
+          "first": "2023-12-13",
+          "matched": false,
+          "paired_shortfall": "171834.27629406007189"
+        },
+        {
+          "baseline_net": "170880.69488141687718",
+          "candidate_net": null,
+          "code": "1519",
+          "first": "2023-04-13",
+          "matched": false,
+          "paired_shortfall": "170880.69488141687718"
+        }
+      ]
+    },
+    "matched_fixed_cap": {
+      "screened_original_winner_net": 0,
+      "screened_original_winners": 0,
+      "weaker_matched_winners": 1031,
+      "winners_missing_exact_open": 166,
+      "worst": [
+        {
+          "baseline_net": "23785.7889270747901",
+          "candidate_net": "-1018335.289832215614890",
+          "code": "8103",
+          "first": "2025-10-21",
+          "matched": true,
+          "paired_shortfall": "1042121.078759290404990"
+        },
+        {
+          "baseline_net": "2287248.710925968385727",
+          "candidate_net": "1662175.9054214922784370",
+          "code": "2609",
+          "first": "2020-10-27",
+          "matched": true,
+          "paired_shortfall": "625072.8055044761072900"
+        },
+        {
+          "baseline_net": "1235739.12056598184969",
+          "candidate_net": "832037.657616234934443",
+          "code": "3701",
+          "first": "2021-10-14",
+          "matched": true,
+          "paired_shortfall": "403701.462949746915247"
+        },
+        {
+          "baseline_net": "295311.678363020196119",
+          "candidate_net": null,
+          "code": "6609",
+          "first": "2024-08-23",
+          "matched": false,
+          "paired_shortfall": "295311.678363020196119"
+        },
+        {
+          "baseline_net": "1107184.93664675176140",
+          "candidate_net": "816650.889339799263945",
+          "code": "8043",
+          "first": "2025-10-23",
+          "matched": true,
+          "paired_shortfall": "290534.047306952497455"
+        },
+        {
+          "baseline_net": "230969.943037265720254",
+          "candidate_net": "-14725.68973309888026",
+          "code": "5608",
+          "first": "2021-03-19",
+          "matched": true,
+          "paired_shortfall": "245695.632770364600514"
+        },
+        {
+          "baseline_net": "1275350.45703318267050",
+          "candidate_net": "1036433.91116551249736",
+          "code": "6593",
+          "first": "2023-10-26",
+          "matched": true,
+          "paired_shortfall": "238916.54586767017314"
+        },
+        {
+          "baseline_net": "608365.351145084232233",
+          "candidate_net": "384158.58598177618661",
+          "code": "8032",
+          "first": "2024-09-24",
+          "matched": true,
+          "paired_shortfall": "224206.765163308045623"
+        },
+        {
+          "baseline_net": "216674.713955061395578",
+          "candidate_net": null,
+          "code": "2404",
+          "first": "2025-06-11",
+          "matched": false,
+          "paired_shortfall": "216674.713955061395578"
+        },
+        {
+          "baseline_net": "539510.3154055380615554",
+          "candidate_net": "330260.258170233079186",
+          "code": "5484",
+          "first": "2024-06-07",
+          "matched": true,
+          "paired_shortfall": "209250.0572353049823694"
+        },
+        {
+          "baseline_net": "202956.36443968657166",
+          "candidate_net": null,
+          "code": "3055",
+          "first": "2024-01-15",
+          "matched": false,
+          "paired_shortfall": "202956.36443968657166"
+        },
+        {
+          "baseline_net": "530037.00520226170473",
+          "candidate_net": "329625.76900837647459",
+          "code": "2344",
+          "first": "2025-09-12",
+          "matched": true,
+          "paired_shortfall": "200411.23619388523014"
+        },
+        {
+          "baseline_net": "192063.476905518387055",
+          "candidate_net": null,
+          "code": "3672",
+          "first": "2021-10-01",
+          "matched": false,
+          "paired_shortfall": "192063.476905518387055"
+        },
+        {
+          "baseline_net": "176891.81437806035526",
+          "candidate_net": null,
+          "code": "8054",
+          "first": "2021-02-19",
+          "matched": false,
+          "paired_shortfall": "176891.81437806035526"
+        },
+        {
+          "baseline_net": "175589.01990040248412",
+          "candidate_net": null,
+          "code": "5314",
+          "first": "2024-02-19",
+          "matched": false,
+          "paired_shortfall": "175589.01990040248412"
+        }
+      ]
+    },
+    "risk_cap_only": {
+      "screened_original_winner_net": 0,
+      "screened_original_winners": 0,
+      "weaker_matched_winners": 1001,
+      "winners_missing_exact_open": 142,
+      "worst": [
+        {
+          "baseline_net": "415408.385701701526066",
+          "candidate_net": null,
+          "code": "4991",
+          "first": "2024-10-23",
+          "matched": false,
+          "paired_shortfall": "415408.385701701526066"
+        },
+        {
+          "baseline_net": "1275350.45703318267050",
+          "candidate_net": "903906.69663507100950",
+          "code": "6593",
+          "first": "2023-10-26",
+          "matched": true,
+          "paired_shortfall": "371443.76039811166100"
+        },
+        {
+          "baseline_net": "1107184.93664675176140",
+          "candidate_net": "750523.011774339364616",
+          "code": "8043",
+          "first": "2025-10-23",
+          "matched": true,
+          "paired_shortfall": "356661.924872412396784"
+        },
+        {
+          "baseline_net": "354853.34132542254600",
+          "candidate_net": null,
+          "code": "5498",
+          "first": "2025-07-23",
+          "matched": false,
+          "paired_shortfall": "354853.34132542254600"
+        },
+        {
+          "baseline_net": "2287248.710925968385727",
+          "candidate_net": "1937102.921405385769215",
+          "code": "2609",
+          "first": "2020-10-27",
+          "matched": true,
+          "paired_shortfall": "350145.789520582616512"
+        },
+        {
+          "baseline_net": "340858.72385457263910",
+          "candidate_net": "90779.36000413149182",
+          "code": "6761",
+          "first": "2025-08-13",
+          "matched": true,
+          "paired_shortfall": "250079.36385044114728"
+        },
+        {
+          "baseline_net": "208201.12630922184310",
+          "candidate_net": null,
+          "code": "7703",
+          "first": "2025-08-20",
+          "matched": false,
+          "paired_shortfall": "208201.12630922184310"
+        },
+        {
+          "baseline_net": "205390.95423300046826",
+          "candidate_net": "4207.52745612889082",
+          "code": "8271",
+          "first": "2025-10-22",
+          "matched": true,
+          "paired_shortfall": "201183.42677687157744"
+        },
+        {
+          "baseline_net": "608365.351145084232233",
+          "candidate_net": "408270.31616387804619",
+          "code": "8032",
+          "first": "2024-09-24",
+          "matched": true,
+          "paired_shortfall": "200095.034981206186043"
+        },
+        {
+          "baseline_net": "1235739.12056598184969",
+          "candidate_net": "1046380.268723496306588",
+          "code": "3701",
+          "first": "2021-10-14",
+          "matched": true,
+          "paired_shortfall": "189358.851842485543102"
+        },
+        {
+          "baseline_net": "176891.81437806035526",
+          "candidate_net": null,
+          "code": "8054",
+          "first": "2021-02-19",
+          "matched": false,
+          "paired_shortfall": "176891.81437806035526"
+        },
+        {
+          "baseline_net": "176113.84386993792526",
+          "candidate_net": null,
+          "code": "2408",
+          "first": "2025-09-23",
+          "matched": false,
+          "paired_shortfall": "176113.84386993792526"
+        },
+        {
+          "baseline_net": "175589.01990040248412",
+          "candidate_net": null,
+          "code": "5314",
+          "first": "2024-02-19",
+          "matched": false,
+          "paired_shortfall": "175589.01990040248412"
+        },
+        {
+          "baseline_net": "172131.50643222697565",
+          "candidate_net": null,
+          "code": "2408",
+          "first": "2025-09-16",
+          "matched": false,
+          "paired_shortfall": "172131.50643222697565"
+        },
+        {
+          "baseline_net": "170880.69488141687718",
+          "candidate_net": null,
+          "code": "1519",
+          "first": "2023-04-13",
+          "matched": false,
+          "paired_shortfall": "170880.69488141687718"
+        }
+      ]
+    }
+  }
+}

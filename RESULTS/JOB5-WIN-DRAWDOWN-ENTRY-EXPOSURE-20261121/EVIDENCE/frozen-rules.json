@@ -1,0 +1,34 @@
+{
+  "active_by_execution_year": {
+    "2017": 21,
+    "2018": 52,
+    "2019": 70,
+    "2020": 80,
+    "2021": 51
+  },
+  "close_signal": "An observed G cap decline arms an 80% multiplier on the existing positive stock cap. Restore at recovered pre-drop cap or the third consecutive stable positive close after the last cut. Missing clocks use the original fail-closed path and reset history.",
+  "development_sessions": 1224,
+  "development_through": "2021-12-31",
+  "effective": "Exact next open, after native mandatory lot exits; clamp with locked-price feasibility, never above original G cap. Native T+2, frozen fade, winner add, price eligibility and G reductions intact.",
+  "entry": "Zero-held directional new entry only: exact two native observations with all other reasons false. Exclude positions held before mandatory exit and the past two actual trading sessions' fixed early-sale exits. Rerank legal original universe.",
+  "first_four_source_sha256": "9f5090f77d7cfad0878fc6fd0e8aad50f47ae1d3917581e503231fd59e9411b3",
+  "fixed_calibration": "Estimate a constant multiplier using the pre-2022 reference exposure and achieved pre-2022 dynamic exposure; apply once and report realized full and later mismatches.",
+  "gate": "Exact wins/completed strictly up and MDD shallower in both windows. Formal J5.2 separate.",
+  "input_blob": "48e3aefc112e24582153295732060540ee262383",
+  "parameters": {
+    "exposure_match_tolerance_pp": 0.5,
+    "refill_window": 2,
+    "risk_scale": 0.8,
+    "stable_recovery_closes": 3
+  },
+  "prior_sha256": {
+    "RESULTS/JOB5-EXIT-RECOVERY-BOUND-20261120/EVIDENCE/frozen-rule.json": "1c40f8d61ed6314572b619a6d1b5fb0793a846c4af5a0ce9cab5357a49c5869e",
+    "RESULTS/JOB5-EXIT-RECOVERY-BOUND-20261120/EVIDENCE/trial-episodes-and-pairs.json.gz": "352896fe2203d3df907ef6f8bc109c9b37098f5dd2db057e58eb04c712476627",
+    "RESULTS/JOB5-EXIT-RECOVERY-BOUND-20261120/EVIDENCE/trial-ledger.json.gz": "6016140f4c67b12fd78ce3a202c911d1a20687ec516f3bb1266090f0e26ac34c",
+    "RESULTS/JOB5-EXIT-RECOVERY-BOUND-20261120/EVIDENCE/trial-summary.json": "74549adee62f0878fd35ffd5fcec607a87eb42134c38d5a02ac7c8a8061d700d"
+  },
+  "reference_close_exposure_active": 0.6256218917284808,
+  "reference_open_exposure_active": 0.6273159535402724,
+  "source_sha256": "6df322313af49e656cd2cc50fbe968fb99249795598eba878d8853b044199ed0",
+  "subsequent_change": "Added offline same-account analysis; entry and exposure replay rules unchanged."
+}
