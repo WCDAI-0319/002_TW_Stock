@@ -1,0 +1,38 @@
+{
+  "archived_account_sha256": {
+    "fixed_on_check-ledger.json.gz": "6c4835f7ba963e71b2faef1c665ad061bcb773b6cc0eeab3d77c3910b00339c8",
+    "matched_fixed_cap-ledger.json.gz": "854a79e43e6d096e53beec7a07473cc7484769ef94e57f9735d1435997200dbb",
+    "risk_cap_only-ledger.json.gz": "023e9639f462bdad882fe414502bd085e579616088176c0c1e6a5f0f69921811"
+  },
+  "archived_g_git_blob": "c4cb9616df463bb9dc7e019e6d6ca66259571dfa",
+  "confirmation": "Original G independently confirms a fall/hard-zero; no extra confirmed extension before the pool overlay has usable data.",
+  "cutoff": "2021-12-31",
+  "design_additional_early_warning_closes": 25,
+  "design_phases": {
+    "CONFIRMED": 274,
+    "EARLY_WARNING": 41,
+    "HARD_ZERO": 15,
+    "NORMAL": 628,
+    "STAGED": 243,
+    "UNKNOWN_G": 23
+  },
+  "design_rows": 1224,
+  "execution": "Use original prior-day pool and G dates; cap only after native mandatory exits.",
+  "input_blob": "2fbd4997b421ccd1efadc2e2fe75ed5061d9d738",
+  "period_end": "2025-12-31",
+  "replay_sha256": "e47529115c9445e7d94f370a9fc28fca52783e0f333955749c2f3c4c80edcbba",
+  "rules": {
+    "confirmed_factor": 0.8,
+    "entry_fee_bps": 35,
+    "match_closing_exposure_tolerance_pp": 0.5,
+    "probe_factor": 0.95,
+    "quiet_closes_before_refill": 2,
+    "warning_factor": 0.9,
+    "warning_min_coverage": 0.6,
+    "warning_min_pools": 2,
+    "warning_min_velocity": 65.0
+  },
+  "signal_sha256": "7cb477686437377aa65f248ece03ebfc3fb92df5f18d4ea47d65d778e6cf5e27",
+  "stability": "Known no-warning and nondecreasing positive G cap. After two quiet closes raise one ladder rung per subsequent quiet close; interruptions reset the streak. UNKNOWN never grants a refill.",
+  "static_calibration": "Linearly interpolate effective exposure against the two previously replayed pre-2022 native fixed-scale points; use pre-2022 realized candidate exposure only."
+}
