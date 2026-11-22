@@ -1,0 +1,17 @@
+{
+  "existing_exact_event_verb": "transition JOB4_5 JOB5",
+  "job": "JOB5",
+  "job6_authorized": false,
+  "next_step": "Capture Job 5 stage disposition evidence. A separately authorized governance change must add JOB5→JOB6 owner projection and exact direct user event over main, INPUT, STATE, proposed Job 6 INPUT, writer and checkout. Validate refusal and accepted cases before the coordinator presents the real authorization command.",
+  "ordinary_guard": "JOB_AUTHORITY_MISMATCH",
+  "predecessor_gate": "Existing transition also requires COMPLETE predecessor task and evidence; task COMPLETE does not close Job 5.",
+  "prior_jev": {
+    "requests": 0,
+    "sha256_utf8_lf": "563676b7510facfa985856e92a8a4146baf070c136a5b8f6df884d805a85c92d",
+    "state": "SKIPPED",
+    "transport": "NOT_ATTEMPTED"
+  },
+  "stage": "ACTIVE",
+  "tested": "Direct non-mutating authority functions; no transition/publish command or fake user event.",
+  "transition_owner_guard": "JOB_TRANSITION_NOT_ALLOWED"
+}

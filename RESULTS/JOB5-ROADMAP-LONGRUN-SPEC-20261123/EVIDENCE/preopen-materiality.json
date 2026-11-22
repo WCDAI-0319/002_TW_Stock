@@ -1,0 +1,156 @@
+{
+  "bounded_2018_opening": {
+    "archive_disposition": "Original selector full dual-lane evaluation/version/available-at/reject/suppress/evaluated-zero and first preopen ticket absent. A retained MAIN zero marker is not an evaluated-zero receipt.",
+    "date": "2018-01-02",
+    "decision": "2017-12-29",
+    "original_empty_wallet_intent": "UNKNOWN",
+    "retained_continuous_actions": 5,
+    "retained_continuous_wallet": "9eaf68194efc99f48d0d18ac73cf967f16513f6a5e1fcc74c50147eba213f7aa",
+    "retained_main_flags": 0,
+    "retained_rows": 1619
+  },
+  "first_action": {
+    "analyzed_t2_order": {
+      "after": "933145.81965482561054",
+      "before": "1000000",
+      "code": "3362",
+      "date": "2017-03-14",
+      "due": "2017-03-16",
+      "fee": 233.17352387454946,
+      "filled_gross": 66621.00682129984,
+      "filled_qty": 1835.2894441129436,
+      "planned_gross": 66621.00682129984,
+      "planned_qty": 1835.2894441129436,
+      "price": 36.3,
+      "reserved": "66854.18034517438946",
+      "status": "FILLED"
+    },
+    "archive_actions": 15,
+    "auction_price": "35.80",
+    "auction_volume": "4677",
+    "definitive_intent_and_fill": "UNKNOWN",
+    "full_odd_request_for_integerized_archive": 835,
+    "modeled_round_assumption": "1000 at official open, if fillable; quote and daily volume do not certify opening queue",
+    "odd_percent_of_lane_needed": "17.85332478084242035492837289",
+    "old_opening_route_evidence": "UNKNOWN",
+    "ordinary_daily_volume_unit": "1000 shares",
+    "prior_observed_close": "35.30",
+    "quote_open_pct_over_prior_close": "2.832861189801699716713881000",
+    "retained_main_flags": 0,
+    "retained_opening_wallet": "3fd7d0d7281b28a5ad5e0a344db4c94797e4b41506fd7ebeb5b19cc5e85858cb",
+    "retained_source_rows": 1598,
+    "sensitivity": {
+      "0.005": {
+        "fees_ntd": "129.931900",
+        "gross_difference_from_archived_fill_ntd": "29497.60682129984",
+        "gross_ntd": "37123.40",
+        "integer_board_quantity": 1000,
+        "integer_odd_quantity": 23
+      },
+      "0.01": {
+        "fees_ntd": "132.813800",
+        "gross_difference_from_archived_fill_ntd": "28674.20682129984",
+        "gross_ntd": "37946.80",
+        "integer_board_quantity": 1000,
+        "integer_odd_quantity": 46
+      },
+      "0.02": {
+        "fees_ntd": "138.702900",
+        "gross_difference_from_archived_fill_ntd": "26991.60682129984",
+        "gross_ntd": "39629.40",
+        "integer_board_quantity": 1000,
+        "integer_odd_quantity": 93
+      }
+    },
+    "signal": "2017-03-13",
+    "time": "2017-03-14 OPEN"
+  },
+  "stop": "New venue prices prove price/lot sensitivities but do not recover the strategy's contemporaneous decision universe or submission. A new matched portfolio replay would require a new source-admitted carrier and cannot be inferred from simulated orders.",
+  "tracks": {
+    "annual_bridge_sha256": "52568d969507a8a66fb72c5015add45f7025b450a33e007cc092d71801d77414",
+    "native_trace_sha256": "da63cb8a93ba6b4ce6f9d15b0d8af222339cbf763f132d2755b17f36e99ca8ab",
+    "prelabel_sha256": "c49074947e797976f9ab1057aea0fe1304403cbd1b059ba53714ecad5164b828",
+    "source_clock_sha256": "9024a659372db4c485d9e9d95e8f7a5063536426416f556f08d2fb57b8ffec13",
+    "v5_t2_ledger_sha256": "5e59f22de0a77ae401aeb1d034015d44285ddcb0e95350a486bbd07551a2f376"
+  },
+  "venue_public": {
+    "board": {
+      "execution_day": [
+        "106/03/14",
+        "18,523",
+        "678,225",
+        "36.30",
+        "37.80",
+        "35.70",
+        "36.00",
+        "0.70",
+        "8,847"
+      ],
+      "fields": [
+        "日 期",
+        "成交仟股",
+        "成交仟元",
+        "開盤",
+        "最高",
+        "最低",
+        "收盤",
+        "漲跌",
+        "筆數"
+      ],
+      "prior_close": [
+        "106/03/13",
+        "9,706",
+        "330,042",
+        "32.60",
+        "35.30",
+        "32.10",
+        "35.30",
+        "3.20",
+        "4,344"
+      ],
+      "raw_sha256": "c9197353844db1b6d4c64e55ddb269637a0a4dd5eb803c413ba439c941834056",
+      "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingStock?code=3362&date=2017%2F03%2F01&response=json"
+    },
+    "odd": {
+      "execution_day": [
+        "3362",
+        "先進光",
+        "4,677",
+        "24",
+        "167,427",
+        "35.80",
+        "35.80",
+        "20,377",
+        "35.90",
+        "5,490"
+      ],
+      "fields": [
+        "代號",
+        "名稱",
+        "成交股數",
+        "成交筆數",
+        "成交金額",
+        "成交價格(元)",
+        "未成交買價",
+        "未成交買量",
+        "未成交賣價",
+        "未成交賣量"
+      ],
+      "raw_sha256": "9f1bc6dfaebb280450562baa3fa8a518529189c2658393d86c3b5c5eea1de415",
+      "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/odd?date=2017%2F03%2F14&type=Daily&response=json"
+    }
+  },
+  "year_2019_funding": {
+    "capped_decisions": 197,
+    "cashflow_and_hold_path": "UNKNOWN",
+    "cumulative_unfunded_ntd": 9663320.458882093,
+    "marked_same_day_gross_difference_ntd": "35194.07549166783",
+    "proportional_fee_of_priced_unfunded": "33819.33647518764",
+    "ratio_to_arithmetical_year_end_gap": "0.005410880456468092746874738995",
+    "rejected_preopen_population": "UNKNOWN",
+    "same_day_after_fee_difference_ntd": "1374.73901648019",
+    "unknown_close_stock_days": 9,
+    "unknown_rights": 3,
+    "unpriced_base_ntd": 652.894542767317
+  }
+}

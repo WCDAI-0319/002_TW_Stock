@@ -1,0 +1,19 @@
+{
+  "input_blob": "d762a569a43fe1b916071eb745774f94d7c1ff59",
+  "evidence_main": "4e8f78d9da93a91f3c88a113a7c433fce49bb277",
+  "historical_start": "2017-01-03",
+  "historical_end": "2025-12-31",
+  "cash_start_ntd": 1000000,
+  "side_fee_bps": 35,
+  "daily_ticket_target": 15,
+  "settlement_sessions": 2,
+  "first_order_limit_ntd": "78.95",
+  "first_order": "Reuse the prior 2017-01-03 0050 preopen limit and archived round and after-hours odd inputs. Retain residual cash until the first dividend credit.",
+  "dividends": "Recognize gross cash at ex-date on opening beneficial holdings. Release only on the published payment date at close; reinvest available cash on the next eligible quoted session. Retain missed amounts until the next dividend signal.",
+  "reinvestment_limit": "Reserve once before the session using 110% of the preceding official close, rounded down to 0050 tick. Reinvestment dates must have an unadjusted preceding reference; no action on split or distribution ex-day.",
+  "lot_policy": "Round lots of 1000 plus at most one separately reserved odd ticket. Round price at the open if within preopen limit; otherwise at the limit only if the day's ordinary low was strictly lower. Compare OHLC and OLHC. Odd price from the named after-hours auction only. No terminal liquidation.",
+  "capacity": "Baseline 1% of observed daily aggregate shares less the after-hours lane, rounded down per board lot, and 1% of separate after-hours odd prints. 0.5% and 2% sensitivities; no credit for missing open/queue evidence.",
+  "matched_funding": "Prior settled bank less existing unavoidable payables. Sales absent; both confirmed T+2 and settled-only therefore have identical available cash. Trade-date economic positions; T+2 debit by official research settlement calendar.",
+  "policy_roles": "The public total-return index is the existing primary index yardstick. This is a separately identified historical integer-share simulation. It is not an actual broker fill or complete official strategy-pair certificate.",
+  "uses_2026_outcomes": false
+}
