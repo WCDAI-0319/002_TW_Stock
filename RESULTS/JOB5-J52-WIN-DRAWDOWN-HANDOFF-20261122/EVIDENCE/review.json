@@ -1,0 +1,354 @@
+{
+  "runtime_plan": {
+    "task_id": "JOB5-J52-WIN-DRAWDOWN-HANDOFF-20261122",
+    "mapping_digest": "73020ed44cbd8bba73edb72e6633d6407bf209cb77cd2eb4742cdf5004e7ef8d",
+    "runtime_snapshot": {
+      "governance_impacts": {
+        "format": "L1",
+        "local": "L2",
+        "boundary": "L3",
+        "complex_debug": "L4",
+        "design": "L5",
+        "cross_layer": "L6"
+      },
+      "fix_priorities": [
+        "必修",
+        "順手修",
+        "暫不修"
+      ],
+      "rule": "Each explicit work class maps to one profile; task kind selects Skills only. User-approved current mapping: L1 Luna medium, L2 Terra medium, L3 Sol high, L4 Sol xhigh, L5 Sol max. L4/L5 need specific reasons. L6 Astra xhigh stays sealed pending concrete scope and direct user approval. SOL_MAX is eligible only through L5; other legacy/Pro profiles retain model/effort meanings and remain nonautomatic. Accepted runtime snapshots resume unchanged; the current mapping applies only to newly resolved work. Runtime eligibility and advertised host availability are not execution or observed configuration evidence.",
+      "work_classes": {
+        "L1": {
+          "description": "Explicit extraction, location, formatting or literal comparison; no new logic judgment",
+          "profile": "LUNA_MEDIUM"
+        },
+        "L2": {
+          "description": "Approved bounded implementation, tests and fixed-method analysis; accounting/PIT/backtest integration remains L3",
+          "profile": "TERRA_MEDIUM"
+        },
+        "L3": {
+          "description": "Accounting, PIT, execution, settlement, buying power, important implementation or authority boundaries",
+          "profile": "SOL_HIGH"
+        },
+        "L4": {
+          "description": "Located complex technical debugging after ordinary methods proved insufficient",
+          "reason_required": true,
+          "profile": "SOL_XHIGH"
+        },
+        "L5": {
+          "description": "Unclear direction, new design, conflicting evidence or major tradeoffs",
+          "reason_required": true,
+          "profile": "SOL_MAX"
+        },
+        "L6": {
+          "description": "Hardest cross-layer problem; concrete Codex recommendation and direct user scope approval required",
+          "reason_required": true,
+          "profile": "ASTRA_XHIGH"
+        }
+      },
+      "legacy_profiles": {
+        "LUNA_LOW": {
+          "model": "gpt-6-luna",
+          "reasoning": "low",
+          "automatic": false,
+          "legacy": true
+        },
+        "ASTRA_HIGH": {
+          "model": "gpt-6-astra",
+          "reasoning": "high",
+          "automatic": false,
+          "legacy": true
+        },
+        "ASTRA_MAX": {
+          "model": "gpt-6-astra",
+          "reasoning": "max",
+          "automatic": false,
+          "legacy": true
+        },
+        "PRO": {
+          "model": null,
+          "reasoning": null,
+          "automatic": false,
+          "host_capability_check_required": true,
+          "legacy": true
+        },
+        "LUNA_HIGH": {
+          "model": "gpt-6-luna",
+          "reasoning": "high",
+          "automatic": false,
+          "legacy": true
+        },
+        "SOL_MEDIUM": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "medium",
+          "automatic": false,
+          "legacy": true
+        },
+        "ASTRA_MEDIUM": {
+          "model": "gpt-6-astra",
+          "reasoning": "medium",
+          "automatic": false,
+          "legacy": true
+        }
+      },
+      "profiles": {
+        "LUNA_LOW": {
+          "model": "gpt-6-luna",
+          "reasoning": "low",
+          "automatic": false,
+          "legacy": true
+        },
+        "ASTRA_HIGH": {
+          "model": "gpt-6-astra",
+          "reasoning": "high",
+          "automatic": false,
+          "legacy": true
+        },
+        "ASTRA_MAX": {
+          "model": "gpt-6-astra",
+          "reasoning": "max",
+          "automatic": false,
+          "legacy": true
+        },
+        "PRO": {
+          "model": null,
+          "reasoning": null,
+          "automatic": false,
+          "host_capability_check_required": true,
+          "legacy": true,
+          "host_mode": "pro"
+        },
+        "LUNA_HIGH": {
+          "model": "gpt-6-luna",
+          "reasoning": "high",
+          "automatic": false,
+          "legacy": true
+        },
+        "SOL_MEDIUM": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "medium",
+          "automatic": false,
+          "legacy": true
+        },
+        "ASTRA_MEDIUM": {
+          "model": "gpt-6-astra",
+          "reasoning": "medium",
+          "automatic": false,
+          "legacy": true
+        },
+        "ASTRA_XHIGH": {
+          "model": "gpt-6-astra",
+          "reasoning": "xhigh",
+          "display": "GPT-6 Astra / XHigh",
+          "automatic": false,
+          "sealed": true
+        },
+        "LUNA_MEDIUM": {
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "display": "GPT-6 Luna / Medium",
+          "automatic": true
+        },
+        "TERRA_MEDIUM": {
+          "model": "gpt-6.1-terra",
+          "reasoning": "medium",
+          "display": "GPT-6.1 Terra / Medium",
+          "automatic": true
+        },
+        "SOL_HIGH": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "high",
+          "display": "GPT-6.1 Sol / High",
+          "automatic": true
+        },
+        "SOL_XHIGH": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "SOL_MAX": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "max",
+          "display": "GPT-6.1 Sol / Max",
+          "automatic": true
+        }
+      }
+    },
+    "resolved_classes": {
+      "L2": {
+        "profile": "TERRA_MEDIUM",
+        "model": "gpt-6.1-terra",
+        "reasoning": "medium",
+        "automatic": true
+      },
+      "L3": {
+        "profile": "SOL_HIGH",
+        "model": "gpt-6.1-sol",
+        "reasoning": "high",
+        "automatic": true
+      }
+    },
+    "plan_digest": "feb3cb6a856a0caef0081671b0ea9f0c5ee49c8b897a818bf56f6cac9ff6613c",
+    "resolution_reused": false
+  },
+  "packet": {
+    "task_id": "JOB5-J52-WIN-DRAWDOWN-HANDOFF-20261122",
+    "subtask_id": "handoff-witness",
+    "role": "read_only_reviewer",
+    "objective": "In 002 at C:/Users/User/Desktop/OPEN_AI/TW_Stock, check the exact V5 2019 bridge, Jev receipt and current SPEC thresholds. Read-only listed files. No external service or new backtest.",
+    "read_scopes": [
+      "RESULTS/JOB5-V5-BENCHMARK-GAP-ATTRIBUTION-20261120/REPORT.md",
+      "RESULTS/JOB5-V5-BENCHMARK-GAP-ATTRIBUTION-20261120/EVIDENCE/annual-bridge.json",
+      "RESULTS/JOB5-J52-ARCHITECTURE-JEV-COMPLETION-REVIEW-20261109/EVIDENCE/jev-review-receipt.json",
+      "CENTRAL/SPEC.md"
+    ],
+    "write_scopes": [],
+    "dependencies": [],
+    "deliverable": "Independent numerical and authority witness",
+    "completion_criteria": [
+      "Reconcile 2019 V5 bridge and name what cannot be inferred",
+      "Verify prior Jev status and live SPEC gates"
+    ],
+    "decomposition_reason": "Independent check of saved handoff sources",
+    "reuse": "Idle prior 002 research auditor with matching requested configuration",
+    "expected_wall_seconds": "UNKNOWN",
+    "expected_tokens": "UNKNOWN",
+    "parallel_independent": true,
+    "current_main_configuration": {
+      "profile": "SOL_HIGH",
+      "model": "gpt-6.1-sol",
+      "reasoning": "high",
+      "automatic": true
+    },
+    "existing_agent": {
+      "agent_id": "/root/event_clock_audit",
+      "status": "completed",
+      "saved": true,
+      "context_fit": true,
+      "requested_configuration": {
+        "profile": "TERRA_MEDIUM",
+        "model": "gpt-6.1-terra",
+        "reasoning": "medium"
+      }
+    },
+    "route": {
+      "kind": "validate",
+      "profile": "TERRA_MEDIUM",
+      "requested_model": "gpt-6.1-terra",
+      "requested_reasoning": "medium",
+      "reason": null,
+      "skills": [
+        "rule_audit",
+        "validation",
+        "performance"
+      ],
+      "automatic": true,
+      "work_class": "L2",
+      "eligible_profiles": [
+        "TERRA_MEDIUM"
+      ],
+      "recommended_main_work_class": "L3",
+      "recommended_main_profile": "SOL_HIGH",
+      "recommended_main_model": "gpt-6.1-sol",
+      "recommended_main_effort": "high",
+      "main_recommendation_reason": "The Writer reconciles comparable accounts and owns disposition.",
+      "fix_priority": null,
+      "fix_reason": null,
+      "governance_impact": null,
+      "requires_user_decision": false,
+      "execution_allowed": true,
+      "authorization_changed": false,
+      "task_id": "JOB5-J52-WIN-DRAWDOWN-HANDOFF-20261122",
+      "mapping_digest": "73020ed44cbd8bba73edb72e6633d6407bf209cb77cd2eb4742cdf5004e7ef8d",
+      "runtime_plan_digest": "feb3cb6a856a0caef0081671b0ea9f0c5ee49c8b897a818bf56f6cac9ff6613c",
+      "configuration_source": "current_mapping",
+      "resolution_reused": false,
+      "native_work_started": false,
+      "observed_runtime": null,
+      "jev": {
+        "status": "not_requested"
+      },
+      "jev_triggers": [],
+      "note": "Runtime request only; task scope and actual host admission remain separate."
+    },
+    "dispatch_required": true,
+    "ready_to_dispatch": true,
+    "schedule": "parallel",
+    "reuse_decision": "reuse_requested_configuration",
+    "runtime_configuration_certification": "UNKNOWN",
+    "delegation_triggers": {
+      "parallel_independent": true,
+      "different_requested_configuration": true
+    },
+    "native_work_started": false,
+    "observed_model": "UNKNOWN",
+    "observed_effort": "UNKNOWN",
+    "native_agent_id": null,
+    "host_scope_enforcement": "read/write contract; host sandbox not certified",
+    "packet_sha256": "71782ea192d3aa881cb95a39b6af881c1fd53ee89518a810362410c4dabff134"
+  },
+  "call": {
+    "task_id": "JOB5-J52-WIN-DRAWDOWN-HANDOFF-20261122",
+    "subtask_id": "handoff-witness",
+    "packet_sha256": "71782ea192d3aa881cb95a39b6af881c1fd53ee89518a810362410c4dabff134",
+    "native_tool": "collaboration.followup_task",
+    "arguments": {
+      "target": "/root/event_clock_audit",
+      "message": "Execute only this existing TASK subtask contract. Do not expand scope. Return findings and native runtime evidence separately; UNKNOWN stays UNKNOWN.\n{\"completion_criteria\": [\"Reconcile 2019 V5 bridge and name what cannot be inferred\", \"Verify prior Jev status and live SPEC gates\"], \"current_main_configuration\": {\"automatic\": true, \"model\": \"gpt-6.1-sol\", \"profile\": \"SOL_HIGH\", \"reasoning\": \"high\"}, \"decomposition_reason\": \"Independent check of saved handoff sources\", \"delegation_triggers\": {\"different_requested_configuration\": true, \"parallel_independent\": true}, \"deliverable\": \"Independent numerical and authority witness\", \"dependencies\": [], \"dispatch_required\": true, \"existing_agent\": {\"agent_id\": \"/root/event_clock_audit\", \"context_fit\": true, \"requested_configuration\": {\"model\": \"gpt-6.1-terra\", \"profile\": \"TERRA_MEDIUM\", \"reasoning\": \"medium\"}, \"saved\": true, \"status\": \"completed\"}, \"expected_tokens\": \"UNKNOWN\", \"expected_wall_seconds\": \"UNKNOWN\", \"host_scope_enforcement\": \"read/write contract; host sandbox not certified\", \"native_agent_id\": null, \"native_work_started\": false, \"objective\": \"In 002 at C:/Users/User/Desktop/OPEN_AI/TW_Stock, check the exact V5 2019 bridge, Jev receipt and current SPEC thresholds. Read-only listed files. No external service or new backtest.\", \"observed_effort\": \"UNKNOWN\", \"observed_model\": \"UNKNOWN\", \"packet_sha256\": \"71782ea192d3aa881cb95a39b6af881c1fd53ee89518a810362410c4dabff134\", \"parallel_independent\": true, \"read_scopes\": [\"RESULTS/JOB5-V5-BENCHMARK-GAP-ATTRIBUTION-20261120/REPORT.md\", \"RESULTS/JOB5-V5-BENCHMARK-GAP-ATTRIBUTION-20261120/EVIDENCE/annual-bridge.json\", \"RESULTS/JOB5-J52-ARCHITECTURE-JEV-COMPLETION-REVIEW-20261109/EVIDENCE/jev-review-receipt.json\", \"CENTRAL/SPEC.md\"], \"ready_to_dispatch\": true, \"reuse\": \"Idle prior 002 research auditor with matching requested configuration\", \"reuse_decision\": \"reuse_requested_configuration\", \"role\": \"read_only_reviewer\", \"route\": {\"authorization_changed\": false, \"automatic\": true, \"configuration_source\": \"current_mapping\", \"eligible_profiles\": [\"TERRA_MEDIUM\"], \"execution_allowed\": true, \"fix_priority\": null, \"fix_reason\": null, \"governance_impact\": null, \"jev\": {\"status\": \"not_requested\"}, \"jev_triggers\": [], \"kind\": \"validate\", \"main_recommendation_reason\": \"The Writer reconciles comparable accounts and owns disposition.\", \"mapping_digest\": \"73020ed44cbd8bba73edb72e6633d6407bf209cb77cd2eb4742cdf5004e7ef8d\", \"native_work_started\": false, \"note\": \"Runtime request only; task scope and actual host admission remain separate.\", \"observed_runtime\": null, \"profile\": \"TERRA_MEDIUM\", \"reason\": null, \"recommended_main_effort\": \"high\", \"recommended_main_model\": \"gpt-6.1-sol\", \"recommended_main_profile\": \"SOL_HIGH\", \"recommended_main_work_class\": \"L3\", \"requested_model\": \"gpt-6.1-terra\", \"requested_reasoning\": \"medium\", \"requires_user_decision\": false, \"resolution_reused\": false, \"runtime_plan_digest\": \"feb3cb6a856a0caef0081671b0ea9f0c5ee49c8b897a818bf56f6cac9ff6613c\", \"skills\": [\"rule_audit\", \"validation\", \"performance\"], \"task_id\": \"JOB5-J52-WIN-DRAWDOWN-HANDOFF-20261122\", \"work_class\": \"L2\"}, \"runtime_configuration_certification\": \"UNKNOWN\", \"schedule\": \"parallel\", \"subtask_id\": \"handoff-witness\", \"task_id\": \"JOB5-J52-WIN-DRAWDOWN-HANDOFF-20261122\", \"write_scopes\": []}"
+    },
+    "requested_configuration": {
+      "profile": "TERRA_MEDIUM",
+      "model": "gpt-6.1-terra",
+      "reasoning": "medium"
+    },
+    "host_schema_digest": "4ae6a85d61a032f1b6d163356ecc01507f42e8fb7dc0ef6fcd7f6706a750889b",
+    "host_schema_evidence_ref": "this-turn/collaboration.followup_task schema",
+    "native_work_started": false,
+    "observed_model": "UNKNOWN",
+    "observed_effort": "UNKNOWN",
+    "native_call_sha256": "00cfdcb460bb8dad5a639ac7c1ce86690d9ca58be003d1eb5f4f7dc2a9ae9d26"
+  },
+  "receipt": {
+    "task_id": "JOB5-J52-WIN-DRAWDOWN-HANDOFF-20261122",
+    "subtask_id": "handoff-witness",
+    "packet_sha256": "71782ea192d3aa881cb95a39b6af881c1fd53ee89518a810362410c4dabff134",
+    "native_call_sha256": "00cfdcb460bb8dad5a639ac7c1ce86690d9ca58be003d1eb5f4f7dc2a9ae9d26",
+    "native_tool": "collaboration.followup_task",
+    "agent_id": "/root/event_clock_audit",
+    "native_response": null,
+    "response_evidence_ref": "native-writer-turn/01a203f7-c83a-7091-9ff4-642b9e62e3e2/handoff-witness/followup-result",
+    "status": "completed",
+    "report": "已將 2019 V5 歸因、Jev 未執行狀態及現行 SPEC 驗收門檻回報主代理。未做新回測；執行模型與 effort 認證維持 **UNKNOWN**。",
+    "completion_evidence_ref": "native-writer-turn/01a203f7-c83a-7091-9ff4-642b9e62e3e2/handoff-witness/final-answer",
+    "completion_event": {
+      "type": "FINAL_ANSWER",
+      "sender": "/root/event_clock_audit",
+      "payload": "已將 2019 V5 歸因、Jev 未執行狀態及現行 SPEC 驗收門檻回報主代理。未做新回測；執行模型與 effort 認證維持 **UNKNOWN**。"
+    }
+  },
+  "integrated": {
+    "task_id": "JOB5-J52-WIN-DRAWDOWN-HANDOFF-20261122",
+    "subtask_id": "handoff-witness",
+    "native_admitted": true,
+    "agent_id": "/root/event_clock_audit",
+    "native_tool": "collaboration.followup_task",
+    "native_work_started": true,
+    "completed": true,
+    "completion_verified": true,
+    "completion_event_sha256": "1225598c5b923461ff73ab0a3a5baa8b349473049d837203d2846d0677524c06",
+    "evidence_mode": "CALL_BOUND",
+    "observed_model": "UNKNOWN",
+    "observed_effort": "UNKNOWN",
+    "report": "已將 2019 V5 歸因、Jev 未執行狀態及現行 SPEC 驗收門檻回報主代理。未做新回測；執行模型與 effort 認證維持 **UNKNOWN**。",
+    "integration_decision": "PENDING_PARENT_REVIEW",
+    "note": "Caller-supplied native receipt is correlated, not host authentication or task authorization"
+  },
+  "independent_findings": {
+    "type": "MESSAGE",
+    "sender": "/root/event_clock_audit",
+    "evidence_ref": "native-writer-turn/01a203f7-c83a-7091-9ff4-642b9e62e3e2/handoff-witness/findings",
+    "payload": "handoff-witness 唯讀核對完成。2019 V5 annual-bridge 精確值：策略 17.200654%、原 0050 含息基準 33.515660%、差 −16.315005 pp。Carino 未投入 −9.136769、同曝險持股 +14.753666、費用 −20.292242、權益 +1.604157、無法拆價 −0.137681 pp；成交時點五項 −5.578304 +0.787273 −0.160403 −1.578915 +3.424213 = −3.106136 pp。未投入算術拆分 G 上限 −8.446808、上限內與時鐘 −0.689961 pp，不是放寬 G 的因果反事實。T+2 裁剪 197 票、名目 NT$9,663,320.46；可報價當日紙面差 +35,194.08 未扣額外費，不能加至實現歸因或推導後續持倉/收益；9 個無可拆收盤股日、3 個未明權益，完整被拒母體及其可執行交易、實盤及 PIT UNKNOWN。來源 REPORT.md 與 EVIDENCE/annual-bridge.json，既存連續帳，不是新回測。\nJev receipt 先前 state=SKIPPED、jev_invoked=false、service_requests=0、outbound_data_sent=false、transport NOT_ATTEMPTED，無外部回答、無 Job 級 Jev 審查；僅 DETERMINISTIC_FALLBACK / RETAIN_AND_WAIT_FOR_COMMON_EXECUTION_EVIDENCE，原因外部收件者及分享範圍授權未核。不可說 Jev 通過。\n現行 SPEC：2017–25 單一 NT$100萬連續費後帳，CAGR 嚴格 >50%，完整持倉費後勝率下限 >=60%，九年各年嚴格勝匹配 0050 TR，總 CAGR 及終值亦須勝、加上 G/PIT/穩健性門檻；歷史接受、Job 完成、Final/Freeze、Job9 OOS 分離。若合法修復耗盡仍有年度缺口才 USER_DECISION_REQUIRED。原 report V5 44.34%/41.53%，合併 46.25%/41.92%，均未達兩主門檻。2026 原封存規則及使用者特定授權需由 Writer 分辨；本次未運用 2026。\nRuntime 證據：既有 agent 本次實際執行了唯讀；requested gpt-6.1-terra/medium 與 observed model/effort 的認證 UNKNOWN；不構成原 Writer native admission。未寫入、無外部呼叫、新回測。"
+  },
+  "adoption": "Checked against archived annual bridge, current SPEC and Jev receipt; adopted their numerical and authority conclusions."
+}

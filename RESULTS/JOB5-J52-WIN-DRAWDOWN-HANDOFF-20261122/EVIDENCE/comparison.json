@@ -1,0 +1,3602 @@
+{
+  "accounts": {
+    "conditional": {
+      "annual": {
+        "2017": {
+          "benchmark_fraction": 0.17969462381478274,
+          "gap_pp": 24.335435844713004,
+          "last": "2017-12-29",
+          "return_fraction": 0.4230489822619128,
+          "strict_win": true
+        },
+        "2018": {
+          "benchmark_fraction": -0.049510615455337414,
+          "gap_pp": 19.761302572555227,
+          "last": "2018-12-28",
+          "return_fraction": 0.14810241027021487,
+          "strict_win": true
+        },
+        "2019": {
+          "benchmark_fraction": 0.3351565969823449,
+          "gap_pp": -18.378368033712555,
+          "last": "2019-12-31",
+          "return_fraction": 0.15137291664521935,
+          "strict_win": false
+        },
+        "2020": {
+          "benchmark_fraction": 0.3108440481411119,
+          "gap_pp": 191.76601354816006,
+          "last": "2020-12-31",
+          "return_fraction": 2.2285041836227126,
+          "strict_win": true
+        },
+        "2021": {
+          "benchmark_fraction": 0.21970900699444207,
+          "gap_pp": 79.19254224787939,
+          "last": "2021-12-30",
+          "return_fraction": 1.011634429473236,
+          "strict_win": true
+        },
+        "2022": {
+          "benchmark_fraction": -0.21341593507213996,
+          "gap_pp": 5.466318564305517,
+          "last": "2022-12-30",
+          "return_fraction": -0.1587527494290848,
+          "strict_win": true
+        },
+        "2023": {
+          "benchmark_fraction": 0.27397789124914973,
+          "gap_pp": 17.809450919675296,
+          "last": "2023-12-29",
+          "return_fraction": 0.4520724004459027,
+          "strict_win": true
+        },
+        "2024": {
+          "benchmark_fraction": 0.4867147167748114,
+          "gap_pp": -5.630577451946017,
+          "last": "2024-12-31",
+          "return_fraction": 0.4304089422553512,
+          "strict_win": false
+        },
+        "2025": {
+          "benchmark_fraction": 0.3685342040622257,
+          "gap_pp": 8.769032114310127,
+          "last": "2025-12-31",
+          "return_fraction": 0.45622452520532697,
+          "strict_win": true
+        }
+      },
+      "annual_years_not_won": [
+        "2019",
+        "2024"
+      ],
+      "comparator": "fixed_on_check",
+      "cross_boundary": {
+        "completed": 15,
+        "losses": 5,
+        "lower": 0.6,
+        "ties": 0,
+        "unknown": 1,
+        "upper": 0.6666666666666666,
+        "wins": 9
+      },
+      "family": "native_g_early_exit",
+      "full": {
+        "annual_wins": 7,
+        "annual_years": 9,
+        "cagr": 0.46501078133474394,
+        "closed": {
+          "completed": 2235,
+          "losses": 1259,
+          "lower": 0.4286353467561521,
+          "ties": 0,
+          "unknown": 18,
+          "upper": 0.4366890380313199,
+          "wins": 958
+        },
+        "execution": {
+          "execution_session_fraction": 0.9083865086599817,
+          "execution_sessions": 1993,
+          "fees_ntd": 12985303.208265234,
+          "formal_all_submitted_tickets": "UNKNOWN",
+          "gross_filled_ntd": 3710086630.9329243,
+          "gross_filled_to_mean_nav": 411.801709846781,
+          "max_combined_fill_records_per_session": 26,
+          "mean_confirmed_preopen_power_fraction": 0.3059670790678708,
+          "mean_stock_and_claim_fraction": 0.6923463713371291,
+          "modeled_buy_fill_records": 8115,
+          "modeled_legacy_exit_lot_records": 126,
+          "modeled_sell_code_days": 9783,
+          "modeled_sell_fill_records": 9890,
+          "recorded_buy_decisions": 9315,
+          "recorded_buy_status": {
+            "CAPPED": 491,
+            "FILLED": 7624,
+            "SKIPPED": 1200
+          },
+          "sell_submitted_without_fill": "UNKNOWN"
+        },
+        "mdd": -0.36251976346092485,
+        "peak": "2024-11-07",
+        "recovery": "2025-11-12",
+        "recovery_status": "RECOVERED",
+        "sessions_from_peak_to_trough": 98,
+        "sessions_from_trough_to_recovery_or_archive_end": 149,
+        "terminal_multiple": 31.086182113904737,
+        "terminal_nav": 31086182.113904737,
+        "trough": "2025-04-09"
+      },
+      "ledger": "RESULTS/JOB5-HIGH-WIN-EXIT-GATE-20261120/EVIDENCE/conditional-ledger.json.gz",
+      "ledger_sha256": "d2ffa812fad61176cd55c0a1731cfa2fad3219d7e3a9b3b32c88b5473d5381ad",
+      "modeled_spec": {
+        "beats_aligned_index_cagr_and_terminal": true,
+        "cagr_gt_50": false,
+        "closed_win_lower_ge_60": false,
+        "execution_matched_0050_account": "UNKNOWN",
+        "strict_annual_wins_9_of_9": false
+      },
+      "terminal_open": 1,
+      "verification": {
+        "annual_wins": 3,
+        "annual_years": 4,
+        "cagr": 0.2629906095380752,
+        "closed": {
+          "completed": 1008,
+          "losses": 570,
+          "lower": 0.4255952380952381,
+          "ties": 0,
+          "unknown": 9,
+          "upper": 0.43452380952380953,
+          "wins": 429
+        },
+        "execution": {
+          "execution_session_fraction": 0.8824742268041237,
+          "execution_sessions": 856,
+          "fees_ntd": 10324201.862683877,
+          "formal_all_submitted_tickets": "UNKNOWN",
+          "gross_filled_ntd": 2949771960.7668223,
+          "gross_filled_to_mean_nav": 183.09935110656446,
+          "max_combined_fill_records_per_session": 26,
+          "mean_confirmed_preopen_power_fraction": 0.34624959799320415,
+          "mean_stock_and_claim_fraction": 0.6519916674665139,
+          "modeled_buy_fill_records": 3610,
+          "modeled_legacy_exit_lot_records": 47,
+          "modeled_sell_code_days": 4523,
+          "modeled_sell_fill_records": 4561,
+          "recorded_buy_decisions": 3978,
+          "recorded_buy_status": {
+            "CAPPED": 143,
+            "FILLED": 3467,
+            "SKIPPED": 368
+          },
+          "sell_submitted_without_fill": "UNKNOWN"
+        },
+        "mdd": -0.36251976346092485,
+        "peak": "2024-11-07",
+        "recovery": "2025-11-12",
+        "recovery_status": "RECOVERED",
+        "sessions_from_peak_to_trough": 98,
+        "sessions_from_trough_to_recovery_or_archive_end": 149,
+        "terminal_multiple": 2.5444884636087495,
+        "terminal_nav": 31086182.113904737,
+        "trough": "2025-04-09"
+      }
+    },
+    "entry_only": {
+      "annual": {
+        "2017": {
+          "benchmark_fraction": 0.17969462381478274,
+          "gap_pp": 15.962786096430648,
+          "last": "2017-12-29",
+          "return_fraction": 0.3393224847790892,
+          "strict_win": true
+        },
+        "2018": {
+          "benchmark_fraction": -0.049510615455337414,
+          "gap_pp": 1.31216358446683,
+          "last": "2018-12-28",
+          "return_fraction": -0.036388979610669114,
+          "strict_win": true
+        },
+        "2019": {
+          "benchmark_fraction": 0.3351565969823449,
+          "gap_pp": -21.782714518913803,
+          "last": "2019-12-31",
+          "return_fraction": 0.11732945179320686,
+          "strict_win": false
+        },
+        "2020": {
+          "benchmark_fraction": 0.3108440481411119,
+          "gap_pp": 188.94282625754138,
+          "last": "2020-12-31",
+          "return_fraction": 2.200272310716526,
+          "strict_win": true
+        },
+        "2021": {
+          "benchmark_fraction": 0.21970900699444207,
+          "gap_pp": 100.95861957079875,
+          "last": "2021-12-30",
+          "return_fraction": 1.2292952027024295,
+          "strict_win": true
+        },
+        "2022": {
+          "benchmark_fraction": -0.21341593507213996,
+          "gap_pp": 2.3347190851487842,
+          "last": "2022-12-30",
+          "return_fraction": -0.19006874422065212,
+          "strict_win": true
+        },
+        "2023": {
+          "benchmark_fraction": 0.27397789124914973,
+          "gap_pp": -1.1307384688036937,
+          "last": "2023-12-29",
+          "return_fraction": 0.2626705065611128,
+          "strict_win": false
+        },
+        "2024": {
+          "benchmark_fraction": 0.4867147167748114,
+          "gap_pp": -0.048628597005428986,
+          "last": "2024-12-31",
+          "return_fraction": 0.4862284308047571,
+          "strict_win": false
+        },
+        "2025": {
+          "benchmark_fraction": 0.3685342040622257,
+          "gap_pp": 2.37016976542328,
+          "last": "2025-12-31",
+          "return_fraction": 0.3922359017164585,
+          "strict_win": true
+        }
+      },
+      "annual_years_not_won": [
+        "2019",
+        "2023",
+        "2024"
+      ],
+      "comparator": "fixed_on_check",
+      "cross_boundary": {
+        "completed": 14,
+        "losses": 6,
+        "lower": 0.5714285714285714,
+        "ties": 0,
+        "unknown": 0,
+        "upper": 0.5714285714285714,
+        "wins": 8
+      },
+      "family": "native_g_early_exit",
+      "full": {
+        "annual_wins": 6,
+        "annual_years": 9,
+        "cagr": 0.4081568426825093,
+        "closed": {
+          "completed": 2730,
+          "losses": 1368,
+          "lower": 0.49157509157509155,
+          "ties": 0,
+          "unknown": 20,
+          "upper": 0.4989010989010989,
+          "wins": 1342
+        },
+        "execution": {
+          "execution_session_fraction": 0.9092980856882407,
+          "execution_sessions": 1995,
+          "fees_ntd": 10878177.89499237,
+          "formal_all_submitted_tickets": "UNKNOWN",
+          "gross_filled_ntd": 3108050827.140677,
+          "gross_filled_to_mean_nav": 460.69388908538923,
+          "max_combined_fill_records_per_session": 26,
+          "mean_confirmed_preopen_power_fraction": 0.3194720293136649,
+          "mean_stock_and_claim_fraction": 0.6770486775242814,
+          "modeled_buy_fill_records": 8802,
+          "modeled_legacy_exit_lot_records": 95,
+          "modeled_sell_code_days": 9745,
+          "modeled_sell_fill_records": 9827,
+          "recorded_buy_decisions": 9872,
+          "recorded_buy_status": {
+            "CAPPED": 448,
+            "FILLED": 8354,
+            "SKIPPED": 1070
+          },
+          "sell_submitted_without_fill": "UNKNOWN"
+        },
+        "mdd": -0.39573448949016055,
+        "peak": "2018-06-12",
+        "recovery": "2020-07-09",
+        "recovery_status": "RECOVERED",
+        "sessions_from_peak_to_trough": 427,
+        "sessions_from_trough_to_recovery_or_archive_end": 79,
+        "terminal_multiple": 21.770042105341208,
+        "terminal_nav": 21770042.105341207,
+        "trough": "2020-03-13"
+      },
+      "ledger": "RESULTS/JOB5-WIN-DRAWDOWN-ENTRY-EXPOSURE-20261121/EVIDENCE/entry_only-ledger.json.gz",
+      "ledger_sha256": "39562946c115277579c2253edf9708029be697efd0a94b73148f108919385fa6",
+      "modeled_spec": {
+        "beats_aligned_index_cagr_and_terminal": true,
+        "cagr_gt_50": false,
+        "closed_win_lower_ge_60": false,
+        "execution_matched_0050_account": "UNKNOWN",
+        "strict_annual_wins_9_of_9": false
+      },
+      "terminal_open": 1,
+      "verification": {
+        "annual_wins": 2,
+        "annual_years": 4,
+        "cagr": 0.20610230443628685,
+        "closed": {
+          "completed": 1250,
+          "losses": 644,
+          "lower": 0.4768,
+          "ties": 0,
+          "unknown": 10,
+          "upper": 0.4848,
+          "wins": 596
+        },
+        "execution": {
+          "execution_session_fraction": 0.8886597938144329,
+          "execution_sessions": 862,
+          "fees_ntd": 8471403.225189986,
+          "formal_all_submitted_tickets": "UNKNOWN",
+          "gross_filled_ntd": 2420400921.482853,
+          "gross_filled_to_mean_nav": 204.7828220293433,
+          "max_combined_fill_records_per_session": 25,
+          "mean_confirmed_preopen_power_fraction": 0.35888315279871036,
+          "mean_stock_and_claim_fraction": 0.6383849207852671,
+          "modeled_buy_fill_records": 3920,
+          "modeled_legacy_exit_lot_records": 27,
+          "modeled_sell_code_days": 4526,
+          "modeled_sell_fill_records": 4548,
+          "recorded_buy_decisions": 4242,
+          "recorded_buy_status": {
+            "CAPPED": 116,
+            "FILLED": 3804,
+            "SKIPPED": 322
+          },
+          "sell_submitted_without_fill": "UNKNOWN"
+        },
+        "mdd": -0.3414953771880389,
+        "peak": "2024-11-27",
+        "recovery": "2025-11-12",
+        "recovery_status": "RECOVERED",
+        "sessions_from_peak_to_trough": 84,
+        "sessions_from_trough_to_recovery_or_archive_end": 149,
+        "terminal_multiple": 2.1161019577462334,
+        "terminal_nav": 21770042.105341207,
+        "trough": "2025-04-09"
+      }
+    },
+    "fixed_off": {
+      "annual": {
+        "2017": {
+          "benchmark_fraction": 0.17969462381478274,
+          "gap_pp": 27.85635803468278,
+          "last": "2017-12-29",
+          "return_fraction": 0.45825820416161056,
+          "strict_win": true
+        },
+        "2018": {
+          "benchmark_fraction": -0.049510615455337414,
+          "gap_pp": 13.070813014345129,
+          "last": "2018-12-28",
+          "return_fraction": 0.08119751468811387,
+          "strict_win": true
+        },
+        "2019": {
+          "benchmark_fraction": 0.3351565969823449,
+          "gap_pp": -15.84965225588595,
+          "last": "2019-12-31",
+          "return_fraction": 0.1766600744234854,
+          "strict_win": false
+        },
+        "2020": {
+          "benchmark_fraction": 0.3108440481411119,
+          "gap_pp": 186.60558116303062,
+          "last": "2020-12-31",
+          "return_fraction": 2.176899859771418,
+          "strict_win": true
+        },
+        "2021": {
+          "benchmark_fraction": 0.21970900699444207,
+          "gap_pp": 77.14773996528754,
+          "last": "2021-12-30",
+          "return_fraction": 0.9911864066473175,
+          "strict_win": true
+        },
+        "2022": {
+          "benchmark_fraction": -0.21341593507213996,
+          "gap_pp": 7.064932314172589,
+          "last": "2022-12-30",
+          "return_fraction": -0.14276661193041407,
+          "strict_win": true
+        },
+        "2023": {
+          "benchmark_fraction": 0.27397789124914973,
+          "gap_pp": 18.708918588008807,
+          "last": "2023-12-29",
+          "return_fraction": 0.4610670771292378,
+          "strict_win": true
+        },
+        "2024": {
+          "benchmark_fraction": 0.4867147167748114,
+          "gap_pp": -6.234649492049749,
+          "last": "2024-12-31",
+          "return_fraction": 0.4243682218543139,
+          "strict_win": false
+        },
+        "2025": {
+          "benchmark_fraction": 0.3685342040622257,
+          "gap_pp": 9.316135154722293,
+          "last": "2025-12-31",
+          "return_fraction": 0.46169555560944864,
+          "strict_win": true
+        }
+      },
+      "annual_years_not_won": [
+        "2019",
+        "2024"
+      ],
+      "comparator": "fixed_on_check",
+      "cross_boundary": {
+        "completed": 15,
+        "losses": 4,
+        "lower": 0.7333333333333333,
+        "ties": 0,
+        "unknown": 0,
+        "upper": 0.7333333333333333,
+        "wins": 11
+      },
+      "family": "native_g",
+      "full": {
+        "annual_wins": 7,
+        "annual_years": 9,
+        "cagr": 0.4624593997822417,
+        "closed": {
+          "completed": 2173,
+          "losses": 1245,
+          "lower": 0.41923607915324435,
+          "ties": 0,
+          "unknown": 17,
+          "upper": 0.42705936493327196,
+          "wins": 911
+        },
+        "execution": {
+          "execution_session_fraction": 0.9056517775752051,
+          "execution_sessions": 1987,
+          "fees_ntd": 12667707.689847488,
+          "formal_all_submitted_tickets": "UNKNOWN",
+          "gross_filled_ntd": 3619345054.2421393,
+          "gross_filled_to_mean_nav": 406.7157172332484,
+          "max_combined_fill_records_per_session": 26,
+          "mean_confirmed_preopen_power_fraction": 0.30419741245743787,
+          "mean_stock_and_claim_fraction": 0.6941114578152793,
+          "modeled_buy_fill_records": 8061,
+          "modeled_legacy_exit_lot_records": 130,
+          "modeled_sell_code_days": 9751,
+          "modeled_sell_fill_records": 9861,
+          "recorded_buy_decisions": 9267,
+          "recorded_buy_status": {
+            "CAPPED": 474,
+            "FILLED": 7587,
+            "SKIPPED": 1206
+          },
+          "sell_submitted_without_fill": "UNKNOWN"
+        },
+        "mdd": -0.3581603197317105,
+        "peak": "2024-11-07",
+        "recovery": "2025-11-10",
+        "recovery_status": "RECOVERED",
+        "sessions_from_peak_to_trough": 98,
+        "sessions_from_trough_to_recovery_or_archive_end": 147,
+        "terminal_multiple": 30.602320828560455,
+        "terminal_nav": 30602320.828560453,
+        "trough": "2025-04-09"
+      },
+      "ledger": "RESULTS/JOB5-BALANCED-CAGR50-WIN60-20261119/EVIDENCE/entry_and_winner_add-ledger.json.gz",
+      "ledger_sha256": "e1a927d56b297629c94307391b1dc0e635fa603d203f68880e496a5e0bc2e08c",
+      "modeled_spec": {
+        "beats_aligned_index_cagr_and_terminal": true,
+        "cagr_gt_50": false,
+        "closed_win_lower_ge_60": false,
+        "execution_matched_0050_account": "UNKNOWN",
+        "strict_annual_wins_9_of_9": false
+      },
+      "terminal_open": 1,
+      "verification": {
+        "annual_wins": 3,
+        "annual_years": 4,
+        "cagr": 0.270755823800068,
+        "closed": {
+          "completed": 983,
+          "losses": 561,
+          "lower": 0.4201424211597152,
+          "ties": 0,
+          "unknown": 9,
+          "upper": 0.42929806714140384,
+          "wins": 413
+        },
+        "execution": {
+          "execution_session_fraction": 0.8814432989690721,
+          "execution_sessions": 855,
+          "fees_ntd": 10110157.740756156,
+          "formal_all_submitted_tickets": "UNKNOWN",
+          "gross_filled_ntd": 2888616497.3589015,
+          "gross_filled_to_mean_nav": 180.9848527181244,
+          "max_combined_fill_records_per_session": 26,
+          "mean_confirmed_preopen_power_fraction": 0.34450101830222923,
+          "mean_stock_and_claim_fraction": 0.6537234148378488,
+          "modeled_buy_fill_records": 3582,
+          "modeled_legacy_exit_lot_records": 48,
+          "modeled_sell_code_days": 4509,
+          "modeled_sell_fill_records": 4548,
+          "recorded_buy_decisions": 3961,
+          "recorded_buy_status": {
+            "CAPPED": 135,
+            "FILLED": 3447,
+            "SKIPPED": 379
+          },
+          "sell_submitted_without_fill": "UNKNOWN"
+        },
+        "mdd": -0.3581603197317105,
+        "peak": "2024-11-07",
+        "recovery": "2025-11-10",
+        "recovery_status": "RECOVERED",
+        "sessions_from_peak_to_trough": 98,
+        "sessions_from_trough_to_recovery_or_archive_end": 147,
+        "terminal_multiple": 2.607644807090573,
+        "terminal_nav": 30602320.828560453,
+        "trough": "2025-04-09"
+      }
+    },
+    "fixed_on_check": {
+      "annual": {
+        "2017": {
+          "benchmark_fraction": 0.17969462381478274,
+          "gap_pp": 7.020822691188133,
+          "last": "2017-12-29",
+          "return_fraction": 0.24990285072666407,
+          "strict_win": true
+        },
+        "2018": {
+          "benchmark_fraction": -0.049510615455337414,
+          "gap_pp": -0.5258009797827423,
+          "last": "2018-12-28",
+          "return_fraction": -0.05476862525316484,
+          "strict_win": false
+        },
+        "2019": {
+          "benchmark_fraction": 0.3351565969823449,
+          "gap_pp": -24.287317163591005,
+          "last": "2019-12-31",
+          "return_fraction": 0.09228342534643486,
+          "strict_win": false
+        },
+        "2020": {
+          "benchmark_fraction": 0.3108440481411119,
+          "gap_pp": 186.24987591642315,
+          "last": "2020-12-31",
+          "return_fraction": 2.1733428073053433,
+          "strict_win": true
+        },
+        "2021": {
+          "benchmark_fraction": 0.21970900699444207,
+          "gap_pp": 105.9605925639876,
+          "last": "2021-12-30",
+          "return_fraction": 1.279314932634318,
+          "strict_win": true
+        },
+        "2022": {
+          "benchmark_fraction": -0.21341593507213996,
+          "gap_pp": 3.1121073791491316,
+          "last": "2022-12-30",
+          "return_fraction": -0.18229486128064865,
+          "strict_win": true
+        },
+        "2023": {
+          "benchmark_fraction": 0.27397789124914973,
+          "gap_pp": 1.1852820850803303,
+          "last": "2023-12-29",
+          "return_fraction": 0.28583071209995303,
+          "strict_win": true
+        },
+        "2024": {
+          "benchmark_fraction": 0.4867147167748114,
+          "gap_pp": 8.785507456457054,
+          "last": "2024-12-31",
+          "return_fraction": 0.5745697913393819,
+          "strict_win": true
+        },
+        "2025": {
+          "benchmark_fraction": 0.3685342040622257,
+          "gap_pp": 2.0373677899589104,
+          "last": "2025-12-31",
+          "return_fraction": 0.3889078819618148,
+          "strict_win": true
+        }
+      },
+      "annual_years_not_won": [
+        "2018",
+        "2019"
+      ],
+      "comparator": null,
+      "cross_boundary": {
+        "completed": 14,
+        "losses": 5,
+        "lower": 0.5714285714285714,
+        "ties": 0,
+        "unknown": 1,
+        "upper": 0.6428571428571429,
+        "wins": 8
+      },
+      "family": "native_g_early_exit",
+      "full": {
+        "annual_wins": 7,
+        "annual_years": 9,
+        "cagr": 0.4059349110415946,
+        "closed": {
+          "completed": 2690,
+          "losses": 1359,
+          "lower": 0.4877323420074349,
+          "ties": 0,
+          "unknown": 19,
+          "upper": 0.49479553903345724,
+          "wins": 1312
+        },
+        "execution": {
+          "execution_session_fraction": 0.9092980856882407,
+          "execution_sessions": 1995,
+          "fees_ntd": 10146812.038124023,
+          "formal_all_submitted_tickets": "UNKNOWN",
+          "gross_filled_ntd": 2899089153.7497206,
+          "gross_filled_to_mean_nav": 458.37843472393763,
+          "max_combined_fill_records_per_session": 26,
+          "mean_confirmed_preopen_power_fraction": 0.3192492021687008,
+          "mean_stock_and_claim_fraction": 0.679035142271937,
+          "modeled_buy_fill_records": 8781,
+          "modeled_legacy_exit_lot_records": 95,
+          "modeled_sell_code_days": 9757,
+          "modeled_sell_fill_records": 9839,
+          "recorded_buy_decisions": 9879,
+          "recorded_buy_status": {
+            "CAPPED": 443,
+            "FILLED": 8338,
+            "SKIPPED": 1098
+          },
+          "sell_submitted_without_fill": "UNKNOWN"
+        },
+        "mdd": -0.42540426735385695,
+        "peak": "2018-06-12",
+        "recovery": "2020-08-25",
+        "recovery_status": "RECOVERED",
+        "sessions_from_peak_to_trough": 427,
+        "sessions_from_trough_to_recovery_or_archive_end": 112,
+        "terminal_multiple": 21.462827546533408,
+        "terminal_nav": 21462827.54653341,
+        "trough": "2020-03-13"
+      },
+      "ledger": "RESULTS/JOB5-WIN-DRAWDOWN-ENTRY-EXPOSURE-20261121/EVIDENCE/fixed_on_check-ledger.json.gz",
+      "ledger_sha256": "6c4835f7ba963e71b2faef1c665ad061bcb773b6cc0eeab3d77c3910b00339c8",
+      "modeled_spec": {
+        "beats_aligned_index_cagr_and_terminal": true,
+        "cagr_gt_50": false,
+        "closed_win_lower_ge_60": false,
+        "execution_matched_0050_account": "UNKNOWN",
+        "strict_annual_wins_9_of_9": false
+      },
+      "terminal_open": 1,
+      "verification": {
+        "annual_wins": 4,
+        "annual_years": 4,
+        "cagr": 0.23141366833309274,
+        "closed": {
+          "completed": 1225,
+          "losses": 624,
+          "lower": 0.48244897959183675,
+          "ties": 0,
+          "unknown": 10,
+          "upper": 0.4906122448979592,
+          "wins": 591
+        },
+        "execution": {
+          "execution_session_fraction": 0.8886597938144329,
+          "execution_sessions": 862,
+          "fees_ntd": 7981767.758314049,
+          "formal_all_submitted_tickets": "UNKNOWN",
+          "gross_filled_ntd": 2280505073.8040137,
+          "gross_filled_to_mean_nav": 203.56609056699858,
+          "max_combined_fill_records_per_session": 25,
+          "mean_confirmed_preopen_power_fraction": 0.3584715888393991,
+          "mean_stock_and_claim_fraction": 0.6393119944771071,
+          "modeled_buy_fill_records": 3916,
+          "modeled_legacy_exit_lot_records": 27,
+          "modeled_sell_code_days": 4531,
+          "modeled_sell_fill_records": 4553,
+          "recorded_buy_decisions": 4236,
+          "recorded_buy_status": {
+            "CAPPED": 116,
+            "FILLED": 3800,
+            "SKIPPED": 320
+          },
+          "sell_submitted_without_fill": "UNKNOWN"
+        },
+        "mdd": -0.31420601981828766,
+        "peak": "2024-11-27",
+        "recovery": "2025-11-11",
+        "recovery_status": "RECOVERED",
+        "sessions_from_peak_to_trough": 84,
+        "sessions_from_trough_to_recovery_or_archive_end": 148,
+        "terminal_multiple": 2.2994071597078203,
+        "terminal_nav": 21462827.54653341,
+        "trough": "2025-04-09"
+      }
+    },
+    "joint": {
+      "annual": {
+        "2017": {
+          "benchmark_fraction": 0.17969462381478274,
+          "gap_pp": 14.478436438175057,
+          "last": "2017-12-29",
+          "return_fraction": 0.3244789881965333,
+          "strict_win": true
+        },
+        "2018": {
+          "benchmark_fraction": -0.049510615455337414,
+          "gap_pp": 5.891997062961096,
+          "last": "2018-12-28",
+          "return_fraction": 0.009409355174273548,
+          "strict_win": true
+        },
+        "2019": {
+          "benchmark_fraction": 0.3351565969823449,
+          "gap_pp": -25.038425162296353,
+          "last": "2019-12-31",
+          "return_fraction": 0.08477234535938138,
+          "strict_win": false
+        },
+        "2020": {
+          "benchmark_fraction": 0.3108440481411119,
+          "gap_pp": 146.91629186171906,
+          "last": "2020-12-31",
+          "return_fraction": 1.7800069667583025,
+          "strict_win": true
+        },
+        "2021": {
+          "benchmark_fraction": 0.21970900699444207,
+          "gap_pp": 81.82163517712932,
+          "last": "2021-12-30",
+          "return_fraction": 1.0379253587657353,
+          "strict_win": true
+        },
+        "2022": {
+          "benchmark_fraction": -0.21341593507213996,
+          "gap_pp": 0.6311120074521503,
+          "last": "2022-12-30",
+          "return_fraction": -0.20710481499761846,
+          "strict_win": true
+        },
+        "2023": {
+          "benchmark_fraction": 0.27397789124914973,
+          "gap_pp": 1.3584035368458647,
+          "last": "2023-12-29",
+          "return_fraction": 0.2875619266176084,
+          "strict_win": true
+        },
+        "2024": {
+          "benchmark_fraction": 0.4867147167748114,
+          "gap_pp": -8.786649928720202,
+          "last": "2024-12-31",
+          "return_fraction": 0.39884821748760935,
+          "strict_win": false
+        },
+        "2025": {
+          "benchmark_fraction": 0.3685342040622257,
+          "gap_pp": -0.3719988537920216,
+          "last": "2025-12-31",
+          "return_fraction": 0.3648142155243055,
+          "strict_win": false
+        }
+      },
+      "annual_years_not_won": [
+        "2019",
+        "2024",
+        "2025"
+      ],
+      "comparator": "fixed_on_check",
+      "cross_boundary": {
+        "completed": 13,
+        "losses": 5,
+        "lower": 0.6153846153846154,
+        "ties": 0,
+        "unknown": 0,
+        "upper": 0.6153846153846154,
+        "wins": 8
+      },
+      "family": "g_reduction_research",
+      "full": {
+        "annual_wins": 6,
+        "annual_years": 9,
+        "cagr": 0.3609269045943735,
+        "closed": {
+          "completed": 2743,
+          "losses": 1372,
+          "lower": 0.4928909952606635,
+          "ties": 0,
+          "unknown": 19,
+          "upper": 0.4998177178271965,
+          "wins": 1352
+        },
+        "execution": {
+          "execution_session_fraction": 0.9061075660893345,
+          "execution_sessions": 1988,
+          "fees_ntd": 9491171.643158289,
+          "formal_all_submitted_tickets": "UNKNOWN",
+          "gross_filled_ntd": 2711763326.616654,
+          "gross_filled_to_mean_nav": 500.5559559451633,
+          "max_combined_fill_records_per_session": 28,
+          "mean_confirmed_preopen_power_fraction": 0.3450649967444095,
+          "mean_stock_and_claim_fraction": 0.6511469499502731,
+          "modeled_buy_fill_records": 9569,
+          "modeled_legacy_exit_lot_records": 123,
+          "modeled_sell_code_days": 9936,
+          "modeled_sell_fill_records": 10044,
+          "recorded_buy_decisions": 10522,
+          "recorded_buy_status": {
+            "CAPPED": 434,
+            "FILLED": 9135,
+            "SKIPPED": 953
+          },
+          "sell_submitted_without_fill": "UNKNOWN"
+        },
+        "mdd": -0.36556228742716357,
+        "peak": "2018-06-12",
+        "recovery": "2020-08-18",
+        "recovery_status": "RECOVERED",
+        "sessions_from_peak_to_trough": 431,
+        "sessions_from_trough_to_recovery_or_archive_end": 103,
+        "terminal_multiple": 16.01449317812947,
+        "terminal_nav": 16014493.17812947,
+        "trough": "2020-03-19"
+      },
+      "ledger": "RESULTS/JOB5-WIN-DRAWDOWN-ENTRY-EXPOSURE-20261121/EVIDENCE/joint-ledger.json.gz",
+      "ledger_sha256": "6fef5ff1deb07da639a447cd55a6992e1373d0fa1668085b4f2f995549fc58d9",
+      "modeled_spec": {
+        "beats_aligned_index_cagr_and_terminal": true,
+        "cagr_gt_50": false,
+        "closed_win_lower_ge_60": false,
+        "execution_matched_0050_account": "UNKNOWN",
+        "strict_annual_wins_9_of_9": false
+      },
+      "terminal_open": 1,
+      "verification": {
+        "annual_wins": 2,
+        "annual_years": 4,
+        "cagr": 0.18156334443907074,
+        "closed": {
+          "completed": 1244,
+          "losses": 629,
+          "lower": 0.48633440514469456,
+          "ties": 0,
+          "unknown": 10,
+          "upper": 0.49437299035369775,
+          "wins": 605
+        },
+        "execution": {
+          "execution_session_fraction": 0.8886597938144329,
+          "execution_sessions": 862,
+          "fees_ntd": 7174946.458549642,
+          "formal_all_submitted_tickets": "UNKNOWN",
+          "gross_filled_ntd": 2049984702.4427547,
+          "gross_filled_to_mean_nav": 222.77024231218206,
+          "max_combined_fill_records_per_session": 28,
+          "mean_confirmed_preopen_power_fraction": 0.389124911608675,
+          "mean_stock_and_claim_fraction": 0.6078234047109169,
+          "modeled_buy_fill_records": 4290,
+          "modeled_legacy_exit_lot_records": 50,
+          "modeled_sell_code_days": 4563,
+          "modeled_sell_fill_records": 4605,
+          "recorded_buy_decisions": 4564,
+          "recorded_buy_status": {
+            "CAPPED": 114,
+            "FILLED": 4176,
+            "SKIPPED": 274
+          },
+          "sell_submitted_without_fill": "UNKNOWN"
+        },
+        "mdd": -0.28708258130759134,
+        "peak": "2024-11-07",
+        "recovery": "2025-11-11",
+        "recovery_status": "RECOVERED",
+        "sessions_from_peak_to_trough": 98,
+        "sessions_from_trough_to_recovery_or_archive_end": 148,
+        "terminal_multiple": 1.9490726963387395,
+        "terminal_nav": 16014493.17812947,
+        "trough": "2025-04-09"
+      }
+    },
+    "matched_fixed_cap": {
+      "annual": {
+        "2017": {
+          "benchmark_fraction": 0.17969462381478274,
+          "gap_pp": 1.501120410400958,
+          "last": "2017-12-29",
+          "return_fraction": 0.19470582791879232,
+          "strict_win": true
+        },
+        "2018": {
+          "benchmark_fraction": -0.049510615455337414,
+          "gap_pp": 0.9626369329920448,
+          "last": "2018-12-28",
+          "return_fraction": -0.03988424612541697,
+          "strict_win": true
+        },
+        "2019": {
+          "benchmark_fraction": 0.3351565969823449,
+          "gap_pp": -26.506443561062063,
+          "last": "2019-12-31",
+          "return_fraction": 0.07009216137172425,
+          "strict_win": false
+        },
+        "2020": {
+          "benchmark_fraction": 0.3108440481411119,
+          "gap_pp": 123.33631868998478,
+          "last": "2020-12-31",
+          "return_fraction": 1.5442072350409597,
+          "strict_win": true
+        },
+        "2021": {
+          "benchmark_fraction": 0.21970900699444207,
+          "gap_pp": 77.92781041827,
+          "last": "2021-12-30",
+          "return_fraction": 0.998987111177142,
+          "strict_win": true
+        },
+        "2022": {
+          "benchmark_fraction": -0.21341593507213996,
+          "gap_pp": 6.420314424682905,
+          "last": "2022-12-30",
+          "return_fraction": -0.14921279082531091,
+          "strict_win": true
+        },
+        "2023": {
+          "benchmark_fraction": 0.27397789124914973,
+          "gap_pp": 2.5481133778923137,
+          "last": "2023-12-29",
+          "return_fraction": 0.29945902502807287,
+          "strict_win": true
+        },
+        "2024": {
+          "benchmark_fraction": 0.4867147167748114,
+          "gap_pp": -7.51645985501781,
+          "last": "2024-12-31",
+          "return_fraction": 0.4115501182246333,
+          "strict_win": false
+        },
+        "2025": {
+          "benchmark_fraction": 0.3685342040622257,
+          "gap_pp": 4.664380894169318,
+          "last": "2025-12-31",
+          "return_fraction": 0.4151780130039189,
+          "strict_win": true
+        }
+      },
+      "annual_years_not_won": [
+        "2019",
+        "2024"
+      ],
+      "comparator": "fixed_on_check",
+      "cross_boundary": {
+        "completed": 14,
+        "losses": 5,
+        "lower": 0.5714285714285714,
+        "ties": 0,
+        "unknown": 1,
+        "upper": 0.6428571428571429,
+        "wins": 8
+      },
+      "family": "g_reduction_research",
+      "full": {
+        "annual_wins": 7,
+        "annual_years": 9,
+        "cagr": 0.33846362433962573,
+        "closed": {
+          "completed": 2727,
+          "losses": 1374,
+          "lower": 0.48954895489548955,
+          "ties": 0,
+          "unknown": 18,
+          "upper": 0.4961496149614962,
+          "wins": 1335
+        },
+        "execution": {
+          "execution_session_fraction": 0.9152233363719234,
+          "execution_sessions": 2008,
+          "fees_ntd": 7163122.887418981,
+          "formal_all_submitted_tickets": "UNKNOWN",
+          "gross_filled_ntd": 2046606539.2625659,
+          "gross_filled_to_mean_nav": 461.6331931629756,
+          "max_combined_fill_records_per_session": 28,
+          "mean_confirmed_preopen_power_fraction": 0.34914696843091,
+          "mean_stock_and_claim_fraction": 0.6489926333615287,
+          "modeled_buy_fill_records": 9661,
+          "modeled_legacy_exit_lot_records": 139,
+          "modeled_sell_code_days": 13268,
+          "modeled_sell_fill_records": 13393,
+          "recorded_buy_decisions": 10266,
+          "recorded_buy_status": {
+            "CAPPED": 260,
+            "FILLED": 9401,
+            "SKIPPED": 605
+          },
+          "sell_submitted_without_fill": "UNKNOWN"
+        },
+        "mdd": -0.4161708628180901,
+        "peak": "2018-06-12",
+        "recovery": "2020-09-04",
+        "recovery_status": "RECOVERED",
+        "sessions_from_peak_to_trough": 427,
+        "sessions_from_trough_to_recovery_or_archive_end": 120,
+        "terminal_multiple": 13.786662848029273,
+        "terminal_nav": 13786662.848029273,
+        "trough": "2020-03-13"
+      },
+      "ledger": "RESULTS/JOB5-WIN-DRAWDOWN-ENTRY-EXPOSURE-20261121/EVIDENCE/matched_fixed_cap-ledger.json.gz",
+      "ledger_sha256": "854a79e43e6d096e53beec7a07473cc7484769ef94e57f9735d1435997200dbb",
+      "modeled_spec": {
+        "beats_aligned_index_cagr_and_terminal": true,
+        "cagr_gt_50": false,
+        "closed_win_lower_ge_60": false,
+        "execution_matched_0050_account": "UNKNOWN",
+        "strict_annual_wins_9_of_9": false
+      },
+      "terminal_open": 1,
+      "verification": {
+        "annual_wins": 3,
+        "annual_years": 4,
+        "cagr": 0.219053397694851,
+        "closed": {
+          "completed": 1233,
+          "losses": 621,
+          "lower": 0.48742903487429035,
+          "ties": 0,
+          "unknown": 11,
+          "upper": 0.49635036496350365,
+          "wins": 601
+        },
+        "execution": {
+          "execution_session_fraction": 0.8958762886597939,
+          "execution_sessions": 869,
+          "fees_ntd": 5373478.221917698,
+          "formal_all_submitted_tickets": "UNKNOWN",
+          "gross_filled_ntd": 1535279491.9764853,
+          "gross_filled_to_mean_nav": 204.0977500656827,
+          "max_combined_fill_records_per_session": 28,
+          "mean_confirmed_preopen_power_fraction": 0.39136739480559046,
+          "mean_stock_and_claim_fraction": 0.6062164538084812,
+          "modeled_buy_fill_records": 4224,
+          "modeled_legacy_exit_lot_records": 54,
+          "modeled_sell_code_days": 6012,
+          "modeled_sell_fill_records": 6060,
+          "recorded_buy_decisions": 4409,
+          "recorded_buy_status": {
+            "CAPPED": 72,
+            "FILLED": 4152,
+            "SKIPPED": 185
+          },
+          "sell_submitted_without_fill": "UNKNOWN"
+        },
+        "mdd": -0.28141306597662885,
+        "peak": "2024-11-07",
+        "recovery": "2025-11-10",
+        "recovery_status": "RECOVERED",
+        "sessions_from_peak_to_trough": 98,
+        "sessions_from_trough_to_recovery_or_archive_end": 147,
+        "terminal_multiple": 2.2084670143889684,
+        "terminal_nav": 13786662.848029273,
+        "trough": "2025-04-09"
+      }
+    },
+    "partial": {
+      "annual": {
+        "2017": {
+          "benchmark_fraction": 0.17969462381478274,
+          "gap_pp": 22.06484286091175,
+          "last": "2017-12-29",
+          "return_fraction": 0.4003430524239002,
+          "strict_win": true
+        },
+        "2018": {
+          "benchmark_fraction": -0.049510615455337414,
+          "gap_pp": 13.905096746108969,
+          "last": "2018-12-28",
+          "return_fraction": 0.08954035200575228,
+          "strict_win": true
+        },
+        "2019": {
+          "benchmark_fraction": 0.3351565969823449,
+          "gap_pp": -22.557713842210305,
+          "last": "2019-12-31",
+          "return_fraction": 0.10957945856024187,
+          "strict_win": false
+        },
+        "2020": {
+          "benchmark_fraction": 0.3108440481411119,
+          "gap_pp": 168.93425344166766,
+          "last": "2020-12-31",
+          "return_fraction": 2.0001865825577885,
+          "strict_win": true
+        },
+        "2021": {
+          "benchmark_fraction": 0.21970900699444207,
+          "gap_pp": 73.51379814786296,
+          "last": "2021-12-30",
+          "return_fraction": 0.9548469884730717,
+          "strict_win": true
+        },
+        "2022": {
+          "benchmark_fraction": -0.21341593507213996,
+          "gap_pp": 5.46864758421064,
+          "last": "2022-12-30",
+          "return_fraction": -0.15872945923003356,
+          "strict_win": true
+        },
+        "2023": {
+          "benchmark_fraction": 0.27397789124914973,
+          "gap_pp": 15.149162472059551,
+          "last": "2023-12-29",
+          "return_fraction": 0.42546951596974525,
+          "strict_win": true
+        },
+        "2024": {
+          "benchmark_fraction": 0.4867147167748114,
+          "gap_pp": -19.597396774827523,
+          "last": "2024-12-31",
+          "return_fraction": 0.2907407490265361,
+          "strict_win": false
+        },
+        "2025": {
+          "benchmark_fraction": 0.3685342040622257,
+          "gap_pp": 6.166662237074139,
+          "last": "2025-12-31",
+          "return_fraction": 0.4302008264329671,
+          "strict_win": true
+        }
+      },
+      "annual_years_not_won": [
+        "2019",
+        "2024"
+      ],
+      "comparator": "fixed_on_check",
+      "cross_boundary": {
+        "completed": 15,
+        "losses": 6,
+        "lower": 0.5333333333333333,
+        "ties": 0,
+        "unknown": 1,
+        "upper": 0.6,
+        "wins": 8
+      },
+      "family": "native_g_early_exit",
+      "full": {
+        "annual_wins": 7,
+        "annual_years": 9,
+        "cagr": 0.4096590893419578,
+        "closed": {
+          "completed": 2272,
+          "losses": 1264,
+          "lower": 0.4357394366197183,
+          "ties": 0,
+          "unknown": 18,
+          "upper": 0.44366197183098594,
+          "wins": 990
+        },
+        "execution": {
+          "execution_session_fraction": 0.9120328167730173,
+          "execution_sessions": 2001,
+          "fees_ntd": 10616974.745180193,
+          "formal_all_submitted_tickets": "UNKNOWN",
+          "gross_filled_ntd": 3033421355.7657695,
+          "gross_filled_to_mean_nav": 428.81562679450633,
+          "max_combined_fill_records_per_session": 25,
+          "mean_confirmed_preopen_power_fraction": 0.31689277719722814,
+          "mean_stock_and_claim_fraction": 0.6814452632395915,
+          "modeled_buy_fill_records": 8242,
+          "modeled_legacy_exit_lot_records": 119,
+          "modeled_sell_code_days": 9721,
+          "modeled_sell_fill_records": 9822,
+          "recorded_buy_decisions": 9310,
+          "recorded_buy_status": {
+            "CAPPED": 453,
+            "FILLED": 7789,
+            "SKIPPED": 1068
+          },
+          "sell_submitted_without_fill": "UNKNOWN"
+        },
+        "mdd": -0.3699769011942051,
+        "peak": "2024-11-07",
+        "recovery": "2025-12-08",
+        "recovery_status": "RECOVERED",
+        "sessions_from_peak_to_trough": 98,
+        "sessions_from_trough_to_recovery_or_archive_end": 167,
+        "terminal_multiple": 21.979958281022803,
+        "terminal_nav": 21979958.281022802,
+        "trough": "2025-04-09"
+      },
+      "ledger": "RESULTS/JOB5-HIGH-WIN-EXIT-GATE-20261120/EVIDENCE/partial-ledger.json.gz",
+      "ledger_sha256": "9879cf131e1c92f8c5b7224e767fec959d2a4a8a35d90aa5c5c74915001c3630",
+      "modeled_spec": {
+        "beats_aligned_index_cagr_and_terminal": true,
+        "cagr_gt_50": false,
+        "closed_win_lower_ge_60": false,
+        "execution_matched_0050_account": "UNKNOWN",
+        "strict_annual_wins_9_of_9": false
+      },
+      "terminal_open": 1,
+      "verification": {
+        "annual_wins": 3,
+        "annual_years": 4,
+        "cagr": 0.2197825477027906,
+        "closed": {
+          "completed": 1025,
+          "losses": 573,
+          "lower": 0.4321951219512195,
+          "ties": 0,
+          "unknown": 9,
+          "upper": 0.44097560975609756,
+          "wins": 443
+        },
+        "execution": {
+          "execution_session_fraction": 0.8896907216494845,
+          "execution_sessions": 863,
+          "fees_ntd": 8179956.340408933,
+          "formal_all_submitted_tickets": "UNKNOWN",
+          "gross_filled_ntd": 2337130382.973981,
+          "gross_filled_to_mean_nav": 190.11639699473423,
+          "max_combined_fill_records_per_session": 25,
+          "mean_confirmed_preopen_power_fraction": 0.356769499795167,
+          "mean_stock_and_claim_fraction": 0.6414551964374138,
+          "modeled_buy_fill_records": 3643,
+          "modeled_legacy_exit_lot_records": 47,
+          "modeled_sell_code_days": 4471,
+          "modeled_sell_fill_records": 4509,
+          "recorded_buy_decisions": 3962,
+          "recorded_buy_status": {
+            "CAPPED": 132,
+            "FILLED": 3511,
+            "SKIPPED": 319
+          },
+          "sell_submitted_without_fill": "UNKNOWN"
+        },
+        "mdd": -0.3699769011942051,
+        "peak": "2024-11-07",
+        "recovery": "2025-12-08",
+        "recovery_status": "RECOVERED",
+        "sessions_from_peak_to_trough": 98,
+        "sessions_from_trough_to_recovery_or_archive_end": 167,
+        "terminal_multiple": 2.2137555409523344,
+        "terminal_nav": 21979958.281022802,
+        "trough": "2025-04-09"
+      }
+    },
+    "ranking": {
+      "annual": {
+        "2017": {
+          "benchmark_fraction": 0.17969462381478274,
+          "gap_pp": 4.0086289205713,
+          "last": "2017-12-29",
+          "return_fraction": 0.21978091302049574,
+          "strict_win": true
+        },
+        "2018": {
+          "benchmark_fraction": -0.049510615455337414,
+          "gap_pp": 0.4949085014925081,
+          "last": "2018-12-28",
+          "return_fraction": -0.044561530440412334,
+          "strict_win": true
+        },
+        "2019": {
+          "benchmark_fraction": 0.3351565969823449,
+          "gap_pp": -27.001333349596223,
+          "last": "2019-12-31",
+          "return_fraction": 0.06514326348638266,
+          "strict_win": false
+        },
+        "2020": {
+          "benchmark_fraction": 0.3108440481411119,
+          "gap_pp": 159.85653059576595,
+          "last": "2020-12-31",
+          "return_fraction": 1.9094093540987713,
+          "strict_win": true
+        },
+        "2021": {
+          "benchmark_fraction": 0.21970900699444207,
+          "gap_pp": 87.79452293411867,
+          "last": "2021-12-30",
+          "return_fraction": 1.0976542363356288,
+          "strict_win": true
+        },
+        "2022": {
+          "benchmark_fraction": -0.21341593507213996,
+          "gap_pp": 4.253019587982654,
+          "last": "2022-12-30",
+          "return_fraction": -0.17088573919231342,
+          "strict_win": true
+        },
+        "2023": {
+          "benchmark_fraction": 0.27397789124914973,
+          "gap_pp": 3.5017086332084224,
+          "last": "2023-12-29",
+          "return_fraction": 0.30899497758123395,
+          "strict_win": true
+        },
+        "2024": {
+          "benchmark_fraction": 0.4867147167748114,
+          "gap_pp": -5.049072905251184,
+          "last": "2024-12-31",
+          "return_fraction": 0.43622398772229953,
+          "strict_win": false
+        },
+        "2025": {
+          "benchmark_fraction": 0.3685342040622257,
+          "gap_pp": 1.807203960324566,
+          "last": "2025-12-31",
+          "return_fraction": 0.38660624366547136,
+          "strict_win": true
+        }
+      },
+      "annual_years_not_won": [
+        "2019",
+        "2024"
+      ],
+      "comparator": "risk_cap_only",
+      "cross_boundary": {
+        "completed": 14,
+        "losses": 4,
+        "lower": 0.6428571428571429,
+        "ties": 0,
+        "unknown": 1,
+        "upper": 0.7142857142857143,
+        "wins": 9
+      },
+      "family": "g_reduction_research",
+      "full": {
+        "annual_wins": 7,
+        "annual_years": 9,
+        "cagr": 0.36428956243967314,
+        "closed": {
+          "completed": 2713,
+          "losses": 1365,
+          "lower": 0.4906008109104313,
+          "ties": 0,
+          "unknown": 17,
+          "upper": 0.4968669369701438,
+          "wins": 1331
+        },
+        "execution": {
+          "execution_session_fraction": 0.9056517775752051,
+          "execution_sessions": 1987,
+          "fees_ntd": 9137307.514319982,
+          "formal_all_submitted_tickets": "UNKNOWN",
+          "gross_filled_ntd": 2610659289.8057094,
+          "gross_filled_to_mean_nav": 500.4614710720748,
+          "max_combined_fill_records_per_session": 28,
+          "mean_confirmed_preopen_power_fraction": 0.3465585335966905,
+          "mean_stock_and_claim_fraction": 0.6516470394090129,
+          "modeled_buy_fill_records": 9531,
+          "modeled_legacy_exit_lot_records": 123,
+          "modeled_sell_code_days": 9950,
+          "modeled_sell_fill_records": 10058,
+          "recorded_buy_decisions": 10507,
+          "recorded_buy_status": {
+            "CAPPED": 429,
+            "FILLED": 9102,
+            "SKIPPED": 976
+          },
+          "sell_submitted_without_fill": "UNKNOWN"
+        },
+        "mdd": -0.39986352742290077,
+        "peak": "2018-06-12",
+        "recovery": "2020-08-31",
+        "recovery_status": "RECOVERED",
+        "sessions_from_peak_to_trough": 427,
+        "sessions_from_trough_to_recovery_or_archive_end": 116,
+        "terminal_multiple": 16.374159216204944,
+        "terminal_nav": 16374159.216204943,
+        "trough": "2020-03-13"
+      },
+      "ledger": "RESULTS/JOB5-DRAWDOWN-ENTRY-RANKING-20261121/EVIDENCE/ranking-ledger.json.gz",
+      "ledger_sha256": "00e2329dfffef9e7da73e6ab0d7ce08de382f3a35ecba9000454cd0a1a2de153",
+      "modeled_spec": {
+        "beats_aligned_index_cagr_and_terminal": true,
+        "cagr_gt_50": false,
+        "closed_win_lower_ge_60": false,
+        "execution_matched_0050_account": "UNKNOWN",
+        "strict_annual_wins_9_of_9": false
+      },
+      "terminal_open": 1,
+      "verification": {
+        "annual_wins": 3,
+        "annual_years": 4,
+        "cagr": 0.21250049113883618,
+        "closed": {
+          "completed": 1228,
+          "losses": 608,
+          "lower": 0.497557003257329,
+          "ties": 0,
+          "unknown": 9,
+          "upper": 0.504885993485342,
+          "wins": 611
+        },
+        "execution": {
+          "execution_session_fraction": 0.8876288659793814,
+          "execution_sessions": 861,
+          "fees_ntd": 7069683.06028812,
+          "formal_all_submitted_tickets": "UNKNOWN",
+          "gross_filled_ntd": 2019909445.7966056,
+          "gross_filled_to_mean_nav": 222.69245438305865,
+          "max_combined_fill_records_per_session": 28,
+          "mean_confirmed_preopen_power_fraction": 0.38960621352498176,
+          "mean_stock_and_claim_fraction": 0.6080387223920648,
+          "modeled_buy_fill_records": 4274,
+          "modeled_legacy_exit_lot_records": 50,
+          "modeled_sell_code_days": 4567,
+          "modeled_sell_fill_records": 4609,
+          "recorded_buy_decisions": 4550,
+          "recorded_buy_status": {
+            "CAPPED": 112,
+            "FILLED": 4162,
+            "SKIPPED": 276
+          },
+          "sell_submitted_without_fill": "UNKNOWN"
+        },
+        "mdd": -0.2768823915585812,
+        "peak": "2024-11-07",
+        "recovery": "2025-11-10",
+        "recovery_status": "RECOVERED",
+        "sessions_from_peak_to_trough": 98,
+        "sessions_from_trough_to_recovery_or_archive_end": 147,
+        "terminal_multiple": 2.1613629013627143,
+        "terminal_nav": 16374159.216204943,
+        "trough": "2025-04-09"
+      }
+    },
+    "risk_cap_only": {
+      "annual": {
+        "2017": {
+          "benchmark_fraction": 0.17969462381478274,
+          "gap_pp": 4.0086289205713,
+          "last": "2017-12-29",
+          "return_fraction": 0.21978091302049574,
+          "strict_win": true
+        },
+        "2018": {
+          "benchmark_fraction": -0.049510615455337414,
+          "gap_pp": 0.9623051991690446,
+          "last": "2018-12-28",
+          "return_fraction": -0.03988756346364697,
+          "strict_win": true
+        },
+        "2019": {
+          "benchmark_fraction": 0.3351565969823449,
+          "gap_pp": -25.154281059947703,
+          "last": "2019-12-31",
+          "return_fraction": 0.08361378638286787,
+          "strict_win": false
+        },
+        "2020": {
+          "benchmark_fraction": 0.3108440481411119,
+          "gap_pp": 146.77616355415975,
+          "last": "2020-12-31",
+          "return_fraction": 1.7786056836827093,
+          "strict_win": true
+        },
+        "2021": {
+          "benchmark_fraction": 0.21970900699444207,
+          "gap_pp": 87.97052049264241,
+          "last": "2021-12-30",
+          "return_fraction": 1.099414211920866,
+          "strict_win": true
+        },
+        "2022": {
+          "benchmark_fraction": -0.21341593507213996,
+          "gap_pp": 3.8502000065166464,
+          "last": "2022-12-30",
+          "return_fraction": -0.1749139350069735,
+          "strict_win": true
+        },
+        "2023": {
+          "benchmark_fraction": 0.27397789124914973,
+          "gap_pp": 3.5043849369213342,
+          "last": "2023-12-29",
+          "return_fraction": 0.30902174061836307,
+          "strict_win": true
+        },
+        "2024": {
+          "benchmark_fraction": 0.4867147167748114,
+          "gap_pp": -5.562353493130923,
+          "last": "2024-12-31",
+          "return_fraction": 0.43109118184350215,
+          "strict_win": false
+        },
+        "2025": {
+          "benchmark_fraction": 0.3685342040622257,
+          "gap_pp": 0.02609487574893876,
+          "last": "2025-12-31",
+          "return_fraction": 0.3687951528197151,
+          "strict_win": true
+        }
+      },
+      "annual_years_not_won": [
+        "2019",
+        "2024"
+      ],
+      "comparator": "fixed_on_check",
+      "cross_boundary": {
+        "completed": 14,
+        "losses": 4,
+        "lower": 0.6428571428571429,
+        "ties": 0,
+        "unknown": 1,
+        "upper": 0.7142857142857143,
+        "wins": 9
+      },
+      "family": "g_reduction_research",
+      "full": {
+        "annual_wins": 7,
+        "annual_years": 9,
+        "cagr": 0.35756836366656763,
+        "closed": {
+          "completed": 2705,
+          "losses": 1363,
+          "lower": 0.48946395563770795,
+          "ties": 0,
+          "unknown": 18,
+          "upper": 0.49611829944547137,
+          "wins": 1324
+        },
+        "execution": {
+          "execution_session_fraction": 0.9061075660893345,
+          "execution_sessions": 1988,
+          "fees_ntd": 8893942.247761397,
+          "formal_all_submitted_tickets": "UNKNOWN",
+          "gross_filled_ntd": 2541126356.5032563,
+          "gross_filled_to_mean_nav": 499.8606632175565,
+          "max_combined_fill_records_per_session": 28,
+          "mean_confirmed_preopen_power_fraction": 0.34658835352905226,
+          "mean_stock_and_claim_fraction": 0.6516072236550193,
+          "modeled_buy_fill_records": 9534,
+          "modeled_legacy_exit_lot_records": 123,
+          "modeled_sell_code_days": 9926,
+          "modeled_sell_fill_records": 10034,
+          "recorded_buy_decisions": 10503,
+          "recorded_buy_status": {
+            "CAPPED": 423,
+            "FILLED": 9111,
+            "SKIPPED": 969
+          },
+          "sell_submitted_without_fill": "UNKNOWN"
+        },
+        "mdd": -0.38612960811556174,
+        "peak": "2018-06-12",
+        "recovery": "2020-08-26",
+        "recovery_status": "RECOVERED",
+        "sessions_from_peak_to_trough": 427,
+        "sessions_from_trough_to_recovery_or_archive_end": 113,
+        "terminal_multiple": 15.662294252134842,
+        "terminal_nav": 15662294.252134843,
+        "trough": "2020-03-13"
+      },
+      "ledger": "RESULTS/JOB5-WIN-DRAWDOWN-ENTRY-EXPOSURE-20261121/EVIDENCE/risk_cap_only-ledger.json.gz",
+      "ledger_sha256": "023e9639f462bdad882fe414502bd085e579616088176c0c1e6a5f0f69921811",
+      "modeled_spec": {
+        "beats_aligned_index_cagr_and_terminal": true,
+        "cagr_gt_50": false,
+        "closed_win_lower_ge_60": false,
+        "execution_matched_0050_account": "UNKNOWN",
+        "strict_annual_wins_9_of_9": false
+      },
+      "terminal_open": 1,
+      "verification": {
+        "annual_wins": 3,
+        "annual_years": 4,
+        "cagr": 0.2060434907022335,
+        "closed": {
+          "completed": 1225,
+          "losses": 610,
+          "lower": 0.49387755102040815,
+          "ties": 0,
+          "unknown": 10,
+          "upper": 0.5020408163265306,
+          "wins": 605
+        },
+        "execution": {
+          "execution_session_fraction": 0.8886597938144329,
+          "execution_sessions": 862,
+          "fees_ntd": 6845185.93144007,
+          "formal_all_submitted_tickets": "UNKNOWN",
+          "gross_filled_ntd": 1955767408.982877,
+          "gross_filled_to_mean_nav": 222.4119533920017,
+          "max_combined_fill_records_per_session": 28,
+          "mean_confirmed_preopen_power_fraction": 0.3894940889500069,
+          "mean_stock_and_claim_fraction": 0.6081156305498074,
+          "modeled_buy_fill_records": 4280,
+          "modeled_legacy_exit_lot_records": 50,
+          "modeled_sell_code_days": 4556,
+          "modeled_sell_fill_records": 4598,
+          "recorded_buy_decisions": 4553,
+          "recorded_buy_status": {
+            "CAPPED": 113,
+            "FILLED": 4167,
+            "SKIPPED": 273
+          },
+          "sell_submitted_without_fill": "UNKNOWN"
+        },
+        "mdd": -0.2786339759167492,
+        "peak": "2024-11-07",
+        "recovery": "2025-11-10",
+        "recovery_status": "RECOVERED",
+        "sessions_from_peak_to_trough": 98,
+        "sessions_from_trough_to_recovery_or_archive_end": 147,
+        "terminal_multiple": 2.115689234035279,
+        "terminal_nav": 15662294.252134843,
+        "trough": "2025-04-09"
+      }
+    },
+    "strict_red_only": {
+      "annual": {
+        "2017": {
+          "benchmark_fraction": 0.17969462381478274,
+          "gap_pp": 2.301392069000152,
+          "last": "2017-12-29",
+          "return_fraction": 0.20270854450478426,
+          "strict_win": true
+        },
+        "2018": {
+          "benchmark_fraction": -0.049510615455337414,
+          "gap_pp": 3.9457063555365046,
+          "last": "2018-12-28",
+          "return_fraction": -0.010053551899972368,
+          "strict_win": true
+        },
+        "2019": {
+          "benchmark_fraction": 0.3351565969823449,
+          "gap_pp": -25.941008294995548,
+          "last": "2019-12-31",
+          "return_fraction": 0.07574651403238941,
+          "strict_win": false
+        },
+        "2020": {
+          "benchmark_fraction": 0.3108440481411119,
+          "gap_pp": 183.02291484496553,
+          "last": "2020-12-31",
+          "return_fraction": 2.1410731965907672,
+          "strict_win": true
+        },
+        "2021": {
+          "benchmark_fraction": 0.21970900699444207,
+          "gap_pp": 74.40233384350302,
+          "last": "2021-12-30",
+          "return_fraction": 0.9637323454294722,
+          "strict_win": true
+        },
+        "2022": {
+          "benchmark_fraction": -0.21341593507213996,
+          "gap_pp": 7.930090462220796,
+          "last": "2022-12-30",
+          "return_fraction": -0.134115030449932,
+          "strict_win": true
+        },
+        "2023": {
+          "benchmark_fraction": 0.27397789124914973,
+          "gap_pp": 7.421922519693136,
+          "last": "2023-12-29",
+          "return_fraction": 0.3481971164460811,
+          "strict_win": true
+        },
+        "2024": {
+          "benchmark_fraction": 0.4867147167748114,
+          "gap_pp": -26.23798155452728,
+          "last": "2024-12-31",
+          "return_fraction": 0.22433490122953859,
+          "strict_win": false
+        },
+        "2025": {
+          "benchmark_fraction": 0.3685342040622257,
+          "gap_pp": 4.738205041315502,
+          "last": "2025-12-31",
+          "return_fraction": 0.4159162544753807,
+          "strict_win": true
+        }
+      },
+      "annual_years_not_won": [
+        "2019",
+        "2024"
+      ],
+      "comparator": null,
+      "cross_boundary": {
+        "completed": 13,
+        "losses": 7,
+        "lower": 0.46153846153846156,
+        "ties": 0,
+        "unknown": 0,
+        "upper": 0.46153846153846156,
+        "wins": 6
+      },
+      "family": "g_replacement_rejected",
+      "full": {
+        "annual_wins": 7,
+        "annual_years": 9,
+        "cagr": 0.3606764408677161,
+        "closed": {
+          "completed": 2686,
+          "losses": 1325,
+          "lower": 0.5011169024571854,
+          "ties": 0,
+          "unknown": 15,
+          "upper": 0.5067014147431125,
+          "wins": 1346
+        },
+        "execution": {
+          "execution_session_fraction": 0.9047402005469463,
+          "execution_sessions": 1985,
+          "fees_ntd": 8635784.62236864,
+          "formal_all_submitted_tickets": "UNKNOWN",
+          "gross_filled_ntd": 2467367034.9624686,
+          "gross_filled_to_mean_nav": 437.08656472078474,
+          "max_combined_fill_records_per_session": 27,
+          "mean_confirmed_preopen_power_fraction": 0.20841526662214363,
+          "mean_stock_and_claim_fraction": 0.7889140536256105,
+          "modeled_buy_fill_records": 7218,
+          "modeled_legacy_exit_lot_records": 102,
+          "modeled_sell_code_days": 7609,
+          "modeled_sell_fill_records": 7694,
+          "recorded_buy_decisions": 9904,
+          "recorded_buy_status": {
+            "CAPPED": 1280,
+            "FILLED": 5938,
+            "SKIPPED": 2686
+          },
+          "sell_submitted_without_fill": "UNKNOWN"
+        },
+        "mdd": -0.5049578495930498,
+        "peak": "2024-11-07",
+        "recovery": "2025-12-30",
+        "recovery_status": "RECOVERED",
+        "sessions_from_peak_to_trough": 98,
+        "sessions_from_trough_to_recovery_or_archive_end": 182,
+        "terminal_multiple": 15.987987064370303,
+        "terminal_nav": 15987987.064370302,
+        "trough": "2025-04-09"
+      },
+      "ledger": "RESULTS/JOB5-G-TWO-LEVEL-CRISIS-20261122/EVIDENCE/strict_red_only-ledger.json.gz",
+      "ledger_sha256": "c642e379ad311e5054cf31e3ce3a502e9594edb655a6c4b378a0479a2269103e",
+      "modeled_spec": {
+        "beats_aligned_index_cagr_and_terminal": true,
+        "cagr_gt_50": false,
+        "closed_win_lower_ge_60": false,
+        "execution_matched_0050_account": "UNKNOWN",
+        "strict_annual_wins_9_of_9": false
+      },
+      "terminal_open": 1,
+      "verification": {
+        "annual_wins": 3,
+        "annual_years": 4,
+        "cagr": 0.19271820471556222,
+        "closed": {
+          "completed": 1216,
+          "losses": 601,
+          "lower": 0.5,
+          "ties": 0,
+          "unknown": 7,
+          "upper": 0.5057565789473685,
+          "wins": 608
+        },
+        "execution": {
+          "execution_session_fraction": 0.8876288659793814,
+          "execution_sessions": 861,
+          "fees_ntd": 6634168.611551796,
+          "formal_all_submitted_tickets": "UNKNOWN",
+          "gross_filled_ntd": 1895476746.157656,
+          "gross_filled_to_mean_nav": 194.00799591339805,
+          "max_combined_fill_records_per_session": 16,
+          "mean_confirmed_preopen_power_fraction": 0.2219149895703732,
+          "mean_stock_and_claim_fraction": 0.7751255848499455,
+          "modeled_buy_fill_records": 3169,
+          "modeled_legacy_exit_lot_records": 27,
+          "modeled_sell_code_days": 3389,
+          "modeled_sell_fill_records": 3410,
+          "recorded_buy_decisions": 4335,
+          "recorded_buy_status": {
+            "CAPPED": 540,
+            "FILLED": 2629,
+            "SKIPPED": 1166
+          },
+          "sell_submitted_without_fill": "UNKNOWN"
+        },
+        "mdd": -0.5049578495930498,
+        "peak": "2024-11-07",
+        "recovery": "2025-12-30",
+        "recovery_status": "RECOVERED",
+        "sessions_from_peak_to_trough": 98,
+        "sessions_from_trough_to_recovery_or_archive_end": 182,
+        "terminal_multiple": 2.0237245125067784,
+        "terminal_nav": 15987987.064370302,
+        "trough": "2025-04-09"
+      }
+    },
+    "strict_two_level": {
+      "annual": {
+        "2017": {
+          "benchmark_fraction": 0.17969462381478274,
+          "gap_pp": -2.168572010398462,
+          "last": "2017-12-29",
+          "return_fraction": 0.15800890371079812,
+          "strict_win": false
+        },
+        "2018": {
+          "benchmark_fraction": -0.049510615455337414,
+          "gap_pp": -2.6490060129357174,
+          "last": "2018-12-28",
+          "return_fraction": -0.07600067558469459,
+          "strict_win": false
+        },
+        "2019": {
+          "benchmark_fraction": 0.3351565969823449,
+          "gap_pp": -27.47277940039943,
+          "last": "2019-12-31",
+          "return_fraction": 0.060428802978350626,
+          "strict_win": false
+        },
+        "2020": {
+          "benchmark_fraction": 0.3108440481411119,
+          "gap_pp": 200.68212097411254,
+          "last": "2020-12-31",
+          "return_fraction": 2.317665257882237,
+          "strict_win": true
+        },
+        "2021": {
+          "benchmark_fraction": 0.21970900699444207,
+          "gap_pp": 45.73597502148714,
+          "last": "2021-12-30",
+          "return_fraction": 0.6770687572093135,
+          "strict_win": true
+        },
+        "2022": {
+          "benchmark_fraction": -0.21341593507213996,
+          "gap_pp": 11.858978886017868,
+          "last": "2022-12-30",
+          "return_fraction": -0.09482614621196128,
+          "strict_win": true
+        },
+        "2023": {
+          "benchmark_fraction": 0.27397789124914973,
+          "gap_pp": 7.76226580347108,
+          "last": "2023-12-29",
+          "return_fraction": 0.35160054928386053,
+          "strict_win": true
+        },
+        "2024": {
+          "benchmark_fraction": 0.4867147167748114,
+          "gap_pp": -41.911895420100805,
+          "last": "2024-12-31",
+          "return_fraction": 0.06759576257380329,
+          "strict_win": false
+        },
+        "2025": {
+          "benchmark_fraction": 0.3685342040622257,
+          "gap_pp": -23.45247782643518,
+          "last": "2025-12-31",
+          "return_fraction": 0.1340094257978739,
+          "strict_win": false
+        }
+      },
+      "annual_years_not_won": [
+        "2017",
+        "2018",
+        "2019",
+        "2024",
+        "2025"
+      ],
+      "comparator": "strict_red_only",
+      "cross_boundary": {
+        "completed": 13,
+        "losses": 7,
+        "lower": 0.46153846153846156,
+        "ties": 0,
+        "unknown": 0,
+        "upper": 0.46153846153846156,
+        "wins": 6
+      },
+      "family": "g_replacement_rejected",
+      "full": {
+        "annual_wins": 4,
+        "annual_years": 9,
+        "cagr": 0.2819541282082958,
+        "closed": {
+          "completed": 2732,
+          "losses": 1397,
+          "lower": 0.4813323572474378,
+          "ties": 0,
+          "unknown": 20,
+          "upper": 0.4886530014641288,
+          "wins": 1315
+        },
+        "execution": {
+          "execution_session_fraction": 0.9001823154056517,
+          "execution_sessions": 1975,
+          "fees_ntd": 6566002.920768207,
+          "formal_all_submitted_tickets": "UNKNOWN",
+          "gross_filled_ntd": 1876000834.505202,
+          "gross_filled_to_mean_nav": 418.7344928797376,
+          "max_combined_fill_records_per_session": 26,
+          "mean_confirmed_preopen_power_fraction": 0.312666376389348,
+          "mean_stock_and_claim_fraction": 0.6849068209856064,
+          "modeled_buy_fill_records": 7644,
+          "modeled_legacy_exit_lot_records": 90,
+          "modeled_sell_code_days": 8427,
+          "modeled_sell_fill_records": 8501,
+          "recorded_buy_decisions": 9519,
+          "recorded_buy_status": {
+            "CAPPED": 875,
+            "FILLED": 6769,
+            "SKIPPED": 1875
+          },
+          "sell_submitted_without_fill": "UNKNOWN"
+        },
+        "mdd": -0.48532536476262944,
+        "peak": "2024-10-23",
+        "recovery": null,
+        "recovery_status": "RIGHT_CENSORED_AT_ARCHIVE_END",
+        "sessions_from_peak_to_trough": 108,
+        "sessions_from_trough_to_recovery_or_archive_end": 183,
+        "terminal_multiple": 9.350877487856735,
+        "terminal_nav": 9350877.487856735,
+        "trough": "2025-04-09"
+      },
+      "ledger": "RESULTS/JOB5-G-TWO-LEVEL-CRISIS-20261122/EVIDENCE/strict_two_level-ledger.json.gz",
+      "ledger_sha256": "3263f06fb1e5dafaf5e517a08d27b2b7a2b962479f173b19034c91ed49fc7405",
+      "modeled_spec": {
+        "beats_aligned_index_cagr_and_terminal": true,
+        "cagr_gt_50": false,
+        "closed_win_lower_ge_60": false,
+        "execution_matched_0050_account": "UNKNOWN",
+        "strict_annual_wins_9_of_9": false
+      },
+      "terminal_open": 1,
+      "verification": {
+        "annual_wins": 2,
+        "annual_years": 4,
+        "cagr": 0.10319165124984764,
+        "closed": {
+          "completed": 1237,
+          "losses": 641,
+          "lower": 0.4737267582861762,
+          "ties": 0,
+          "unknown": 10,
+          "upper": 0.48181083265966046,
+          "wins": 586
+        },
+        "execution": {
+          "execution_session_fraction": 0.8886597938144329,
+          "execution_sessions": 862,
+          "fees_ntd": 4799414.556671569,
+          "formal_all_submitted_tickets": "UNKNOWN",
+          "gross_filled_ntd": 1371261301.9061627,
+          "gross_filled_to_mean_nav": 183.32801284104042,
+          "max_combined_fill_records_per_session": 26,
+          "mean_confirmed_preopen_power_fraction": 0.34424454069776556,
+          "mean_stock_and_claim_fraction": 0.6529083230737935,
+          "modeled_buy_fill_records": 3375,
+          "modeled_legacy_exit_lot_records": 33,
+          "modeled_sell_code_days": 3796,
+          "modeled_sell_fill_records": 3823,
+          "recorded_buy_decisions": 4157,
+          "recorded_buy_status": {
+            "CAPPED": 334,
+            "FILLED": 3041,
+            "SKIPPED": 782
+          },
+          "sell_submitted_without_fill": "UNKNOWN"
+        },
+        "mdd": -0.48532536476262944,
+        "peak": "2024-10-23",
+        "recovery": null,
+        "recovery_status": "RIGHT_CENSORED_AT_ARCHIVE_END",
+        "sessions_from_peak_to_trough": 108,
+        "sessions_from_trough_to_recovery_or_archive_end": 183,
+        "terminal_multiple": 1.4811664494013206,
+        "terminal_nav": 9350877.487856735,
+        "trough": "2025-04-09"
+      }
+    },
+    "two_level_crisis": {
+      "annual": {
+        "2017": {
+          "benchmark_fraction": 0.17969462381478274,
+          "gap_pp": 3.9878336435818396,
+          "last": "2017-12-29",
+          "return_fraction": 0.21957296025060113,
+          "strict_win": true
+        },
+        "2018": {
+          "benchmark_fraction": -0.049510615455337414,
+          "gap_pp": 0.9507794066897279,
+          "last": "2018-12-28",
+          "return_fraction": -0.040002821388440135,
+          "strict_win": true
+        },
+        "2019": {
+          "benchmark_fraction": 0.3351565969823449,
+          "gap_pp": -21.51440964378104,
+          "last": "2019-12-31",
+          "return_fraction": 0.1200125005445345,
+          "strict_win": false
+        },
+        "2020": {
+          "benchmark_fraction": 0.3108440481411119,
+          "gap_pp": 151.46604245270052,
+          "last": "2020-12-31",
+          "return_fraction": 1.825504472668117,
+          "strict_win": true
+        },
+        "2021": {
+          "benchmark_fraction": 0.21970900699444207,
+          "gap_pp": 77.29436554706896,
+          "last": "2021-12-30",
+          "return_fraction": 0.9926526624651317,
+          "strict_win": true
+        },
+        "2022": {
+          "benchmark_fraction": -0.21341593507213996,
+          "gap_pp": 4.918768192761758,
+          "last": "2022-12-30",
+          "return_fraction": -0.16422825314452238,
+          "strict_win": true
+        },
+        "2023": {
+          "benchmark_fraction": 0.27397789124914973,
+          "gap_pp": 3.576700832028079,
+          "last": "2023-12-29",
+          "return_fraction": 0.3097448995694305,
+          "strict_win": true
+        },
+        "2024": {
+          "benchmark_fraction": 0.4867147167748114,
+          "gap_pp": -34.55072076177199,
+          "last": "2024-12-31",
+          "return_fraction": 0.14120750915709146,
+          "strict_win": false
+        },
+        "2025": {
+          "benchmark_fraction": 0.3685342040622257,
+          "gap_pp": 1.8398214771581767,
+          "last": "2025-12-31",
+          "return_fraction": 0.38693241883380747,
+          "strict_win": true
+        }
+      },
+      "annual_years_not_won": [
+        "2019",
+        "2024"
+      ],
+      "comparator": "risk_cap_only",
+      "cross_boundary": {
+        "completed": 14,
+        "losses": 5,
+        "lower": 0.5714285714285714,
+        "ties": 0,
+        "unknown": 1,
+        "upper": 0.6428571428571429,
+        "wins": 8
+      },
+      "family": "g_replacement_rejected",
+      "full": {
+        "annual_wins": 7,
+        "annual_years": 9,
+        "cagr": 0.32736815167837663,
+        "closed": {
+          "completed": 2754,
+          "losses": 1388,
+          "lower": 0.48946986201888165,
+          "ties": 0,
+          "unknown": 18,
+          "upper": 0.49600580973129993,
+          "wins": 1348
+        },
+        "execution": {
+          "execution_session_fraction": 0.9102096627164995,
+          "execution_sessions": 1997,
+          "fees_ntd": 7039874.600807192,
+          "formal_all_submitted_tickets": "UNKNOWN",
+          "gross_filled_ntd": 2011392743.087769,
+          "gross_filled_to_mean_nav": 415.04128938549786,
+          "max_combined_fill_records_per_session": 27,
+          "mean_confirmed_preopen_power_fraction": 0.3560256891695959,
+          "mean_stock_and_claim_fraction": 0.6419753536042276,
+          "modeled_buy_fill_records": 8767,
+          "modeled_legacy_exit_lot_records": 112,
+          "modeled_sell_code_days": 9873,
+          "modeled_sell_fill_records": 9972,
+          "recorded_buy_decisions": 9725,
+          "recorded_buy_status": {
+            "CAPPED": 425,
+            "FILLED": 8342,
+            "SKIPPED": 958
+          },
+          "sell_submitted_without_fill": "UNKNOWN"
+        },
+        "mdd": -0.4200525561172621,
+        "peak": "2024-11-07",
+        "recovery": "2025-12-30",
+        "recovery_status": "RECOVERED",
+        "sessions_from_peak_to_trough": 98,
+        "sessions_from_trough_to_recovery_or_archive_end": 182,
+        "terminal_multiple": 12.791531314234536,
+        "terminal_nav": 12791531.314234536,
+        "trough": "2025-04-09"
+      },
+      "ledger": "RESULTS/JOB5-G-TWO-LEVEL-CRISIS-20261122/EVIDENCE/two-level-ledger.json.gz",
+      "ledger_sha256": "d4ff1b9ba54f806c91a41c5cd501fcfd219d34ce7d004ec0b54bda330c1c3407",
+      "modeled_spec": {
+        "beats_aligned_index_cagr_and_terminal": true,
+        "cagr_gt_50": false,
+        "closed_win_lower_ge_60": false,
+        "execution_matched_0050_account": "UNKNOWN",
+        "strict_annual_wins_9_of_9": false
+      },
+      "terminal_open": 1,
+      "verification": {
+        "annual_wins": 3,
+        "annual_years": 4,
+        "cagr": 0.14729098351386094,
+        "closed": {
+          "completed": 1257,
+          "losses": 643,
+          "lower": 0.4805091487669053,
+          "ties": 0,
+          "unknown": 10,
+          "upper": 0.4884645982498011,
+          "wins": 604
+        },
+        "execution": {
+          "execution_session_fraction": 0.8917525773195877,
+          "execution_sessions": 865,
+          "fees_ntd": 5205492.152124379,
+          "formal_all_submitted_tickets": "UNKNOWN",
+          "gross_filled_ntd": 1487283472.0355368,
+          "gross_filled_to_mean_nav": 181.29764924960003,
+          "max_combined_fill_records_per_session": 25,
+          "mean_confirmed_preopen_power_fraction": 0.40439548479614307,
+          "mean_stock_and_claim_fraction": 0.5929701662863481,
+          "modeled_buy_fill_records": 3910,
+          "modeled_legacy_exit_lot_records": 31,
+          "modeled_sell_code_days": 4494,
+          "modeled_sell_fill_records": 4520,
+          "recorded_buy_decisions": 4167,
+          "recorded_buy_status": {
+            "CAPPED": 112,
+            "FILLED": 3798,
+            "SKIPPED": 257
+          },
+          "sell_submitted_without_fill": "UNKNOWN"
+        },
+        "mdd": -0.4200525561172621,
+        "peak": "2024-11-07",
+        "recovery": "2025-12-30",
+        "recovery_status": "RECOVERED",
+        "sessions_from_peak_to_trough": 98,
+        "sessions_from_trough_to_recovery_or_archive_end": 182,
+        "terminal_multiple": 1.7325840899510279,
+        "terminal_nav": 12791531.314234536,
+        "trough": "2025-04-09"
+      }
+    },
+    "v5": {
+      "annual": {
+        "2017": {
+          "benchmark_fraction": 0.17969462381478274,
+          "gap_pp": 25.394828756592737,
+          "last": "2017-12-29",
+          "return_fraction": 0.4336429113807101,
+          "strict_win": true
+        },
+        "2018": {
+          "benchmark_fraction": -0.049510615455337414,
+          "gap_pp": 13.574639627804396,
+          "last": "2018-12-28",
+          "return_fraction": 0.08623578082270655,
+          "strict_win": true
+        },
+        "2019": {
+          "benchmark_fraction": 0.3351565969823449,
+          "gap_pp": -16.315005455185492,
+          "last": "2019-12-31",
+          "return_fraction": 0.17200654243048996,
+          "strict_win": false
+        },
+        "2020": {
+          "benchmark_fraction": 0.3108440481411119,
+          "gap_pp": 160.7070351989313,
+          "last": "2020-12-31",
+          "return_fraction": 1.917914400130425,
+          "strict_win": true
+        },
+        "2021": {
+          "benchmark_fraction": 0.21970900699444207,
+          "gap_pp": 78.52373392678638,
+          "last": "2021-12-30",
+          "return_fraction": 1.0049463462623058,
+          "strict_win": true
+        },
+        "2022": {
+          "benchmark_fraction": -0.21341593507213996,
+          "gap_pp": 9.06962522995406,
+          "last": "2022-12-30",
+          "return_fraction": -0.12271968277259937,
+          "strict_win": true
+        },
+        "2023": {
+          "benchmark_fraction": 0.27397789124914973,
+          "gap_pp": 21.25789570689296,
+          "last": "2023-12-29",
+          "return_fraction": 0.4865568483180793,
+          "strict_win": true
+        },
+        "2024": {
+          "benchmark_fraction": 0.4867147167748114,
+          "gap_pp": -9.492003458951604,
+          "last": "2024-12-31",
+          "return_fraction": 0.39179468218529534,
+          "strict_win": false
+        },
+        "2025": {
+          "benchmark_fraction": 0.3685342040622257,
+          "gap_pp": 3.43940005490051,
+          "last": "2025-12-31",
+          "return_fraction": 0.4029282046112308,
+          "strict_win": true
+        }
+      },
+      "annual_years_not_won": [
+        "2019",
+        "2024"
+      ],
+      "comparator": null,
+      "cross_boundary": {
+        "completed": 15,
+        "losses": 4,
+        "lower": 0.7333333333333333,
+        "ties": 0,
+        "unknown": 0,
+        "upper": 0.7333333333333333,
+        "wins": 11
+      },
+      "family": "native_g",
+      "full": {
+        "annual_wins": 7,
+        "annual_years": 9,
+        "cagr": 0.4433706986312267,
+        "closed": {
+          "completed": 2191,
+          "losses": 1264,
+          "lower": 0.41533546325878595,
+          "ties": 0,
+          "unknown": 17,
+          "upper": 0.42309447740757644,
+          "wins": 910
+        },
+        "execution": {
+          "execution_session_fraction": 0.9179580674567,
+          "execution_sessions": 2014,
+          "fees_ntd": 12125897.778262088,
+          "formal_all_submitted_tickets": "UNKNOWN",
+          "gross_filled_ntd": 3464542222.360596,
+          "gross_filled_to_mean_nav": 419.39060471587084,
+          "max_combined_fill_records_per_session": 30,
+          "mean_confirmed_preopen_power_fraction": 0.29476452043009166,
+          "mean_stock_and_claim_fraction": 0.703532112046089,
+          "modeled_buy_fill_records": 9371,
+          "modeled_legacy_exit_lot_records": 148,
+          "modeled_sell_code_days": 11286,
+          "modeled_sell_fill_records": 11416,
+          "recorded_buy_decisions": 11186,
+          "recorded_buy_status": {
+            "CAPPED": 597,
+            "FILLED": 8774,
+            "SKIPPED": 1815
+          },
+          "sell_submitted_without_fill": "UNKNOWN"
+        },
+        "mdd": -0.3803771483389997,
+        "peak": "2024-11-07",
+        "recovery": "2025-11-12",
+        "recovery_status": "RECOVERED",
+        "sessions_from_peak_to_trough": 98,
+        "sessions_from_trough_to_recovery_or_archive_end": 149,
+        "terminal_multiple": 27.18948372745611,
+        "terminal_nav": 27189483.72745611,
+        "trough": "2025-04-09"
+      },
+      "ledger": "RESULTS/JOB5-BALANCED-CAGR50-WIN60-20261119/EVIDENCE/weak_market_entry_top20-ledger.json.gz",
+      "ledger_sha256": "5e59f22de0a77ae401aeb1d034015d44285ddcb0e95350a486bbd07551a2f376",
+      "modeled_spec": {
+        "beats_aligned_index_cagr_and_terminal": true,
+        "cagr_gt_50": false,
+        "closed_win_lower_ge_60": false,
+        "execution_matched_0050_account": "UNKNOWN",
+        "strict_annual_wins_9_of_9": false
+      },
+      "terminal_open": 1,
+      "verification": {
+        "annual_wins": 3,
+        "annual_years": 4,
+        "cagr": 0.2632305836676254,
+        "closed": {
+          "completed": 988,
+          "losses": 568,
+          "lower": 0.41700404858299595,
+          "ties": 0,
+          "unknown": 8,
+          "upper": 0.4251012145748988,
+          "wins": 412
+        },
+        "execution": {
+          "execution_session_fraction": 0.8917525773195877,
+          "execution_sessions": 865,
+          "fees_ntd": 9660599.761989497,
+          "formal_all_submitted_tickets": "UNKNOWN",
+          "gross_filled_ntd": 2760171360.5684276,
+          "gross_filled_to_mean_nav": 186.78213081291,
+          "max_combined_fill_records_per_session": 28,
+          "mean_confirmed_preopen_power_fraction": 0.33578373529502864,
+          "mean_stock_and_claim_fraction": 0.6624437437695386,
+          "modeled_buy_fill_records": 4129,
+          "modeled_legacy_exit_lot_records": 56,
+          "modeled_sell_code_days": 5101,
+          "modeled_sell_fill_records": 5148,
+          "recorded_buy_decisions": 4661,
+          "recorded_buy_status": {
+            "CAPPED": 167,
+            "FILLED": 3962,
+            "SKIPPED": 532
+          },
+          "sell_submitted_without_fill": "UNKNOWN"
+        },
+        "mdd": -0.3803771483389997,
+        "peak": "2024-11-07",
+        "recovery": "2025-11-12",
+        "recovery_status": "RECOVERED",
+        "sessions_from_peak_to_trough": 98,
+        "sessions_from_trough_to_recovery_or_archive_end": 149,
+        "terminal_multiple": 2.546422873730808,
+        "terminal_nav": 27189483.72745611,
+        "trough": "2025-04-09"
+      }
+    }
+  },
+  "attribution_2019": {
+    "combined": {
+      "basis_only_cash_benchmark_check": {
+        "0050_standalone_cash_account_return": 0.28223128799692376,
+        "gross_benchmark_break_even_nav_delta": 249895.9428986787,
+        "simple_difference_not_matched": -0.1055712135734368
+      },
+      "benchmark": 0.33515659698234557,
+      "bottom_symbols": [
+        [
+          "4958",
+          -0.023276519359317856
+        ],
+        [
+          "3629",
+          -0.018354632548028257
+        ],
+        [
+          "6276",
+          -0.015311310676721542
+        ],
+        [
+          "5210",
+          -0.014622785109325378
+        ],
+        [
+          "3105",
+          -0.014301146639672333
+        ]
+      ],
+      "buy_gross_ntd": 37692108.6702198,
+      "corporate_code_days": 16,
+      "days": 242,
+      "effects": {
+        "carino": {
+          "add": -0.03355961060423852,
+          "corporate": 0.018796839242178204,
+          "entry": -0.04911718696400406,
+          "exit": -0.001674234668587585,
+          "fees": -0.1922349381671139,
+          "g_reduction": 0.002064009427556751,
+          "holding": 0.17155432628925055,
+          "other_rebalance": 0.020695445594423663,
+          "rounding": 6.324794004001739e-16,
+          "underexposure": -0.09392981862517043,
+          "unknown_close": -0.0010913540831555678
+        },
+        "forward": {
+          "add": -0.030940971250551657,
+          "corporate": 0.01898143668495844,
+          "entry": -0.04929275412762205,
+          "exit": -0.0017880016159731891,
+          "fees": -0.19611525222746115,
+          "g_reduction": 0.0012462442393593783,
+          "holding": 0.1758428835364404,
+          "other_rebalance": 0.020778532482023077,
+          "rounding": 5.309448416946956e-16,
+          "underexposure": -0.09616127786293024,
+          "unknown_close": -0.0010473624171040343
+        },
+        "reverse": {
+          "add": -0.03644276269601944,
+          "corporate": 0.018630523317561244,
+          "entry": -0.04908435090536642,
+          "exit": -0.001575260082342999,
+          "fees": -0.18854845597068146,
+          "g_reduction": 0.0028570199499461544,
+          "holding": 0.16804304675572612,
+          "other_rebalance": 0.02059315732432933,
+          "rounding": 7.292228946571681e-16,
+          "underexposure": -0.09183343179532898,
+          "unknown_close": -0.0011360084566845354
+        }
+      },
+      "ending_nav": 1855198.9281663385,
+      "excess_by_trade_group": {
+        "add": -0.03355961060423852,
+        "entry": -0.04911718696400406,
+        "exit": -0.001674234668587585,
+        "g_reduction": 0.002064009427556751,
+        "other_rebalance": 0.020695445594423663
+      },
+      "fee_ntd": 262360.64748223155,
+      "first": "2019-01-02",
+      "funding_totals": {
+        "priced_unfunded_gross": 7502222.757285389,
+        "unfilled_paper_fee": 26257.779650498862,
+        "unfilled_paper_to_close": -25411.971299557572,
+        "unfunded_buy_tickets": 140.0,
+        "unfunded_gross": 7504202.503233115,
+        "unpriced_unfunded_gross": 1979.7459477259254
+      },
+      "g_decomposition": {
+        "g_level": -0.08464548720052098,
+        "within_g_and_clock": -0.009284331424649449
+      },
+      "gap": -0.1584965225588586,
+      "last": "2019-12-31",
+      "mean_confirmed_power_fraction": 0.26691467809601155,
+      "mean_g": 0.7785123966942149,
+      "mean_open_exposure": 0.7345412980512277,
+      "mean_prior_claim_fraction": 0.002576686956695139,
+      "mean_prior_economic_cash_fraction": 0.26691467809601077,
+      "mean_prior_stock_exposure": 0.7305086349472941,
+      "mean_unreserved_power_fraction": 0.17550643595557908,
+      "monthly_linked_gap": {
+        "2019-01": 0.028616909801202295,
+        "2019-02": -0.01752221736900947,
+        "2019-03": 0.0323865102976353,
+        "2019-04": -0.11406284479634946,
+        "2019-05": 0.041173961091505305,
+        "2019-06": -0.040884251104710514,
+        "2019-07": 0.04396265836380911,
+        "2019-08": 0.0004887890817219243,
+        "2019-09": -0.04349030495226008,
+        "2019-10": 0.008638245436807999,
+        "2019-11": -0.040614424107417196,
+        "2019-12": -0.057189554301795495
+      },
+      "nav_rounding_abs_max_ntd": 7.325133438725683e-10,
+      "nonstock_decomposition": {
+        "claims": -0.0004098698206212451,
+        "economic_cash": -0.0935199488045492
+      },
+      "opening_nav": 1576665.1461130853,
+      "regime_effects": {
+        "0050_down": {
+          "add": -0.05126880977552504,
+          "corporate": 0.005722369412296578,
+          "days": 101.0,
+          "entry": -0.025417724529280636,
+          "exit": 0.0007217009573702526,
+          "fees": -0.08196310179081515,
+          "g_reduction": -0.022900657899241922,
+          "holding": 0.3215382503017992,
+          "other_rebalance": 0.01097553602081441,
+          "rounding": -1.9311339976859053e-15,
+          "underexposure": 0.21053535701052428,
+          "unknown_close": 0.002191448360151011
+        },
+        "0050_up": {
+          "add": 0.01770919917128652,
+          "corporate": 0.013074469829881629,
+          "days": 141.0,
+          "entry": -0.02369946243472342,
+          "exit": -0.0023959356259578373,
+          "fees": -0.1102718363762987,
+          "g_reduction": 0.02496466732679868,
+          "holding": -0.14998392401254868,
+          "other_rebalance": 0.009719909573609256,
+          "rounding": 2.563613398086079e-15,
+          "underexposure": -0.30446517563569464,
+          "unknown_close": -0.0032828024433065785
+        },
+        "G_below_full": {
+          "add": 0.0009906416231023768,
+          "corporate": 0.003883654367390411,
+          "days": 191.0,
+          "entry": -0.055472450585072164,
+          "exit": -0.002167823898020513,
+          "fees": -0.14786741006941445,
+          "g_reduction": 0.0020640094275567473,
+          "holding": -0.04892788424184115,
+          "other_rebalance": 0.011312586566615816,
+          "rounding": 9.601546027536259e-16,
+          "underexposure": -0.0877282866621705,
+          "unknown_close": -0.0014350688895961227
+        },
+        "G_full": {
+          "add": -0.034550252227340886,
+          "corporate": 0.014913184874787794,
+          "days": 51.0,
+          "entry": 0.0063552636210681,
+          "exit": 0.0004935892294329282,
+          "fees": -0.044367528097699394,
+          "g_reduction": 0.0,
+          "holding": 0.22048221053109168,
+          "other_rebalance": 0.009382859027807852,
+          "rounding": -3.2767520235345253e-16,
+          "underexposure": -0.006201531962999928,
+          "unknown_close": 0.0003437148064405547
+        }
+      },
+      "residual_months": {
+        "2019-01": 0.0,
+        "2019-02": 0.00012254323505902096,
+        "2019-03": 0.0,
+        "2019-04": 0.0,
+        "2019-05": 0.0,
+        "2019-06": 0.0,
+        "2019-07": 0.0,
+        "2019-08": -0.0016404658163633949,
+        "2019-09": 0.00029252081779889436,
+        "2019-10": 0.0,
+        "2019-11": 0.0,
+        "2019-12": 0.0001340476803499117
+      },
+      "rights_cash_and_claim_change_ntd": 47900.0,
+      "sale_gross_ntd": 37268076.324703485,
+      "strategy": 0.17666007442348697,
+      "symbols": {
+        "1109": -0.003513396011462979,
+        "1201": 0.0016267144654486141,
+        "1215": 0.00209864985476348,
+        "1216": -0.0006290871377467112,
+        "1227": -0.001360102035472752,
+        "1229": -0.001535690249537731,
+        "1240": -0.004553561258689142,
+        "1321": -0.0038750711769819967,
+        "1339": -0.001048711782915887,
+        "1340": -0.0014550985960734922,
+        "1417": -0.0038674787141117343,
+        "1449": -0.006759427200720137,
+        "1473": -0.002067212402584448,
+        "1512": -0.005336529536053323,
+        "1515": 0.002060910669693536,
+        "1532": 0.0017063354637053942,
+        "1569": 0.0026989907600312732,
+        "1611": -0.006660133185820753,
+        "1614": 0.003678274258971578,
+        "1626": -0.006507771001642597,
+        "1760": 0.008302104412275912,
+        "1762": 0.010053939868288448,
+        "1784": 0.0016665133647339621,
+        "1786": -0.005131422320035274,
+        "1795": 0.006054021935783806,
+        "2065": -0.001842730816032948,
+        "2108": -0.003475093683232092,
+        "2230": 0.002970271904857732,
+        "2337": -0.0013491494718127041,
+        "2364": -0.0023943837453486603,
+        "2367": -0.002904653975908352,
+        "2387": 0.018984799732388254,
+        "2390": -0.012461959108684337,
+        "2392": 0.0067625064589421765,
+        "2406": 0.005584510226893358,
+        "2429": 0.0037984082875122407,
+        "2431": -0.004646178727286513,
+        "2449": -0.00023146713923202078,
+        "2461": 0.00671313932459483,
+        "2480": -0.00989346439793669,
+        "2482": -0.00401627719270116,
+        "2485": -6.625344783730641e-05,
+        "2520": 0.01089985201209325,
+        "2546": 0.00032987941359990773,
+        "2633": -0.004209195343278999,
+        "2640": -0.0013723566440883735,
+        "2702": -0.004910260382408135,
+        "2704": -0.0074651774458821965,
+        "2718": -0.00740288224985257,
+        "2726": -0.005325473389821816,
+        "2729": 0.0028881596889277833,
+        "2732": -0.0018394009580046625,
+        "2734": -0.009239238627345877,
+        "2923": 0.0004495925311153163,
+        "3017": 0.0035591027886990173,
+        "3025": -0.0014630048256328207,
+        "3027": -0.001446559189566429,
+        "3029": -0.0034017197950399745,
+        "3037": -0.005509058877133478,
+        "3046": -0.01283006318574457,
+        "3049": -0.009487070087677622,
+        "3064": -0.006318366318480885,
+        "3071": 0.001911218143340357,
+        "3083": 0.010201666343962924,
+        "3105": -0.014301146639672333,
+        "3131": -0.002918673556563341,
+        "3147": 0.010949082874821311,
+        "3152": -0.0013503290290907096,
+        "3163": 0.0037490079507963535,
+        "3176": 0.0028399223267017134,
+        "3191": 0.005867270729701753,
+        "3205": -0.012357225773249445,
+        "3218": -0.012266433442584497,
+        "3229": -0.00697139733754821,
+        "3260": 0.0007689703043738634,
+        "3272": -0.0029800245392132634,
+        "3290": -0.0017365983646476725,
+        "3293": 0.0003114563824165411,
+        "3317": -0.004245997238529839,
+        "3321": -0.009213618565858936,
+        "3324": -0.00323766857541576,
+        "3325": -0.003936026256676309,
+        "3363": 0.005625526002708458,
+        "3374": -0.001014264871064023,
+        "3406": -0.0024084463125714863,
+        "3413": -0.013332636276619396,
+        "3438": 0.0026760254682755597,
+        "3444": 0.0011325338344640838,
+        "3466": 0.009462267567714806,
+        "3479": 0.009381284710783495,
+        "3483": 0.0143310629780193,
+        "3494": 0.0005664435316029759,
+        "3499": -0.005299783859437264,
+        "3511": 0.015113177546212999,
+        "3520": 0.01617093114646059,
+        "3535": 0.022667117159963193,
+        "3546": -0.0023837766576093543,
+        "3551": -0.008801494520477838,
+        "3557": -0.00297816968065352,
+        "3558": -0.004250855096368539,
+        "3564": -0.011663561481617787,
+        "3570": -0.002542058450583727,
+        "3583": -0.0050236149185957845,
+        "3625": -2.291144254327839e-05,
+        "3629": -0.018354632548028257,
+        "3630": 0.00023433524427769715,
+        "3661": 0.01793087093749162,
+        "3664": -0.00863147223153157,
+        "3680": -0.0022662495803349226,
+        "3687": -0.00566599361181143,
+        "3691": -0.0011783390954507593,
+        "3693": -0.003404673547917773,
+        "3703": -0.0023622808166501997,
+        "3704": 0.004004458521951933,
+        "3709": -0.011711974965305415,
+        "4154": -0.0023961858874441237,
+        "4163": -0.0031692551912208006,
+        "4171": -0.0015085034569554436,
+        "4303": -0.0009964709499512732,
+        "4304": 0.01665654469859936,
+        "4536": -0.0006927401093746077,
+        "4554": 0.008495488467144478,
+        "4702": 0.012169538847811075,
+        "4728": 0.0006443180568476322,
+        "4736": 0.00148309657052752,
+        "4754": 0.0035609518343346727,
+        "4803": -0.0006259641170830713,
+        "4903": 0.003739353440004255,
+        "4906": -0.004603793892024982,
+        "4908": 0.011508952053192724,
+        "4911": -0.003215280485533231,
+        "4943": -0.006287353458317693,
+        "4958": -0.023276519359317856,
+        "4960": -0.0013338765752813238,
+        "4968": 0.0011741117346987593,
+        "4977": 0.00013820155408680241,
+        "4994": 0.001530609200226859,
+        "4995": -0.0034921035455889337,
+        "5011": -0.002601215829140859,
+        "5210": -0.014622785109325378,
+        "5215": -0.013126109872254973,
+        "5225": -0.012904169764730309,
+        "5234": 0.0011951021814012852,
+        "5258": -0.01066912460617692,
+        "5259": -0.00528663122660231,
+        "5264": -6.15047440386866e-05,
+        "5269": -0.008317005428606715,
+        "5274": 0.0006564317087959287,
+        "5291": 0.008328176912690288,
+        "5299": -0.0014371042119752041,
+        "5328": 0.003015993539417474,
+        "5381": -0.003078543084802557,
+        "5383": -0.0012499812394595965,
+        "5426": -0.0028191058513719965,
+        "5457": 0.0012221758589926516,
+        "5481": 0.0006339373573607408,
+        "5487": -0.005859795159814931,
+        "5490": -0.007434967120750182,
+        "5498": -0.007909754080048117,
+        "5607": -0.0041071513926018936,
+        "5820": 0.001276134291807264,
+        "5876": 0.0011837367491923517,
+        "5906": 0.00404777133992272,
+        "6124": -0.002567274589728057,
+        "6158": 0.006390838131467419,
+        "6163": 0.0014053971829635268,
+        "6166": -0.01044142356631833,
+        "6170": 0.00020186940443122953,
+        "6172": -0.0072877800266257274,
+        "6185": 0.008336078454351734,
+        "6186": -0.0022192900086396242,
+        "6188": 0.00920032108732339,
+        "6196": -0.007284004271702714,
+        "6215": -0.006866402302081827,
+        "6217": 0.024118916712757576,
+        "6230": 0.007842147159379694,
+        "6233": 0.0007439814335291126,
+        "6234": -0.0006564151934500557,
+        "6243": -0.004606052966619359,
+        "6245": 0.00508415819944653,
+        "6248": 0.008492622301730948,
+        "6266": -0.0064422929736554346,
+        "6276": -0.015311310676721542,
+        "6278": -0.0023439427923687976,
+        "6284": -0.00034314958565720736,
+        "6289": -0.0005905772290615656,
+        "6290": -0.0006099195937594028,
+        "6411": -0.002109195439859372,
+        "6415": 0.007566769213153125,
+        "6418": 0.004713377402577004,
+        "6426": -0.003327140506519549,
+        "6431": 0.003473256373704864,
+        "6470": -0.0066525974837081244,
+        "6486": -0.004126046200231023,
+        "6488": -0.008215558592436278,
+        "6510": 0.019526973329712056,
+        "6530": -0.004201996303958942,
+        "6531": -0.00024397408482932409,
+        "6533": 0.0020665426324563293,
+        "6538": -0.005603560272137934,
+        "6568": 0.003340077182838747,
+        "6578": -0.0016982979367211727,
+        "6590": -0.012597346171818626,
+        "6616": 0.005625178226777433,
+        "6667": 0.0777589928977032,
+        "6683": 0.004775393763553593,
+        "8034": -0.009758442392983508,
+        "8038": 0.004888565261720382,
+        "8040": 0.01291705867238393,
+        "8047": -0.0015732739065397656,
+        "8059": -0.0026284104655892124,
+        "8067": -0.001976972106592915,
+        "8081": -0.00482404562767344,
+        "8086": 0.001659284720383177,
+        "8182": -0.004013337883273832,
+        "8210": -0.0023666315438379214,
+        "8215": 1.2676360310320952e-05,
+        "8240": -0.0019938640243713415,
+        "8277": -0.0022255651337081345,
+        "8279": -0.0005589479934581544,
+        "8462": 0.008812350649555,
+        "8928": -0.0037029402629892997,
+        "8933": 0.00745033110043158,
+        "8940": -0.006775175737925686,
+        "9935": 0.004675941574382611,
+        "9938": 0.002304461055614043,
+        "9946": -0.0004558832980664254,
+        "9958": -0.0031459344476816127
+      },
+      "top_symbols": [
+        [
+          "6667",
+          0.0777589928977032
+        ],
+        [
+          "6217",
+          0.024118916712757576
+        ],
+        [
+          "3535",
+          0.022667117159963193
+        ],
+        [
+          "6510",
+          0.019526973329712056
+        ],
+        [
+          "2387",
+          0.018984799732388254
+        ]
+      ],
+      "unknown_quote_code_days": 16,
+      "unknown_quote_gross_ntd": 1798511.619842276,
+      "unknown_rights_events": 2
+    },
+    "paired": {
+      "gap": 0.004653531992994359,
+      "linked": {
+        "carino": {
+          "add": -0.03905564342291706,
+          "corporate": 0.0025548477560938493,
+          "entry": 0.006303829485023813,
+          "exit": -6.451717112000553e-05,
+          "fees": 0.010391004053635716,
+          "g_reduction": 0.016677073821175267,
+          "holding": 0.022723517335588122,
+          "other_rebalance": -0.012950877639974578,
+          "rounding": 6.623484481886766e-17,
+          "underexposure": -0.0021922140676660473,
+          "unknown_close": 0.00026651184315521284
+        },
+        "forward": {
+          "add": -0.035681676725083177,
+          "corporate": 0.002584679311458288,
+          "entry": 0.006316982801288522,
+          "exit": -6.280779129416169e-05,
+          "fees": 0.010542868470168562,
+          "g_reduction": 0.017108203742814476,
+          "holding": 0.018557861631782833,
+          "other_rebalance": -0.013210887718974591,
+          "rounding": 5.72776692391457e-17,
+          "underexposure": -0.0017711979029908752,
+          "unknown_close": 0.00026950617382443
+        },
+        "reverse": {
+          "add": -0.04266863841833434,
+          "corporate": 0.002525302064610761,
+          "entry": 0.006290548502043493,
+          "exit": -6.63911479309558e-05,
+          "fees": 0.010229793741080191,
+          "g_reduction": 0.016239593831513854,
+          "holding": 0.02716614198742642,
+          "other_rebalance": -0.012683995279240239,
+          "rounding": 7.552329738170659e-17,
+          "underexposure": -0.0026423727581125467,
+          "unknown_close": 0.00026354946993766633
+        }
+      },
+      "mean_after_open_stock_fraction_delta": -0.014975842908794595,
+      "mean_previous_exposure_delta": -0.01480471227189106
+    },
+    "v5": {
+      "basis_only_cash_benchmark_check": {
+        "0050_standalone_cash_account_return": 0.28223128799692376,
+        "gross_benchmark_break_even_nav_delta": 254069.3751304089,
+        "simple_difference_not_matched": -0.11022474556643158
+      },
+      "benchmark": 0.33515659698234557,
+      "bottom_symbols": [
+        [
+          "4958",
+          -0.023612862986378883
+        ],
+        [
+          "3629",
+          -0.019829222399557957
+        ],
+        [
+          "6276",
+          -0.01731767367368556
+        ],
+        [
+          "5210",
+          -0.014603445048582587
+        ],
+        [
+          "3105",
+          -0.01431915794598663
+        ]
+      ],
+      "buy_gross_ntd": 39255983.39648627,
+      "corporate_code_days": 18,
+      "days": 242,
+      "effects": {
+        "carino": {
+          "add": 0.007872734593173877,
+          "corporate": 0.016041566465400836,
+          "entry": -0.055783036517153495,
+          "exit": -0.001604033691207872,
+          "fees": -0.2029224219227293,
+          "g_reduction": -0.015789152519689563,
+          "holding": 0.1475366580145501,
+          "other_rebalance": 0.03424212659159185,
+          "rounding": 5.527915906291536e-16,
+          "underexposure": -0.09136769024221406,
+          "unknown_close": -0.0013768053235774693
+        },
+        "forward": {
+          "add": 0.00659104433170028,
+          "corporate": 0.01593172248541824,
+          "entry": -0.0556796050593102,
+          "exit": -0.0017165880974258974,
+          "fees": -0.20666594338604208,
+          "g_reduction": -0.016375124221563578,
+          "holding": 0.15394041214715334,
+          "other_rebalance": 0.03492240341081609,
+          "rounding": 5.82873321824737e-16,
+          "underexposure": -0.09278917538360193,
+          "unknown_close": -0.0013092007789996154
+        },
+        "reverse": {
+          "add": 0.009162455910134815,
+          "corporate": 0.01615948207051036,
+          "entry": -0.05601472440205725,
+          "exit": -0.0015069635709441945,
+          "fees": -0.199328038963376,
+          "g_reduction": -0.015220534139191333,
+          "holding": 0.14158574516332104,
+          "other_rebalance": 0.033521429004322804,
+          "rounding": 5.236868470950815e-16,
+          "underexposure": -0.09006341267826763,
+          "unknown_close": -0.0014454929463077562
+        }
+      },
+      "ending_nav": 1825135.5827124545,
+      "excess_by_trade_group": {
+        "add": 0.007872734593173877,
+        "entry": -0.055783036517153495,
+        "exit": -0.001604033691207872,
+        "g_reduction": -0.015789152519689563,
+        "other_rebalance": 0.03424212659159185
+      },
+      "fee_ntd": 273369.9132215787,
+      "first": "2019-01-02",
+      "funding_totals": {
+        "priced_unfunded_gross": 9662667.564339327,
+        "unfilled_paper_fee": 33819.33647518764,
+        "unfilled_paper_to_close": 35194.07549166783,
+        "unfunded_buy_tickets": 197.0,
+        "unfunded_gross": 9663320.458882093,
+        "unpriced_unfunded_gross": 652.894542767317
+      },
+      "g_decomposition": {
+        "g_level": -0.08446808274815057,
+        "within_g_and_clock": -0.006899607494063497
+      },
+      "gap": -0.16315005455185339,
+      "last": "2019-12-31",
+      "mean_confirmed_power_fraction": 0.25182984860703156,
+      "mean_g": 0.7785123966942149,
+      "mean_open_exposure": 0.7495171409600223,
+      "mean_prior_claim_fraction": 0.0028568041737832726,
+      "mean_prior_economic_cash_fraction": 0.25182984860703156,
+      "mean_prior_stock_exposure": 0.7453133472191852,
+      "mean_unreserved_power_fraction": 0.15519192653451727,
+      "monthly_linked_gap": {
+        "2019-01": 0.032083963441177504,
+        "2019-02": -0.022424273598665063,
+        "2019-03": 0.03598488835258761,
+        "2019-04": -0.11370551436847967,
+        "2019-05": 0.031244511322982255,
+        "2019-06": -0.04254998942771938,
+        "2019-07": 0.03138884995854513,
+        "2019-08": 0.002848589624877447,
+        "2019-09": -0.045798184914599194,
+        "2019-10": 0.01979051977454363,
+        "2019-11": 0.013299381735697375,
+        "2019-12": -0.10531279645280216
+      },
+      "nav_rounding_abs_max_ntd": 8.005940263746045e-10,
+      "nonstock_decomposition": {
+        "claims": -0.00034691314015660623,
+        "economic_cash": -0.09102077710205744
+      },
+      "opening_nav": 1557274.2272645638,
+      "regime_effects": {
+        "0050_down": {
+          "add": -0.004383772908389505,
+          "corporate": 0.0020231164349348526,
+          "days": 101.0,
+          "entry": -0.02806013278659732,
+          "exit": 0.0007282256977470395,
+          "fees": -0.08718609044310228,
+          "g_reduction": -0.03003409096059129,
+          "holding": 0.3131948677093,
+          "other_rebalance": 0.01584730092407006,
+          "rounding": 1.8222014439930077e-15,
+          "underexposure": 0.20153678390900406,
+          "unknown_close": 0.001136662420516547
+        },
+        "0050_up": {
+          "add": 0.01225650750156338,
+          "corporate": 0.014018450030465984,
+          "days": 141.0,
+          "entry": -0.027722903730556178,
+          "exit": -0.0023322593889549114,
+          "fees": -0.11573633147962707,
+          "g_reduction": 0.014244938440901729,
+          "holding": -0.1656582096947499,
+          "other_rebalance": 0.01839482566752179,
+          "rounding": -1.2694098533638542e-15,
+          "underexposure": -0.29290447415121806,
+          "unknown_close": -0.0025134677440940166
+        },
+        "G_below_full": {
+          "add": 0.0060955786104659355,
+          "corporate": 0.003806967760955641,
+          "days": 191.0,
+          "entry": -0.059428835587509984,
+          "exit": -0.0021420291215849064,
+          "fees": -0.1568442488256436,
+          "g_reduction": -0.015789152519689573,
+          "holding": -0.0031335638575067234,
+          "other_rebalance": 0.019009235918232257,
+          "rounding": -2.3044439680068255e-16,
+          "underexposure": -0.0809373911690447,
+          "unknown_close": -0.0017197383451495127
+        },
+        "G_full": {
+          "add": 0.0017771559827079427,
+          "corporate": 0.012234598704445196,
+          "days": 51.0,
+          "entry": 0.0036457990703564957,
+          "exit": 0.0005379954303770345,
+          "fees": -0.04607817309708578,
+          "g_reduction": 0.0,
+          "holding": 0.15067022187205686,
+          "other_rebalance": 0.015232890673359605,
+          "rounding": 7.83235987429837e-16,
+          "underexposure": -0.010430299073169313,
+          "unknown_close": 0.0003429330215720433
+        }
+      },
+      "residual_months": {
+        "2019-01": 0.0,
+        "2019-02": 0.00012383485424065808,
+        "2019-03": 0.0,
+        "2019-04": 0.0,
+        "2019-05": 0.0,
+        "2019-06": 0.0,
+        "2019-07": 0.0,
+        "2019-08": -0.0016342881225722631,
+        "2019-09": 0.0,
+        "2019-10": 0.0,
+        "2019-11": 0.0,
+        "2019-12": 0.00013364794475413577
+      },
+      "rights_cash_and_claim_change_ntd": 48248.0,
+      "sale_gross_ntd": 38849706.09539335,
+      "strategy": 0.17200654243049218,
+      "symbols": {
+        "1109": -0.0029398077706849516,
+        "1201": 0.0016531511446804406,
+        "1215": 0.0009721218767916326,
+        "1216": 0.0004873358637644973,
+        "1227": -0.0015042243151572473,
+        "1229": -0.0008853324088209798,
+        "1240": -0.00424105024494032,
+        "1256": -0.0033069341418427885,
+        "1268": -0.0015977640184338948,
+        "1321": -0.003855631835933294,
+        "1339": -0.0010444781152964837,
+        "1340": -0.002244235752996671,
+        "1449": -0.006747535759057759,
+        "1473": -0.0020640466041871755,
+        "1512": -0.005048337252712685,
+        "1515": 0.002057691616362439,
+        "1532": 0.001705634614259004,
+        "1569": 0.002543126702970511,
+        "1614": 0.004098156635475996,
+        "1760": 0.008148440816036011,
+        "1762": 0.01005474788240165,
+        "1784": 0.0018821515917477165,
+        "1786": -0.006157169989490374,
+        "1795": 0.006160856793782399,
+        "2065": -0.0017372384525078208,
+        "2108": -0.0032576731676396253,
+        "2230": 0.0028341240256248277,
+        "2313": -0.011292528602108463,
+        "2337": -0.0013611242437151924,
+        "2364": -0.003206315443732812,
+        "2367": -0.002882700016657389,
+        "2379": -0.004410783472961956,
+        "2387": 0.018798801825218165,
+        "2390": -0.012444175214284627,
+        "2392": 0.008530857113553537,
+        "2406": 0.005574396473735266,
+        "2429": 0.0027461032206354975,
+        "2431": -0.004911939867692581,
+        "2449": -0.0002342437532300865,
+        "2461": 0.006889105255311259,
+        "2480": -0.00987546093123716,
+        "2482": -0.004567845346842386,
+        "2485": -6.618518706205293e-05,
+        "2520": 0.011894923539723296,
+        "2546": 0.0002585628060368301,
+        "2633": -0.003891552736741738,
+        "2640": -0.0014210149759333282,
+        "2702": -0.004956336823938512,
+        "2704": -0.007453068294940723,
+        "2718": -0.008564953111765207,
+        "2726": -0.004195419698437079,
+        "2729": 0.002911722425536589,
+        "2732": -0.0018363509208789994,
+        "2734": -0.00759806610271542,
+        "2834": -0.0030156212048609667,
+        "2884": 0.0013784848012845666,
+        "2923": -0.0023567573172548514,
+        "3003": -0.0021411094097545024,
+        "3017": 0.003532483169547243,
+        "3025": -0.0014609285561361146,
+        "3027": -0.0014460068406320454,
+        "3029": -0.0033948774278429734,
+        "3037": -0.005649568591549333,
+        "3046": -0.012798464041116977,
+        "3049": -0.009418593302501943,
+        "3064": -0.007755207846392763,
+        "3071": 0.0010167102138296156,
+        "3083": 0.010485098364281234,
+        "3105": -0.01431915794598663,
+        "3131": -0.0029130420384933867,
+        "3147": 0.011572268814847688,
+        "3152": -0.0011296617037372496,
+        "3163": 0.0022900724255033055,
+        "3164": -0.0018986512850880026,
+        "3176": 0.0025135253738689054,
+        "3191": 0.007084980251527757,
+        "3205": -0.012382579477226926,
+        "3218": -0.012200593183490205,
+        "3229": -0.007041091558532665,
+        "3260": 0.000767668220106107,
+        "3272": -0.0029000132840209187,
+        "3290": -0.0021602265994268947,
+        "3293": -0.0005519262578322268,
+        "3317": -0.0041605117401529385,
+        "3321": -0.009186996693266801,
+        "3324": -0.0032330755531011666,
+        "3325": -0.003707424938692942,
+        "3363": 0.005099285709827922,
+        "3374": -0.0009972988350817344,
+        "3406": -0.0022949091966827607,
+        "3413": -0.013355920011663,
+        "3438": 0.002644052873809511,
+        "3444": 0.0011249003253409832,
+        "3466": 0.009968436583569402,
+        "3479": 0.009325055294608047,
+        "3483": 0.013357418239522918,
+        "3494": 0.0005638134181862399,
+        "3499": -0.005323473368496865,
+        "3511": 0.01430459392099446,
+        "3520": 0.0164054684041779,
+        "3535": 0.022561186026769146,
+        "3546": -0.002576830924069067,
+        "3551": -0.008786608000921722,
+        "3557": -0.0028258692462902056,
+        "3558": -0.004181554353224458,
+        "3564": -0.006329499674181828,
+        "3570": -0.002839858882072176,
+        "3583": -0.005008449339403493,
+        "3625": -2.287647256318551e-05,
+        "3629": -0.019829222399557957,
+        "3630": -0.0001270118880732503,
+        "3661": 0.017784953373190675,
+        "3664": -0.00882730719282799,
+        "3680": -0.006668824271732784,
+        "3687": -0.01155181865706131,
+        "3691": -0.004361440937989038,
+        "3693": -0.0032827991637521237,
+        "3703": -0.002285958719901739,
+        "3704": 0.003991606069061037,
+        "4154": -0.00211474512883527,
+        "4163": -0.0030168507590858577,
+        "4171": -0.000974343405986259,
+        "4303": -0.0009949886711069984,
+        "4304": 0.016709097195482192,
+        "4536": 6.360144796203253e-06,
+        "4554": 0.008469337360897075,
+        "4702": 0.011985210923322921,
+        "4728": 0.0006432606387438243,
+        "4736": 0.001452923031165513,
+        "4754": 0.003744047228158186,
+        "4763": -0.001820382398190198,
+        "4803": 3.39089842793334e-06,
+        "4903": 0.003574337736654487,
+        "4908": 0.01156142007330201,
+        "4911": 0.0017751612904457362,
+        "4943": -0.006765641904220568,
+        "4958": -0.023612862986378883,
+        "4960": -0.0014399565825073284,
+        "4968": 0.001136358190213224,
+        "4977": 0.00013833772658459928,
+        "4994": 0.0014637830487558455,
+        "4995": -0.003464286788419075,
+        "5011": -0.0026334850531014703,
+        "5206": -0.000568898067737868,
+        "5210": -0.014603445048582587,
+        "5215": -0.013696151939875644,
+        "5225": -0.012663714636033614,
+        "5234": 0.0011931543258011962,
+        "5258": -0.01066870132457325,
+        "5259": -0.004792431823415667,
+        "5263": -0.004541530349489808,
+        "5264": -5.4940092079461635e-05,
+        "5269": -0.008361634044095519,
+        "5272": 0.0008839756411612139,
+        "5274": 0.0006550572481036729,
+        "5278": -0.00491128505856342,
+        "5291": 0.008277755875443575,
+        "5299": -0.0009011848084079461,
+        "5328": 0.0030108960471813364,
+        "5381": -0.003149885546355436,
+        "5426": -0.0025026877957778334,
+        "5457": 0.0012201900504230274,
+        "5481": 0.0006329616874116657,
+        "5487": -0.006735159812369618,
+        "5490": -0.0074270399680595595,
+        "5498": -0.00794979218277116,
+        "5607": -0.005315057424838897,
+        "5820": 0.0008632943235691973,
+        "5876": -0.002255541893243342,
+        "5906": 0.004040974645468115,
+        "6124": -0.002544595431639039,
+        "6158": 0.006350119995661729,
+        "6163": 0.0014001920450020437,
+        "6166": -0.010443461554974906,
+        "6170": 0.00019935948437102926,
+        "6172": -0.00724609533858151,
+        "6185": 0.008237902945164632,
+        "6186": -0.0022040935379597764,
+        "6188": 0.00938540932922238,
+        "6196": -0.00712917253020147,
+        "6215": -0.006854727976652283,
+        "6217": 0.02416927082840888,
+        "6230": 0.0032121633392935747,
+        "6233": 0.0007694332297689436,
+        "6234": -0.0006570109104553699,
+        "6243": -0.004611188736041482,
+        "6245": 0.005036057877001425,
+        "6248": -0.0008426190427307101,
+        "6266": -0.00654615432370791,
+        "6276": -0.01731767367368556,
+        "6284": -0.00037560111733986367,
+        "6289": -0.0005856686170512098,
+        "6411": 0.0016907713107335654,
+        "6415": 0.007483261518801319,
+        "6418": 0.004691199307142678,
+        "6426": -0.0039831288702760715,
+        "6431": 0.0038404112150406716,
+        "6461": -0.0025537249415188094,
+        "6470": -0.00672893087388827,
+        "6486": -0.004352834220892228,
+        "6488": -0.007910225224818391,
+        "6508": -0.00037527420438148216,
+        "6510": 0.020075053025967807,
+        "6530": -0.003975944257349949,
+        "6531": -0.0002789992630282443,
+        "6533": 0.0020536355719411982,
+        "6538": -0.004849360616460663,
+        "6568": 0.0032372302344167623,
+        "6578": -0.001742366355241342,
+        "6590": -0.012566420678982846,
+        "6616": 0.006311148907093574,
+        "6667": 0.09236730396386363,
+        "6683": 0.005083915313858059,
+        "8034": -0.009849092284515734,
+        "8038": 0.00488056586953296,
+        "8040": 0.0145503963844365,
+        "8059": -0.0034699900200159846,
+        "8067": -0.001973400391615793,
+        "8081": -0.005095979018801834,
+        "8086": 0.001613682823316493,
+        "8182": -0.0037899636008658618,
+        "8210": -0.0022660201122184738,
+        "8215": 6.96224721788747e-06,
+        "8240": -0.002267462654052685,
+        "8277": -0.0021349039488847677,
+        "8279": -0.0016218190993028216,
+        "8462": 0.009141524323378048,
+        "8482": 0.0013494855277568752,
+        "8928": -0.0036980271734062633,
+        "8933": 0.007437693979298431,
+        "8940": -0.006736466795963998,
+        "9935": 0.004557928938675818,
+        "9938": 0.00241079563182722,
+        "9946": -0.00010125956571370594,
+        "9958": -0.0023336332349903964
+      },
+      "top_symbols": [
+        [
+          "6667",
+          0.09236730396386363
+        ],
+        [
+          "6217",
+          0.02416927082840888
+        ],
+        [
+          "3535",
+          0.022561186026769146
+        ],
+        [
+          "6510",
+          0.020075053025967807
+        ],
+        [
+          "2387",
+          0.018798801825218165
+        ]
+      ],
+      "unknown_quote_code_days": 9,
+      "unknown_quote_gross_ntd": 1081344.2585102515,
+      "unknown_rights_events": 3
+    }
+  },
+  "benchmark": {
+    "annual": {
+      "2017": 0.17969462381478274,
+      "2018": -0.049510615455337414,
+      "2019": 0.3351565969823449,
+      "2020": 0.3108440481411119,
+      "2021": 0.21970900699444207,
+      "2022": -0.21341593507213996,
+      "2023": 0.27397789124914973,
+      "2024": 0.4867147167748114,
+      "2025": 0.3685342040622257
+    },
+    "executable_same_terms_wallet": "UNKNOWN",
+    "full": {
+      "cagr": 0.19259799273100175,
+      "mdd": -0.33929220759353507,
+      "peak": "2022-01-17",
+      "recovery": "2024-02-15",
+      "recovery_status": "RECOVERED",
+      "sessions_from_peak_to_trough": 187,
+      "sessions_from_trough_to_recovery_or_archive_end": 313,
+      "terminal_multiple": 4.880301649707567,
+      "terminal_nav": 4.880301649707567,
+      "trough": "2022-10-25"
+    },
+    "identity": "Aligned 0050 gross reinvested total-return index, five suspension carries.",
+    "verification": {
+      "cagr": 0.19494408273717245,
+      "mdd": -0.33929220759353507,
+      "peak": "2022-01-17",
+      "recovery": "2024-02-15",
+      "recovery_status": "RECOVERED",
+      "sessions_from_peak_to_trough": 187,
+      "sessions_from_trough_to_recovery_or_archive_end": 313,
+      "terminal_multiple": 2.0388737384431326,
+      "terminal_nav": 4.880301649707567,
+      "trough": "2022-10-25"
+    }
+  },
+  "funding": "Confirmed preopen T+2; study fills.",
+  "prior_jev": {
+    "failure_class": "EXTERNAL_RECIPIENT_AND_SCOPE_AUTHORIZATION_UNVERIFIED",
+    "fallback_disposition": "RETAIN_AND_WAIT_FOR_COMMON_EXECUTION_EVIDENCE",
+    "outbound_data_sent": false,
+    "service_requests": 0,
+    "state": "SKIPPED",
+    "transport_status": "NOT_ATTEMPTED"
+  },
+  "prior_receipts": {
+    "JOB5-BALANCED-CAGR50-WIN60-20261119": {
+      "ci_run": "44489624857",
+      "source_sha": "3680213409883c5024e7132a10c88ad8a143f039",
+      "terminal": "fbcd205f77393a471a915b208bbbed5f816b274f"
+    },
+    "JOB5-DRAWDOWN-ENTRY-RANKING-20261121": {
+      "ci_run": "44915817653",
+      "source_sha": "e7cd1f1f48fc61f6495dd4abab5f1bf093384937",
+      "terminal": "b72dc160a3aa0cc65e3cf46096aaa78b2a506da5"
+    },
+    "JOB5-G-FINAL-ACCEPTANCE-20261122": {
+      "ci_run": "45030721307",
+      "source_sha": "4d2ff5e508ec886dcbd84fcd70a3395330f7890d",
+      "terminal": "472a452bd2b262de0d241e8e83ded8326c526b8d"
+    },
+    "JOB5-G-TWO-LEVEL-CRISIS-20261122": {
+      "ci_run": "45028794911",
+      "source_sha": "561f469a0422be31051e41787735741be463f059",
+      "terminal": "8236318f4e2a8318a03a88733638c5aaa2b9c31e"
+    },
+    "JOB5-HIGH-WIN-EXIT-GATE-20261120": {
+      "ci_run": "44748121140",
+      "source_sha": "2bcd1ffa70aea4979302bd8361e9c5ddbff4e5c2",
+      "terminal": "918c67dd342ccbf0c86f815756fcb2895f137cd7"
+    },
+    "JOB5-J52-ARCHITECTURE-JEV-COMPLETION-REVIEW-20261109": {
+      "ci_run": "42635972287",
+      "source_sha": "afd6d39072133103f18415be08b33c25dbba70f5",
+      "terminal": "050e81bb30d49554180c90854b539f45fb7ab668"
+    },
+    "JOB5-V5-BENCHMARK-GAP-ATTRIBUTION-20261120": {
+      "ci_run": "44690580600",
+      "source_sha": "6c2c7a78f0f6fdb21fff109cf21498452d2a8700",
+      "terminal": "e9882fcfe3f71e94e21e2e92024cbbe80d988b6b"
+    },
+    "JOB5-WIN-DRAWDOWN-ENTRY-EXPOSURE-20261121": {
+      "ci_run": "44899285746",
+      "source_sha": "de9906f8365f19ed361cfe46c42e2dc9517645ae",
+      "terminal": "c453bf0791fa20b0b864e28b206cc8fc6c3c141a"
+    }
+  },
+  "sessions": 2194,
+  "side_fee_bps": 35,
+  "snapshot": "08f92f94ff5ba938e5ab7e02f62d70ccf74de95d",
+  "source_pins": {
+    "CENTRAL/SPEC.md": {
+      "bytes": 12869,
+      "sha256_git_bytes": "9eb2fed0a7cc51895e882419655eb870593b1ed06eb04cc8c8488d217110a4c0"
+    },
+    "DATA/derived/job3_revision/0050_total_return_20260921/0050_total_return_daily_2017_2025.csv": {
+      "bytes": 135662,
+      "prior_sha256_windows_crlf": "df6dc66a60ffb3e5dea39a921f197ce712455daca88565e05835c3de71a0f954",
+      "sha256_git_bytes": "54346ff6987322590bca678887939af99f5fd6b3c88d7fa3d75f145039520771"
+    },
+    "DATA/derived/job4_capital_rotation_20261002/benchmark_suspension_references.csv": {
+      "bytes": 2187,
+      "sha256_git_bytes": "b161cd43e38dd86e5909db7e2388df7c03b2a19bb033f24cbe4e12c03ae97c36"
+    },
+    "DATA/derived/job4_capital_rotation_20261002/w13_feasible_band/daily.csv.gz": {
+      "bytes": 8954797,
+      "sha256_git_bytes": "df72279e15fa5ecaf04ca735cfbb74c8ff4e110d7ad8658fdc0a8726ae1cb2dd"
+    },
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w13-feasible-band-comparison.json": {
+      "bytes": 2016379,
+      "sha256_git_bytes": "d0267c1eb9fed57cf64e28c86f15afd144dae6f233706633f46dd3e650545474"
+    },
+    "RESULTS/JOB4-CAPITAL-ROTATION-REOPEN-20261002/w2-benchmark-calendar.json": {
+      "bytes": 32070,
+      "prior_sha256_windows_crlf": "c9ba6c39baa74afb372842b858f34403b9e2aeb8ea6c1ecedcc1155fd18dc54b",
+      "sha256_git_bytes": "803715d926b0eec826048349b3bb991f3df1fa888cbea68fb5c6182519b82caa"
+    },
+    "RESULTS/JOB5-2018-35BPS-REPLAY-PREP-20261108/EVIDENCE/replay-prep.json": {
+      "bytes": 21608,
+      "sha256_git_bytes": "3dacc0f7f65f7891ed6259dd00320df98f1933a677ee77ee238d8c84f7933b94"
+    },
+    "RESULTS/JOB5-BALANCED-CAGR50-WIN60-20261119/EVIDENCE/artifact-index.json": {
+      "bytes": 2618,
+      "sha256_git_bytes": "3421a9e6c90b37fcf463ebd4095b531adc6aca9a1e7546a582bec5e37bf9ae58"
+    },
+    "RESULTS/JOB5-BALANCED-CAGR50-WIN60-20261119/EVIDENCE/entry_and_winner_add-ledger.json.gz": {
+      "bytes": 2809018,
+      "sha256_git_bytes": "e1a927d56b297629c94307391b1dc0e635fa603d203f68880e496a5e0bc2e08c"
+    },
+    "RESULTS/JOB5-BALANCED-CAGR50-WIN60-20261119/EVIDENCE/frontier.json": {
+      "bytes": 112129,
+      "sha256_git_bytes": "e7811d26b63f7e65247207be8dafa98cd7fcf11ddafaf15f62aa1e9d17263aba"
+    },
+    "RESULTS/JOB5-BALANCED-CAGR50-WIN60-20261119/EVIDENCE/weak_market_entry_top20-episodes.json.gz": {
+      "bytes": 81285,
+      "sha256_git_bytes": "28f15949bcd3266ddfc46a997eaf5cfbc3016495fa9826d3966b6fbad6808faa"
+    },
+    "RESULTS/JOB5-BALANCED-CAGR50-WIN60-20261119/EVIDENCE/weak_market_entry_top20-ledger.json.gz": {
+      "bytes": 3070100,
+      "sha256_git_bytes": "5e59f22de0a77ae401aeb1d034015d44285ddcb0e95350a486bbd07551a2f376"
+    },
+    "RESULTS/JOB5-DRAWDOWN-ENTRY-RANKING-20261121/EVIDENCE/artifact-index.json": {
+      "bytes": 3438,
+      "sha256_git_bytes": "1bd323e1acfa887aed2407b65f2c1e487458f5b0e665217631fbc0f728f310e5"
+    },
+    "RESULTS/JOB5-DRAWDOWN-ENTRY-RANKING-20261121/EVIDENCE/comparison.json": {
+      "bytes": 40358,
+      "sha256_git_bytes": "2760be47e9ac46bf62d8d8471d6e28e9a813e01c40169e171f9b8facb2b2846b"
+    },
+    "RESULTS/JOB5-DRAWDOWN-ENTRY-RANKING-20261121/EVIDENCE/ranking-ledger.json.gz": {
+      "bytes": 3220195,
+      "sha256_git_bytes": "00e2329dfffef9e7da73e6ab0d7ce08de382f3a35ecba9000454cd0a1a2de153"
+    },
+    "RESULTS/JOB5-G-FINAL-ACCEPTANCE-20261122/REPORT.md": {
+      "bytes": 2629,
+      "sha256_git_bytes": "a421029ef93b4e70f43c1b20e0020b1f3c31de02a697ecbccab73df752dc311a"
+    },
+    "RESULTS/JOB5-G-TWO-LEVEL-CRISIS-20261122/EVIDENCE/historical-comparison.json": {
+      "bytes": 211219,
+      "sha256_git_bytes": "7036cc080089155d69bf032700e24567c9f677195ec1ef9ade7c28a0543bf27a"
+    },
+    "RESULTS/JOB5-G-TWO-LEVEL-CRISIS-20261122/EVIDENCE/strict-comparison.json": {
+      "bytes": 1516255,
+      "sha256_git_bytes": "cd07b0158c36da80ff03435ab3fe8187872f4c520c2a4c2cf90f6d61f2d8f43c"
+    },
+    "RESULTS/JOB5-G-TWO-LEVEL-CRISIS-20261122/EVIDENCE/strict_red_only-ledger.json.gz": {
+      "bytes": 2698379,
+      "sha256_git_bytes": "c642e379ad311e5054cf31e3ce3a502e9594edb655a6c4b378a0479a2269103e"
+    },
+    "RESULTS/JOB5-G-TWO-LEVEL-CRISIS-20261122/EVIDENCE/strict_two_level-ledger.json.gz": {
+      "bytes": 2788832,
+      "sha256_git_bytes": "3263f06fb1e5dafaf5e517a08d27b2b7a2b962479f173b19034c91ed49fc7405"
+    },
+    "RESULTS/JOB5-G-TWO-LEVEL-CRISIS-20261122/EVIDENCE/two-level-ledger.json.gz": {
+      "bytes": 3026943,
+      "sha256_git_bytes": "d4ff1b9ba54f806c91a41c5cd501fcfd219d34ce7d004ec0b54bda330c1c3407"
+    },
+    "RESULTS/JOB5-HIGH-WIN-EXIT-GATE-20261120/EVIDENCE/artifact-index.json": {
+      "bytes": 3985,
+      "sha256_git_bytes": "4d28f5259763358b2911d2007bcee553753f6c8a80309e6a884974cd1716c938"
+    },
+    "RESULTS/JOB5-HIGH-WIN-EXIT-GATE-20261120/EVIDENCE/comparison.json": {
+      "bytes": 31706,
+      "sha256_git_bytes": "ed80efdc9195372d89344d2a984e7f290c944dc19b032ddec35a52e4aa01c273"
+    },
+    "RESULTS/JOB5-HIGH-WIN-EXIT-GATE-20261120/EVIDENCE/conditional-ledger.json.gz": {
+      "bytes": 2862867,
+      "sha256_git_bytes": "d2ffa812fad61176cd55c0a1731cfa2fad3219d7e3a9b3b32c88b5473d5381ad"
+    },
+    "RESULTS/JOB5-HIGH-WIN-EXIT-GATE-20261120/EVIDENCE/partial-ledger.json.gz": {
+      "bytes": 2910310,
+      "sha256_git_bytes": "9879cf131e1c92f8c5b7224e767fec959d2a4a8a35d90aa5c5c74915001c3630"
+    },
+    "RESULTS/JOB5-J52-ARCHITECTURE-JEV-COMPLETION-REVIEW-20261109/EVIDENCE/artifact-index.json": {
+      "bytes": 2126,
+      "sha256_git_bytes": "d904fe109bcde9717e26f24bf3945413e7b928c07f88ea7346761156c9c8c0db"
+    },
+    "RESULTS/JOB5-J52-ARCHITECTURE-JEV-COMPLETION-REVIEW-20261109/EVIDENCE/jev-review-receipt.json": {
+      "bytes": 3683,
+      "sha256_git_bytes": "563676b7510facfa985856e92a8a4146baf070c136a5b8f6df884d805a85c92d"
+    },
+    "RESULTS/JOB5-V5-BENCHMARK-GAP-ATTRIBUTION-20261120/EVIDENCE/annual-bridge.json": {
+      "bytes": 129710,
+      "sha256_git_bytes": "52568d969507a8a66fb72c5015add45f7025b450a33e007cc092d71801d77414"
+    },
+    "RESULTS/JOB5-V5-BENCHMARK-GAP-ATTRIBUTION-20261120/EVIDENCE/artifact-index.json": {
+      "bytes": 1012,
+      "sha256_git_bytes": "18cd8e0db50d4061bf21964f7fb5b0dfcfbda7b227122161399a12ef8f3f2e5f"
+    },
+    "RESULTS/JOB5-V5-BENCHMARK-GAP-ATTRIBUTION-20261120/EVIDENCE/data-index.json": {
+      "bytes": 1979,
+      "sha256_git_bytes": "f40481828c06e6367814f9af1a59b9a3f7cafba994b3f8dd4f2c0110764f4413"
+    },
+    "RESULTS/JOB5-V5-BENCHMARK-GAP-ATTRIBUTION-20261120/EVIDENCE/paired-gap.json": {
+      "bytes": 6743,
+      "sha256_git_bytes": "cb8f85640ea1e9285290db96c96e19e1493443d681fa32f1c37c789f98898a15"
+    },
+    "RESULTS/JOB5-WIN-DRAWDOWN-ENTRY-EXPOSURE-20261121/EVIDENCE/artifact-index.json": {
+      "bytes": 3870,
+      "sha256_git_bytes": "637c1d2d659178a26b757429f69996279ea3e671d91ccecaec4b7f57d653770f"
+    },
+    "RESULTS/JOB5-WIN-DRAWDOWN-ENTRY-EXPOSURE-20261121/EVIDENCE/comparison.json": {
+      "bytes": 61939,
+      "sha256_git_bytes": "1f6d346f47ad07e9c9ff9b48d10f0207c79f6034af7bbdfb652f2145cca6aa21"
+    },
+    "RESULTS/JOB5-WIN-DRAWDOWN-ENTRY-EXPOSURE-20261121/EVIDENCE/entry_only-ledger.json.gz": {
+      "bytes": 3172095,
+      "sha256_git_bytes": "39562946c115277579c2253edf9708029be697efd0a94b73148f108919385fa6"
+    },
+    "RESULTS/JOB5-WIN-DRAWDOWN-ENTRY-EXPOSURE-20261121/EVIDENCE/fixed_on_check-ledger.json.gz": {
+      "bytes": 3113449,
+      "sha256_git_bytes": "6c4835f7ba963e71b2faef1c665ad061bcb773b6cc0eeab3d77c3910b00339c8"
+    },
+    "RESULTS/JOB5-WIN-DRAWDOWN-ENTRY-EXPOSURE-20261121/EVIDENCE/joint-ledger.json.gz": {
+      "bytes": 3295319,
+      "sha256_git_bytes": "6fef5ff1deb07da639a447cd55a6992e1373d0fa1668085b4f2f995549fc58d9"
+    },
+    "RESULTS/JOB5-WIN-DRAWDOWN-ENTRY-EXPOSURE-20261121/EVIDENCE/matched_fixed_cap-ledger.json.gz": {
+      "bytes": 3480385,
+      "sha256_git_bytes": "854a79e43e6d096e53beec7a07473cc7484769ef94e57f9735d1435997200dbb"
+    },
+    "RESULTS/JOB5-WIN-DRAWDOWN-ENTRY-EXPOSURE-20261121/EVIDENCE/risk_cap_only-ledger.json.gz": {
+      "bytes": 3220894,
+      "sha256_git_bytes": "023e9639f462bdad882fe414502bd085e579616088176c0c1e6a5f0f69921811"
+    }
+  },
+  "split": "2022-01-03",
+  "uses_2026_outcomes": false,
+  "years": [
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+  ]
+}
