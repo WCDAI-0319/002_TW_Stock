@@ -1,0 +1,363 @@
+{
+  "call": {
+    "task_id": "JOB5-NOVEMBER-G-EVENT-SOURCES-20261122",
+    "subtask_id": "p2-p3-source-audit",
+    "packet_sha256": "f319fbc927a9efcd212c5cf6910a4d44ee27b7f3405bf497c57580e586ca3ed4",
+    "native_tool": "collaboration.followup_task",
+    "arguments": {
+      "target": "/root/entry_cap_audit",
+      "message": "Execute only this existing TASK subtask contract. Do not expand scope. Return findings and native runtime evidence separately; UNKNOWN stays UNKNOWN.\n{\"completed_dependencies\": [], \"completion_criteria\": [\"List exact admissible series and timestamp evidence or missing date ranges\", \"Keep proxy and original identities distinct\"], \"current_main_configuration\": {\"automatic\": true, \"model\": \"gpt-6.1-sol\", \"profile\": \"SOL_HIGH\", \"reasoning\": \"high\"}, \"decomposition_reason\": \"P2-P3 clock and coverage verification is independent of Taiwanese prices.\", \"delegation_triggers\": {\"different_requested_configuration\": true, \"parallel_independent\": true}, \"deliverable\": \"P2-P3 original source identity and publication gaps\", \"dependencies\": [], \"dispatch_required\": true, \"existing_agent\": {\"agent_id\": \"/root/entry_cap_audit\", \"context_fit\": true, \"requested_configuration\": {\"model\": \"gpt-6.1-terra\", \"profile\": \"TERRA_MEDIUM\", \"reasoning\": \"medium\"}, \"saved\": true, \"status\": \"completed\"}, \"expected_tokens\": \"UNKNOWN\", \"expected_wall_seconds\": \"UNKNOWN\", \"host_scope_enforcement\": \"read/write contract; host sandbox not certified\", \"native_agent_id\": null, \"native_work_started\": false, \"objective\": \"Read-only 002 P2-P3 source audit for 2026-11-02 through 11-20. Consult frozen sensor matrix and public primary FRED/ALFRED/CBOE/TAIFEX or owners. Identify original series, first-release vintage/clock, gaps, and concrete endpoint evidence or unavailability. No writes, external accounts, other repos or strategy outcomes. Main Writer covers TWSE P1/calendar/0050 and packages evidence.\", \"observed_effort\": \"UNKNOWN\", \"observed_model\": \"UNKNOWN\", \"packet_sha256\": \"f319fbc927a9efcd212c5cf6910a4d44ee27b7f3405bf497c57580e586ca3ed4\", \"parallel_independent\": true, \"read_scopes\": [\"CENTRAL/CODEX_INPUT.md\", \"CODE/tw_g\", \"MODEL/TW_G\", \"DATA/derived/job2_block_e/allocation_candidates_20260921_v3/light_switch_015_replay\", \"RESULTS/JOB5-G-WARNING-REENTRY-20261122/EVIDENCE/event-input.md\"], \"ready_to_dispatch\": true, \"reuse\": \"Previous seven-pool reviewer with saved completion and matching Terra medium.\", \"reuse_decision\": \"reuse_requested_configuration\", \"role\": \"read_only_reviewer\", \"route\": {\"authorization_changed\": false, \"automatic\": true, \"configuration_source\": \"current_mapping\", \"eligible_profiles\": [\"TERRA_MEDIUM\"], \"execution_allowed\": true, \"fix_priority\": null, \"fix_reason\": null, \"governance_impact\": null, \"jev\": {\"status\": \"not_requested\"}, \"jev_triggers\": [], \"kind\": \"research\", \"main_recommendation_reason\": \"Sole Writer integrates admitted releases and event clock\", \"mapping_digest\": \"73020ed44cbd8bba73edb72e6633d6407bf209cb77cd2eb4742cdf5004e7ef8d\", \"native_work_started\": false, \"note\": \"Runtime request only; task scope and actual host admission remain separate.\", \"observed_runtime\": null, \"profile\": \"TERRA_MEDIUM\", \"reason\": null, \"recommended_main_effort\": \"high\", \"recommended_main_model\": \"gpt-6.1-sol\", \"recommended_main_profile\": \"SOL_HIGH\", \"recommended_main_work_class\": \"L3\", \"requested_model\": \"gpt-6.1-terra\", \"requested_reasoning\": \"medium\", \"requires_user_decision\": false, \"resolution_reused\": false, \"runtime_plan_digest\": \"214865520ebb6ba62a5c70d09913c1bde3b9fdec2ee2fe538c3cf57630bfad85\", \"skills\": [\"research\"], \"task_id\": \"JOB5-NOVEMBER-G-EVENT-SOURCES-20261122\", \"work_class\": \"L2\"}, \"runtime_configuration_certification\": \"UNKNOWN\", \"schedule\": \"parallel\", \"subtask_id\": \"p2-p3-source-audit\", \"task_id\": \"JOB5-NOVEMBER-G-EVENT-SOURCES-20261122\", \"write_scopes\": []}"
+    },
+    "requested_configuration": {
+      "profile": "TERRA_MEDIUM",
+      "model": "gpt-6.1-terra",
+      "reasoning": "medium"
+    },
+    "host_schema_digest": "69d11f9702c366f19fc100c7f2d67b9788837318e5c3d4669e59dba3881a24ed",
+    "host_schema_evidence_ref": "active-harness/collaboration.followup_task",
+    "native_work_started": false,
+    "observed_model": "UNKNOWN",
+    "observed_effort": "UNKNOWN",
+    "native_call_sha256": "3f36ff1e0f273a5c05ce288c004b2f9dbabe5c510a955a4a4f4acba0ed84ee5e"
+  },
+  "packet": {
+    "task_id": "JOB5-NOVEMBER-G-EVENT-SOURCES-20261122",
+    "subtask_id": "p2-p3-source-audit",
+    "role": "read_only_reviewer",
+    "objective": "Read-only 002 P2-P3 source audit for 2026-11-02 through 11-20. Consult frozen sensor matrix and public primary FRED/ALFRED/CBOE/TAIFEX or owners. Identify original series, first-release vintage/clock, gaps, and concrete endpoint evidence or unavailability. No writes, external accounts, other repos or strategy outcomes. Main Writer covers TWSE P1/calendar/0050 and packages evidence.",
+    "read_scopes": [
+      "CENTRAL/CODEX_INPUT.md",
+      "CODE/tw_g",
+      "MODEL/TW_G",
+      "DATA/derived/job2_block_e/allocation_candidates_20260921_v3/light_switch_015_replay",
+      "RESULTS/JOB5-G-WARNING-REENTRY-20261122/EVIDENCE/event-input.md"
+    ],
+    "write_scopes": [],
+    "dependencies": [],
+    "completed_dependencies": [],
+    "deliverable": "P2-P3 original source identity and publication gaps",
+    "completion_criteria": [
+      "List exact admissible series and timestamp evidence or missing date ranges",
+      "Keep proxy and original identities distinct"
+    ],
+    "decomposition_reason": "P2-P3 clock and coverage verification is independent of Taiwanese prices.",
+    "reuse": "Previous seven-pool reviewer with saved completion and matching Terra medium.",
+    "expected_wall_seconds": "UNKNOWN",
+    "expected_tokens": "UNKNOWN",
+    "parallel_independent": true,
+    "current_main_configuration": {
+      "profile": "SOL_HIGH",
+      "model": "gpt-6.1-sol",
+      "reasoning": "high",
+      "automatic": true
+    },
+    "existing_agent": {
+      "agent_id": "/root/entry_cap_audit",
+      "status": "completed",
+      "saved": true,
+      "context_fit": true,
+      "requested_configuration": {
+        "profile": "TERRA_MEDIUM",
+        "model": "gpt-6.1-terra",
+        "reasoning": "medium"
+      }
+    },
+    "route": {
+      "kind": "research",
+      "profile": "TERRA_MEDIUM",
+      "requested_model": "gpt-6.1-terra",
+      "requested_reasoning": "medium",
+      "reason": null,
+      "skills": [
+        "research"
+      ],
+      "automatic": true,
+      "work_class": "L2",
+      "eligible_profiles": [
+        "TERRA_MEDIUM"
+      ],
+      "recommended_main_work_class": "L3",
+      "recommended_main_profile": "SOL_HIGH",
+      "recommended_main_model": "gpt-6.1-sol",
+      "recommended_main_effort": "high",
+      "main_recommendation_reason": "Sole Writer integrates admitted releases and event clock",
+      "fix_priority": null,
+      "fix_reason": null,
+      "governance_impact": null,
+      "requires_user_decision": false,
+      "execution_allowed": true,
+      "authorization_changed": false,
+      "task_id": "JOB5-NOVEMBER-G-EVENT-SOURCES-20261122",
+      "mapping_digest": "73020ed44cbd8bba73edb72e6633d6407bf209cb77cd2eb4742cdf5004e7ef8d",
+      "runtime_plan_digest": "214865520ebb6ba62a5c70d09913c1bde3b9fdec2ee2fe538c3cf57630bfad85",
+      "configuration_source": "current_mapping",
+      "resolution_reused": false,
+      "native_work_started": false,
+      "observed_runtime": null,
+      "jev": {
+        "status": "not_requested"
+      },
+      "jev_triggers": [],
+      "note": "Runtime request only; task scope and actual host admission remain separate."
+    },
+    "dispatch_required": true,
+    "ready_to_dispatch": true,
+    "schedule": "parallel",
+    "reuse_decision": "reuse_requested_configuration",
+    "runtime_configuration_certification": "UNKNOWN",
+    "delegation_triggers": {
+      "parallel_independent": true,
+      "different_requested_configuration": true
+    },
+    "native_work_started": false,
+    "observed_model": "UNKNOWN",
+    "observed_effort": "UNKNOWN",
+    "native_agent_id": null,
+    "host_scope_enforcement": "read/write contract; host sandbox not certified",
+    "packet_sha256": "f319fbc927a9efcd212c5cf6910a4d44ee27b7f3405bf497c57580e586ca3ed4"
+  },
+  "receipt": {
+    "task_id": "JOB5-NOVEMBER-G-EVENT-SOURCES-20261122",
+    "subtask_id": "p2-p3-source-audit",
+    "packet_sha256": "f319fbc927a9efcd212c5cf6910a4d44ee27b7f3405bf497c57580e586ca3ed4",
+    "native_tool": "collaboration.followup_task",
+    "native_call_sha256": "3f36ff1e0f273a5c05ce288c004b2f9dbabe5c510a955a4a4f4acba0ed84ee5e",
+    "agent_id": "/root/entry_cap_audit",
+    "native_response": null,
+    "response_evidence_ref": "codex-thread/01a1b917-f969-71b0-b767-72d2cc294418/turn/01a20337-f9f9-7600-8657-34c3597355ba/fco_01a20339-a059-7011-8ef8-b37bddbb570e",
+    "status": "completed",
+    "completion_event": {
+      "type": "FINAL_ANSWER",
+      "sender": "/root/entry_cap_audit",
+      "payload": "已回報 P2、P3 的原始指標、代理資料區分及事件窗資料缺口。\n\n聯準會 SLOOS 的發布時間已由原件確認；其兩項首發數值及其他指標在事件窗內的逐日資料與可用時間仍為 **UNKNOWN**。部分公開資料端點未能在本次查閱中取得，這不代表資料不存在。\n\n實際模型、effort 和原生受理認證均為 **UNKNOWN**。"
+    },
+    "completion_evidence_ref": "codex-thread/01a1b917-f969-71b0-b767-72d2cc294418/turn/01a20337-f9f9-7600-8657-34c3597355ba/amsg_01a2033a-c050-7033-9487-c0b6e4647f4b",
+    "report": "已回報 P2、P3 的原始指標、代理資料區分及事件窗資料缺口。\n\n聯準會 SLOOS 的發布時間已由原件確認；其兩項首發數值及其他指標在事件窗內的逐日資料與可用時間仍為 **UNKNOWN**。部分公開資料端點未能在本次查閱中取得，這不代表資料不存在。\n\n實際模型、effort 和原生受理認證均為 **UNKNOWN**。",
+    "runtime_observation": {
+      "model": "UNKNOWN",
+      "effort": "UNKNOWN"
+    }
+  },
+  "integration": {
+    "task_id": "JOB5-NOVEMBER-G-EVENT-SOURCES-20261122",
+    "subtask_id": "p2-p3-source-audit",
+    "native_admitted": true,
+    "agent_id": "/root/entry_cap_audit",
+    "native_tool": "collaboration.followup_task",
+    "native_work_started": true,
+    "completed": true,
+    "completion_verified": true,
+    "completion_event_sha256": "a233da701ebd109a810bb8dc8beb48ea8e618d5f308d864235d0071842417b12",
+    "evidence_mode": "CALL_BOUND",
+    "observed_model": "UNKNOWN",
+    "observed_effort": "UNKNOWN",
+    "report": "已回報 P2、P3 的原始指標、代理資料區分及事件窗資料缺口。\n\n聯準會 SLOOS 的發布時間已由原件確認；其兩項首發數值及其他指標在事件窗內的逐日資料與可用時間仍為 **UNKNOWN**。部分公開資料端點未能在本次查閱中取得，這不代表資料不存在。\n\n實際模型、effort 和原生受理認證均為 **UNKNOWN**。",
+    "integration_decision": "PENDING_PARENT_REVIEW",
+    "note": "Caller-supplied native receipt is correlated, not host authentication or task authorization"
+  },
+  "runtime_plan": {
+    "task_id": "JOB5-NOVEMBER-G-EVENT-SOURCES-20261122",
+    "mapping_digest": "73020ed44cbd8bba73edb72e6633d6407bf209cb77cd2eb4742cdf5004e7ef8d",
+    "runtime_snapshot": {
+      "governance_impacts": {
+        "format": "L1",
+        "local": "L2",
+        "boundary": "L3",
+        "complex_debug": "L4",
+        "design": "L5",
+        "cross_layer": "L6"
+      },
+      "fix_priorities": [
+        "必修",
+        "順手修",
+        "暫不修"
+      ],
+      "rule": "Each explicit work class maps to one profile; task kind selects Skills only. User-approved current mapping: L1 Luna medium, L2 Terra medium, L3 Sol high, L4 Sol xhigh, L5 Sol max. L4/L5 need specific reasons. L6 Astra xhigh stays sealed pending concrete scope and direct user approval. SOL_MAX is eligible only through L5; other legacy/Pro profiles retain model/effort meanings and remain nonautomatic. Accepted runtime snapshots resume unchanged; the current mapping applies only to newly resolved work. Runtime eligibility and advertised host availability are not execution or observed configuration evidence.",
+      "work_classes": {
+        "L1": {
+          "description": "Explicit extraction, location, formatting or literal comparison; no new logic judgment",
+          "profile": "LUNA_MEDIUM"
+        },
+        "L2": {
+          "description": "Approved bounded implementation, tests and fixed-method analysis; accounting/PIT/backtest integration remains L3",
+          "profile": "TERRA_MEDIUM"
+        },
+        "L3": {
+          "description": "Accounting, PIT, execution, settlement, buying power, important implementation or authority boundaries",
+          "profile": "SOL_HIGH"
+        },
+        "L4": {
+          "description": "Located complex technical debugging after ordinary methods proved insufficient",
+          "reason_required": true,
+          "profile": "SOL_XHIGH"
+        },
+        "L5": {
+          "description": "Unclear direction, new design, conflicting evidence or major tradeoffs",
+          "reason_required": true,
+          "profile": "SOL_MAX"
+        },
+        "L6": {
+          "description": "Hardest cross-layer problem; concrete Codex recommendation and direct user scope approval required",
+          "reason_required": true,
+          "profile": "ASTRA_XHIGH"
+        }
+      },
+      "legacy_profiles": {
+        "LUNA_LOW": {
+          "model": "gpt-6-luna",
+          "reasoning": "low",
+          "automatic": false,
+          "legacy": true
+        },
+        "ASTRA_HIGH": {
+          "model": "gpt-6-astra",
+          "reasoning": "high",
+          "automatic": false,
+          "legacy": true
+        },
+        "ASTRA_MAX": {
+          "model": "gpt-6-astra",
+          "reasoning": "max",
+          "automatic": false,
+          "legacy": true
+        },
+        "PRO": {
+          "model": null,
+          "reasoning": null,
+          "automatic": false,
+          "host_capability_check_required": true,
+          "legacy": true
+        },
+        "LUNA_HIGH": {
+          "model": "gpt-6-luna",
+          "reasoning": "high",
+          "automatic": false,
+          "legacy": true
+        },
+        "SOL_MEDIUM": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "medium",
+          "automatic": false,
+          "legacy": true
+        },
+        "ASTRA_MEDIUM": {
+          "model": "gpt-6-astra",
+          "reasoning": "medium",
+          "automatic": false,
+          "legacy": true
+        }
+      },
+      "profiles": {
+        "LUNA_LOW": {
+          "model": "gpt-6-luna",
+          "reasoning": "low",
+          "automatic": false,
+          "legacy": true
+        },
+        "ASTRA_HIGH": {
+          "model": "gpt-6-astra",
+          "reasoning": "high",
+          "automatic": false,
+          "legacy": true
+        },
+        "ASTRA_MAX": {
+          "model": "gpt-6-astra",
+          "reasoning": "max",
+          "automatic": false,
+          "legacy": true
+        },
+        "PRO": {
+          "model": null,
+          "reasoning": null,
+          "automatic": false,
+          "host_capability_check_required": true,
+          "legacy": true,
+          "host_mode": "pro"
+        },
+        "LUNA_HIGH": {
+          "model": "gpt-6-luna",
+          "reasoning": "high",
+          "automatic": false,
+          "legacy": true
+        },
+        "SOL_MEDIUM": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "medium",
+          "automatic": false,
+          "legacy": true
+        },
+        "ASTRA_MEDIUM": {
+          "model": "gpt-6-astra",
+          "reasoning": "medium",
+          "automatic": false,
+          "legacy": true
+        },
+        "ASTRA_XHIGH": {
+          "model": "gpt-6-astra",
+          "reasoning": "xhigh",
+          "display": "GPT-6 Astra / XHigh",
+          "automatic": false,
+          "sealed": true
+        },
+        "LUNA_MEDIUM": {
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "display": "GPT-6 Luna / Medium",
+          "automatic": true
+        },
+        "TERRA_MEDIUM": {
+          "model": "gpt-6.1-terra",
+          "reasoning": "medium",
+          "display": "GPT-6.1 Terra / Medium",
+          "automatic": true
+        },
+        "SOL_HIGH": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "high",
+          "display": "GPT-6.1 Sol / High",
+          "automatic": true
+        },
+        "SOL_XHIGH": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "SOL_MAX": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "max",
+          "display": "GPT-6.1 Sol / Max",
+          "automatic": true
+        }
+      }
+    },
+    "resolved_classes": {
+      "L2": {
+        "profile": "TERRA_MEDIUM",
+        "model": "gpt-6.1-terra",
+        "reasoning": "medium",
+        "automatic": true
+      },
+      "L3": {
+        "profile": "SOL_HIGH",
+        "model": "gpt-6.1-sol",
+        "reasoning": "high",
+        "automatic": true
+      }
+    },
+    "plan_digest": "214865520ebb6ba62a5c70d09913c1bde3b9fdec2ee2fe538c3cf57630bfad85",
+    "resolution_reused": false
+  },
+  "writer_context": {
+    "turn_id": "01a20337-f9f9-7600-8657-34c3597355ba",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "persisted_arguments": "OPAQUE_HOST_ARGUMENT",
+  "native_findings_ref": [
+    "codex-thread/01a1b917-f969-71b0-b767-72d2cc294418/turn/01a20337-f9f9-7600-8657-34c3597355ba/amsg_01a2033a-88a5-7cb3-ac20-5a107a34479f",
+    "codex-thread/01a1b917-f969-71b0-b767-72d2cc294418/turn/01a20337-f9f9-7600-8657-34c3597355ba/amsg_01a2033a-c3f3-7a80-bcc5-97ee006723d8"
+  ],
+  "native_call_evidence_ref": "codex-thread/01a1b917-f969-71b0-b767-72d2cc294418/turn/01a20337-f9f9-7600-8657-34c3597355ba/fc_056bbd8d66e9690c016b02df91f4a487d0a2f3697a603deda3",
+  "adoption": "Adopted original series and timing inventory. The Writer subsequently recovered Cboe, Nasdaq, CBC, TWSE and Federal Reserve source payloads and independently derived the admitted subset."
+}

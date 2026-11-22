@@ -1,0 +1,304 @@
+{
+  "complete_seven_pool_classification": "UNKNOWN",
+  "first_warning": "UNKNOWN",
+  "first_sufficient_observed_orange_condition": "2026-11-02",
+  "orange_c_days": [
+    "2026-11-02",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-09",
+    "2026-11-10",
+    "2026-11-17",
+    "2026-11-19",
+    "2026-11-20"
+  ],
+  "exact_early_warning_days": 0,
+  "separate_event_recovery": "UNRESOLVED",
+  "warning_from_complete_coverage": "UNKNOWN",
+  "venue_minutes": "09:00 Asia/Taipei",
+  "fiscal_trade_assumptions": {
+    "stock_side_cost_bps": 35,
+    "settlement": "T+2",
+    "initial_positions": "UNKNOWN",
+    "modeled_candidate_order_execution": "UNKNOWN"
+  },
+  "historical_engine_parity": {
+    "frozen_015": 2194,
+    "native_75": 2194
+  },
+  "window_g_sessions": 15,
+  "eligible_clock_rows": 195,
+  "original_ohlc_volume_sessions": 213,
+  "weekly_index_close_return": -0.17496986842852413,
+  "thresholds": {
+    "extreme": 98.5,
+    "tail": 95.0,
+    "required": 3
+  },
+  "ordinal_original_witnesses": {
+    "2026-11-02": [
+      {
+        "pool": "P3",
+        "trigger": "one_extreme",
+        "observations": [
+          {
+            "sensor_id": "P3.4",
+            "observation_date": "2026-10-30",
+            "released_at": "2026-10-30T17:16:00-04:00",
+            "available_at": "2026-11-02T01:00:00+00:00",
+            "valid_to": "2026-11-03T08:59:59+08:00",
+            "value": 98.84920634920636,
+            "lineage_kind": "ORIGINAL",
+            "clock_evidence": "NASDAQ_OFFICIAL_CLOSE_BOUND",
+            "clock_input_file": "sox-2026.json",
+            "raw_artifact_sha256": "a2ae91a1b788424c61fdcd0ba4f5f2450a47deb4f93e3fc2e67b977abc6a0d71"
+          }
+        ]
+      }
+    ],
+    "2026-11-04": [
+      {
+        "pool": "P1",
+        "trigger": "one_extreme",
+        "observations": [
+          {
+            "sensor_id": "P1.3",
+            "observation_date": "2026-11-03",
+            "released_at": "2026-11-03T23:59:59+08:00",
+            "available_at": "2026-11-04T09:00:00+08:00",
+            "valid_to": "2026-11-05T08:59:59+08:00",
+            "value": 99.0079365079365,
+            "lineage_kind": "ORIGINAL",
+            "clock_evidence": "TWSE_INTRADAY_INDEX_SAME_DAY_UPPER_BOUND",
+            "clock_input_file": "ohlc-202611.json",
+            "raw_artifact_sha256": "2c8b0982a23091436f07c66d83bd208fbaa8a567df274ed5860947cfc552365f"
+          }
+        ]
+      }
+    ],
+    "2026-11-05": [
+      {
+        "pool": "P1",
+        "trigger": "one_extreme",
+        "observations": [
+          {
+            "sensor_id": "P1.5",
+            "observation_date": "2026-11-04",
+            "released_at": "2026-11-04T23:59:59+08:00",
+            "available_at": "2026-11-05T09:00:00+08:00",
+            "valid_to": "2026-11-06T08:59:59+08:00",
+            "value": 99.29761904761904,
+            "lineage_kind": "ORIGINAL",
+            "clock_evidence": "TWSE_INTRADAY_INDEX_SAME_DAY_UPPER_BOUND",
+            "clock_input_file": "ohlc-202611.json",
+            "raw_artifact_sha256": "2c8b0982a23091436f07c66d83bd208fbaa8a567df274ed5860947cfc552365f"
+          }
+        ]
+      }
+    ],
+    "2026-11-06": [
+      {
+        "pool": "P1",
+        "trigger": "one_extreme",
+        "observations": [
+          {
+            "sensor_id": "P1.5",
+            "observation_date": "2026-11-05",
+            "released_at": "2026-11-05T23:59:59+08:00",
+            "available_at": "2026-11-06T09:00:00+08:00",
+            "valid_to": "2026-11-09T08:59:59+08:00",
+            "value": 99.61904761904762,
+            "lineage_kind": "ORIGINAL",
+            "clock_evidence": "TWSE_INTRADAY_INDEX_SAME_DAY_UPPER_BOUND",
+            "clock_input_file": "ohlc-202611.json",
+            "raw_artifact_sha256": "2c8b0982a23091436f07c66d83bd208fbaa8a567df274ed5860947cfc552365f"
+          }
+        ]
+      },
+      {
+        "pool": "P3",
+        "trigger": "one_extreme",
+        "observations": [
+          {
+            "sensor_id": "P3.4",
+            "observation_date": "2026-11-05",
+            "released_at": "2026-11-05T17:16:00-05:00",
+            "available_at": "2026-11-06T01:00:00+00:00",
+            "valid_to": "2026-11-09T08:59:59+08:00",
+            "value": 99.96031746031746,
+            "lineage_kind": "ORIGINAL",
+            "clock_evidence": "NASDAQ_OFFICIAL_CLOSE_BOUND",
+            "clock_input_file": "sox-2026.json",
+            "raw_artifact_sha256": "a2ae91a1b788424c61fdcd0ba4f5f2450a47deb4f93e3fc2e67b977abc6a0d71"
+          }
+        ]
+      }
+    ],
+    "2026-11-09": [
+      {
+        "pool": "P1",
+        "trigger": "one_extreme",
+        "observations": [
+          {
+            "sensor_id": "P1.16",
+            "observation_date": "2026-11-06",
+            "released_at": "2026-11-06T23:59:59+08:00",
+            "available_at": "2026-11-09T09:00:00+08:00",
+            "valid_to": "2026-11-10T08:59:59+08:00",
+            "value": 99.88095238095238,
+            "lineage_kind": "ORIGINAL",
+            "clock_evidence": "TWSE_INTRADAY_INDEX_SAME_DAY_UPPER_BOUND",
+            "clock_input_file": "ohlc-202611.json",
+            "raw_artifact_sha256": "2c8b0982a23091436f07c66d83bd208fbaa8a567df274ed5860947cfc552365f"
+          }
+        ]
+      }
+    ],
+    "2026-11-10": [
+      {
+        "pool": "P1",
+        "trigger": "one_extreme",
+        "observations": [
+          {
+            "sensor_id": "P1.5",
+            "observation_date": "2026-11-09",
+            "released_at": "2026-11-09T23:59:59+08:00",
+            "available_at": "2026-11-10T09:00:00+08:00",
+            "valid_to": "2026-11-11T08:59:59+08:00",
+            "value": 98.73809523809524,
+            "lineage_kind": "ORIGINAL",
+            "clock_evidence": "TWSE_INTRADAY_INDEX_SAME_DAY_UPPER_BOUND",
+            "clock_input_file": "ohlc-202611.json",
+            "raw_artifact_sha256": "2c8b0982a23091436f07c66d83bd208fbaa8a567df274ed5860947cfc552365f"
+          }
+        ]
+      }
+    ],
+    "2026-11-17": [
+      {
+        "pool": "P3",
+        "trigger": "tail_count",
+        "observations": [
+          {
+            "sensor_id": "P3.4",
+            "observation_date": "2026-11-16",
+            "released_at": "2026-11-16T17:16:00-05:00",
+            "available_at": "2026-11-17T01:00:00+00:00",
+            "valid_to": "2026-11-18T08:59:59+08:00",
+            "value": 97.1031746031746,
+            "lineage_kind": "ORIGINAL",
+            "clock_evidence": "NASDAQ_OFFICIAL_CLOSE_BOUND",
+            "clock_input_file": "sox-2026.json",
+            "raw_artifact_sha256": "a2ae91a1b788424c61fdcd0ba4f5f2450a47deb4f93e3fc2e67b977abc6a0d71"
+          },
+          {
+            "sensor_id": "P3.1",
+            "observation_date": "2026-11-16",
+            "released_at": "2026-11-16T23:59:59+08:00",
+            "available_at": "2026-11-17T01:00:00+00:00",
+            "valid_to": "2026-11-18T08:59:59+08:00",
+            "value": 96.3095238095238,
+            "lineage_kind": "ORIGINAL",
+            "clock_evidence": "TWSE_INTRADAY_INDEX_SAME_DAY_UPPER_BOUND",
+            "clock_input_file": "volume-202611.json",
+            "raw_artifact_sha256": "f9656767f8e906c43a2e465b2db7d677821348f04d0bb6771e3d85524cbaf831"
+          },
+          {
+            "sensor_id": "P3.5",
+            "observation_date": "2026-11-16",
+            "released_at": "2026-11-16T17:16:00-05:00",
+            "available_at": "2026-11-17T01:00:00+00:00",
+            "valid_to": "2026-11-18T08:59:59+08:00",
+            "value": 95.27777777777776,
+            "lineage_kind": "ORIGINAL",
+            "clock_evidence": "NASDAQ_OFFICIAL_CLOSE_BOUND",
+            "clock_input_file": "comp-2026.json",
+            "raw_artifact_sha256": "121dac1fcf14e14792f14ecce46d4f532a4fe3baaffc0e1fde835609d9f13276"
+          }
+        ]
+      }
+    ],
+    "2026-11-19": [
+      {
+        "pool": "P1",
+        "trigger": "one_extreme",
+        "observations": [
+          {
+            "sensor_id": "P1.5",
+            "observation_date": "2026-11-18",
+            "released_at": "2026-11-18T23:59:59+08:00",
+            "available_at": "2026-11-19T09:00:00+08:00",
+            "valid_to": "2026-11-20T08:59:59+08:00",
+            "value": 98.97619047619048,
+            "lineage_kind": "ORIGINAL",
+            "clock_evidence": "TWSE_INTRADAY_INDEX_SAME_DAY_UPPER_BOUND",
+            "clock_input_file": "ohlc-202611.json",
+            "raw_artifact_sha256": "2c8b0982a23091436f07c66d83bd208fbaa8a567df274ed5860947cfc552365f"
+          }
+        ]
+      }
+    ],
+    "2026-11-20": [
+      {
+        "pool": "P1",
+        "trigger": "one_extreme",
+        "observations": [
+          {
+            "sensor_id": "P1.5",
+            "observation_date": "2026-11-19",
+            "released_at": "2026-11-19T23:59:59+08:00",
+            "available_at": "2026-11-20T09:00:00+08:00",
+            "valid_to": "2026-11-23T08:59:59+08:00",
+            "value": 99.3531746031746,
+            "lineage_kind": "ORIGINAL",
+            "clock_evidence": "TWSE_INTRADAY_INDEX_SAME_DAY_UPPER_BOUND",
+            "clock_input_file": "ohlc-202611.json",
+            "raw_artifact_sha256": "2c8b0982a23091436f07c66d83bd208fbaa8a567df274ed5860947cfc552365f"
+          }
+        ]
+      },
+      {
+        "pool": "P3",
+        "trigger": "one_extreme",
+        "observations": [
+          {
+            "sensor_id": "P3.3",
+            "observation_date": "2026-11-19",
+            "released_at": "2026-11-19T16:16:00-05:00",
+            "available_at": "2026-11-20T01:00:00+00:00",
+            "valid_to": "2026-11-23T08:59:59+08:00",
+            "value": 98.6904761904762,
+            "lineage_kind": "ORIGINAL",
+            "clock_evidence": "CBOE_INTRADAY_AND_CLOSE_BOUND",
+            "clock_input_file": "vix3m-2026.csv",
+            "raw_artifact_sha256": "034fd5e08f9ce5ef806e600a51b28a76a1d85c6ea3ff978a29ca4abc67451a96"
+          }
+        ]
+      }
+    ]
+  },
+  "admitted_pool_coverage": {
+    "P1": [
+      0.6065907285083891
+    ],
+    "P2": [
+      0.0
+    ],
+    "P3": [
+      0.4475999372385402
+    ],
+    "P4": [
+      0.0
+    ],
+    "P5": [
+      0.0
+    ],
+    "P6": [
+      0.0
+    ],
+    "P7": [
+      0.0
+    ]
+  }
+}
