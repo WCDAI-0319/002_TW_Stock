@@ -1,0 +1,353 @@
+{
+  "call": {
+    "task_id": "JOB5-G-TWO-LEVEL-CRISIS-20261122",
+    "subtask_id": "event-clock-audit",
+    "packet_sha256": "00544bde6c83562acd980de158d7f7394bcd630f414d6d9935f9a491907a9fa0",
+    "native_tool": "collaboration.spawn_agent",
+    "arguments": {
+      "task_name": "event_clock_audit",
+      "message": "Execute only this existing TASK subtask contract. Do not expand scope. Return findings and native runtime evidence separately; UNKNOWN stays UNKNOWN.\n{\"completed_dependencies\": [], \"completion_criteria\": [\"Verify date and known market quotes\", \"State funding versus fill limits\"], \"current_main_configuration\": {\"automatic\": true, \"model\": \"gpt-6.1-sol\", \"profile\": \"SOL_HIGH\", \"reasoning\": \"high\"}, \"decomposition_reason\": \"Event timeline can be checked independently while the native historical account runs.\", \"delegation_triggers\": {\"different_requested_configuration\": true, \"parallel_independent\": true}, \"deliverable\": \"Primary-source event clocks and fees witness\", \"dependencies\": [], \"dispatch_required\": true, \"expected_tokens\": \"UNKNOWN\", \"expected_wall_seconds\": \"UNKNOWN\", \"host_scope_enforcement\": \"read/write contract; host sandbox not certified\", \"native_agent_id\": null, \"native_work_started\": false, \"objective\": \"Read-only independent audit for same 002 task at C:/Users/User/Desktop/OPEN_AI/TW_Stock. Verify causal July 30/31 and November 2/3 event clock and feasibility boundaries using fixed event artifacts and primary official market calendars/0050 open prices. Identify when the 50% bound rules out full deployment, and report one self-financing 35 bps fixture. No strategy outcomes, writes, accounts or other repos.\", \"observed_effort\": \"UNKNOWN\", \"observed_model\": \"UNKNOWN\", \"packet_sha256\": \"00544bde6c83562acd980de158d7f7394bcd630f414d6d9935f9a491907a9fa0\", \"parallel_independent\": true, \"read_scopes\": [\"CENTRAL/CODEX_INPUT.md\", \"RESULTS/JOB5-NOVEMBER-G-EVENT-SOURCES-20261122/EVIDENCE\", \"RESULTS/JOB5-G-WARNING-REENTRY-20261122/EVIDENCE/event-input.md\", \"DATA/local/job5-november-g-event\"], \"ready_to_dispatch\": true, \"reuse\": \"No idle reviewer present on the current native host.\", \"reuse_decision\": \"new_agent_required\", \"role\": \"read_only_reviewer\", \"route\": {\"authorization_changed\": false, \"automatic\": true, \"configuration_source\": \"current_mapping\", \"eligible_profiles\": [\"TERRA_MEDIUM\"], \"execution_allowed\": true, \"fix_priority\": null, \"fix_reason\": null, \"governance_impact\": null, \"jev\": {\"status\": \"not_requested\"}, \"jev_triggers\": [], \"kind\": \"research\", \"main_recommendation_reason\": \"Sole Writer owns native accounts and scope\", \"mapping_digest\": \"73020ed44cbd8bba73edb72e6633d6407bf209cb77cd2eb4742cdf5004e7ef8d\", \"native_work_started\": false, \"note\": \"Runtime request only; task scope and actual host admission remain separate.\", \"observed_runtime\": null, \"profile\": \"TERRA_MEDIUM\", \"reason\": null, \"recommended_main_effort\": \"high\", \"recommended_main_model\": \"gpt-6.1-sol\", \"recommended_main_profile\": \"SOL_HIGH\", \"recommended_main_work_class\": \"L3\", \"requested_model\": \"gpt-6.1-terra\", \"requested_reasoning\": \"medium\", \"requires_user_decision\": false, \"resolution_reused\": false, \"runtime_plan_digest\": \"99af31626cfb9198befc2607c29942ddfdc865acb3868d91a31ead1dd1fbefad\", \"skills\": [\"research\"], \"task_id\": \"JOB5-G-TWO-LEVEL-CRISIS-20261122\", \"work_class\": \"L2\"}, \"runtime_configuration_certification\": \"UNKNOWN\", \"schedule\": \"parallel\", \"subtask_id\": \"event-clock-audit\", \"task_id\": \"JOB5-G-TWO-LEVEL-CRISIS-20261122\", \"write_scopes\": []}",
+      "fork_turns": "none",
+      "model": "gpt-6.1-terra",
+      "reasoning_effort": "medium"
+    },
+    "requested_configuration": {
+      "profile": "TERRA_MEDIUM",
+      "model": "gpt-6.1-terra",
+      "reasoning": "medium"
+    },
+    "host_schema_digest": "31d1093c3cbd38361d79d0a41138bb982983c8dc541ce9b6c65bb09e1f6c8f5b",
+    "host_schema_evidence_ref": "active-harness/collaboration.spawn_agent",
+    "native_work_started": false,
+    "observed_model": "UNKNOWN",
+    "observed_effort": "UNKNOWN",
+    "native_call_sha256": "c7e8b7a5e0c921c751c7bbbba277a223a5ef733bb96d5c304495462013d67e71"
+  },
+  "packet": {
+    "task_id": "JOB5-G-TWO-LEVEL-CRISIS-20261122",
+    "subtask_id": "event-clock-audit",
+    "role": "read_only_reviewer",
+    "objective": "Read-only independent audit for same 002 task at C:/Users/User/Desktop/OPEN_AI/TW_Stock. Verify causal July 30/31 and November 2/3 event clock and feasibility boundaries using fixed event artifacts and primary official market calendars/0050 open prices. Identify when the 50% bound rules out full deployment, and report one self-financing 35 bps fixture. No strategy outcomes, writes, accounts or other repos.",
+    "read_scopes": [
+      "CENTRAL/CODEX_INPUT.md",
+      "RESULTS/JOB5-NOVEMBER-G-EVENT-SOURCES-20261122/EVIDENCE",
+      "RESULTS/JOB5-G-WARNING-REENTRY-20261122/EVIDENCE/event-input.md",
+      "DATA/local/job5-november-g-event"
+    ],
+    "write_scopes": [],
+    "dependencies": [],
+    "completed_dependencies": [],
+    "deliverable": "Primary-source event clocks and fees witness",
+    "completion_criteria": [
+      "Verify date and known market quotes",
+      "State funding versus fill limits"
+    ],
+    "decomposition_reason": "Event timeline can be checked independently while the native historical account runs.",
+    "reuse": "No idle reviewer present on the current native host.",
+    "expected_wall_seconds": "UNKNOWN",
+    "expected_tokens": "UNKNOWN",
+    "parallel_independent": true,
+    "current_main_configuration": {
+      "profile": "SOL_HIGH",
+      "model": "gpt-6.1-sol",
+      "reasoning": "high",
+      "automatic": true
+    },
+    "route": {
+      "kind": "research",
+      "profile": "TERRA_MEDIUM",
+      "requested_model": "gpt-6.1-terra",
+      "requested_reasoning": "medium",
+      "reason": null,
+      "skills": [
+        "research"
+      ],
+      "automatic": true,
+      "work_class": "L2",
+      "eligible_profiles": [
+        "TERRA_MEDIUM"
+      ],
+      "recommended_main_work_class": "L3",
+      "recommended_main_profile": "SOL_HIGH",
+      "recommended_main_model": "gpt-6.1-sol",
+      "recommended_main_effort": "high",
+      "main_recommendation_reason": "Sole Writer owns native accounts and scope",
+      "fix_priority": null,
+      "fix_reason": null,
+      "governance_impact": null,
+      "requires_user_decision": false,
+      "execution_allowed": true,
+      "authorization_changed": false,
+      "task_id": "JOB5-G-TWO-LEVEL-CRISIS-20261122",
+      "mapping_digest": "73020ed44cbd8bba73edb72e6633d6407bf209cb77cd2eb4742cdf5004e7ef8d",
+      "runtime_plan_digest": "99af31626cfb9198befc2607c29942ddfdc865acb3868d91a31ead1dd1fbefad",
+      "configuration_source": "current_mapping",
+      "resolution_reused": false,
+      "native_work_started": false,
+      "observed_runtime": null,
+      "jev": {
+        "status": "not_requested"
+      },
+      "jev_triggers": [],
+      "note": "Runtime request only; task scope and actual host admission remain separate."
+    },
+    "dispatch_required": true,
+    "ready_to_dispatch": true,
+    "schedule": "parallel",
+    "reuse_decision": "new_agent_required",
+    "runtime_configuration_certification": "UNKNOWN",
+    "delegation_triggers": {
+      "parallel_independent": true,
+      "different_requested_configuration": true
+    },
+    "native_work_started": false,
+    "observed_model": "UNKNOWN",
+    "observed_effort": "UNKNOWN",
+    "native_agent_id": null,
+    "host_scope_enforcement": "read/write contract; host sandbox not certified",
+    "packet_sha256": "00544bde6c83562acd980de158d7f7394bcd630f414d6d9935f9a491907a9fa0"
+  },
+  "receipt": {
+    "task_id": "JOB5-G-TWO-LEVEL-CRISIS-20261122",
+    "subtask_id": "event-clock-audit",
+    "packet_sha256": "00544bde6c83562acd980de158d7f7394bcd630f414d6d9935f9a491907a9fa0",
+    "agent_id": "/root/event_clock_audit",
+    "native_tool": "collaboration.spawn_agent",
+    "native_call_sha256": "c7e8b7a5e0c921c751c7bbbba277a223a5ef733bb96d5c304495462013d67e71",
+    "native_response": {
+      "task_name": "/root/event_clock_audit"
+    },
+    "response_evidence_ref": "codex-thread/01a1b917-f969-71b0-b767-72d2cc294418/turn/01a20367-95ae-7612-9a65-f24f9ed3ba1b/fco_01a2036a-f65d-7c51-8986-c8ec78c32706",
+    "status": "completed",
+    "completion_event": {
+      "type": "FINAL_ANSWER",
+      "sender": "/root/event_clock_audit",
+      "payload": "已完成唯讀事件時鐘與費用核對，並將來源、50% 上限限制及自融資算例回報主代理。完整七池燈號、個別帳戶成交與原生執行認證仍為 **UNKNOWN**。"
+    },
+    "completion_evidence_ref": "codex-thread/01a1b917-f969-71b0-b767-72d2cc294418/turn/01a20367-95ae-7612-9a65-f24f9ed3ba1b/amsg_01a2036b-cf8f-7a70-97e5-59a3bcc9440d",
+    "report": "已完成唯讀事件時鐘與費用核對，並將來源、50% 上限限制及自融資算例回報主代理。完整七池燈號、個別帳戶成交與原生執行認證仍為 **UNKNOWN**。",
+    "runtime_observation": {
+      "model": "UNKNOWN",
+      "effort": "UNKNOWN"
+    }
+  },
+  "integration": {
+    "task_id": "JOB5-G-TWO-LEVEL-CRISIS-20261122",
+    "subtask_id": "event-clock-audit",
+    "native_admitted": true,
+    "agent_id": "/root/event_clock_audit",
+    "native_tool": "collaboration.spawn_agent",
+    "native_work_started": true,
+    "completed": true,
+    "completion_verified": true,
+    "completion_event_sha256": "b0ec90abbe72bb19c25700ccc58682d1372b8e8e9f269fd683a0c2bb3b916e59",
+    "evidence_mode": "CALL_BOUND",
+    "observed_model": "UNKNOWN",
+    "observed_effort": "UNKNOWN",
+    "report": "已完成唯讀事件時鐘與費用核對，並將來源、50% 上限限制及自融資算例回報主代理。完整七池燈號、個別帳戶成交與原生執行認證仍為 **UNKNOWN**。",
+    "integration_decision": "PENDING_PARENT_REVIEW",
+    "note": "Caller-supplied native receipt is correlated, not host authentication or task authorization"
+  },
+  "runtime_plan": {
+    "task_id": "JOB5-G-TWO-LEVEL-CRISIS-20261122",
+    "mapping_digest": "73020ed44cbd8bba73edb72e6633d6407bf209cb77cd2eb4742cdf5004e7ef8d",
+    "runtime_snapshot": {
+      "governance_impacts": {
+        "format": "L1",
+        "local": "L2",
+        "boundary": "L3",
+        "complex_debug": "L4",
+        "design": "L5",
+        "cross_layer": "L6"
+      },
+      "fix_priorities": [
+        "必修",
+        "順手修",
+        "暫不修"
+      ],
+      "rule": "Each explicit work class maps to one profile; task kind selects Skills only. User-approved current mapping: L1 Luna medium, L2 Terra medium, L3 Sol high, L4 Sol xhigh, L5 Sol max. L4/L5 need specific reasons. L6 Astra xhigh stays sealed pending concrete scope and direct user approval. SOL_MAX is eligible only through L5; other legacy/Pro profiles retain model/effort meanings and remain nonautomatic. Accepted runtime snapshots resume unchanged; the current mapping applies only to newly resolved work. Runtime eligibility and advertised host availability are not execution or observed configuration evidence.",
+      "work_classes": {
+        "L1": {
+          "description": "Explicit extraction, location, formatting or literal comparison; no new logic judgment",
+          "profile": "LUNA_MEDIUM"
+        },
+        "L2": {
+          "description": "Approved bounded implementation, tests and fixed-method analysis; accounting/PIT/backtest integration remains L3",
+          "profile": "TERRA_MEDIUM"
+        },
+        "L3": {
+          "description": "Accounting, PIT, execution, settlement, buying power, important implementation or authority boundaries",
+          "profile": "SOL_HIGH"
+        },
+        "L4": {
+          "description": "Located complex technical debugging after ordinary methods proved insufficient",
+          "reason_required": true,
+          "profile": "SOL_XHIGH"
+        },
+        "L5": {
+          "description": "Unclear direction, new design, conflicting evidence or major tradeoffs",
+          "reason_required": true,
+          "profile": "SOL_MAX"
+        },
+        "L6": {
+          "description": "Hardest cross-layer problem; concrete Codex recommendation and direct user scope approval required",
+          "reason_required": true,
+          "profile": "ASTRA_XHIGH"
+        }
+      },
+      "legacy_profiles": {
+        "LUNA_LOW": {
+          "model": "gpt-6-luna",
+          "reasoning": "low",
+          "automatic": false,
+          "legacy": true
+        },
+        "ASTRA_HIGH": {
+          "model": "gpt-6-astra",
+          "reasoning": "high",
+          "automatic": false,
+          "legacy": true
+        },
+        "ASTRA_MAX": {
+          "model": "gpt-6-astra",
+          "reasoning": "max",
+          "automatic": false,
+          "legacy": true
+        },
+        "PRO": {
+          "model": null,
+          "reasoning": null,
+          "automatic": false,
+          "host_capability_check_required": true,
+          "legacy": true
+        },
+        "LUNA_HIGH": {
+          "model": "gpt-6-luna",
+          "reasoning": "high",
+          "automatic": false,
+          "legacy": true
+        },
+        "SOL_MEDIUM": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "medium",
+          "automatic": false,
+          "legacy": true
+        },
+        "ASTRA_MEDIUM": {
+          "model": "gpt-6-astra",
+          "reasoning": "medium",
+          "automatic": false,
+          "legacy": true
+        }
+      },
+      "profiles": {
+        "LUNA_LOW": {
+          "model": "gpt-6-luna",
+          "reasoning": "low",
+          "automatic": false,
+          "legacy": true
+        },
+        "ASTRA_HIGH": {
+          "model": "gpt-6-astra",
+          "reasoning": "high",
+          "automatic": false,
+          "legacy": true
+        },
+        "ASTRA_MAX": {
+          "model": "gpt-6-astra",
+          "reasoning": "max",
+          "automatic": false,
+          "legacy": true
+        },
+        "PRO": {
+          "model": null,
+          "reasoning": null,
+          "automatic": false,
+          "host_capability_check_required": true,
+          "legacy": true,
+          "host_mode": "pro"
+        },
+        "LUNA_HIGH": {
+          "model": "gpt-6-luna",
+          "reasoning": "high",
+          "automatic": false,
+          "legacy": true
+        },
+        "SOL_MEDIUM": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "medium",
+          "automatic": false,
+          "legacy": true
+        },
+        "ASTRA_MEDIUM": {
+          "model": "gpt-6-astra",
+          "reasoning": "medium",
+          "automatic": false,
+          "legacy": true
+        },
+        "ASTRA_XHIGH": {
+          "model": "gpt-6-astra",
+          "reasoning": "xhigh",
+          "display": "GPT-6 Astra / XHigh",
+          "automatic": false,
+          "sealed": true
+        },
+        "LUNA_MEDIUM": {
+          "model": "gpt-6-luna",
+          "reasoning": "medium",
+          "display": "GPT-6 Luna / Medium",
+          "automatic": true
+        },
+        "TERRA_MEDIUM": {
+          "model": "gpt-6.1-terra",
+          "reasoning": "medium",
+          "display": "GPT-6.1 Terra / Medium",
+          "automatic": true
+        },
+        "SOL_HIGH": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "high",
+          "display": "GPT-6.1 Sol / High",
+          "automatic": true
+        },
+        "SOL_XHIGH": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh",
+          "display": "GPT-6.1 Sol / XHigh",
+          "automatic": true
+        },
+        "SOL_MAX": {
+          "model": "gpt-6.1-sol",
+          "reasoning": "max",
+          "display": "GPT-6.1 Sol / Max",
+          "automatic": true
+        }
+      }
+    },
+    "resolved_classes": {
+      "L2": {
+        "profile": "TERRA_MEDIUM",
+        "model": "gpt-6.1-terra",
+        "reasoning": "medium",
+        "automatic": true
+      },
+      "L3": {
+        "profile": "SOL_HIGH",
+        "model": "gpt-6.1-sol",
+        "reasoning": "high",
+        "automatic": true
+      }
+    },
+    "plan_digest": "99af31626cfb9198befc2607c29942ddfdc865acb3868d91a31ead1dd1fbefad",
+    "resolution_reused": false
+  },
+  "writer_context": {
+    "turn_id": "01a20367-95ae-7612-9a65-f24f9ed3ba1b",
+    "model": "gpt-6.2-sol",
+    "effort": "high"
+  },
+  "persisted_arguments": "OPAQUE_HOST_ARGUMENT",
+  "native_findings_ref": "codex-thread/01a1b917-f969-71b0-b767-72d2cc294418/turn/01a20367-95ae-7612-9a65-f24f9ed3ba1b/amsg_01a2036b-e4eb-7941-9ee3-13774c732ef7",
+  "native_call_evidence_ref": "codex-thread/01a1b917-f969-71b0-b767-72d2cc294418/turn/01a20367-95ae-7612-9a65-f24f9ed3ba1b/fc_07935e0c240cd4c1016b02ec3383cc87d0ad02fcaa6413cd68",
+  "adoption": "Adopted official opening marks, point-in-time scope and 35 bps arithmetic. The Writer independently validated July and November using the frozen partial sensor reconstruction and modeled only documented scenario trades."
+}

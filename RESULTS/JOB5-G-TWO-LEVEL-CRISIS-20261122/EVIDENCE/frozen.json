@@ -1,0 +1,32 @@
+{
+  "candidate": "Only original ORANGE or RED latches the 50% absolute extra overlay. Exit in one step after three known non-crisis nondecreasing closes above 50%. Native hard limits and I/M remain.",
+  "controls": {
+    "fixed_on_check-ledger.json.gz": "6c4835f7ba963e71b2faef1c665ad061bcb773b6cc0eeab3d77c3910b00339c8",
+    "matched_fixed_cap-ledger.json.gz": "854a79e43e6d096e53beec7a07473cc7484769ef94e57f9735d1435997200dbb",
+    "risk_cap_only-ledger.json.gz": "023e9639f462bdad882fe414502bd085e579616088176c0c1e6a5f0f69921811"
+  },
+  "design_cutoff": "2021-12-31",
+  "design_decisions": 1224,
+  "design_transitions": {
+    "ARM": 38,
+    "HOLD": 1148,
+    "RELEASE": 38
+  },
+  "incumbent": "archived risk_cap_only; extras on any previous-close cap decline",
+  "input_blob": "60e90fd652d655f35f9c5a03136235df0c1bf715",
+  "no_additional": "archived fixed_on_check; original V5 G retained",
+  "rule": {
+    "crisis_states": [
+      "ORANGE",
+      "RED"
+    ],
+    "defensive_cap": 0.5,
+    "execution": "next_native_open",
+    "recovery_closes": 3,
+    "retain_native_red": true,
+    "side_fee_bps": 35
+  },
+  "source_g_git_blob": "c4cb9616df463bb9dc7e019e6d6ca66259571dfa",
+  "source_sha256": "1de47000646501fa03aa84896279ec3f17d62aaee3172f82ff82d46421e0d9d5",
+  "unknown": "Keep latch, break recovery streak, preserve original zero-cap fallback."
+}
