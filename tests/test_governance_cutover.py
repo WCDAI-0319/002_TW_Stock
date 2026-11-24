@@ -411,6 +411,155 @@ class CutoverTransport(unittest.TestCase):
             self.assertEqual(json.loads(self.git.file(successor, path))["mainline_job"], "JOB5")
         self.assertEqual(self.git.read(head).state["status"], "COMPLETE")
 
+    def test_job6_transition_binds_stage_review_and_publishes_atomically(self):
+        owners = ("CENTRAL/MAINLINE_AUTHORIZATION.json", "CENTRAL/ACTIVE_JOB_CONTRACT.json")
+        task = "JOB5-STAGE-FIXTURE"
+        folder = f"RESULTS/{task}"
+        report = f"{folder}/REPORT.md"
+        manifest = f"{folder}/EVIDENCE/stage-completion.json"
+        receipt = f"{folder}/EVIDENCE/jev-review-receipt.json"
+        prior_fields = dict(task_id=task, mainline_job="JOB5", task_kind="research",
+                            uses_2026_outcomes="false", scope_paths=f"{report}, {folder}/EVIDENCE")
+        running = Control.publish(render_header(prior_fields), writer=WRITER, base=self.base).admit(
+            WRITER, self.work.as_posix(), "fixture-turn")
+        prior_oid = running.state["input_blob_sha"]
+        stage_review = dict(job_objective_satisfied=True, exhaustion_evidence_verified=True,
+                            full_period_evaluation_verified=True, architecture_comparison_verified=True,
+                            jev_completion_review=dict(verified=True, no_material_path=True),
+                            matched_annual_returns={str(y): [.44, .2] for y in range(2017, 2026)},
+                            closed_holding_outcomes=dict(wins=46, completed=100, unknown=0))
+        package = dict(schema_version=3, task_id=task, mainline_job="JOB5", status="COMPLETE",
+                       job_complete=True, uses_2026_outcomes=False, authorized_input_blob=prior_oid,
+                       base_commit=self.base, executor_thread_id=WRITER, terminal_evidence=report,
+                       jev_review_receipt=receipt, completion_review=stage_review)
+        invoked = dict(checkpoint="TERMINAL_UNRESOLVED_RISK", state="INVOKED",
+                       jev_invoked=True, service_requests=1, outbound_data_sent=True,
+                       result="fixture outcome for stage review")
+        authority = dict(mainline_job="JOB5", job5_authorized=True, job5_complete=True,
+                         job5_completion_evidence=manifest, job6_authorized=False, uses_2026_outcomes=False)
+        pointer = dict(schema_version=3, owner=owners[1], mainline_job="JOB5", active_job="JOB5",
+                       job_status="COMPLETE", status="COMPLETE", task_id=task,
+                       base_commit=self.base, current_task=dict(task_id=task, dispatch_input_blob=prior_oid),
+                       terminal_evidence=report, terminal_manifest=manifest,
+                       authorization_reference=owners[0], spec_reference="CENTRAL/SPEC.md",
+                       roadmap_reference="CENTRAL/ROADMAP.md", uses_2026_outcomes=False)
+
+        def raw(value):
+            return json.dumps(value).encode("utf-8")
+
+        source_root = Path(__file__).resolve().parents[1]
+        contracts = {path: (source_root / path).read_bytes()
+                     for path in ("CENTRAL/SPEC.md", "CENTRAL/ROADMAP.md")}
+        source = self.git.make_commit(self.base, contracts | running.files() | {
+            report: b"Synthetic stage report.\n", manifest: raw(package), receipt: raw(invoked),
+            owners[0]: raw(authority), owners[1]: raw(pointer),
+        }, "synthetic reviewed Job 5 source")
+        close = running.close("COMPLETE", WRITER, self.work.as_posix(), stop="native-writer-turn/fixture-turn",
+                              source=source, ci={"sha": source, "status": "PASS", "run_id": 7})
+        active = self.git.make_commit(source, close.files() | {
+            owners[1]: raw(dict(pointer, job_status="ACTIVE"))
+        }, "synthetic stopped TASK with active Job 5")
+        head = self.git.make_commit(active, {owners[1]: raw(pointer)}, "synthetic recorded stage completion")
+        self.git.push_exact(source, self.base)
+        command(self.work, "merge", "--ff-only", source)
+        request = self.work.parent / "job6-input.md"
+        fields = dict(task_id="JOB6-TRANSITION-FIXTURE", mainline_job="JOB6", task_kind="research",
+                      work_class="L3", uses_2026_outcomes="false", user_authority="fixture",
+                      scope_paths="CODE/job6/example.py",
+                      expected_deliverable="Attribute the 2019 matched-account deficit",
+                      roadmap_alignment="Job 6 2019 attribution")
+
+        def args_at(commit, **changes):
+            inp, state = self.git.pair(commit)
+            values = dict(repo=self.work, action="transition", expect_main=commit, expect_input=inp,
+                          expect_state=state, input=request, writer=WRITER, checkout=self.work.as_posix(),
+                          authority=None, native_task=fields["task_id"])
+            return SimpleNamespace(**(values | changes))
+
+        journal = self.work.parent / "stage-user-event.jsonl"
+        ci = Mock(return_value={"sha": source, "status": "PASS", "run_id": 7})
+        request.write_bytes(render_header(fields))
+        with self.assertRaisesRegex(ValueError, "PUBLISHED_INPUT_IMMUTABLE"):
+            cutover.transact(args_at(source), ci_check=ci)
+        self.git.push_exact(active, source)
+        command(self.work, "merge", "--ff-only", active)
+        with self.assertRaisesRegex(ValueError, "JOB_TRANSITION_REQUIRES_COMPLETED_PREDECESSOR"):
+            cutover.transact(args_at(active), ci_check=ci)
+        self.git.push_exact(head, active)
+        command(self.work, "merge", "--ff-only", head)
+        args = args_at(head)
+        grant = (f"transition JOB5 JOB6 {head} {args.expect_input} {args.expect_state} "
+                 f"{blob_id(request.read_bytes())} {WRITER} {self.work.as_posix()}")
+        args.authority = "sha256:" + hashlib.sha256(grant.encode()).hexdigest()
+
+        def user_event(message, role="user"):
+            journal.write_text(json.dumps({"type": "response_item", "payload": {
+                "type": "message", "role": role, "content": [{"type": "input_text", "text": message}],
+            }}) + "\n", encoding="utf-8")
+
+        with patch.object(cutover, "verify_native_invocation"), \
+             patch.object(cutover, "native_runtime", return_value={"journal": journal}), \
+             patch.dict(os.environ, CODEX_THREAD_ID=WRITER):
+            user_event(grant, role="assistant")
+            with self.assertRaisesRegex(ValueError, "EXACT_USER_TRANSITION_REQUIRED"):
+                cutover.transact(args, ci_check=ci)
+            user_event(grant)
+            for delta, reason in (
+                ({"expect_state": "0"*40}, "STALE_BLOB"),
+                ({"writer": "22222222-2222-7222-8222-222222222222"}, "WRITER_IDENTITY_MISMATCH"),
+            ):
+                with self.subTest(delta=delta), self.assertRaisesRegex(ValueError, reason):
+                    cutover.transact(args_at(head, **delta), ci_check=ci)
+            with self.assertRaisesRegex(ValueError, "JOB_AUTHORITY_MISMATCH"):
+                cutover.transact(args_at(head, action="publish"), ci_check=ci)
+            for delta, reason in (
+                ({"mainline_job": "JOB7"}, "JOB_TRANSITION_NOT_ALLOWED"),
+                ({"uses_2026_outcomes": "true"}, "JOB_TRANSITION_2026_SEALED"),
+                ({"expected_deliverable": "Mutated INPUT"}, "EXACT_USER_TRANSITION_REQUIRED"),
+            ):
+                request.write_bytes(render_header(fields | delta))
+                with self.subTest(delta=delta), self.assertRaisesRegex(ValueError, reason):
+                    cutover.transact(args, ci_check=ci)
+            request.write_bytes(render_header(fields))
+            original_file = GitDispatch.file
+            for path, replacement, at, reason in (
+                (manifest, dict(package, authorized_input_blob="0" * 40),
+                 {source, head}, "JOB_TRANSITION_STAGE_EVIDENCE_MISMATCH"),
+                (receipt, dict(invoked, state="SKIPPED", jev_invoked=False, result=None),
+                 {source, head}, "JOB_TRANSITION_STAGE_REVIEW_UNVERIFIED"),
+                (manifest, dict(package, completion_review=dict(stage_review, full_period_evaluation_verified=False)),
+                 {source, head}, "JOB_TRANSITION_STAGE_REVIEW_UNVERIFIED"),
+                (receipt, dict(invoked, result="post-CI replacement"),
+                 {head}, "JOB_TRANSITION_STAGE_REVIEW_UNVERIFIED"),
+            ):
+                def evidence_variant(git, commit, name):
+                    return raw(replacement) if name == path and commit in at else original_file(git, commit, name)
+
+                with self.subTest(path=path, reason=reason), patch.object(GitDispatch, "file", evidence_variant):
+                    with self.assertRaisesRegex(ValueError, reason):
+                        cutover.transact(args, ci_check=ci)
+            ci.return_value = {"sha": source, "status": "PASS", "run_id": 8}
+            with self.assertRaisesRegex(ValueError, "JOB_TRANSITION_EXACT_SOURCE_CI_REQUIRED"):
+                cutover.transact(args, ci_check=ci)
+            ci.return_value = {"sha": source, "status": "PASS", "run_id": 7}
+            self.assertEqual(self.git.remote_main(), head)
+            result = cutover.transact(args, ci_check=ci)
+            with self.assertRaisesRegex(ValueError, "STALE_MAIN"):
+                cutover.transact(args, ci_check=ci)
+
+        successor = result["main"]
+        self.assertEqual(command(self.work, "rev-list", "--parents", "-n", "1", successor), f"{successor} {head}")
+        self.assertEqual(set(command(self.work, "diff", "--name-only", head, successor).splitlines()),
+                         {INPUT_PATH, STATE_PATH, f"RESULTS/{fields['task_id']}/TASK.md", *owners})
+        self.assertEqual(self.git.file(successor, INPUT_PATH), request.read_bytes())
+        self.assertEqual(self.git.read(successor).task["job_transition_from"], "JOB5")
+        self.assertEqual(self.git.read(successor).task["job_transition_authority"], args.authority)
+        new_authority = json.loads(self.git.file(successor, owners[0]))
+        self.assertTrue(new_authority["job6_authorized"])
+        self.assertEqual(new_authority["job5_completion_evidence"], manifest)
+        self.assertFalse(new_authority["uses_2026_outcomes"])
+        self.assertEqual(json.loads(self.git.file(successor, owners[1]))["roadmap_section"],
+                         "Job 6 - 2019 Attribution, Cross-Year Repair and New Alpha")
 
     def test_retry_budget_is_bounded_and_unknown_is_never_replayed(self):
         running = self.published().admit(WRITER,self.work.as_posix(),"isolated-test-turn")

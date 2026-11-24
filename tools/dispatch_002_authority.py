@@ -8,11 +8,15 @@ import re
 import subprocess
 
 try:
-    from tools.dispatch_transaction import INPUT_PATH, STATE_PATH, task_record
+    from tools.dispatch_transaction import (Control, IDENTITY, INPUT_PATH, STATE_PATH, read_header,
+                                              render_header, task_record)
+    from tools.job_controller import _decision_json, resolve_supervisor_action
     from tools.job_authority import load_effective_authority, opening_2026_authorized
     from tools.runtime_levels import native_runtime, resolve_level
 except ModuleNotFoundError:
-    from dispatch_transaction import INPUT_PATH, STATE_PATH, task_record
+    from dispatch_transaction import (Control, IDENTITY, INPUT_PATH, STATE_PATH, read_header,
+                                       render_header, task_record)
+    from job_controller import _decision_json, resolve_supervisor_action
     from job_authority import load_effective_authority, opening_2026_authorized
     from runtime_levels import native_runtime, resolve_level
 
@@ -99,13 +103,10 @@ def assert_result_scope(scopes, changes):
             raise ValueError("UNDECLARED_RESULT_PATH:" + path)
 
 
-def job5_transition_owners(root, fields, *, base, input_blob):
-    """Project the two 002 owners for the bounded Job 4.5 to Job 5 transition."""
-    current = load_effective_authority(root)
-    if current["job"] != "JOB4_5" or fields.get("mainline_job") != "JOB5":
-        raise ValueError("JOB_TRANSITION_NOT_ALLOWED")
+def _project_transition(root, current, fields, *, base, input_blob, section):
+    predecessor = current["job"].lower()
     if (current["pointer"].get("job_status") != "COMPLETE"
-            or current["authorization"].get("job4_5_complete") is not True):
+            or current["authorization"].get(predecessor + "_complete") is not True):
         raise ValueError("JOB_TRANSITION_REQUIRES_COMPLETED_PREDECESSOR")
     if (fields.get("uses_2026_outcomes") != "false"
             or current["pointer"].get("uses_2026_outcomes") is not False
@@ -113,15 +114,15 @@ def job5_transition_owners(root, fields, *, base, input_blob):
         raise ValueError("JOB_TRANSITION_2026_SEALED")
     if fields.get("task_kind") not in _RESEARCH_KINDS:
         raise ValueError("JOB_TRANSITION_REQUIRES_RESEARCH_INPUT")
-    task_id = fields["task_id"]
-    authorization = dict(current["authorization"], mainline_job="JOB5", job5_authorized=True,
+    next_job, task_id = fields["mainline_job"], fields["task_id"]
+    authorization = dict(current["authorization"], mainline_job=next_job,
                          active_task_id=task_id, active_task_status="PUBLISHED")
+    authorization[next_job.lower() + "_authorized"] = True
     pointer = {key: value for key, value in current["pointer"].items()
                if key not in {"terminal_manifest", "terminal_evidence", "model_lifecycle_evidence",
                               "prior_terminal_reference"}}
-    pointer.update(active_job="JOB5", mainline_job="JOB5", job_status="ACTIVE",
-                   status="ACTIVE", task_id=task_id, base_commit=base,
-                   roadmap_section="Job 5 - GIM Architecture Research",
+    pointer.update(active_job=next_job, mainline_job=next_job, job_status="ACTIVE",
+                   status="ACTIVE", task_id=task_id, base_commit=base, roadmap_section=section,
                    current_task={"task_id": task_id, "status": "PUBLISHED",
                                  "dispatch_input_blob": input_blob})
     proposed = load_effective_authority(root, proposed_owners=(pointer, authorization))
@@ -129,6 +130,115 @@ def job5_transition_owners(root, fields, *, base, input_blob):
     return {"CENTRAL/MAINLINE_AUTHORIZATION.json": authorization,
             "CENTRAL/ACTIVE_JOB_CONTRACT.json": pointer}
 
+
+def job5_transition_owners(root, fields, *, base, input_blob):
+    """Keep the existing Job 4.5 to Job 5 owner projection."""
+    current = load_effective_authority(root)
+    if current["job"] != "JOB4_5" or fields.get("mainline_job") != "JOB5":
+        raise ValueError("JOB_TRANSITION_NOT_ALLOWED")
+    return _project_transition(root, current, fields, base=base, input_blob=input_blob,
+                               section="Job 5 - GIM Architecture Research")
+
+
+def job6_transition_owners(root, fields, *, base, input_blob):
+    """Prepare the Job 6 owner projection; the transaction verifies the grant and stage evidence."""
+    current = load_effective_authority(root)
+    if current["job"] != "JOB5" or fields.get("mainline_job") != "JOB6":
+        raise ValueError("JOB_TRANSITION_NOT_ALLOWED")
+    return _project_transition(root, current, fields, base=base, input_blob=input_blob,
+                               section="Job 6 - 2019 Attribution, Cross-Year Repair and New Alpha")
+
+
+def _job5_terminal_source(git, main, closed):
+    source = closed.state["completion_sha"]
+    if git.git("merge-base", "--is-ancestor", source, main, optional=True) is None:
+        raise ValueError("JOB_TRANSITION_SOURCE_NOT_ON_MAIN")
+    accepted = git.read(source)
+    fields = read_header(accepted.input_bytes)
+    if fields.get("uses_2026_outcomes") != "false":
+        raise ValueError("JOB_TRANSITION_2026_SEALED")
+    if (fields.get("mainline_job") != "JOB5" or accepted.state["status"] != "RUNNING"
+            or any(accepted.state[key] != closed.state[key] for key in IDENTITY)
+            or accepted.task["accepted_at"] != closed.task["accepted_at"]
+            or accepted.task_body != closed.task_body):
+        raise ValueError("JOB_TRANSITION_SOURCE_TASK_MISMATCH")
+    return source, fields
+
+
+def verify_job5_transition_evidence(git, main, predecessor, *, ci_check):
+    """Verify the recorded Job 5 decision and governed source before publishing Job 6."""
+    owners = load_effective_authority(git.root)
+    pointer = owners["pointer"]
+    manifest_path = pointer.get("terminal_manifest")
+    report_path = pointer.get("terminal_evidence")
+    if (not manifest_path or not report_path
+            or owners["authorization"].get("job5_completion_evidence") != manifest_path):
+        raise ValueError("JOB_TRANSITION_STAGE_EVIDENCE_REQUIRED")
+    try:
+        write_scopes((manifest_path, report_path), git.root)
+        package = _decision_json(git.file(main, manifest_path))
+        receipt_path = package["jev_review_receipt"]
+        write_scopes((receipt_path,), git.root)
+        task_id = pointer["task_id"]
+        if task_id == predecessor.state["task_id"]:
+            stage = predecessor
+        else:
+            stage_raw = git.file(main, task_record(task_id))
+            stage_head = read_header(stage_raw)
+            stage_source = git.read(stage_head["completion_sha"])
+            stage = Control.read(stage_source.input_bytes, render_header(stage_head), stage_raw)
+        expected = dict(task_id=stage.state["task_id"], mainline_job="JOB5", status="COMPLETE",
+                        authorized_input_blob=stage.state["input_blob_sha"],
+                        base_commit=stage.state["base_commit"], executor_thread_id=stage.state["writer_thread_id"],
+                        terminal_evidence=report_path)
+        if (stage.state["status"] != "COMPLETE" or stage.state["task_id"] != task_id
+                or pointer["base_commit"] != stage.state["base_commit"]
+                or pointer["current_task"]["dispatch_input_blob"] != stage.state["input_blob_sha"]
+                or package.get("job_complete") is not True or package.get("uses_2026_outcomes") is not False
+                or any(package.get(key) != value for key, value in expected.items())):
+            raise ValueError("stage binding differs")
+    except (ValueError, KeyError, TypeError, AttributeError) as error:
+        raise ValueError("JOB_TRANSITION_STAGE_EVIDENCE_MISMATCH") from error
+
+    sources = {}
+    for closed in (stage, predecessor):
+        source, fields = _job5_terminal_source(git, main, closed)
+        sources.setdefault(source, closed.state["source_ci_run"])
+        if sources[source] != closed.state["source_ci_run"]:
+            raise ValueError("JOB_TRANSITION_EXACT_SOURCE_CI_REQUIRED")
+        if closed is stage:
+            stage_source = source
+            stage_scopes = write_scopes(fields["scope_paths"].split(", "), git.root)
+    try:
+        paths = (manifest_path, report_path, receipt_path)
+        assert_result_scope(stage_scopes, paths)
+        if any(git.file(stage_source, path) != git.file(main, path) for path in paths):
+            raise ValueError("stage review changed after source")
+        if not git.file(stage_source, report_path).strip():
+            raise ValueError("stage review is empty")
+        receipt = _decision_json(git.file(stage_source, receipt_path))
+        if (receipt.get("checkpoint") != "TERMINAL_UNRESOLVED_RISK" or receipt.get("state") != "INVOKED"
+                or receipt.get("jev_invoked") is not True or not receipt.get("result")
+                or receipt.get("skip_reason") is not None or receipt.get("transport_status") == "NOT_ATTEMPTED"
+                or receipt.get("service_requests") == 0 or receipt.get("outbound_data_sent") is False):
+            raise ValueError("stage Jev result missing")
+        # Reassess the archived evidence with the existing Job gate. The
+        # current COMPLETE pointer alone would only return RECORDED_JOB_COMPLETE.
+        review_state = dict(stage.state, mainline_job="JOB5",
+                            input_hash=expected["authorized_input_blob"],
+                            expected_input_hash=package["authorized_input_blob"],
+                            expected_base_commit=package["base_commit"])
+        decision = resolve_supervisor_action(review_state, dict(owners, job_active=True),
+                                             package["completion_review"])
+        if (decision["action"], decision["reason"]) != ("JOB_COMPLETE", "JOB_OBJECTIVE_SATISFIED"):
+            raise ValueError(decision["reason"])
+    except (ValueError, KeyError, TypeError, AttributeError) as error:
+        raise ValueError("JOB_TRANSITION_STAGE_REVIEW_UNVERIFIED") from error
+
+    for source, run in sources.items():
+        result = ci_check(source, git, run_id=run)
+        if result.get("status") != "PASS" or result.get("sha") != source or str(result.get("run_id")) != run:
+            raise ValueError("JOB_TRANSITION_EXACT_SOURCE_CI_REQUIRED")
 
 def verify_native_writer(root, control, fields, *, thread):
     if not thread:

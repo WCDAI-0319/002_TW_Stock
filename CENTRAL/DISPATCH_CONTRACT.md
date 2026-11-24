@@ -118,7 +118,40 @@ source retain their Job and protected-path gates. A changed proposal or remote
 identity requires a fresh decision. The next Writer uses ordinary admission. The checkout in the signed-off
 transition identifies the reviewed proposal and is not a future admission gate.
 
+## Job 5 to Job 6
+
+Use the same Coordinator approval and atomic transition transaction. Its
+predecessor must be a stopped, COMPLETE native Job 5 TASK. The Job owners must
+record Job 5 as COMPLETE with `job5_complete: true`. The TASK and stage each
+have a separate completion record.
+
+The Job pointer's `terminal_manifest` and the authorization owner's
+`job5_completion_evidence` must name the same committed manifest. The pointer's
+`terminal_evidence` names the stage report. The manifest binds the stage
+`task_id`, `mainline_job`, `status`, `authorized_input_blob`, `base_commit`,
+`executor_thread_id` and `terminal_evidence` to the stopped stage TASK. It
+records `job_complete: true`, `uses_2026_outcomes: false`, the
+`jev_review_receipt` path and `completion_review` evidence for the existing
+supervisor Job gate. The report, manifest and invoked terminal Jev receipt must
+be in the accepted stage scope, in the exact CI-verified stage source and
+byte-identical on current main. The transaction checks the stopped TASK source
+and its exact recorded CI and reassesses the archived Job 5 evidence under the
+existing stage gate.
+
+After those prerequisites are satisfied, the Coordinator obtains this exact
+direct user command, with the preceding TASK's Writer and the reviewed
+checkout:
+
+```text
+transition JOB5 JOB6 <main SHA> <current INPUT blob> <current STATE blob> <next INPUT blob> <same Writer UUID> <absolute checkout>
+```
+
+Use the same `--authority sha256:<digest>` and native call binding. The one
+non-force update writes both owners, the fixed Job 6 INPUT, STATE and first
+TASK. Job 6 starts with ordinary admission. The 2026 seal and the source and
+ordinary publication gates remain in force.
+
 ## 歷史證據
 
-已封存工單與帶 `execution_checkout` 的受控交易保留原驗證。新單的受理不使用該欄位；`native-probe` 回 `WRITER_MATCH` 只代表 Writer 身分符合。受控 Job 轉段沿上節專用證據與寫入範圍。舊 ACK 與 cutover 查閱
+已封存工單與帶 `execution_checkout` 的受控交易保留原驗證。新單的受理不使用該欄位；`native-probe` 回 `WRITER_MATCH` 只代表 Writer 身分符合。受控 Job 轉段沿前述專用證據與寫入範圍。舊 ACK 與 cutover 查閱
 `git show c844c9acf75af55798b3a3138d73467b7ed69e20:CENTRAL/DISPATCH_CONTRACT.md`。

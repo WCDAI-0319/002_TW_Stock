@@ -9,6 +9,7 @@ from pathlib import Path
 try:
     from tools.dispatch import integrate_subtask, prepare_native_call
     from tools.dispatch_002_authority import (authorize_input, assert_result_scope, job5_transition_owners,
+                                              job6_transition_owners, verify_job5_transition_evidence,
                                               journal_events, verify_exact_user_event,
                                               verify_cancellation_authority, verify_native_invocation,
                                               verify_native_writer)
@@ -19,6 +20,7 @@ try:
 except ModuleNotFoundError:
     from dispatch import integrate_subtask, prepare_native_call
     from dispatch_002_authority import (authorize_input, assert_result_scope, job5_transition_owners,
+                                       job6_transition_owners, verify_job5_transition_evidence,
                                        journal_events, verify_exact_user_event,
                                         verify_cancellation_authority, verify_native_invocation,
                                         verify_native_writer)
@@ -169,14 +171,17 @@ def verify_smoke_source(git, commit, writer):
         raise ValueError('CUTOVER_SMOKE_TASK_EVIDENCE_REQUIRED')
 
 
-def exact_ci(sha, git):
+def exact_ci(sha, git, *, run_id=None):
     if not OID.fullmatch(sha or ""):
         raise ValueError("EXACT_SOURCE_SHA_REQUIRED")
     url = git.git("remote", "get-url", "origin").decode("utf-8").strip()
     if url not in {f"https://github.com/{REPOSITORY}.git", f"https://github.com/{REPOSITORY}",
                    f"git@github.com:{REPOSITORY}.git"}:
         raise ValueError("CI_REPOSITORY_MISMATCH")
-    verdict = classify_runs(fetch_runs(REPOSITORY, "governance.yml", sha), sha, "main")
+    runs = fetch_runs(REPOSITORY, "governance.yml", sha)
+    if run_id is not None:
+        runs = [run for run in runs if str(run.get("id")) == run_id]
+    verdict = classify_runs(runs, sha, "main")
     if verdict["status"] != "PASS":
         raise ValueError(verdict["reason"])
     return {**verdict, "sha": sha}
@@ -329,20 +334,30 @@ def transact(args, *, ci_check=exact_ci):
             if current.state["status"] != "COMPLETE":
                 raise ValueError("JOB_TRANSITION_REQUIRES_COMPLETED_PREDECESSOR")
             next_blob = next_control.state["input_blob_sha"]
-            projected = job5_transition_owners(git.root, fields, base=main, input_blob=next_blob)
+            next_job = fields.get("mainline_job")
+            if next_job == "JOB6":
+                projected = job6_transition_owners(git.root, fields, base=main, input_blob=next_blob)
+                from_job = "JOB5"
+                if args.writer != current.state["writer_thread_id"]:
+                    raise ValueError("WRITER_IDENTITY_MISMATCH")
+            else:
+                projected = job5_transition_owners(git.root, fields, base=main, input_blob=next_blob)
+                from_job = "JOB4_5"
             thread = os.environ.get("CODEX_THREAD_ID")
             if not thread:
                 raise ValueError("NATIVE_THREAD_REQUIRED")
             native = native_runtime(thread, git.root)
             verify_native_invocation(native, args, task_id)
-            grant = (f"transition JOB4_5 JOB5 {main} {args.expect_input} {args.expect_state} "
+            grant = (f"transition {from_job} {next_job} {main} {args.expect_input} {args.expect_state} "
                      f"{next_blob} {args.writer} {args.checkout}")
             verify_exact_user_event(native, grant, args.authority, "EXACT_USER_TRANSITION_REQUIRED",
                                     allow_response_item=True)
+            if from_job == "JOB5":
+                verify_job5_transition_evidence(git, main, current, ci_check=ci_check)
             owner_files = {path: (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
                            for path, value in projected.items()}
             next_control = next_control._update("PUBLISHED", task_only={
-                "job_transition_from": "JOB4_5", "job_transition_authority": args.authority})
+                "job_transition_from": from_job, "job_transition_authority": args.authority})
     else:
         if not isinstance(current, Control):
             raise ValueError("NATIVE_DISPATCH_NOT_ENABLED")

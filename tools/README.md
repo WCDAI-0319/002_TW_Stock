@@ -6,9 +6,10 @@ Run these commands from a clean checkout of 002. `do job` uses the main-only ent
   STATE and TASK. Use `transaction sync --expect-main <sha>` to update a clean
   checkout.
 - The Coordinator uses `publish` or the bounded `transition` documented in
-  CENTRAL/DISPATCH_CONTRACT.md. For ordinary publish supply the designated Writer
-  thread. The original Writer syncs first, then uses `admit` and verifies remote
-  RUNNING before work. Desktop and supervisor Writers use the same entry.
+  CENTRAL/DISPATCH_CONTRACT.md. Job 5 to Job 6 requires the recorded stage
+  evidence and exact user approval with the same Writer. For ordinary publish
+  supply the designated Writer thread. The original Writer syncs first, then uses
+  `admit` and verifies remote RUNNING before work. Desktop and supervisor Writers use the same entry.
 - Use `continue`, `interrupt` or `pending` on the same TASK for activity changes.
   `native-probe` reads the designated Writer match; checkout-bound historical
   tasks keep their native evidence probe.

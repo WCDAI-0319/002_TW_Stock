@@ -1,0 +1,356 @@
+{
+  "call": {
+    "arguments": {
+      "message": "Execute only this existing TASK subtask contract. Do not expand scope. Return findings and native runtime evidence separately; UNKNOWN stays UNKNOWN.\n{\"completion_criteria\": [\"Verify source and Jev status from saved receipts\", \"Identify any new admissible source or exact remaining gap\"], \"current_main_configuration\": {\"automatic\": true, \"model\": \"gpt-6.1-sol\", \"profile\": \"SOL_HIGH\", \"reasoning\": \"high\"}, \"decomposition_reason\": \"Archive review and transaction implementation share no writes\", \"delegation_triggers\": {\"different_requested_configuration\": true, \"parallel_independent\": true}, \"deliverable\": \"Source witness with exact file locations and reason a task or local Jev check cannot close the stage\", \"dependencies\": [], \"dispatch_required\": true, \"existing_agent\": {\"agent_id\": \"/root/event_clock_audit\", \"context_fit\": true, \"requested_configuration\": {\"model\": \"gpt-6.1-terra\", \"profile\": \"TERRA_MEDIUM\", \"reasoning\": \"medium\"}, \"saved\": true, \"status\": \"completed\"}, \"expected_tokens\": \"UNKNOWN\", \"expected_wall_seconds\": \"UNKNOWN\", \"host_scope_enforcement\": \"read/write contract; host sandbox not certified\", \"native_agent_id\": null, \"native_work_started\": false, \"objective\": \"On 002 at C:/Users/User/Desktop/OPEN_AI/TW_Stock, locate materially relevant preserved source and Jev evidence in listed paths. Check what it proves and exact gaps. Local read-only; no send, writes, new simulation or transition.\", \"observed_effort\": \"UNKNOWN\", \"observed_model\": \"UNKNOWN\", \"packet_sha256\": \"3723372c01917075fd68cb6070c0626fb5503330521174a4b5574b3a9adba711\", \"parallel_independent\": true, \"read_scopes\": [\"CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json\", \"DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv\", \"DATA/local/job5-native-fidelity\", \"RESULTS/JOB5-ROADMAP-LONGRUN-SPEC-20261123\", \"RESULTS/JOB5-NATIVE-V5-PRELABEL-ADMISSION-20261109/EVIDENCE\", \"RESULTS/JOB5-J52-ARCHITECTURE-JEV-COMPLETION-REVIEW-20261109/EVIDENCE\"], \"ready_to_dispatch\": true, \"reuse\": \"Completed 002 source witness with matching requested profile\", \"reuse_decision\": \"reuse_requested_configuration\", \"role\": \"read_only_reviewer\", \"route\": {\"authorization_changed\": false, \"automatic\": true, \"configuration_source\": \"current_mapping\", \"eligible_profiles\": [\"TERRA_MEDIUM\"], \"execution_allowed\": true, \"fix_priority\": null, \"fix_reason\": null, \"governance_impact\": null, \"jev\": {\"status\": \"not_requested\"}, \"jev_triggers\": [], \"kind\": \"validate\", \"main_recommendation_reason\": \"Writer owns exact transaction and source admission.\", \"mapping_digest\": \"73020ed44cbd8bba73edb72e6633d6407bf209cb77cd2eb4742cdf5004e7ef8d\", \"native_work_started\": false, \"note\": \"Runtime request only; task scope and actual host admission remain separate.\", \"observed_runtime\": null, \"profile\": \"TERRA_MEDIUM\", \"reason\": null, \"recommended_main_effort\": \"high\", \"recommended_main_model\": \"gpt-6.1-sol\", \"recommended_main_profile\": \"SOL_HIGH\", \"recommended_main_work_class\": \"L3\", \"requested_model\": \"gpt-6.1-terra\", \"requested_reasoning\": \"medium\", \"requires_user_decision\": false, \"resolution_reused\": false, \"runtime_plan_digest\": \"c7da0005bf96cd7f9cd0166eed7630578479f1c8e51f1c73ee41fd45a36bee01\", \"skills\": [\"rule_audit\", \"validation\", \"performance\"], \"task_id\": \"JOB5-ROADMAP-TRANSITION-READINESS-20261124\", \"work_class\": \"L2\"}, \"runtime_configuration_certification\": \"UNKNOWN\", \"schedule\": \"parallel\", \"subtask_id\": \"readiness-source-witness\", \"task_id\": \"JOB5-ROADMAP-TRANSITION-READINESS-20261124\", \"write_scopes\": []}",
+      "target": "/root/event_clock_audit"
+    },
+    "host_schema_digest": "4ae6a85d61a032f1b6d163356ecc01507f42e8fb7dc0ef6fcd7f6706a750889b",
+    "host_schema_evidence_ref": "this-turn/collaboration.followup_task schema",
+    "native_call_sha256": "babc47f90359204d4ef3d71cb754a3def9ca49384c17c2806b064437f58d6729",
+    "native_tool": "collaboration.followup_task",
+    "native_work_started": false,
+    "observed_effort": "UNKNOWN",
+    "observed_model": "UNKNOWN",
+    "packet_sha256": "3723372c01917075fd68cb6070c0626fb5503330521174a4b5574b3a9adba711",
+    "requested_configuration": {
+      "model": "gpt-6.1-terra",
+      "profile": "TERRA_MEDIUM",
+      "reasoning": "medium"
+    },
+    "subtask_id": "readiness-source-witness",
+    "task_id": "JOB5-ROADMAP-TRANSITION-READINESS-20261124"
+  },
+  "integration": {
+    "agent_id": "/root/event_clock_audit",
+    "completed": true,
+    "completion_event_sha256": "09a817dc5c96a4d8dfef3081b9084b810d1fd17b602878f2f44d99847a43933c",
+    "completion_verified": true,
+    "evidence_mode": "CALL_BOUND",
+    "integration_decision": "PENDING_PARENT_REVIEW",
+    "native_admitted": true,
+    "native_tool": "collaboration.followup_task",
+    "native_work_started": true,
+    "note": "Caller-supplied native receipt is correlated, not host authentication or task authorization",
+    "observed_effort": "UNKNOWN",
+    "observed_model": "UNKNOWN",
+    "report": "已回報主代理：指定封存範圍內未發現可補足原 V5 完整盤前母體與委託的新原件。既有 Jev 回執為 **SKIPPED / NOT_ATTEMPTED**；前一工單完成也不代表 Job 5 階段完成。",
+    "subtask_id": "readiness-source-witness",
+    "task_id": "JOB5-ROADMAP-TRANSITION-READINESS-20261124"
+  },
+  "packet": {
+    "completion_criteria": [
+      "Verify source and Jev status from saved receipts",
+      "Identify any new admissible source or exact remaining gap"
+    ],
+    "current_main_configuration": {
+      "automatic": true,
+      "model": "gpt-6.1-sol",
+      "profile": "SOL_HIGH",
+      "reasoning": "high"
+    },
+    "decomposition_reason": "Archive review and transaction implementation share no writes",
+    "delegation_triggers": {
+      "different_requested_configuration": true,
+      "parallel_independent": true
+    },
+    "deliverable": "Source witness with exact file locations and reason a task or local Jev check cannot close the stage",
+    "dependencies": [],
+    "dispatch_required": true,
+    "existing_agent": {
+      "agent_id": "/root/event_clock_audit",
+      "context_fit": true,
+      "requested_configuration": {
+        "model": "gpt-6.1-terra",
+        "profile": "TERRA_MEDIUM",
+        "reasoning": "medium"
+      },
+      "saved": true,
+      "status": "completed"
+    },
+    "expected_tokens": "UNKNOWN",
+    "expected_wall_seconds": "UNKNOWN",
+    "host_scope_enforcement": "read/write contract; host sandbox not certified",
+    "native_agent_id": null,
+    "native_work_started": false,
+    "objective": "On 002 at C:/Users/User/Desktop/OPEN_AI/TW_Stock, locate materially relevant preserved source and Jev evidence in listed paths. Check what it proves and exact gaps. Local read-only; no send, writes, new simulation or transition.",
+    "observed_effort": "UNKNOWN",
+    "observed_model": "UNKNOWN",
+    "packet_sha256": "3723372c01917075fd68cb6070c0626fb5503330521174a4b5574b3a9adba711",
+    "parallel_independent": true,
+    "read_scopes": [
+      "CENTRAL/RESEARCH_KNOWLEDGE_REGISTRY.json",
+      "DATA/PROJECT_FORWARD_SOURCE_REGISTRY.csv",
+      "DATA/local/job5-native-fidelity",
+      "RESULTS/JOB5-ROADMAP-LONGRUN-SPEC-20261123",
+      "RESULTS/JOB5-NATIVE-V5-PRELABEL-ADMISSION-20261109/EVIDENCE",
+      "RESULTS/JOB5-J52-ARCHITECTURE-JEV-COMPLETION-REVIEW-20261109/EVIDENCE"
+    ],
+    "ready_to_dispatch": true,
+    "reuse": "Completed 002 source witness with matching requested profile",
+    "reuse_decision": "reuse_requested_configuration",
+    "role": "read_only_reviewer",
+    "route": {
+      "authorization_changed": false,
+      "automatic": true,
+      "configuration_source": "current_mapping",
+      "eligible_profiles": [
+        "TERRA_MEDIUM"
+      ],
+      "execution_allowed": true,
+      "fix_priority": null,
+      "fix_reason": null,
+      "governance_impact": null,
+      "jev": {
+        "status": "not_requested"
+      },
+      "jev_triggers": [],
+      "kind": "validate",
+      "main_recommendation_reason": "Writer owns exact transaction and source admission.",
+      "mapping_digest": "73020ed44cbd8bba73edb72e6633d6407bf209cb77cd2eb4742cdf5004e7ef8d",
+      "native_work_started": false,
+      "note": "Runtime request only; task scope and actual host admission remain separate.",
+      "observed_runtime": null,
+      "profile": "TERRA_MEDIUM",
+      "reason": null,
+      "recommended_main_effort": "high",
+      "recommended_main_model": "gpt-6.1-sol",
+      "recommended_main_profile": "SOL_HIGH",
+      "recommended_main_work_class": "L3",
+      "requested_model": "gpt-6.1-terra",
+      "requested_reasoning": "medium",
+      "requires_user_decision": false,
+      "resolution_reused": false,
+      "runtime_plan_digest": "c7da0005bf96cd7f9cd0166eed7630578479f1c8e51f1c73ee41fd45a36bee01",
+      "skills": [
+        "rule_audit",
+        "validation",
+        "performance"
+      ],
+      "task_id": "JOB5-ROADMAP-TRANSITION-READINESS-20261124",
+      "work_class": "L2"
+    },
+    "runtime_configuration_certification": "UNKNOWN",
+    "schedule": "parallel",
+    "subtask_id": "readiness-source-witness",
+    "task_id": "JOB5-ROADMAP-TRANSITION-READINESS-20261124",
+    "write_scopes": []
+  },
+  "plan": {
+    "mapping_digest": "73020ed44cbd8bba73edb72e6633d6407bf209cb77cd2eb4742cdf5004e7ef8d",
+    "plan_digest": "c7da0005bf96cd7f9cd0166eed7630578479f1c8e51f1c73ee41fd45a36bee01",
+    "resolution_reused": false,
+    "resolved_classes": {
+      "L2": {
+        "automatic": true,
+        "model": "gpt-6.1-terra",
+        "profile": "TERRA_MEDIUM",
+        "reasoning": "medium"
+      },
+      "L3": {
+        "automatic": true,
+        "model": "gpt-6.1-sol",
+        "profile": "SOL_HIGH",
+        "reasoning": "high"
+      }
+    },
+    "runtime_snapshot": {
+      "fix_priorities": [
+        "必修",
+        "順手修",
+        "暫不修"
+      ],
+      "governance_impacts": {
+        "boundary": "L3",
+        "complex_debug": "L4",
+        "cross_layer": "L6",
+        "design": "L5",
+        "format": "L1",
+        "local": "L2"
+      },
+      "legacy_profiles": {
+        "ASTRA_HIGH": {
+          "automatic": false,
+          "legacy": true,
+          "model": "gpt-6-astra",
+          "reasoning": "high"
+        },
+        "ASTRA_MAX": {
+          "automatic": false,
+          "legacy": true,
+          "model": "gpt-6-astra",
+          "reasoning": "max"
+        },
+        "ASTRA_MEDIUM": {
+          "automatic": false,
+          "legacy": true,
+          "model": "gpt-6-astra",
+          "reasoning": "medium"
+        },
+        "LUNA_HIGH": {
+          "automatic": false,
+          "legacy": true,
+          "model": "gpt-6-luna",
+          "reasoning": "high"
+        },
+        "LUNA_LOW": {
+          "automatic": false,
+          "legacy": true,
+          "model": "gpt-6-luna",
+          "reasoning": "low"
+        },
+        "PRO": {
+          "automatic": false,
+          "host_capability_check_required": true,
+          "legacy": true,
+          "model": null,
+          "reasoning": null
+        },
+        "SOL_MEDIUM": {
+          "automatic": false,
+          "legacy": true,
+          "model": "gpt-6.1-sol",
+          "reasoning": "medium"
+        }
+      },
+      "profiles": {
+        "ASTRA_HIGH": {
+          "automatic": false,
+          "legacy": true,
+          "model": "gpt-6-astra",
+          "reasoning": "high"
+        },
+        "ASTRA_MAX": {
+          "automatic": false,
+          "legacy": true,
+          "model": "gpt-6-astra",
+          "reasoning": "max"
+        },
+        "ASTRA_MEDIUM": {
+          "automatic": false,
+          "legacy": true,
+          "model": "gpt-6-astra",
+          "reasoning": "medium"
+        },
+        "ASTRA_XHIGH": {
+          "automatic": false,
+          "display": "GPT-6 Astra / XHigh",
+          "model": "gpt-6-astra",
+          "reasoning": "xhigh",
+          "sealed": true
+        },
+        "LUNA_HIGH": {
+          "automatic": false,
+          "legacy": true,
+          "model": "gpt-6-luna",
+          "reasoning": "high"
+        },
+        "LUNA_LOW": {
+          "automatic": false,
+          "legacy": true,
+          "model": "gpt-6-luna",
+          "reasoning": "low"
+        },
+        "LUNA_MEDIUM": {
+          "automatic": true,
+          "display": "GPT-6 Luna / Medium",
+          "model": "gpt-6-luna",
+          "reasoning": "medium"
+        },
+        "PRO": {
+          "automatic": false,
+          "host_capability_check_required": true,
+          "host_mode": "pro",
+          "legacy": true,
+          "model": null,
+          "reasoning": null
+        },
+        "SOL_HIGH": {
+          "automatic": true,
+          "display": "GPT-6.1 Sol / High",
+          "model": "gpt-6.1-sol",
+          "reasoning": "high"
+        },
+        "SOL_MAX": {
+          "automatic": true,
+          "display": "GPT-6.1 Sol / Max",
+          "model": "gpt-6.1-sol",
+          "reasoning": "max"
+        },
+        "SOL_MEDIUM": {
+          "automatic": false,
+          "legacy": true,
+          "model": "gpt-6.1-sol",
+          "reasoning": "medium"
+        },
+        "SOL_XHIGH": {
+          "automatic": true,
+          "display": "GPT-6.1 Sol / XHigh",
+          "model": "gpt-6.1-sol",
+          "reasoning": "xhigh"
+        },
+        "TERRA_MEDIUM": {
+          "automatic": true,
+          "display": "GPT-6.1 Terra / Medium",
+          "model": "gpt-6.1-terra",
+          "reasoning": "medium"
+        }
+      },
+      "rule": "Each explicit work class maps to one profile; task kind selects Skills only. User-approved current mapping: L1 Luna medium, L2 Terra medium, L3 Sol high, L4 Sol xhigh, L5 Sol max. L4/L5 need specific reasons. L6 Astra xhigh stays sealed pending concrete scope and direct user approval. SOL_MAX is eligible only through L5; other legacy/Pro profiles retain model/effort meanings and remain nonautomatic. Accepted runtime snapshots resume unchanged; the current mapping applies only to newly resolved work. Runtime eligibility and advertised host availability are not execution or observed configuration evidence.",
+      "work_classes": {
+        "L1": {
+          "description": "Explicit extraction, location, formatting or literal comparison; no new logic judgment",
+          "profile": "LUNA_MEDIUM"
+        },
+        "L2": {
+          "description": "Approved bounded implementation, tests and fixed-method analysis; accounting/PIT/backtest integration remains L3",
+          "profile": "TERRA_MEDIUM"
+        },
+        "L3": {
+          "description": "Accounting, PIT, execution, settlement, buying power, important implementation or authority boundaries",
+          "profile": "SOL_HIGH"
+        },
+        "L4": {
+          "description": "Located complex technical debugging after ordinary methods proved insufficient",
+          "profile": "SOL_XHIGH",
+          "reason_required": true
+        },
+        "L5": {
+          "description": "Unclear direction, new design, conflicting evidence or major tradeoffs",
+          "profile": "SOL_MAX",
+          "reason_required": true
+        },
+        "L6": {
+          "description": "Hardest cross-layer problem; concrete Codex recommendation and direct user scope approval required",
+          "profile": "ASTRA_XHIGH",
+          "reason_required": true
+        }
+      }
+    },
+    "task_id": "JOB5-ROADMAP-TRANSITION-READINESS-20261124"
+  },
+  "receipt": {
+    "agent_id": "/root/event_clock_audit",
+    "completion_event": {
+      "payload": "已回報主代理：指定封存範圍內未發現可補足原 V5 完整盤前母體與委託的新原件。既有 Jev 回執為 **SKIPPED / NOT_ATTEMPTED**；前一工單完成也不代表 Job 5 階段完成。",
+      "sender": "/root/event_clock_audit",
+      "type": "FINAL_ANSWER"
+    },
+    "completion_evidence_ref": "native-writer-turn/01a20c69-65ca-7520-b438-0a0cc2af9518/readiness-source-witness/final-answer",
+    "native_call_sha256": "babc47f90359204d4ef3d71cb754a3def9ca49384c17c2806b064437f58d6729",
+    "native_response": null,
+    "native_tool": "collaboration.followup_task",
+    "packet_sha256": "3723372c01917075fd68cb6070c0626fb5503330521174a4b5574b3a9adba711",
+    "report": "已回報主代理：指定封存範圍內未發現可補足原 V5 完整盤前母體與委託的新原件。既有 Jev 回執為 **SKIPPED / NOT_ATTEMPTED**；前一工單完成也不代表 Job 5 階段完成。",
+    "response_evidence_ref": "native-writer-turn/01a20c69-65ca-7520-b438-0a0cc2af9518/readiness-source-witness/followup-result",
+    "status": "completed",
+    "subtask_id": "readiness-source-witness",
+    "task_id": "JOB5-ROADMAP-TRANSITION-READINESS-20261124"
+  },
+  "witness_observations": [
+    "Job76 sector attributes partly use a 2025 anchor and cannot select contemporaneously. Job77 first availability is unproved. Job79 paths use future OHLC.",
+    "496969 retained trade rows were filtered using the completed path. They contain neither the complete rejection universe nor all intended tickets.",
+    "The existing official source registry covers reconstruction of selected quotes. Quotes and aggregate odd-lot capacity do not recover strategy intentions, orders, or buying power.",
+    "The prior TASK is closed. Its report classifies Job 5 as EXTERNAL_WAIT_OR_DEPENDENCY. The skipped Jev receipt cannot support formal stage completion."
+  ],
+  "writer_review": "ACCEPTED_SOURCE_LIMITS_ONLY"
+}
