@@ -1,20 +1,17 @@
-task_id: JOB5-ROADMAP-LONGRUN-SPEC-20261123
+task_id: JOB5-ROADMAP-TRANSITION-READINESS-20261124
 mainline_job: JOB5
-task_kind: research
+task_kind: governance
 uses_2026_outcomes: false
 work_class: L3
-user_authority: direct-user-20261123-long-roadmap-spec-mid-decisions
-scope_paths: RESULTS/JOB5-ROADMAP-LONGRUN-SPEC-20261123/REPORT.md, RESULTS/JOB5-ROADMAP-LONGRUN-SPEC-20261123/EVIDENCE
-expected_deliverable: 以原 G 補齊可支持取捨的同口徑 0050 帳及共同盤前證據，必要時跑完整配對，依 SPEC 收斂研究候選，交 Job 5 整體處置及可核的下一階段轉段或真實停止點。
-roadmap_alignment: Job 5 J5.0 配對控制與 J5.2 整體架構結論。前案 JOB5-J52-WIN-DRAWDOWN-HANDOFF-20261122 證實正式同鏈 0050、共同盤前證據與 Jev 回執仍缺，本單直接清理影響結論的缺口並驗收 Job 5。在現行 Job 5 內運作，Job 6 研究須經有效轉段。
+user_authority: direct-user-20261124-continue-roadmap-spec-autonomous
+scope_paths: tools/dispatch_002_authority.py, tools/dispatch_legacy_cutover.py, tests/test_dispatch_002_authority.py, tests/test_dispatch_transaction.py, tests/test_governance_cutover.py, CENTRAL/DISPATCH_CONTRACT.md, tools/README.md, RESULTS/JOB5-ROADMAP-TRANSITION-READINESS-20261124/REPORT.md, RESULTS/JOB5-ROADMAP-TRANSITION-READINESS-20261124/EVIDENCE
+expected_deliverable: 修復並驗證正式派工不支援 JOB5→JOB6 的技術缺口，交正向、拒絕、原子性及舊路徑相容證據；復用前案基準與 Job 5 驗收，累積可得盤前來源、判清仍缺的證據以及下一個可實際執行的轉段。
+roadmap_alignment: Job 5 J5.2 到 Job 6 交接前置。JOB5-ROADMAP-LONGRUN-SPEC-20261123/EVIDENCE/transition-check.json 已實測 JOB_AUTHORITY_MISMATCH 與 JOB_TRANSITION_NOT_ALLOWED。本單修正式工具對合法下一段的支援，並核前案 Job 5 階段處置及共同正式盤前證據缺口。保留 Roadmap 既有關卡。
 
-# 002｜Job 5 長期研究，依 SPEC 自主取捨
+# 002｜續跑 Roadmap，修復 Job 5 → Job 6 入口及可補證據
 
-沿原 C_TWStock_13 的原生執行緒與既有配置。用一個 TASK 連續完成下列有證據可做的工作。已完成的 13 帳、原 G、防禦、早賣、換順位、架構矩陣與 2019 歸因依原身分及 SHA 復用。保留現有原 G、已定案對照、既有 FREEZE、模型與排程；研究取捨限 Candidate 層。
+原 C_TWStock_13 沿原執行緒接續，本單內可判的中間結果直接依 SPEC 選擇及續做。維持原 G、V5 研究基準、35 bps、T+2 及 2026 隔離。科學判定沿費後完整平倉勝率下限、低回撤、CAGR、配對基準及年度勝出等原 SPEC，不重新標定門檻。
 
-1. 先固定 2017–2025 NT$100 萬連續帳、原 G、原生必要退出、持股／票數、單邊 35 bps、確認式 T+2 與可交易的同口徑 0050 比較方案。以已獲授權的公開原件及既有快照，復用或建立實際可下單的 0050 模型帳，核起點、曆、停牌、整零股、拆分、股利可用現金、費用、股票額與交割；逐日對帳並把毛含息指數與同鏈模型帳分列。遇必要原件不足交已核前綴、具體缺項和對判斷的影響，繼續不依賴該缺項的研究。
-2. 只補會翻轉選擇的 V5／候選共同盤前來源與交易時鐘，先查既有權限可及的歸檔、來源生成者原件及公開可溯資料。逐項核對當時可用的資格、候選、已評估為零／拒絕／抑制、買力、權益、委託與可成交限制。若能在同 G 及同標準成本的已核帳做公允比較，依證據挑仍有價值且未被先前結果回答的研究差異，採事前規則及等曝險／可比換手對照，保存完整費後帳。先核機制及主要失敗原因，再轉有證據支持的下一個差異，既有實驗不為湊數重跑。
-3. 費後完整平倉勝率下限及最大回撤優先，並核回復時間與獲利筆數。按 SPEC 判門檻：CAGR >50%、勝率下限至少 60%、九年逐年嚴格勝出，且總 CAGR 與終值高於匹配基準。另核 Top1／Top3 依賴、最大贏家移除、最強年及 2020／2022 逆風，拆分費用、未投入曝險與選擇本身。保留未知於分母，所有門檻和候選強弱照證據，實質取捨無法由 SPEC 決定才上呈。
-4. 輸出一份可追溯的研究結論、逐日與逐年帳、採納／淘汰與轉向、未解權益／來源影響、完整 Job 5 處置。若到真實轉段界線，沿已交 2019 歸因交下一份 Job 6 可執行範圍、封存身份、基準與具體動作，核正式轉段入口對 JOB5→JOB6 的可用性及尚欠證據。沒有可改變結論的新研究路徑或合法來源時，以可核的已完成部分收束。歷史接受、Job 完成與採用分開。
-
-普通中間結果依 SPEC 在同一工單直接決定並往下做，遇首個負結果或測試通過都繼續查其他可做的有價值工作。外部 Jev 只查既有回執，沒有新的外部資料傳輸、付費、2026 結果使用、正式制度改寫、跨 Job 啟動、採用或券商操作。交實際測試、精確來源提交與 CI、真實停寫和遠端讀回。
+- 修 002 官方 transition 對合法 JOB5→JOB6 的入口。實作應沿既有精確使用者事件、有效階段結案證據、停止的前置 TASK、同一 Writer、預期遠端 HEAD／INPUT／STATE／新 INPUT blob、封存、單次原子發佈及正常 non-force 路徑。沿用既有 owner 結構和命令，不引入第二套控制器；維持 Job 4.5→Job 5 回歸。補足能捕捉本回歸的測試，分別驗可滿足前置條件的合成正向和 active predecessor、偽成功／錯授權、錯 Job、錯指紋、封存、重複與衝突等實際拒絕。原資料和既有 owner 現值禁止為通過測試而改動。本工單可部署驗過的程式修正；現行 Job 尚無具名完成及轉段事實，本單非實際 stage 授權或完成證明。
+- 同一 TASK 先復用前案 0050 模型、盤前來源與 2019 交接，查原 repo、已授權來源索引／歸檔與可查官方歷史原件，核已找到資料是否足以修共同母體、原候選狀態、買力／權益時鐘及原委託材料性。可按既有權限本地核或補證，缺口分辨找不到的原生成者資料與可由行情查證的部分。查現有 Jev 審查回執與可用性，無具名授權不得新增外部傳送，獨立內部審查與真正 Jev 回執分列。先做可解的來源核對及工具修復，不以其中一個卡點停止另一個。
+- 交實際程式修正、精確 CI 與可驗測試、來源及缺口材料性表、唯一正式可接續動作。保留 Job 5 既有結果，過門檻後仍須走原本的正式轉段證據。所有例行取捨直接依 SPEC 作，真正外部依賴才上呈，不為形式重跑既有負結果。無 2026／正式採用／券商，無新付費服務或權限變更。核終態與停寫讀回。
